@@ -1,0 +1,1459 @@
+<!-- ============================================================
+     OCTOPUS BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+  .pn-body .pn-cluster .pn-points {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0
+  }
+
+  .pn-body .pn-cluster .pn-points p {
+    margin-bottom: 0
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER - Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,3 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:73"><strong>7,3<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Tariffe e risparmio concentrano <strong>31 commenti</strong>. Illumia viene apprezzata quando propone <strong>prezzi bloccati</strong>, offerte aggressive o condizioni migliori del vecchio gestore, mentre il giudizio cambia nei casi di <strong>bollette più alte</strong>, contratto scaduto e costi percepiti come sproporzionati. Prima della scelta contano durata dell’offerta, quota fissa e prezzo energia.</p>
+    <div class="pn-points pn-points-inline"><p>Nei commenti più utili la convenienza passa da esempi concreti, come il prezzo fisso a tre anni, il confronto con il PUN e alcune offerte fotovoltaiche. Le critiche riguardano soprattutto la spesa dopo la scadenza del contratto o importi difficili da accettare. Per questo vale la pena controllare <strong>prezzo energia, quota fissa e durata del blocco</strong>.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Prezzo fisso a tre anni citato come vantaggio</strong></td><td class="is-minus"><strong>Bolletta più alta del contratto precedente</strong></td></tr>
+            <tr><td class="is-plus"><strong>Offerte fotovoltaiche percepite come aggressive</strong></td><td class="is-minus"><strong>Tariffa in aumento dopo la scadenza dell’offerta</strong></td></tr>
+            <tr><td class="is-plus"><strong>Risparmio rispetto a vecchi fornitori in alcune esperienze</strong></td><td class="is-minus"><strong>Contestazioni su importi percepiti come sproporzionati</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Edilnet</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Ti dico la mia senza girarci troppo intorno: il prezzo sulla carta è molto aggressivo, soprattutto per un 6 kW con 10 kWh di accumulo tutto incluso... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Edilnet</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ti dico la mia senza girarci troppo intorno: il prezzo sulla carta è molto aggressivo, soprattutto per un 6 kW con 10 kWh di accumulo tutto incluso, pratiche comprese. Siamo sotto a quello che vedo normalmente in giro di almeno 2-3 mila euro, quindi o hanno fatto un’offerta forte per acquisire clienti oppure stanno lavorando molto sui volumi. I componenti dichiarati sono nella media buona: pannelli da 500 W ok, inverter e batterie FoxESS o Growatt sono marchi onesti, non top di gamma ma assolutamente diffusi e affidabili. La produzione stimata è realistica se l’esposizione è buona e senza ombre. Le due cose su cui starei molto attento sono chi è l’installatore che viene davvero a casa tua e cosa succede dopo l’installazione, cioè assistenza e garanzia nel tempo, perché lì spesso queste offerte “all in” mostrano il fianco. Se hai spazio per 10-11 pannelli probabilmente ha senso chiedere un 5 kW con 8 o 10 kWh di batteria e vedere se il prezzo scende ancora un filo, perché 6 kW con 12 pannelli magari non li sfrutti tutti. In sintesi l’offerta non puzza, anzi è interessante, ma prima di firmare chiedi nero su bianco marca esatta di inverter e batteria, chi fa installazione e manutenzione e tempi reali per allaccio e pratiche, perché è lì che si gioca la vera qualità dell’intervento.</p><b>Edilnet</b><a class="pn-link" href="https://www.reddit.com/r/istrutturare/comments/1qeg181/fotovoltaico_con_illumia/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Edilnet</b><a class="pn-link" href="https://www.reddit.com/r/istrutturare/comments/1qeg181/fotovoltaico_con_illumia/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>TommyPVR83</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Io ho proprio fatto lo stesso cambio oggi. Da E.ON 0,09 a illumia 0,10 bloccata per 3 anni. Mi interessava il fisso per 3 anni visto come siamo in questo... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>TommyPVR83</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Io ho proprio fatto lo stesso cambio oggi. Da E.ON 0,09 a illumia 0,10 bloccata per 3 anni. Mi interessava il fisso per 3 anni visto come siamo in questo momento storico: oggi il PUN era 0,14 e ieri era 0,15.</p><b>TommyPVR83</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rmtphf/cambio_nuovamente_fornitore/o923qom/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>TommyPVR83</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rmtphf/cambio_nuovamente_fornitore/o923qom/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Partecipante anonimo 611</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Mia madre è stata diversi anni con illumia e si trovava bene, poi è scaduto il contratto ed ovviamente se non ci stai dietro a chiamare per le offerte ti ritrovi... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Partecipante anonimo 611</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Mia madre è stata diversi anni con illumia e si trovava bene, poi è scaduto il contratto ed ovviamente se non ci stai dietro a chiamare per le offerte ti ritrovi una tariffa più alta, come succede con tutte le compagnie</p><b>Partecipante anonimo 611</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26250744674560611/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Partecipante anonimo 611</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26250744674560611/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>Dario</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Spendo l’80% in più rispetto al contratto vecchio. Non ci torno.</p><b>Dario</b>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Oksana Ignatova</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">pessimo fornitore. sconsiglio ho litigato per 3 anni dopo la chiusura del contratto per le bollette elevate (triplo del consumo annuale per un mese di... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Oksana Ignatova</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">pessimo fornitore. sconsiglio&#10;ho litigato per 3 anni dopo la chiusura del contratto per le bollette elevate (triplo del consumo annuale per un mese di aprile con contatore elletronico)</p><b>Oksana Ignatova</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26336735602628184/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Oksana Ignatova</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26336735602628184/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER - Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,2 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:72"><strong>7,2<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Quando si parla di assistenza, i <strong>19 commenti</strong> distinguono le richieste semplici dalle pratiche più delicate. C’è chi racconta un servizio clienti efficace, ma tornano anche <strong>chiamate chiuse in fretta</strong>, reclami aperti, addebiti errati e recupero crediti. Su rettifiche e rimborsi conviene tenere prove scritte, letture e numeri pratica.</p>
+    <div class="pn-points pn-points-inline"><p>Illumia sembra muoversi meglio quando la richiesta è lineare, per esempio una chiamata per completare il blocco tariffario. Le esperienze più critiche riguardano invece <strong>risposte mancate</strong>, importi contestati e pratiche che continuano nel tempo. In questi casi la tracciabilità delle comunicazioni diventa decisiva.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Servizio clienti efficace in una richiesta semplice</strong></td><td class="is-minus"><strong>Chiamate chiuse o risposte poco complete</strong></td></tr>
+            <tr><td class="is-plus"><strong>Blocco a tre anni gestito senza passaggi lunghi</strong></td><td class="is-minus"><strong>Addebiti errati e rimborsi non risolti</strong></td></tr>
+            <tr><td class="is-plus"><strong>Operatrice inizialmente cordiale in una contestazione</strong></td><td class="is-minus"><strong>Recupero crediti dopo contestazioni di bolletta</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Holiday_Song4022</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ho chiamato al servizio clienti e han fatto. Visti i tempi, bloccare a 3 anni mi sembra un gran vantaggio</p><b>Holiday_Song4022</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rldra3/comment/o8s3m2u/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>FakiB</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Buonasera a tutti, Qualche ora fa, ho attivato un contratto luce con illumia, perchè sia dal comparatore excel, sia dal portale arera, aveva dei valori... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>FakiB</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buonasera a tutti,&#10;&#10;Qualche ora fa, ho attivato un contratto luce con illumia, perchè sia dal comparatore excel, sia dal portale arera, aveva dei valori soddisfacenti.&#10;&#10;Mi sono trovato a contattare l&#x27;assistenza clienti 2 volte per motivi diversi:&#10;-la prima volta li ho chiamati per capire se attivare il contratto come residente/non residente, in quanto il mio contratto d&#x27;affitto partirà a gennaio e dovrò spostare la residenza.&#10;mi hanno risposto alla veloce e messo giu mentre stavo facendo una seconda domanda.&#10;-la seconda volta li ho chiamati per chiedere di saltare il periodo di 14gg per recedere dal contratto, in modo da allacciare la corrente prima.&#10;mi hanno detto che non è possibile saltarlo (quando invece c&#x27;una bella checkbox che posso spuntare. checkbox presente solo sulla versione cartacea e non compilabile online).&#10;in attesa di ulteriori info mi hanno messo in linea, per poi far partire la voce automatica per la valutazione del servizio clienti (ho quindi messo il voto piu basso).&#10;&#10;Diciamo che queste due chiamate mi sento di partire con il piede sbagliato, quindi vi chiedo:&#10;Al mio posto, con questa esperienza iniziale alle spalle, esercitereste gia il diritto di recesso?&#10;O andreste comunque avanti perchè pensate che in generale l&#x27;assistenza clienti di tutti gli operatori faccia abbastanza pena?&#10;&#10;È la prima volta che attivo un contratto con un fornitore e quindi non ho metri di paragone.</p><b>FakiB</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1h4zjs5/operatore_luce_e_gas_recedere_o_rimanere/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>FakiB</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1h4zjs5/operatore_luce_e_gas_recedere_o_rimanere/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>SirOleopanza</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Cerco di farla il piú breve possibile. Ho lasciato casa in affitto l&#x27;anno scorso. Regolo tutto cio&#x27; che c&#x27;é da pagare ma poi Illumia, il gestore del gas... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>SirOleopanza</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Cerco di farla il piú breve possibile. Ho lasciato casa in affitto l&#x27;anno scorso. Regolo tutto cio&#x27; che c&#x27;é da pagare ma poi Illumia, il gestore del gas, cerca di appiopparmi qualche m2 in piu&#x27; rispetto alla foto del contatore che sia io che la proprietaria abbiamo scattato al momento della restituzione delle chiavi.&#10;&#10;Il totale non é granché, un debito di 23€.&#10;&#10;Chiamo Illumia e parlo con un operatrice cordiale che mi dice che é strano, poiché i m2 in eccesso risultano fatturati anche ai nuovi inquilini. Invio una mail come indicato mandando foto e tutto, poi mi richiama una seconda operatrice che mi dice che la foto non ha valore in quanto non é riportata la data e mi esorta a pagare, &quot;tanto sono solo 23 euro&quot;. E qui mi incavolo e mi intestardisco.&#10;&#10;Da allora siamo alla quarta agenzia di recupero crediti che mi perseguita, e l&#x27;ultima intima di pagare entro 10 giorni &quot;come indicato in diffida legale&quot;, diffida legale che peró io non ho mai visto.&#10;&#10;Consigli? Mi roderebbe parecchio a pagare dopo i trascorsi...</p><b>SirOleopanza</b><a class="pn-link" href="https://www.reddit.com/r/Avvocati/comments/16nrc8w/diffida_da_agenzia_di_recupero_crediti/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>SirOleopanza</b><a class="pn-link" href="https://www.reddit.com/r/Avvocati/comments/16nrc8w/diffida_da_agenzia_di_recupero_crediti/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Maria Sofia Massaro</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Sono mesi che sono in attesa di un risarcimento di migliaia di euro per un addebito errato… sono mesi che non ricevo risposta! Anzi intanto continuano... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Maria Sofia Massaro</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sono mesi che sono in attesa di un risarcimento di migliaia di euro per un addebito errato… sono mesi che non ricevo risposta! Anzi intanto continuano ad arrivarmi addebiti errati. Ho privato a contattare la società tramite e-mail e call center numerose volte, ma continuo a non ricevere risposte</p><b>Maria Sofia Massaro</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/7224520750942956/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Maria Sofia Massaro</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/7224520750942956/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER - App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,4 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:74"><strong>7,4<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nel digitale entrano <strong>17 commenti</strong> legati a sito, sottoscrizione online e lettura della bolletta. Il segnale più netto riguarda gli <strong>errori durante l’adesione</strong>, insieme alla difficoltà di ricostruire calcoli, fasce e struttura del contratto STG. Prima di firmare è utile verificare che area clienti, documenti e dati di consumo siano accessibili.</p>
+    <div class="pn-points pn-points-inline"><p>Il problema digitale diventa pratico quando blocca l’attivazione o rende meno leggibile il costo reale. Dai commenti emerge soprattutto l’esigenza di trovare con facilità <strong>contratto, calcoli in bolletta, fasce orarie e documenti</strong>, in particolare per chi arriva dal servizio a tutele graduali.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Prezzo online competitivo rispetto ad alternative citate</strong></td><td class="is-minus"><strong>Errori del sito durante la sottoscrizione</strong></td></tr>
+            <tr><td class="is-plus"><strong>Dati di consumo presenti nella prima bolletta STG</strong></td><td class="is-minus"><strong>Calcoli in bolletta difficili da ricostruire</strong></td></tr>
+            <tr><td class="is-plus"><strong>Documenti utili quando sono accessibili e leggibili</strong></td><td class="is-minus"><strong>Contratto STG poco chiaro per alcuni utenti</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Anon735688</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Anche io avevo adocchiato illumia ma per errori del sito non potevo concludere la sottoscrizione. Ho fatto quindi con dolomiti che anche lei blocca per 3 anni... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Anon735688</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Anche io avevo adocchiato illumia ma per errori del sito non potevo concludere la sottoscrizione. Ho fatto quindi con dolomiti che anche lei blocca per 3 anni. Ad un pun leggermente maggiore di illumia ma pace (0,114 contro i 0,108€/kWh)</p><b>Anon735688</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rldra3/comment/o8vmgoo/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Anon735688</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rldra3/comment/o8vmgoo/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Luca Sfarzo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Buonasera a tutti. Sono stato passato dal mercato tutelato a illumia, servizio tutele graduali, in Area Sud 1. Sto cercando di capire il costo dell&#x27;energia elettrica... <label class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Luca Sfarzo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buonasera a tutti.&#10;Sono stato passato dal mercato tutelato a illumia, servizio tutele graduali, in Area Sud 1.&#10;Sto cercando di capire il costo dell&#x27;energia elettrica ma lo trovo molto difficoltoso; capisco che è variabile ma dove devo andare a prendere i valori, per capire come hanno fatto i calcoli in bolletta?&#10;Inoltre vorrei capire se il mio contratto è monorario/biorario o che...&#10;Immagino che le condizioni del STG siano uguali per tutti.&#10;Grazie a chi vorrà aiutarmi.</p><b>Luca Sfarzo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/9101349026593443/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Luca Sfarzo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/9101349026593443/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Vincenzo La Russa</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Prima bolletta STG con ILLUMIA con potenza al contatore 5 KW e consumo Luglio+ Agosto di 558 kWh. E&#x27; corretta? Più IVA 10% e 3 mesi di canone TV TOTALE 161,24 euro.</p><b>Vincenzo La Russa</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/8428056547256031/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER - Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,4 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:74"><strong>7,4<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Sul cambio del fornitore emergono <strong>16 commenti</strong> con esperienze molto diverse. Il passaggio online con tariffa bloccata viene raccontato come rapido, con contratti arrivati via mail, mentre le criticità riguardano <strong>fornitura tolta senza preavviso</strong>, subentro rifiutato e adesioni telefoniche da controllare con attenzione.</p>
+    <div class="pn-points pn-points-inline"><p>Illumia convince quando la procedura è standard e il cliente riceve subito conferme chiare. Nei casi più delicati pesano invece interruzioni, subentri e contratti telefonici, quindi prima di procedere è utile verificare <strong>POD, PDR, diritto di ripensamento e canale usato per l’adesione</strong>.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Passaggio online completato senza intoppi</strong></td><td class="is-minus"><strong>Fornitura tolta senza preavviso</strong></td></tr>
+            <tr><td class="is-plus"><strong>Contratti ricevuti via mail in tempi rapidi</strong></td><td class="is-minus"><strong>Subentro rifiutato con motivazione tecnica</strong></td></tr>
+            <tr><td class="is-plus"><strong>Tariffa bloccata indicata già in fase di switch</strong></td><td class="is-minus"><strong>Contratti telefonici da verificare con attenzione</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>GFer88</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Ciao a tutti, volevo far sapere che ieri ho fatto il passaggio a Illumia con la tariffa bloccata a 3 anni, senza nessun intoppo. Avevo letto di molti che non... <label class="pn-more" for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>GFer88</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ciao a tutti, volevo far sapere che ieri ho fatto il passaggio a Illumia con la tariffa bloccata a 3 anni, senza nessun intoppo. Avevo letto di molti che non ce l’avevano fatta per intoppi alla richiesta. Fatto tutto online: richiesta ieri sera verso le 11, stamattina arrivati per mail i contratti. Inizio il primo aprile</p><b>GFer88</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rm997k/passaggio_illumia/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>GFer88</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rm997k/passaggio_illumia/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Lorenzo G.</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Centralino scortese e maleducato. Senza alcun preavviso ci hanno tolto la fornitura.</p><b>Lorenzo G.</b>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Maurizio Gerardini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Sono vostro cliente, ma avete rifiutato la richiesta di subentro per luce e gas fatta da mio famigliare per &quot;motivi tecnici&quot; (tra l&#x27;altro, scoperto non... <label class="pn-more" for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Maurizio Gerardini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sono vostro cliente, ma avete rifiutato la richiesta di subentro per luce e gas fatta da mio famigliare per &quot;motivi tecnici&quot; (tra l&#x27;altro, scoperto non da vostra comunicazione, ma solo perché ho contattato io l&#x27;assistenza). Sono particolarmente contrariato e annuncio che cambierò fornitore. Avete perso un cliente, e probabilmente ne perderete altri.</p><b>Maurizio Gerardini</b><a class="pn-link" href="https://www.facebook.com/watch/?v=1824309131309948" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Maurizio Gerardini</b><a class="pn-link" href="https://www.facebook.com/watch/?v=1824309131309948" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>partecipante anonimo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">salve, volevo chiedere se qualcuno con un altro gestore è stato mai contattato da Illumia telefonicamente per passare alla loro fornitura luce. mia zia... <label class="pn-more" for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>partecipante anonimo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">salve, volevo chiedere se qualcuno con un altro gestore è stato mai contattato da Illumia telefonicamente per passare alla loro fornitura luce. mia zia anziana è stata contattata da loro dicendogli che ha una certa età, e ha il diritto di avere un rimborso in bolletta perché stava pagando più del dovuto. le hanno fatto fare un contratto telefonico con tanto di registrazione. &#10;Ho contattato poi Illumia, e mi hanno detto che il numero è loro. so che sono stati sanzionati per telemarketing aggressivo.&#10;ora io ho comunque la sensazione che sia una truffa bella e buona e provvederó ad accertamenti . vorrei però sapere se qualcuno ha avuto un’esperienza/chiamate simili.</p><b>partecipante anonimo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26336735602628184/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>partecipante anonimo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26336735602628184/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER - Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,4 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:74"><strong>7,4<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Illumia divide soprattutto sulla fiducia. Nei <strong>20 commenti</strong> sulla reputazione convivono esperienze lunghe, utenti che la definiscono <strong>affidabile</strong> e segnalazioni dure su telemarketing, chiamate sospette e promesse di risparmio. Il fornitore convince quando il rapporto resta stabile, ma i contatti commerciali vanno verificati con cura.</p>
+    <div class="pn-points pn-points-inline"><p>Le valutazioni positive sono dirette e parlano di continuità nel tempo, mentre le critiche più forti arrivano da chi cita <strong>telemarketing, sospetto di truffa e promessa di risparmio non confermata</strong>. Prima di accettare una proposta, il controllo utile è leggere condizioni economiche e identità del venditore.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Esperienze pluriennali senza problemi rilevanti</strong></td><td class="is-minus"><strong>Segnalazioni di telemarketing aggressivo</strong></td></tr>
+            <tr><td class="is-plus"><strong>Giudizi positivi su affidabilità generale</strong></td><td class="is-minus"><strong>Accuse di chiamate ingannevoli o poco trasparenti</strong></td></tr>
+            <tr><td class="is-plus"><strong>Clienti che dichiarano di trovarsi molto bene</strong></td><td class="is-minus"><strong>Critiche generali sulla fiducia nel fornitore</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Massimo Dellaferrera</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Dal 2015 con ILLUMIA sia gas che luce....nulla da dire.....prima bollette da incubo con ex EGEA</p><b>Massimo Dellaferrera</b><a class="pn-link" href="https://www.facebook.com/groups/595467787199370/posts/25228472450138895/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giovanni Cavallaro</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Assolutamente sì affidabile, ovviamente diranno che sono di parte che ci lavoro….ma se non fosse affidabile, non ci lavorerei insieme</p><b>Giovanni Cavallaro</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/posts/882806294531258/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Lucia Caputo</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Non cambiare io mi trovo benissimo</p><b>Lucia Caputo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26250744674560611/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Frances Gabrielli</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Mi trovo benissimo con Illumia</p><b>Frances Gabrielli</b><a class="pn-link" href="https://www.facebook.com/groups/artenadituttopertutti/posts/3847416172203629/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Francesco Grieco</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">Diffidate di Illumina, ero cliente di poste italiane e mi hanno telefonato facendo finta prima di essere Poste italiane e poi dicendo che avrei risparmiato la... <label class="pn-more" for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Francesco Grieco</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Diffidate di Illumina, ero cliente di poste italiane e mi hanno telefonato facendo finta prima di essere Poste italiane e poi dicendo che avrei risparmiato la metà con loro..... be&#x27; fattura energia elettrica il doppio con stesso consumo....da denuncia</p><b>Francesco Grieco</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/6799378406790528/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Francesco Grieco</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/6799378406790528/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE ILLUMIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-illumia"} -->
+<h2 class="wp-block-heading" id="offerte-illumia">Le offerte disponibili di Illumia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di Illumia compaiono formule luce a prezzo fisso per 36 mesi. <strong>Energia Lunga Luce</strong> punta su una quota fissa più contenuta, <strong>Energia Lunga Luce Easy</strong> aggiunge un bonus fedeltà, mentre <strong>Prezzo Garantito Luce 36</strong> combina prezzo garantito e bonus legati alla domiciliazione.</p>
+    <p class="pn-desc">Prima di attivare conviene verificare la scheda aggiornata, perché il costo finale dipende anche da trasporto, oneri, imposte, IVA, profilo di consumo e disponibilità dell’offerta per il proprio caso.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Energia Lunga Luce, Energia Lunga Easy e Prezzo Garantito Luce 36</h3>
+
+  <div class="desktop-card" style="display: flex; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; align-items: flex-start; gap: 15px;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,4 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">Illumia</div>
+      <div style="font-size: 20px; font-weight: bold;">Energia Lunga Luce</div>
+      <span style="display:inline-block;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;">Partner Papernest</span>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,125 €/kWh
+      <p style="margin-top: 4px;"><b>Quota fissa/CCV:</b> 72 €/anno</p>
+      <b>Prezzo fisso luce per 36 mesi</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Durata condizioni 36 mesi</li>
+          <li style="margin-bottom: 5px;">Offerta luce per clienti da altro fornitore</li>
+          <li style="margin-bottom: 5px;">Stima su sola componente energia</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~34 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">solo componente energia</div>
+      <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+    </div>
+  </div>
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,4 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Illumia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Energia Lunga Luce</div>
+        <div style="margin-top: 6px;"><span style="display:inline-block;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;">Partner Papernest</span></div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~34 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,125 €/kWh
+      <div style="margin-top: 4px;"><b>Quota fissa/CCV:</b> 72 €/anno</div>
+      <div style="margin-top: 4px;"><b>Prezzo fisso luce per 36 mesi</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Durata condizioni 36 mesi</li>
+          <li style="margin-bottom: 5px;">Offerta luce per clienti da altro fornitore</li>
+          <li style="margin-bottom: 5px;">Stima su sola componente energia</li>
+        </ul>
+      </div>
+    </div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+  </div>
+  <div class="desktop-card" style="display: flex; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; align-items: flex-start; gap: 15px;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,4 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">Illumia</div>
+      <div style="font-size: 20px; font-weight: bold;">Energia Lunga Luce Easy</div>
+      <span style="display:inline-block;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;">Partner Papernest</span>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,125 €/kWh
+      <p style="margin-top: 4px;"><b>Quota fissa/CCV:</b> 156 €/anno</p>
+      <b>Prezzo fisso con bonus fedeltà</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus fedeltà di 75 € al 12° mese</li>
+          <li style="margin-bottom: 5px;">Pagamento con domiciliazione bancaria</li>
+          <li style="margin-bottom: 5px;">Durata condizioni 36 mesi</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~41 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">solo componente energia</div>
+      <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+    </div>
+  </div>
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,4 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Illumia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Energia Lunga Luce Easy</div>
+        <div style="margin-top: 6px;"><span style="display:inline-block;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;">Partner Papernest</span></div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~41 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,125 €/kWh
+      <div style="margin-top: 4px;"><b>Quota fissa/CCV:</b> 156 €/anno</div>
+      <div style="margin-top: 4px;"><b>Prezzo fisso con bonus fedeltà</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus fedeltà di 75 € al 12° mese</li>
+          <li style="margin-bottom: 5px;">Pagamento con domiciliazione bancaria</li>
+          <li style="margin-bottom: 5px;">Durata condizioni 36 mesi</li>
+        </ul>
+      </div>
+    </div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+  </div>
+  <div class="desktop-card" style="display: flex; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; align-items: flex-start; gap: 15px;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,3 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">Illumia</div>
+      <div style="font-size: 20px; font-weight: bold;">Prezzo Garantito Luce 36</div>
+      <span style="display:inline-block;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;">Partner Papernest</span>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,143 €/kWh
+      <p style="margin-top: 4px;"><b>Quota fissa/CCV:</b> 120 €/anno</p>
+      <b>Prezzo garantito luce per 36 mesi</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus benvenuto di 15 €</li>
+          <li style="margin-bottom: 5px;">Bonus 1 €/fattura con domiciliazione</li>
+          <li style="margin-bottom: 5px;">Prezzi differenziati per fascia</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~42 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">solo componente energia</div>
+      <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+    </div>
+  </div>
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,3 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Illumia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Prezzo Garantito Luce 36</div>
+        <div style="margin-top: 6px;"><span style="display:inline-block;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;">Partner Papernest</span></div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~42 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,143 €/kWh
+      <div style="margin-top: 4px;"><b>Quota fissa/CCV:</b> 120 €/anno</div>
+      <div style="margin-top: 4px;"><b>Prezzo garantito luce per 36 mesi</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus benvenuto di 15 €</li>
+          <li style="margin-bottom: 5px;">Bonus 1 €/fattura con domiciliazione</li>
+          <li style="margin-bottom: 5px;">Prezzi differenziati per fascia</li>
+        </ul>
+      </div>
+    </div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">02 94 75 68 03</div></a>
+  </div>
+  <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime mensili indicative riportate dalle schede Papernest consultate: considerano 225 kWh/mese e la sola componente energia. Il costo finale in bolletta include anche trasporto, oneri di sistema, accise e IVA.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

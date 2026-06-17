@@ -1,0 +1,2320 @@
+<!-- ============================================================
+     OCTOPUS BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked~.pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+
+  .pn-body .pn-cluster>.pn-points {
+    grid-column: 1;
+    padding: 0;
+    margin: 0
+  }
+
+  .pn-body .pn-cluster>.pn-points p {
+    margin: 0
+  }
+
+  .pn-body .pn-analysis-wrap {
+    margin-top: 10px
+  }
+
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,1 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:71"><strong>7,1<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nei <strong>18 feedback sulle tariffe</strong> Enel la convenienza emerge quando l'offerta sposa
+      consumi molto specifici, come l'offerta <strong>Notte e Festivi con fascia F3 gratuita</strong>, ideale per chi ha
+      accumulatori, pompe di calore e auto elettriche.</p>
+    <div class="pn-points">
+      <p>Il giudizio si ribalta però di fronte ai costi fissi, con <strong>quote da 14 o 21,5 euro al mese</strong>
+        applicate anche a consumi zero, e a tariffe gas ritenute onerose, come nel caso di <strong>110 euro per soli 57
+          Smc</strong>. La sostenibilità del contratto va quindi valutata integrando prezzo della materia prima, quote
+        fisse e durata reale delle offerte.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Offerte mirate per consumi concentrati</strong></td>
+              <td class="is-minus"><strong>Costi fissi anche senza consumo</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Fasce orarie sfruttabili con accumulo</strong></td>
+              <td class="is-minus"><strong>Gas percepito come poco conveniente</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Offerte note e confrontabili</strong></td>
+              <td class="is-minus"><strong>Quota mensile da leggere bene</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@GianmarioDaVià</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Lavoro inutile visto che c&#x27;è il portale offerte ufficiale dell&#x27;ARERA. Io la mia
+            soluzione l&#x27;ho trovata: quando ho visto l&#x27;offerta Enel Notte e Festivi gratuita... <label
+              class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@GianmarioDaVià</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Lavoro inutile visto che c&#x27;è il portale offerte ufficiale
+                  dell&#x27;ARERA.&#10;&#10;Io la mia soluzione l&#x27;ho trovata: quando ho visto l&#x27;offerta Enel
+                  Notte e Festivi gratuita in F3 ho installato la batteria di accumulo e ricarico la batteria gratuita
+                  non prelevando nulla nelle fasce a pagamento.&#10;&#10;Ho pompa di calore e auto elettrica e eliminato
+                  il contratto del gas.&#10;&#10;Nell&#x27;anno con il contributo del GSE per l&#x27;energia scambiata
+                  in rete ho una spesa elettrica negativa.</p><b>@GianmarioDaVià</b><a class="pn-link"
+                  href="https://www.youtube.com/watch?v=IGAHhWbxdm0" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@GianmarioDaVià</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Sebastian Daidone</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Kw ? Intendi forse kWh ? In ogni caso per le pertinenza c&#x27;è già Enel Flex box che è
+            molto buono. Mi stona il &quot;non residente&quot; dato che le pertinenze sono in &quot;altri... <label
+              class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Sebastian Daidone</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Kw ? Intendi forse kWh ? In ogni caso per le pertinenza c&#x27;è già
+                  Enel Flex box che è molto buono. Mi stona il &quot;non residente&quot; dato che le pertinenze sono in
+                  &quot;altri usi&quot;, oltre al fatto dei 21,5 € al mese, che mi sembra ugualmente strano, e non
+                  vorrei che tu abbia letto male la bolletta. In ogni caso è sempre utile postare la fattura oscurando i
+                  dati sensibili.</p><b>Sebastian Daidone</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/25223552940613128/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Sebastian Daidone</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25223552940613128/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Due in casa, io praticamente solo la sera. Riscaldamento principale pellet, metano di
+            tanto in tanto tipo la mattina o se proprio siam fuori tutto il giorno un... <label class="pn-more"
+              for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Due in casa, io praticamente solo la sera. Riscaldamento principale
+                  pellet, metano di tanto in tanto tipo la mattina o se proprio siam fuori tutto il giorno un paio
+                  d&#x27;ore perchè partono in automatico. Per la cucina abbiamo il piano ad induzione, per l&#x27;acqua
+                  calda praticamente pochissimo. Circa 200 Smc / annui di consumo ( forse sto pure largo ). Attuale
+                  offerta attiva ENEL &quot;Scegli oggi gas&quot; che scadrà il 31/08/26. Esempio ultima bolletta
+                  11-12/2025 con 57 smc consumati € 110,00. Penso sia ora di cambiare mi sembra di regalare soldi. Mi
+                  date dei consigli?</p><b>n/d</b><a class="pn-link"
+                  href="https://www.reddit.com/r/bollette/comments/1qbo9yn/in_quale_periodo_è_meglio_cambiare_operatore_gas/"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>n/d</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1qbo9yn/in_quale_periodo_è_meglio_cambiare_operatore_gas/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@antoniocirino8444</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Il problema sono i costi di commercializzazione del retailee, enel si prende 14€ al mese
+            anche senza consumo. per una casa non residenziale è un salasso senza precedenti.</p>
+          <b>@antoniocirino8444</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,0 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:70"><strong>7,0<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">L'analisi dei <strong>18 commenti sull'assistenza</strong> indica che l'utente valuta il servizio
+      in base alla risoluzione della pratica e non dal canale usato. Le critiche colpiscono le <strong>pressioni dei
+        call center</strong>, le anomalie nei passaggi tra gestori e i ritardi nell'invio postale di bollette richieste
+      più volte.</p>
+    <div class="pn-points">
+      <p>La gestione si fa complessa sul piano tecnico e commerciale, con problemi irrisolti di <strong>alta tensione
+          fino a 260 Volt</strong> nonostante i solleciti via PEC, o dubbi sui <strong>vincoli delle offerte abbinate
+          alla fibra</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Canali ufficiali facili da individuare</strong></td>
+              <td class="is-minus"><strong>Call center commerciali insistenti</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Supporto tecnico su rete e misure</strong></td>
+              <td class="is-minus"><strong>Soluzioni lente sui problemi di tensione</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Contatti possibili su bollette e offerte</strong></td>
+              <td class="is-minus"><strong>Risposte non risolutive sulle fatture</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@danielalocci2273</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Grazie per tutto Alessandro dopp che ci stanno massacrando con i call center più volte al
+            giorno per cambiare gestore e qual&#x27;e&#x27; la novità c&#x27;è già da tempo... <label class="pn-more"
+              for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@danielalocci2273</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Grazie per tutto Alessandro dopp che ci stanno massacrando con i call
+                  center più volte al giorno per cambiare gestore e qual&#x27;e&#x27; la novità c&#x27;è già da tempo
+                  nella bolletta luce cosa paghiamo e anche la dicitura come si chiama quella che abbiamo attivato sulla
+                  luce forse è una novità che possiamo vedere qual&#x27;e il gestore più conveniente con arera mia madre
+                  la stanno massacrando con un gestore luce che lei non vuole ma non riesce a passare ad energie dopo un
+                  mese che è con enel la passano di nuovo a energia comune perché non la smettono di farci questo gioco
+                  che sta pagando salato mia madre a chi mi devo rivolgere per questa situazione qui grazie ancora buon
+                  pomeriggio Alessandro se mi puoi aiutare a capire che gioco stanno facendo questi signori qui con lei
+                  cosa che con me non lo fanno forse perché io non sono invalida per ora mentre di lei se ne stanno
+                  approfittando di una persona che non se la può sbrigare da sola</p><b>@danielalocci2273</b><a
+                  class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@danielalocci2273</b><a class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@AD-bm1fw</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Tutto giusto, esattamente quello che ho sperimentato io. Gia immettono di piu’ a causa di
+            un albergo lontano dalla cabina, parto quindi da 240 anche di notte... <label class="pn-more"
+              for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@AD-bm1fw</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Tutto giusto, esattamente quello che ho sperimentato io. Gia immettono
+                  di piu’ a causa di un albergo lontano dalla cabina, parto quindi da 240 anche di notte ed in
+                  inverno,poi c’e’ l’effetto degli impianti che alzano la tensione e d’estate ero fisso tra 245-255 con
+                  picchi anche a 260V. Inutili le Pec e le ripetute misure dei tecnici di Enel distribuzione che
+                  ammettono il problema. Ho cambiato i parametri ed ho portato a 260v il livello per il distacco.
+                  Risultato : un inverter Solax regge benissimo, un inverter Powerone invece ha bruciato dei relais, ma
+                  ho visto che dopo 8 anni succede a molti quindi non so se e’ stato il cambio di soglie. Poi per
+                  evitare lo spegnimento della caldaia a pellet ho messo un regolatore di tensione che mi tiene fisso il
+                  230V. Infine ho preso una Auto elettrica e con Home assistant quando vedo che e’ una giornata dove la
+                  tensione di rete e’ un po alta, metto in carica a 2kw la macchina. Sarebbe bello farlo in automatico
+                  ma rischierei l’attacca e stacca. Comunque la soluzione da parte Enel e’ difficile in tempi brevi ,
+                  gli avvocati non capiscono e subito ti chiedono di pagare un perito….preferisco lasciar perdere e
+                  studiare io un Bypass. Comunque ottimo video, bravo!</p><b>@AD-bm1fw</b><a class="pn-link"
+                  href="https://www.youtube.com/watch?v=vicveAFBSw8" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@AD-bm1fw</b><a class="pn-link" href="https://www.youtube.com/watch?v=vicveAFBSw8"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Considerando che come dice Lamor Gese a gennaio scade l’offerta, cosa mi consigliate di
+            fare? Cambiare operatore al momento non posso in quanto ho aderito... <label class="pn-more"
+              for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Considerando che come dice Lamor Gese a gennaio scade l’offerta, cosa
+                  mi consigliate di fare? Cambiare operatore al momento non posso in quanto ho aderito all’offerta fibra
+                  Enel e devo mantenere attive le forniture gas e luce</p><b>Anonymous participant</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/25530000546635031/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Anonymous participant</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25530000546635031/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@SilentSini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">ho pure io octopus fatta circa quando l&#x27;hai fatta tu, niente da dire sulla compagnia,
+            ottimo supporto anche su whatsapp, anche meglio di E.on che... <label class="pn-more"
+              for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@SilentSini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">ho pure io octopus fatta circa quando l&#x27;hai fatta tu, niente da
+                  dire sulla compagnia, ottimo supporto anche su whatsapp, anche meglio di E.on che avevo
+                  precedentemente. Un abisso dalle compagnie vecchio stampo come Enel. Ma come fai a starci dentro con
+                  solo 3 kW a casa? A parte l&#x27;efficienza maggiore caricando a maggior potenza, mi succede spesso di
+                  caricare anche di giorno e tra una cosa e l&#x27;altra di vedere consumi a dir poco folli. La mia
+                  compagna è riuscita ad arrivare a circa 11 kW di potenza instantanea, se non avessi fotovoltaico e
+                  accumulo credo mi scatterebbe il contatore spesso anche a 6 kW.</p><b>@SilentSini</b><a
+                  class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@SilentSini</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giuditta Frigato</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Io aspetto che me la mandi Enel visto che mi scrive con posta tradizionale! Io avevo già
+            chiamato Enel 2 volte ma nn mi han dato nulla x la bolletta quindi... <label class="pn-more"
+              for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Giuditta Frigato</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Io aspetto che me la mandi Enel visto che mi scrive con posta
+                  tradizionale! Io avevo già chiamato Enel 2 volte ma nn mi han dato nulla x la bolletta quindi, non mi
+                  interessa chiamare ancora! Aspetto..</p><b>Giuditta Frigato</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/25994803476821400/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giuditta Frigato</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25994803476821400/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Buone esperienze di connettività online si alternano a forti perplessità sulla lettura dei dati
+      nei <strong>24 commenti legati al digitale</strong>. Se l'attivazione di <strong>Enel Fibra in soli quattro
+        giorni</strong> e la disponibilità della <strong>bolletta in Braille</strong> dimostrano efficienza e attenzione
+      all'accessibilità, sul fronte pratico emergono diversi ostacoli.</p>
+    <div class="pn-points">
+      <p>Gli utenti segnalano <strong>contatori che impediscono la verifica dei consumi</strong> e colonnine Enel-X che
+        rifiutano le tessere RFID. Questa mancanza di trasparenza rende indispensabile ricorrere al <strong>Portale dei
+          consumi</strong> per controllare le fatture di chiusura.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Attivazione online rapida della fibra</strong></td>
+              <td class="is-minus"><strong>Letture dei consumi difficili da verificare</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Fatture accessibili anche in Braille</strong></td>
+              <td class="is-minus"><strong>Colonnine e RFID non sempre compatibili</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Documenti e portali utili al controllo</strong></td>
+              <td class="is-minus"><strong>Bollette di chiusura da confrontare</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@mapleto72</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Ero scettico su Enel Fibra ma grazie al tuo video mi sono deciso a richiedere il servizio.
+            Sono andato sul sito web, fatta richiesta di lunedì sera (copertura... <label class="pn-more"
+              for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@mapleto72</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ero scettico su Enel Fibra ma grazie al tuo video mi sono deciso a
+                  richiedere il servizio. Sono andato sul sito web, fatta richiesta di lunedì sera (copertura fttc) ed
+                  il venerdì mattina è venuto un tecnico per controllare la presa telefonica e poi andare al cabinet.
+                  Dopo un&#x27; ora è tornato e mi ha detto era tutto pronto per il collegamento. Nel pomeriggio è
+                  arrivato il modem. L&#x27;ho collegato e dopo 10 minuti si è allineato tutto ed ho iniziato a
+                  navigare. Quindi 4 giorni lavorativi per attivare il servizio. Al momento la connessione è stabile e
+                  navigo esattamente come con Tim che avevo prima. Anzi l&#x27;upload è migliorato. Ho il difetto di
+                  avere il cabinet a 700 mt da casa e più di 25 mega non si va...ma questo da sempre. Spendo 21.90 al
+                  mese per poi fra un&#x27;anno passare a 26,90. Zero costi di attivazione e zero costi noleggio modem.
+                  Con Tim ero partito con 24,90 € al mese e mi è aumentato in maniera costante nel tempo fino ad
+                  arrivare a 30,90 oltre ad avere pagato 6,90 x 48 mesi per l&#x27;attivazione linea. Sono molto
+                  soddisfatto. Ora non resta che attendere l&#x27;efficienza dell&#x27;assistenza in caso di problemi,
+                  sperando non ce ne sia bisogno. Ti saluto e ti ringrazio per il tuo video.</p><b>@mapleto72</b><a
+                  class="pn-link" href="https://www.youtube.com/watch?v=hmCrOz35QN8" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@mapleto72</b><a class="pn-link" href="https://www.youtube.com/watch?v=hmCrOz35QN8"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@MassimoPortas</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Ciao Alessandro, ringraziamo Arera per tutti i servizi! Pero chiedo un&#x27;intervento da
+            parte di Arera affinche inviti le varie Compagnie di luce e gass, a... <label class="pn-more"
+              for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@MassimoPortas</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ciao Alessandro, ringraziamo Arera per tutti i servizi! Pero chiedo
+                  un&#x27;intervento da parte di Arera affinche inviti le varie Compagnie di luce e gass, a predisporre
+                  le fatture in Braille mettodo di scrittura e lettura per non vedenti come il sottoscritto. Quando
+                  vivevo per conto mio in una casa vicino Cagliari, avevo come gestore di energia elettrica, l&#x27;Enel
+                  e su richiesta mi spediva la fattura in Braille, dentro la busta della bolletta normale. Aveva i
+                  dettagli delle varie voci con pochi dati, pero con l&#x27;importo preciso da pagare cosi chi vedeva
+                  non poteva fregarmi con l&#x27;importi. Grazie😊😊😊</p><b>@MassimoPortas</b><a class="pn-link"
+                  href="https://www.youtube.com/watch?v=GI6SS-4SPXI" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@MassimoPortas</b><a class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@terenziocalgaro6911</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Siamo in un paese &quot;in poverta energetica&quot;. Pur essendo la 9na potenza mondiale
+            paghiamo bollette luce carissime (0,35eu al kw e oltre) ad oggi da mesi e mesi i... <label class="pn-more"
+              for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@terenziocalgaro6911</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Siamo in un paese &quot;in poverta energetica&quot;. Pur essendo la
+                  9na potenza mondiale paghiamo bollette luce carissime (0,35eu al kw e oltre) ad oggi da mesi e mesi i
+                  contatori del ns condominio e anche di molti altri non consentono di fare letture( enel od operatori
+                  in bolletta ti dicono loro i consumi, tu non lo puoi nemmeno verificare)= servitu&#x27; totale. Per il
+                  gas contatori elettronici funzionano benissimo (per loro) e noi siamo costretti a tener riscaldamento
+                  in casa al minimo, case fredde a 17,5- 18,5 gradi, stufette in emergenza e coperti bene (e&#x27; uno
+                  schifo per la gente comune), intando mandiamo miliardi agli ucraini, paghiamo il gas Usa 4 vote tanto
+                  e su quello tunisino siamo sotto continuo ricatto. Vorrei tanto aver un impianto off grid ma e&#x27;
+                  vero,,al nord non funziona, troppo freddo e nuvoloso. Trasferirsi direttamente ai Caraibi??</p>
+                <b>@terenziocalgaro6911</b><a class="pn-link" href="https://www.youtube.com/watch?v=rJRhnIKKezQ"
+                  rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@terenziocalgaro6911</b><a class="pn-link" href="https://www.youtube.com/watch?v=rJRhnIKKezQ"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Elettrica_Mente</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">grazie per il feedback Utilizzo electroverse per la ricarica su colonnine non Tesla (raro,
+            ma capita) per lo stesso motivo: l&#x27;app funziona bene La carta rfid... <label class="pn-more"
+              for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@Elettrica_Mente</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">grazie per il feedback&#10;Utilizzo electroverse per la ricarica su
+                  colonnine non Tesla (raro, ma capita) per lo stesso motivo: l&#x27;app funziona bene&#10;La carta rfid
+                  invece, due volte su due (due colonnine diverse), non è stata letta dalle vecchie colonnine enel-x in
+                  BT, ma probabilmente sono le colonnine ad essere &quot;ciofeche&quot;&#10;ciao!</p>
+                <b>@Elettrica_Mente</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y"
+                  rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@Elettrica_Mente</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giorgio Tomelleri</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">A fianco della lettura cosa hanno scritto? Perché se è scritto Rilevata è stato il
+            distributore a sbagliare e lo stesso errore lo ha commesso con ENEL a cui è... <label class="pn-more"
+              for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Giorgio Tomelleri</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">A fianco della lettura cosa hanno scritto? Perché se è scritto
+                  Rilevata è stato il distributore a sbagliare e lo stesso errore lo ha commesso con ENEL a cui è stata
+                  trasmessa la stessa lettura.&#10;Trattandosi di una bolletta di chiusura la lettura non può essere
+                  stimata.&#10;Andate a verificare sul Portale dei consumi la lettura del 28/2.</p><b>Giorgio
+                  Tomelleri</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/26382729484695462/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giorgio Tomelleri</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/26382729484695462/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,2 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:72"><strong>7,2<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">I passaggi burocratici più confusi e il rischio di pagare due volte emergono nei <strong>21
+        feedback sui cambi fornitore</strong> con Enel. Quando si passa da un vecchio gestore come Argos o si viene
+      assegnati al <strong>servizio d'emergenza, chiamato FUI</strong>, diventa difficile capire chi debba incassare la
+      bolletta.</p>
+    <div class="pn-points">
+      <p>Gli utenti segnalano <strong>richieste sovrapposte per lo stesso mese</strong> e comunicazioni in ritardo che
+        costringono a bloccare i pagamenti automatici sul conto in banca. Per non versare somme non dovute, è essenziale
+        verificare la <strong>data ufficiale del passaggio</strong> e attendere le note di rimborso.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Fornitore indicato nei documenti FUI</strong></td>
+              <td class="is-minus"><strong>Doppie fatture sullo stesso mese</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Portale ARERA utile per le decorrenze</strong></td>
+              <td class="is-minus"><strong>Storni e note di credito da inseguire</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Tracciabilità formale del passaggio</strong></td>
+              <td class="is-minus"><strong>Responsabilità divise tra più operatori</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Daniele Colucci</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-14" aria-hidden="true">
+          <p class="pn-quote">Scusate sono di Roma quindi negozi Argos qui non ce ne sono. Ho ricevuto ieri 13 gennaio
+            la lettera di Acquirente Unico data 28 Novembre 2025…😡 L’ 8 Gennaio... <label class="pn-more"
+              for="pn-css-comment-14" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-14" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-14" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Daniele Colucci</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Scusate sono di Roma quindi negozi Argos qui non ce ne sono. Ho
+                  ricevuto ieri 13 gennaio la lettera di Acquirente Unico data 28 Novembre 2025…😡&#10;L’ 8 Gennaio ho
+                  ricevuto nella notte la fattura di Argos andata in pagamento poiché ore dopo al mattino.&#10;Come ci
+                  si deve comportare?&#10;E per cambiare fornitore é necessario attendere la fattura sicuramente più
+                  cara di Enel Energia? Così l’inverno me lo becco tutto con loro! 😡</p><b>Daniele Colucci</b><a
+                  class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Daniele Colucci</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant 604</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-15" aria-hidden="true">
+          <p class="pn-quote">Mi trovo nella stessa situazione, consumi abnormi fatturati e pagati a dicembre con argos
+            per poi ricevere Fui Enel sempre su dicembre, da sito arera risulto di... <label class="pn-more"
+              for="pn-css-comment-15" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-15" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-15" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant 604</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Mi trovo nella stessa situazione, consumi abnormi fatturati e pagati a
+                  dicembre con argos per poi ricevere Fui Enel sempre su dicembre, da sito arera risulto di nuovo con
+                  argos dal 01/01/26, mandata PEC ad argos ma appena ricevo fattura Enel chiedo storno addebito sepa di
+                  dicembre. Cmq ho già fatto richiesta di passaggio ad altro operatore, sono stufo</p><b>Anonymous
+                  participant 604</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Anonymous participant 604</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giuditta Frigato</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-16" aria-hidden="true">
+          <p class="pn-quote">Ciao, io ho ricevuto la comunicazione da parte di Enel per posta che a dicembre ero sotto
+            di loro. Poi ho controllato le mie forniture dal portale del consumatore... <label class="pn-more"
+              for="pn-css-comment-16" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-16" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-16" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Giuditta Frigato</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ciao, io ho ricevuto la comunicazione da parte di Enel per posta che a
+                  dicembre ero sotto di loro. Poi ho controllato le mie forniture dal portale del consumatore di arera e
+                  risulta che a dicembre ero con Enel e poi sono passata di nuovo ad Argos da gennaio. &#10;Ho pagato la
+                  fattura di Argos di dicembre ma poi é arrivata una nota di credito di pari importo e questo importo
+                  dopo mia mail ad Argos me lo hanno scalato dalla fattura di gennaio. &#10;Ora sto aspettando la
+                  fattura di Enel di dicembre.&#10;Ovviamente visto il casinò che ha fatto Argos ho cambiato operatore
+                  sia per il gas che per la luce… onde evitare altri casini!</p><b>Giuditta Frigato</b><a
+                  class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giuditta Frigato</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Luca Delaurenzi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-17" aria-hidden="true">
+          <p class="pn-quote">Anche a me l&#x27;enel mi avvisa che sta per arrivare la bolletta di dicembre. Ma io ho
+            pagato con argos sia dicembre sia gennaio ( bollette salate) . Ora devo... <label class="pn-more"
+              for="pn-css-comment-17" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-17" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-17" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Luca Delaurenzi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Anche a me l&#x27;enel mi avvisa che sta per arrivare la bolletta di
+                  dicembre. Ma io ho pagato con argos sia dicembre sia gennaio ( bollette salate) . Ora devo pagare
+                  dicembre anche a enel?!?!</p><b>Luca Delaurenzi</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Luca Delaurenzi</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Paolo Bianchini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-18" aria-hidden="true">
+          <p class="pn-quote">Ho il vostro stesso problema, c&#x27;erano diverse cose che non mi tornavano, come lo
+            storno della fattura gas di gennaio, ieri l&#x27;arrivo della bolletta di Enel energia che... <label
+              class="pn-more" for="pn-css-comment-18" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-18" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-18" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Paolo Bianchini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ho il vostro stesso problema, c&#x27;erano diverse cose che non mi
+                  tornavano, come lo storno della fattura gas di gennaio, ieri l&#x27;arrivo della bolletta di Enel
+                  energia che non è mai stato mio fornitore. &#10;Adesso ho fatto una ricerca su internet scoprendo che
+                  Argos è in liquidazione. Quindi addio ad i nostri soldi che abbiamo pagato!</p><b>Paolo
+                  Bianchini</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Paolo Bianchini</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,7 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:67"><strong>6,7<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">La storicità e la capillarità degli sportelli sul territorio posizionano Enel come una garanzia
+      di solidità nei <strong>19 commenti sulla reputazione</strong>, specialmente per chi preferisce un produttore
+      reale ai semplici intermediari energetici.</p>
+    <div class="pn-points">
+      <p>Questa percezione di sicurezza si incrina tuttavia di fronte a <strong>passaggi contrattuali poco
+          trasparenti</strong>, con utenti che segnalano attivazioni non richieste o contratti bloccati in una sorta di
+        limbo. Per chi ha deciso di abbandonare l'operatore, la notorietà del nome e la sua presenza storica non bastano
+        a compensare <strong>carenze nella gestione e mancanza di chiarezza</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Marchio storico percepito come garanzia</strong></td>
+              <td class="is-minus"><strong>Esperienze di uscita poco chiare</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Negozi e contatti riconoscibili</strong></td>
+              <td class="is-minus"><strong>Accuse dure sulla gestione dei contratti</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Operatore visto come industrialmente solido</strong></td>
+              <td class="is-minus"><strong>Fiducia fragile nei passaggi amministrativi</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@luigistipa8879</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-19" aria-hidden="true">
+          <p class="pn-quote">Troppi gestori di energia che nascono come funghi , ne ho confrontati minimo 10 fornitori
+            e ho capito quello che mi fa il sempre il mio attuale fornitore Enel... <label class="pn-more"
+              for="pn-css-comment-19" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-19" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-19" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@luigistipa8879</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Troppi gestori di energia che nascono come funghi , ne ho confrontati
+                  minimo 10 fornitori e ho capito quello che mi fa il sempre il mio attuale fornitore Enel non cambio
+                  anche per pochi spiccioli perché alla fine il risultato è sempre lo stesso a differenza di Enel
+                  energia è una garanzia perché esistono da una vita, ci sono negozi dappertutto o telefonicamente posso
+                  chiedere ciò che voglio, troppi bla bla bla!,</p><b>@luigistipa8879</b><a class="pn-link"
+                  href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@luigistipa8879</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Wildambree</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-20" aria-hidden="true">
+          <p class="pn-quote">diciamo che aldilà di tutte le belle offerte e proposte da tante societè e fantasocietà di
+            venditori/commercianti, ci si dovrebbe affidare a chi ha almeno... <label class="pn-more"
+              for="pn-css-comment-20" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-20" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-20" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@Wildambree</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">diciamo che aldilà di tutte le belle offerte e proposte da tante
+                  societè e fantasocietà di venditori/commercianti, ci si dovrebbe affidare a chi ha almeno unità
+                  produttive reali (Enel Edison A2A ...) che probabilmente non hanno mai il miglior prezzo attuale, ma
+                  nel medio lungo periodo hanno il miglior prezzo medio, e quantomeno non si rischiano le truffe</p>
+                <b>@Wildambree</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0"
+                  rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@Wildambree</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Alfredo Rubino</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Scappa da enel,sono una banda con metodi estortivi..!!</p><b>Alfredo Rubino</b><a
+            class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@jackzugna5830</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-21" aria-hidden="true">
+          <p class="pn-quote">Un sistema realtime o settimanale/mensile per i costi è impossibile da attuare per i
+            distributori, solo l&#x27;elettricità ha una lettura automatica da remoto mentre gas... <label
+              class="pn-more" for="pn-css-comment-21" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-21" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-21" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@jackzugna5830</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Un sistema realtime o settimanale/mensile per i costi è impossibile da
+                  attuare per i distributori, solo l&#x27;elettricità ha una lettura automatica da remoto mentre gas e
+                  acqua si basa sulle tue letture o sull&#x27;impiegato che dovrebbe passare a farle ogni tot mesi,
+                  oltre a questo loro calcolano i consumi anche in funzione di un questionario iniziale su quanti
+                  abitano abitualmente nella casa e se il gas è usato solo per cucinare o anche per
+                  riscaldamento.&#10;&#10;Un altro risparmio lo si ha facendo disdetta del canone rai, 90€/anno non sono
+                  pochi.&#10;&#10;Nel mio caso specifico ho raggiunto un risparmio del 100% sul gas, enel qualche anno
+                  fa mi aveva fatto uno scambio di fornitura in modo illecito, il mio contratto è finito in una sorta di
+                  limbo per cui è attivo ma allo stesso tempo non lo è, l&#x27;ho dedotto quando ho provato a tornare
+                  col distributore precedente e non c&#x27;era modo di farlo, potevo solo dismettere il mio contatore e
+                  metterne uno nuovo, così ho tenuto quello che avevo, non pago alcuna bolletta (nemmeno mi arrivano) ed
+                  ho gas gratis.</p><b>@jackzugna5830</b><a class="pn-link"
+                  href="https://www.youtube.com/watch?v=WTAtG86oSn0" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@jackzugna5830</b><a class="pn-link" href="https://www.youtube.com/watch?v=WTAtG86oSn0"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Fabio Caimi</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Da Enel sono scappato</p><b>Fabio Caimi</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/permalink/25448431294791957/" rel="noopener">Vedi
+            post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE ENEL ENERGIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-enel-energia"} -->
+<h2 class="wp-block-heading" id="offerte-enel-energia">Le offerte disponibili di Enel Energia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di <strong>Enel Energia</strong> ci sono proposte solo luce, solo gas
+      e dual fuel. Le schede sotto permettono di confrontare <strong>Move Luce</strong>, <strong>Flex Box</strong>,
+      <strong>Flex Luce</strong>, <strong>Flex Gas</strong>, <strong>Fix Web</strong>, <strong>Fix Luce e Gas</strong> e
+      <strong>Move Gas</strong>.
+    </p>
+    <p class="pn-desc">Prima di scegliere conviene verificare <strong>prezzo materia prima</strong>, durata delle
+      condizioni, quota fissa e profilo di consumo. Le stime sono indicative e servono per confrontare le offerte su
+      basi di consumo omogenee.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Move, Flex e Fix: offerte luce e gas Enel</h3>
+
+  <!-- ENEL MOVE LUCE - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,2 / 5</b><span>93 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_enel_NRJ_09_F0_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_NRJ_09_F0_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> luce casa</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta luce domestica.</li>
+          <li style="margin-bottom: 5px;">Struttura semplice da confrontare su consumi annui.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>225 kWh/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~49 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Solo luce</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-luce/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL MOVE LUCE - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,2 / 5</b><span>93 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_enel_NRJ_09_F0_Text$
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~49 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">Solo luce</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_NRJ_09_F0_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> luce casa</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta luce casa.</li>
+          <li style="margin-bottom: 5px;">Confronto su prezzo materia prima.</li>
+          <li style="margin-bottom: 0;">Stima su 225 kWh/mese.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-luce/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENEL FLEX BOX - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,1 / 5</b><span>88 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_enel_NRJ_10_F0_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce:</b> $IT_enel_NRJ_10_F0_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> luce casa</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta luce per consumi domestici.</li>
+          <li style="margin-bottom: 5px;">Utile per confrontare prezzo energia e spesa mensile stimata.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>225 kWh/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~45 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Solo luce</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-box/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL FLEX BOX - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,1 / 5</b><span>88 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_enel_NRJ_10_F0_Text$
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~45 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">Solo luce</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce:</b> $IT_enel_NRJ_10_F0_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> luce casa</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta luce casa.</li>
+          <li style="margin-bottom: 5px;">Confronto su prezzo energia.</li>
+          <li style="margin-bottom: 0;">Stima su 225 kWh/mese.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-box/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENEL FLEX LUCE - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,3 / 5</b><span>96 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_enel_NRJ_06_F1_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_NRJ_06_F2_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> luce indicizzata</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta luce con logica indicizzata.</li>
+          <li style="margin-bottom: 5px;">Utile per confronto con Flex Box.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>225 kWh/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~50 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Solo luce</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-luce/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL FLEX LUCE - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,3 / 5</b><span>96 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_enel_NRJ_06_F1_Text$
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~50 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">Solo luce</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_NRJ_06_F2_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> luce indicizzata</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta luce indicizzata.</li>
+          <li style="margin-bottom: 5px;">Confronto con Flex Box.</li>
+          <li style="margin-bottom: 0;">Stima su 225 kWh/mese.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-luce/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENEL FLEX GAS - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,2 / 5</b><span>91 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_enel_GAS_03_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_GAS_03_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> gas indicizzato</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula gas variabile.</li>
+          <li style="margin-bottom: 5px;">Utile per confronto con proposte a prezzo fisso.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>130 Smc/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~102 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">130 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Solo gas</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-gas/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL FLEX GAS - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,2 / 5</b><span>91 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_enel_GAS_03_Text$</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~102 €</div>
+        <div style="font-size: 10px; color: #666;">130 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">Solo gas</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_GAS_03_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> gas indicizzato</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula gas variabile.</li>
+          <li style="margin-bottom: 5px;">Confronto con prezzo fisso.</li>
+          <li style="margin-bottom: 0;">Stima su 130 Smc/mese.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-gas/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENEL FIX WEB LUCE E GAS - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,3 / 5</b><span>97 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">Enel Fix Web Luce e Gas</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F0:</b> $IT_enel_NRJ_01_F0_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F23:</b> $IT_enel_NRJ_01_F23_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Prezzo gas:</b> $IT_enel_GAS_01_Prezzo$</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Dual fuel a prezzo fisso.</li>
+          <li style="margin-bottom: 5px;">Pensata per maggiore prevedibilità mensile.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>225 kWh + 130 Smc</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~116 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh + 130 Smc</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Dual fuel</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-web-luce-gas/"
+        target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL FIX WEB LUCE E GAS - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,3 / 5</b><span>97 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Enel Fix Web Luce e Gas
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~116 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh + 130 Smc</div>
+        <div style="font-size: 10px; color: #666;">Dual fuel</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Luce F0:</b> $IT_enel_NRJ_01_F0_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Luce F23:</b> $IT_enel_NRJ_01_F23_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Gas:</b> $IT_enel_GAS_01_Prezzo$</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Dual fuel a prezzo fisso.</li>
+          <li style="margin-bottom: 5px;">Confronto casa.</li>
+          <li style="margin-bottom: 0;">Stima su 225 kWh + 130 Smc.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-web-luce-gas/"
+      target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENEL FIX LUCE E GAS - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,3 / 5</b><span>95 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">Enel Fix Luce e Gas</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce:</b> $IT_enel_NRJ_02_F0_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Prezzo gas:</b> $IT_enel_GAS_06_Prezzo$</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Soluzione dual fuel con struttura stabile.</li>
+          <li style="margin-bottom: 5px;">Confronto semplice su costo annuale.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>225 kWh + 130 Smc</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~119 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh + 130 Smc</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Dual fuel</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL FIX LUCE E GAS - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,3 / 5</b><span>95 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Enel Fix Luce e Gas</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~119 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh + 130 Smc</div>
+        <div style="font-size: 10px; color: #666;">Dual fuel</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce:</b> $IT_enel_NRJ_02_F0_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Prezzo gas:</b> $IT_enel_GAS_06_Prezzo$</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Soluzione dual fuel.</li>
+          <li style="margin-bottom: 5px;">Confronto su prezzo fisso.</li>
+          <li style="margin-bottom: 0;">Stima su 225 kWh + 130 Smc.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENEL MOVE GAS - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div
+        style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">
+        &#11088; <b>4,1 / 5</b><span>89 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Enel Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_enel_GAS_02_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_GAS_02_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> gas casa</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Alternativa gas domestica.</li>
+          <li style="margin-bottom: 5px;">Prezzo materia prima dedicato.</li>
+          <li style="margin-bottom: 0;">Stima su <strong>130 Smc/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~96 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">130 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Solo gas</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- ENEL MOVE GAS - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">
+          &#11088; <b>4,1 / 5</b><span>89 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Enel Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_enel_GAS_02_Text$</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~96 €</div>
+        <div style="font-size: 10px; color: #666;">130 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">Solo gas</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima:</b> $IT_enel_GAS_02_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Tipo:</b> gas casa</p>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Offerta gas casa.</li>
+          <li style="margin-bottom: 5px;">Prezzo materia prima dedicato.</li>
+          <li style="margin-bottom: 0;">Stima su 130 Smc/mese.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/move-gas/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+  <span
+    style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime
+      mensili indicative calcolate su profili standard: 225 kWh/mese per le offerte luce, 130 Smc/mese per le offerte
+      gas e 225 kWh + 130 Smc per le offerte dual fuel. Il costo finale in bolletta include anche trasporto, oneri,
+      imposte, IVA e possibili variazioni degli indici.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened"
+  style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;"
+  type="default" picture-url="" first-cta-active-mode="call"
+  text-title="Chiama Papernest e attiva la migliore offerta luce per te per risparmiare in bolletta!"
+  compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Enel_legal_Text$"
+  info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803"
+  first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF"
+  first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary"
+  second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true"
+  second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed"
+  style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;"
+  type="default" picture-url=""
+  text-title="Chiama Papernest e attiva la migliore offerta luce per te per risparmiare in bolletta!"
+  compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Enel_legal_Text$"
+  info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom"
+  first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare"
+  second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer"
+  second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse"
+  active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

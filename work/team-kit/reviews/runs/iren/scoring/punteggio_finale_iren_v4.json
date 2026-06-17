@@ -1,0 +1,111 @@
+{
+  "provider": "Iren",
+  "generated_at": "2026-05-26",
+  "source_raw_csv": "data/raw/commenti social fornitori - IREN.csv",
+  "raw_rows": 30,
+  "included_comments": 30,
+  "excluded_comments": 0,
+  "excluded_reasons": {},
+  "recency_rule": "campo DATE relativo normalizzato: mesi <=6 => 1.00, 10 mesi => 0.80, 1 anno => 0.65, 2 anni => 0.50, 3 anni => 0.35",
+  "formula": "B=2.5, m=10, w_i=0.35+0.45*q_i+0.20*r_i",
+  "overall": 7.396,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 13,
+      "sum_w_i": 10.1275,
+      "mu_k": 0.1855,
+      "Bonus_k_raw": 2.9638,
+      "lambda_k": 0.5652,
+      "Bonus_k": 2.7621,
+      "Score_k": 7.7621,
+      "positivi": 9,
+      "neutri": 1,
+      "negativi": 3
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 4,
+      "sum_w_i": 3.3075,
+      "mu_k": -0.6241,
+      "Bonus_k_raw": 0.9396,
+      "lambda_k": 0.2857,
+      "Bonus_k": 2.0542,
+      "Score_k": 7.0542,
+      "positivi": 0,
+      "neutri": 0,
+      "negativi": 4
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 5,
+      "sum_w_i": 3.73,
+      "mu_k": -0.1609,
+      "Bonus_k_raw": 2.0977,
+      "lambda_k": 0.3333,
+      "Bonus_k": 2.3659,
+      "Score_k": 7.3659,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 3
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 3,
+      "sum_w_i": 2.0475,
+      "mu_k": -0.4302,
+      "Bonus_k_raw": 1.4245,
+      "lambda_k": 0.2308,
+      "Bonus_k": 2.2518,
+      "Score_k": 7.2518,
+      "positivi": 1,
+      "neutri": 0,
+      "negativi": 2
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 5,
+      "sum_w_i": 3.7475,
+      "mu_k": 0.1013,
+      "Bonus_k_raw": 2.7532,
+      "lambda_k": 0.3333,
+      "Bonus_k": 2.5844,
+      "Score_k": 7.5844,
+      "positivi": 3,
+      "neutri": 1,
+      "negativi": 1
+    }
+  ],
+  "primary_cluster_counts": {
+    "Tariffe e risparmio": 13,
+    "Assistenza e cambio tariffa": 4,
+    "App, bolletta e digitale": 5,
+    "Attivazione e cambio fornitore": 3,
+    "Reputazione e trasparenza": 5
+  },
+  "secondary_cluster_counts": {
+    "Tariffe e risparmio": 5,
+    "Assistenza e cambio tariffa": 5,
+    "App, bolletta e digitale": 3,
+    "Attivazione e cambio fornitore": 4,
+    "Reputazione e trasparenza": 5
+  },
+  "label_distribution": {
+    "positivo": 15,
+    "neutro": 2,
+    "negativo": 13
+  },
+  "target_scope_distribution": {
+    "diretto": 29,
+    "indiretto": 1
+  },
+  "cluster_confidence_distribution": {
+    "alta": 24,
+    "media": 6
+  }
+}

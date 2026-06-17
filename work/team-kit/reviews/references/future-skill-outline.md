@@ -19,9 +19,18 @@ papernest-review-page-builder/
 │   └── templates/
 │       ├── intro-recensioni.html
 │       └── body-recensioni.html
+├── data/
+│   ├── raw/
+│   └── clustered/
 ├── guardrails/
 │   └── review-page-guardrails.md
-└── references/
+├── instructions/
+│   ├── linee_guida_clustering_commenti_fornitori.md
+│   ├── linee_guida_sentiment_fornitori.md
+│   └── metodo_punteggio_commenti_operativo.md
+├── output/
+│   └── {fornitore}/
+├── references/
     ├── comments-input-format.md
     ├── content-data-guidelines.md
     ├── design-system.md
@@ -30,7 +39,12 @@ papernest-review-page-builder/
     ├── page-structure-spec.md
     ├── provider-assets.md
     ├── scoring-method.md
-    └── template-map.md
+│   └── template-map.md
+└── runs/
+    └── {fornitore}/
+        ├── clustering/
+        ├── sentiment/
+        └── scoring/
 ```
 
 ## SKILL.md Snello
@@ -48,23 +62,31 @@ Dettagli lunghi su design, dati, provider e template devono restare nei referenc
 ## Workflow
 
 1. Validare input e dati mancanti.
-2. Leggere `guardrails/review-page-guardrails.md`.
-3. Leggere `references/page-structure-spec.md`.
-4. Leggere `references/template-map.md`.
-5. Leggere `references/comments-input-format.md`.
-6. Leggere `references/scoring-method.md`.
-7. Leggere `references/offers-source-guidelines.md`.
-8. Leggere `references/design-system.md` solo se servono modifiche UI/CSS.
-9. Leggere `references/content-data-guidelines.md` per rating, fonti, cluster e competitor.
-10. Leggere `references/loghi_fornitori_wordpress.md` e `references/provider-assets.md` quando servono loghi.
-11. Copiare i template in output separati.
-12. Aggiornare contenuti, JSON, anchor, offerte e link.
-13. Verificare HTML, coerenza dati e mobile rendering.
+2. Se i commenti sono grezzi, clusterizzarli con `instructions/linee_guida_clustering_commenti_fornitori.md`.
+3. Salvare export clustering per audit e per H2 commenti pagina.
+4. Applicare sentiment con `instructions/linee_guida_sentiment_fornitori.md`.
+5. Calcolare score cluster e overall con `instructions/metodo_punteggio_commenti_operativo.md`.
+6. Leggere `guardrails/review-page-guardrails.md`.
+7. Leggere `references/page-structure-spec.md`.
+8. Leggere `references/template-map.md`.
+9. Leggere `references/comments-input-format.md`.
+10. Leggere `references/scoring-method.md`.
+11. Leggere `references/offers-source-guidelines.md`.
+12. Leggere `references/design-system.md` solo se servono modifiche UI/CSS.
+13. Leggere `references/content-data-guidelines.md` per rating, fonti, cluster e competitor.
+14. Leggere `references/loghi_fornitori_wordpress.md` e `references/provider-assets.md` quando servono loghi.
+15. Fermarsi se l'utente ha chiesto solo analisi commenti o scoring.
+16. Copiare i template in `output/{fornitore}/` solo dopo richiesta esplicita di generazione pagina e dopo aver ricevuto il numero commenti da dichiarare in pagina.
+17. Aggiornare contenuti, JSON, anchor, offerte e link usando export clustering e score cluster.
+18. Verificare HTML, coerenza dati e mobile rendering.
 
 ## Output Atteso
 
-- `output/intro.html`
-- `output/body.html`
+- `output/{fornitore}/intro-{fornitore}.html`
+- `output/{fornitore}/body-{fornitore}.html`
+- export clustering commenti
+- export sentiment commenti
+- report score cluster e overall
 - eventuale `reports/input-validation.md`
 - eventuale `reports/source-log.md`
 
@@ -72,4 +94,4 @@ Dettagli lunghi su design, dati, provider e template devono restare nei referenc
 
 - Confermare se in futuro la skill dovra' cercare online recensioni/fonti aggiornate o lavorare solo da file Markdown fornito.
 - Valutare se in futuro il recupero offerte da Papernest/sito ufficiale basta o se serve un file offerte strutturato opzionale.
-- Confermare se lo scoring provvisorio verra' sostituito da formula approvata dal team.
+- Allineare `references/scoring-method.md` alla formula approvata in `instructions/metodo_punteggio_commenti_operativo.md`, se non ancora aggiornato.

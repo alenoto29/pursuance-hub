@@ -1,0 +1,243 @@
+<!-- ============================================================
+   TEMPLATE cluster numero-verde — skill creazione_articoli_da_brief
+   Allineato alle pagine GOLD reali (Eni Plenitude, A2A, Toscana Energia — rev. giu 2026, conferma Diego).
+
+   REGOLE DI FORMATO NON NEGOZIABILI:
+   1. NIENTE <h1> nell'HTML. L'H1 va nel campo TITOLO WP — consegnalo come nota a parte.
+   2. NIENTE wrapper Gutenberg <!-- wp:* -->. Tutto HTML grezzo (blocco "Custom HTML").
+   3. NIENTE container fe-pillar-container. Sequenza piatta di <h2>/<p>/tabelle/componenti.
+   4. Struttura Q&A: gli H2/H3 sono DOMANDE, risposte in prosa con link interni.
+   5. Tabelle = pattern `table-container` con header <th> bg #6C75F4 bianco, celle border 1px #ddd.
+   6. Heatmap = TRAFFIC-LIGHT (verde Ottimale / rosso Moderata / giallo Dubbia / grigio Chiuso),
+      desktop con border-spacing + header #5A52FF, mobile radio-tabs. Prefisso classi = nome fornitore
+      (es. geko-, eni-, a2a-). Settimana intera Lun-Dom. È stima qualitativa, mai dato misurato.
+   7. Box informativi/avvisi = <ppn-help info-text='...HTML escapato...' color-background="main" color-text="font-c-global" disable-padding="">.
+   8. App + PEC + email + sedi → righe nella TABELLA "altri contatti", NON card ppn-deals-list.
+   9. Chiusura: correlati ppn-deal (3 pagine sorelle) → token 1vs1 fornitori → $IT_AI_disclaimer$.
+   10. Token: $IT_NRJ0_no_foto_menu_mobile$ a inizio corpo; $IT_NRJ0_simulatore_bolletta_fullwidth$ a metà;
+      coppia CTA dopo l'intro e prima della chiusura; vedi ../references/ppn-components.md per la lista token.
+   USO: sostituisci {{SLOT}} e il prefisso {{f}} (= nome fornitore in minuscolo), cancella i blocchi non usati.
+   NON leggere DESIGN_SYSTEM_SPEC.md. Stile/tono dalle gold in ../URL esempio/ e nel file di riferimento.
+   ============================================================ -->
+
+
+<!-- ═══════════ BLOCCO 1 — codice_intro.html (Custom HTML) ═══════════ -->
+<!-- NB: nessun <h1>. L'H1 (= {{H1}}) va nel campo titolo WP. -->
+<ppn-intro>Il <strong>numero verde {{N_VERDE}} (da rete fissa)</strong> e lo <strong>{{N_MOBILE}} (da cellulare o dall'estero)</strong> sono i contatti principali per ricevere assistenza dal servizio clienti di <strong>{{FORNITORE}}</strong>. Gli operatori sono disponibili <strong>{{ORARI}}</strong>. Per guasti o emergenze sulla rete sarà invece necessario contattare il distributore di zona. Per offerte e recensioni puoi consultare la <a href="{{URL_MADRE}}">pagina dedicata a {{FORNITORE}}</a>.</ppn-intro>
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_{{f}}_legal_Text$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_{{f}}_legal_Text$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+
+<!-- ═══════════ BLOCCO 2 — codice_testo.html (Custom HTML) ═══════════ -->
+$IT_NRJ0_no_foto_menu_mobile$
+
+<!-- ───── Numeri principali (tabella #6C75F4) ───── -->
+<h2>{{H2: "I numeri di FORNITORE per l'assistenza clienti"}}</h2>
+<p>{{intro breve ai recapiti telefonici}}</p>
+
+<div class="table-container" style="overflow-x: auto; margin: 20px 0;">
+  <div class="table-container_wrapper">
+    <table style="width: 100%; border-collapse: collapse;">
+      <tbody>
+        <tr>
+          <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Canale</th>
+          <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Dettaglio</th>
+        </tr>
+        <!-- {{una riga per recapito REALE; usa <br><small><i>(nota)</i></small> per costo/orari}} -->
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd;">Numero verde (da rete fissa)</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">{{N_VERDE}}<br><small><i>(gratuito da telefono fisso)</i></small></td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd;">Numero da cellulare</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">{{N_MOBILE}}<br><small><i>(il costo dipende dal tuo piano tariffario)</i></small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p style="font-size: 13px; color: #666; font-style: italic; margin-top: 15px; margin-bottom: 20px; padding: 0 10px;">
+    <strong>💡 Nota bene:</strong> {{tip codice cliente / bolletta a portata di mano per velocizzare la coda}}
+</p>
+
+<!-- ───── H3 sotto-domande opzionali (voltura, autolettura, rateizzazione...) dai PAA del brief ───── -->
+<h3>{{H3 domanda PAA}}</h3>
+<p>{{risposta con numero esatto + link interno}}</p>
+
+<!-- ───── Come parlare con un operatore ───── -->
+<h2>{{H2: "Come parlare subito con un operatore FORNITORE"}}</h2>
+<p>{{tip menu vocale/IVR + fascia migliore + alternativa online}}</p>
+
+<!-- ───── Heatmap "quando conviene chiamare" (TRAFFIC-LIGHT, prefisso {{f}}) ───── -->
+<h2>{{H2: "Quando conviene chiamare il numero verde FORNITORE"}}</h2>
+<p>{{stima qualitativa, NON dato misurato. Tempi d'attesa solo se reali/verificati.}}</p>
+
+<div class="wrapper-tabella-{{f}}" style="clear: both; margin: 20px 0; padding: 20px; background-color: #FCFCFC; border: 1px solid #eee; border-radius: 12px; display: block; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+  <div class="{{f}}-desktop-table" style="overflow-x: auto;">
+    <table border="0" style="width: 100%; border-collapse: separate; border-spacing: 8px; text-align: center; margin-bottom: 0;">
+      <thead>
+        <tr style="font-size: 17px; color:#ffffff; background-color: #5A52FF;">
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px; font-weight: 800; text-transform: uppercase;">Fascia</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Lun</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Mar</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Mer</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Gio</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Ven</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Sab</th>
+          <th style="padding: 14px; color:#ffffff; border-radius: 5px;">Dom</th>
+        </tr>
+      </thead>
+      <tbody style="font-size: 14px; font-weight: 600; color: #444;">
+        <!-- {{una riga per fascia ~2h sugli orari reali. Stato celle: bg #CCFFCC=Ottimale, #FFCCCC=Moderata, #FFFFCC=Dubbia, #C5C2C5+color #888=Chiuso. Prima cella fascia: bg #fff color #5A52FF.}} -->
+        <tr>
+          <td style="padding: 12px; background: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); color: #5A52FF;">{{fascia}}</td>
+          <td style="background-color: #FFCCCC; padding: 12px; border-radius: 5px;">Moderata</td>
+          <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Ottimale</td>
+          <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Ottimale</td>
+          <td style="background-color: #CCFFCC; padding: 12px; border-radius: 5px;">Ottimale</td>
+          <td style="background-color: #FFFFCC; padding: 12px; border-radius: 5px;">Dubbia</td>
+          <td style="background-color: #C5C2C5; padding: 12px; border-radius: 5px; color: #888;">Chiuso</td>
+          <td style="background-color: #C5C2C5; padding: 12px; border-radius: 5px; color: #888;">Chiuso</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="{{f}}-mobile-card">
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-0" type="radio" checked name="{{f}}-tabs" />
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-1" type="radio" name="{{f}}-tabs" />
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-2" type="radio" name="{{f}}-tabs" />
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-3" type="radio" name="{{f}}-tabs" />
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-4" type="radio" name="{{f}}-tabs" />
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-5" type="radio" name="{{f}}-tabs" />
+    <input class="{{f}}-tabs-inputs" id="{{f}}-tab-6" type="radio" name="{{f}}-tabs" />
+    <div class="{{f}}-day-tabs">
+      <label class="{{f}}-day-tab" for="{{f}}-tab-0">Lun.</label>
+      <label class="{{f}}-day-tab" for="{{f}}-tab-1">Mar.</label>
+      <label class="{{f}}-day-tab" for="{{f}}-tab-2">Mer.</label>
+      <label class="{{f}}-day-tab" for="{{f}}-tab-3">Gio.</label>
+      <label class="{{f}}-day-tab" for="{{f}}-tab-4">Ven.</label>
+      <label class="{{f}}-day-tab" for="{{f}}-tab-5">Sab.</label>
+      <label class="{{f}}-day-tab" for="{{f}}-tab-6">Dom.</label>
+    </div>
+    <!-- {{un panel per giorno coerente con desktop. Righe: <div class="{{f}}-slot-row lvl-good|bad|mid|na"><span class="{{f}}-slot-time">{{fascia}}</span><span class="{{f}}-slot-label">Ottimale|Moderata|Dubbia|Chiuso</span></div>. Comprimi le fasce chiuse in una riga.}} -->
+    <div class="{{f}}-day-panel {{f}}-panel-0"><div class="{{f}}-slot-row lvl-bad"><span class="{{f}}-slot-time">{{fascia}}</span><span class="{{f}}-slot-label">Moderata</span></div></div>
+    <div class="{{f}}-day-panel {{f}}-panel-1"></div>
+    <div class="{{f}}-day-panel {{f}}-panel-2"></div>
+    <div class="{{f}}-day-panel {{f}}-panel-3"></div>
+    <div class="{{f}}-day-panel {{f}}-panel-4"></div>
+    <div class="{{f}}-day-panel {{f}}-panel-5"><div class="{{f}}-slot-row lvl-na"><span class="{{f}}-slot-time">Tutto il giorno</span><span class="{{f}}-slot-label">Chiuso</span></div></div>
+    <div class="{{f}}-day-panel {{f}}-panel-6"><div class="{{f}}-slot-row lvl-na"><span class="{{f}}-slot-time">Tutto il giorno</span><span class="{{f}}-slot-label">Chiuso</span></div></div>
+    <div class="{{f}}-mobile-legend">
+      <span class="{{f}}-m-chip lvl-good">Ottimale</span>
+      <span class="{{f}}-m-chip lvl-bad">Moderata</span>
+      <span class="{{f}}-m-chip lvl-mid">Dubbia</span>
+      <span class="{{f}}-m-chip lvl-na">Chiuso</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.{{f}}-mobile-card { display: none; }
+@media (max-width: 767px) {
+  .{{f}}-desktop-table { display: none; }
+  .{{f}}-mobile-card { display: block; }
+}
+.{{f}}-tabs-inputs { display: none; }
+.{{f}}-day-tabs { display: flex; justify-content: space-between; background: #eee; padding: 5px; border-radius: 8px; margin-bottom: 15px; }
+.{{f}}-day-tab { flex: 1; text-align: center; padding: 8px 0; font-size: 12px; font-weight: bold; cursor: pointer; border-radius: 6px; color: #555; }
+#{{f}}-tab-0:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-0"],
+#{{f}}-tab-1:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-1"],
+#{{f}}-tab-2:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-2"],
+#{{f}}-tab-3:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-3"],
+#{{f}}-tab-4:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-4"],
+#{{f}}-tab-5:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-5"],
+#{{f}}-tab-6:checked ~ .{{f}}-day-tabs label[for="{{f}}-tab-6"] { background: #5A52FF; color: white; }
+.{{f}}-day-panel { display: none; padding: 10px 0; }
+#{{f}}-tab-0:checked ~ .{{f}}-panel-0,
+#{{f}}-tab-1:checked ~ .{{f}}-panel-1,
+#{{f}}-tab-2:checked ~ .{{f}}-panel-2,
+#{{f}}-tab-3:checked ~ .{{f}}-panel-3,
+#{{f}}-tab-4:checked ~ .{{f}}-panel-4,
+#{{f}}-tab-5:checked ~ .{{f}}-panel-5,
+#{{f}}-tab-6:checked ~ .{{f}}-panel-6 { display: block; }
+.{{f}}-slot-row { display: flex; justify-content: space-between; padding: 12px; margin-bottom: 8px; border-radius: 6px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.{{f}}-slot-time { color: #333; }
+.lvl-good { background-color: #CCFFCC; color: #006600; }
+.lvl-bad  { background-color: #FFCCCC; color: #660000; }
+.lvl-mid  { background-color: #FFFFCC; color: #666600; }
+.lvl-na   { background-color: #C5C2C5; color: #555; }
+.{{f}}-mobile-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
+.{{f}}-m-chip { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+</style>
+
+<!-- ───── Guasti / emergenze (TOV intermediario) ───── -->
+<h2>{{H2: "Esiste un numero verde FORNITORE per guasti e disservizi?"}}</h2>
+<p>{{SEMPRE: guasti/emergenze al DISTRIBUTORE locale, numero sulla prima pagina della bolletta. Link a /distributori/ e al distributore pertinente (es. E-Distribuzione).}}</p>
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+<!-- ───── Truffe telefoniche (ppn-help) ───── -->
+<h2>{{H2: "Come difendersi dalle truffe telefoniche a nome di FORNITORE"}}</h2>
+<p>{{come riconoscere un finto operatore}}</p>
+<ppn-help
+    info-text='{{avviso anti-truffa con HTML ESCAPATO: &lt;strong&gt;...&lt;/strong&gt;. Riaggancia e richiama il numero ufficiale; segnala via PEC; diritto di ripensamento 14 gg.}}'
+    color-background="main"
+    color-text="font-c-global"
+    disable-padding=""
+>
+</ppn-help>
+
+<!-- ───── Altri contatti: PEC, email, area clienti, app, sedi (tabella #6C75F4) ───── -->
+<h2>{{H2: "Gli altri contatti: PEC, email, area clienti e app"}}</h2>
+<p>{{intro ai canali scritti/digitali}}</p>
+
+<div class="table-container" style="overflow-x: auto; margin: 20px 0;">
+  <div class="table-container_wrapper">
+    <table style="width: 100%; border-collapse: collapse;">
+      <tbody>
+        <tr>
+          <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Canale</th>
+          <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;">Riferimento</th>
+        </tr>
+        <!-- {{righe REALI dal brief: Email, PEC, Fax, Area clienti (link), App Android/iOS (link "Scarica su ..."), Indirizzo postale, Sede legale. L'app va QUI come riga, NON come card.}} -->
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd;"><strong>{{canale}}</strong></td>
+          <td style="padding: 10px; border: 1px solid #ddd;">{{valore o <a ...>}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<p>{{paragrafo su cosa si fa da area clienti/app in autonomia + link interni a contatore/autolettura}}</p>
+
+<!-- ───── CTA (coppia) ───── -->
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_{{f}}_legal_Text$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_{{f}}_legal_Text$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<!-- ───── Correlati (3 pagine sorelle) → POI il token 1vs1 ───── -->
+<h2 id="articoli-correlati" style="margin-top: 30px; margin-bottom: 15px;">{{H2: "I numeri verde di altri fornitori"}}</h2>
+<style>
+  @media (max-width: 768px) {
+    .custom-container { flex-direction: column !important; align-items: center; }
+    .custom-card-wrapper { width: 100% !important; flex: 1 0 auto !important; }
+  }
+</style>
+<div style="width: 100%; overflow: hidden; position: relative; padding: 20px 0;">
+  <div class="custom-container" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; padding: 12px 20px 20px 20px; box-sizing: border-box; justify-content: center;">
+    <!-- {{3 ppn-deal verso pagine sorelle numero-verde. img-src="" se non hai il logo cloudfront reale (Diego lo aggiunge). Anchor in cta-left-text.}} -->
+    <div class="custom-card-wrapper" style="flex: 1 0 240px; max-width: 300px; display: flex; flex-direction: column;">
+      <ppn-deal rate="0" price="" img-src="" title-main="" subtitle="" cta-left-color="secondary-reverse" cta-left-text="{{Fornitore}} numero verde" cta-left-href="{{permalink_sorella}}" cta-right-color="secondary-reverse" cta-right-text="Scopri di più" style="width: 100%; height: 100%; flex-grow: 1;"></ppn-deal>
+    </div>
+  </div>
+</div>
+
+<!-- {{CTA 1vs1: usa $IT_NRJ0_CTA_1vs1_fornitori_<Fornitore>$ se il fornitore è tra quelli censiti (vedi ppn-components.md), ALTRIMENTI la generica $IT_NRJO_CTA_Fullwidth_1vs1_fornitori$}} -->
+$IT_NRJO_CTA_Fullwidth_1vs1_fornitori$
+
+$IT_AI_disclaimer$

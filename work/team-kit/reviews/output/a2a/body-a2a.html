@@ -1,0 +1,1448 @@
+<!-- ============================================================
+     A2A BODY — Cluster sections (5 category sections x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 0
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 0
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,0 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:70"><strong>7,0<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Le tariffe restano il tema più sensibile: nei <strong>30 commenti</strong> dedicati al prezzo A2A viene giudicata in modo netto, tra offerte e abbonamenti considerati validi e critiche su kWh, costi di commercializzazione e prime bollette dopo il passaggio.</p>
+    <div class="pn-points"><p>La convenienza sembra dipendere molto dal contratto scelto. I giudizi positivi parlano di tariffe usate senza problemi e condizioni interessanti in casi specifici, mentre le critiche insistono su <strong>spese fisse alte</strong>, prezzo al kWh e offerte da ricontrollare quando termina la promozione.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Tariffe o abbonamenti giudicati convenienti in casi specifici</strong></td><td class="is-minus"><strong>Costo al kWh percepito alto in più commenti</strong></td></tr>
+            <tr><td class="is-plus"><strong>Prezzo bloccato utile per chi cerca stabilità temporanea</strong></td><td class="is-minus"><strong>Costi di commercializzazione e spese fisse da verificare</strong></td></tr>
+            <tr><td class="is-plus"><strong>Confronto possibile su Portale Offerte e schede aggiornate</strong></td><td class="is-minus"><strong>Fine promozioni o rimozione offerte viste come rischio</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@badguy601</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ma A2A prezzo bloccato per un anno, e poi? Aumentano tutto?</p><b>@badguy601</b><a class="pn-link" href="https://youtube.com/watch?v=0N2V2e6e9iE" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@LucaPacchiarotti</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">A2A ha prezzi al kwh troppo alti per diventare competitiva. Appena scende sotto i 0.45€/kwh allora sì che sfonda il mercato. Altrimenti meglio Electrip.</p><b>@LucaPacchiarotti</b><a class="pn-link" href="https://www.youtube.com/watch?v=oLlu-MlJEWc" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@daxbaldazzi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Ho anche a2a a casa e il 5/8 ho fatto l&#x27;abbonamento da 200kwh a 85 euro, tutto ok già utilizzata sulle fast senza problemi, x gli alti non so anche se dalla mail... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@daxbaldazzi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ho anche a2a a casa e il 5/8 ho fatto l&#x27;abbonamento da 200kwh a 85 euro, tutto ok già utilizzata sulle fast senza problemi,  x gli alti non so anche se dalla mail non è proprio chiara questa clausola.</p><b>@daxbaldazzi</b><a class="pn-link" href="https://www.youtube.com/watch?v=n8hoqz9MFLM&amp;lc=Ugx1Du6flpeaE-Ld5g14AaABAg" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@daxbaldazzi</b><a class="pn-link" href="https://www.youtube.com/watch?v=n8hoqz9MFLM&amp;lc=Ugx1Du6flpeaE-Ld5g14AaABAg" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>StipsiKing</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">I costi di commercializzazione di A2A sono altissimi!</p><b>StipsiKing</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1s0ggqb/comment/oc4w6xy/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Lino Femia</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ottima tariffa! Iren e A2A sono le Top .</p><b>Lino Femia</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/7139933026068396/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Sull’assistenza, i <strong>22 commenti</strong> alternano esperienze risolte bene e situazioni più delicate. Pesano in positivo la bolletta corretta con una telefonata e i clienti che raccontano anni senza problemi; pesano in negativo i casi in cui contratto e tariffa applicata non risultano chiari.</p>
+    <div class="pn-points"><p>Il punto decisivo è la capacità di chiudere la pratica. Quando A2A rettifica una fattura o dà una risposta utile, il giudizio migliora; quando il cliente deve ricostruire da solo passaggi contrattuali o importi anomali, la fiducia cala anche se il contatto con il supporto c’è stato.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Storno di una bolletta anomala gestito al telefono</strong></td><td class="is-minus"><strong>Cambio di contratto percepito come non comunicato</strong></td></tr>
+            <tr><td class="is-plus"><strong>Assistenza descritta come veloce da clienti soddisfatti</strong></td><td class="is-minus"><strong>Chiarezza tariffaria decisiva nei reclami</strong></td></tr>
+            <tr><td class="is-plus"><strong>Esperienze lunghe senza problemi su luce e gas</strong></td><td class="is-minus"><strong>Bollette anomale da far rettificare con prove alla mano</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Antonio</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Sono incompetenti: mi hanno cambiato un contratto in fascia tutelata con uno a mercato libero senza dirmelo.</p><b>Antonio</b>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>turry91</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io ho avuto A2A per anni sia luce che gas e mi son trovato molto bene, offerte concorrenziali, assistenza clienti ottima e veloce.</p><b>turry91</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1738cu4/comment/k43t4fz/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>@lavaapochi</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Un plauso all&#x27;efficenza di A2A, stornata la bolletta stratosferica ed emessa quella dell&#x27;importo corretto in una telefonata.</p><b>@lavaapochi</b><a class="pn-link" href="https://x.com/lavaapochi/status/565071791065161728?s=20" rel="noopener">Vedi post</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Salve e grazie per l&#x27;adesione vorrei esporre e condividere una Pessima e oserei dire orrenda! esperienza con a2a, in meno di 6 mesi 1000€. Euro meno euro più tra luce... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Salve e grazie per l&#x27;adesione vorrei esporre e condividere una Pessima e oserei dire orrenda! esperienza con a2a, in meno di 6 mesi 1000€. Euro meno euro più tra luce e gas, la penultima solo di gas 450€ ricevuta a aprile 2024 ora salta fuori un&#x27;insoluto di 260€. di eletrrica dilazionata di 100,06€ all&#x27;interno dell&#x27;ultima bolletta del nuovo fornitore (totale netto solo col nuovo fornitore con tasse e canone rai 37€...mi spiego?..) ho sempre pagato regolarmente, ora che fare? vista l&#x27;incompetenza di A2A conviene pagare la bolletta del mio nuovo fornitore con i 100,06 di morositá Cmor di a2a (tot. 156€) in modo da scalarli nelle 260? o pagare la bolletta di a2a separatamente e richiedere al nuovo fornitore di rimodulare la bolletta col solo totale relativo senza la morosità? in ogni caso personalmente stateci lontano come la peste!!!!, un esempio di pressappochismo, la prima bolletta non e stata una bolletta....ma un sollecito di pagamento! ancor prima che mi arrivasse la prima bolletta...🤦‍♂️&#10;mai più quindi! e occhio👁</p><b>Anonymous participant</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/8876880165706998/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Anonymous participant</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/8876880165706998/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,3 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:73"><strong>7,3<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">App, bolletta e digitale emergono in <strong>20 commenti</strong> come area pratica, più che come vero punto di forza. Gli utenti guardano soprattutto alla facilità con cui si capiscono costi, consumi e funzioni disponibili, con critiche dirette sull’app e sui percorsi non sempre immediati.</p>
+    <div class="pn-points"><p>La parte digitale viene letta come strumento di controllo. Se documenti e consumi sono chiari, aiuta a seguire la fornitura; quando invece un’app chiede passaggi poco intuitivi o non chiarisce subito il prezzo, l’esperienza online diventa un motivo di irritazione.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Bolletta utile quando mostra consumi e importi con chiarezza</strong></td><td class="is-minus"><strong>Applicazione giudicata da migliorare</strong></td></tr>
+            <tr><td class="is-plus"><strong>Area digitale centrale per controllare contratto e pagamenti</strong></td><td class="is-minus"><strong>Percorsi digitali percepiti come poco immediati</strong></td></tr>
+            <tr><td class="is-plus"><strong>Dati di consumo utili per confrontare l’offerta reale</strong></td><td class="is-minus"><strong>Prezzo e voci di costo non sempre facili da leggere</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@mihishow</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Ciao. Mi sono scaricato a2a e mi chiede subito di fare un contratto come benvenuto. Dopodiché per completare l&#x27;opera mi chiede la carta di credito. Ma è possibile... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@mihishow</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ciao. Mi sono scaricato a2a e mi chiede subito di fare un contratto come benvenuto. Dopodiché per completare l&#x27;opera mi chiede la carta di credito. Ma è possibile che io non riesca a vedere la mappa senza aver completato tutti i dati? Vorrei anche vedere il prodotto prima di acquistarlo😅</p><b>@mihishow</b><a class="pn-link" href="https://www.youtube.com/watch?v=iIWkBAQczWc&amp;lc=UgztPflo5zbkk08Zwdd4AaABAg" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@mihishow</b><a class="pn-link" href="https://www.youtube.com/watch?v=iIWkBAQczWc&amp;lc=UgztPflo5zbkk08Zwdd4AaABAg" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Roberto-yh5sv</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">A2A deve migliorare MOLTO l’applicazione!!! Funziona malino!</p><b>@Roberto-yh5sv</b><a class="pn-link" href="https://www.youtube.com/watch?v=iIWkBAQczWc&amp;lc=UgxbKnLkETxZAabHvpV4AaABAg" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ciao! allora adesso si vede una bolletta + bassa perchè da quest&#x27;anno hanno il fotovoltaico senza accumulo. di solito 4500kWh annui per circa 1500€ annui.</p><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1o7hgbr/bolletta_a2a/njofcvv/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@silviobressani4825</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Tutto bellissimo, comodo e tecnologico, ma se il prezzo al kWh è folle non si và mai cosi lontano ( PS da un sondaggio di piu di 1500 persone piu del 60% hanno... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@silviobressani4825</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Tutto bellissimo, comodo e tecnologico, ma se il prezzo al kWh è folle non si và mai cosi lontano ( PS da un sondaggio di piu di 1500 persone piu del 60% hanno detto che il prezzo al kWh è troppo alto)</p><b>@silviobressani4825</b><a class="pn-link" href="https://www.youtube.com/watch?v=oLlu-MlJEWc" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@silviobressani4825</b><a class="pn-link" href="https://www.youtube.com/watch?v=oLlu-MlJEWc" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Per attivazione e cambio del fornitore, i <strong>20 commenti</strong> parlano di subentro, prima fattura e costi fissi dopo il passaggio. Il segnale migliore arriva da chi è riuscito ad attivare l’offerta e ridurre la commercializzazione, mentre le cautele riguardano decorrenza e importi iniziali.</p>
+    <div class="pn-points"><p>Il cambio verso A2A viene percepito bene quando il passaggio porta un vantaggio economico chiaro. Diventa invece più fragile se la prima bolletta è più alta del previsto o se le spese fisse fanno sembrare meno conveniente l’offerta scelta.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Attivazione business completata con codice amico</strong></td><td class="is-minus"><strong>Prima bolletta dopo subentro percepita come alta</strong></td></tr>
+            <tr><td class="is-plus"><strong>Riduzione dei costi di commercializzazione in un caso concreto</strong></td><td class="is-minus"><strong>Costi fissi da valutare prima della firma</strong></td></tr>
+            <tr><td class="is-plus"><strong>Passaggio monitorabile dalla prima fattura utile</strong></td><td class="is-minus"><strong>Importi mensili superiori alle attese dopo l’attivazione</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Anche io passato a a2a business lunedì e ho incollato un codice amico che mi ha ridotto il costo di commercializzazione , l&#x27;ho cercato tramite google primo... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Anche io passato a a2a business lunedì e ho incollato un codice amico che mi ha ridotto il costo di commercializzazione , l&#x27;ho cercato tramite google primo risultato un utente su un altro forum e funzionava.</p><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rlz0lk/a2a_offerta_gas_business_sconto_costo/o8z27k7/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rlz0lk/a2a_offerta_gas_business_sconto_costo/o8z27k7/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>Fabrizio</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Prima bolletta del gas dopo il subentro: 156 euro, peraltro con il riscaldamento spento.</p><b>Fabrizio</b>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Ad inizio novembre ho attivato l’utenza A2A per l’elettricità. Adesso, considerato che vivo in un monolocale e sono da solo, è possibile che debba pagare 80€ al... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ad inizio novembre ho attivato l’utenza A2A per l’elettricità. Adesso, considerato che vivo in un monolocale e sono da solo, è possibile che debba pagare 80€ al mese? Mi sembra molto di più di quanto pagavo in case più grandi con altre persone che magari erano sempre a casa e quindi consumavano di più…</p><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1pwydih/quanto_spendete_di_luce_al_mese/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1pwydih/quanto_spendete_di_luce_al_mese/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Complete-Fee-4995</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">20€/mese di spese fisse è allucinante. Probabile se cami fornitore puoi risparmiare 10€/mese</p><b>Complete-Fee-4995</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1s0ggqb/comment/ocmhbi1/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,2 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:72"><strong>7,2<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">La reputazione di A2A raccoglie <strong>20 commenti</strong> dal tono diviso. Il marchio viene riconosciuto come grande operatore e in alcuni casi affidabile, ma le critiche su chiamate indesiderate, contratti contestati e trasparenza pesano molto sulla fiducia.</p>
+    <div class="pn-points"><p>La solidità del nome non basta da sola. Nei commenti favorevoli A2A appare strutturata e capace di mantenere una fornitura ordinata; nei giudizi negativi, parole come opaca o non seria nascono da esperienze concrete su comunicazioni, fatture e condizioni contrattuali.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Marchio grande e riconoscibile</strong></td><td class="is-minus"><strong>Accuse di opacità e scarsa chiarezza</strong></td></tr>
+            <tr><td class="is-plus"><strong>Esperienze senza problemi per alcuni clienti</strong></td><td class="is-minus"><strong>Chiamate indesiderate dopo la disdetta</strong></td></tr>
+            <tr><td class="is-plus"><strong>Fatture considerate coerenti in casi favorevoli</strong></td><td class="is-minus"><strong>Contratti o bollette contestati da alcuni utenti</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Ok_Gold_2107</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">A2A mi ha venduto il numero di telefono a marketing selvaggio. Incredibile ho disdetto a2a e pochi giorni dopo ricevo 3 chiamate al giorno da spam. Maledetto a me... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Ok_Gold_2107</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">A2A mi ha venduto il numero di telefono a marketing selvaggio. Incredibile ho disdetto a2a e pochi giorni dopo ricevo 3 chiamate al giorno da spam. Maledetto a me quando gli ho dato il numero. Come so che sono loro? Semplicemente ero sereno da anni perché evitavo appositamente di dare il numero a qualunque azienda. Però visto che pensavo che una grande azienda seria non lo facesse gli avevo dato il mio numero. E il bello è che hanno la faccia tosta di dire che non sono stati loro.</p><b>Ok_Gold_2107</b><a class="pn-link" href="https://www.reddit.com/r/sfoghi/comments/1oxvj50/a2a_mi_ha_v" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Ok_Gold_2107</b><a class="pn-link" href="https://www.reddit.com/r/sfoghi/comments/1oxvj50/a2a_mi_ha_v" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>urania1894</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Assolutamente Octopus, A2A è stata molto opaca e disonesta con me.</p><b>urania1894</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1sznzwt/comment/oj8ojay/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>[deleted]</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Se guardi su wiki vedi che è un gigante, non una aziendina. Avuta per un anno senza nessun problema, poi passato a octopus e engie.</p><b>[deleted]</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1738cu4/comment/k44swfp/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@MrMarlon7130</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Questa società mandano bollette da pagare senza aver stipulato regolare contratto non sono seri per niente</p><b>@MrMarlon7130</b><a class="pn-link" href="https://www.youtube.com/watch?v=eOd7DQuObKY" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Concetto Giuseppe Scolari</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Troppo facile parlare così a vanvera. A2A nel libero è stata l’unica a mandarmi una fattura che sembrava del mercato tutelato per certi versi. Se lei non ci... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Concetto Giuseppe Scolari</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Troppo facile parlare così a vanvera. A2A nel libero è stata l’unica a mandarmi una fattura che sembrava del mercato tutelato per certi versi. Se lei non ci dice che contratto ha scelto, quanto ha consumato, se c’erano depositi, se c’erano canoni rai arretrati, potenza contatore disponibile, se c’era la qualunque fattispecie possibile dí opzioni e tariffa che ha scelto nel suo contratto, potrebbe anche essere tutta una grande stronxata, senza offesa per nessuno. Al posto degli admin avrei chiesto di modificare il post facendo vedere le fatture con dettaglio prima di consentire una discriminazione di A2A così alla leggera</p><b>Concetto Giuseppe Scolari</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/8876880165706998/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Concetto Giuseppe Scolari</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/8876880165706998/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE A2A ENERGIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-a2a-energia"} -->
+<h2 class="wp-block-heading" id="offerte-a2a-energia">Le offerte disponibili di A2A Energia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di <strong>A2A Energia</strong> trovi formule pensate per esigenze diverse: <strong>A2A Start Gas</strong> e <strong>A2A Start Luce</strong> puntano sulla stabilità del prezzo, <strong>A2A Smart Casa</strong> segue l'andamento del mercato, mentre <strong>A2A Click</strong> propone una gestione digitale con condizioni essenziali.</p>
+    <p class="pn-desc">Prima di scegliere conviene verificare <strong>prezzo della materia prima</strong>, <strong>quota fissa</strong>, durata delle condizioni e canale di sottoscrizione. Le stime riportate nelle card sono indicative e vanno confrontate con i propri consumi reali.</p>
+  </article>
+
+  <h3 class="pn-offers-title">A2A Start Gas, Start Luce, Smart Casa e Click</h3>
+
+  <!-- A2A START GAS - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">⭐ <b>4,1 / 5</b><span>94 voti</span></div>
+      <div style="font-size: 13px; color: #555;">A2A Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_a2a_GAS_10_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima gas:</b> $IT_a2a_GAS_10_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Canale:</b> sottoscrizione digitale</p>
+      <p style="margin: 0 0 8px;"><b>Durata e condizioni:</b> verifica scheda aggiornata</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Soluzione solo gas con gestione online.</li><li style="margin-bottom: 5px;">Adatta a chi cerca stabilità nel perimetro A2A.</li><li style="margin-bottom: 0;">Stima basata su <strong>130 Smc/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~72 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">130 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Solo gas</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/start-gas/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- A2A START GAS - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">⭐ <b>4,1 / 5</b><span>94 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">A2A Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_a2a_GAS_10_Text$</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~72 €</div>
+        <div style="font-size: 10px; color: #666;">130 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">Solo gas</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima gas:</b> $IT_a2a_GAS_10_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Canale:</b> sottoscrizione digitale</p>
+      <p style="margin: 0 0 8px;"><b>Condizioni:</b> verifica scheda aggiornata</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Gestione online.</li><li style="margin-bottom: 5px;">Alternativa A2A per chi cerca stabilità.</li><li style="margin-bottom: 0;">Stima su <strong>130 Smc/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/start-gas/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+
+  <!-- A2A START LUCE - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">⭐ <b>4,0 / 5</b><span>88 voti</span></div>
+      <div style="font-size: 13px; color: #555;">A2A Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_a2a_NRJ_10_F23_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F0:</b> $IT_a2a_NRJ_10_F0_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F1:</b> $IT_a2a_NRJ_10_F1_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F2/F3:</b> $IT_a2a_NRJ_10_F23_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Quota fissa:</b> 114 €/anno</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo fisso luce per <strong>24 mesi</strong>.</li><li style="margin-bottom: 5px;">Formula più essenziale rispetto alle offerte Full.</li><li style="margin-bottom: 0;">Stima basata su un profilo solo luce.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~42 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">Solo luce</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo fisso 24 mesi</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- A2A START LUCE - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">⭐ <b>4,0 / 5</b><span>88 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">A2A Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_a2a_NRJ_10_F23_Text$</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~42 €</div>
+        <div style="font-size: 10px; color: #666;">Solo luce</div>
+        <div style="font-size: 10px; color: #666;">24 mesi</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo F0:</b> $IT_a2a_NRJ_10_F0_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo F1:</b> $IT_a2a_NRJ_10_F1_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo F2/F3:</b> $IT_a2a_NRJ_10_F23_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Quota fissa:</b> 114 €/anno</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo fisso per <strong>24 mesi</strong>.</li><li style="margin-bottom: 5px;">Formula solo luce.</li><li style="margin-bottom: 0;">Alternativa essenziale rispetto a Full.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+
+  <!-- A2A SMART CASA - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">⭐ <b>4,2 / 5</b><span>91 voti</span></div>
+      <div style="font-size: 13px; color: #555;">A2A Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">A2A Smart Casa</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima gas:</b> $IT_a2a_GAS_04_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo materia prima luce:</b> $IT_a2a_NRJ_04_F1_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Profilo:</b> per chi accetta oscillazioni mensili</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Soluzione orientata a chi segue il mercato.</li><li style="margin-bottom: 5px;">Materia prima luce e gas in evidenza nella card.</li><li style="margin-bottom: 0;">Stima luce su <strong>225 kWh/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~44 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce 225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Offerta flessibile</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- A2A SMART CASA - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">⭐ <b>4,2 / 5</b><span>91 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">A2A Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">A2A Smart Casa</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~44 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">Luce stimata</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo gas:</b> $IT_a2a_GAS_04_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo luce:</b> $IT_a2a_NRJ_04_F1_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Profilo:</b> orientata a chi segue il mercato</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Alternativa flessibile.</li><li style="margin-bottom: 5px;">Materia prima luce e gas in evidenza.</li><li style="margin-bottom: 0;">Stima luce su <strong>225 kWh/mese</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/smart-casa/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+
+  <!-- A2A CLICK - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;">⭐ <b>4,1 / 5</b><span>96 voti</span></div>
+      <div style="font-size: 13px; color: #555;">A2A Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">A2A Click</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F0:</b> $IT_a2a_NRJ_07_F0_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F1:</b> $IT_a2a_NRJ_07_F1_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo luce F2/F3:</b> $IT_a2a_NRJ_07_F23_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo gas:</b> $IT_a2a_GAS_07_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Quota fissa:</b> 114 €/anno per fornitura</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula digitale con prezzo fisso per <strong>12 mesi</strong>.</li><li style="margin-bottom: 5px;">Luce e gas nella stessa proposta.</li><li style="margin-bottom: 0;">Utile se guardi soprattutto al costo energia.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~114 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">Dual fuel tipo</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo fisso 12 mesi</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/click/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- A2A CLICK - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;">⭐ <b>4,1 / 5</b><span>96 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">A2A Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">A2A Click</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~114 €</div>
+        <div style="font-size: 10px; color: #666;">Dual fuel tipo</div>
+        <div style="font-size: 10px; color: #666;">12 mesi</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 5px;"><b>Prezzo F0:</b> $IT_a2a_NRJ_07_F0_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo F1:</b> $IT_a2a_NRJ_07_F1_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo F2/F3:</b> $IT_a2a_NRJ_07_F23_Prezzo$</p>
+      <p style="margin: 0 0 5px;"><b>Prezzo gas:</b> $IT_a2a_GAS_07_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Quota fissa:</b> 114 €/anno per fornitura</p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula digitale.</li><li style="margin-bottom: 5px;">Prezzo fisso per <strong>12 mesi</strong>.</li><li style="margin-bottom: 0;">Senza pacchetto servizi incluso.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/click/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+  <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime mensili indicative riportate dalle pagine Papernest o calcolate su consumi medi indicati nelle schede. Non includono tutte le componenti della bolletta finale, come trasporto, oneri, imposte e possibili variazioni degli indici.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

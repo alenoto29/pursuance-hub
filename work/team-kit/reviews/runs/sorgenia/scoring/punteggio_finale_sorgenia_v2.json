@@ -1,0 +1,100 @@
+{
+  "fornitore": "Sorgenia",
+  "version": "v2",
+  "source_file": "data/raw/commenti social fornitori - SORGENIA.csv",
+  "generated_from_raw_rows": 26,
+  "n_included": 25,
+  "n_excluded": 1,
+  "excluded_comment_ids": [
+    "sorgenia-019"
+  ],
+  "default_r_i": 0.8,
+  "avg_s_i": 0.258,
+  "median_s_i": 0.55,
+  "avg_q_i": 0.83,
+  "label_distribution": {
+    "negativo": 8,
+    "positivo": 17
+  },
+  "cluster_distribution": {
+    "Assistenza e cambio tariffa": 4,
+    "Tariffe e risparmio": 12,
+    "Reputazione e trasparenza": 4,
+    "Attivazione e cambio fornitore": 2,
+    "App, bolletta e digitale": 3
+  },
+  "overall": 7.688561,
+  "overall_raw_no_robustezza": 8.29172,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 12,
+      "positivi": 6,
+      "neutri": 0,
+      "negativi": 6,
+      "sum_w": 10.62,
+      "mu_k": 0.047811,
+      "bonus_raw": 2.619527,
+      "lambda_k": 0.545455,
+      "score_k": 7.565196,
+      "score_raw_no_robustezza": 7.619527
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 4,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 2,
+      "sum_w": 3.7275,
+      "mu_k": 0.099899,
+      "bonus_raw": 2.749748,
+      "lambda_k": 0.285714,
+      "score_k": 7.571357,
+      "score_raw_no_robustezza": 7.749748
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 3,
+      "positivi": 3,
+      "neutri": 0,
+      "negativi": 0,
+      "sum_w": 2.7675,
+      "mu_k": 0.654065,
+      "bonus_raw": 4.135163,
+      "lambda_k": 0.230769,
+      "score_k": 7.877345,
+      "score_raw_no_robustezza": 9.135163
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 2,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 0,
+      "sum_w": 1.8075,
+      "mu_k": 0.75,
+      "bonus_raw": 4.375,
+      "lambda_k": 0.166667,
+      "score_k": 7.8125,
+      "score_raw_no_robustezza": 9.375
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 4,
+      "positivi": 4,
+      "neutri": 0,
+      "negativi": 0,
+      "sum_w": 3.165,
+      "mu_k": 0.617654,
+      "bonus_raw": 4.044135,
+      "lambda_k": 0.285714,
+      "score_k": 7.941181,
+      "score_raw_no_robustezza": 9.044135
+    }
+  ]
+}

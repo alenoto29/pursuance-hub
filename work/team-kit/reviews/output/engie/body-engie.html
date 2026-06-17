@@ -1,0 +1,1806 @@
+<!-- ============================================================
+     OCTOPUS BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked~.pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+  .pn-body .pn-cluster .pn-points {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2px
+  }
+
+  .pn-body .pn-cluster .pn-points p {
+    margin-bottom: 0
+  }
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,8 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:78"><strong>7,8<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Tariffe e risparmio raccolgono <strong>39 commenti</strong>, il blocco più ampio del campione.
+      ENGIE viene citata per <strong>prezzi fissi competitivi</strong>, tariffe Light o PuntoFisso e bollette scese nel
+      tempo, ma il giudizio cambia quando il rinnovo diventa caro o il costo fisso pesa sul confronto.</p>
+    <div class="pn-points pn-points-inline">
+      <p>La convenienza appare forte quando l’utente cita prezzi luce e gas precisi, più utenze passate a ENGIE o
+        bollette mensili scese dopo il ricalcolo. Le cautele arrivano da rinnovi fuori mercato, offerte PLACET costose e
+        casi in cui il prezzo iniziale non basta. Prima di scegliere contano <strong>quota fissa, durata del blocco e
+          condizioni di rinnovo</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Prezzo fisso citato spesso come competitivo</strong></td>
+              <td class="is-minus"><strong>Rinnovi molto più cari dopo la scadenza</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Bollette scese in esperienze pluriennali</strong></td>
+              <td class="is-minus"><strong>Costi fissi da valutare sui consumi bassi</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Confronti ARERA o tra offerte favorevoli</strong></td>
+              <td class="is-minus"><strong>Offerte PLACET percepite come fuori mercato</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Adriana Martin</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Per il momento confermo è la migliore, noi abbiamo stipulato un contratto con loro 3 anni
+            fa, e mai avuto un problema. Erano partiti il primo anno con una... <label class="pn-more"
+              for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Adriana Martin</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Per il momento confermo è la migliore, noi abbiamo stipulato un
+                  contratto con loro 3 anni fa, e mai avuto un problema. Erano partiti il primo anno con una bolletta di
+                  225€ mensili. Il secondo anno spendevamo 154€ di bolletta mensile, terzo anno 98€ mensili. Ovviamente
+                  dopo il ricalcolo annuale siamo scesi come spesa, ci è stato spiegato alla stipula del contratto le
+                  maggiorazioni in caso di sforo oppure il ribasso nel caso di un consumo minore. Io sono più che
+                  contenta e continuo a rimanere loro cliente</p><b>Adriana Martin</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=674092927238408"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Adriana Martin</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=674092927238408"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>LocoGamer91</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Vero! Io gli ho tolto 6 utenze: luce casa mia, gas casa mia, luce casa dei miei, gas casa
+            dei miei, luce seconda casa dei miei, gas seconda casa dei miei. Passato... <label class="pn-more"
+              for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>LocoGamer91</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Vero! Io gli ho tolto 6 utenze: luce casa mia, gas casa mia, luce casa
+                  dei miei, gas casa dei miei, luce seconda casa dei miei, gas seconda casa dei miei. Passato tutto a
+                  Engie, 0,10 centesimi luce e quota fissa a 72 euro all&#x27;anno e 0,41 centesimi gas con quota fissa
+                  a 72 euro all&#x27;anno</p><b>LocoGamer91</b><a class="pn-link"
+                  href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1nq3lj9/come_sempre_restano_solo_i_gonzi/ngc4j2h/"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>LocoGamer91</b><a class="pn-link"
+            href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1nq3lj9/come_sempre_restano_solo_i_gonzi/ngc4j2h/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>DNick0</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">avuto per un anno a prezzo conveniente, ora che mi è passato l&#x27;anno mi mandano un
+            rinnovo a cifre fuori mercato, letture sbagliate e servizio clienti... <label class="pn-more"
+              for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>DNick0</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">avuto per un anno a prezzo conveniente, ora che mi è passato
+                  l&#x27;anno mi mandano un rinnovo a cifre fuori mercato, letture sbagliate e servizio clienti non
+                  proprio impeccabile. Sinceramente non lo consiglio</p><b>DNick0</b><a class="pn-link"
+                  href="https://www.reddit.com/r/Italia/comments/1k258tx/esperienze_con_engie_energia_bolletta_luce/mnrihwz/"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>DNick0</b><a class="pn-link"
+            href="https://www.reddit.com/r/Italia/comments/1k258tx/esperienze_con_engie_energia_bolletta_luce/mnrihwz/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Lord_TheJc</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Engie, che sul sub conoscono in tanti, per un contratto PLACET chiede appena 63 centesimi
+            per la luce e un insignificante 3,39€ al metro cubo per il gas. Stranamente... <label class="pn-more"
+              for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Lord_TheJc</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Engie, che sul sub conoscono in tanti, per un contratto PLACET chiede
+                  appena 63 centesimi per la luce e un insignificante 3,39€ al metro cubo per il gas. Stranamente ENI è
+                  più economica: 58 centesimi la luce e 2,90€ il gas. Ma ci pensa ENEL a tenere alto l&#x27;onore
+                  italico chiedendo poco più di 1€ per la luce e QUATTRO EURO per il gas. Oh, però qui il rischio
+                  d&#x27;impresa è tutto dell&#x27;impresa e niente rimodulazioni eh!</p><b>Lord_TheJc</b><a
+                  class="pn-link"
+                  href="https://www.reddit.com/r/italy/comments/y824um/lantitrust_contro_le_società_che_risolvono_i/isyhbqz/"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Lord_TheJc</b><a class="pn-link"
+            href="https://www.reddit.com/r/italy/comments/y824um/lantitrust_contro_le_società_che_risolvono_i/isyhbqz/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Think-Invest</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">sono attualmente con Engie, da giugno, e ho un consumo annuo di circa 860kWh e 480smc.
+            Quando ho sottoscritto il contratto, era tra i piu convenienti tra i... <label class="pn-more"
+              for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Think-Invest</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">sono attualmente con Engie, da giugno, e ho un consumo annuo di circa
+                  860kWh e 480smc. Quando ho sottoscritto il contratto, era tra i piu convenienti tra i nomi noti (evito
+                  fornitori dalla dubbia solidità e dall&#x27;assistenza inesistente), ma oggi ho notato che i prezzi
+                  delle componenti luce e gas sono calati (engie stessa propone offerte piu vantaggiose). Sapete
+                  consigliarmi fornitori che non siano latitanti e che offrano prezzi concorrenziali (fisso, non
+                  variabile)?</p><b>Think-Invest</b><a class="pn-link"
+                  href="https://www.reddit.com/r/bollette/comments/1pw27b4/bolletta_engie/" rel="noopener">Apri
+                  thread</a>
+              </div>
+            </article>
+          </div><b>Think-Invest</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1pw27b4/bolletta_engie/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,3 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:73"><strong>7,3<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nei <strong>33 commenti</strong> sull’assistenza ENGIE alterna segnali opposti. Alcuni clienti
+      parlano di operatori che confermano il cambio tariffa o rispondono subito, mentre altri citano <strong>bollette
+        anomale</strong>, reclami, tempi lunghi e costi per passare a una nuova offerta.</p>
+    <div class="pn-points pn-points-inline">
+      <p>Il servizio funziona meglio quando la richiesta è semplice, come verificare una nuova tariffa o gestire più
+        contratti già attivi. Le criticità diventano pesanti con consumi contestati, contatore cambiato, bollette gas
+        elevate o assistenza tecnica lenta. In questi casi servono comunicazioni tracciabili e letture da confrontare.
+      </p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Operatori rapidi in alcuni cambi tariffa</strong></td>
+              <td class="is-minus"><strong>Costo di 12 euro per cambio tariffa interno</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Più contratti gestiti senza problemi</strong></td>
+              <td class="is-minus"><strong>Bollette anomale da contestare con reclamo</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Servizio clienti giudicato ottimo da ex clienti</strong></td>
+              <td class="is-minus"><strong>Assistenza tecnica lenta in casi specifici</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Gino Spina</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io ho 2 contratti gas e 3 contratti luce e mi trovo bene,sono attivi e rispondono
+            subito,tre anni e nessun problema</p><b>Gino Spina</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/25732926456342438/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Gino Pecci</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Sono stato con Engie per circa 1 anno e mezzo, sono andato via a fine contratto, durante
+            la permanenza con loro, direi ottimo servizio clienti.. quello che deve... <label class="pn-more"
+              for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Gino Pecci</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sono stato con Engie per circa 1 anno e mezzo, sono andato via a fine
+                  contratto, durante la permanenza con loro, direi ottimo servizio clienti.. quello che deve contare
+                  però è la tariffa che le hanno proposto</p><b>Gino Pecci</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/posts/7195963217132043/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Gino Pecci</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/7195963217132043/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Rosanna Agresti</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Anche io ho avuto lo stesso problema al cambio del contatore e hanno inviato una bolletta
+            di consumo gas di 800 euro. Il consumo gas è relativo solo alla cottura. Io... <label class="pn-more"
+              for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Rosanna Agresti</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Anche io ho avuto lo stesso problema al cambio del contatore e hanno
+                  inviato una bolletta di consumo gas di 800 euro. Il consumo gas è relativo solo alla cottura. Io vivo
+                  sola e cucino la sera pochissimo. Ho reclamato con raccomandata e mi hanno tolto 440 euro, addebitando
+                  ancora una cifra elevata e non reale. Ho pagato invece la bolletta successiva inviatami con
+                  fatturazione gas normale di 24 euro, per bloccare eventuale distacco. Ora ripropongo un altro reclamo
+                  e cambio gestore. Sono vere e proprie truffe da denunciare</p><b>Rosanna Agresti</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffegaseluce/posts/647202619927439/?comment_id=1340616390586055"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Rosanna Agresti</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffegaseluce/posts/647202619927439/?comment_id=1340616390586055"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Lisetta Cento</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Buondì!! Ho un grossissimo problema con engie da qualche mese, arrivano bollette da 217
+            euro 249 o l&#x27;ultima 233 euro!!! Dicono che il problema sia dovuto al fatto... <label class="pn-more"
+              for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Lisetta Cento</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buondì!! Ho un grossissimo problema con engie da qualche mese,
+                  arrivano bollette da 217 euro 249 o l&#x27;ultima 233 euro!!! Dicono che il problema sia dovuto al
+                  fatto che a luglio mi abbiano cambiato il contatore della luce, in bolletta ho ben 1.144 kwh di
+                  consumo, su ogni bolletta si aggira intorno a quei numeri comunque, sto provando a risolverla con gli
+                  operatori, inutile dire che non ho risolto nulla!!! Ho contattato anche chi mi ha cambiato il
+                  contatore, ma dicono che devo gestirla con engie e loro non possono fare niente.</p><b>Lisetta
+                  Cento</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffegaseluce/posts/647202619927439/" rel="noopener">Vedi post
+                  originale</a>
+              </div>
+            </article>
+          </div><b>Lisetta Cento</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffegaseluce/posts/647202619927439/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Calogero La Mattina</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Strano...sono con Engie dallo scorso anno con tariffa fissa e un mesetto fa li ho
+            contattati per un &quot;adeguamento&quot; contrattuale per passare da fisso a variabile ma... <label
+              class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Calogero La Mattina</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Strano...sono con Engie dallo scorso anno con tariffa fissa e un
+                  mesetto fa li ho contattati per un &quot;adeguamento&quot; contrattuale per passare da fisso a
+                  variabile ma niente da fare mi proponevano l&#x27;offerta &quot;Agile&quot; non conveniente per cui da
+                  due giorni ho chiesto lo switch con Limeon. Comunque Engie è seria con personale onesto e preparato ma
+                  per me le condizioni economiche non erano vantaggiose per questo li ho contattati perché non volevo
+                  migrare.</p><b>Calogero La Mattina</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=958278258819872"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Calogero La Mattina</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=958278258819872"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,5 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:75"><strong>7,5<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Il cluster digitale si basa su <strong>19 commenti</strong>, pochi meno rispetto a prezzo e
+      assistenza. Non c'è una visione chiara, da una parte i nuovi clienti <strong>non si lamentano delle offerte
+        attivate online</strong>, dall'altra altri utenti citano di aver riscontrato <strong>problemi
+        informatici</strong>. Per ENGIE questa categoria va letta soprattutto come controllo su app, area clienti e
+      documenti.</p>
+    <div class="pn-points pn-points-inline">
+      <p>I commenti specifici sul digitale sono pochi, quindi la lettura più utile riguarda il momento in cui l’utente
+        deve verificare bollette, consumi e attivazione online. Se la prima fattura è chiara il giudizio resta positivo,
+        mentre i problemi informatici o l’impossibilità di vedere i dati aumentano subito l’incertezza.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Prima bolletta giudicata senza sorprese</strong></td>
+              <td class="is-minus"><strong>Segnalazioni indirette di problemi informatici</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Attivazione online citata per Light 3.0</strong></td>
+              <td class="is-minus"><strong>Pochi commenti specifici su app e area clienti</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Gestione digitale inclusa nelle offerte recenti</strong></td>
+              <td class="is-minus"><strong>Documenti e consumi da controllare dopo l’avvio</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giuseppe Privitera</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io ho fatto da poco engie per ora mi è arrivata solo la prima bolletta di febbraio e non
+            mi dispiace</p><b>Giuseppe Privitera</b><a class="pn-link"
+            href="https://www.facebook.com/groups/302835222528371/posts/910199855125235/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>TGuido56</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Al momento sento dire che Illumia e Engie sono &quot;nel pallone&quot; per problemi
+            informatici. Li puoi saltare.</p><b>TGuido56</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1rnj9fe/casa_nuova_utenze_tutte_nuove/o98rl00/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Vale Marrone</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Tommaso Casiraghi Engie light3.0..fino a due settimane fa era ancora valido (gas e luce ed
+            esclusivamente con attivazione on line e pagamento on line). Io l&#x27;ho... <label class="pn-more"
+              for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Vale Marrone</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Tommaso Casiraghi Engie light3.0..fino a due settimane fa era ancora
+                  valido (gas e luce ed esclusivamente con attivazione on line e pagamento on line). Io l&#x27;ho
+                  attivata dal 1 Aprile, poi vi saprò dire rispetto ai miei consumi se ne è valsa la pena!</p><b>Vale
+                  Marrone</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=669614784352889&amp;reply_comment_id=672378594076508"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Vale Marrone</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=669614784352889&amp;reply_comment_id=672378594076508"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Quando si parla di attivazione, i <strong>21 commenti</strong> mostrano soprattutto passaggi
+      recenti e valutazioni ancora in corso. ENGIE convince se il cliente riesce ad attivare online o parte senza
+      problemi, mentre resta da verificare il rendimento reale dopo le prime bollette e nei mesi successivi.</p>
+    <div class="pn-points pn-points-inline">
+      <p>Le citazioni utili riguardano l’offerta Light 3.0 attivata online, forniture gas e luce appena partite e
+        passaggi motivati dalla convenienza. Non emergono molte criticità operative dirette, ma proprio per questo il
+        controllo pratico resta su <strong>POD, PDR, data di decorrenza e prima fattura ricevuta</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Attivazione online indicata come canale usato</strong></td>
+              <td class="is-minus"><strong>Giudizi ancora provvisori dopo l’attivazione</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Forniture appena avviate senza problemi iniziali</strong></td>
+              <td class="is-minus"><strong>Convenienza da verificare sui consumi reali</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Cambio verso ENGIE guidato dalla convenienza</strong></td>
+              <td class="is-minus"><strong>Prima bolletta decisiva per confermare il passaggio</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giovanni Abbate</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io sono con ENGIE dal primo maggio con il gas e dal primo giugno con la luce. Per ora
+            nessun Problema</p><b>Giovanni Abbate</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/7195963217132043/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Gianfranco Cama</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Dopo due anni ho cambiato fornitore passando a Engie ....per adesso più conveniente
+            rispetto alla mia tariffa...poi valuterò un ritorno in octopus se nei... <label class="pn-more"
+              for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Gianfranco Cama</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Dopo due anni ho cambiato fornitore passando a Engie ....per adesso
+                  più conveniente rispetto alla mia tariffa...poi valuterò un ritorno in octopus se nei prossimi mesi
+                  tornerà ad essere la più competitiva....resta il fatto che resta comunque un ottimo fornitore con un
+                  servizio clienti eccellente.. mi sono trovato molto bene e spero di tornare ad essere cliente
+                  loro....non abbandono il gruppo ma voglio restare sempre aggiornato sulla loro offerta....buona
+                  giornata a tutti.</p><b>Gianfranco Cama</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/octopus.energy.italia.unofficial/posts/1151065579643507/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Gianfranco Cama</b><a class="pn-link"
+            href="https://www.facebook.com/groups/octopus.energy.italia.unofficial/posts/1151065579643507/"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Ordinary_Extreme_427</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">ultima bolletta Engie mi è arrivata gonfiata, sto valutando di cambiare</p>
+          <b>Ordinary_Extreme_427</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1swwzne/opinioni_su_octous_energy/" rel="noopener">Apri
+            thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>FlowObjective7264</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">Devo attivare un&#x27;utenza elettrica e noto che ENGIE Energia ha la più conveniente di
+            tutti (0,1226 €/Kwh fisso e €6 al mese di quota fissa). Per info... <label class="pn-more"
+              for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>FlowObjective7264</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Devo attivare un&#x27;utenza elettrica e noto che ENGIE Energia ha la
+                  più conveniente di tutti (0,1226 €/Kwh fisso e €6 al mese di quota fissa). Per info l&#x27;offerta si
+                  chiama &quot;PuntoFisso Mono&quot;. Qualcuno ha avuto esperienze con questo fornitore? Non vorrei che
+                  il prezzo basso celasse qualcosa di poco piacevole.</p><b>FlowObjective7264</b><a class="pn-link"
+                  href="https://www.reddit.com/r/Italia/comments/1k258tx/esperienze_con_engie_energia_bolletta_luce/"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>FlowObjective7264</b><a class="pn-link"
+            href="https://www.reddit.com/r/Italia/comments/1k258tx/esperienze_con_engie_energia_bolletta_luce/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 8,1 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:81"><strong>8,1<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Sulla reputazione ENGIE esce bene dai <strong>24 commenti</strong>: clienti ed ex clienti la
+      descrivono come <strong>seria, trasparente e affidabile</strong>, spesso dopo mesi o anni di fornitura. Le cautele
+      riguardano meno il marchio e più la lettura attenta delle condizioni economiche.</p>
+    <div class="pn-points pn-points-inline">
+      <p>Il segnale reputazionale è il più compatto: molti commenti parlano di esperienza stabile, nessun malinteso,
+        azienda grande e tariffe percepite come buone. La trasparenza però resta legata alla scheda concreta, perché
+        alcuni utenti ricordano ricalcoli, contratti separati e condizioni da leggere prima di firmare.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Azienda definita seria e trasparente</strong></td>
+              <td class="is-minus"><strong>Condizioni economiche da leggere con attenzione</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Esperienze pluriennali senza problemi</strong></td>
+              <td class="is-minus"><strong>Ricalcoli e rinnovi da monitorare nel tempo</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Consigli positivi in gruppi di confronto</strong></td>
+              <td class="is-minus"><strong>Fiducia legata alla singola offerta sottoscritta</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Tommaso Tanzilli</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io ho Engie mercato tutelato, da diversi anni, mai un malinteso, una società seria. è una
+            grande società, opera in tutto il mondo ed ha 170.000 dipendenti.</p><b>Tommaso Tanzilli</b><a
+            class="pn-link"
+            href="https://www.facebook.com/groups/truffegaseluce/posts/662572281723806/?comment_id=662992515015116"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Lord_TheJc</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">Sì, quello che costa meno. Risposta più seria: Engie. Sono particolarmente trasparenti
+            (rarità) e di solito hanno pure tariffe buone (doppia rarità). Ma non... <label class="pn-more"
+              for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Lord_TheJc</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sì, quello che costa meno. Risposta più seria: Engie. Sono
+                  particolarmente trasparenti (rarità) e di solito hanno pure tariffe buone (doppia rarità). Ma non so
+                  come si posizionino al momento, quindi vale la regola del &quot;costa meno&quot;. Non ci guadagno
+                  nulla a consigliare uno o l&#x27;altro fornitore, è veramente un consiglio spassionato.</p>
+                <b>Lord_TheJc</b><a class="pn-link"
+                  href="https://www.reddit.com/r/italy/comments/sbjnlw/gli_aumenti_del_costo_di_luce_e_gas_in_soldoni/"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Lord_TheJc</b><a class="pn-link"
+            href="https://www.reddit.com/r/italy/comments/sbjnlw/gli_aumenti_del_costo_di_luce_e_gas_in_soldoni/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Marco Mazzoleni</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Da anni con Engie, sempre al top....💪</p><b>Marco Mazzoleni</b><a class="pn-link"
+            href="https://www.facebook.com/groups/302835222528371/permalink/871870415624846/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Monica Massignan</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-14" aria-hidden="true">
+          <p class="pn-quote">Engie è in hit parade ultimamente insieme ad Acea. Vai in scioltezza Io eviterei solo di
+            fare l&#x27;abbinamento: preferisco avere fare in contratti separati (anche... <label class="pn-more"
+              for="pn-css-comment-14" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-14" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-14" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Monica Massignan</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Engie è in hit parade ultimamente insieme ad Acea.&#10;Vai in
+                  scioltezza&#10;Io eviterei solo di fare l&#x27;abbinamento: preferisco avere fare in contratti
+                  separati (anche se dallo stesso fornitore a volte) perché non sempre si muovono in
+                  contemporanea.&#10;Per esempio io ho un contratto energia elettrica attivo dalla fine
+                  dell&#x27;estate. Nello stesso lasso di tempo ho cambiato forniture di gas. Perché il gas ha
+                  effettivamente avuto oscillazioni importanti, l&#x27;energia elettrica no.</p><b>Monica
+                  Massignan</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/302835222528371/permalink/871870415624846/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Monica Massignan</b><a class="pn-link"
+            href="https://www.facebook.com/groups/302835222528371/permalink/871870415624846/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>TGuido56</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Meglio realtà un po&#x27; più piccole come Sorgenia o Engie.</p><b>TGuido56</b><a
+            class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1r161ih/ok_il_prezzo_più_basso_ma_la_serietà/o4q6r09/"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE ENGIE
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-engie"} -->
+<h2 class="wp-block-heading" id="offerte-engie">Le offerte disponibili di ENGIE</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di ENGIE ci sono <strong>Energia PuntoFisso 12 Mesi</strong>, pensata
+      per chi preferisce bloccare il prezzo per un anno, ed <strong>Energia VedoChiaro</strong>, formula indicizzata per
+      luce e gas. Il confronto va fatto guardando insieme <strong>prezzo della materia prima, quota fissa, durata delle
+        condizioni e metodo di pagamento</strong>.</p>
+    <p class="pn-desc">PuntoFisso aiuta chi cerca una spesa più prevedibile, mentre VedoChiaro segue l’andamento degli
+      indici di mercato e può risultare più adatta a chi accetta importi variabili mese per mese. Prima della scelta
+      conviene aprire la scheda completa e verificare condizioni economiche aggiornate, validità e documenti
+      dell’offerta.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Energia PuntoFisso 12 Mesi ed Energia VedoChiaro</h3>
+
+  <!-- ENGIE PUNTOFISSO - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img
+          src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg"
+          alt="Logo ENGIE" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div
+        style="display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;font-size:12px;font-weight:700;">
+        Partner Papernest</div>
+      <div style="font-size: 13px; color: #555;">ENGIE</div>
+      <div style="font-size: 20px; font-weight: bold;">Energia PuntoFisso 12 Mesi</div>
+    </div>
+
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <b>Prezzo luce:</b> 0,1147 €/kWh
+      <p style="margin-top: 4px;"><b>Gas:</b> 0,4475 €/Smc · <b>CCV:</b> 84 €/anno luce e 96 €/anno gas</p>
+      <b>Prezzo fisso per 12 mesi, con energia verde inclusa per la luce</b>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo luce e gas bloccato per <strong>12 mesi</strong>.</li>
+          <li style="margin-bottom: 5px;">Quota fissa distinta per fornitura luce e gas.</li>
+          <li style="margin-bottom: 0;">Soluzione adatta a chi cerca maggiore stabilità della spesa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">82 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">270 kWh + 80 Smc</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">materia energia + CCV</div>
+      <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+          02 94 75 68 03</div>
+      </a>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/"
+        target="_blank" rel="noopener" style="text-decoration:none;display:block;color:#5A51FF;">
+        <div
+          style="width:100%;margin-top:14px;padding:13px 18px;background:#ffffff;color:#5A51FF;border:1px solid #5A51FF;border-radius:9999px;font-weight:700;font-size:15px;text-align:center;box-sizing:border-box;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ENGIE PUNTOFISSO - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img
+            src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg"
+            alt="Logo ENGIE"
+            style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div
+          style="display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;font-size:11px;font-weight:700;">
+          Partner Papernest</div>
+        <div style="font-size: 12px; color: #555; margin-top: 5px;">ENGIE</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Energia PuntoFisso 12 Mesi
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">82 €</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc</div>
+        <div style="font-size: 10px; color: #666;">materia + CCV</div>
+      </div>
+    </div>
+
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Luce:</b> 0,1147 €/kWh · <b>Gas:</b> 0,4475
+      €/Smc<div style="margin-top: 4px;"><b>CCV:</b> 84 €/anno luce e 96 €/anno gas</div>
+    </div>
+
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+        02 94 75 68 03</div>
+    </a>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/puntofisso-12m/"
+      target="_blank" rel="noopener" style="text-decoration:none;display:block;color:#5A51FF;">
+      <div
+        style="width:100%;margin-top:14px;padding:13px 18px;background:#ffffff;color:#5A51FF;border:1px solid #5A51FF;border-radius:9999px;font-weight:700;font-size:15px;text-align:center;box-sizing:border-box;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- ENGIE VEDOCHIARO - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img
+          src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg"
+          alt="Logo ENGIE" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div
+        style="display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;font-size:12px;font-weight:700;">
+        Partner Papernest</div>
+      <div style="font-size: 13px; color: #555;">ENGIE</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_engie_GAS_01_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo
+        luce:</b> $IT_engie_NRJ_01_F1_Prezzo$
+      <p style="margin-top: 4px;"><b>Gas:</b> $IT_engie_GAS_01_Prezzo$ · <b>CCV:</b> 59 €/anno luce e 59 €/anno gas</p>
+      <b>Prezzo indicizzato per luce e gas, con condizioni valide 24 mesi</b>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo luce indicizzato con valore unico per fasce.</li>
+          <li style="margin-bottom: 5px;">Prezzo gas legato al mercato con spread dichiarato.</li>
+          <li style="margin-bottom: 0;">Formula utile per chi accetta importi variabili mese per mese.</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">111 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">270 kWh + 80 Smc</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">solo costo energia</div>
+      <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+          02 94 75 68 03</div>
+      </a>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/vedochiaro/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;color:#5A51FF;">
+        <div
+          style="width:100%;margin-top:14px;padding:13px 18px;background:#ffffff;color:#5A51FF;border:1px solid #5A51FF;border-radius:9999px;font-weight:700;font-size:15px;text-align:center;box-sizing:border-box;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ENGIE VEDOCHIARO - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img
+            src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg"
+            alt="Logo ENGIE"
+            style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div
+          style="display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#f5f5ff;color:#5A51FF;border:1px solid #5A51FF;font-size:11px;font-weight:700;">
+          Partner Papernest</div>
+        <div style="font-size: 12px; color: #555; margin-top: 5px;">ENGIE</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_engie_GAS_01_Text$</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">111 €</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Luce:</b> $IT_engie_NRJ_01_F1_Prezzo$ ·
+      <b>Gas:</b> $IT_engie_GAS_01_Prezzo$<div style="margin-top: 4px;"><b>CCV:</b> 59 €/anno luce e 59 €/anno gas</div>
+    </div>
+    <a href="tel:0294756803" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+        02 94 75 68 03</div>
+    </a>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/vedochiaro/" target="_blank"
+      rel="noopener" style="text-decoration:none;display:block;color:#5A51FF;">
+      <div
+        style="width:100%;margin-top:14px;padding:13px 18px;background:#ffffff;color:#5A51FF;border:1px solid #5A51FF;border-radius:9999px;font-weight:700;font-size:15px;text-align:center;box-sizing:border-box;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <span
+    style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime
+      mensili indicative riferite al solo costo dell'energia e a un profilo di 270 kWh/mese e 80 Smc/mese. Il costo
+      finale in bolletta include anche trasporto, oneri, imposte e IVA. Prezzi, quota fissa e validità vanno verificati
+      nella scheda offerta prima dell'attivazione.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened"
+  style="--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af"
+  type="default" picture-url="" first-cta-active-mode="call"
+  text-title="Vuoi passare ad Engie? Chiama Papernest e attiva gratis l'offerta che fa per te!"
+  compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Engie_legal_Text$"
+  info-hover-text="$IT_CTA_info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803"
+  first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af"
+  first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary"
+  second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true"
+  second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed"
+  style="--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af"
+  type="default" picture-url=""
+  text-title="Vuoi passare ad Engie? Chiama Papernest e attiva gratis l'offerta che fa per te!"
+  compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Engie_legal_Text$"
+  info-hover-text="$IT_CTA_info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom"
+  first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare"
+  second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer"
+  second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse"
+  active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+&nbsp;
+
+$IT_AI_disclaimer$

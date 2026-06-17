@@ -1,0 +1,1457 @@
+<!-- ============================================================
+     ACEA BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+  .pn-body .pn-offers-list ppn-deal {
+    display: block;
+    margin-bottom: 8px;
+    min-height: 168px;
+    padding-block: 12px;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(price),
+  .pn-body .pn-offers-list ppn-deal::part(deal-price),
+  .pn-body .pn-offers-list ppn-deal::part(pricing) {
+    white-space: pre-line;
+    line-height: 1.25
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(deal-subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(description) {
+    color: var(--pn-ink);
+    line-height: 1.25;
+    font-weight: 900
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(actions),
+  .pn-body .pn-offers-list ppn-deal::part(cta),
+  .pn-body .pn-offers-list ppn-deal::part(buttons) {
+    margin-top: 14px;
+    padding-bottom: 6px
+  }
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+  .pn-body .pn-analysis-wrap {
+    margin-top: 18px
+  }
+
+  .pn-body .pn-cluster-copy {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0
+  }
+
+  .pn-body .pn-cluster-copy .pn-points {
+    margin-top: 8px
+  }
+
+  .pn-body .pn-cluster-copy .pn-points p {
+    margin-bottom: 0
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-offers-intro .pn-desc+.pn-desc {
+    margin-top: 10px
+  }
+
+  .pn-body .pn-fd td,
+  .pn-body .pn-fd td strong {
+    text-align: center
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-analysis-wrap {
+      margin-top: 12px
+    }
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER - Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,8 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:78"><strong>7,8<small>/10</small></strong></div>
+    </a>
+    <div class="pn-cluster-copy">
+      <p class="pn-desc">Nei <strong>28 commenti</strong> su tariffe e risparmio, Acea raccoglie apprezzamenti quando la <strong>quota di commercializzazione</strong> resta bassa e il prezzo del gas è competitivo: tra gli esempi ricorrono <strong>6 €/mese</strong> di quota fissa e circa <strong>0,31 €/Smc</strong>. Le perplessità riguardano bollette luce giudicate alte quando vengono confrontate con offerte alternative.</p>
+      <div class="pn-points"><p>Per leggere la convenienza, il confronto più chiaro è tra <strong>quota mensile, prezzo del gas e durata dell'offerta</strong>. In un caso la bolletta con Acea sarebbe costata circa <strong>33 € in meno</strong>, ma il risparmio va valutato sul profilo di consumo e sul totale finale.</p></div>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Quota fissa economica</strong></td><td class="is-minus"><strong>Bollette luce alte rispetto ad altri fornitori</strong></td></tr>
+            <tr><td class="is-plus"><strong>Prezzo gas competitivo</strong></td><td class="is-minus"><strong>Convenienza diversa tra luce e gas</strong></td></tr>
+            <tr><td class="is-plus"><strong>Risparmio stimato sulla bolletta</strong></td><td class="is-minus"><strong>Costo completo da verificare</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>antoniociardo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Da cambiare assolutamente: con Acea paghi 6 euro al mese di commercializzazione, anzichè 12. Poi 0,314 euro/smc anzichè 0,56 euro/smc. Con Acea questa... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>antoniociardo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Da cambiare assolutamente: con Acea paghi 6 euro al mese di commercializzazione, anzichè 12. Poi 0,314 euro/smc anzichè 0,56 euro/smc. Con Acea questa bolletta sarebbe venuta circa 33,25 euro in meno, ergo circa 107 euro</p><b>antoniociardo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qnobd1/comment/o1v6d4p/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>antoniociardo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qnobd1/comment/o1v6d4p/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Hermon Knowles</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ti consiglio di passare ad Acea pagheresti 52 cent di gas ma risparmieresti tantissimo sulla quota fissa di commercializzazione che avresti a 7,50!</p><b>Hermon Knowles</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/944320998379787/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Maria Grazia Falsetti Accardi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">IO ho fatto Acea fix luce e gas, on line ,senza operatore, e ho preso il prezzo più basso nei costi di commercializzazione, ( costi fissi ) a 6 euro, sia per la luce... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Maria Grazia Falsetti Accardi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">IO ho fatto Acea fix luce e gas, on line ,senza operatore, e ho preso il prezzo più basso nei costi di commercializzazione, ( costi fissi ) a 6 euro, sia per la luce che per il gas, con una tariffa luce do 0,12 cent , e per il gas a 0,31 per 1 anno</p><b>Maria Grazia Falsetti Accardi</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/739453702199852/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Maria Grazia Falsetti Accardi</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/739453702199852/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Davide Frenda</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Acea per il gas offre una delle tariffe più basse in circolazione, 31 centesimi a metro cubo con soli 6 euro di commercializzazione. Io l&#x27;ho attivata qualche giorno... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Davide Frenda</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Acea per il gas offre una delle tariffe più basse in circolazione, 31 centesimi a metro cubo con soli 6 euro di commercializzazione.&#10;Io l&#x27;ho attivata qualche giorno fa anche a casa mia, se vuoi attivarla contattami in privato.</p><b>Davide Frenda</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/868969402581614/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Davide Frenda</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/868969402581614/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Vorrei finalmente festeggiare con voi l&#x27;arrivo delle ultime due bollette luce e gas ricevute da Acea con tariffe assurde. Grazie a questo subreddit sono passato ad... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Vorrei finalmente festeggiare con voi l&#x27;arrivo delle ultime due bollette luce e gas ricevute da Acea con tariffe assurde. Grazie a questo subreddit sono passato ad Octopus e le tasche della famiglia ringrazieranno!&#10;&#10;Al momento con Octopus ho bloccato 0,099 €/kWh e 0,35 €/Smc. Ho fatto fare il cambio fornitore ai miei genitori (ex Eni) e all&#x27;ufficio dove lavoro. Inoltre con il link amico ho raccimolato un bel gruzzoletto di credito!&#10;&#10;GRAZIE!</p><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1r97zop/finalmente_le_ultime_due_bollette_con_acea_lucegas/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1r97zop/finalmente_le_ultime_due_bollette_con_acea_lucegas/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER - Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,2 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:72"><strong>7,2<small>/10</small></strong></div>
+    </a>
+    <div class="pn-cluster-copy">
+      <p class="pn-desc">Sul fronte del servizio clienti, i <strong>20 commenti</strong> analizzati ruotano attorno alla capacità dell'azienda di dare un <strong>seguito concreto alle richieste</strong>, che si tratti di cambi fornitura sul gas o di bollette da chiarire. Il problema principale non è tanto l'apertura della segnalazione, quanto la gestione dell'esito finale, con molte lamentele legate a <strong>ricontatti promessi ma mai arrivati</strong>.</p>
+      <div class="pn-points"><p>Un esempio riguarda il rifiuto dell'offerta Acea Fix per un <strong>errore sul codice PDR</strong>, avvenuto senza comunicazione diretta. Per pratiche sospese o reclami, conta ricevere una spiegazione chiara sul <strong>motivo del blocco</strong> o una conferma dell'avvenuta correzione.</p></div>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Canali di contatto per gli aggiornamenti</strong></td><td class="is-minus"><strong>Ricontatti promessi ma non arrivati</strong></td></tr>
+            <tr><td class="is-plus"><strong>Cambio della fornitura gas seguito dal servizio clienti</strong></td><td class="is-minus"><strong>Comunicazioni tardive sulle richieste respinte</strong></td></tr>
+            <tr><td class="is-plus"><strong>Schede offerta utili per chiarire le condizioni</strong></td><td class="is-minus"><strong>Reclami e bollette poco chiare da seguire</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>Ilaria</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Gli operatori di Acea ormai mi prendono in giro: uno mi dice che verrò richiamata entro la giornata, ma nessuno mi ha mai richiamata.</p><b>Ilaria</b>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Do Na</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Volevo cambiare il gas (avevo fatto richiesta a acea fix ma solo oggi a distanza di 1 mese e mezzo ho telefonato per avere notizie e la richiesta è stata rifiutata... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Do Na</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Volevo cambiare il gas (avevo fatto richiesta a acea fix ma solo oggi a distanza di 1 mese e mezzo ho telefonato per avere notizie e la richiesta è stata rifiutata errore Pdr ! Ok ho sbagliato ma un email?una comunicazione?  Zero! )</p><b>Do Na</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/888400643971823/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Do Na</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/888400643971823/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Ornella Bedini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Acea Energia ha avuto diverse segnalazioni e sanzioni delle autorità, è stata effettivamente multata più volte negli ultimi anni 2023 → multa Antitrust (~560 mila... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Ornella Bedini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Acea Energia ha avuto diverse segnalazioni e sanzioni delle autorità, è stata effettivamente multata più volte negli ultimi anni&#10;2023 → multa Antitrust (~560 mila €).&#10;2025 → multa privacy (~3 milioni €).&#10;2026 → nuova multa privacy (~2 milioni €)&#10;E segnalazioni di bollette poco chiare o ritardi nella gestione dei problemi.&#10;costi di voltura/subentro a volte sopra la media rispetto ad altri fornitori.</p><b>Ornella Bedini</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/897452813066606/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Ornella Bedini</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/897452813066606/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER - App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,3 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:73"><strong>7,3<small>/10</small></strong></div>
+    </a>
+    <div class="pn-cluster-copy">
+      <p class="pn-desc">I <strong>18 commenti</strong> raccolti sull'ecosistema digitale si concentrano sui <strong>disservizi dell'app MyAcea</strong> e delle bollette online, evidenziando problemi strutturali e concreti. Gli utenti segnalano che l'applicazione a volte <strong>non riconosce il profilo</strong> e impedisce la visualizzazione dei documenti, mentre sul sito i dati risultano presenti. Altri lamentano <strong>ritardi nel caricamento delle fatture</strong>.</p>
+      <div class="pn-points"><p>Queste <strong>anomalie informatiche</strong> diventano una preoccupazione concreta: senza accesso stabile ai canali digitali, il cliente fatica a conoscere <strong>importi, scadenze e prove di pagamento</strong>.</p></div>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Bolletta web prevista nelle offerte digitali</strong></td><td class="is-minus"><strong>App che non riconosce il profilo cliente</strong></td></tr>
+            <tr><td class="is-plus"><strong>Area clienti centrale per documenti e pagamenti</strong></td><td class="is-minus"><strong>Bollette online non caricate</strong></td></tr>
+            <tr><td class="is-plus"><strong>Sito usato come controllo quando l'app non funziona</strong></td><td class="is-minus"><strong>Ritardi che fanno temere solleciti o distacco</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@e5r2p9t4d</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Oggi per la prima volta ho installato nuova applicazione e non riesco ad accedere alle mie bollette, mi chiede sempre confermare il mio profilo, dopo tutti i... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@e5r2p9t4d</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Oggi per la prima volta ho installato  nuova applicazione e non riesco ad accedere  alle mie bollette, mi chiede sempre confermare il mio profilo, dopo tutti i  campi compilati mi scrive:&quot;non abbiamo trovato il tuo profilo&quot;, pero se vado sul sito principale di ACEA- il mio profilo c&#x27;è con le stesse informazioni  personali. Perché  avete complicato così  la vita delle persone? La vecchia  applicazione era molto semplice, adesso avete cambiato  l&#x27;applicazione e non riesco a vedere le mie bollette...</p><b>@e5r2p9t4d</b><a class="pn-link" href="https://www.youtube.com/watch?v=E_wXwmgaOfc&amp;lc=UgzeQonsowx62xQA_wd4AaABAg" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@e5r2p9t4d</b><a class="pn-link" href="https://www.youtube.com/watch?v=E_wXwmgaOfc&amp;lc=UgzeQonsowx62xQA_wd4AaABAg" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Stefano Di Stefano</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Va bene ma siamo a agosto e non sono ancora state caricate ci vuole tempo? A Me arriva ogni 2 mesi intorno al 20 , da luglio del 20 che aspetto sia sul sito... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Stefano Di Stefano</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Va bene ma siamo a agosto e non sono ancora state caricate ci vuole tempo? A Me arriva ogni 2 mesi intorno al 20 , da luglio del 20 che aspetto sia sul sito sia nella modalità classica di arrivo online , ho telefonato ma causa ritardi per rinnovo o bolletta sintetica niente oggi è 2 agosto, se vado in ferie al ritorno , mi trovo l&#x27; allaccio luce tagliato o sollecito pagamento via postale almeno spero con Bolletta Cartacea? O mi arriva una telefonata sollecito? Io non mi porto il pc in viaggio causa tentato furto a Fiumicino a suo tempo e controlli in entrata Grazie</p><b>Stefano Di Stefano</b><a class="pn-link" href="https://www.facebook.com/AceaEnergia/posts/da-luglio-2025-la-tua-bolletta-luce-e-gas-si-rinnova-in-modo-ancora-più-semplice/1180694650765207/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Stefano Di Stefano</b><a class="pn-link" href="https://www.facebook.com/AceaEnergia/posts/da-luglio-2025-la-tua-bolletta-luce-e-gas-si-rinnova-in-modo-ancora-più-semplice/1180694650765207/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@andrea15e15</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Due anni che non arriva la bolletta a casa di mio padre che ha 88 anni ed è malato. Io da figlio non posso fare reclamo e sono talmente ignoranti e bifolchi che... <label class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@andrea15e15</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Due anni che non arriva la bolletta a casa di mio padre che ha 88 anni ed è malato. Io da figlio non posso fare reclamo e sono talmente ignoranti e bifolchi che mi attaccano il telefono in faccia. Se volete un consiglio, sia per acqua e sia per energia elettrica evitate come la peste Acea</p><b>@andrea15e15</b><a class="pn-link" href="https://www.youtube.com/watch?v=KjVOjgCprgU" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@andrea15e15</b><a class="pn-link" href="https://www.youtube.com/watch?v=KjVOjgCprgU" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER - Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,9 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:69"><strong>6,9<small>/10</small></strong></div>
+    </a>
+    <div class="pn-cluster-copy">
+      <p class="pn-desc">Per l'attivazione e il cambio di fornitore, i <strong>20 commenti</strong> raccolti evidenziano soprattutto richieste bloccate o rifiutate, tra cui contratti Acea Fix respinti, errori nei dati del PDR, esiti negativi sul controllo del credito e attivazioni rimaste congelate per mesi. La situazione più complessa descritta dagli utenti riguarda un <strong>subentro richiesto per un'utenza da 3 kW ma attivato erroneamente a 25 kW</strong>, con un conseguente conguaglio contestato.</p>
+      <div class="pn-points"><p>Queste testimonianze mostrano quanto sia rischioso dare per scontato il buon esito del passaggio, rendendo importante verificare subito <strong>la potenza applicata e l'esattezza dei codici identificativi</strong> per evitare di accorgersi del problema quando la pratica è già diventata difficile da gestire.</p></div>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Attivazione online possibile senza operatore</strong></td><td class="is-minus"><strong>Richieste rifiutate o bloccate per settimane</strong></td></tr>
+            <tr><td class="is-plus"><strong>Offerte disponibili per il cambio di fornitore</strong></td><td class="is-minus"><strong>Rifiuti per controllo credito poco chiari</strong></td></tr>
+            <tr><td class="is-plus"><strong>Dati tecnici indicati nei passaggi di attivazione</strong></td><td class="is-minus"><strong>Potenza attivata diversa da quella richiesta</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Martina B.</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ho sottoscritto un’offerta a gennaio convinta che l’attivazione fosse in corso, per poi scoprire mesi dopo che tutto era bloccato.</p><b>Martina B.</b>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Rosa Andriani</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">A me acea fix mi ha rifiutato il contratto come cattiva pagatrice! Roba da matti , li ho fatto vedere tutte le utenze pagate prima della scadenza anche... <label class="pn-more" for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Rosa Andriani</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">A me acea fix mi ha rifiutato il contratto come cattiva pagatrice! Roba da matti , li ho fatto vedere tutte le utenze pagate prima della scadenza anche! Busciardi, ora mi chiamano che vadano a pedalare ora.</p><b>Rosa Andriani</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/888400643971823/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Rosa Andriani</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/888400643971823/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Juris93</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Acea energia è forse la piu schizzinosa con i giovani si. E te lo dico avendo al momento 18 gestori e facendo questo lavoro da 6 anni , con 7 uffici che fan riferimento... <label class="pn-more" for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Juris93</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Acea energia è forse la piu schizzinosa con i giovani si. E te lo dico avendo al momento 18 gestori e facendo questo lavoro da 6 anni , con 7 uffici che fan riferimento a me ( non sono il titolare , mi occupo di assistenza/formazione e back office per la rete.  Piu ho il mio giro di clienti ).&#10;Te lo dico perche vedendo a fine mese i resoconti su 1000 contratti acea scarta il 95% degli under 30 con la scusa di ko credit check</p><b>Juris93</b><a class="pn-link" href="https://www.reddit.com/r/CasualIT/comments/1q8gqnh/forse_resto_senza_gas_e_non_so_come_risolvere/nynsiq0/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Juris93</b><a class="pn-link" href="https://www.reddit.com/r/CasualIT/comments/1q8gqnh/forse_resto_senza_gas_e_non_so_come_risolvere/nynsiq0/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>ShipLeader Daniele Miggiano</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">Gravissima esperienza con ACEA Energia. Ho richiesto nel 2023 un subentro a 3 kW, ma la fornitura è stata attivata a 25 kW senza alcuna mia autorizzazione. Dopo... <label class="pn-more" for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>ShipLeader Daniele Miggiano</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Gravissima esperienza con ACEA Energia.&#10;Ho richiesto nel 2023 un subentro a 3 kW, ma la fornitura è stata attivata a 25 kW senza alcuna mia autorizzazione. Dopo oltre un anno, ACEA ha emesso un conguaglio retroattivo di oltre 1.800€, chiedendomi il pagamento di somme non dovute.&#10;Nonostante i miei reclami e l’apertura di una procedura di conciliazione presso ARERA, in data 10/09/2025 ACEA ha addirittura sospeso la fornitura della mia attività commerciale, causando un danno enorme.&#10;Un comportamento che ritengo inaccettabile per una società che dovrebbe garantire correttezza e trasparenza.</p><b>ShipLeader Daniele Miggiano</b><a class="pn-link" href="https://www.facebook.com/AceaEnergia/posts/pfbid0ht4rKePKAsNVr6L99EL2t2nWtQsfH6a36sskRG8oMGzSdawvf6K96vAUVnguafAAl" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>ShipLeader Daniele Miggiano</b><a class="pn-link" href="https://www.facebook.com/AceaEnergia/posts/pfbid0ht4rKePKAsNVr6L99EL2t2nWtQsfH6a36sskRG8oMGzSdawvf6K96vAUVnguafAAl" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Partecipante anonimo</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Salve a tutti vorrei cambiare operatore luce ENERGIA attualmente sono ACEA ENERGIA SOLO QUESTO MESE HO PAGATO 300 EURO DI LUCE UNA VERA FOLLIA PER 2 PERSONE.</p><b>Partecipante anonimo</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/935480342597186/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER - Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,4 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:74"><strong>7,4<small>/10</small></strong></div>
+    </a>
+    <div class="pn-cluster-copy">
+      <p class="pn-desc">Sulla reputazione, i <strong>20 commenti</strong> analizzati mostrano un quadro spaccato in due. Se da un lato la <strong>fiducia si consolida</strong> di fronte alle <strong>esperienze più semplici</strong>, come un anno di fornitura senza intoppi o i piccoli vantaggi del programma fedeltà, dall'altro si indebolisce quando <strong>le bollette si fanno poco chiare</strong> o gli utenti menzionano le <strong>sanzioni ricevute dall'azienda</strong>.</p>
+      <div class="pn-points"><p>Il marchio Acea è sicuramente noto, ma la percezione della trasparenza cala non appena le persone si trovano a dover decifrare <strong>i costi nel tempo</strong> o a ricostruire l'andamento di una pratica burocratica con qualche difficoltà.</p></div>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Esperienze annuali senza problemi</strong></td><td class="is-minus"><strong>Sanzioni e segnalazioni critiche</strong></td></tr>
+            <tr><td class="is-plus"><strong>Valutazioni positive sull&#x27;azienda</strong></td><td class="is-minus"><strong>Bollette poco chiare</strong></td></tr>
+            <tr><td class="is-plus"><strong>Vantaggi del programma fedeltà</strong></td><td class="is-minus"><strong>Pratiche complesse da ricostruire</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Lucia Lepore</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Positiva, nessun problema, l&#x27;ho avuta per un anno</p><b>Lucia Lepore</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/913707878107766/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Andrea Chiarini</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Acea buon azienda</p><b>Andrea Chiarini</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/permalink/868969402581614/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>[deleted]</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">Avuto ACEA Energia per il gas per 1 anno (offerta a tasso variabile). Nessuno problema ed anzi, sono riuscito a guadagnare 5€ grazie al loro programma fedeltà. OT... <label class="pn-more" for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>[deleted]</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Avuto ACEA Energia per il gas per 1 anno (offerta a tasso variabile). Nessuno problema ed anzi, sono riuscito a guadagnare 5€ grazie al loro programma fedeltà.&#10;&#10;OT: in ogni caso ACEA Energia è stata recentemente venduta da ACEA ad ENI; probabilmente questione di tempo prima che il brand scompaia.</p><b>[deleted]</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1o4ysbr/comment/nj5xog9/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>[deleted]</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1o4ysbr/comment/nj5xog9/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE ACEA ENERGIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-acea-energia"} -->
+<h2 class="wp-block-heading" id="offerte-acea-energia">Le offerte disponibili di Acea Energia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di <strong>Acea Energia</strong> puoi confrontare una formula <strong>indicizzata</strong> e una soluzione a <strong>prezzo fisso</strong>. <strong>Acea Sprint Web luce e gas</strong> segue PUN e PSV con gestione digitale, mentre <strong>Acea Energia Fix</strong> punta sulla stabilità delle condizioni per 12 mesi.</p>
+    <p class="pn-desc">Prima di scegliere conviene verificare <strong>prezzo materia prima</strong>, <strong>quota fissa</strong>, durata delle condizioni e servizi inclusi: la stima mensile resta un riferimento indicativo, non il costo finale della bolletta.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Acea Sprint Web e Acea Energia Fix</h3>
+
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://www.aceaenergia.it/content/dam/acea-energia/rebranding/logos/logo-acea-energia.svg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;"><span aria-hidden="true">⭐</span><b>4,0 / 5</b><span style="color:#6f6500;">96 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Acea Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">$IT_acea_GAS_01_Text$</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
+      <p style="margin: 0 0 4px;"><b>Tipo:</b> Offerta indicizzata luce e gas</p>
+      <p style="margin: 0 0 4px;"><b>Materia prima luce:</b> $IT_acea_NRJ_01_F1_Prezzo$</p>
+      <p style="margin: 0 0 4px;"><b>Materia prima gas:</b> $IT_acea_GAS_01_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Gestione web e Bolletta Web</b></p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <b>Vantaggi:</b> formula variabile per chi vuole seguire PUN e PSV, luce 100% rinnovabile e gas con compensazione CO2.
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~95 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">2.700 kWh + 1.400 Smc/anno</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">PUN/PSV + spread</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;width:100%;max-width:220px;">
+        <div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://www.aceaenergia.it/content/dam/acea-energia/rebranding/logos/logo-acea-energia.svg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;"><span aria-hidden="true">⭐</span><b>4,0 / 5</b><span style="color:#6f6500;">96 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 6px;">Acea Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">$IT_acea_GAS_01_Text$</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 24px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~95 €</div>
+        <div style="font-size: 10px; color: #666;">Luce + gas</div>
+        <div style="font-size: 10px; color: #666;">PUN/PSV + spread</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;">
+      <p style="margin: 0 0 4px;"><b>Tipo:</b> indicizzata luce e gas</p>
+      <p style="margin: 0 0 4px;"><b>Luce:</b> $IT_acea_NRJ_01_F1_Prezzo$</p>
+      <p style="margin: 0 0 4px;"><b>Gas:</b> $IT_acea_GAS_01_Prezzo$</p>
+      <p style="margin: 0 0 8px;"><b>Gestione web</b></p>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <b>Vantaggi:</b> formula variabile su PUN e PSV, luce rinnovabile e gas compensato CO2.
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;width:100%;">
+      <div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div>
+    </a>
+  </div>
+
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://www.aceaenergia.it/content/dam/acea-energia/rebranding/logos/logo-acea-energia.svg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:13px;line-height:1;white-space:nowrap;"><span aria-hidden="true">⭐</span><b>4,2 / 5</b><span style="color:#6f6500;">91 voti</span></div>
+      <div style="font-size: 13px; color: #555;">Acea Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">Acea Energia Fix</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Luce: 0,125 €/kWh</b>
+      <p style="margin-top: 4px;"><b>CCV:</b> 90 €/anno per commodity</p>
+      <b>Offerta a prezzo fisso per 12 mesi, con luce da fonti rinnovabili e gas con compensazione CO₂.</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Prezzo luce monorario <strong>0,125 €/kWh</strong></li><li style="margin-bottom: 5px;">Gas <strong>0,520 €/Smc</strong></li><li style="margin-bottom: 0;">Bolletta web inclusa e prezzo bloccato 12 mesi</li></ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">~95 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">profilo luce + gas medio</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">prezzo fisso 12 mesi</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/energia-fix/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;width:100%;max-width:220px;">
+        <div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://www.aceaenergia.it/content/dam/acea-energia/rebranding/logos/logo-acea-energia.svg" alt="Acea Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#fff8db;border:1px solid #f0d275;border-radius:9999px;color:#3f3600;font-size:12px;line-height:1;white-space:nowrap;"><span aria-hidden="true">⭐</span><b>4,2 / 5</b><span style="color:#6f6500;">91 voti</span></div>
+        <div style="font-size: 12px; color: #555; margin-top: 6px;">Acea Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Acea Energia Fix</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 24px; font-weight: bold; color: #5a51ff; line-height: 1.1;">~95 €</div>
+        <div style="font-size: 10px; color: #666;">profilo luce + gas medio</div>
+        <div style="font-size: 10px; color: #666;">prezzo fisso 12 mesi</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Luce: 0,125 €/kWh</b> · <b>CCV:</b> 90 €/anno per commodity
+      <div style="margin-top: 4px;"><b>Offerta a prezzo fisso per 12 mesi, con luce da fonti rinnovabili e gas con compensazione CO₂.</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Prezzo luce monorario <strong>0,125 €/kWh</strong></li><li style="margin-bottom: 5px;">Gas <strong>0,520 €/Smc</strong></li><li style="margin-bottom: 0;">Bolletta web inclusa e prezzo bloccato 12 mesi</li></ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/energia-fix/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;width:100%;">
+      <div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border:1px solid #00c5af;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0;white-space:nowrap;">Scopri di più</div>
+    </a>
+  </div>
+
+  <p class="pn-desc" style="font-size: 13px; color: #555; margin-top: 8px;">*Le stime sono indicative e considerano solo le informazioni disponibili nelle schede offerta; trasporto, oneri, imposte, consumi reali e aggiornamenti delle condizioni possono modificare il totale finale.</p>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

@@ -2,13 +2,19 @@
 
 Registro iniziale di loghi e asset provider riusabili nelle pagine recensioni. Verificare sempre che il link sia ancora valido prima della pubblicazione.
 
-Fonte completa locale: `references/loghi_fornitori_wordpress.md`. Usa quel file come registro principale dei loghi quando il fornitore e' presente li'. Questa pagina resta una sintesi orientata al comparatore.
+Fonte completa locale: `references/loghi_fornitori_wordpress.md`. Usa quel file come registro principale dei loghi quando il fornitore è presente lì. Questa pagina resta una sintesi orientata al comparatore.
 
 ## Set Default Comparatore
 
-Il comparatore lavora sempre con 9 provider totali: fornitore principale + 8 competitor.
+Il comparatore lavora sempre con 14 provider totali: fornitore principale + 13 competitor.
 
-Se il fornitore principale e' uno dei provider sotto, usa gli altri 8 come competitor default. Se il fornitore principale non e' presente, aggiungilo e scegli 8 competitor da questo set, preferendo quelli piu' comparabili.
+Se il fornitore principale è uno dei provider sotto, usa gli altri provider disponibili come competitor default e integra fino a 13 competitor usando `references/loghi_fornitori_wordpress.md`, asset WordPress/Papernest o fonti interne verificate.
+
+Se il fornitore principale non è presente, aggiungilo e scegli 13 competitor preferendo quelli più comparabili.
+
+Regola:
+- il testo ranking deve essere coerente con il totale, es. `#1 su 14`;
+- non lasciare testi ranking legacy con totale 9.
 
 | Fornitore | Logo |
 |---|---|
@@ -22,11 +28,15 @@ Se il fornitore principale e' uno dei provider sotto, usa gli altri 8 come compe
 | Sorgenia | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png` |
 | Illumia | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png` |
 | NeN | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/logo_nen_blu.png` |
+| Acea | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png` |
+| Hera | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg` |
+| Engie | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg` |
+| Magis | `https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png` |
 
 ## Regole Uso Loghi
 
 - `alt` sempre nel formato `Logo [Fornitore]`.
 - Non usare loghi non ufficiali o crop scuri se esiste un asset Papernest pulito.
 - Se il logo ha sfondo trasparente, mantenerlo dentro card bianca con bordo leggero.
-- Se il provider non e' in questa sintesi, controlla prima `references/loghi_fornitori_wordpress.md`, poi gli asset WordPress/Papernest gia' usati.
+- Se il provider non è in questa sintesi, controlla prima `references/loghi_fornitori_wordpress.md`, poi gli asset WordPress/Papernest già usati.
 - Non hotlinkare da siti di terzi se esiste alternativa interna Papernest.

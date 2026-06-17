@@ -1,0 +1,1682 @@
+{
+  "topic": "condizionatori-spagna",
+  "model": "termofisico (involucro + apporti) — mercato ES — riusa tools/compute.py",
+  "constants": {
+    "price_eur_kwh": 0.129,
+    "price_period": "media anual 2026",
+    "t_ext_c": 33,
+    "setpoint_c": 26,
+    "delta_T_base": 7,
+    "season_days": 93,
+    "hours_day": 6,
+    "u_avg": 1.0,
+    "ach": 0.6,
+    "height_m": 2.7,
+    "irradiance": 250,
+    "shgc": 0.45,
+    "q_internal": 4,
+    "rho_c_air": 0.34,
+    "seer_Appp": 8.5,
+    "seer_G": 2.4
+  },
+  "params": [
+    {
+      "id": "mono",
+      "name": "Monolocale",
+      "m2": 45,
+      "splits": 1,
+      "a_disp": 60,
+      "a_window": 6,
+      "volume_m3": 121.5,
+      "k_cond": 60.0,
+      "k_inf": 24.8,
+      "k_tot": 84.8,
+      "q_solar": 675.0,
+      "q_internal": 180.0,
+      "q_gain": 855.0
+    },
+    {
+      "id": "apt",
+      "name": "Appartamento",
+      "m2": 90,
+      "splits": 2,
+      "a_disp": 150,
+      "a_window": 13,
+      "volume_m3": 243.0,
+      "k_cond": 150.0,
+      "k_inf": 49.6,
+      "k_tot": 199.6,
+      "q_solar": 1462.5,
+      "q_internal": 360.0,
+      "q_gain": 1822.5
+    },
+    {
+      "id": "villa",
+      "name": "Villa",
+      "m2": 140,
+      "splits": 3,
+      "a_disp": 320,
+      "a_window": 22,
+      "volume_m3": 378.0,
+      "k_cond": 320.0,
+      "k_inf": 77.1,
+      "k_tot": 397.1,
+      "q_solar": 2475.0,
+      "q_internal": 560.0,
+      "q_gain": 3035.0
+    }
+  ],
+  "combos": [
+    {
+      "dwelling_id": "mono",
+      "dwelling": "Monolocale",
+      "m2": 45,
+      "splits": 1,
+      "class": "A+++",
+      "seer": 8.5,
+      "k_cond": 60.0,
+      "k_inf": 24.8,
+      "k_tot": 84.8,
+      "q_solar": 675.0,
+      "q_internal": 180.0,
+      "q_gain": 855.0,
+      "delta_T": 7,
+      "power_envelope_w": 593.6,
+      "power_gain_w": 855.0,
+      "power_w": 1448.6,
+      "pct_apporti": 59.0,
+      "thermal_kwh_giorno": 8.69,
+      "thermal_kwh_season": 808.3,
+      "el_kwh_season": 95.1,
+      "season_eur": 12.27,
+      "eur_per_degree": 0.72,
+      "kwh_per_degree": 5.57,
+      "pct_per_degree_model": 5.9,
+      "sweep": [
+        {
+          "setpoint_c": 26,
+          "delta_T": 7,
+          "carico_involucro_w": 593.6,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1448.6,
+          "pct_apporti": 59.0,
+          "kwh_term_giorno": 8.692,
+          "kwh_el_giorno": 1.023,
+          "kwh_el_stagione": 95.1,
+          "eur_stagione": 12.27,
+          "sovracons_kwh_vs_base": null,
+          "incremento_eur_vs_base": null,
+          "cumulato_progressivo_eur": null
+        },
+        {
+          "setpoint_c": 25,
+          "delta_T": 8,
+          "carico_involucro_w": 678.4,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1533.4,
+          "pct_apporti": 55.8,
+          "kwh_term_giorno": 9.2,
+          "kwh_el_giorno": 1.082,
+          "kwh_el_stagione": 100.7,
+          "eur_stagione": 12.99,
+          "sovracons_kwh_vs_base": 5.6,
+          "incremento_eur_vs_base": 0.72,
+          "cumulato_progressivo_eur": 0.72
+        },
+        {
+          "setpoint_c": 24,
+          "delta_T": 9,
+          "carico_involucro_w": 763.2,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1618.2,
+          "pct_apporti": 52.8,
+          "kwh_term_giorno": 9.709,
+          "kwh_el_giorno": 1.142,
+          "kwh_el_stagione": 106.2,
+          "eur_stagione": 13.7,
+          "sovracons_kwh_vs_base": 11.1,
+          "incremento_eur_vs_base": 1.43,
+          "cumulato_progressivo_eur": 2.15
+        },
+        {
+          "setpoint_c": 23,
+          "delta_T": 10,
+          "carico_involucro_w": 848.0,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1703.0,
+          "pct_apporti": 50.2,
+          "kwh_term_giorno": 10.218,
+          "kwh_el_giorno": 1.202,
+          "kwh_el_stagione": 111.8,
+          "eur_stagione": 14.42,
+          "sovracons_kwh_vs_base": 16.7,
+          "incremento_eur_vs_base": 2.15,
+          "cumulato_progressivo_eur": 4.3
+        },
+        {
+          "setpoint_c": 22,
+          "delta_T": 11,
+          "carico_involucro_w": 932.8,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1787.8,
+          "pct_apporti": 47.8,
+          "kwh_term_giorno": 10.727,
+          "kwh_el_giorno": 1.262,
+          "kwh_el_stagione": 117.4,
+          "eur_stagione": 15.14,
+          "sovracons_kwh_vs_base": 22.3,
+          "incremento_eur_vs_base": 2.87,
+          "cumulato_progressivo_eur": 7.17
+        },
+        {
+          "setpoint_c": 21,
+          "delta_T": 12,
+          "carico_involucro_w": 1017.6,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1872.6,
+          "pct_apporti": 45.7,
+          "kwh_term_giorno": 11.236,
+          "kwh_el_giorno": 1.322,
+          "kwh_el_stagione": 122.9,
+          "eur_stagione": 15.86,
+          "sovracons_kwh_vs_base": 27.8,
+          "incremento_eur_vs_base": 3.59,
+          "cumulato_progressivo_eur": 10.76
+        },
+        {
+          "setpoint_c": 20,
+          "delta_T": 13,
+          "carico_involucro_w": 1102.4,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1957.4,
+          "pct_apporti": 43.7,
+          "kwh_term_giorno": 11.744,
+          "kwh_el_giorno": 1.382,
+          "kwh_el_stagione": 128.5,
+          "eur_stagione": 16.58,
+          "sovracons_kwh_vs_base": 33.4,
+          "incremento_eur_vs_base": 4.31,
+          "cumulato_progressivo_eur": 15.07
+        }
+      ]
+    },
+    {
+      "dwelling_id": "mono",
+      "dwelling": "Monolocale",
+      "m2": 45,
+      "splits": 1,
+      "class": "G",
+      "seer": 2.4,
+      "k_cond": 60.0,
+      "k_inf": 24.8,
+      "k_tot": 84.8,
+      "q_solar": 675.0,
+      "q_internal": 180.0,
+      "q_gain": 855.0,
+      "delta_T": 7,
+      "power_envelope_w": 593.6,
+      "power_gain_w": 855.0,
+      "power_w": 1448.6,
+      "pct_apporti": 59.0,
+      "thermal_kwh_giorno": 8.69,
+      "thermal_kwh_season": 808.3,
+      "el_kwh_season": 336.8,
+      "season_eur": 43.45,
+      "eur_per_degree": 2.54,
+      "kwh_per_degree": 19.72,
+      "pct_per_degree_model": 5.9,
+      "sweep": [
+        {
+          "setpoint_c": 26,
+          "delta_T": 7,
+          "carico_involucro_w": 593.6,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1448.6,
+          "pct_apporti": 59.0,
+          "kwh_term_giorno": 8.692,
+          "kwh_el_giorno": 3.622,
+          "kwh_el_stagione": 336.8,
+          "eur_stagione": 43.45,
+          "sovracons_kwh_vs_base": null,
+          "incremento_eur_vs_base": null,
+          "cumulato_progressivo_eur": null
+        },
+        {
+          "setpoint_c": 25,
+          "delta_T": 8,
+          "carico_involucro_w": 678.4,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1533.4,
+          "pct_apporti": 55.8,
+          "kwh_term_giorno": 9.2,
+          "kwh_el_giorno": 3.833,
+          "kwh_el_stagione": 356.5,
+          "eur_stagione": 45.99,
+          "sovracons_kwh_vs_base": 19.7,
+          "incremento_eur_vs_base": 2.54,
+          "cumulato_progressivo_eur": 2.54
+        },
+        {
+          "setpoint_c": 24,
+          "delta_T": 9,
+          "carico_involucro_w": 763.2,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1618.2,
+          "pct_apporti": 52.8,
+          "kwh_term_giorno": 9.709,
+          "kwh_el_giorno": 4.045,
+          "kwh_el_stagione": 376.2,
+          "eur_stagione": 48.53,
+          "sovracons_kwh_vs_base": 39.4,
+          "incremento_eur_vs_base": 5.08,
+          "cumulato_progressivo_eur": 7.62
+        },
+        {
+          "setpoint_c": 23,
+          "delta_T": 10,
+          "carico_involucro_w": 848.0,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1703.0,
+          "pct_apporti": 50.2,
+          "kwh_term_giorno": 10.218,
+          "kwh_el_giorno": 4.258,
+          "kwh_el_stagione": 395.9,
+          "eur_stagione": 51.08,
+          "sovracons_kwh_vs_base": 59.1,
+          "incremento_eur_vs_base": 7.63,
+          "cumulato_progressivo_eur": 15.25
+        },
+        {
+          "setpoint_c": 22,
+          "delta_T": 11,
+          "carico_involucro_w": 932.8,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1787.8,
+          "pct_apporti": 47.8,
+          "kwh_term_giorno": 10.727,
+          "kwh_el_giorno": 4.47,
+          "kwh_el_stagione": 415.7,
+          "eur_stagione": 53.62,
+          "sovracons_kwh_vs_base": 78.9,
+          "incremento_eur_vs_base": 10.17,
+          "cumulato_progressivo_eur": 25.42
+        },
+        {
+          "setpoint_c": 21,
+          "delta_T": 12,
+          "carico_involucro_w": 1017.6,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1872.6,
+          "pct_apporti": 45.7,
+          "kwh_term_giorno": 11.236,
+          "kwh_el_giorno": 4.682,
+          "kwh_el_stagione": 435.4,
+          "eur_stagione": 56.16,
+          "sovracons_kwh_vs_base": 98.6,
+          "incremento_eur_vs_base": 12.71,
+          "cumulato_progressivo_eur": 38.13
+        },
+        {
+          "setpoint_c": 20,
+          "delta_T": 13,
+          "carico_involucro_w": 1102.4,
+          "apporti_w": 855.0,
+          "carico_totale_w": 1957.4,
+          "pct_apporti": 43.7,
+          "kwh_term_giorno": 11.744,
+          "kwh_el_giorno": 4.893,
+          "kwh_el_stagione": 455.1,
+          "eur_stagione": 58.71,
+          "sovracons_kwh_vs_base": 118.3,
+          "incremento_eur_vs_base": 15.26,
+          "cumulato_progressivo_eur": 53.39
+        }
+      ]
+    },
+    {
+      "dwelling_id": "apt",
+      "dwelling": "Appartamento",
+      "m2": 90,
+      "splits": 2,
+      "class": "A+++",
+      "seer": 8.5,
+      "k_cond": 150.0,
+      "k_inf": 49.6,
+      "k_tot": 199.6,
+      "q_solar": 1462.5,
+      "q_internal": 360.0,
+      "q_gain": 1822.5,
+      "delta_T": 7,
+      "power_envelope_w": 1397.2,
+      "power_gain_w": 1822.5,
+      "power_w": 3219.7,
+      "pct_apporti": 56.6,
+      "thermal_kwh_giorno": 19.32,
+      "thermal_kwh_season": 1796.6,
+      "el_kwh_season": 211.4,
+      "season_eur": 27.27,
+      "eur_per_degree": 1.69,
+      "kwh_per_degree": 13.1,
+      "pct_per_degree_model": 6.2,
+      "sweep": [
+        {
+          "setpoint_c": 26,
+          "delta_T": 7,
+          "carico_involucro_w": 1397.2,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3219.7,
+          "pct_apporti": 56.6,
+          "kwh_term_giorno": 19.318,
+          "kwh_el_giorno": 2.273,
+          "kwh_el_stagione": 211.4,
+          "eur_stagione": 27.27,
+          "sovracons_kwh_vs_base": null,
+          "incremento_eur_vs_base": null,
+          "cumulato_progressivo_eur": null
+        },
+        {
+          "setpoint_c": 25,
+          "delta_T": 8,
+          "carico_involucro_w": 1596.8,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3419.3,
+          "pct_apporti": 53.3,
+          "kwh_term_giorno": 20.516,
+          "kwh_el_giorno": 2.414,
+          "kwh_el_stagione": 224.5,
+          "eur_stagione": 28.96,
+          "sovracons_kwh_vs_base": 13.1,
+          "incremento_eur_vs_base": 1.69,
+          "cumulato_progressivo_eur": 1.69
+        },
+        {
+          "setpoint_c": 24,
+          "delta_T": 9,
+          "carico_involucro_w": 1796.4,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3618.9,
+          "pct_apporti": 50.4,
+          "kwh_term_giorno": 21.713,
+          "kwh_el_giorno": 2.554,
+          "kwh_el_stagione": 237.6,
+          "eur_stagione": 30.65,
+          "sovracons_kwh_vs_base": 26.2,
+          "incremento_eur_vs_base": 3.38,
+          "cumulato_progressivo_eur": 5.07
+        },
+        {
+          "setpoint_c": 23,
+          "delta_T": 10,
+          "carico_involucro_w": 1996.0,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3818.5,
+          "pct_apporti": 47.7,
+          "kwh_term_giorno": 22.911,
+          "kwh_el_giorno": 2.695,
+          "kwh_el_stagione": 250.7,
+          "eur_stagione": 32.34,
+          "sovracons_kwh_vs_base": 39.3,
+          "incremento_eur_vs_base": 5.07,
+          "cumulato_progressivo_eur": 10.14
+        },
+        {
+          "setpoint_c": 22,
+          "delta_T": 11,
+          "carico_involucro_w": 2195.6,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 4018.1,
+          "pct_apporti": 45.4,
+          "kwh_term_giorno": 24.109,
+          "kwh_el_giorno": 2.836,
+          "kwh_el_stagione": 263.8,
+          "eur_stagione": 34.03,
+          "sovracons_kwh_vs_base": 52.4,
+          "incremento_eur_vs_base": 6.76,
+          "cumulato_progressivo_eur": 16.9
+        },
+        {
+          "setpoint_c": 21,
+          "delta_T": 12,
+          "carico_involucro_w": 2395.2,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 4217.7,
+          "pct_apporti": 43.2,
+          "kwh_term_giorno": 25.306,
+          "kwh_el_giorno": 2.977,
+          "kwh_el_stagione": 276.9,
+          "eur_stagione": 35.72,
+          "sovracons_kwh_vs_base": 65.5,
+          "incremento_eur_vs_base": 8.45,
+          "cumulato_progressivo_eur": 25.35
+        },
+        {
+          "setpoint_c": 20,
+          "delta_T": 13,
+          "carico_involucro_w": 2594.8,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 4417.3,
+          "pct_apporti": 41.3,
+          "kwh_term_giorno": 26.504,
+          "kwh_el_giorno": 3.118,
+          "kwh_el_stagione": 290.0,
+          "eur_stagione": 37.41,
+          "sovracons_kwh_vs_base": 78.6,
+          "incremento_eur_vs_base": 10.14,
+          "cumulato_progressivo_eur": 35.49
+        }
+      ]
+    },
+    {
+      "dwelling_id": "apt",
+      "dwelling": "Appartamento",
+      "m2": 90,
+      "splits": 2,
+      "class": "G",
+      "seer": 2.4,
+      "k_cond": 150.0,
+      "k_inf": 49.6,
+      "k_tot": 199.6,
+      "q_solar": 1462.5,
+      "q_internal": 360.0,
+      "q_gain": 1822.5,
+      "delta_T": 7,
+      "power_envelope_w": 1397.2,
+      "power_gain_w": 1822.5,
+      "power_w": 3219.7,
+      "pct_apporti": 56.6,
+      "thermal_kwh_giorno": 19.32,
+      "thermal_kwh_season": 1796.6,
+      "el_kwh_season": 748.6,
+      "season_eur": 96.57,
+      "eur_per_degree": 5.99,
+      "kwh_per_degree": 46.41,
+      "pct_per_degree_model": 6.2,
+      "sweep": [
+        {
+          "setpoint_c": 26,
+          "delta_T": 7,
+          "carico_involucro_w": 1397.2,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3219.7,
+          "pct_apporti": 56.6,
+          "kwh_term_giorno": 19.318,
+          "kwh_el_giorno": 8.049,
+          "kwh_el_stagione": 748.6,
+          "eur_stagione": 96.57,
+          "sovracons_kwh_vs_base": null,
+          "incremento_eur_vs_base": null,
+          "cumulato_progressivo_eur": null
+        },
+        {
+          "setpoint_c": 25,
+          "delta_T": 8,
+          "carico_involucro_w": 1596.8,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3419.3,
+          "pct_apporti": 53.3,
+          "kwh_term_giorno": 20.516,
+          "kwh_el_giorno": 8.548,
+          "kwh_el_stagione": 795.0,
+          "eur_stagione": 102.55,
+          "sovracons_kwh_vs_base": 46.4,
+          "incremento_eur_vs_base": 5.98,
+          "cumulato_progressivo_eur": 5.98
+        },
+        {
+          "setpoint_c": 24,
+          "delta_T": 9,
+          "carico_involucro_w": 1796.4,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3618.9,
+          "pct_apporti": 50.4,
+          "kwh_term_giorno": 21.713,
+          "kwh_el_giorno": 9.047,
+          "kwh_el_stagione": 841.4,
+          "eur_stagione": 108.54,
+          "sovracons_kwh_vs_base": 92.8,
+          "incremento_eur_vs_base": 11.97,
+          "cumulato_progressivo_eur": 17.95
+        },
+        {
+          "setpoint_c": 23,
+          "delta_T": 10,
+          "carico_involucro_w": 1996.0,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 3818.5,
+          "pct_apporti": 47.7,
+          "kwh_term_giorno": 22.911,
+          "kwh_el_giorno": 9.546,
+          "kwh_el_stagione": 887.8,
+          "eur_stagione": 114.53,
+          "sovracons_kwh_vs_base": 139.2,
+          "incremento_eur_vs_base": 17.96,
+          "cumulato_progressivo_eur": 35.91
+        },
+        {
+          "setpoint_c": 22,
+          "delta_T": 11,
+          "carico_involucro_w": 2195.6,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 4018.1,
+          "pct_apporti": 45.4,
+          "kwh_term_giorno": 24.109,
+          "kwh_el_giorno": 10.045,
+          "kwh_el_stagione": 934.2,
+          "eur_stagione": 120.51,
+          "sovracons_kwh_vs_base": 185.6,
+          "incremento_eur_vs_base": 23.94,
+          "cumulato_progressivo_eur": 59.85
+        },
+        {
+          "setpoint_c": 21,
+          "delta_T": 12,
+          "carico_involucro_w": 2395.2,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 4217.7,
+          "pct_apporti": 43.2,
+          "kwh_term_giorno": 25.306,
+          "kwh_el_giorno": 10.544,
+          "kwh_el_stagione": 980.6,
+          "eur_stagione": 126.5,
+          "sovracons_kwh_vs_base": 232.0,
+          "incremento_eur_vs_base": 29.93,
+          "cumulato_progressivo_eur": 89.78
+        },
+        {
+          "setpoint_c": 20,
+          "delta_T": 13,
+          "carico_involucro_w": 2594.8,
+          "apporti_w": 1822.5,
+          "carico_totale_w": 4417.3,
+          "pct_apporti": 41.3,
+          "kwh_term_giorno": 26.504,
+          "kwh_el_giorno": 11.043,
+          "kwh_el_stagione": 1027.0,
+          "eur_stagione": 132.49,
+          "sovracons_kwh_vs_base": 278.4,
+          "incremento_eur_vs_base": 35.92,
+          "cumulato_progressivo_eur": 125.7
+        }
+      ]
+    },
+    {
+      "dwelling_id": "villa",
+      "dwelling": "Villa",
+      "m2": 140,
+      "splits": 3,
+      "class": "A+++",
+      "seer": 8.5,
+      "k_cond": 320.0,
+      "k_inf": 77.1,
+      "k_tot": 397.1,
+      "q_solar": 2475.0,
+      "q_internal": 560.0,
+      "q_gain": 3035.0,
+      "delta_T": 7,
+      "power_envelope_w": 2779.7,
+      "power_gain_w": 3035.0,
+      "power_w": 5814.7,
+      "pct_apporti": 52.2,
+      "thermal_kwh_giorno": 34.89,
+      "thermal_kwh_season": 3244.6,
+      "el_kwh_season": 381.7,
+      "season_eur": 49.24,
+      "eur_per_degree": 3.36,
+      "kwh_per_degree": 26.07,
+      "pct_per_degree_model": 6.8,
+      "sweep": [
+        {
+          "setpoint_c": 26,
+          "delta_T": 7,
+          "carico_involucro_w": 2779.7,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 5814.7,
+          "pct_apporti": 52.2,
+          "kwh_term_giorno": 34.888,
+          "kwh_el_giorno": 4.104,
+          "kwh_el_stagione": 381.7,
+          "eur_stagione": 49.24,
+          "sovracons_kwh_vs_base": null,
+          "incremento_eur_vs_base": null,
+          "cumulato_progressivo_eur": null
+        },
+        {
+          "setpoint_c": 25,
+          "delta_T": 8,
+          "carico_involucro_w": 3176.8,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 6211.8,
+          "pct_apporti": 48.9,
+          "kwh_term_giorno": 37.271,
+          "kwh_el_giorno": 4.385,
+          "kwh_el_stagione": 407.8,
+          "eur_stagione": 52.6,
+          "sovracons_kwh_vs_base": 26.1,
+          "incremento_eur_vs_base": 3.36,
+          "cumulato_progressivo_eur": 3.36
+        },
+        {
+          "setpoint_c": 24,
+          "delta_T": 9,
+          "carico_involucro_w": 3573.9,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 6608.9,
+          "pct_apporti": 45.9,
+          "kwh_term_giorno": 39.653,
+          "kwh_el_giorno": 4.665,
+          "kwh_el_stagione": 433.9,
+          "eur_stagione": 55.97,
+          "sovracons_kwh_vs_base": 52.2,
+          "incremento_eur_vs_base": 6.73,
+          "cumulato_progressivo_eur": 10.09
+        },
+        {
+          "setpoint_c": 23,
+          "delta_T": 10,
+          "carico_involucro_w": 3971.0,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 7006.0,
+          "pct_apporti": 43.3,
+          "kwh_term_giorno": 42.036,
+          "kwh_el_giorno": 4.945,
+          "kwh_el_stagione": 459.9,
+          "eur_stagione": 59.33,
+          "sovracons_kwh_vs_base": 78.2,
+          "incremento_eur_vs_base": 10.09,
+          "cumulato_progressivo_eur": 20.18
+        },
+        {
+          "setpoint_c": 22,
+          "delta_T": 11,
+          "carico_involucro_w": 4368.1,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 7403.1,
+          "pct_apporti": 41.0,
+          "kwh_term_giorno": 44.419,
+          "kwh_el_giorno": 5.226,
+          "kwh_el_stagione": 486.0,
+          "eur_stagione": 62.69,
+          "sovracons_kwh_vs_base": 104.3,
+          "incremento_eur_vs_base": 13.45,
+          "cumulato_progressivo_eur": 33.63
+        },
+        {
+          "setpoint_c": 21,
+          "delta_T": 12,
+          "carico_involucro_w": 4765.2,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 7800.2,
+          "pct_apporti": 38.9,
+          "kwh_term_giorno": 46.801,
+          "kwh_el_giorno": 5.506,
+          "kwh_el_stagione": 512.1,
+          "eur_stagione": 66.06,
+          "sovracons_kwh_vs_base": 130.4,
+          "incremento_eur_vs_base": 16.82,
+          "cumulato_progressivo_eur": 50.45
+        },
+        {
+          "setpoint_c": 20,
+          "delta_T": 13,
+          "carico_involucro_w": 5162.3,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 8197.3,
+          "pct_apporti": 37.0,
+          "kwh_term_giorno": 49.184,
+          "kwh_el_giorno": 5.786,
+          "kwh_el_stagione": 538.1,
+          "eur_stagione": 69.42,
+          "sovracons_kwh_vs_base": 156.4,
+          "incremento_eur_vs_base": 20.18,
+          "cumulato_progressivo_eur": 70.63
+        }
+      ]
+    },
+    {
+      "dwelling_id": "villa",
+      "dwelling": "Villa",
+      "m2": 140,
+      "splits": 3,
+      "class": "G",
+      "seer": 2.4,
+      "k_cond": 320.0,
+      "k_inf": 77.1,
+      "k_tot": 397.1,
+      "q_solar": 2475.0,
+      "q_internal": 560.0,
+      "q_gain": 3035.0,
+      "delta_T": 7,
+      "power_envelope_w": 2779.7,
+      "power_gain_w": 3035.0,
+      "power_w": 5814.7,
+      "pct_apporti": 52.2,
+      "thermal_kwh_giorno": 34.89,
+      "thermal_kwh_season": 3244.6,
+      "el_kwh_season": 1351.9,
+      "season_eur": 174.4,
+      "eur_per_degree": 11.91,
+      "kwh_per_degree": 92.33,
+      "pct_per_degree_model": 6.8,
+      "sweep": [
+        {
+          "setpoint_c": 26,
+          "delta_T": 7,
+          "carico_involucro_w": 2779.7,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 5814.7,
+          "pct_apporti": 52.2,
+          "kwh_term_giorno": 34.888,
+          "kwh_el_giorno": 14.537,
+          "kwh_el_stagione": 1351.9,
+          "eur_stagione": 174.4,
+          "sovracons_kwh_vs_base": null,
+          "incremento_eur_vs_base": null,
+          "cumulato_progressivo_eur": null
+        },
+        {
+          "setpoint_c": 25,
+          "delta_T": 8,
+          "carico_involucro_w": 3176.8,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 6211.8,
+          "pct_apporti": 48.9,
+          "kwh_term_giorno": 37.271,
+          "kwh_el_giorno": 15.53,
+          "kwh_el_stagione": 1444.2,
+          "eur_stagione": 186.31,
+          "sovracons_kwh_vs_base": 92.3,
+          "incremento_eur_vs_base": 11.91,
+          "cumulato_progressivo_eur": 11.91
+        },
+        {
+          "setpoint_c": 24,
+          "delta_T": 9,
+          "carico_involucro_w": 3573.9,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 6608.9,
+          "pct_apporti": 45.9,
+          "kwh_term_giorno": 39.653,
+          "kwh_el_giorno": 16.522,
+          "kwh_el_stagione": 1536.6,
+          "eur_stagione": 198.22,
+          "sovracons_kwh_vs_base": 184.7,
+          "incremento_eur_vs_base": 23.82,
+          "cumulato_progressivo_eur": 35.73
+        },
+        {
+          "setpoint_c": 23,
+          "delta_T": 10,
+          "carico_involucro_w": 3971.0,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 7006.0,
+          "pct_apporti": 43.3,
+          "kwh_term_giorno": 42.036,
+          "kwh_el_giorno": 17.515,
+          "kwh_el_stagione": 1628.9,
+          "eur_stagione": 210.13,
+          "sovracons_kwh_vs_base": 277.0,
+          "incremento_eur_vs_base": 35.73,
+          "cumulato_progressivo_eur": 71.46
+        },
+        {
+          "setpoint_c": 22,
+          "delta_T": 11,
+          "carico_involucro_w": 4368.1,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 7403.1,
+          "pct_apporti": 41.0,
+          "kwh_term_giorno": 44.419,
+          "kwh_el_giorno": 18.508,
+          "kwh_el_stagione": 1721.2,
+          "eur_stagione": 222.04,
+          "sovracons_kwh_vs_base": 369.3,
+          "incremento_eur_vs_base": 47.64,
+          "cumulato_progressivo_eur": 119.1
+        },
+        {
+          "setpoint_c": 21,
+          "delta_T": 12,
+          "carico_involucro_w": 4765.2,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 7800.2,
+          "pct_apporti": 38.9,
+          "kwh_term_giorno": 46.801,
+          "kwh_el_giorno": 19.5,
+          "kwh_el_stagione": 1813.5,
+          "eur_stagione": 233.95,
+          "sovracons_kwh_vs_base": 461.6,
+          "incremento_eur_vs_base": 59.55,
+          "cumulato_progressivo_eur": 178.65
+        },
+        {
+          "setpoint_c": 20,
+          "delta_T": 13,
+          "carico_involucro_w": 5162.3,
+          "apporti_w": 3035.0,
+          "carico_totale_w": 8197.3,
+          "pct_apporti": 37.0,
+          "kwh_term_giorno": 49.184,
+          "kwh_el_giorno": 20.493,
+          "kwh_el_stagione": 1905.9,
+          "eur_stagione": 245.86,
+          "sovracons_kwh_vs_base": 554.0,
+          "incremento_eur_vs_base": 71.46,
+          "cumulato_progressivo_eur": 250.11
+        }
+      ]
+    }
+  ],
+  "a12_degree": [
+    {
+      "dwelling": "Monolocale",
+      "class": "A+++",
+      "seer": 8.5,
+      "base_eur": 12.27,
+      "eur_per_degree": 0.72,
+      "kwh_per_degree": 5.57,
+      "pct_per_degree_model": 5.9,
+      "linear": true,
+      "check": [
+        {
+          "degrees": 1,
+          "cumulative_eur": 0.72,
+          "pct_of_base": 5.9
+        },
+        {
+          "degrees": 2,
+          "cumulative_eur": 1.44,
+          "pct_of_base": 11.7
+        },
+        {
+          "degrees": 3,
+          "cumulative_eur": 2.16,
+          "pct_of_base": 17.6
+        },
+        {
+          "degrees": 4,
+          "cumulative_eur": 2.88,
+          "pct_of_base": 23.5
+        },
+        {
+          "degrees": 5,
+          "cumulative_eur": 3.6,
+          "pct_of_base": 29.3
+        },
+        {
+          "degrees": 6,
+          "cumulative_eur": 4.32,
+          "pct_of_base": 35.2
+        }
+      ],
+      "equal_steps": {
+        "step_26_24": 1.44,
+        "step_24_22": 1.44,
+        "identical": true
+      }
+    },
+    {
+      "dwelling": "Monolocale",
+      "class": "G",
+      "seer": 2.4,
+      "base_eur": 43.45,
+      "eur_per_degree": 2.54,
+      "kwh_per_degree": 19.72,
+      "pct_per_degree_model": 5.9,
+      "linear": true,
+      "check": [
+        {
+          "degrees": 1,
+          "cumulative_eur": 2.54,
+          "pct_of_base": 5.8
+        },
+        {
+          "degrees": 2,
+          "cumulative_eur": 5.08,
+          "pct_of_base": 11.7
+        },
+        {
+          "degrees": 3,
+          "cumulative_eur": 7.62,
+          "pct_of_base": 17.5
+        },
+        {
+          "degrees": 4,
+          "cumulative_eur": 10.16,
+          "pct_of_base": 23.4
+        },
+        {
+          "degrees": 5,
+          "cumulative_eur": 12.7,
+          "pct_of_base": 29.2
+        },
+        {
+          "degrees": 6,
+          "cumulative_eur": 15.24,
+          "pct_of_base": 35.1
+        }
+      ],
+      "equal_steps": {
+        "step_26_24": 5.08,
+        "step_24_22": 5.08,
+        "identical": true
+      }
+    },
+    {
+      "dwelling": "Appartamento",
+      "class": "A+++",
+      "seer": 8.5,
+      "base_eur": 27.27,
+      "eur_per_degree": 1.69,
+      "kwh_per_degree": 13.1,
+      "pct_per_degree_model": 6.2,
+      "linear": true,
+      "check": [
+        {
+          "degrees": 1,
+          "cumulative_eur": 1.69,
+          "pct_of_base": 6.2
+        },
+        {
+          "degrees": 2,
+          "cumulative_eur": 3.38,
+          "pct_of_base": 12.4
+        },
+        {
+          "degrees": 3,
+          "cumulative_eur": 5.07,
+          "pct_of_base": 18.6
+        },
+        {
+          "degrees": 4,
+          "cumulative_eur": 6.76,
+          "pct_of_base": 24.8
+        },
+        {
+          "degrees": 5,
+          "cumulative_eur": 8.45,
+          "pct_of_base": 31.0
+        },
+        {
+          "degrees": 6,
+          "cumulative_eur": 10.14,
+          "pct_of_base": 37.2
+        }
+      ],
+      "equal_steps": {
+        "step_26_24": 3.38,
+        "step_24_22": 3.38,
+        "identical": true
+      }
+    },
+    {
+      "dwelling": "Appartamento",
+      "class": "G",
+      "seer": 2.4,
+      "base_eur": 96.57,
+      "eur_per_degree": 5.99,
+      "kwh_per_degree": 46.41,
+      "pct_per_degree_model": 6.2,
+      "linear": true,
+      "check": [
+        {
+          "degrees": 1,
+          "cumulative_eur": 5.99,
+          "pct_of_base": 6.2
+        },
+        {
+          "degrees": 2,
+          "cumulative_eur": 11.98,
+          "pct_of_base": 12.4
+        },
+        {
+          "degrees": 3,
+          "cumulative_eur": 17.97,
+          "pct_of_base": 18.6
+        },
+        {
+          "degrees": 4,
+          "cumulative_eur": 23.96,
+          "pct_of_base": 24.8
+        },
+        {
+          "degrees": 5,
+          "cumulative_eur": 29.95,
+          "pct_of_base": 31.0
+        },
+        {
+          "degrees": 6,
+          "cumulative_eur": 35.94,
+          "pct_of_base": 37.2
+        }
+      ],
+      "equal_steps": {
+        "step_26_24": 11.98,
+        "step_24_22": 11.98,
+        "identical": true
+      }
+    },
+    {
+      "dwelling": "Villa",
+      "class": "A+++",
+      "seer": 8.5,
+      "base_eur": 49.24,
+      "eur_per_degree": 3.36,
+      "kwh_per_degree": 26.07,
+      "pct_per_degree_model": 6.8,
+      "linear": true,
+      "check": [
+        {
+          "degrees": 1,
+          "cumulative_eur": 3.36,
+          "pct_of_base": 6.8
+        },
+        {
+          "degrees": 2,
+          "cumulative_eur": 6.72,
+          "pct_of_base": 13.6
+        },
+        {
+          "degrees": 3,
+          "cumulative_eur": 10.08,
+          "pct_of_base": 20.5
+        },
+        {
+          "degrees": 4,
+          "cumulative_eur": 13.44,
+          "pct_of_base": 27.3
+        },
+        {
+          "degrees": 5,
+          "cumulative_eur": 16.8,
+          "pct_of_base": 34.1
+        },
+        {
+          "degrees": 6,
+          "cumulative_eur": 20.16,
+          "pct_of_base": 40.9
+        }
+      ],
+      "equal_steps": {
+        "step_26_24": 6.72,
+        "step_24_22": 6.72,
+        "identical": true
+      }
+    },
+    {
+      "dwelling": "Villa",
+      "class": "G",
+      "seer": 2.4,
+      "base_eur": 174.4,
+      "eur_per_degree": 11.91,
+      "kwh_per_degree": 92.33,
+      "pct_per_degree_model": 6.8,
+      "linear": true,
+      "check": [
+        {
+          "degrees": 1,
+          "cumulative_eur": 11.91,
+          "pct_of_base": 6.8
+        },
+        {
+          "degrees": 2,
+          "cumulative_eur": 23.82,
+          "pct_of_base": 13.7
+        },
+        {
+          "degrees": 3,
+          "cumulative_eur": 35.73,
+          "pct_of_base": 20.5
+        },
+        {
+          "degrees": 4,
+          "cumulative_eur": 47.64,
+          "pct_of_base": 27.3
+        },
+        {
+          "degrees": 5,
+          "cumulative_eur": 59.55,
+          "pct_of_base": 34.1
+        },
+        {
+          "degrees": 6,
+          "cumulative_eur": 71.46,
+          "pct_of_base": 41.0
+        }
+      ],
+      "equal_steps": {
+        "step_26_24": 23.82,
+        "step_24_22": 23.82,
+        "identical": true
+      }
+    }
+  ],
+  "a3_rating_impact": [
+    {
+      "dwelling": "Monolocale",
+      "m2": 45,
+      "thermal_kwh": 808.3,
+      "kwh_G": 336.8,
+      "kwh_Appp": 95.1,
+      "eur_G": 43.45,
+      "eur_Appp": 12.27,
+      "eur_saved_season": 31.18,
+      "pct_cut": 71.8,
+      "kwh_saved": 241.7,
+      "co2_saved_kg": 62.4,
+      "payback_years": 8.0,
+      "saving_5yr": 156.0,
+      "saving_lifespan": 374.0,
+      "cost_lifespan_G": 521.0,
+      "cost_lifespan_Appp": 147.0
+    },
+    {
+      "dwelling": "Appartamento",
+      "m2": 90,
+      "thermal_kwh": 1796.6,
+      "kwh_G": 748.6,
+      "kwh_Appp": 211.4,
+      "eur_G": 96.57,
+      "eur_Appp": 27.27,
+      "eur_saved_season": 69.3,
+      "pct_cut": 71.8,
+      "kwh_saved": 537.2,
+      "co2_saved_kg": 138.6,
+      "payback_years": 3.6,
+      "saving_5yr": 346.0,
+      "saving_lifespan": 832.0,
+      "cost_lifespan_G": 1159.0,
+      "cost_lifespan_Appp": 327.0
+    },
+    {
+      "dwelling": "Villa",
+      "m2": 140,
+      "thermal_kwh": 3244.6,
+      "kwh_G": 1351.9,
+      "kwh_Appp": 381.7,
+      "eur_G": 174.4,
+      "eur_Appp": 49.24,
+      "eur_saved_season": 125.16,
+      "pct_cut": 71.8,
+      "kwh_saved": 970.2,
+      "co2_saved_kg": 250.3,
+      "payback_years": 2.0,
+      "saving_5yr": 626.0,
+      "saving_lifespan": 1502.0,
+      "cost_lifespan_G": 2093.0,
+      "cost_lifespan_Appp": 591.0
+    }
+  ],
+  "a4_modes": {
+    "fan_only": "[DA CALCOLARE: potenza ventola interna nameplate non reperita da scheda tecnica ES citabile]",
+    "fan_speed": "[DA CALCOLARE: input min/max nameplate non reperito]",
+    "dry_mode": "[DA CALCOLARE: nessuna misura ES citabile del consumo in deumidificazione vs frio]",
+    "note": "OCU (qualitativo, nessun numero): in giornate umide miti (22-26 C, UR>60%) il modo dry puo' ridurre il consumo vs frio. Carico LATENTE non modellato dal motore sensibile.",
+    "method_gap": "Il motore modella solo carico SENSIBILE (frio). Ventola-sola e fan-speed richiedono potenza targa per unita'; deumidificazione e' carico LATENTE non modellato. Nessun numero ES citabile reperito -> non si stima."
+  },
+  "a5_big_house_paradox": {
+    "ranking": [
+      {
+        "label": "Monolocale A+++ (45m²)",
+        "m2": 45,
+        "kwh": 95.1,
+        "eur": 12.27,
+        "eur_per_m2": 0.27
+      },
+      {
+        "label": "Appartamento A+++ (90m²)",
+        "m2": 90,
+        "kwh": 211.4,
+        "eur": 27.27,
+        "eur_per_m2": 0.3
+      },
+      {
+        "label": "Monolocale G (45m²)",
+        "m2": 45,
+        "kwh": 336.8,
+        "eur": 43.45,
+        "eur_per_m2": 0.97
+      },
+      {
+        "label": "Villa A+++ (140m²)",
+        "m2": 140,
+        "kwh": 381.7,
+        "eur": 49.24,
+        "eur_per_m2": 0.35
+      },
+      {
+        "label": "Appartamento G (90m²)",
+        "m2": 90,
+        "kwh": 748.6,
+        "eur": 96.57,
+        "eur_per_m2": 1.07
+      },
+      {
+        "label": "Villa G (140m²)",
+        "m2": 140,
+        "kwh": 1351.9,
+        "eur": 174.4,
+        "eur_per_m2": 1.25
+      }
+    ],
+    "pairs": [
+      {
+        "small": "Monolocale G (45m²)",
+        "small_kwh": 336.8,
+        "small_eur": 43.45,
+        "big": "Appartamento A+++ (90m²)",
+        "big_kwh": 211.4,
+        "big_eur": 27.27,
+        "ratio_eur": 1.59,
+        "paradox_holds": true
+      },
+      {
+        "small": "Monolocale G (45m²)",
+        "small_kwh": 336.8,
+        "small_eur": 43.45,
+        "big": "Villa A+++ (140m²)",
+        "big_kwh": 381.7,
+        "big_eur": 49.24,
+        "ratio_eur": 0.88,
+        "paradox_holds": false
+      },
+      {
+        "small": "Appartamento G (90m²)",
+        "small_kwh": 748.6,
+        "small_eur": 96.57,
+        "big": "Villa A+++ (140m²)",
+        "big_kwh": 381.7,
+        "big_eur": 49.24,
+        "ratio_eur": 1.96,
+        "paradox_holds": true
+      }
+    ]
+  },
+  "projections": {
+    "price_scenarios": {
+      "scenarios": [
+        "ES 2024 (mín. reciente)",
+        "ES 2026 (actual)",
+        "ES 2022 (crisis real)",
+        "Estrés +20%"
+      ],
+      "prices": {
+        "ES 2024 (mín. reciente)": 0.128,
+        "ES 2026 (actual)": 0.129,
+        "ES 2022 (crisis real)": 0.287,
+        "Estrés +20%": 0.1548
+      },
+      "rows": [
+        {
+          "combo": "Monolocale A+++",
+          "kwh": 95.1,
+          "ES 2024 (mín. reciente)": 12.17,
+          "ES 2026 (actual)": 12.27,
+          "ES 2022 (crisis real)": 27.29,
+          "Estrés +20%": 14.72
+        },
+        {
+          "combo": "Monolocale G",
+          "kwh": 336.8,
+          "ES 2024 (mín. reciente)": 43.11,
+          "ES 2026 (actual)": 43.45,
+          "ES 2022 (crisis real)": 96.66,
+          "Estrés +20%": 52.14
+        },
+        {
+          "combo": "Appartamento A+++",
+          "kwh": 211.4,
+          "ES 2024 (mín. reciente)": 27.06,
+          "ES 2026 (actual)": 27.27,
+          "ES 2022 (crisis real)": 60.67,
+          "Estrés +20%": 32.72
+        },
+        {
+          "combo": "Appartamento G",
+          "kwh": 748.6,
+          "ES 2024 (mín. reciente)": 95.82,
+          "ES 2026 (actual)": 96.57,
+          "ES 2022 (crisis real)": 214.85,
+          "Estrés +20%": 115.88
+        },
+        {
+          "combo": "Villa A+++",
+          "kwh": 381.7,
+          "ES 2024 (mín. reciente)": 48.86,
+          "ES 2026 (actual)": 49.24,
+          "ES 2022 (crisis real)": 109.55,
+          "Estrés +20%": 59.09
+        },
+        {
+          "combo": "Villa G",
+          "kwh": 1351.9,
+          "ES 2024 (mín. reciente)": 173.04,
+          "ES 2026 (actual)": 174.4,
+          "ES 2022 (crisis real)": 388.0,
+          "Estrés +20%": 209.27
+        }
+      ]
+    },
+    "climate": {
+      "degrees": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "combo": "Monolocale A+++",
+          "base_eur": 12.27,
+          "+1C": 12.99,
+          "+2C": 13.71,
+          "+3C": 14.43
+        },
+        {
+          "combo": "Monolocale G",
+          "base_eur": 43.45,
+          "+1C": 45.99,
+          "+2C": 48.53,
+          "+3C": 51.07
+        },
+        {
+          "combo": "Appartamento A+++",
+          "base_eur": 27.27,
+          "+1C": 28.96,
+          "+2C": 30.65,
+          "+3C": 32.34
+        },
+        {
+          "combo": "Appartamento G",
+          "base_eur": 96.57,
+          "+1C": 102.56,
+          "+2C": 108.55,
+          "+3C": 114.54
+        },
+        {
+          "combo": "Villa A+++",
+          "base_eur": 49.24,
+          "+1C": 52.6,
+          "+2C": 55.96,
+          "+3C": 59.32
+        },
+        {
+          "combo": "Villa G",
+          "base_eur": 174.4,
+          "+1C": 186.31,
+          "+2C": 198.22,
+          "+3C": 210.13
+        }
+      ]
+    },
+    "multiyear": {
+      "lifespan_years": 12,
+      "rows": [
+        {
+          "combo": "Monolocale A+++",
+          "y1": 12.27,
+          "y5": 61.0,
+          "y10": 123.0,
+          "y12_vida": 147.0
+        },
+        {
+          "combo": "Monolocale G",
+          "y1": 43.45,
+          "y5": 217.0,
+          "y10": 434.0,
+          "y12_vida": 521.0
+        },
+        {
+          "combo": "Appartamento A+++",
+          "y1": 27.27,
+          "y5": 136.0,
+          "y10": 273.0,
+          "y12_vida": 327.0
+        },
+        {
+          "combo": "Appartamento G",
+          "y1": 96.57,
+          "y5": 483.0,
+          "y10": 966.0,
+          "y12_vida": 1159.0
+        },
+        {
+          "combo": "Villa A+++",
+          "y1": 49.24,
+          "y5": 246.0,
+          "y10": 492.0,
+          "y12_vida": 591.0
+        },
+        {
+          "combo": "Villa G",
+          "y1": 174.4,
+          "y5": 872.0,
+          "y10": 1744.0,
+          "y12_vida": 2093.0
+        }
+      ]
+    },
+    "upgrade_economics": {
+      "extra_cost_eur": 250,
+      "lifespan_years": 12,
+      "co2_factor_kg_kwh": 0.258,
+      "rows": [
+        {
+          "dwelling": "Monolocale",
+          "payback_years": 8.0,
+          "saving_lifespan": 374.0,
+          "co2_saved_kg_season": 62.4
+        },
+        {
+          "dwelling": "Appartamento",
+          "payback_years": 3.6,
+          "saving_lifespan": 832.0,
+          "co2_saved_kg_season": 138.6
+        },
+        {
+          "dwelling": "Villa",
+          "payback_years": 2.0,
+          "saving_lifespan": 1502.0,
+          "co2_saved_kg_season": 250.3
+        }
+      ]
+    }
+  },
+  "ocu_cross_check_pct_per_degree": 10.0,
+  "anchors": {
+    "_meta": "Anchor reali mercato ES + assunzioni dichiarate. Iron rule: ogni numero ha fonte o e' assunzione trasparente. Fetch 2026-06-03.",
+    "price_eur_kwh": {
+      "value": 0.129,
+      "period": "media anual 2026",
+      "source": "PVPC (Precio Voluntario para el Pequeño Consumidor), media anual 2026 — energía + peajes + cargos, SIN IVA ni impuesto eléctrico (precio pre-impuestos de la tarifa regulada)",
+      "url": "https://www.costeenergia.es/historico/pvpc-anual",
+      "series": {
+        "2022": 0.287,
+        "2023": 0.147,
+        "2024": 0.128,
+        "2025": 0.137,
+        "2026": 0.129
+      }
+    },
+    "seer": {
+      "efficient": {
+        "value": 8.5,
+        "class": "A+++",
+        "source": "EU 626/2011 (soglia A+++ = SEER >= 8,50) + unita' reale Gree Clivia 18 venduta in ES (SEER 8,5; frigo 5,3 kW; input frio 1,58 kW)",
+        "url": "https://www.a-econ.com/aire-acondicionado-frio-calor-split/aire-acondicionado-split-1x1-inverter-gree-clivia-18/"
+      },
+      "inefficient": {
+        "value": 2.4,
+        "class": "G",
+        "source": "EU 626/2011 (classe G = SEER < 2,60) valore rappresentativo; unita' reale low-eff Daitsu Premium APD-09-FX2 portatile solo-frio (EER 2,6, classe A scala portatile, 2 236 frig) conferma esistenza unita' a bassa efficienza sul mercato ES",
+        "url": "https://laoportunidad.com/aire-acondicionado-portatil/daitsu-premium-apd-09-fx2"
+      },
+      "spread": 3.54
+    },
+    "per_degree_pct_official": {
+      "value": 0.1,
+      "source": "OCU + IDAE: ogni grado sotto la temperatura raccomandata aumenta il consumo ~7-10% (OCU cita 10%)",
+      "url": "https://www.ocu.org/vivienda-y-energia/aire-acondicionado/consejos/consumo-aire-acondicionado",
+      "use": "CROSS-CHECK del #1/#2 (regola empirica), NON input del motore termofisico"
+    },
+    "ac_mode_4": {
+      "fan_only_w": {
+        "flag": "[DA CALCOLARE: potenza ventola interna nameplate non reperita da scheda tecnica ES citabile]"
+      },
+      "fan_speed_delta_w": {
+        "flag": "[DA CALCOLARE: input min/max nameplate non reperito]"
+      },
+      "dry_mode": {
+        "flag": "[DA CALCOLARE: nessuna misura ES citabile del consumo in deumidificazione vs frio]",
+        "note_ocu": "OCU (qualitativo, nessun numero): in giornate umide miti (22-26 C, UR>60%) il modo dry puo' ridurre il consumo vs frio. Carico LATENTE non modellato dal motore sensibile."
+      }
+    },
+    "projections_data": {
+      "co2_factor_kg_kwh": {
+        "value": 0.258,
+        "source": "MITECO 2025 — factor de emisión mix eléctrico genérico (sin Garantías de Origen), publicado 7 may 2025",
+        "url": "https://www.miteco.gob.es/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/factoresemision.html",
+        "real_mix_note": "mix nacional real ~0,102 kgCO2/kWh; 0,258 es el valor genérico oficial (conservador) para huella de carbono"
+      },
+      "unit_prices_eur": {
+        "appp_split": 1121,
+        "appp_source": "Gree Clivia 18 split 1x1 A+++ (SEER 8,5), retailer ES, IVA incl",
+        "appp_url": "https://termicasoliva.com/producto/aire-acondicionado-split-gree-clivia-18/",
+        "extra_cost_appp_vs_basic": 250,
+        "extra_source": "mercado ES: un A+++ inverter cuesta ~200-300 € más que un equipo básico (uso punto medio 250 €)",
+        "lifespan_years": 12,
+        "lifespan_source": "vida útil 10-15 años (mercado ES); uso 12 años",
+        "market_annual_saving_ref": "120-180 €/año (fuente mercado ES — corrobora el ahorro del modelo)"
+      },
+      "price_scenarios_eur_kwh": {
+        "es_min_2024": 0.128,
+        "es_actual_2026": 0.129,
+        "es_crisis_2022": 0.287,
+        "stress_plus20pct": 0.1548,
+        "source": "PVPC media anual ES (CostEEnergia, real, base pre-impuestos sin IVA ni impuesto eléctrico): mín. reciente 2024 = 0,128; actual 2026 = 0,129; crisis 2022 = 0,287. Estrés +20% sobre actual = 0,129×1,2 = 0,1548 (escenario etiquetado)."
+      },
+      "climate_scenario": {
+        "extra_degrees": [
+          1,
+          2,
+          3
+        ],
+        "source": "escenario 'verano N°C más caluroso que la media' = ΔT +N; coste extra = N × €/°C del modelo (no predice fecha, solo el coste SI ocurre)"
+      }
+    },
+    "constants_global": {
+      "t_ext_c": {
+        "value": 33,
+        "source": "base nazionale unica (no nord/sud) impostata dall'utente; plausibile come media ore-di-funzionamento estate interno Spagna (AEMET)"
+      },
+      "setpoint_c": {
+        "value": 26,
+        "source": "IDAE raccomanda 'no menos de 26 C' in raffrescamento"
+      },
+      "season_days": {
+        "value": 93,
+        "source": "stagione raffrescamento dichiarata (mirror modello IT per comparabilita')"
+      },
+      "hours_day": {
+        "value": 6,
+        "source": "assunzione d'uso dichiarata, UGUALE per tutte le case (isola casa+SEER)"
+      },
+      "u_avg_w_m2k": {
+        "value": 1.0,
+        "source": "assunzione trasparente CTE-grounded, rappresentativa parco ES esistente (limite CTE nuovo ~0,66 muri Madrid; stock antico peggiore) — UGUALE per tutte (opzione A)"
+      },
+      "ach_vol_h": {
+        "value": 0.6,
+        "source": "assunzione infiltrazioni dichiarata — uguale per tutte"
+      },
+      "height_m": {
+        "value": 2.7,
+        "source": "standard residenziale"
+      },
+      "irradiance_w_m2": {
+        "value": 250,
+        "source": "assunzione ES-adjusted (Spagna > IT 220 W/m2) sulle vetrate nelle ore di AC"
+      },
+      "q_internal_w_m2": {
+        "value": 4,
+        "source": "standard residenziale (persone+elettrodomestici+luci)"
+      },
+      "shgc_eff": {
+        "value": 0.45,
+        "source": "fattore solare effettivo (vetro x schermatura) — assunzione, uguale per tutte"
+      }
+    },
+    "dwellings": [
+      {
+        "id": "mono",
+        "name": "Monolocale",
+        "m2": 45,
+        "splits": 1,
+        "a_disp": 60,
+        "a_window": 6,
+        "source": "studio INE-tipico; geometria dichiarata"
+      },
+      {
+        "id": "apt",
+        "name": "Appartamento",
+        "m2": 90,
+        "splits": 2,
+        "a_disp": 150,
+        "a_window": 13,
+        "source": "~media INE vivienda; geometria dichiarata"
+      },
+      {
+        "id": "villa",
+        "name": "Villa",
+        "m2": 140,
+        "splits": 3,
+        "a_disp": 320,
+        "a_window": 22,
+        "source": "indipendente (detached) -> piu' superficie disperdente; geometria dichiarata"
+      }
+    ]
+  },
+  "report_keys": {
+    "headline_number": 174.4,
+    "mono_appp_season_eur": 12.27,
+    "mono_g_season_eur": 43.45,
+    "apt_appp_season_eur": 27.27,
+    "apt_g_season_eur": 96.57,
+    "villa_appp_season_eur": 49.24,
+    "villa_g_season_eur": 174.4,
+    "mono_appp_kwh_season": 95.1,
+    "mono_g_kwh_season": 336.8,
+    "apt_appp_kwh_season": 211.4,
+    "apt_g_kwh_season": 748.6,
+    "villa_appp_kwh_season": 381.7,
+    "villa_g_kwh_season": 1351.9,
+    "savings_appp_vs_g_pct": 71.8,
+    "mono_savings_eur_season": 31.18,
+    "apt_savings_eur_season": 69.3,
+    "villa_savings_eur_season": 125.16,
+    "mono_payback_years": 8.0,
+    "apt_payback_years": 3.6,
+    "villa_payback_years": 2.0,
+    "villa_kwh_saved": 970.2,
+    "villa_co2_saved_kg": 250.3,
+    "villa_g_vs_appp_ratio": 3.5,
+    "aptg_vs_villa_appp_ratio": 1.96,
+    "monog_vs_apt_appp_ratio": 1.59,
+    "villa_appp_eur_per_degree": 3.36,
+    "villa_g_eur_per_degree": 11.91,
+    "apt_g_eur_per_degree": 5.99,
+    "mono_g_eur_per_degree": 2.54,
+    "villa_g_plus1c_eur": 186.31,
+    "villa_g_plus2c_eur": 198.22,
+    "villa_g_plus3c_eur": 210.13,
+    "villa_g_season_eur_2022": 388.0,
+    "villa_g_season_eur_stress20": 209.27,
+    "villa_g_cost_5yr": 872.0,
+    "villa_g_cost_12yr": 2093.0,
+    "villa_appp_cost_5yr": 246.0,
+    "villa_appp_cost_12yr": 591.0,
+    "villa_lifetime_saving": 1502.0,
+    "es_price_eur_kwh": 0.129,
+    "es_price_2022_eur_kwh": 0.287,
+    "season_days": 93,
+    "setpoint_c": 26
+  }
+}

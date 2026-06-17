@@ -1,0 +1,117 @@
+{
+  "fornitore": "Sorgenia",
+  "version": "v6",
+  "run_date": "2026-05-26",
+  "source_file": "data/raw/commenti social fornitori - SORGENIA.csv",
+  "source_sha256": "9cbf1ada6101cf55d6e4727873f19dc3a67110ec834b6217c86392c40a345168",
+  "generated_from_raw_rows": 37,
+  "n_included": 34,
+  "n_excluded": 3,
+  "excluded_comment_ids": [
+    "sorgenia-019",
+    "sorgenia-035",
+    "sorgenia-036"
+  ],
+  "recency_rule": "campo data relativo o data ISO usati quando presenti; data mancante r_i=0.80",
+  "avg_s_i": -0.001471,
+  "median_s_i": -0.025,
+  "avg_q_i": 0.823529,
+  "label_distribution": {
+    "negativo": 17,
+    "positivo": 17
+  },
+  "target_scope_distribution": {
+    "diretto": 31,
+    "misto": 3
+  },
+  "cluster_distribution": {
+    "Assistenza e cambio tariffa": 5,
+    "Tariffe e risparmio": 15,
+    "Reputazione e trasparenza": 7,
+    "Attivazione e cambio fornitore": 3,
+    "App, bolletta e digitale": 4
+  },
+  "overall": 7.488572,
+  "overall_raw_no_robustezza": 7.564251,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 15,
+      "positivi": 6,
+      "neutri": 0,
+      "negativi": 9,
+      "sum_w": 13.2425,
+      "mu_k": -0.104654,
+      "bonus_raw": 2.238366,
+      "lambda_k": 0.6,
+      "score_k": 7.34302,
+      "score_raw_no_robustezza": 7.238366
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 5,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 3,
+      "sum_w": 4.7275,
+      "mu_k": -0.101031,
+      "bonus_raw": 2.247422,
+      "lambda_k": 0.333333,
+      "score_k": 7.415807,
+      "score_raw_no_robustezza": 7.247422
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 4,
+      "positivi": 3,
+      "neutri": 0,
+      "negativi": 1,
+      "sum_w": 3.7275,
+      "mu_k": 0.318209,
+      "bonus_raw": 3.295523,
+      "lambda_k": 0.285714,
+      "score_k": 7.727292,
+      "score_raw_no_robustezza": 8.295523
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 3,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 1,
+      "sum_w": 2.7375,
+      "mu_k": 0.206438,
+      "bonus_raw": 3.016096,
+      "lambda_k": 0.230769,
+      "score_k": 7.619099,
+      "score_raw_no_robustezza": 8.016096
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 7,
+      "positivi": 4,
+      "neutri": 0,
+      "negativi": 3,
+      "sum_w": 5.585,
+      "mu_k": 0.087086,
+      "bonus_raw": 2.717715,
+      "lambda_k": 0.411765,
+      "score_k": 7.589647,
+      "score_raw_no_robustezza": 7.717715
+    }
+  ],
+  "new_rows_added": [
+    "sorgenia-035",
+    "sorgenia-036",
+    "sorgenia-037"
+  ],
+  "notes": [
+    "Nessun HTML modificato.",
+    "Righe sorgenia-019, sorgenia-035 e sorgenia-036 escluse perché non contengono giudizio utilizzabile su Sorgenia."
+  ]
+}

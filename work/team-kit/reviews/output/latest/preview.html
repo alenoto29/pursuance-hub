@@ -1,0 +1,3237 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preview Enel recensioni</title><style>body{font-family:Arial,sans-serif;margin:0;background:#fbfaf7;color:#161821;overflow-x:hidden} h2.wp-block-heading{max-width:980px;margin:28px auto 12px;font-size:1.8rem}@media(max-width:820px){h2.wp-block-heading{font-size:1.35rem;padding:0 10px;box-sizing:border-box}}</style></head><body><!-- ============================================================
+     ENEL REVIEWS — Intro Block (dashboard + comparator)
+     Gutenberg Custom HTML block
+     Scoped under .ppn-octopus-reviews
+     Compare UX = mobile-style (VS card layout shift + bars /10 colored)
+     Provider grid = auto-scrolling carousel (desktop), scroll-snap (mobile)
+     ============================================================ -->
+<div class="ppn-octopus-reviews" data-por-root>
+
+  <style>
+    .ppn-octopus-reviews {
+      --por-ink: #161821;
+      --por-ink-2: #262936;
+      --por-muted: #646b7c;
+      --por-soft: #8a90a0;
+      --por-paper: #fbfaf7;
+      --por-paper-2: #f4f1ea;
+      --por-card: #ffffff;
+      --por-line: #ded8ca;
+      --por-line-soft: #e7e5e4;
+      --por-violet: #5a52ff;
+      --por-violet-2: #3e38b2;
+      --por-violet-soft: #efeeff;
+      --por-violet-bg: #f6f5ff;
+      --por-green: #00bc7d;
+      --por-orange: #fd9a00;
+      --por-red: #ff2056;
+      --por-blue: #0c68d3;
+      --por-teal: #02c5ae;
+      --por-teal-dark: #018979;
+      --por-shadow: 0 14px 32px rgba(22, 24, 33, .11);
+      --por-shadow-soft: 0 2px 12px 1px rgba(127, 131, 152, .18);
+      color: var(--por-ink);
+      line-height: 1.45;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ppn-octopus-reviews *,
+    .ppn-octopus-reviews *::before,
+    .ppn-octopus-reviews *::after {
+      box-sizing: border-box;
+      letter-spacing: 0
+    }
+
+    .ppn-octopus-reviews .por-mobile-only {
+      display: none
+    }
+
+    /* HEADER */
+    .ppn-octopus-reviews .por-header {
+      margin: 0 0 18px;
+      max-width: 880px;
+    }
+
+    .ppn-octopus-reviews .por-mobile-copy {
+      display: none;
+      margin: 14px 0 0;
+    }
+
+    .ppn-octopus-reviews .por-copy {
+      margin: 0;
+      color: var(--por-ink);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    /* CARD (full-width dashboard) */
+    .ppn-octopus-reviews .por-card {
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      background: var(--por-card);
+      box-shadow: var(--por-shadow);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    /* HERO */
+    .ppn-octopus-reviews .por-hero {
+      background: var(--por-violet-bg);
+      padding: 26px 30px;
+    }
+
+    .ppn-octopus-reviews .por-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--por-muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .ppn-octopus-reviews .por-brand-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-brand-logo {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--por-line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ppn-octopus-reviews .por-brand-name {
+      color: var(--por-ink);
+      font-size: 1.12rem;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--por-teal);
+      box-shadow: 0 0 0 6px rgba(2, 197, 174, .18);
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-hero-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 26px;
+      align-items: end;
+      margin-top: 12px;
+    }
+
+    .ppn-octopus-reviews .por-score {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--por-violet);
+      font-size: 5.4rem;
+      line-height: .92;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.02em;
+    }
+
+    .ppn-octopus-reviews .por-score small {
+      margin-top: 12px;
+      color: var(--por-muted);
+      font-size: 1.3rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-score-meta {
+      margin-top: 6px;
+      color: var(--por-muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .ppn-octopus-reviews .por-rank {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 18px;
+      background: var(--por-card);
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-rank-pos {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--por-violet);
+      font-size: 1.7rem;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-octopus-reviews .por-rank-pos small {
+      color: var(--por-muted);
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .ppn-octopus-reviews .por-rank-meta {
+      color: var(--por-ink-2);
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* CLUSTERS list */
+    .ppn-octopus-reviews .por-clusters-wrap {
+      padding: 20px 24px 16px;
+      background: var(--por-paper);
+      border-top: 1px solid var(--por-line-soft);
+    }
+
+    .ppn-octopus-reviews .por-clusters-title {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .ppn-octopus-reviews .por-clusters-title strong {
+      color: var(--por-ink);
+      font-size: .86rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .ppn-octopus-reviews .por-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-cluster-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(0, 1.6fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .ppn-octopus-reviews .por-cluster-box {
+      background: var(--por-card);
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-cluster-link {
+      text-decoration: none;
+      color: var(--por-ink-2);
+      font-size: .92rem;
+      font-weight: 900;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+
+    .ppn-octopus-reviews .por-cluster-link:hover,
+    .ppn-octopus-reviews .por-cluster-link:focus-visible {
+      border-color: var(--por-violet);
+      background: var(--por-violet-bg);
+      color: var(--por-violet-2);
+      outline: 0;
+    }
+
+    .ppn-octopus-reviews .por-cluster-link::after {
+      content: "\2192";
+      color: var(--por-violet);
+      font-size: 1.1rem;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-cluster-meter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-track {
+      height: 10px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #e7e2d8;
+      display: block;
+    }
+
+    .ppn-octopus-reviews .por-track i {
+      display: block;
+      height: 100%;
+      font-style: normal;
+      border-radius: inherit;
+    }
+
+    .ppn-octopus-reviews .por-track .fill-green {
+      background: var(--por-green)
+    }
+
+    .ppn-octopus-reviews .por-track .fill-orange {
+      background: var(--por-orange)
+    }
+
+    .ppn-octopus-reviews .por-track .fill-red {
+      background: var(--por-red)
+    }
+
+    .ppn-octopus-reviews .por-pts {
+      text-align: right;
+      color: var(--por-violet);
+      font-size: 1.15rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-pts small {
+      margin-left: 2px;
+      color: var(--por-muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-final-value {
+      margin-top: 8px;
+      color: var(--por-violet);
+      font-size: 1.7rem;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .ppn-octopus-reviews .por-final-value small {
+      margin-left: 2px;
+      color: var(--por-muted);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-d-method {
+      border-top: 1px solid var(--por-line-soft);
+      background: #fff;
+      padding: 0 24px 2px;
+    }
+
+    .ppn-octopus-reviews .por-d-method details {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      margin: 14px 0 10px;
+    }
+
+    .ppn-octopus-reviews .por-d-method summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      color: var(--por-ink);
+      font-size: .86rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-d-method summary::-webkit-details-marker {
+      display: none
+    }
+
+    .ppn-octopus-reviews .por-d-method summary::after {
+      content: "+";
+      color: var(--por-violet-2);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .ppn-octopus-reviews .por-d-method details[open] summary {
+      border-bottom: 1px solid var(--por-line-soft);
+      background: #f8f7ff;
+    }
+
+    .ppn-octopus-reviews .por-d-method details[open] summary::after {
+      content: "-";
+    }
+
+    .ppn-octopus-reviews .por-d-method-body {
+      padding: 11px 14px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-d-method-body p {
+      margin: 0;
+      color: var(--por-ink-2);
+      font-size: .84rem;
+      line-height: 1.48;
+    }
+
+    .ppn-octopus-reviews .por-compare-wrap {
+      padding: 12px 30px 24px;
+      border-top: 1px solid var(--por-line-soft);
+      background: linear-gradient(180deg, #fff 0%, #fcfbf8 100%);
+    }
+
+    /* COMPARE box */
+    .ppn-octopus-reviews .por-compare-box {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .ppn-octopus-reviews .por-compare-title {
+      margin: 0 0 10px;
+      color: var(--por-ink);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .ppn-octopus-reviews .por-reset {
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: .92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s, border-color .15s, color .15s;
+      border: 1px solid var(--por-line);
+      background: var(--por-card);
+      color: var(--por-ink);
+    }
+
+    .ppn-octopus-reviews .por-reset:hover {
+      background: var(--por-paper);
+      border-color: var(--por-soft);
+    }
+
+    .ppn-octopus-reviews .por-compare-lead {
+      margin: 0 0 12px;
+      color: var(--por-muted);
+      font-size: .96rem;
+      line-height: 1.55;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* PROVIDER CAROUSEL */
+    .ppn-octopus-reviews .por-track-mask {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    .ppn-octopus-reviews .por-provider-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      width: max-content;
+      animation: por-marquee 60s linear infinite;
+      will-change: transform;
+    }
+
+    .ppn-octopus-reviews .por-provider-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes por-marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 5px));
+      }
+    }
+
+    .ppn-octopus-reviews .por-provider {
+      flex: 0 0 136px;
+      min-height: 92px;
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--por-ink-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 7px;
+      font-family: inherit;
+      font-size: .78rem;
+      line-height: 1.2;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .16s, box-shadow .16s, background .16s;
+    }
+
+    .ppn-octopus-reviews .por-provider-name {
+      display: block;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-provider:hover,
+    .ppn-octopus-reviews .por-provider:focus-visible {
+      outline: 0;
+      border-color: var(--por-violet);
+      box-shadow: 0 0 0 2px rgba(90, 82, 255, .14);
+      background: #f8f7ff;
+    }
+
+    .ppn-octopus-reviews .por-provider.is-selected {
+      border-color: var(--por-violet);
+      background: var(--por-violet-bg);
+      box-shadow: inset 0 0 0 1px rgba(90, 82, 255, .25);
+    }
+
+    .ppn-octopus-reviews .por-provider-logo {
+      width: 72px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--por-line-soft);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 7px;
+    }
+
+    .ppn-octopus-reviews .por-provider-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* BADGE fallback */
+    .ppn-octopus-reviews .por-provider-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: .82rem;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 0;
+      letter-spacing: 0;
+      font-family: inherit;
+    }
+
+    .ppn-octopus-reviews .p-octopus {
+      background: linear-gradient(135deg, #ff0080, #ff7eb3)
+    }
+
+    .ppn-octopus-reviews .p-enel {
+      background: linear-gradient(135deg, #1f74ff, #5ea0ff)
+    }
+
+    .ppn-octopus-reviews .p-a2a {
+      background: linear-gradient(135deg, #2d3546, #66778f)
+    }
+
+    .ppn-octopus-reviews .p-edison {
+      background: linear-gradient(135deg, #ff602f, #ff9d6d)
+    }
+
+    .ppn-octopus-reviews .p-plenitude {
+      background: linear-gradient(135deg, #ffbe12, #ffe17b);
+      color: #4a3900
+    }
+
+    .ppn-octopus-reviews .p-sorgenia {
+      background: linear-gradient(135deg, #eb3f52, #ff7d61)
+    }
+
+    .ppn-octopus-reviews .p-iren {
+      background: linear-gradient(135deg, #00a88d, #3ad7be)
+    }
+
+    .ppn-octopus-reviews .p-illumia {
+      background: linear-gradient(135deg, #8b5cf6, #b894ff)
+    }
+
+    .ppn-octopus-reviews .p-nen {
+      background: linear-gradient(135deg, #4056f3, #7f91ff)
+    }
+
+    .ppn-octopus-reviews .p-acea {
+      background: linear-gradient(135deg, #0066a4, #36a7e8)
+    }
+
+    .ppn-octopus-reviews .p-hera {
+      background: linear-gradient(135deg, #f28c28, #ffc15a);
+      color: #3f2500
+    }
+
+    .ppn-octopus-reviews .p-engie {
+      background: linear-gradient(135deg, #00a3e0, #6bd4ff)
+    }
+
+    .ppn-octopus-reviews .por-compare-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .ppn-octopus-reviews .por-empty {
+      display: none;
+      margin: 16px 0 0;
+      color: var(--por-muted);
+      font-size: .86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .ppn-octopus-reviews .por-empty.is-open {
+      display: block
+    }
+
+    /* RESULTS */
+    .ppn-octopus-reviews .por-results {
+      margin-top: 24px;
+      display: none;
+      gap: 14px;
+    }
+
+    .ppn-octopus-reviews .por-results.is-open {
+      display: grid
+    }
+
+    .ppn-octopus-reviews .por-vs-card {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: var(--por-violet-bg);
+      padding: 16px;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="three"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="three"] .por-side-oct,
+    .ppn-octopus-reviews .por-vs-grid[data-layout="five"] .por-side-oct {
+      grid-column: 1 / -1;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="four"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="five"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ppn-octopus-reviews .por-side {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px 10px;
+      text-align: center;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-side .por-provider-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: .7rem;
+    }
+
+    .ppn-octopus-reviews .por-side .por-provider-logo {
+      width: 66px;
+      height: 30px;
+      border-radius: 7px;
+      padding: 3px 6px;
+    }
+
+    .ppn-octopus-reviews .por-side b {
+      display: block;
+      color: var(--por-violet);
+      font-size: 2rem;
+      line-height: .9;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-octopus-reviews .por-side b small {
+      color: var(--por-muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-side .por-side-label {
+      display: block;
+      color: var(--por-muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="three"] .por-side-oct b,
+    .ppn-octopus-reviews .por-vs-grid[data-layout="five"] .por-side-oct b {
+      font-size: 2.4rem;
+    }
+
+    .ppn-octopus-reviews .por-cat-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ppn-octopus-reviews .por-cat-button {
+      border: 1px solid var(--por-line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--por-ink-2);
+      min-height: 38px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: .78rem;
+      line-height: 1.2;
+      font-weight: 900;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-cta {
+      margin-top: 26px;
+    }
+
+    .ppn-octopus-reviews .por-cat-button:hover,
+    .ppn-octopus-reviews .por-cat-button:focus-visible,
+    .ppn-octopus-reviews .por-cat-button.is-active {
+      outline: 0;
+      border-color: var(--por-violet);
+      color: var(--por-violet-2);
+      background: var(--por-violet-bg);
+    }
+
+    .ppn-octopus-reviews .por-bars-card {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: var(--por-violet-bg);
+      padding: 18px;
+    }
+
+    .ppn-octopus-reviews .por-bars-title {
+      margin: 0 0 12px;
+      color: var(--por-ink);
+      font-size: .9rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .ppn-octopus-reviews .por-bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, .7fr) minmax(160px, 1fr) 70px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-bar-name {
+      min-width: 0;
+      color: var(--por-ink-2);
+      font-size: .86rem;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-bar-value {
+      color: var(--por-ink);
+      font-size: .92rem;
+      font-weight: 900;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-bar-value small {
+      margin-left: 2px;
+      color: var(--por-muted);
+      font-size: .74rem;
+      font-weight: 800;
+    }
+
+    /* MOBILE shell */
+    .ppn-octopus-reviews .por-mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+      color: var(--por-ink-2);
+    }
+
+    .ppn-octopus-reviews .por-m-card {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(22, 24, 33, .08);
+      overflow: hidden;
+    }
+
+    .ppn-octopus-reviews .por-m-core {
+      background: #f7f7f9;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-m-score {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: var(--por-violet-bg);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .ppn-octopus-reviews .por-m-overall-box {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px 9px;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-m-side-left {
+      display: grid;
+      gap: 6px;
+      align-content: center;
+      justify-items: start;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-logo {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-name {
+      color: var(--por-ink);
+      font-size: .96rem;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: .01em;
+      display: block;
+      white-space: normal;
+      max-width: 74px;
+    }
+
+    .ppn-octopus-reviews .por-m-score small {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--por-muted);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .ppn-octopus-reviews .por-m-score small::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--por-green);
+      box-shadow: 0 0 0 5px rgba(0, 188, 125, .16);
+    }
+
+    .ppn-octopus-reviews .por-m-overall-box b {
+      display: block;
+      margin-top: 5px;
+      color: var(--por-violet);
+      font-size: 40px;
+      line-height: .9;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-octopus-reviews .por-m-overall-box b span {
+      color: var(--por-muted);
+      font-size: 17px;
+    }
+
+    .ppn-octopus-reviews .por-m-score-note {
+      margin-top: 5px;
+      color: var(--por-muted);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-m-rank {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--por-muted);
+      padding: 2px 0;
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 800;
+      justify-self: start;
+      align-self: center;
+      max-width: 124px;
+      text-align: left;
+    }
+
+    .ppn-octopus-reviews .por-m-rank strong {
+      display: block;
+      color: var(--por-ink);
+      font-size: 12px;
+    }
+
+    .ppn-octopus-reviews .por-m-rank .por-m-rank-n {
+      color: var(--por-violet);
+      font-size: 24px;
+      line-height: .9;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-m-clusters {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-m-tab {
+      min-height: 52px;
+      border: 1px solid var(--por-line-soft);
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 9px 10px;
+    }
+
+    .ppn-octopus-reviews .por-m-tab-main {
+      width: 100%;
+      display: grid;
+      gap: 7px;
+    }
+
+    .ppn-octopus-reviews .por-m-txt {
+      color: var(--por-ink-2);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-m-impact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-m-impact {
+      width: 74%;
+      height: 6px;
+      border-radius: 999px;
+      background: #ece9e3;
+      overflow: hidden;
+    }
+
+    .ppn-octopus-reviews .por-m-impact i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .ppn-octopus-reviews .por-m-impact .is-green {
+      background: var(--por-green)
+    }
+
+    .ppn-octopus-reviews .por-m-impact .is-orange {
+      background: var(--por-orange)
+    }
+
+    .ppn-octopus-reviews .por-m-impact .is-red {
+      background: var(--por-red)
+    }
+
+    .ppn-octopus-reviews .por-m-rate {
+      white-space: nowrap;
+      color: var(--por-ink);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-m-rate b {
+      color: var(--por-violet);
+      font-size: 18px;
+      line-height: .9;
+    }
+
+    .ppn-octopus-reviews .por-m-rate small {
+      color: var(--por-muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-m-method {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .ppn-octopus-reviews .por-m-method>summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 12px;
+      color: var(--por-ink);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ppn-octopus-reviews .por-m-method>summary::-webkit-details-marker {
+      display: none
+    }
+
+    .ppn-octopus-reviews .por-m-method>summary::after {
+      content: "+";
+      color: var(--por-violet-2);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .ppn-octopus-reviews .por-m-method[open]>summary {
+      border-bottom: 1px solid var(--por-line-soft);
+      background: #f8f7ff;
+    }
+
+    .ppn-octopus-reviews .por-m-method[open]>summary::after {
+      content: "-"
+    }
+
+    .ppn-octopus-reviews .por-m-method-body {
+      padding: 10px 12px 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-m-method-body p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* responsive */
+    @media (max-width:900px) {
+      .ppn-octopus-reviews .por-hero-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .ppn-octopus-reviews .por-vs-grid[data-layout="four"],
+      .ppn-octopus-reviews .por-vs-grid[data-layout="five"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ppn-octopus-reviews .por-vs-grid[data-layout="five"] .por-side-oct {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width:640px) {
+      .ppn-octopus-reviews {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin-left: calc(50% - 50vw) !important;
+        margin-right: calc(50% - 50vw) !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        overflow-x: hidden !important;
+      }
+
+      .ppn-octopus-reviews .por-header {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-mobile-copy {
+        display: block
+      }
+
+      .ppn-octopus-reviews .por-mobile-only {
+        display: block
+      }
+
+      .ppn-octopus-reviews .por-card {
+        margin-top: 6px;
+        margin-bottom: 0;
+      }
+
+      .ppn-octopus-reviews .por-card>.por-hero,
+      .ppn-octopus-reviews .por-card>.por-clusters-wrap,
+      .ppn-octopus-reviews .por-card>.por-d-method {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-compare-wrap {
+        border-top: 0;
+        padding: 15px 12px 14px;
+      }
+
+      .ppn-octopus-reviews .por-compare-box {
+        padding: 0;
+      }
+
+      .ppn-octopus-reviews .por-compare-title {
+        font-size: 1.2rem;
+      }
+
+      .ppn-octopus-reviews .por-compare-lead {
+        font-size: .9rem;
+      }
+
+      .ppn-octopus-reviews .por-track-mask {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+      }
+
+      .ppn-octopus-reviews .por-track-mask::-webkit-scrollbar {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-provider-track {
+        animation: none !important;
+        transform: none !important;
+        width: max-content;
+        gap: 8px;
+      }
+
+      .ppn-octopus-reviews .por-provider[data-duplicate] {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-provider {
+        flex: 0 0 82px;
+        min-height: 94px;
+        padding: 8px 6px;
+        font-size: 10px;
+        scroll-snap-align: start;
+      }
+
+      .ppn-octopus-reviews .por-provider-logo {
+        width: 58px;
+        height: 30px;
+        border-radius: 7px;
+        padding: 3px 5px;
+      }
+
+      .ppn-octopus-reviews .por-provider-badge {
+        width: 38px;
+        height: 38px;
+        font-size: .72rem;
+      }
+
+      .ppn-octopus-reviews .por-side b {
+        font-size: 1.6rem
+      }
+
+      .ppn-octopus-reviews .por-bar-row {
+        grid-template-columns: minmax(0, 90px) minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .ppn-octopus-reviews .por-bar-name {
+        font-size: 11px
+      }
+
+      .ppn-octopus-reviews .por-bar-value {
+        font-size: .85rem
+      }
+
+      .ppn-octopus-reviews .por-cat-button {
+        min-height: 34px;
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      .ppn-octopus-reviews .por-cat-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .ppn-octopus-reviews .por-cat-tabs::-webkit-scrollbar {
+        display: none
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ppn-octopus-reviews .por-provider-track {
+        animation: none;
+      }
+    }
+    .ppn-octopus-reviews {
+      box-sizing: border-box;
+      max-width: 100%;
+      overflow-x: hidden
+    }
+
+    .ppn-octopus-reviews .por-compare-box {
+      max-width: 100%;
+      overflow: hidden
+    }
+
+    .ppn-octopus-reviews .por-track-mask {
+      contain: paint
+    }
+
+  </style>
+
+  
+  <!-- MOBILE HERO + CLUSTERS -->
+  <section class="por-mobile-only" aria-label="Enel recensioni mobile">
+    <div class="por-mobile-shell">
+      <article class="por-m-card">
+        <div class="por-m-core">
+          <article class="por-m-score">
+            <div class="por-m-side-left">
+              <span class="por-m-brand-head" aria-label="Enel Energia">
+                <span class="por-m-brand-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" alt="Logo Enel" loading="lazy"></span>
+                <span class="por-m-brand-name">Enel Energia</span>
+              </span>
+              <div class="por-m-rank"><strong><span class="por-m-rank-n">#13</span> di 14 fornitori nel comparatore</strong></div>
+            </div>
+            <div class="por-m-overall-box">
+              <small>Overall rating</small>
+              <b>7,2<span>/10</span></b>
+              <p class="por-m-score-note">79 commenti analizzati</p>
+            </div>
+          </article>
+
+          <nav class="por-m-clusters">
+            <a class="por-m-tab" href="#cluster-tariffe-risparmio"><span class="por-m-tab-main"><span class="por-m-txt">Tariffe e risparmio</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:72%"></i></span><span class="por-m-rate"><b>7,2</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-assistenza-cambio-tariffa"><span class="por-m-tab-main"><span class="por-m-txt">Assistenza e cambio tariffa</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:70%"></i></span><span class="por-m-rate"><b>7,0</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-app-bolletta-digitale"><span class="por-m-tab-main"><span class="por-m-txt">App, bolletta e digitale</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-green" style="width:76%"></i></span><span class="por-m-rate"><b>7,6</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-attivazione-cambio-fornitore"><span class="por-m-tab-main"><span class="por-m-txt">Attivazione e cambio fornitore</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:72%"></i></span><span class="por-m-rate"><b>7,2</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-trasparenza-brand-reputazione"><span class="por-m-tab-main"><span class="por-m-txt">Reputazione e trasparenza</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:67%"></i></span><span class="por-m-rate"><b>6,7</b><small>/10</small></span></span></span></a>
+          </nav>
+
+          <details class="por-m-method">
+            <summary>Come calcoliamo il punteggio</summary>
+            <div class="por-m-method-body">
+
+              <p><b>Base dell'analisi:</b> il punteggio nasce da <b>79 commenti validi raccolti sui social media</b>, letti e classificati per tema prima del calcolo.</p>
+
+              <p><b>Formula di calcolo:</b> ogni commento riceve un sentiment <b>s_i</b>, una qualita' <b>q_i</b> e un peso di recenza <b>r_i</b>. Il voto cluster usa una media pesata e una correzione di robustezza per non sovrastimare cluster con pochi commenti.</p>
+
+              <p>&bull; <b>Cluster primario:</b> ogni commento entra in una sola categoria tra tariffe, assistenza, digitale, attivazione e reputazione.</p>
+
+              <p>&bull; <b>Sentiment espresso:</b> i commenti sono valutati su scala da -1 a +1, distinguendo giudizio diretto, misto o indiretto verso Enel.</p>
+
+              <p>&bull; <b>Qualita' e recenza:</b> i commenti piu' concreti pesano di piu'. Quando la data manca, come in questo CSV, viene applicato <b>r_i = 0,80</b>.</p>
+
+              <p>&bull; <b>Robustezza:</b> ogni score cluster combina il dato osservato con una baseline, usando <b>m = 10</b> e <b>B = 2,5</b>.</p>
+
+              <p><b>Punteggio finale:</b> l'overall rating e' espresso <b>su 10</b> e combina i 5 cluster con pesi diversi: tariffe e assistenza pesano di piu' perche' incidono maggiormente sulla scelta del fornitore.</p>
+
+              <p><b>Colori delle barre:</b> il <b>verde</b> indica score pari o superiore a 7,5, l'<b>arancione</b> un'area intermedia da 6,2 a 7,4 e il <b>rosso</b> un'area sotto 6,2.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DESKTOP HERO + CLUSTERS + COMPARE -->
+  <section class="por-card" aria-label="Dashboard sentiment Enel">
+    <div class="por-hero">
+      <div class="por-brand-head" aria-label="Enel Energia">
+        <span class="por-brand-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" alt="Logo Enel" loading="lazy"></span>
+        <span class="por-brand-name">Enel Energia</span>
+      </div>
+      <div class="por-hero-row">
+        <div>
+          <div class="por-score">7,2<small>/10</small></div>
+          <div class="por-score-meta">79 commenti analizzati</div>
+        </div>
+        <div class="por-rank" aria-label="Posizionamento Enel Energia">
+          <div class="por-rank-pos">#13<small>di 14 fornitori nel comparatore</small></div>
+          <div class="por-rank-meta">Enel Energia si posiziona nella parte alta del comparatore grazie alla formula con robustezza: il dato resta pero' da leggere con attenzione, perche' reputazione e assistenza hanno sentiment critico.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="por-clusters-wrap">
+      <div class="por-clusters-title"><strong>Categorie individuate</strong></div>
+      <div class="por-list">
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-tariffe-risparmio">Tariffe e risparmio</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 7,2 su 10"><i class="fill-orange" style="width:72%"></i></div>
+            <div class="por-pts">7,2<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 7,0 su 10"><i class="fill-orange" style="width:70%"></i></div>
+            <div class="por-pts">7,0<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-app-bolletta-digitale">App, bolletta e digitale</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 7,6 su 10"><i class="fill-green" style="width:76%"></i></div>
+            <div class="por-pts">7,6<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 7,2 su 10"><i class="fill-orange" style="width:72%"></i></div>
+            <div class="por-pts">7,2<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 6,7 su 10"><i class="fill-orange" style="width:67%"></i></div>
+            <div class="por-pts">6,7<small>/10</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="por-final-value" aria-label="Overall pesato finale 7,2 su 10">7,2<small>/10</small></div>
+    </div>
+
+    <div class="por-d-method">
+      <details>
+        <summary>Come calcoliamo il punteggio</summary>
+        <div class="por-m-method-body">
+
+              <p><b>Base dell'analisi:</b> il punteggio nasce da <b>79 commenti validi raccolti sui social media</b>, letti e classificati per tema prima del calcolo.</p>
+
+              <p><b>Formula di calcolo:</b> ogni commento riceve un sentiment <b>s_i</b>, una qualita' <b>q_i</b> e un peso di recenza <b>r_i</b>. Il voto cluster usa una media pesata e una correzione di robustezza per non sovrastimare cluster con pochi commenti.</p>
+
+              <p>&bull; <b>Cluster primario:</b> ogni commento entra in una sola categoria tra tariffe, assistenza, digitale, attivazione e reputazione.</p>
+
+              <p>&bull; <b>Sentiment espresso:</b> i commenti sono valutati su scala da -1 a +1, distinguendo giudizio diretto, misto o indiretto verso Enel.</p>
+
+              <p>&bull; <b>Qualita' e recenza:</b> i commenti piu' concreti pesano di piu'. Quando la data manca, come in questo CSV, viene applicato <b>r_i = 0,80</b>.</p>
+
+              <p>&bull; <b>Robustezza:</b> ogni score cluster combina il dato osservato con una baseline, usando <b>m = 10</b> e <b>B = 2,5</b>.</p>
+
+              <p><b>Punteggio finale:</b> l'overall rating e' espresso <b>su 10</b> e combina i 5 cluster con pesi diversi: tariffe e assistenza pesano di piu' perche' incidono maggiormente sulla scelta del fornitore.</p>
+
+              <p><b>Colori delle barre:</b> il <b>verde</b> indica score pari o superiore a 7,5, l'<b>arancione</b> un'area intermedia da 6,2 a 7,4 e il <b>rosso</b> un'area sotto 6,2.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="por-compare-wrap">
+      <p class="por-compare-title">Confronta ora le recensioni di Enel con quelle degli altri fornitori</p>
+      <div class="por-compare-box" aria-label="Comparatore recensioni Enel vs altri fornitori" data-por-compare>
+        <p class="por-compare-lead">Seleziona fino a 4 fornitori e confronta il voto complessivo e i cluster principali con Enel.</p>
+        <div class="por-track-mask">
+          <div class="por-provider-track" data-por-track>
+            <button type="button" class="por-provider" data-provider="octopus" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Logo Octopus Energy" loading="lazy"></span><span class="por-provider-name">Octopus Energy</span></button>
+            <button type="button" class="por-provider" data-provider="dolomiti" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Logo Dolomiti Energia" loading="lazy"></span><span class="por-provider-name">Dolomiti Energia</span></button>
+            <button type="button" class="por-provider" data-provider="engie" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Logo ENGIE" loading="lazy"></span><span class="por-provider-name">ENGIE</span></button>
+            <button type="button" class="por-provider" data-provider="sorgenia" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
+            <button type="button" class="por-provider" data-provider="magis" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Logo MAGIS (ex AGSM)" loading="lazy"></span><span class="por-provider-name">MAGIS (ex AGSM)</span></button>
+            <button type="button" class="por-provider" data-provider="illumia" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
+            <button type="button" class="por-provider" data-provider="iren" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
+            <button type="button" class="por-provider" data-provider="edison" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg" alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
+            <button type="button" class="por-provider" data-provider="estra" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Logo Estra" loading="lazy"></span><span class="por-provider-name">Estra</span></button>
+            <button type="button" class="por-provider" data-provider="acea" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png" alt="Logo Acea" loading="lazy"></span><span class="por-provider-name">Acea</span></button>
+            <button type="button" class="por-provider" data-provider="a2a" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
+            <button type="button" class="por-provider" data-provider="hera" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Logo Hera" loading="lazy"></span><span class="por-provider-name">Hera</span></button>
+            <button type="button" class="por-provider" data-provider="plenitude" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" loading="lazy"></span><span class="por-provider-name">Eni Plenitude</span></button>
+            <button type="button" class="por-provider" data-provider="octopus" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Logo Octopus Energy" loading="lazy"></span><span class="por-provider-name">Octopus Energy</span></button>
+            <button type="button" class="por-provider" data-provider="dolomiti" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Logo Dolomiti Energia" loading="lazy"></span><span class="por-provider-name">Dolomiti Energia</span></button>
+            <button type="button" class="por-provider" data-provider="engie" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Logo ENGIE" loading="lazy"></span><span class="por-provider-name">ENGIE</span></button>
+            <button type="button" class="por-provider" data-provider="sorgenia" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
+            <button type="button" class="por-provider" data-provider="magis" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Logo MAGIS (ex AGSM)" loading="lazy"></span><span class="por-provider-name">MAGIS (ex AGSM)</span></button>
+            <button type="button" class="por-provider" data-provider="illumia" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
+            <button type="button" class="por-provider" data-provider="iren" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
+            <button type="button" class="por-provider" data-provider="edison" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg" alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
+            <button type="button" class="por-provider" data-provider="estra" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Logo Estra" loading="lazy"></span><span class="por-provider-name">Estra</span></button>
+            <button type="button" class="por-provider" data-provider="acea" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png" alt="Logo Acea" loading="lazy"></span><span class="por-provider-name">Acea</span></button>
+            <button type="button" class="por-provider" data-provider="a2a" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
+            <button type="button" class="por-provider" data-provider="hera" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Logo Hera" loading="lazy"></span><span class="por-provider-name">Hera</span></button>
+            <button type="button" class="por-provider" data-provider="plenitude" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" loading="lazy"></span><span class="por-provider-name">Eni Plenitude</span></button>
+          </div>
+        </div>
+        <div class="por-compare-actions"><button type="button" class="por-reset" data-por-reset>Reset</button></div>
+        <p class="por-empty is-open" data-por-empty>Seleziona almeno un fornitore per vedere il confronto.</p>
+        <section class="por-results" data-por-results aria-live="polite">
+          <div class="por-vs-card"><div class="por-vs-grid" data-por-vs-grid data-layout="two"></div></div>
+          <div class="por-cat-tabs" data-por-cat-tabs></div>
+          <div class="por-bars-card">
+            <h3 class="por-bars-title" data-por-bars-title>Tariffe e risparmio</h3>
+            <div class="por-bars" data-por-bars></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <header class="por-header">
+    <p class="por-copy">Abbiamo raccolto <strong>commenti di clienti ed ex clienti</strong> di Enel Energia e li abbiamo organizzati per tema. Tariffe, assistenza, app, attivazione e reputazione hanno ciascuno un <strong>voto su 10</strong>: il risultato finale è un <strong>voto complessivo pesato</strong> che sintetizza tono dei commenti, qualità, recenza e solidità dei dati.</p>
+  </header>
+
+  <!-- CTA -->
+  <div class="por-cta">
+    $IT_NRJ_CTA_fullwidth_general_nrj0$
+  </div>
+
+  <header class="por-mobile-copy">
+    <p class="por-copy">Abbiamo raccolto <strong>commenti di clienti ed ex clienti</strong> di Enel Energia e li abbiamo organizzati per tema. Tariffe, assistenza, app, attivazione e reputazione hanno ciascuno un <strong>voto su 10</strong>: il risultato finale è un <strong>voto complessivo pesato</strong> che sintetizza tono dei commenti, qualità, recenza e solidità dei dati.</p>
+  </header>
+
+  <!-- ================== DATA ================== -->
+  <script type="application/json" id="por-data">
+
+{
+  "mainProvider": "enel",
+  "categories": [
+    {
+      "id": "tariffe",
+      "name": "Tariffe e risparmio",
+      "short": "Tariffe"
+    },
+    {
+      "id": "assistenza",
+      "name": "Assistenza e cambio tariffa",
+      "short": "Assistenza"
+    },
+    {
+      "id": "app",
+      "name": "App, bolletta e digitale",
+      "short": "App"
+    },
+    {
+      "id": "attivazione",
+      "name": "Attivazione e cambio fornitore",
+      "short": "Attivazione"
+    },
+    {
+      "id": "reputazione",
+      "name": "Reputazione e trasparenza",
+      "short": "Reputazione"
+    }
+  ],
+  "providers": {
+    "octopus": {
+      "id": "octopus",
+      "label": "Octopus Energy",
+      "short": "OC",
+      "badge": "p-octopus",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png",
+      "score": 8.19,
+      "cats": {
+        "tariffe": 8.38,
+        "assistenza": 8.46,
+        "app": 7.69,
+        "attivazione": 7.89,
+        "reputazione": 7.98
+      }
+    },
+    "dolomiti": {
+      "id": "dolomiti",
+      "label": "Dolomiti Energia",
+      "short": "DO",
+      "badge": "p-dolomiti",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png",
+      "score": 7.7,
+      "cats": {
+        "tariffe": 8.06,
+        "assistenza": 7.68,
+        "app": 7.68,
+        "attivazione": 7.13,
+        "reputazione": 7.6
+      }
+    },
+    "engie": {
+      "id": "engie",
+      "label": "ENGIE",
+      "short": "EG",
+      "badge": "p-engie",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg",
+      "score": 7.61,
+      "cats": {
+        "tariffe": 7.84,
+        "assistenza": 7.31,
+        "app": 7.47,
+        "attivazione": 7.58,
+        "reputazione": 8.07
+      }
+    },
+    "sorgenia": {
+      "id": "sorgenia",
+      "label": "Sorgenia",
+      "short": "SO",
+      "badge": "p-sorgenia",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png",
+      "score": 7.49,
+      "cats": {
+        "tariffe": 7.34,
+        "assistenza": 7.42,
+        "app": 7.73,
+        "attivazione": 7.62,
+        "reputazione": 7.59
+      }
+    },
+    "magis": {
+      "id": "magis",
+      "label": "MAGIS (ex AGSM)",
+      "short": "MG",
+      "badge": "p-magis",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png",
+      "score": 7.41,
+      "cats": {
+        "tariffe": 7.3,
+        "assistenza": 7.4,
+        "app": 7.47,
+        "attivazione": 7.31,
+        "reputazione": 7.86
+      }
+    },
+    "illumia": {
+      "id": "illumia",
+      "label": "Illumia",
+      "short": "IL",
+      "badge": "p-illumia",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png",
+      "score": 7.4,
+      "cats": {
+        "tariffe": 7.65,
+        "assistenza": 7.17,
+        "app": 7.41,
+        "attivazione": 7.35,
+        "reputazione": 7.43
+      }
+    },
+    "iren": {
+      "id": "iren",
+      "label": "Iren",
+      "short": "IR",
+      "badge": "p-iren",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg",
+      "score": 7.4,
+      "cats": {
+        "tariffe": 7.76,
+        "assistenza": 7.05,
+        "app": 7.37,
+        "attivazione": 7.25,
+        "reputazione": 7.58
+      }
+    },
+    "edison": {
+      "id": "edison",
+      "label": "Edison",
+      "short": "ED",
+      "badge": "p-edison",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg",
+      "score": 7.39,
+      "cats": {
+        "tariffe": 7.61,
+        "assistenza": 7.38,
+        "app": 7.17,
+        "attivazione": 7.19,
+        "reputazione": 7.41
+      }
+    },
+    "estra": {
+      "id": "estra",
+      "label": "Estra",
+      "short": "ES",
+      "badge": "p-estra",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png",
+      "score": 7.39,
+      "cats": {
+        "tariffe": 7.59,
+        "assistenza": 7.32,
+        "app": 7.18,
+        "attivazione": 7.31,
+        "reputazione": 7.38
+      }
+    },
+    "acea": {
+      "id": "acea",
+      "label": "Acea",
+      "short": "AC",
+      "badge": "p-acea",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png",
+      "score": 7.35,
+      "cats": {
+        "tariffe": 7.78,
+        "assistenza": 7.17,
+        "app": 7.25,
+        "attivazione": 6.87,
+        "reputazione": 7.44
+      }
+    },
+    "a2a": {
+      "id": "a2a",
+      "label": "A2A",
+      "short": "A2",
+      "badge": "p-a2a",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png",
+      "score": 7.32,
+      "cats": {
+        "tariffe": 6.97,
+        "assistenza": 7.55,
+        "app": 7.31,
+        "attivazione": 7.6,
+        "reputazione": 7.21
+      }
+    },
+    "hera": {
+      "id": "hera",
+      "label": "Hera",
+      "short": "HE",
+      "badge": "p-hera",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg",
+      "score": 7.21,
+      "cats": {
+        "tariffe": 6.8,
+        "assistenza": 7.73,
+        "app": 7.31,
+        "attivazione": 7.18,
+        "reputazione": 6.74
+      }
+    },
+    "enel": {
+      "id": "enel",
+      "label": "Enel",
+      "short": "EN",
+      "badge": "p-enel",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg",
+      "score": 7.16,
+      "cats": {
+        "tariffe": 7.15,
+        "assistenza": 7.04,
+        "app": 7.62,
+        "attivazione": 7.23,
+        "reputazione": 6.72
+      }
+    },
+    "plenitude": {
+      "id": "plenitude",
+      "label": "Eni Plenitude",
+      "short": "PL",
+      "badge": "p-plenitude",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg",
+      "score": 6.54,
+      "cats": {
+        "tariffe": 6.82,
+        "assistenza": 6.1,
+        "app": 6.93,
+        "attivazione": 6.31,
+        "reputazione": 6.82
+      }
+    }
+  }
+}
+  </script>
+
+
+  <!-- ================== CONTROLLER ================== -->
+  <script>
+    (function () {
+      var root = document.querySelector('.ppn-octopus-reviews[data-por-root]');
+      if (!root) return;
+      var data = JSON.parse(root.querySelector('#por-data').textContent);
+      var providers = data.providers;
+      var categories = data.categories;
+      var maxSelected = 4;
+      var activeCategory = categories[0].id;
+      var selected = [];
+
+      var box = root.querySelector('[data-por-compare]');
+      var track = root.querySelector('[data-por-track]');
+      var empty = root.querySelector('[data-por-empty]');
+      var results = root.querySelector('[data-por-results]');
+      var vsGrid = root.querySelector('[data-por-vs-grid]');
+      var catTabsEl = root.querySelector('[data-por-cat-tabs]');
+      var barsTitle = root.querySelector('[data-por-bars-title]');
+      var barsEl = root.querySelector('[data-por-bars]');
+
+      function escape(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function formatScore(value) {
+        return Number(value).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      }
+
+      function scoreColor(value) {
+        var n = Number(value);
+        if (n >= 7.5) return 'fill-green';
+        if (n >= 6.2) return 'fill-orange';
+        return 'fill-red';
+      }
+
+      function closest(el, selector) {
+        while (el && el !== document) {
+          if (el.matches && el.matches(selector)) return el;
+          el = el.parentNode;
+        }
+        return null;
+      }
+
+      function badgeHtml(p) {
+        return '<span class="por-provider-badge ' + escape(p.badge) + '">' + escape(p.short) + '</span>';
+      }
+
+      function logoHtml(p) {
+        if (p.logo) return '<span class="por-provider-logo"><img src="' + escape(p.logo) + '" alt="Logo ' + escape(p.label) + '" loading="lazy"></span>';
+        return badgeHtml(p);
+      }
+
+      function sideHtml(p, isMain) {
+        return '<div class="por-side ' + (isMain ? 'por-side-oct' : '') + '">' + logoHtml(p) + '<b>' + formatScore(p.score) + '<small>/10</small></b><span class="por-side-label">' + escape(p.label) + '</span></div>';
+      }
+
+      function barRow(p, catId) {
+        var v = p.cats[catId];
+        if (v == null) return '';
+        var width = Math.max(0, Math.min(100, v * 10));
+        return '<div class="por-bar-row"><span class="por-bar-name">' + escape(p.label) + '</span><span class="por-track"><i class="' + scoreColor(v) + '" style="width:' + width + '%"></i></span><span class="por-bar-value">' + formatScore(v) + '<small>/10</small></span></div>';
+      }
+
+      function layoutFor(count) {
+        if (count <= 1) return 'two';
+        if (count === 2) return 'three';
+        if (count === 3) return 'four';
+        return 'five';
+      }
+
+      function render() {
+        var ids = selected.slice(0, maxSelected);
+        var activeCat = categories.filter(function (c) { return c.id === activeCategory; })[0] || categories[0];
+        Array.prototype.slice.call(box.querySelectorAll('[data-provider]')).forEach(function (button) {
+          var isSelected = ids.indexOf(button.getAttribute('data-provider')) !== -1;
+          button.classList.toggle('is-selected', isSelected);
+          if (!button.hasAttribute('data-duplicate')) button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+        if (ids.length === 0) {
+          results.classList.remove('is-open');
+          if (empty) empty.classList.add('is-open');
+          return;
+        }
+        if (empty) empty.classList.remove('is-open');
+        results.classList.add('is-open');
+        vsGrid.setAttribute('data-layout', layoutFor(ids.length));
+        vsGrid.innerHTML = sideHtml(providers.enel, true) + ids.map(function (id) { return sideHtml(providers[id], false); }).join('');
+        catTabsEl.innerHTML = categories.map(function (cat) {
+          return '<button type="button" class="por-cat-button" data-category="' + escape(cat.id) + '">' + escape(cat.short) + '</button>';
+        }).join('');
+        Array.prototype.slice.call(catTabsEl.querySelectorAll('[data-category]')).forEach(function (button) {
+          button.classList.toggle('is-active', button.getAttribute('data-category') === activeCategory);
+        });
+        if (barsTitle) barsTitle.textContent = activeCat.name;
+        barsEl.innerHTML = barRow(providers.enel, activeCat.id) + ids.map(function (id) { return barRow(providers[id], activeCat.id); }).join('');
+      }
+
+      root.addEventListener('click', function (event) {
+        var providerEl = closest(event.target, '[data-provider]');
+        if (providerEl && root.contains(providerEl)) {
+          var id = providerEl.getAttribute('data-provider');
+          var index = selected.indexOf(id);
+          if (index !== -1) selected.splice(index, 1);
+          else if (selected.length < maxSelected) selected.push(id);
+          render();
+          return;
+        }
+        var catBtn = closest(event.target, '[data-category]');
+        if (catBtn && root.contains(catBtn)) {
+          activeCategory = catBtn.getAttribute('data-category');
+          render();
+          return;
+        }
+        if (closest(event.target, '[data-por-reset]')) {
+          selected = [];
+          activeCategory = categories[0].id;
+          render();
+        }
+      });
+
+      if (track) {
+        var resumeTimer = null;
+        function pauseTrack() {
+          track.style.animationPlayState = 'paused';
+          if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+        }
+        function scheduleResume() {
+          if (resumeTimer) clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(function () { track.style.animationPlayState = 'running'; resumeTimer = null; }, 2500);
+        }
+        track.addEventListener('pointerover', pauseTrack);
+        track.addEventListener('pointerdown', pauseTrack);
+        track.addEventListener('pointerleave', scheduleResume);
+      }
+      render();
+    })();
+  </script>
+
+</div>
+<!-- =================== END ppn-octopus-reviews =================== -->
+
+$IT_NRJ0_no_foto_menu_mobile$
+
+<!-- ============================================================
+     OCTOPUS BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0
+  }
+
+  .pn-body .pn-desc {
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+  .pn-body .pn-offers-list ppn-deal {
+    display: block;
+    margin-bottom: 8px;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(price),
+  .pn-body .pn-offers-list ppn-deal::part(deal-price),
+  .pn-body .pn-offers-list ppn-deal::part(pricing) {
+    white-space: pre-line;
+    line-height: 1.25
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(deal-subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(description) {
+    color: var(--pn-ink);
+    line-height: 1.25;
+    font-weight: 900
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(actions),
+  .pn-body .pn-offers-list ppn-deal::part(cta),
+  .pn-body .pn-offers-list ppn-deal::part(buttons) {
+    margin-top: 6px
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-visual {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch
+  }
+
+  .pn-body .pn-bars {
+    display: grid;
+    gap: 6px
+  }
+
+  .pn-body .pn-row {
+    display: grid;
+    grid-template-columns: 62px 1fr auto;
+    gap: 6px;
+    align-items: center
+  }
+
+  .pn-body .pn-row span {
+    font-size: .7rem;
+    color: var(--pn-muted);
+    font-weight: 800
+  }
+
+  .pn-body .pn-track {
+    height: 8px;
+    border-radius: 99px;
+    background: #e8e7e4;
+    overflow: hidden
+  }
+
+  .pn-body .pn-fill {
+    height: 100%
+  }
+
+  .pn-body .pn-fill.pos {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-fill.neu {
+    background: var(--pn-neu)
+  }
+
+  .pn-body .pn-fill.neg {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-row b {
+    font-size: .7rem;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-ana-note {
+    margin-top: 8px;
+    line-height: 1.35;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-visual {
+      border: 1px solid var(--pn-line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fbfbff
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <p class="pn-desc pn-desc-desktop">Su <strong>16 commenti</strong> dedicati a tariffe e risparmio, Enel viene discussa soprattutto per bollette, costi fissi, offerte e confronto con altri fornitori. Il sentiment e' critico: molti utenti parlano di prezzi percepiti come alti o di fine offerta da monitorare.</p>
+    <p class="pn-desc pn-desc-desktop">Il punteggio resta vicino all'area intermedia per effetto della formula con robustezza, ma i segnali editoriali chiedono cautela: prima di scegliere Enel conviene guardare prezzo energia, quota fissa e durata delle condizioni.</p>
+    <p class="pn-desc pn-desc-mobile">Nei <strong>16 commenti</strong> su tariffe emergono bollette, costi fissi e confronto con altri fornitori. Il tema prezzo richiede controllo attento delle condizioni.</p>
+  </article>
+  <h3 class="pn-h3 pn-h3-out">Analisi</h3>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-points"><p>La convenienza di Enel dipende molto dal profilo di consumo e dall'offerta attiva. Il campione mostra qualche esperienza positiva, ma anche critiche nette su costi fissi, rincari e prezzo unitario.</p></div>
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Alcune offerte specifiche vengono riconosciute come utili quando sono allineate ai consumi reali.</strong></td><td class="is-minus"><strong>Molti interventi percepiscono Enel come cara rispetto ad alternative o comparatori.</strong></td></tr>
+            <tr><td class="is-plus"><strong>La presenza di offerte note e facilmente confrontabili aiuta gli utenti a fare simulazioni.</strong></td><td class="is-minus"><strong>Costi fissi e commercializzazione sono citati come elementi da controllare con attenzione.</strong></td></tr>
+            <tr><td class="is-plus"><strong>Alcuni commenti citano vantaggi concreti in fasce orarie o opzioni dedicate.</strong></td><td class="is-minus"><strong>La fine di promozioni o offerte puo&#x27; cambiare rapidamente la percezione di convenienza.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pn-visual">
+        <div class="pn-bars">
+          <div class="pn-row"><span>Positivi</span><div class="pn-track"><div class="pn-fill pos" style="width:19%"></div></div><b>19%</b></div>
+          <div class="pn-row"><span>Neutri</span><div class="pn-track"><div class="pn-fill neu" style="width:19%"></div></div><b>19%</b></div>
+          <div class="pn-row"><span>Negativi</span><div class="pn-track"><div class="pn-fill neg" style="width:62%"></div></div><b>62%</b></div>
+        </div>
+        <p class="pn-ana-note">La lettura corretta e' comparativa: il prezzo Enel va verificato sul costo completo, non solo sul kWh o sul nome dell'offerta.</p>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@GianmarioDaVià</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Lavoro inutile visto che c&#x27;è il portale offerte ufficiale dell&#x27;ARERA. Io la mia soluzione l&#x27;ho trovata: quando ho visto l&#x27;offerta Enel Notte e Festivi gratuita... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@GianmarioDaVià</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Lavoro inutile visto che c&#x27;è il portale offerte ufficiale dell&#x27;ARERA.&#10;&#10;Io la mia soluzione l&#x27;ho trovata: quando ho visto l&#x27;offerta Enel Notte e Festivi gratuita in F3 ho installato la batteria di accumulo e ricarico la batteria gratuita non prelevando nulla nelle fasce a pagamento.&#10;&#10;Ho pompa di calore e auto elettrica e eliminato il contratto del gas.&#10;&#10;Nell&#x27;anno con il contributo del GSE per l&#x27;energia scambiata in rete ho una spesa elettrica negativa.</p><b>@GianmarioDaVià</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@GianmarioDaVià</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Sebastian Daidone</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Kw ? Intendi forse kWh ? In ogni caso per le pertinenza c&#x27;è già Enel Flex box che è molto buono. Mi stona il &quot;non residente&quot; dato che le pertinenze sono in &quot;altri... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Sebastian Daidone</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Kw ? Intendi forse kWh ? In ogni caso per le pertinenza c&#x27;è già Enel Flex box che è molto buono. Mi stona il &quot;non residente&quot; dato che le pertinenze sono in &quot;altri usi&quot;, oltre al fatto dei 21,5 € al mese, che mi sembra ugualmente strano, e non vorrei che tu abbia letto male la bolletta. In ogni caso è sempre utile postare la fattura oscurando i dati sensibili.</p><b>Sebastian Daidone</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25223552940613128/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Sebastian Daidone</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25223552940613128/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Due in casa, io praticamente solo la sera. Riscaldamento principale pellet, metano di tanto in tanto tipo la mattina o se proprio siam fuori tutto il giorno un... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Due in casa, io praticamente solo la sera. Riscaldamento principale pellet, metano di tanto in tanto tipo la mattina o se proprio siam fuori tutto il giorno un paio d&#x27;ore perchè partono in automatico. Per la cucina abbiamo il piano ad induzione, per l&#x27;acqua calda praticamente pochissimo. Circa 200 Smc / annui di consumo ( forse sto pure largo ). Attuale offerta attiva ENEL &quot;Scegli oggi gas&quot; che scadrà il 31/08/26. Esempio ultima bolletta 11-12/2025 con 57 smc consumati € 110,00. Penso sia ora di cambiare mi sembra di regalare soldi. Mi date dei consigli?</p><b>n/d</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qbo9yn/in_quale_periodo_è_meglio_cambiare_operatore_gas/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>n/d</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qbo9yn/in_quale_periodo_è_meglio_cambiare_operatore_gas/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@antoniocirino8444</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Il problema sono i costi di commercializzazione del retailee, enel si prende 14€ al mese anche senza consumo. per una casa non residenziale è un salasso senza precedenti.</p><b>@antoniocirino8444</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Shadow-f8p9y</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Vorrei sapere il prezzo del singolo kWh Luce mercato libero ovviamente enel compreso di tutte le voci dove lo trovo in bolletta grazie in anticipo</p><b>@Shadow-f8p9y</b><a class="pn-link" href="https://www.youtube.com/watch?v=67HfTrTesKM" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <p class="pn-desc pn-desc-desktop">Il cluster assistenza contiene <strong>7 commenti</strong>. I segnali sono pochi ma piuttosto critici: compaiono call center, risposte non risolutive, fatture attese e difficolta' nel capire come procedere.</p>
+    <p class="pn-desc pn-desc-desktop">Il tema non riguarda solo la cortesia del supporto: nei commenti pesa la capacita' di dare una risposta operativa su bollette, cambi tariffa, pratiche e vincoli collegati alla fornitura.</p>
+    <p class="pn-desc pn-desc-mobile">Nei <strong>7 commenti</strong> su assistenza il tono e' soprattutto critico: gli utenti cercano risposte chiare su bollette, pratiche e cambi.</p>
+  </article>
+  <h3 class="pn-h3 pn-h3-out">Analisi</h3>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-points"><p>L'assistenza diventa decisiva quando il cliente deve interpretare una bolletta o una pratica. Nel campione Enel viene spesso chiamata in causa per chiarimenti che non arrivano con la precisione attesa.</p></div>
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Il brand offre piu&#x27; canali e punti di contatto rispetto a operatori minori.</strong></td><td class="is-minus"><strong>Diversi commenti riportano chiamate ripetute o indicazioni non sufficienti.</strong></td></tr>
+            <tr><td class="is-plus"><strong>Alcuni clienti dichiarano di non voler cambiare e cercano solo una risposta operativa.</strong></td><td class="is-minus"><strong>La gestione di fatture e decorrenze puo&#x27; restare poco chiara nei casi complessi.</strong></td></tr>
+            <tr><td class="is-plus"><strong>La dimensione del fornitore puo&#x27; rendere piu&#x27; semplice trovare un canale ufficiale.</strong></td><td class="is-minus"><strong>I contatti commerciali e il call center sono percepiti come invasivi in alcuni interventi.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pn-visual">
+        <div class="pn-bars">
+          <div class="pn-row"><span>Positivi</span><div class="pn-track"><div class="pn-fill pos" style="width:0%"></div></div><b>0%</b></div>
+          <div class="pn-row"><span>Neutri</span><div class="pn-track"><div class="pn-fill neu" style="width:29%"></div></div><b>29%</b></div>
+          <div class="pn-row"><span>Negativi</span><div class="pn-track"><div class="pn-fill neg" style="width:71%"></div></div><b>71%</b></div>
+        </div>
+        <p class="pn-ana-note">Per questo cluster e' importante conservare prove e numeri pratica: il valore dell'assistenza si misura sulla risoluzione, non solo sul contatto.</p>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@danielalocci2273</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Grazie per tutto Alessandro dopp che ci stanno massacrando con i call center più volte al giorno per cambiare gestore e qual&#x27;e&#x27; la novità c&#x27;è già da tempo... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@danielalocci2273</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Grazie per tutto Alessandro dopp che ci stanno massacrando con i call center più volte al giorno per cambiare gestore e qual&#x27;e&#x27; la novità c&#x27;è già da tempo nella bolletta luce cosa paghiamo e anche la dicitura come si chiama quella che abbiamo attivato sulla luce forse è una novità che possiamo vedere qual&#x27;e il gestore più conveniente con arera mia madre la stanno massacrando con   un gestore luce che lei non vuole ma non riesce a passare ad energie dopo un mese che è con enel la passano di nuovo a energia comune perché non la smettono di farci questo gioco che sta pagando salato mia madre a chi mi devo rivolgere per questa situazione qui grazie ancora buon pomeriggio Alessandro se mi puoi aiutare a capire che gioco stanno facendo questi signori qui con lei cosa che con me non lo fanno forse perché io non sono invalida per ora mentre di lei se ne stanno approfittando di una persona che non se la può sbrigare da sola</p><b>@danielalocci2273</b><a class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@danielalocci2273</b><a class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@AD-bm1fw</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Tutto giusto, esattamente quello che ho sperimentato io. Gia immettono di piu’ a causa di un albergo lontano dalla cabina, parto quindi da 240 anche di notte... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@AD-bm1fw</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Tutto giusto, esattamente quello che ho sperimentato io. Gia immettono di piu’ a causa di un albergo lontano dalla cabina, parto quindi da 240 anche di notte ed in inverno,poi c’e’ l’effetto degli impianti che alzano la tensione e d’estate ero fisso tra 245-255 con picchi anche a 260V.  Inutili le Pec e le ripetute misure dei tecnici di Enel distribuzione che ammettono il problema. Ho cambiato i parametri ed ho portato a 260v il livello per il distacco. Risultato : un inverter Solax regge benissimo, un inverter Powerone invece ha bruciato dei relais, ma ho visto che dopo 8 anni succede a molti quindi non so se e’ stato il cambio di soglie. Poi per evitare lo spegnimento della caldaia a pellet ho messo un regolatore di tensione che mi tiene fisso il 230V. Infine ho preso una Auto elettrica e con Home assistant quando vedo che e’ una giornata dove la tensione di rete e’ un po alta, metto in carica a 2kw la macchina. Sarebbe bello farlo in  automatico ma rischierei l’attacca e stacca. Comunque la soluzione da parte Enel e’ difficile in tempi brevi , gli avvocati non capiscono e subito ti chiedono di pagare un perito….preferisco lasciar perdere e studiare io un Bypass. Comunque ottimo video, bravo!</p><b>@AD-bm1fw</b><a class="pn-link" href="https://www.youtube.com/watch?v=vicveAFBSw8" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@AD-bm1fw</b><a class="pn-link" href="https://www.youtube.com/watch?v=vicveAFBSw8" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Anonymous participant</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Considerando che come dice Lamor Gese a gennaio scade l’offerta, cosa mi consigliate di fare? Cambiare operatore al momento non posso in quanto ho aderito... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Anonymous participant</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Considerando che come dice Lamor Gese a gennaio scade l’offerta, cosa mi consigliate di fare? Cambiare operatore al momento non posso in quanto ho aderito all’offerta fibra Enel e devo mantenere attive le forniture gas e luce</p><b>Anonymous participant</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25530000546635031/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Anonymous participant</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25530000546635031/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@SilentSini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">ho pure io octopus fatta circa quando l&#x27;hai fatta tu, niente da dire sulla compagnia, ottimo supporto anche su whatsapp, anche meglio di E.on che... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@SilentSini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">ho pure io octopus fatta circa quando l&#x27;hai fatta tu, niente da dire sulla compagnia, ottimo supporto anche su whatsapp, anche meglio di E.on che avevo precedentemente. Un abisso dalle compagnie vecchio stampo come Enel. Ma come fai a starci dentro con solo 3 kW a casa?  A parte l&#x27;efficienza maggiore caricando a maggior potenza, mi succede spesso di caricare anche di giorno e tra una cosa e l&#x27;altra di vedere consumi a dir poco folli. La mia compagna è riuscita ad arrivare a circa 11 kW di potenza instantanea, se non avessi fotovoltaico e accumulo credo mi scatterebbe il contatore spesso anche a 6 kW.</p><b>@SilentSini</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@SilentSini</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Giuditta Frigato</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Io aspetto che me la mandi Enel visto che mi scrive con posta tradizionale! Io avevo già chiamato Enel 2 volte ma nn mi han dato nulla x la bolletta quindi... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Giuditta Frigato</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Io aspetto che me la mandi Enel visto che mi scrive con posta tradizionale! Io avevo già chiamato Enel 2 volte ma nn mi han dato nulla x la bolletta quindi, non mi interessa chiamare ancora! Aspetto..</p><b>Giuditta Frigato</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25994803476821400/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giuditta Frigato</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25994803476821400/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <p class="pn-desc pn-desc-desktop">Su <strong>11 commenti</strong>, app, bolletta e digitale sono l'area piu' equilibrata. Alcuni utenti apprezzano app, sito o servizi fibra, altri chiedono maggiore chiarezza su letture, costo kWh e documenti.</p>
+    <p class="pn-desc pn-desc-desktop">Il cluster e' quello con il voto piu' alto della pagina, ma non e' un via libera assoluto: il digitale funziona quando consente di capire rapidamente consumi, bollette e stato della fornitura.</p>
+    <p class="pn-desc pn-desc-mobile">Nei <strong>11 commenti</strong> sul digitale ci sono segnali misti: app e sito aiutano, ma costo kWh, letture e bollette devono restare chiari.</p>
+  </article>
+  <h3 class="pn-h3 pn-h3-out">Analisi</h3>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-points"><p>Il digitale e' utile quando riduce l'incertezza. Nel campione emergono sia esperienze positive su app/fibra sia richieste concrete su dove trovare dati e voci di costo.</p></div>
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Alcuni commenti descrivono app o servizi online come ben fatti e funzionali.</strong></td><td class="is-minus"><strong>Alcuni utenti non trovano facilmente costo kWh, funzioni o totale giornaliero.</strong></td></tr>
+            <tr><td class="is-plus"><strong>La gestione digitale puo&#x27; semplificare attivazioni, documenti e controllo consumi.</strong></td><td class="is-minus"><strong>Quando letture e bollette non sono chiare, il canale digitale amplifica il dubbio.</strong></td></tr>
+            <tr><td class="is-plus"><strong>Le esperienze positive sono dettagliate, con riferimenti a tempi, stabilita&#x27; e costi.</strong></td><td class="is-minus"><strong>Non tutte le richieste sono elogi: molte sono domande operative non ancora risolte.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pn-visual">
+        <div class="pn-bars">
+          <div class="pn-row"><span>Positivi</span><div class="pn-track"><div class="pn-fill pos" style="width:36%"></div></div><b>36%</b></div>
+          <div class="pn-row"><span>Neutri</span><div class="pn-track"><div class="pn-fill neu" style="width:27%"></div></div><b>27%</b></div>
+          <div class="pn-row"><span>Negativi</span><div class="pn-track"><div class="pn-fill neg" style="width:36%"></div></div><b>36%</b></div>
+        </div>
+        <p class="pn-ana-note">La pagina deve trattare questo cluster come area discreta ma da verificare: app e bollette chiare sono decisive per evitare sorprese.</p>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@mapleto72</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Ero scettico su Enel Fibra ma grazie al tuo video mi sono deciso a richiedere il servizio. Sono andato sul sito web, fatta richiesta di lunedì sera (copertura... <label class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@mapleto72</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ero scettico su Enel Fibra ma grazie al tuo video mi sono deciso a richiedere il servizio. Sono andato sul sito web, fatta richiesta di lunedì sera (copertura fttc) ed il venerdì mattina è venuto un tecnico per controllare la presa telefonica e poi andare al cabinet. Dopo un&#x27; ora è tornato e mi ha detto era tutto pronto per il collegamento. Nel pomeriggio è arrivato il modem. L&#x27;ho collegato e dopo 10 minuti si è allineato tutto ed ho iniziato a navigare. Quindi 4 giorni lavorativi per attivare il servizio. Al momento la connessione è stabile e navigo esattamente come con Tim che avevo prima. Anzi l&#x27;upload è migliorato. Ho il difetto di avere il cabinet a 700 mt da casa e più di 25 mega non si va...ma questo da sempre. Spendo 21.90 al mese per poi fra un&#x27;anno passare a 26,90. Zero costi di attivazione e zero costi noleggio modem. Con Tim ero partito con 24,90 € al mese e mi è aumentato in maniera costante nel tempo fino ad arrivare a 30,90 oltre ad avere pagato 6,90 x 48 mesi per l&#x27;attivazione linea. Sono molto soddisfatto. Ora non resta che attendere l&#x27;efficienza dell&#x27;assistenza in caso di problemi, sperando non ce ne sia bisogno. Ti saluto e ti ringrazio per il tuo video.</p><b>@mapleto72</b><a class="pn-link" href="https://www.youtube.com/watch?v=hmCrOz35QN8" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@mapleto72</b><a class="pn-link" href="https://www.youtube.com/watch?v=hmCrOz35QN8" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@MassimoPortas</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Ciao Alessandro, ringraziamo Arera per tutti i servizi! Pero chiedo un&#x27;intervento da parte di Arera affinche inviti le varie Compagnie di luce e gass, a... <label class="pn-more" for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@MassimoPortas</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ciao Alessandro, ringraziamo Arera per tutti i servizi! Pero chiedo un&#x27;intervento da parte di Arera affinche inviti le varie Compagnie di luce e gass, a predisporre le fatture in Braille mettodo di scrittura e lettura per non vedenti come il sottoscritto. Quando vivevo per conto mio in una casa vicino Cagliari, avevo come gestore di energia elettrica, l&#x27;Enel e su richiesta mi spediva la fattura in Braille, dentro la busta della bolletta normale. Aveva i dettagli delle varie voci con pochi dati, pero con l&#x27;importo preciso da pagare cosi chi vedeva non poteva fregarmi con l&#x27;importi. Grazie😊😊😊</p><b>@MassimoPortas</b><a class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@MassimoPortas</b><a class="pn-link" href="https://www.youtube.com/watch?v=GI6SS-4SPXI" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@terenziocalgaro6911</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Siamo in un paese &quot;in poverta energetica&quot;. Pur essendo la 9na potenza mondiale paghiamo bollette luce carissime (0,35eu al kw e oltre) ad oggi da mesi e mesi i... <label class="pn-more" for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@terenziocalgaro6911</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Siamo in un paese &quot;in poverta energetica&quot;. Pur essendo la 9na potenza mondiale paghiamo bollette luce carissime (0,35eu al kw e oltre) ad oggi da mesi e mesi i contatori del ns condominio e anche di molti altri non consentono di fare letture( enel od operatori in bolletta ti dicono loro i consumi, tu non lo puoi nemmeno verificare)= servitu&#x27; totale. Per il gas contatori elettronici funzionano benissimo (per loro) e noi siamo costretti a tener riscaldamento in casa al minimo, case fredde a 17,5- 18,5 gradi, stufette in emergenza e coperti bene (e&#x27; uno schifo per la gente comune), intando mandiamo miliardi agli ucraini, paghiamo il gas Usa 4 vote tanto e su quello tunisino siamo sotto continuo ricatto. Vorrei tanto aver un impianto off grid ma e&#x27; vero,,al nord non funziona, troppo freddo e nuvoloso. Trasferirsi direttamente ai Caraibi??</p><b>@terenziocalgaro6911</b><a class="pn-link" href="https://www.youtube.com/watch?v=rJRhnIKKezQ" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@terenziocalgaro6911</b><a class="pn-link" href="https://www.youtube.com/watch?v=rJRhnIKKezQ" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Elettrica_Mente</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">grazie per il feedback Utilizzo electroverse per la ricarica su colonnine non Tesla (raro, ma capita) per lo stesso motivo: l&#x27;app funziona bene La carta rfid... <label class="pn-more" for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@Elettrica_Mente</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">grazie per il feedback&#10;Utilizzo electroverse per la ricarica su colonnine non Tesla (raro, ma capita) per lo stesso motivo: l&#x27;app funziona bene&#10;La carta rfid invece, due volte su due (due colonnine diverse), non è stata letta dalle vecchie colonnine enel-x in BT, ma probabilmente sono le colonnine ad essere &quot;ciofeche&quot;&#10;ciao!</p><b>@Elettrica_Mente</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@Elettrica_Mente</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Giorgio Tomelleri</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">A fianco della lettura cosa hanno scritto? Perché se è scritto Rilevata è stato il distributore a sbagliare e lo stesso errore lo ha commesso con ENEL a cui è... <label class="pn-more" for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Giorgio Tomelleri</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">A fianco della lettura cosa hanno scritto? Perché se è scritto Rilevata è stato il distributore a sbagliare e lo stesso errore lo ha commesso con ENEL a cui è stata trasmessa la stessa lettura.&#10;Trattandosi di una bolletta di chiusura la lettura non può essere stimata.&#10;Andate a verificare sul Portale dei consumi la lettura del 28/2.</p><b>Giorgio Tomelleri</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/26382729484695462/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giorgio Tomelleri</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/26382729484695462/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <p class="pn-desc pn-desc-desktop">Il cluster attivazione contiene <strong>29 commenti</strong> ed e' il piu' numeroso. Molti interventi parlano di FUI, passaggi amministrativi, doppie fatture, decorrenze e rientri al vecchio fornitore.</p>
+    <p class="pn-desc pn-desc-desktop">Diversi casi hanno responsabilita' mista o indiretta, spesso collegata ad Argos o ad altri operatori. Per questo il sentiment non va attribuito tutto a Enel, ma l'esperienza resta delicata per chi deve capire chi fattura e da quando.</p>
+    <p class="pn-desc pn-desc-mobile">Nei <strong>29 commenti</strong> su attivazione emergono FUI, decorrenze e doppie fatture. Molti casi sono a responsabilita' mista.</p>
+  </article>
+  <h3 class="pn-h3 pn-h3-out">Analisi</h3>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-points"><p>Qui Enel appare spesso come fornitore di ultima istanza o soggetto coinvolto in transizioni non lineari. Il tema principale e' capire il perimetro di responsabilita' e pagare la bolletta corretta.</p></div>
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Enel compare come soggetto identificabile nei documenti di passaggio o FUI.</strong></td><td class="is-minus"><strong>Molti commenti segnalano incertezza su decorrenze, fatture e fornitore attivo.</strong></td></tr>
+            <tr><td class="is-plus"><strong>Alcuni utenti ricevono indicazioni utili su portale ARERA, banca e verifiche.</strong></td><td class="is-minus"><strong>La doppia fatturazione percepita genera reclami, blocchi RID e richiesta di storni.</strong></td></tr>
+            <tr><td class="is-plus"><strong>La presenza del fornitore nei passaggi amministrativi puo&#x27; dare un riferimento formale.</strong></td><td class="is-minus"><strong>Il cliente spesso deve ricostruire da solo responsabilita&#x27; tra vecchio fornitore, FUI e venditore.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pn-visual">
+        <div class="pn-bars">
+          <div class="pn-row"><span>Positivi</span><div class="pn-track"><div class="pn-fill pos" style="width:0%"></div></div><b>0%</b></div>
+          <div class="pn-row"><span>Neutri</span><div class="pn-track"><div class="pn-fill neu" style="width:52%"></div></div><b>52%</b></div>
+          <div class="pn-row"><span>Negativi</span><div class="pn-track"><div class="pn-fill neg" style="width:48%"></div></div><b>48%</b></div>
+        </div>
+        <p class="pn-ana-note">Prima di pagare o cambiare di nuovo conviene controllare Portale Consumi/ARERA, date di decorrenza e storico delle fatture gia' saldate.</p>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Daniele Colucci</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-14" aria-hidden="true">
+          <p class="pn-quote">Scusate sono di Roma quindi negozi Argos qui non ce ne sono. Ho ricevuto ieri 13 gennaio la lettera di Acquirente Unico data 28 Novembre 2025…😡 L’ 8 Gennaio... <label class="pn-more" for="pn-css-comment-14" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-14" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-14" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Daniele Colucci</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Scusate sono di Roma quindi negozi Argos qui non ce ne sono. Ho ricevuto ieri 13 gennaio la lettera di Acquirente Unico data 28 Novembre 2025…😡&#10;L’ 8 Gennaio ho ricevuto nella notte la fattura di Argos andata in pagamento poiché ore dopo al mattino.&#10;Come ci si deve comportare?&#10;E per cambiare fornitore é necessario attendere la fattura sicuramente più cara di Enel Energia? Così l’inverno me lo becco tutto con loro! 😡</p><b>Daniele Colucci</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Daniele Colucci</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Anonymous participant 604</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-15" aria-hidden="true">
+          <p class="pn-quote">Mi trovo nella stessa situazione, consumi abnormi fatturati e pagati a dicembre con argos per poi ricevere Fui Enel sempre su dicembre, da sito arera risulto di... <label class="pn-more" for="pn-css-comment-15" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-15" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-15" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Anonymous participant 604</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Mi trovo nella stessa situazione, consumi abnormi fatturati e pagati a dicembre con argos per poi ricevere Fui Enel sempre su dicembre, da sito arera risulto di nuovo con argos dal 01/01/26, mandata PEC ad argos ma appena ricevo fattura Enel chiedo storno addebito sepa di dicembre. Cmq ho già fatto richiesta di passaggio ad altro operatore, sono stufo</p><b>Anonymous participant 604</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Anonymous participant 604</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Giuditta Frigato</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-16" aria-hidden="true">
+          <p class="pn-quote">Ciao, io ho ricevuto la comunicazione da parte di Enel per posta che a dicembre ero sotto di loro. Poi ho controllato le mie forniture dal portale del consumatore... <label class="pn-more" for="pn-css-comment-16" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-16" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-16" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Giuditta Frigato</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ciao, io ho ricevuto la comunicazione da parte di Enel per posta che a dicembre ero sotto di loro. Poi ho controllato le mie forniture dal portale del consumatore di arera e risulta che a dicembre ero con Enel e poi sono passata di nuovo ad Argos da gennaio. &#10;Ho pagato la fattura di Argos  di dicembre ma poi é arrivata una nota di credito di pari importo e questo importo dopo mia mail ad Argos me lo hanno scalato dalla fattura di gennaio. &#10;Ora sto aspettando la fattura di Enel di dicembre.&#10;Ovviamente visto il casinò che ha fatto Argos ho cambiato operatore sia per il gas che per la luce… onde evitare altri casini!</p><b>Giuditta Frigato</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giuditta Frigato</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Luca Delaurenzi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-17" aria-hidden="true">
+          <p class="pn-quote">Anche a me l&#x27;enel mi avvisa che sta per arrivare la bolletta di dicembre. Ma io ho pagato con argos sia dicembre sia gennaio ( bollette salate) . Ora devo... <label class="pn-more" for="pn-css-comment-17" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-17" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-17" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Luca Delaurenzi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Anche a me l&#x27;enel  mi avvisa che sta per arrivare la bolletta di dicembre. Ma io ho pagato con argos sia dicembre sia gennaio ( bollette salate) . Ora devo pagare dicembre anche a enel?!?!</p><b>Luca Delaurenzi</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Luca Delaurenzi</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25995076030127478/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Paolo Bianchini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-18" aria-hidden="true">
+          <p class="pn-quote">Ho il vostro stesso problema, c&#x27;erano diverse cose che non mi tornavano, come lo storno della fattura gas di gennaio, ieri l&#x27;arrivo della bolletta di Enel energia che... <label class="pn-more" for="pn-css-comment-18" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-18" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-18" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source other"><span>Facebook</span><span>Paolo Bianchini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ho il vostro stesso problema, c&#x27;erano diverse cose che non mi tornavano, come lo storno della fattura gas di gennaio, ieri l&#x27;arrivo della bolletta di Enel energia che non è mai stato mio fornitore. &#10;Adesso ho fatto una ricerca su internet scoprendo che Argos è in liquidazione. Quindi addio ad i nostri soldi che abbiamo pagato!</p><b>Paolo Bianchini</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Paolo Bianchini</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <p class="pn-desc pn-desc-desktop">Il cluster reputazione conta <strong>16 commenti</strong> ed e' il piu' fragile sul piano del sentiment. Enel viene riconosciuta come operatore storico, ma molti interventi parlano di sfiducia, accuse, pratiche commerciali o rincari.</p>
+    <p class="pn-desc pn-desc-desktop">Il campione e' polarizzato: esistono commenti che vedono Enel come garanzia industriale, ma le critiche reputazionali sono piu' numerose e piu' intense.</p>
+    <p class="pn-desc pn-desc-mobile">Nei <strong>16 commenti</strong> reputazionali il brand e' forte, ma la fiducia e' polarizzata e spesso critica.</p>
+  </article>
+  <h3 class="pn-h3 pn-h3-out">Analisi</h3>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-points"><p>La reputazione di Enel beneficia della notorieta' del marchio, ma l'esposizione del brand rende piu' visibili anche critiche su trasparenza, call center, rincari e pratiche commerciali.</p></div>
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Alcuni utenti preferiscono operatori con struttura industriale e presenza storica.</strong></td><td class="is-minus"><strong>Numerosi commenti usano toni molto critici o accuse dirette verso Enel.</strong></td></tr>
+            <tr><td class="is-plus"><strong>La riconoscibilita&#x27; del marchio puo&#x27; essere percepita come garanzia.</strong></td><td class="is-minus"><strong>Sfiducia e sospetti aumentano quando le comunicazioni non sono percepite come chiare.</strong></td></tr>
+            <tr><td class="is-plus"><strong>La rete di contatti e negozi viene vista da alcuni come elemento rassicurante.</strong></td><td class="is-minus"><strong>Rincari, telemarketing e passaggi amministrativi incidono sulla percezione di trasparenza.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pn-visual">
+        <div class="pn-bars">
+          <div class="pn-row"><span>Positivi</span><div class="pn-track"><div class="pn-fill pos" style="width:12%"></div></div><b>12%</b></div>
+          <div class="pn-row"><span>Neutri</span><div class="pn-track"><div class="pn-fill neu" style="width:0%"></div></div><b>0%</b></div>
+          <div class="pn-row"><span>Negativi</span><div class="pn-track"><div class="pn-fill neg" style="width:88%"></div></div><b>88%</b></div>
+        </div>
+        <p class="pn-ana-note">E' il cluster da trattare con piu' cautela editoriale: la forza del brand non annulla la necessita' di spiegare bene condizioni, responsabilita' e canali ufficiali.</p>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@luigistipa8879</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-19" aria-hidden="true">
+          <p class="pn-quote">Troppi gestori di energia che nascono come funghi , ne ho confrontati minimo 10 fornitori e ho capito quello che mi fa il sempre il mio attuale fornitore Enel... <label class="pn-more" for="pn-css-comment-19" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-19" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-19" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@luigistipa8879</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Troppi gestori di energia che nascono come funghi , ne ho confrontati minimo 10 fornitori e ho capito quello che mi fa il sempre il mio attuale fornitore Enel non cambio anche per pochi spiccioli perché alla fine il risultato è sempre lo stesso a differenza di Enel energia è una garanzia perché esistono da una vita, ci sono negozi dappertutto o telefonicamente posso chiedere ciò che voglio, troppi bla bla bla!,</p><b>@luigistipa8879</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@luigistipa8879</b><a class="pn-link" href="https://www.youtube.com/watch?v=tC0QB9_z95Y" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Wildambree</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-20" aria-hidden="true">
+          <p class="pn-quote">diciamo che aldilà di tutte le belle offerte e proposte da tante societè e fantasocietà di venditori/commercianti, ci si dovrebbe affidare a chi ha almeno... <label class="pn-more" for="pn-css-comment-20" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-20" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-20" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@Wildambree</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">diciamo che aldilà di tutte le belle offerte e proposte da tante societè e fantasocietà di venditori/commercianti, ci si dovrebbe affidare a chi ha almeno unità produttive reali (Enel Edison A2A ...) che probabilmente non hanno mai il miglior prezzo attuale, ma nel medio lungo periodo hanno il miglior prezzo medio, e quantomeno non si rischiano le truffe</p><b>@Wildambree</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@Wildambree</b><a class="pn-link" href="https://www.youtube.com/watch?v=IGAHhWbxdm0" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Alfredo Rubino</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Scappa da enel,sono una banda con metodi estortivi..!!</p><b>Alfredo Rubino</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25697777683190649/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@jackzugna5830</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-21" aria-hidden="true">
+          <p class="pn-quote">Un sistema realtime o settimanale/mensile per i costi è impossibile da attuare per i distributori, solo l&#x27;elettricità ha una lettura automatica da remoto mentre gas... <label class="pn-more" for="pn-css-comment-21" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-21" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-21" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@jackzugna5830</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Un sistema realtime o settimanale/mensile per i costi è impossibile da attuare per i distributori, solo l&#x27;elettricità ha una lettura automatica da remoto mentre gas e acqua si basa sulle tue letture o sull&#x27;impiegato che dovrebbe passare a farle ogni tot mesi, oltre a questo loro calcolano i consumi anche in funzione di un questionario iniziale su quanti abitano abitualmente nella casa e se il gas è usato solo per cucinare o anche per riscaldamento.&#10;&#10;Un altro risparmio lo si ha facendo disdetta del canone rai, 90€/anno non sono pochi.&#10;&#10;Nel mio caso specifico ho raggiunto un risparmio del 100% sul gas, enel qualche anno fa mi aveva fatto uno scambio di fornitura in modo illecito, il mio contratto è finito in una sorta di limbo per cui è attivo ma allo stesso tempo non lo è, l&#x27;ho dedotto quando ho provato a tornare col distributore precedente e non c&#x27;era modo di farlo, potevo solo dismettere il mio contatore e metterne uno nuovo, così ho tenuto quello che avevo, non pago alcuna bolletta (nemmeno mi arrivano) ed ho gas gratis.</p><b>@jackzugna5830</b><a class="pn-link" href="https://www.youtube.com/watch?v=WTAtG86oSn0" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@jackzugna5830</b><a class="pn-link" href="https://www.youtube.com/watch?v=WTAtG86oSn0" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source other"><span>Facebook</span><span>Fabio Caimi</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Da Enel sono scappato</p><b>Fabio Caimi</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25448431294791957/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE ENEL ENERGIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-enel-energia"} -->
+<h2 class="wp-block-heading" id="offerte-enel-energia">Le offerte disponibili di Enel Energia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <p class="pn-desc">Enel Energia propone offerte a prezzo fisso e soluzioni indicizzate. Dalle pagine Papernest verificate per questa generazione emergono in particolare <strong>Enel Fix Luce e Gas</strong>, <strong>Enel Fix Web Luce e Gas</strong> ed <strong>Enel Flex Luce</strong>.</p>
+    <p class="pn-desc">I prezzi sono dati aggiornabili: prima di attivare conviene controllare la scheda offerta e confrontare il costo completo, inclusi quota fissa, eventuali bonus, durata delle condizioni e disponibilita' gas.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Enel Fix, Enel Fix Web ed Enel Flex</h3>
+  <ppn-deals-list class="pn-offers-list" title-component="" as="">
+    <ppn-deal link="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-luce-gas/" rate="4" price="Luce: 0,139 €/kWh" subtitle="Gas: 0,420 €/Smc" img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" title-main="Enel Fix Luce e Gas" cta-left-text="Scopri l'offerta" cta-left-color="primary" cta-right-color="secondary-reverse" cta-right-text="Pi&ugrave; info"></ppn-deal>
+    <ppn-deal link="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-web-luce-gas/" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/fix-web-luce-gas/" rate="4" price="Luce: 0,135 €/kWh" subtitle="Gas: 0,382 €/Smc" img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" title-main="Enel Fix Web Luce e Gas" cta-left-text="Scopri l'offerta" cta-left-color="primary" cta-right-color="secondary-reverse" cta-right-text="Pi&ugrave; info"></ppn-deal>
+    <ppn-deal link="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-luce/" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/flex-luce/" rate="4" price="Luce: PUN + 0,022 €/kWh" subtitle="Gas: verifica disponibilita'" img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" title-main="Enel Flex Luce" cta-left-text="Scopri l'offerta" cta-left-color="primary" cta-right-color="secondary-reverse" cta-right-text="Pi&ugrave; info"></ppn-deal>
+  </ppn-deals-list>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$
+</body></html>

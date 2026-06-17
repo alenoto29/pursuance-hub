@@ -1,0 +1,112 @@
+{
+  "fornitore": "ENGIE",
+  "version": "v6",
+  "date": "2026-05-26",
+  "method": {
+    "B": 2.5,
+    "m": 10,
+    "alpha": {
+      "Tariffe e risparmio": 0.3,
+      "Assistenza e cambio tariffa": 0.3,
+      "App, bolletta e digitale": 0.15,
+      "Attivazione e cambio fornitore": 0.15,
+      "Reputazione e trasparenza": 0.1
+    }
+  },
+  "comments": {
+    "raw": 50,
+    "included": 49,
+    "excluded": 1,
+    "excluded_rows": [
+      {
+        "comment_id": "ENGIE-19",
+        "row_id": 19,
+        "reason": "Non valuta ENGIE: suggerisce solo di verificare eventuali richieste di switch."
+      }
+    ],
+    "sentiment_distribution": {
+      "positivo": 33,
+      "neutro": 5,
+      "negativo": 11
+    }
+  },
+  "raw_overall": 7.6937508700994695,
+  "overall": 7.6113437588695705,
+  "clusters": {
+    "Tariffe e risparmio": {
+      "n": 25,
+      "pos": 17,
+      "neu": 3,
+      "neg": 5,
+      "avg_s": 0.2,
+      "mu_k": 0.19058873307543517,
+      "avg_q": 0.76,
+      "sum_w": 20.68,
+      "bonus_raw": 2.976471832688588,
+      "raw_score": 7.976471832688588,
+      "lambda_k": 0.7142857142857143,
+      "bonus": 2.840337023348991,
+      "score": 7.840337023348991
+    },
+    "Assistenza e cambio tariffa": {
+      "n": 10,
+      "pos": 4,
+      "neu": 1,
+      "neg": 5,
+      "avg_s": -0.14999999999999997,
+      "mu_k": -0.1482568274259151,
+      "avg_q": 0.85,
+      "sum_w": 8.605,
+      "bonus_raw": 2.1293579314352122,
+      "raw_score": 7.129357931435212,
+      "lambda_k": 0.5,
+      "bonus": 2.314678965717606,
+      "score": 7.314678965717606
+    },
+    "App, bolletta e digitale": {
+      "n": 2,
+      "pos": 1,
+      "neu": 0,
+      "neg": 1,
+      "avg_s": -0.1,
+      "mu_k": -0.07260869565217391,
+      "avg_q": 0.375,
+      "sum_w": 1.4375,
+      "bonus_raw": 2.3184782608695653,
+      "raw_score": 7.318478260869565,
+      "lambda_k": 0.16666666666666666,
+      "bonus": 2.469746376811594,
+      "score": 7.469746376811594
+    },
+    "Attivazione e cambio fornitore": {
+      "n": 2,
+      "pos": 1,
+      "neu": 1,
+      "neg": 0,
+      "avg_s": 0.2,
+      "mu_k": 0.20190476190476192,
+      "avg_q": 0.75,
+      "sum_w": 1.575,
+      "bonus_raw": 3.0047619047619047,
+      "raw_score": 8.004761904761905,
+      "lambda_k": 0.16666666666666666,
+      "bonus": 2.5841269841269843,
+      "score": 7.584126984126984
+    },
+    "Reputazione e trasparenza": {
+      "n": 10,
+      "pos": 10,
+      "neu": 0,
+      "neg": 0,
+      "avg_s": 0.45499999999999996,
+      "mu_k": 0.4540636640704367,
+      "avg_q": 0.525,
+      "sum_w": 7.3825,
+      "bonus_raw": 3.6351591601760918,
+      "raw_score": 8.63515916017609,
+      "lambda_k": 0.5,
+      "bonus": 3.067579580088046,
+      "score": 8.067579580088045
+    }
+  }
+}

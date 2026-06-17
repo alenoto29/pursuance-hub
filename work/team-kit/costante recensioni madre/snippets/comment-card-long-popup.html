@@ -1,0 +1,19 @@
+<article class="pn-comment{{mobile_hidden_class}}">
+  <div class="pn-source {{platform_class}}"><span>{{platform_label}}</span><span>{{author}}</span></div>
+  <div class="pn-cbody">
+    <input class="pn-modal-toggle" type="checkbox" id="ppn-{{provider_slug}}-comment-{{comment_number}}" aria-hidden="true">
+    <p class="pn-quote">{{quote_preview}} <label class="pn-more" for="ppn-{{provider_slug}}-comment-{{comment_number}}" role="button" tabindex="0">Scopri di più</label></p>
+    <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+      <label class="pn-modal-backdrop" for="ppn-{{provider_slug}}-comment-{{comment_number}}" aria-label="Chiudi commento completo"></label>
+      <article class="pn-comment pn-comment-expanded" role="document">
+        <label class="pn-modal-close" for="ppn-{{provider_slug}}-comment-{{comment_number}}" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+        <div class="pn-source {{platform_class}}"><span>{{platform_label}}</span><span>{{author}}</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote pn-quote-full">{{quote_full}}</p>
+          <b>{{author}}</b><a class="pn-link" href="{{source_url}}" rel="noopener">{{link_label}}</a>
+        </div>
+      </article>
+    </div>
+    <b>{{author}}</b><a class="pn-link" href="{{source_url}}" rel="noopener">{{link_label}}</a>
+  </div>
+</article>

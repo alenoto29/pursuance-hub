@@ -1,0 +1,1965 @@
+<!-- ============================================================
+     OCTOPUS BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked~.pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+  .pn-body .pn-cluster .pn-points {
+    grid-column: 1;
+    margin-top: 2px
+  }
+
+  .pn-body .pn-cluster .pn-points p {
+    margin-bottom: 0
+  }
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,8 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:68"><strong>6,8<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nei <strong>54 commenti analizzati</strong> le tariffe di Hera si confermano l'argomento più
+      divisivo. L'azienda riscuote ampi consensi quando garantisce un risparmio netto, con clienti che spendono
+      <strong>meno della metà rispetto a Enel</strong> grazie a <strong>prezzi bloccati e letture regolari</strong>.</p>
+    <div class="pn-points">
+      <p>Le critiche colpiscono invece il gas, dove i <strong>consumi stimati</strong> generano picchi da <strong>600 o
+          1.200 euro</strong>, spesso liquidati come conguagli dopo un reclamo. Questo divario mostra che l'efficacia di
+        un'offerta si misura solo sulla <strong>fatturazione reale</strong>, senza la quale ogni convenienza iniziale
+        viene meno.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Risparmio rispetto al vecchio gestore</strong></td>
+              <td class="is-minus"><strong>Gas e importi stimati elevati</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Bollette facili da leggere</strong></td>
+              <td class="is-minus"><strong>Conguagli dopo reclami ripetuti</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Prezzo bloccato con letture regolari</strong></td>
+              <td class="is-minus"><strong>Casi estremi di fatture molto alte</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>New-Reflection2499</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Sto con loro da 2 mesi, il contratto l&#x27;ho stipulato tramite un loro venditore porta a
+            porta. In confronto a Enel pago meno della metà, non ho avuto nessun... <label class="pn-more"
+              for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>New-Reflection2499</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sto con loro da 2 mesi, il contratto l&#x27;ho stipulato tramite un
+                  loro venditore porta a porta. In confronto a Enel pago meno della metà, non ho avuto nessun problema,
+                  le bollette sono facili da leggere e i costi sono abbastanza bassi.</p><b>New-Reflection2499</b><a
+                  class="pn-link"
+                  href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/om2tv46/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>New-Reflection2499</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/om2tv46/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Ion Bordea</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Esperienza personale con Hera, ho passato tutto l&#x27;inverno scorso a pagare bollette
+            solo per gas piu o meno dai 600€ a salire per un appartamento di 80mq ho fatto... <label class="pn-more"
+              for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Ion Bordea</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Esperienza personale con Hera, ho passato tutto l&#x27;inverno scorso
+                  a pagare bollette solo per gas piu o meno dai 600€ a salire per un appartamento di 80mq ho fatto
+                  reclamo più e più volte e la risposta è stata conguaglio ,dopo più o meno 4 mesi d&#x27;inverno e aver
+                  speso un più o meno sui 2000€ se non anche di più , ho cambiato operatore, e stata la cosa migliore
+                  che potevo fare ora vivo molto più tranquillo sapendo che ormai da quando ho fatto questo cambio di
+                  operatore mi arrivano bollette normali con il consumo effettivo che uno fa non più o meno come fare
+                  HERA c&#x27;è da vergognarsi veramente con loro.&#10;Se qualcuno avesse piacere o comunque vorrebbe
+                  qualche informazione, posso fargli l&#x27;invito come amico con un codice sconto ,lo fatto già con
+                  amici personali (erano sempre con Hera) non ho sentito nessuno lamentarsi da quando hanno fatto pure
+                  loro questo cambio.</p><b>Ion Bordea</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Ion Bordea</b><a class="pn-link"
+            href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Pamela Giovanetti</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Mi marito ha bloccato un&#x27;offerta e fa regolarmente le letture e va ogni tanto ad hera
+            per delucidazioni e non paghiamo molto purtroppo bisogna stargli adosso... <label class="pn-more"
+              for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Pamela Giovanetti</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Mi marito ha bloccato un&#x27;offerta e fa regolarmente le letture e
+                  va ogni tanto ad hera per delucidazioni e non paghiamo molto purtroppo bisogna stargli adosso fanno
+                  degli stimati e non va bene è vergognoso ma è così</p><b>Pamela Giovanetti</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Pamela Giovanetti</b><a class="pn-link"
+            href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Andrea Cappellari</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">anche a me sembra tanto, io con HERA pago mediamente 0.23/0.27 a seconda dell&#x27;entità
+            del consumo.</p><b>Andrea Cappellari</b><a class="pn-link"
+            href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/907498504389002/"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Antonella Ranieri</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Hera carissima!!! A me 1200 in un mese adesso ho cambiato 300</p><b>Antonella
+            Ranieri</b><a class="pn-link"
+            href="https://www.facebook.com/groups/modenainvetrinaeadomicilio/posts/1620539275516492/"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,7 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:77"><strong>7,7<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">La presenza territoriale di Hera emerge come vantaggio principale nell'analisi di <strong>24
+        commenti</strong>. Gli sportelli locali e la gestione unica di <strong>luce, gas e acqua</strong> semplificano
+      le pratiche, rendendo rapidi i rinnovi e permettendo <strong>rateizzazioni fino a nove rate</strong>.</p>
+    <div class="pn-points">
+      <p>La fiducia cala però se i reclami non ricevono risposta, se il personale si dimostra evasivo o se si verificano
+        errori complessi, come <strong>anomalie nelle letture di 98 metri cubi</strong>. Il contatto fisico resta un
+        valore aggiunto, ma non basta quando i disservizi tecnici e le lunghe attese vengono compensati solo da un
+        <strong>accredito automatico di 25 euro</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Sportello fisico e presenza locale</strong></td>
+              <td class="is-minus"><strong>Reclami senza risposta chiara</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Problemi al contatore seguiti rapidamente</strong></td>
+              <td class="is-minus"><strong>Letture del gas da ricostruire</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Rateizzazione fino a 9 rate</strong></td>
+              <td class="is-minus"><strong>Documenti di offerta mancanti in bolletta</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Ordinary_Extreme_427</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Sono con Hera da 3 anni, luce e gas. Abito a Bologna e mi ci trovo onestamente bene. Non è
+            il fornitore più economico in assoluto, ma la comodità di avere luce, gas... <label class="pn-more"
+              for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Ordinary_Extreme_427</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sono con Hera da 3 anni, luce e gas. Abito a Bologna e mi ci trovo
+                  onestamente bene. Non è il fornitore più economico in assoluto, ma la comodità di avere luce, gas e
+                  acqua con un unico operatore per me vale parecchio — un solo sportello, un’unica app, e quando ho
+                  avuto un problema con il contatore gas l’hanno risolto in 4 giorni perché la rete qui la gestiscono
+                  direttamente loro. Con altri fornitori avrei dovuto aspettare che si coordinassero con il
+                  distributore. L’app My Hera è migliorata molto nell’ultimo anno, autolettura e pagamenti li faccio
+                  tutti da lì. Unico neo: i prezzi dopo il primo anno salgono, quindi ogni anno vado in sportello a
+                  rinnovare e contrattare. Ma almeno lo sportello c’è, e non devi stare 40 minuti al telefono.</p>
+                <b>Ordinary_Extreme_427</b><a class="pn-link"
+                  href="https://www.reddit.com/r/bollette/comments/1s9ldoz/hera/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Ordinary_Extreme_427</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1s9ldoz/hera/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Christian Colantuono</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Mi permetto di fare presente che più che il gestore è il periodo purtroppo... tra guerre e
+            tutto... cambiare da Hera ad altri... non so, secondo me son... <label class="pn-more"
+              for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Christian Colantuono</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Mi permetto di fare presente che più che il gestore è il periodo
+                  purtroppo... tra guerre e tutto... cambiare da Hera ad altri... non so, secondo me son molto seri...
+                  adesso permettono (se non hanno cambiato) di chiedere addirittura rateizzazione non più in solo 3 rate
+                  bensì in 9! Quindi prima di cambiare magari con scontistica reale solo per il primo anno ecc fare
+                  attenzione. Spero di essere di aiuto a ragionare sulla soluzione migliore</p><b>Christian
+                  Colantuono</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Christian Colantuono</b><a class="pn-link"
+            href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>TGuido56</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">In una parola: Hera è un carrozzone. E mi pare quasi un&#x27;associazione a delinquere.
+            Allego il mio recente scontrino energia per utenza in STG, con in... <label class="pn-more"
+              for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>TGuido56</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">In una parola: Hera è un carrozzone. E mi pare quasi
+                  un&#x27;associazione a delinquere.&#10;&#10;Allego il mio recente scontrino energia per utenza in STG,
+                  con in &quot;Altre partite&quot; l&#x27;accredito di 25 € per loro ritardata risposta al mio ultimo
+                  reclamo. Di reclami per vari motivi (sempre giustificati) ne ho inviati ormai tanti.&#10;&#10;Per
+                  folklore, l&#x27;evento più incredibile è stato il contatore gas che, nel mio passaggio da un loro
+                  contratto a un altro, retrocedeva magicamente di 98 m3. Senza reclamo crederei che avrebbero
+                  registrato questa falsa lettura iniziale (che sul Portale Consumi non esisteva) all&#x27;avvio del
+                  nuovo contratto = +€€€.&#10;&#10;Un altro reclamo riguardava l&#x27;omissione dello scontrino energia
+                  e del box offerta dalle bollette, mesi dopo l&#x27;entrata in vigore dell&#x27;obbligo di indicarli.
+                  Lamento anche la scomodità di accedere alle bollette: nonostante la mia richiesta, per email mandano
+                  solo un link alla bolletta senza gli elementi di dettaglio. Li si vede solo dall&#x27;area utente del
+                  loro sito. Te lo rendono difficoltoso, perseguendo la logica: occhio non vede, cuore non duole. Ne
+                  avrei altre da raccontare, ma credo sia sufficiente.</p><b>TGuido56</b><a class="pn-link"
+                  href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/omg1tvm/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>TGuido56</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/omg1tvm/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Francesca Festuccia</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Sono fuggita da Hera un paio di anni fa, dopo aver trovato le mie bollette cresciute
+            astronomicamente……con l’alibi dell’imminente guerra russo ucraina….. 7000 euro... <label class="pn-more"
+              for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Francesca Festuccia</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sono fuggita da Hera un paio di anni fa, dopo aver trovato le mie
+                  bollette cresciute astronomicamente……con l’alibi dell’imminente guerra russo ucraina….. 7000 euro da
+                  ottobre a maggio, prima erano 3000 circa…. Ho formalmente esposto reclamo ( mai riscontrato) ed andata
+                  personalmente allo sportello dove mi hanno risposto: “ e quel che verrà “&#10;Vergogna assoluta, sono
+                  passata a Plenitude, nessuno regala ma e’ tutta un’altra storia</p><b>Francesca Festuccia</b><a
+                  class="pn-link"
+                  href="https://www.facebook.com/groups/modenainvetrinaeadomicilio/posts/1620539275516492/"
+                  rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Francesca Festuccia</b><a class="pn-link"
+            href="https://www.facebook.com/groups/modenainvetrinaeadomicilio/posts/1620539275516492/"
+            rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,3 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:73"><strong>7,3<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">I <strong>28 commenti sul digitale</strong> evidenziano l'utilità dell'app My Hera nella gestione
+      di più utenze e nel <strong>download dei documenti</strong>, apprezzando gli avvisi inviati quindici giorni prima
+      della scadenza. L'ecosistema online perde però efficacia a causa di <strong>frequenti manutenzioni del
+        sito</strong> e fatture poco chiare nei periodi di conteggio.</p>
+    <div class="pn-points">
+      <p>I disservizi tecnici si riflettono sulla gestione pratica quando <strong>luce e gas rimangono su profili
+          separati</strong> o l'unione degli account genera errori nei contratti. La mancata ricezione dei documenti si
+        traduce così nel rischio di <strong>solleciti e costi aggiuntivi</strong> per i clienti.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Bolletta disponibile in app</strong></td>
+              <td class="is-minus"><strong>Bollette difficili da leggere</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Avvisi prima della scadenza</strong></td>
+              <td class="is-minus"><strong>Sito spesso in manutenzione</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Gestione di più utenze</strong></td>
+              <td class="is-minus"><strong>Solleciti dopo bollette non ricevute</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Donatella Navacchia</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Con l&#x27;app di Hera è tutto più semplice... si può richiedere anche il cartaceo, oppure
+            lo si scarica e hai tutto sotto controllo. Gli avvisi di pagamento arrivano... <label class="pn-more"
+              for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Donatella Navacchia</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Con l&#x27;app di Hera è tutto più semplice... si può richiedere anche
+                  il cartaceo, oppure lo si scarica e hai tutto sotto controllo. Gli avvisi di pagamento arrivano anche
+                  15 gg prima</p><b>Donatella Navacchia</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/SeiDiCesenaSe/posts/25653586764322311/" rel="noopener">Vedi post
+                  originale</a>
+              </div>
+            </article>
+          </div><b>Donatella Navacchia</b><a class="pn-link"
+            href="https://www.facebook.com/groups/SeiDiCesenaSe/posts/25653586764322311/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Sara Heart</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Ti consiglio di scaricare l&quot;app di Hera, così hai la bolletta appena ti è stata
+            emessa e puoi evitare anche le spese di spedizione a casa. Risparmi ed hai... <label class="pn-more"
+              for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Sara Heart</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ti consiglio di scaricare l&quot;app di Hera, così hai la bolletta
+                  appena ti è stata emessa e puoi evitare anche le spese di spedizione a casa. Risparmi ed hai tutto
+                  sotto controllo. Io ce l&#x27;ho x tutte le utenze</p><b>Sara Heart</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/seidiriminise/posts/9191323914295763/" rel="noopener">Vedi post
+                  originale</a>
+              </div>
+            </article>
+          </div><b>Sara Heart</b><a class="pn-link"
+            href="https://www.facebook.com/groups/seidiriminise/posts/9191323914295763/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>theangi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Bollette indecifrabili (ad esempio riferiti a periodi temporali senza senso, ad esempio
+            &quot;dal 7 di gennaio al 21 di febbraio&quot;, ma difficili da leggere in... <label class="pn-more"
+              for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>theangi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Bollette indecifrabili (ad esempio riferiti a periodi temporali senza
+                  senso, ad esempio &quot;dal 7 di gennaio al 21 di febbraio&quot;, ma difficili da leggere in
+                  generale). Sito web spesso in manutenzione, costi mediamente alti su luce e gas, non direttamente io
+                  ma su contratti fatti allo sportello ti aggiungono assicurazioni senza essere troppo chiari (ma
+                  legalmente). Assistenza clienti per quel poco che ho avuto bisogno pessima, ma non tanto per gli
+                  operatori ma per via della loro organizzazione interna: avevo due &quot;profili&quot; separati per
+                  luce e gas, nel chiedere di unirli per comodità di consultazione web/app è successo di tutto da
+                  contratti aperti e chiusi più volte, con conseguente penale da pagare per recesso
+                  contratto...&#10;&#10;Io la sconsiglio. Devo tenerla per via di tari e conferimento rifiuti, purtroppo
+                  ci sono solo loro altrimenti avrei cambiato anche li.</p><b>theangi</b><a class="pn-link"
+                  href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/om0ysph/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+                  rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>theangi</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/om0ysph/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Lucrezia Russo</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Scappa da Hera! IO L&#x27; ho fatto!!! Arrivavano bollette piene di errori. Sono passata a
+            Enel energia, sono molto più precisi</p><b>Lucrezia Russo</b><a class="pn-link"
+            href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Elena Kuma Bondi</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Sempre! Le bollette non arrivano mai, poi arrivano i solleciti con le spese</p><b>Elena
+            Kuma Bondi</b><a class="pn-link"
+            href="https://www.facebook.com/groups/seidiriminise/posts/9191323914295763/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,2 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:72"><strong>7,2<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nei <strong>22 feedback su attivazioni e passaggi</strong> l'esito della pratica dipende
+      fortemente dalla precisione dei dati iniziali. Se l'ingresso nelle tutele graduali può aprirsi bene, con una
+      <strong>prima bolletta da 50,77 euro per 244 kWh</strong>, le critiche si concentrano su gravi sviste
+      amministrative.</p>
+    <div class="pn-points">
+      <p>Gli utenti segnalano <strong>codici POD abbinati a contatori altrui</strong>, seconde case registrate come
+        utenze residenti e preventivi per aumenti di potenza apparsi in app molto più economici rispetto al conto reale.
+        Un avvio impreciso costringe a rincorrere le correzioni per mesi, esponendo al rischio di <strong>canoni non
+          dovuti o rimborsi mancati</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Prima bolletta contenuta dopo il passaggio</strong></td>
+              <td class="is-minus"><strong>POD associato al contatore sbagliato</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Cambio verso Hera completato</strong></td>
+              <td class="is-minus"><strong>Seconda casa registrata come residenziale</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Richiesta di aumento potenza via app</strong></td>
+              <td class="is-minus"><strong>Preventivi di avvio poco affidabili</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Alexandra Chiri</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Passata ad Hera e mi hanno addebitato un costo elevato per il gas, e fatto
+            un&#x27;attivazione luce ma con il POD contatore non mio...( Sul contratto compilato a mano... <label
+              class="pn-more" for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Alexandra Chiri</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Passata ad Hera e mi hanno addebitato un costo elevato per il gas, e
+                  fatto un&#x27;attivazione luce ma con il POD contatore non mio...( Sul contratto compilato a mano, il
+                  POD è corretto)</p><b>Alexandra Chiri</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/posts/7833672720027753/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Alexandra Chiri</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/7833672720027753/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Paolo Liuzzo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">Mah sono dei pasticcioni....richiesto contratto seconda casa me l&#x27;,hanno fatto
+            residenziale... indirizzo sbagliato e non riuscivano a correggerlo...quando dopo... <label class="pn-more"
+              for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Paolo Liuzzo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Mah sono dei pasticcioni....richiesto contratto seconda casa me
+                  l&#x27;,hanno fatto residenziale... indirizzo sbagliato e non riuscivano a correggerlo...quando dopo 3
+                  bollette hanno corretto i canoni rai ingiustamente addebitati mai rimborsato....per carità....</p>
+                <b>Paolo Liuzzo</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/posts/9304692822925728/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Paolo Liuzzo</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/9304692822925728/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@gianniscintu3087</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">Io sono al secondo anno… mi sento soddisfatto tranne in un occasione! Quando ho avuto
+            necessità di aumentare la potenza, l’applicazione mi ha fatto un preventivo... <label class="pn-more"
+              for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@gianniscintu3087</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Io sono al secondo anno… mi sento soddisfatto tranne in un occasione!
+                  Quando ho avuto necessità di aumentare la potenza, l’applicazione mi ha fatto un preventivo che si é
+                  rivelato farlocco…. Di base proponeva “noi ti chiediamo solo 30€ e poi ti rimoduliamo la rata dove
+                  pagherai in più 2,50€” invece alla fine le spese risultano molto superiori</p>
+                <b>@gianniscintu3087</b><a class="pn-link" href="https://www.youtube.com/watch?v=UjgxnySeaOA"
+                  rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@gianniscintu3087</b><a class="pn-link" href="https://www.youtube.com/watch?v=UjgxnySeaOA"
+            rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Rosanna Sorrentino</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-14" aria-hidden="true">
+          <p class="pn-quote">Non so chi devo ringraziare in questo gruppo,ma qualcuno mi aveva indicato di passare in
+            servizio elettrico nazionale per poi passare nelle tutele... <label class="pn-more" for="pn-css-comment-14"
+              role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-14" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-14" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Rosanna Sorrentino</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Non so chi devo ringraziare in questo gruppo,ma qualcuno mi aveva
+                  indicato di passare in servizio elettrico nazionale per poi passare nelle tutele graduali,con le
+                  tutele graduali ,sono passata a Hera ,oggi prima bolletta 50,77€ per un consumo di 244,390 kwh</p>
+                <b>Rosanna Sorrentino</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/posts/8875053065889708/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Rosanna Sorrentino</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/8875053065889708/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,7 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:67"><strong>6,7<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Sulla reputazione, i <strong>32 commenti su Hera</strong> mostrano come la notorietà del marchio
+      conviva con alcune perplessità commerciali. Se l'azienda viene difesa da chi vi fa ritorno considerandola la
+      scelta migliore, la fiducia cala di fronte a un <strong>telemarketing aggressivo</strong>.</p>
+    <div class="pn-points">
+      <p>Gli utenti segnalano <strong>chiamate insistenti e proposte tariffarie poco trasparenti</strong>, alimentate
+        dal timore di perdere in anticipo le tutele. La presenza locale perde valore se le promesse di risparmio si
+        scontrano con rincari in bolletta, dimostrando che il nome storico non sostituisce la necessità di una
+        <strong>trasparenza assoluta sui contratti e sulle singole voci di spesa</strong>.</p>
+    </div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead>
+            <tr>
+              <th scope="col">Punti di forza</th>
+              <th scope="col">Punti da valutare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="is-plus"><strong>Marchio difeso da clienti locali</strong></td>
+              <td class="is-minus"><strong>Telefonate commerciali insistenti</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Ritorno a Hera dopo altri operatori</strong></td>
+              <td class="is-minus"><strong>Proposte di cambio tariffa poco chiare</strong></td>
+            </tr>
+            <tr>
+              <td class="is-plus"><strong>Familiarità con servizi integrati</strong></td>
+              <td class="is-minus"><strong>Dubbi sull&#x27;uscita dalle tutele</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap">
+    <div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giuliano Finelli</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-15" aria-hidden="true">
+          <p class="pn-quote">State attenti prima di contestare la bolletta, controllate bene i vostri contatori, se ci
+            sono incongruenze allora sì. Ma magari il problema fosse... <label class="pn-more" for="pn-css-comment-15"
+              role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-15" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-15" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Giuliano Finelli</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">State attenti prima di contestare la bolletta, controllate bene i
+                  vostri contatori, se ci sono incongruenze allora sì. Ma magari il problema fosse Hera basterebbe
+                  cambiare operatore e saremmo tutti a posto e non vi fidate delle proposte delle varie multi utilty io
+                  ho provato poi sono tornato ad Hera. Controllate bene e vedrete che più del 50% della spesa non è la
+                  materia prima ma tutte le varie voci ( trasporto, contatore ecc.) e le imposte e le tasse provate a
+                  guardare le voci SCANDALOSO</p><b>Giuliano Finelli</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Giuliano Finelli</b><a class="pn-link"
+            href="https://www.facebook.com/groups/980655859924493/posts/1336373174352758/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Cinzia Monari</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-16" aria-hidden="true">
+          <p class="pn-quote">Per me hera è la migliore, comunque quest&#x27;anno è molto più freddo che l&#x27;anno
+            scorso, inoltre spegnere la caldaia alla sera e riaccenderla alla mattina fa consumare... <label
+              class="pn-more" for="pn-css-comment-16" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-16" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-16" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Cinzia Monari</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Per me hera è la migliore, comunque quest&#x27;anno è molto più freddo
+                  che l&#x27;anno scorso, inoltre spegnere la caldaia alla sera e riaccenderla alla mattina fa consumare
+                  molto di più perché resta accesa finché non si arriva alla temperatura desiderata, io alla notte tengo
+                  fisso a 18</p><b>Cinzia Monari</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Cinzia Monari</b><a class="pn-link"
+            href="https://www.facebook.com/groups/1251764144987830/posts/3008412369322990/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Partecipante anonimo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-17" aria-hidden="true">
+          <p class="pn-quote">Buonasera, qualche mese fa il gruppo HERA mi ha comunicato telefonicamente che era
+            necessario cambiare il mio contratto perché erano aumentate notevolmente le... <label class="pn-more"
+              for="pn-css-comment-17" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-17" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-17" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Partecipante anonimo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buonasera, qualche mese fa il gruppo HERA mi ha comunicato
+                  telefonicamente che era necessario cambiare il mio contratto perché erano aumentate notevolmente le
+                  tariffe, con il contratto nuovo riuscivano a farmi risparmiare con tariffe più basse ed io ho
+                  abboccato ( altro che farmi risparmiare, la bolletta è aumentata di un botto) .. praticamente ero in
+                  tutela graduale ed avrei potuto starci fino al 2027, in questo modo mi hanno fatto uscire ....
+                  imbroglioni 😡😡😡</p><b>Partecipante anonimo</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/posts/24979157185052706/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Partecipante anonimo</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/24979157185052706/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>sixlaneve4_0</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">A parte le telefonate moleste, tutto bene</p><b>sixlaneve4_0</b><a class="pn-link"
+            href="https://www.reddit.com/r/bollette/comments/1tdqhe4/comment/olxchw7/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button"
+            rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Mirco Caimmi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-18" aria-hidden="true">
+          <p class="pn-quote">Hera mi chiama 4 volte sl giorno, io non rispondo, poi una volta ho risposto e mi hanno
+            proposto di cambiare tariffa, li per lì ho preso tempo, mi sono informato e... <label class="pn-more"
+              for="pn-css-comment-18" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-18" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-18" role="button" tabindex="0"
+                aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Mirco Caimmi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Hera mi chiama 4 volte sl giorno, io non rispondo, poi una volta ho
+                  risposto e mi hanno proposto di cambiare tariffa, li per lì ho preso tempo, mi sono informato e ho
+                  capito che cercano di farti uscire anticipatamente dal mercato semi tutelato, infatti questo finirà a
+                  maggio 2027 se non sbaglio, quindi non cadete nella trappola, se vi cercano loro, è perché gli
+                  conviene, sennò non vi cercavano!!!!</p><b>Mirco Caimmi</b><a class="pn-link"
+                  href="https://www.facebook.com/groups/truffeelettriche/posts/24979157185052706/" rel="noopener">Vedi
+                  post originale</a>
+              </div>
+            </article>
+          </div><b>Mirco Caimmi</b><a class="pn-link"
+            href="https://www.facebook.com/groups/truffeelettriche/posts/24979157185052706/" rel="noopener">Vedi post
+            originale</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE HERA ENERGIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-hera-energia"} -->
+<h2 class="wp-block-heading" id="offerte-hera-energia">Le offerte disponibili di Hera</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di Hera compaiono formule indicizzate e soluzioni a prezzo fisso.
+      <strong>Hera Hybrid Special</strong> segue PUN e PSV con contributi definiti, <strong>Più Controllo Special
+        Active</strong> punta su bonus e strumenti digitali, mentre <strong>Più Controllo Special Flat</strong> blocca
+      luce e gas per 12 mesi.</p>
+    <p class="pn-desc">Prima di attivare conviene controllare la scheda aggiornata dell'offerta, perché <strong>prezzo
+        materia prima, quota fissa, durata delle condizioni, bonus e servizi inclusi</strong> possono incidere più del
+      solo valore al kWh o allo Smc.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Hera Hybrid Special, Più Controllo Active e Più Controllo Flat</h3>
+
+  <!-- HERA HYBRID SPECIAL - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img
+          src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Hera"
+          style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,1 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">125 voti</div>
+      <div style="font-size: 13px; color: #555;">Hera</div>
+      <div style="font-size: 20px; font-weight: bold;">Hera Hybrid Special</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo:</b>
+      Luce: PUN + 0,0359 €/kWh · Gas: PSV + 0,159 €/Smc
+      <p style="margin-top: 4px;"><b>CCV:</b> 12 €/mese per fornitura</p>
+      <b>Prezzo indicizzato con profilo ibrido</b>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus Digital di 30 € per servizio attivato</li>
+          <li style="margin-bottom: 5px;">Validità condizioni indicata a 24 mesi</li>
+          <li style="margin-bottom: 0;">Profilo ibrido tra quota fissa e mercato</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">82,95 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">270 kWh + 80 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">PUN + 0,0359 · PSV + 0,159</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- HERA HYBRID SPECIAL - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img
+            src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Hera"
+            style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,1 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">125 voti · Hera</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Hera Hybrid Special</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">82,95 €</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">PUN + 0,0359 · PSV + 0,159</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo:</b> Luce: PUN + 0,0359 €/kWh · Gas:
+      PSV + 0,159 €/Smc · <b>CCV:</b> 12 €/mese per fornitura
+      <div style="margin-top: 4px;"><b>Prezzo indicizzato con profilo ibrido</b></div>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus Digital <strong>30 €</strong></li>
+          <li style="margin-bottom: 5px;">Condizioni a 24 mesi</li>
+          <li style="margin-bottom: 0;">Formula ibrida</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" target="_blank" rel="noopener"
+      style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- PIÙ CONTROLLO SPECIAL ACTIVE - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img
+          src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Hera"
+          style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,2 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">130 voti</div>
+      <div style="font-size: 13px; color: #555;">Hera</div>
+      <div style="font-size: 20px; font-weight: bold;">Più Controllo Special Active</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo:</b>
+      Luce: PUN · Gas: PSV + 0,1 €/Smc
+      <p style="margin-top: 4px;"><b>CCV:</b> 12 €/mese per fornitura</p>
+      <b>Prezzo variabile con strumenti di controllo consumi</b>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus Web 100 € e Bonus Digital 60 €</li>
+          <li style="margin-bottom: 5px;">App Hera2G e Diario dei Consumi</li>
+          <li style="margin-bottom: 0;">Bolletta mensile per seguire meglio la spesa</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">70,55 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">270 kWh + 80 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">PUN · PSV + 0,1</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/piucontrollo-special-active/"
+        target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- PIÙ CONTROLLO SPECIAL ACTIVE - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img
+            src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Hera"
+            style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,2 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">130 voti · Hera</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Più Controllo Special Active
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">70,55 €</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">PUN · PSV + 0,1</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo:</b> Luce: PUN · Gas: PSV + 0,1 €/Smc
+      · <b>CCV:</b> 12 €/mese per fornitura
+      <div style="margin-top: 4px;"><b>Prezzo variabile con strumenti di controllo consumi</b></div>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Bonus fino a <strong>160 €</strong></li>
+          <li style="margin-bottom: 5px;">App Hera2G inclusa</li>
+          <li style="margin-bottom: 0;">Bolletta mensile</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/piucontrollo-special-active/"
+      target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+
+  <!-- PIÙ CONTROLLO SPECIAL FLAT - DESKTOP -->
+  <div class="desktop-card"
+    style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div
+      style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img
+          src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Hera"
+          style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,2 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">110 voti</div>
+      <div style="font-size: 13px; color: #555;">Hera</div>
+      <div style="font-size: 20px; font-weight: bold;">Più Controllo Special Flat</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo:</b>
+      Luce: 0,1399 €/kWh (F0) · Gas: 0,499 €/Smc
+      <p style="margin-top: 4px;"><b>CCV:</b> 12 €/mese per fornitura</p>
+      <b>Prezzo fisso 12 mesi con sconto sulla componente energia</b>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo fisso per 12 mesi</li>
+          <li style="margin-bottom: 5px;">Sconto del 20% sulla componente energia</li>
+          <li style="margin-bottom: 0;">App Hera2G e bolletta mensile</li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">89,50 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">270 kWh + 80 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">0,1399 €/kWh · 0,499 €/Smc</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" target="_blank"
+        rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;">
+        <div
+          style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+          Scopri di più</div>
+      </a>
+    </div>
+  </div>
+  <!-- PIÙ CONTROLLO SPECIAL FLAT - MOBILE -->
+  <div class="mobile-card"
+    style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img
+            src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Hera"
+            style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,2 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">110 voti · Hera</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Più Controllo Special Flat
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">89,50 €</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">0,1399 €/kWh · 0,499 €/Smc</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo:</b> Luce: 0,1399 €/kWh (F0) · Gas:
+      0,499 €/Smc · <b>CCV:</b> 12 €/mese per fornitura
+      <div style="margin-top: 4px;"><b>Prezzo fisso 12 mesi con sconto sulla componente energia</b></div>
+      <div
+        style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo fisso <strong>12 mesi</strong></li>
+          <li style="margin-bottom: 5px;">Sconto componente energia</li>
+          <li style="margin-bottom: 0;">App e bolletta mensile</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/hera/offerte/" target="_blank" rel="noopener"
+      style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;">
+      <div
+        style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">
+        Scopri di più</div>
+    </a>
+  </div>
+  <span
+    style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime
+      mensili riprese dalla pagina offerte Papernest consultata il 22 maggio 2026. Gli importi considerano solo il costo
+      dell'energia su 270 kWh e 80 Smc mensili; il costo finale varia con consumi reali, trasporto, oneri, imposte, IVA
+      e condizioni aggiornate dal fornitore.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened"
+  style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;"
+  type="default" picture-url="" first-cta-active-mode="call"
+  text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!"
+  compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Hera_legal_Text$"
+  info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803"
+  first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF"
+  first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary"
+  second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true"
+  second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed"
+  style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;"
+  type="default" picture-url=""
+  text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!"
+  compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_Hera_legal_Text$"
+  info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom"
+  first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare"
+  second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer"
+  second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse"
+  active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

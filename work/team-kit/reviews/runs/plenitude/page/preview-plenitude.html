@@ -1,0 +1,3400 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preview Eni Plenitude recensioni</title><style>body{margin:0;background:#f7f7fb;font-family:Arial,sans-serif}main{max-width:1100px;margin:0 auto;background:white}</style></head><body><main id="recensioni-intro"><!-- ============================================================
+     PLENITUDE REVIEWS — Intro Block (dashboard + comparator)
+     Gutenberg Custom HTML block
+     Scoped under .ppn-octopus-reviews
+     Compare UX = mobile-style (VS card layout shift + bars /10 colored)
+     Provider grid = auto-scrolling carousel (desktop), scroll-snap (mobile)
+     ============================================================ -->
+<div class="ppn-octopus-reviews" id="recensioni-intro" data-por-root>
+
+  <style>
+    .ppn-octopus-reviews {
+      --por-ink: #161821;
+      --por-ink-2: #262936;
+      --por-muted: #646b7c;
+      --por-soft: #8a90a0;
+      --por-paper: #fbfaf7;
+      --por-paper-2: #f4f1ea;
+      --por-card: #ffffff;
+      --por-line: #ded8ca;
+      --por-line-soft: #e7e5e4;
+      --por-violet: #5a52ff;
+      --por-violet-2: #3e38b2;
+      --por-violet-soft: #efeeff;
+      --por-violet-bg: #f6f5ff;
+      --por-green: #00bc7d;
+      --por-orange: #fd9a00;
+      --por-red: #ff2056;
+      --por-blue: #0c68d3;
+      --por-teal: #02c5ae;
+      --por-teal-dark: #018979;
+      --por-shadow: 0 14px 32px rgba(22, 24, 33, .11);
+      --por-shadow-soft: 0 2px 12px 1px rgba(127, 131, 152, .18);
+      color: var(--por-ink);
+      line-height: 1.45;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ppn-octopus-reviews *,
+    .ppn-octopus-reviews *::before,
+    .ppn-octopus-reviews *::after {
+      box-sizing: border-box;
+      letter-spacing: 0
+    }
+
+    .ppn-octopus-reviews .por-mobile-only {
+      display: none
+    }
+
+    /* HEADER */
+    .ppn-octopus-reviews .por-header {
+      margin: 0 0 18px;
+      max-width: 880px;
+    }
+
+    .ppn-octopus-reviews .por-mobile-copy {
+      display: none;
+      margin: 14px 0 0;
+    }
+
+    .ppn-octopus-reviews .por-copy {
+      margin: 0;
+      color: var(--por-ink);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    /* CARD (full-width dashboard) */
+    .ppn-octopus-reviews .por-card {
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      background: var(--por-card);
+      box-shadow: var(--por-shadow);
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    /* HERO */
+    .ppn-octopus-reviews .por-hero {
+      background: var(--por-violet-bg);
+      padding: 26px 30px;
+    }
+
+    .ppn-octopus-reviews .por-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--por-muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .ppn-octopus-reviews .por-brand-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-brand-logo {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--por-line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      transform: translateY(1px);
+      display: block;
+    }
+
+    .ppn-octopus-reviews .por-brand-name {
+      color: var(--por-ink);
+      font-size: 1.12rem;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--por-teal);
+      box-shadow: 0 0 0 6px rgba(2, 197, 174, .18);
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-hero-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 26px;
+      align-items: end;
+      margin-top: 12px;
+    }
+
+    .ppn-octopus-reviews .por-score {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--por-violet);
+      font-size: 5.4rem;
+      line-height: .92;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.02em;
+    }
+
+    .ppn-octopus-reviews .por-score small {
+      margin-top: 12px;
+      color: var(--por-muted);
+      font-size: 1.3rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-score-meta {
+      margin-top: 6px;
+      color: var(--por-muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .ppn-octopus-reviews .por-rank {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 18px;
+      background: var(--por-card);
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-rank-pos {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--por-violet);
+      font-size: 1.7rem;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-octopus-reviews .por-rank-pos small {
+      color: var(--por-muted);
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .ppn-octopus-reviews .por-rank-meta {
+      color: var(--por-ink-2);
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* CLUSTERS list */
+    .ppn-octopus-reviews .por-clusters-wrap {
+      padding: 20px 24px 16px;
+      background: var(--por-paper);
+      border-top: 1px solid var(--por-line-soft);
+    }
+
+    .ppn-octopus-reviews .por-clusters-title {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .ppn-octopus-reviews .por-clusters-title strong {
+      color: var(--por-ink);
+      font-size: .86rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .ppn-octopus-reviews .por-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-cluster-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(0, 1.6fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .ppn-octopus-reviews .por-cluster-box {
+      background: var(--por-card);
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-cluster-link {
+      text-decoration: none;
+      color: var(--por-ink-2);
+      font-size: .92rem;
+      font-weight: 900;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+
+    .ppn-octopus-reviews .por-cluster-link:hover,
+    .ppn-octopus-reviews .por-cluster-link:focus-visible {
+      border-color: var(--por-violet);
+      background: var(--por-violet-bg);
+      color: var(--por-violet-2);
+      outline: 0;
+    }
+
+    .ppn-octopus-reviews .por-cluster-link::after {
+      content: "\2192";
+      color: var(--por-violet);
+      font-size: 1.1rem;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-cluster-meter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-track {
+      height: 10px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #e7e2d8;
+      display: block;
+    }
+
+    .ppn-octopus-reviews .por-track i {
+      display: block;
+      height: 100%;
+      font-style: normal;
+      border-radius: inherit;
+    }
+
+    .ppn-octopus-reviews .por-track .fill-green {
+      background: var(--por-green)
+    }
+
+    .ppn-octopus-reviews .por-track .fill-orange {
+      background: var(--por-orange)
+    }
+
+    .ppn-octopus-reviews .por-track .fill-red {
+      background: var(--por-red)
+    }
+
+    .ppn-octopus-reviews .por-pts {
+      text-align: right;
+      color: var(--por-violet);
+      font-size: 1.15rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-pts small {
+      margin-left: 2px;
+      color: var(--por-muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-final-value {
+      margin-top: 8px;
+      color: var(--por-violet);
+      font-size: 1.7rem;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .ppn-octopus-reviews .por-final-value small {
+      margin-left: 2px;
+      color: var(--por-muted);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-d-method {
+      border-top: 1px solid var(--por-line-soft);
+      background: #fff;
+      padding: 0 24px 2px;
+    }
+
+    .ppn-octopus-reviews .por-d-method details {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      margin: 14px 0 10px;
+    }
+
+    .ppn-octopus-reviews .por-d-method summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      color: var(--por-ink);
+      font-size: .86rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-d-method summary::-webkit-details-marker {
+      display: none
+    }
+
+    .ppn-octopus-reviews .por-d-method summary::after {
+      content: "+";
+      color: var(--por-violet-2);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .ppn-octopus-reviews .por-d-method details[open] summary {
+      border-bottom: 1px solid var(--por-line-soft);
+      background: #f8f7ff;
+    }
+
+    .ppn-octopus-reviews .por-d-method details[open] summary::after {
+      content: "-";
+    }
+
+    .ppn-octopus-reviews .por-d-method-body {
+      padding: 11px 14px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-d-method-body p {
+      margin: 0;
+      color: var(--por-ink-2);
+      font-size: .84rem;
+      line-height: 1.48;
+    }
+
+    .ppn-octopus-reviews .por-compare-wrap {
+      padding: 12px 30px 24px;
+      border-top: 1px solid var(--por-line-soft);
+      background: linear-gradient(180deg, #fff 0%, #fcfbf8 100%);
+    }
+
+    /* COMPARE box */
+    .ppn-octopus-reviews .por-compare-box {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .ppn-octopus-reviews .por-compare-title {
+      margin: 0 0 10px;
+      color: var(--por-ink);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .ppn-octopus-reviews .por-reset {
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: .92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s, border-color .15s, color .15s;
+      border: 1px solid var(--por-line);
+      background: var(--por-card);
+      color: var(--por-ink);
+    }
+
+    .ppn-octopus-reviews .por-reset:hover {
+      background: var(--por-paper);
+      border-color: var(--por-soft);
+    }
+
+    .ppn-octopus-reviews .por-compare-lead {
+      margin: 0 0 12px;
+      color: var(--por-muted);
+      font-size: .96rem;
+      line-height: 1.55;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* PROVIDER CAROUSEL */
+    .ppn-octopus-reviews .por-track-mask {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    .ppn-octopus-reviews .por-provider-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      width: max-content;
+      animation: por-marquee 60s linear infinite;
+      will-change: transform;
+    }
+
+    .ppn-octopus-reviews .por-provider-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes por-marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 5px));
+      }
+    }
+
+    .ppn-octopus-reviews .por-provider {
+      flex: 0 0 136px;
+      min-height: 92px;
+      border: 1px solid var(--por-line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--por-ink-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 7px;
+      font-family: inherit;
+      font-size: .78rem;
+      line-height: 1.2;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .16s, box-shadow .16s, background .16s;
+    }
+
+    .ppn-octopus-reviews .por-provider-name {
+      display: block;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-provider:hover,
+    .ppn-octopus-reviews .por-provider:focus-visible {
+      outline: 0;
+      border-color: var(--por-violet);
+      box-shadow: 0 0 0 2px rgba(90, 82, 255, .14);
+      background: #f8f7ff;
+    }
+
+    .ppn-octopus-reviews .por-provider.is-selected {
+      border-color: var(--por-violet);
+      background: var(--por-violet-bg);
+      box-shadow: inset 0 0 0 1px rgba(90, 82, 255, .25);
+    }
+
+    .ppn-octopus-reviews .por-provider-logo {
+      width: 72px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--por-line-soft);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 7px;
+    }
+
+    .ppn-octopus-reviews .por-provider-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* BADGE fallback */
+    .ppn-octopus-reviews .por-provider-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: .82rem;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 0;
+      letter-spacing: 0;
+      font-family: inherit;
+    }
+
+    .ppn-octopus-reviews .p-octopus {
+      background: linear-gradient(135deg, #ff0080, #ff7eb3)
+    }
+
+    .ppn-octopus-reviews .p-enel {
+      background: linear-gradient(135deg, #1f74ff, #5ea0ff)
+    }
+
+    .ppn-octopus-reviews .p-a2a {
+      background: linear-gradient(135deg, #2d3546, #66778f)
+    }
+
+    .ppn-octopus-reviews .p-edison {
+      background: linear-gradient(135deg, #ff602f, #ff9d6d)
+    }
+
+    .ppn-octopus-reviews .p-plenitude {
+      background: linear-gradient(135deg, #ffbe12, #ffe17b);
+      color: #4a3900
+    }
+
+    .ppn-octopus-reviews .p-sorgenia {
+      background: linear-gradient(135deg, #eb3f52, #ff7d61)
+    }
+
+    .ppn-octopus-reviews .p-iren {
+      background: linear-gradient(135deg, #00a88d, #3ad7be)
+    }
+
+    .ppn-octopus-reviews .p-illumia {
+      background: linear-gradient(135deg, #8b5cf6, #b894ff)
+    }
+
+    .ppn-octopus-reviews .p-estra {
+      background: linear-gradient(135deg, #4056f3, #7f91ff)
+    }
+
+    .ppn-octopus-reviews .p-acea {
+      background: linear-gradient(135deg, #0066a4, #36a7e8)
+    }
+
+    .ppn-octopus-reviews .p-hera {
+      background: linear-gradient(135deg, #f28c28, #ffc15a);
+      color: #3f2500
+    }
+
+    .ppn-octopus-reviews .p-dolomiti {
+      background: linear-gradient(135deg, #00a3e0, #6bd4ff)
+    }
+
+    .ppn-octopus-reviews .por-compare-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .ppn-octopus-reviews .por-empty {
+      display: none;
+      margin: 16px 0 0;
+      color: var(--por-muted);
+      font-size: .86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .ppn-octopus-reviews .por-empty.is-open {
+      display: block
+    }
+
+    /* RESULTS */
+    .ppn-octopus-reviews .por-results {
+      margin-top: 24px;
+      display: none;
+      gap: 14px;
+    }
+
+    .ppn-octopus-reviews .por-results.is-open {
+      display: grid
+    }
+
+    .ppn-octopus-reviews .por-vs-card {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: var(--por-violet-bg);
+      padding: 16px;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="three"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="three"] .por-side-oct,
+    .ppn-octopus-reviews .por-vs-grid[data-layout="five"] .por-side-oct {
+      grid-column: 1 / -1;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="four"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="five"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ppn-octopus-reviews .por-side {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px 10px;
+      text-align: center;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      min-width: 0;
+    }
+
+    .ppn-octopus-reviews .por-side .por-provider-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: .7rem;
+    }
+
+    .ppn-octopus-reviews .por-side .por-provider-logo {
+      width: 66px;
+      height: 30px;
+      border-radius: 7px;
+      padding: 3px 6px;
+    }
+
+    .ppn-octopus-reviews .por-side b {
+      display: block;
+      color: var(--por-violet);
+      font-size: 2rem;
+      line-height: .9;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-octopus-reviews .por-side b small {
+      color: var(--por-muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-side .por-side-label {
+      display: block;
+      color: var(--por-muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .ppn-octopus-reviews .por-vs-grid[data-layout="three"] .por-side-oct b,
+    .ppn-octopus-reviews .por-vs-grid[data-layout="five"] .por-side-oct b {
+      font-size: 2.4rem;
+    }
+
+    .ppn-octopus-reviews .por-cat-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ppn-octopus-reviews .por-cat-button {
+      border: 1px solid var(--por-line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--por-ink-2);
+      min-height: 38px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: .78rem;
+      line-height: 1.2;
+      font-weight: 900;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-cta {
+      margin-top: 26px;
+    }
+
+    .ppn-octopus-reviews .por-cat-button:hover,
+    .ppn-octopus-reviews .por-cat-button:focus-visible,
+    .ppn-octopus-reviews .por-cat-button.is-active {
+      outline: 0;
+      border-color: var(--por-violet);
+      color: var(--por-violet-2);
+      background: var(--por-violet-bg);
+    }
+
+    .ppn-octopus-reviews .por-bars-card {
+      border: 1px solid var(--por-line);
+      border-radius: 10px;
+      background: var(--por-violet-bg);
+      padding: 18px;
+    }
+
+    .ppn-octopus-reviews .por-bars-title {
+      margin: 0 0 12px;
+      color: var(--por-ink);
+      font-size: .9rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .ppn-octopus-reviews .por-bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, .7fr) minmax(160px, 1fr) 70px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ppn-octopus-reviews .por-bar-name {
+      min-width: 0;
+      color: var(--por-ink-2);
+      font-size: .86rem;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-bar-value {
+      color: var(--por-ink);
+      font-size: .92rem;
+      font-weight: 900;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-bar-value small {
+      margin-left: 2px;
+      color: var(--por-muted);
+      font-size: .74rem;
+      font-weight: 800;
+    }
+
+    /* MOBILE shell */
+    .ppn-octopus-reviews .por-mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+      color: var(--por-ink-2);
+    }
+
+    .ppn-octopus-reviews .por-m-card {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(22, 24, 33, .08);
+      overflow: hidden;
+    }
+
+    .ppn-octopus-reviews .por-m-core {
+      background: #f7f7f9;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ppn-octopus-reviews .por-m-score {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: var(--por-violet-bg);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .ppn-octopus-reviews .por-m-overall-box {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px 9px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ppn-octopus-reviews .por-m-side-left {
+      display: grid;
+      gap: 6px;
+      align-content: center;
+      justify-items: start;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-logo {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      transform: translateY(1px);
+      display: block;
+    }
+
+    .ppn-octopus-reviews .por-m-brand-name {
+      color: var(--por-ink);
+      font-size: .96rem;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: .01em;
+      display: block;
+      white-space: normal;
+      max-width: 74px;
+    }
+
+    .ppn-octopus-reviews .por-m-score small {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--por-muted);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .ppn-octopus-reviews .por-m-score small::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--por-green);
+      box-shadow: 0 0 0 5px rgba(0, 188, 125, .16);
+    }
+
+    .ppn-octopus-reviews .por-m-overall-box b {
+      display: block;
+      margin-top: 5px;
+      color: var(--por-violet);
+      font-size: 40px;
+      line-height: .9;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppn-octopus-reviews .por-m-overall-box b span {
+      color: var(--por-muted);
+      font-size: 17px;
+    }
+
+    .ppn-octopus-reviews .por-m-score-note {
+      margin-top: 5px;
+      color: var(--por-muted);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ppn-octopus-reviews .por-m-rank {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--por-muted);
+      padding: 2px 0;
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 800;
+      justify-self: start;
+      align-self: center;
+      max-width: 124px;
+      text-align: left;
+    }
+
+    .ppn-octopus-reviews .por-m-rank strong {
+      display: block;
+      color: var(--por-ink);
+      font-size: 12px;
+    }
+
+    .ppn-octopus-reviews .por-m-rank .por-m-rank-n {
+      color: var(--por-violet);
+      font-size: 24px;
+      line-height: .9;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-m-clusters {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-m-tab {
+      min-height: 52px;
+      border: 1px solid var(--por-line-soft);
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 9px 10px;
+    }
+
+    .ppn-octopus-reviews .por-m-tab-main {
+      width: 100%;
+      display: grid;
+      gap: 7px;
+    }
+
+    .ppn-octopus-reviews .por-m-txt {
+      color: var(--por-ink-2);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-m-impact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-m-impact {
+      width: 74%;
+      height: 6px;
+      border-radius: 999px;
+      background: #ece9e3;
+      overflow: hidden;
+    }
+
+    .ppn-octopus-reviews .por-m-impact i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .ppn-octopus-reviews .por-m-impact .is-green {
+      background: var(--por-green)
+    }
+
+    .ppn-octopus-reviews .por-m-impact .is-orange {
+      background: var(--por-orange)
+    }
+
+    .ppn-octopus-reviews .por-m-impact .is-red {
+      background: var(--por-red)
+    }
+
+    .ppn-octopus-reviews .por-m-rate {
+      white-space: nowrap;
+      color: var(--por-ink);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .ppn-octopus-reviews .por-m-rate b {
+      color: var(--por-violet);
+      font-size: 18px;
+      line-height: .9;
+    }
+
+    .ppn-octopus-reviews .por-m-rate small {
+      color: var(--por-muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .ppn-octopus-reviews .por-m-method {
+      border: 1px solid var(--por-line-soft);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .ppn-octopus-reviews .por-m-method>summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 12px;
+      color: var(--por-ink);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ppn-octopus-reviews .por-m-method>summary::-webkit-details-marker {
+      display: none
+    }
+
+    .ppn-octopus-reviews .por-m-method>summary::after {
+      content: "+";
+      color: var(--por-violet-2);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .ppn-octopus-reviews .por-m-method[open]>summary {
+      border-bottom: 1px solid var(--por-line-soft);
+      background: #f8f7ff;
+    }
+
+    .ppn-octopus-reviews .por-m-method[open]>summary::after {
+      content: "-"
+    }
+
+    .ppn-octopus-reviews .por-m-method-body {
+      padding: 10px 12px 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ppn-octopus-reviews .por-m-method-body p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* responsive */
+    @media (max-width:900px) {
+      .ppn-octopus-reviews .por-hero-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .ppn-octopus-reviews .por-vs-grid[data-layout="four"],
+      .ppn-octopus-reviews .por-vs-grid[data-layout="five"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ppn-octopus-reviews .por-vs-grid[data-layout="five"] .por-side-oct {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width:640px) {
+      .ppn-octopus-reviews {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        margin-left: calc(50% - 50vw) !important;
+        margin-right: calc(50% - 50vw) !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        overflow-x: hidden !important;
+      }
+
+      .ppn-octopus-reviews .por-header {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-mobile-copy {
+        display: block
+      }
+
+      .ppn-octopus-reviews .por-mobile-only {
+        display: block
+      }
+
+      .ppn-octopus-reviews .por-card {
+        margin-top: 6px;
+        margin-bottom: 0;
+      }
+
+      .ppn-octopus-reviews .por-card>.por-hero,
+      .ppn-octopus-reviews .por-card>.por-clusters-wrap,
+      .ppn-octopus-reviews .por-card>.por-d-method {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-compare-wrap {
+        border-top: 0;
+        padding: 15px 12px 14px;
+      }
+
+      .ppn-octopus-reviews .por-compare-box {
+        padding: 0;
+      }
+
+      .ppn-octopus-reviews .por-compare-title {
+        font-size: 1.2rem;
+      }
+
+      .ppn-octopus-reviews .por-compare-lead {
+        font-size: .9rem;
+      }
+
+      .ppn-octopus-reviews .por-track-mask {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+      }
+
+      .ppn-octopus-reviews .por-track-mask::-webkit-scrollbar {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-provider-track {
+        animation: none !important;
+        transform: none !important;
+        width: max-content;
+        gap: 8px;
+      }
+
+      .ppn-octopus-reviews .por-provider[data-duplicate] {
+        display: none
+      }
+
+      .ppn-octopus-reviews .por-provider {
+        flex: 0 0 82px;
+        min-height: 94px;
+        padding: 8px 6px;
+        font-size: 10px;
+        scroll-snap-align: start;
+      }
+
+      .ppn-octopus-reviews .por-provider-logo {
+        width: 58px;
+        height: 30px;
+        border-radius: 7px;
+        padding: 3px 5px;
+      }
+
+      .ppn-octopus-reviews .por-provider-badge {
+        width: 38px;
+        height: 38px;
+        font-size: .72rem;
+      }
+
+      .ppn-octopus-reviews .por-side b {
+        font-size: 1.6rem
+      }
+
+      .ppn-octopus-reviews .por-bar-row {
+        grid-template-columns: minmax(0, 90px) minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .ppn-octopus-reviews .por-bar-name {
+        font-size: 11px
+      }
+
+      .ppn-octopus-reviews .por-bar-value {
+        font-size: .85rem
+      }
+
+      .ppn-octopus-reviews .por-cat-button {
+        min-height: 34px;
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      .ppn-octopus-reviews .por-cat-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .ppn-octopus-reviews .por-cat-tabs::-webkit-scrollbar {
+        display: none
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ppn-octopus-reviews .por-provider-track {
+        animation: none;
+      }
+    }
+    .ppn-octopus-reviews {
+      box-sizing: border-box;
+      max-width: 100%;
+      overflow-x: hidden
+    }
+
+    .ppn-octopus-reviews .por-compare-box {
+      max-width: 100%;
+      overflow: hidden
+    }
+
+    .ppn-octopus-reviews .por-track-mask {
+      contain: paint
+    }
+
+  </style>
+
+  
+  <!-- MOBILE HERO + CLUSTERS -->
+  <section class="por-mobile-only" aria-label="Eni Plenitude recensioni mobile">
+    <div class="por-mobile-shell">
+      <article class="por-m-card">
+        <div class="por-m-core">
+          <article class="por-m-score">
+            <div class="por-m-side-left">
+              <span class="por-m-brand-head" aria-label="Eni Plenitude">
+                <span class="por-m-brand-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" loading="lazy"></span>
+                <span class="por-m-brand-name">Eni Plenitude</span>
+              </span>
+              <div class="por-m-rank"><strong><span class="por-m-rank-n">#14</span> di 14 fornitori nel confronto</strong></div>
+            </div>
+            <div class="por-m-overall-box">
+              <small>Voto complessivo</small>
+              <b>6,5<span>/10</span></b>
+              <p class="por-m-score-note">216 commenti analizzati</p>
+            </div>
+          </article>
+
+          <nav class="por-m-clusters">
+            <a class="por-m-tab" href="#cluster-tariffe-risparmio"><span class="por-m-tab-main"><span class="por-m-txt">Tariffe e risparmio</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:68%"></i></span><span class="por-m-rate"><b>6,8</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-assistenza-cambio-tariffa"><span class="por-m-tab-main"><span class="por-m-txt">Assistenza e cambio tariffa</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-red" style="width:61%"></i></span><span class="por-m-rate"><b>6,1</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-app-bolletta-digitale"><span class="por-m-tab-main"><span class="por-m-txt">App, bolletta e digitale</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:69%"></i></span><span class="por-m-rate"><b>6,9</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-attivazione-cambio-fornitore"><span class="por-m-tab-main"><span class="por-m-txt">Attivazione e cambio fornitore</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:63%"></i></span><span class="por-m-rate"><b>6,3</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-trasparenza-brand-reputazione"><span class="por-m-tab-main"><span class="por-m-txt">Reputazione e trasparenza</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-orange" style="width:68%"></i></span><span class="por-m-rate"><b>6,8</b><small>/10</small></span></span></span></a>
+          </nav>
+
+          <details class="por-m-method">
+            <summary>Come calcoliamo il punteggio</summary>
+            <div class="por-m-method-body">
+
+              <p><b>Base dell’analisi:</b> prima della pubblicazione definiamo un campione editoriale dichiarato di <b>216 commenti analizzati</b>. Questo numero serve a raccontare la dimensione della lettura in pagina; il calcolo tecnico, invece, usa solo i commenti validi presenti negli export di analisi.</p>
+
+              <p><b>Classificazione:</b> ogni commento viene assegnato a una categoria principale tra tariffe, assistenza, digitale, attivazione e reputazione. Eventuali temi aggiuntivi restano nei file di lavoro per i controlli editoriali, senza duplicare la stessa citazione in più sezioni.</p>
+
+              <p><b>Tono del commento:</b> a ogni commento valido assegniamo un valore <b>s_i</b> su scala <b>-1 / +1</b>. Valori negativi indicano esperienze critiche, valori vicini allo zero indicano segnali misti o informativi, valori positivi indicano soddisfazione esplicita verso il fornitore.</p>
+
+              <p><b>Qualità del commento:</b> il coefficiente <b>q_i</b> misura quanto il commento è utile per valutare il servizio. È la media di quattro dimensioni: esperienza diretta, specificità, chiarezza del riferimento al fornitore e utilità decisionale.</p>
+
+              <p><b>Peso operativo:</b> qualità e recenza entrano nel peso del commento con la formula <b>w_i = 0,35 + 0,45 × q_i + 0,20 × r_i</b>. In questo modo i commenti più concreti e più recenti incidono di più, senza eliminare del tutto le recensioni meno dettagliate.</p>
+
+              <p><b>Media del tono per categoria:</b> per ogni categoria calcoliamo <b>μ_k = Σ(w_i × s_i) / Σw_i</b>. Questo valore sintetizza il tono medio dei commenti della categoria, pesando di più le recensioni più informative.</p>
+
+              <p><b>Trasformazione in voto:</b> il segnale della categoria viene trasformato in bonus con <b>Bonus_k_grezzo = 2,5 + 2,5 × μ_k</b>. Poi applichiamo una correzione di robustezza <b>λ_k = n_k / (n_k + 10)</b>, così una categoria con pochi commenti non viene sovrastimata o penalizzata in modo eccessivo.</p>
+
+              <p><b>Voto della categoria:</b> il valore corretto è <b>Bonus_k = λ_k × Bonus_k_grezzo + (1 - λ_k) × 2,5</b>. Da qui otteniamo il voto della categoria su 10, indicato nella formula come <b>V_k</b> e usato nelle barre dell’introduzione e del corpo pagina.</p>
+
+              <p><b>Voto complessivo:</b> il voto finale è una media pesata delle cinque categorie: <b>V_finale = Σ α_k × V_k</b>. Tariffe e assistenza pesano ciascuna <b>30%</b>, app e attivazione <b>15%</b> ciascuna, reputazione e trasparenza <b>10%</b>.</p>
+
+              <p><b>Colori delle barre:</b> il <b>verde</b> indica un voto pari o superiore a 7,5, l’<b>arancione</b> un’area intermedia da 6,2 a 7,4 e il <b>rosso</b> un’area sotto 6,2.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DESKTOP HERO + CLUSTERS + COMPARE -->
+  <section class="por-card" aria-label="Scheda recensioni Eni Plenitude">
+    <div class="por-hero">
+      <div class="por-brand-head" aria-label="Eni Plenitude">
+        <span class="por-brand-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" loading="lazy"></span>
+        <span class="por-brand-name">Eni Plenitude</span>
+      </div>
+      <div class="por-hero-row">
+        <div>
+          <div class="por-score">6,5<small>/10</small></div>
+          <div class="por-score-meta">216 commenti analizzati</div>
+        </div>
+        <div class="por-rank" aria-label="Posizionamento Eni Plenitude">
+          <div class="por-rank-pos">#14<small>di 14 fornitori nel confronto</small></div>
+          <div class="por-rank-meta">Eni Plenitude chiude il confronto nella fascia più cauta: il marchio resta riconoscibile, ma assistenza, attivazioni e trasparenza raccolgono molti segnali critici nel campione analizzato.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="por-clusters-wrap">
+      <div class="por-clusters-title"><strong>Categorie individuate</strong></div>
+      <div class="por-list">
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-tariffe-risparmio">Tariffe e risparmio</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 6,8 su 10"><i class="fill-orange" style="width:68%"></i></div>
+            <div class="por-pts">6,8<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 6,1 su 10"><i class="fill-red" style="width:61%"></i></div>
+            <div class="por-pts">6,1<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-app-bolletta-digitale">App, bolletta e digitale</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 6,9 su 10"><i class="fill-orange" style="width:69%"></i></div>
+            <div class="por-pts">6,9<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 6,3 su 10"><i class="fill-orange" style="width:63%"></i></div>
+            <div class="por-pts">6,3<small>/10</small></div>
+          </div>
+        </div>
+        <div class="por-cluster-row">
+          <a class="por-cluster-box por-cluster-link" href="#cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</a>
+          <div class="por-cluster-box por-cluster-meter">
+            <div class="por-track" aria-label="Voto 6,8 su 10"><i class="fill-orange" style="width:68%"></i></div>
+            <div class="por-pts">6,8<small>/10</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="por-final-value" aria-label="Voto finale pesato 6,5 su 10">6,5<small>/10</small></div>
+    </div>
+
+    <div class="por-d-method">
+      <details>
+        <summary>Come calcoliamo il punteggio</summary>
+        <div class="por-m-method-body">
+
+              <p><b>Base dell’analisi:</b> prima della pubblicazione definiamo un campione editoriale dichiarato di <b>216 commenti analizzati</b>. Questo numero serve a raccontare la dimensione della lettura in pagina; il calcolo tecnico, invece, usa solo i commenti validi presenti negli export di analisi.</p>
+
+              <p><b>Classificazione:</b> ogni commento viene assegnato a una categoria principale tra tariffe, assistenza, digitale, attivazione e reputazione. Eventuali temi aggiuntivi restano nei file di lavoro per i controlli editoriali, senza duplicare la stessa citazione in più sezioni.</p>
+
+              <p><b>Tono del commento:</b> a ogni commento valido assegniamo un valore <b>s_i</b> su scala <b>-1 / +1</b>. Valori negativi indicano esperienze critiche, valori vicini allo zero indicano segnali misti o informativi, valori positivi indicano soddisfazione esplicita verso il fornitore.</p>
+
+              <p><b>Qualità del commento:</b> il coefficiente <b>q_i</b> misura quanto il commento è utile per valutare il servizio. È la media di quattro dimensioni: esperienza diretta, specificità, chiarezza del riferimento al fornitore e utilità decisionale.</p>
+
+              <p><b>Peso operativo:</b> qualità e recenza entrano nel peso del commento con la formula <b>w_i = 0,35 + 0,45 × q_i + 0,20 × r_i</b>. In questo modo i commenti più concreti e più recenti incidono di più, senza eliminare del tutto le recensioni meno dettagliate.</p>
+
+              <p><b>Media del tono per categoria:</b> per ogni categoria calcoliamo <b>μ_k = Σ(w_i × s_i) / Σw_i</b>. Questo valore sintetizza il tono medio dei commenti della categoria, pesando di più le recensioni più informative.</p>
+
+              <p><b>Trasformazione in voto:</b> il segnale della categoria viene trasformato in bonus con <b>Bonus_k_grezzo = 2,5 + 2,5 × μ_k</b>. Poi applichiamo una correzione di robustezza <b>λ_k = n_k / (n_k + 10)</b>, così una categoria con pochi commenti non viene sovrastimata o penalizzata in modo eccessivo.</p>
+
+              <p><b>Voto della categoria:</b> il valore corretto è <b>Bonus_k = λ_k × Bonus_k_grezzo + (1 - λ_k) × 2,5</b>. Da qui otteniamo il voto della categoria su 10, indicato nella formula come <b>V_k</b> e usato nelle barre dell’introduzione e del corpo pagina.</p>
+
+              <p><b>Voto complessivo:</b> il voto finale è una media pesata delle cinque categorie: <b>V_finale = Σ α_k × V_k</b>. Tariffe e assistenza pesano ciascuna <b>30%</b>, app e attivazione <b>15%</b> ciascuna, reputazione e trasparenza <b>10%</b>.</p>
+
+              <p><b>Colori delle barre:</b> il <b>verde</b> indica un voto pari o superiore a 7,5, l’<b>arancione</b> un’area intermedia da 6,2 a 7,4 e il <b>rosso</b> un’area sotto 6,2.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="por-compare-wrap">
+      <p class="por-compare-title">Confronta ora le recensioni di Eni Plenitude con quelle degli altri fornitori</p>
+      <div class="por-compare-box" aria-label="Confronto recensioni Eni Plenitude vs altri fornitori" data-por-compare>
+        <p class="por-compare-lead">Seleziona fino a 4 fornitori e confronta il voto complessivo e le categorie principali con Eni Plenitude.</p>
+        <div class="por-track-mask">
+          <div class="por-provider-track" data-por-track>
+            <button type="button" class="por-provider" data-provider="octopus" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Logo Octopus Energy" loading="lazy"></span><span class="por-provider-name">Octopus Energy</span></button>
+            <button type="button" class="por-provider" data-provider="dolomiti" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Logo Dolomiti Energia" loading="lazy"></span><span class="por-provider-name">Dolomiti Energia</span></button>
+            <button type="button" class="por-provider" data-provider="engie" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Logo ENGIE" loading="lazy"></span><span class="por-provider-name">ENGIE</span></button>
+            <button type="button" class="por-provider" data-provider="sorgenia" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
+            <button type="button" class="por-provider" data-provider="magis" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Logo MAGIS (ex AGSM)" loading="lazy"></span><span class="por-provider-name">MAGIS (ex AGSM)</span></button>
+            <button type="button" class="por-provider" data-provider="illumia" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
+            <button type="button" class="por-provider" data-provider="iren" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
+            <button type="button" class="por-provider" data-provider="edison" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg" alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
+            <button type="button" class="por-provider" data-provider="estra" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Logo Estra" loading="lazy"></span><span class="por-provider-name">Estra</span></button>
+            <button type="button" class="por-provider" data-provider="acea" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png" alt="Logo Acea" loading="lazy"></span><span class="por-provider-name">Acea</span></button>
+            <button type="button" class="por-provider" data-provider="a2a" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
+            <button type="button" class="por-provider" data-provider="hera" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Logo Hera" loading="lazy"></span><span class="por-provider-name">Hera</span></button>
+            <button type="button" class="por-provider" data-provider="enel" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" alt="Logo Enel" loading="lazy"></span><span class="por-provider-name">Enel</span></button>
+            <button type="button" class="por-provider" data-provider="octopus" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Logo Octopus Energy" loading="lazy"></span><span class="por-provider-name">Octopus Energy</span></button>
+            <button type="button" class="por-provider" data-provider="dolomiti" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Logo Dolomiti Energia" loading="lazy"></span><span class="por-provider-name">Dolomiti Energia</span></button>
+            <button type="button" class="por-provider" data-provider="engie" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Logo ENGIE" loading="lazy"></span><span class="por-provider-name">ENGIE</span></button>
+            <button type="button" class="por-provider" data-provider="sorgenia" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
+            <button type="button" class="por-provider" data-provider="magis" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Logo MAGIS (ex AGSM)" loading="lazy"></span><span class="por-provider-name">MAGIS (ex AGSM)</span></button>
+            <button type="button" class="por-provider" data-provider="illumia" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
+            <button type="button" class="por-provider" data-provider="iren" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
+            <button type="button" class="por-provider" data-provider="edison" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg" alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
+            <button type="button" class="por-provider" data-provider="estra" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Logo Estra" loading="lazy"></span><span class="por-provider-name">Estra</span></button>
+            <button type="button" class="por-provider" data-provider="acea" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png" alt="Logo Acea" loading="lazy"></span><span class="por-provider-name">Acea</span></button>
+            <button type="button" class="por-provider" data-provider="a2a" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
+            <button type="button" class="por-provider" data-provider="hera" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Logo Hera" loading="lazy"></span><span class="por-provider-name">Hera</span></button>
+            <button type="button" class="por-provider" data-provider="enel" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" alt="Logo Enel" loading="lazy"></span><span class="por-provider-name">Enel</span></button>
+          </div>
+        </div>
+        <div class="por-compare-actions"><button type="button" class="por-reset" data-por-reset>Reset</button></div>
+        <p class="por-empty is-open" data-por-empty>Seleziona almeno un fornitore per vedere il confronto.</p>
+        <section class="por-results" data-por-results aria-live="polite">
+          <div class="por-vs-card"><div class="por-vs-grid" data-por-vs-grid data-layout="two"></div></div>
+          <div class="por-cat-tabs" data-por-cat-tabs></div>
+          <div class="por-bars-card">
+            <h3 class="por-bars-title" data-por-bars-title>Tariffe e risparmio</h3>
+            <div class="por-bars" data-por-bars></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <header class="por-header">
+    <p class="por-copy">Dai <strong>216 commenti di clienti ed ex clienti di Eni Plenitude</strong> raccolti sui social emerge un profilo piuttosto prudente. Il marchio resta riconoscibile e compaiono segnali positivi su app, servizi e singole offerte, ma pesano <strong>bollette contestate, assistenza difficile, pratiche bloccate e chiarezza commerciale</strong>. I commenti sono stati divisi tra tariffe, assistenza, digitale, attivazione e reputazione.</p>
+  </header>
+
+  <!-- CTA -->
+  <div class="por-cta">
+    $IT_NRJ_CTA_fullwidth_general_nrj0$
+  </div>
+
+  <header class="por-mobile-copy">
+    <p class="por-copy">Dai <strong>216 commenti di clienti ed ex clienti di Eni Plenitude</strong> raccolti sui social emerge un profilo piuttosto prudente. Il marchio resta riconoscibile e compaiono segnali positivi su app, servizi e singole offerte, ma pesano <strong>bollette contestate, assistenza difficile, pratiche bloccate e chiarezza commerciale</strong>. I commenti sono stati divisi tra tariffe, assistenza, digitale, attivazione e reputazione.</p>
+  </header>
+
+  <!-- ================== DATA ================== -->
+  <script type="application/json" id="por-data">
+
+{
+  "mainProvider": "plenitude",
+  "categories": [
+    {
+      "id": "tariffe",
+      "name": "Tariffe e risparmio",
+      "short": "Tariffe"
+    },
+    {
+      "id": "assistenza",
+      "name": "Assistenza e cambio tariffa",
+      "short": "Assistenza"
+    },
+    {
+      "id": "app",
+      "name": "App, bolletta e digitale",
+      "short": "App"
+    },
+    {
+      "id": "attivazione",
+      "name": "Attivazione e cambio fornitore",
+      "short": "Attivazione"
+    },
+    {
+      "id": "reputazione",
+      "name": "Reputazione e trasparenza",
+      "short": "Reputazione"
+    }
+  ],
+  "providers": {
+    "octopus": {
+      "id": "octopus",
+      "label": "Octopus Energy",
+      "short": "OC",
+      "badge": "p-octopus",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png",
+      "score": 8.19,
+      "cats": {
+        "tariffe": 8.38,
+        "assistenza": 8.46,
+        "app": 7.69,
+        "attivazione": 7.89,
+        "reputazione": 7.98
+      }
+    },
+    "dolomiti": {
+      "id": "dolomiti",
+      "label": "Dolomiti Energia",
+      "short": "DO",
+      "badge": "p-dolomiti",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png",
+      "score": 7.7,
+      "cats": {
+        "tariffe": 8.06,
+        "assistenza": 7.68,
+        "app": 7.68,
+        "attivazione": 7.13,
+        "reputazione": 7.6
+      }
+    },
+    "engie": {
+      "id": "engie",
+      "label": "ENGIE",
+      "short": "EG",
+      "badge": "p-engie",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg",
+      "score": 7.61,
+      "cats": {
+        "tariffe": 7.84,
+        "assistenza": 7.31,
+        "app": 7.47,
+        "attivazione": 7.58,
+        "reputazione": 8.07
+      }
+    },
+    "sorgenia": {
+      "id": "sorgenia",
+      "label": "Sorgenia",
+      "short": "SO",
+      "badge": "p-sorgenia",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png",
+      "score": 7.49,
+      "cats": {
+        "tariffe": 7.34,
+        "assistenza": 7.42,
+        "app": 7.73,
+        "attivazione": 7.62,
+        "reputazione": 7.59
+      }
+    },
+    "magis": {
+      "id": "magis",
+      "label": "MAGIS (ex AGSM)",
+      "short": "MG",
+      "badge": "p-magis",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png",
+      "score": 7.41,
+      "cats": {
+        "tariffe": 7.3,
+        "assistenza": 7.4,
+        "app": 7.47,
+        "attivazione": 7.31,
+        "reputazione": 7.86
+      }
+    },
+    "illumia": {
+      "id": "illumia",
+      "label": "Illumia",
+      "short": "IL",
+      "badge": "p-illumia",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png",
+      "score": 7.4,
+      "cats": {
+        "tariffe": 7.65,
+        "assistenza": 7.17,
+        "app": 7.41,
+        "attivazione": 7.35,
+        "reputazione": 7.43
+      }
+    },
+    "iren": {
+      "id": "iren",
+      "label": "Iren",
+      "short": "IR",
+      "badge": "p-iren",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg",
+      "score": 7.4,
+      "cats": {
+        "tariffe": 7.76,
+        "assistenza": 7.05,
+        "app": 7.37,
+        "attivazione": 7.25,
+        "reputazione": 7.58
+      }
+    },
+    "edison": {
+      "id": "edison",
+      "label": "Edison",
+      "short": "ED",
+      "badge": "p-edison",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg",
+      "score": 7.39,
+      "cats": {
+        "tariffe": 7.61,
+        "assistenza": 7.38,
+        "app": 7.17,
+        "attivazione": 7.19,
+        "reputazione": 7.41
+      }
+    },
+    "estra": {
+      "id": "estra",
+      "label": "Estra",
+      "short": "ES",
+      "badge": "p-estra",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png",
+      "score": 7.39,
+      "cats": {
+        "tariffe": 7.59,
+        "assistenza": 7.32,
+        "app": 7.18,
+        "attivazione": 7.31,
+        "reputazione": 7.38
+      }
+    },
+    "acea": {
+      "id": "acea",
+      "label": "Acea",
+      "short": "AC",
+      "badge": "p-acea",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png",
+      "score": 7.35,
+      "cats": {
+        "tariffe": 7.78,
+        "assistenza": 7.17,
+        "app": 7.25,
+        "attivazione": 6.87,
+        "reputazione": 7.44
+      }
+    },
+    "a2a": {
+      "id": "a2a",
+      "label": "A2A",
+      "short": "A2",
+      "badge": "p-a2a",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png",
+      "score": 7.32,
+      "cats": {
+        "tariffe": 6.97,
+        "assistenza": 7.55,
+        "app": 7.31,
+        "attivazione": 7.6,
+        "reputazione": 7.21
+      }
+    },
+    "hera": {
+      "id": "hera",
+      "label": "Hera",
+      "short": "HE",
+      "badge": "p-hera",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg",
+      "score": 7.21,
+      "cats": {
+        "tariffe": 6.8,
+        "assistenza": 7.73,
+        "app": 7.31,
+        "attivazione": 7.18,
+        "reputazione": 6.74
+      }
+    },
+    "enel": {
+      "id": "enel",
+      "label": "Enel",
+      "short": "EN",
+      "badge": "p-enel",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg",
+      "score": 7.16,
+      "cats": {
+        "tariffe": 7.15,
+        "assistenza": 7.04,
+        "app": 7.62,
+        "attivazione": 7.23,
+        "reputazione": 6.72
+      }
+    },
+    "plenitude": {
+      "id": "plenitude",
+      "label": "Eni Plenitude",
+      "short": "PL",
+      "badge": "p-plenitude",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg",
+      "score": 6.54,
+      "cats": {
+        "tariffe": 6.82,
+        "assistenza": 6.1,
+        "app": 6.93,
+        "attivazione": 6.31,
+        "reputazione": 6.82
+      }
+    }
+  }
+}
+  </script>
+
+
+  <!-- ================== CONTROLLER ================== -->
+  <script>
+    (function () {
+      var root = document.querySelector('.ppn-octopus-reviews[data-por-root]');
+      if (!root) return;
+      var data = JSON.parse(root.querySelector('#por-data').textContent);
+      var providers = data.providers;
+      var categories = data.categories;
+      var maxSelected = 4;
+      var activeCategory = categories[0].id;
+      var selected = [];
+
+      var box = root.querySelector('[data-por-compare]');
+      var track = root.querySelector('[data-por-track]');
+      var empty = root.querySelector('[data-por-empty]');
+      var results = root.querySelector('[data-por-results]');
+      var vsGrid = root.querySelector('[data-por-vs-grid]');
+      var catTabsEl = root.querySelector('[data-por-cat-tabs]');
+      var barsTitle = root.querySelector('[data-por-bars-title]');
+      var barsEl = root.querySelector('[data-por-bars]');
+
+      function escape(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function formatScore(value) {
+        return Number(value).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      }
+
+      function scoreColor(value) {
+        var n = Number(value);
+        if (n >= 7.5) return 'fill-green';
+        if (n >= 6.2) return 'fill-orange';
+        return 'fill-red';
+      }
+
+      function closest(el, selector) {
+        while (el && el !== document) {
+          if (el.matches && el.matches(selector)) return el;
+          el = el.parentNode;
+        }
+        return null;
+      }
+
+      function badgeHtml(p) {
+        return '<span class="por-provider-badge ' + escape(p.badge) + '">' + escape(p.short) + '</span>';
+      }
+
+      function logoHtml(p) {
+        if (p.logo) return '<span class="por-provider-logo"><img src="' + escape(p.logo) + '" alt="Logo ' + escape(p.label) + '" loading="lazy"></span>';
+        return badgeHtml(p);
+      }
+
+      function sideHtml(p, isMain) {
+        return '<div class="por-side ' + (isMain ? 'por-side-oct' : '') + '">' + logoHtml(p) + '<b>' + formatScore(p.score) + '<small>/10</small></b><span class="por-side-label">' + escape(p.label) + '</span></div>';
+      }
+
+      function barRow(p, catId) {
+        var v = p.cats[catId];
+        if (v == null) return '';
+        var width = Math.max(0, Math.min(100, v * 10));
+        return '<div class="por-bar-row"><span class="por-bar-name">' + escape(p.label) + '</span><span class="por-track"><i class="' + scoreColor(v) + '" style="width:' + width + '%"></i></span><span class="por-bar-value">' + formatScore(v) + '<small>/10</small></span></div>';
+      }
+
+      function layoutFor(count) {
+        if (count <= 1) return 'two';
+        if (count === 2) return 'three';
+        if (count === 3) return 'four';
+        return 'five';
+      }
+
+      function render() {
+        var ids = selected.slice(0, maxSelected);
+        var activeCat = categories.filter(function (c) { return c.id === activeCategory; })[0] || categories[0];
+        Array.prototype.slice.call(box.querySelectorAll('[data-provider]')).forEach(function (button) {
+          var isSelected = ids.indexOf(button.getAttribute('data-provider')) !== -1;
+          button.classList.toggle('is-selected', isSelected);
+          if (!button.hasAttribute('data-duplicate')) button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+        if (ids.length === 0) {
+          results.classList.remove('is-open');
+          if (empty) empty.classList.add('is-open');
+          return;
+        }
+        if (empty) empty.classList.remove('is-open');
+        results.classList.add('is-open');
+        vsGrid.setAttribute('data-layout', layoutFor(ids.length));
+        vsGrid.innerHTML = sideHtml(providers.plenitude, true) + ids.map(function (id) { return sideHtml(providers[id], false); }).join('');
+        catTabsEl.innerHTML = categories.map(function (cat) {
+          return '<button type="button" class="por-cat-button" data-category="' + escape(cat.id) + '">' + escape(cat.short) + '</button>';
+        }).join('');
+        Array.prototype.slice.call(catTabsEl.querySelectorAll('[data-category]')).forEach(function (button) {
+          button.classList.toggle('is-active', button.getAttribute('data-category') === activeCategory);
+        });
+        if (barsTitle) barsTitle.textContent = activeCat.name;
+        barsEl.innerHTML = barRow(providers.plenitude, activeCat.id) + ids.map(function (id) { return barRow(providers[id], activeCat.id); }).join('');
+      }
+
+      root.addEventListener('click', function (event) {
+        var providerEl = closest(event.target, '[data-provider]');
+        if (providerEl && root.contains(providerEl)) {
+          var id = providerEl.getAttribute('data-provider');
+          var index = selected.indexOf(id);
+          if (index !== -1) selected.splice(index, 1);
+          else if (selected.length < maxSelected) selected.push(id);
+          render();
+          return;
+        }
+        var catBtn = closest(event.target, '[data-category]');
+        if (catBtn && root.contains(catBtn)) {
+          activeCategory = catBtn.getAttribute('data-category');
+          render();
+          return;
+        }
+        if (closest(event.target, '[data-por-reset]')) {
+          selected = [];
+          activeCategory = categories[0].id;
+          render();
+        }
+      });
+
+      if (track) {
+        var resumeTimer = null;
+        function pauseTrack() {
+          track.style.animationPlayState = 'paused';
+          if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+        }
+        function scheduleResume() {
+          if (resumeTimer) clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(function () { track.style.animationPlayState = 'running'; resumeTimer = null; }, 2500);
+        }
+        track.addEventListener('pointerover', pauseTrack);
+        track.addEventListener('pointerdown', pauseTrack);
+        track.addEventListener('pointerleave', scheduleResume);
+      }
+      render();
+    })();
+  </script>
+
+</div>
+<!-- =================== END ppn-octopus-reviews =================== -->
+
+$IT_NRJ0_no_foto_menu_mobile$
+</main><main><!-- ============================================================
+     OCTOPUS BODY — Cluster sections (5 cluster x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body .pn-cluster>.pn-points {
+    grid-column: 1;
+    grid-row: 2
+  }
+
+  .pn-body .pn-cluster>.pn-points p {
+    margin-bottom: 0
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,8 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:68"><strong>6,8<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Le tariffe sono il tema più discusso nei <strong>47 commenti</strong> dedicati a Plenitude. Accanto a poche esperienze positive su offerte o servizi specifici, tornano spesso <strong>bollette alte, costi fissi, rincari e consumi stimati</strong>, quindi il confronto deve partire dalla spesa finale.</p>
+    <div class="pn-points"><p>Dai commenti emerge un giudizio economico prudente: alcuni utenti trovano prezzi buoni in casi specifici, ma le critiche insistono su importi considerati sproporzionati, promesse di sconto e offerte meno convenienti del previsto. Prima di scegliere, contano prezzo energia, quota fissa, durata e condizioni applicate.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Offerte specifiche citate come convenienti in alcuni casi</strong></td><td class="is-minus"><strong>Bollette alte anche con consumi bassi o stimati</strong></td></tr>
+            <tr><td class="is-plus"><strong>Prezzi competitivi per servizi o contesti particolari</strong></td><td class="is-minus"><strong>Rincari luce e gas percepiti come improvvisi</strong></td></tr>
+            <tr><td class="is-plus"><strong>Possibilità di confrontare luce, gas e servizi collegati</strong></td><td class="is-minus"><strong>Sconti e promesse commerciali da verificare nel contratto</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@l2fly_</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ciao ho richiesto e mi hanno attivato in 2 giorni a Roma. Dopo una settimana funziona benissimo. Prezzo super (16.90) anche per me che sono cliente gas.</p><b>@l2fly_</b><a class="pn-link" href="https://www.youtube.com/watch?v=BoPdAeZSH1k" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@zapata8142</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Grande cosa ragazzi!!! Già prezzi intorno ai 50 cent sono buoni quei pochi sotto sono ovviamente meglio, ma sono appunto pochi purtroppo!!! Questo prezzo a 22 cent... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@zapata8142</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Grande cosa ragazzi!!!&#10;&#10;Già prezzi intorno ai 50 cent sono buoni quei pochi sotto sono ovviamente meglio, ma sono appunto pochi purtroppo!!!&#10;&#10;Questo prezzo a 22 cent al KW ci consente di andare in giro davvero con poco!!!&#10;&#10;GRAZIE GRAZIE GRAZIE&#10;&#10;Continuate così!!!!!!</p><b>@zapata8142</b><a class="pn-link" href="https://www.youtube.com/watch?v=v6Gpi5ZNFDM" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@zapata8142</b><a class="pn-link" href="https://www.youtube.com/watch?v=v6Gpi5ZNFDM" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Francesco Morresi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Prezzo del gas e della luce aumentato in modo pazzesco. Appena cambio fornitore mi richiamano per propormi lo sconto. Ridicoli. Ps quella che mi ha chiamato... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Francesco Morresi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Prezzo del gas e della luce aumentato in modo pazzesco. Appena cambio fornitore mi richiamano per propormi lo sconto. Ridicoli. Ps quella che mi ha chiamato per propormi il rientro fra l’altro era una cafona inadeguata. Lasciate stare, datevi all’ippica</p><b>Francesco Morresi</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Francesco Morresi</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Renato Furlan</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Non lo guardo per risparmiare corrente elettrica visto la bolletta 147 euro !!!!! vivo da solo cerco risparmiare il più possibile! Cambiare gestione ?! Vergognatevi !</p><b>Renato Furlan</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Cosa ne pensate di questa prima bolletta del gas del periodo novembre-dicembre? Contesto: vivo in un appartamento grande (120mq) da solo se non per la mia ragazza... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Cosa ne pensate di questa prima bolletta del gas del periodo novembre-dicembre? &#10;Contesto: vivo in un appartamento grande (120mq) da solo se non per la mia ragazza che ogni tanto viene a farmi compagnia, purtroppo molto freddo perche è un ultimo piano con soffitta non coibentata e al piano di sotto l’appartamento è vuoto, quindi i consumi non li riesco ad abbassare. L’anno scorso con Hera spesi un bordello (tipo 1300€) e quest’anno ho cambiato a Eni che aveva offerta a 0,44€smc + uno sconto del 20% sul primo anno ( portando quindi a 0,35€smc immagino) . &#10;Intendo cambiare offerta fra un anno appena scade quel 20% di sconto</p><b>n/d</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qkrtdk/opinione_prima_bolletta_del_gas_eniplenitude/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>n/d</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qkrtdk/opinione_prima_bolletta_del_gas_eniplenitude/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,1 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-red" style="--score:61"><strong>6,1<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Quando si parla di assistenza, i <strong>45 commenti</strong> sono soprattutto critici. Gli utenti citano <strong>servizio telefonico, reclami, risposte mancate e pratiche rimaste aperte</strong>. Per rettifiche o cambio tariffa diventa importante conservare numeri pratica, PEC e documenti.</p>
+    <div class="pn-points"><p>Il giudizio peggiora quando il contatto non porta a una soluzione concreta. Nei commenti ricorrono chiamate ripetute, operatori percepiti come poco preparati, fatture contestate e difficoltà a ottenere risposte operative su bollette, tariffe o rimborsi.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Canali ufficiali riconoscibili e rete di contatto ampia</strong></td><td class="is-minus"><strong>Risposte mancate o contatti ripetuti senza esito</strong></td></tr>
+            <tr><td class="is-plus"><strong>Possibilità di gestire reclami e pratiche via canali formali</strong></td><td class="is-minus"><strong>Contatti telefonici e proposte commerciali percepiti come problematici</strong></td></tr>
+            <tr><td class="is-plus"><strong>Supporto utile quando la pratica viene presa in carico</strong></td><td class="is-minus"><strong>Rettifiche e rimborsi difficili da chiudere</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Massimo Nigro</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Buongiorno a tutti io a gennaio 2024 mi è arrivata una telefonata da una persona che lavora per Eni dicendomi che pagavo una tariffa alta cioè 1euro al MC... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Massimo Nigro</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buongiorno a tutti io a gennaio 2024 mi è arrivata una telefonata da una persona che lavora per Eni dicendomi che pagavo una tariffa alta cioè 1euro al MC, così mi hanno proposto un cambio di contratto cioè a 55 centesimi a mc.cosi o accettato e da quel giorno a oggi mi sono arrivate bollette allucinante.cioe i primi due mesi 1.250 Poi dopo due mesi di nuovo 1.500 poi ancora a giugno un altra bolletta di 547 euro nonostante io è mia moglie che abbiamo iniziato a lavorare e non mangiare più a casa perché mangiamo a lavoro mi sembra tantissimo,o chiamato Eni e dopo la telefonata mi era arrivata un email dicendomi che veniva rettificata la bolletta.cioe da giugno a ottobre io sono stato tranquillo perché mi avevano scritto che veniva rettificata,poi a ottobre e arrivato un&#x27; altra bolletta di 150 euro e mi sono trovato nella posta una lettera da Eni praticamente una diffida di pagamento della fattura di 547 euro di aprile e maggio.o chiamato e mi hanno risposto che io devo pagare la bolletta perché a luglio quando gli ho mandato la foto del contatore che non si trovava con la loro lettura mi hanno detto io avevo consumato i MC fino a luglio quindi dovevo pagare.o chiesto una rateizzazione a dicembre mi hanno detto che mi richiamano ma ancora niente,e non solo adesso mi è arrivata un&#x27;altra bolletta di 500 euro</p><b>Massimo Nigro</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Massimo Nigro</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Andrea Toccalini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Attenzione ai call-center ENI: TRUFFA!! Fate attenzione ai call-center che vi chiamano per passare o tornare in ENI, numeri 035 0390xxx. Nel mio caso mi han... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Andrea Toccalini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Attenzione ai call-center ENI: TRUFFA!!&#10;Fate attenzione ai call-center che vi chiamano per passare o tornare in ENI, numeri 035 0390xxx.&#10;Nel mio caso mi han proposto di tornare in ENI a un prezzo scontato, TOTALMENTE FALSO 😕. Ho chiesto ripetutamente conferma del prezzo e ho chiesto che mi venisse mandato il contratto via mail, mi è stato confermato e che sarebbe arrivato dopo la chiamata. Mai arrivato nulla.&#10;Dopo una settimana chiamo il servizio clienti (02 44414), molto gentili e disponibili, mi hanno spiegato che il mio contratto invece sarebbe stato quello da listino (quindi 20% più alto, nessuno sconto) e vista la mia protesta hanno cancellato il passaggio ad ENI.&#10;&#10;ENI: vi prego di controllare cosa c&#x27;è che non va col vostro servizio di call-center 035 0390xxx... cercare di fregare gli utenti porta solo l&#x27;effetto opposto 🙂 Per favore risolvete questa cosa, grazie.</p><b>Andrea Toccalini</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Andrea Toccalini</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Tina Anagnostou</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Il servizio telefonico è quello dei paesi del terzo mondo... Dal call center non hanno risposto, praticamente non ha parlato (evidentemente aveva altro da fare... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Tina Anagnostou</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Il servizio telefonico è quello dei paesi del terzo mondo... &#10;Dal call center non hanno risposto, praticamente non ha parlato (evidentemente aveva altro da fare... il cliente può aspettare) quando gli abbiamo chiesto se era in ascolto se la linea era ancora aperta... INACCETTABILE! !!!&#10;le bollette prima della fine dell&#x27;anno non arrivano o arrivano 1 giorno prima della scadenza&#10;dopo gli ultimi conti il ​​gas è diventato sempre più poco redditizio&#10;Sto seriamente pensando di tornare all&#x27;elettricità o di cambiare azienda&#10;Trovo assurdo pagare 300 euro ogni 2 mesi solo per gas&#10;Non è oro, e presumi che il passaggio al gas fosse per risparmiare denaro... e alla fine è costato il doppio rispetto all&#x27;elettrico&#10;La tecnologia è avanzata per quanto riguarda il riscaldamento elettrico e perché non seguire....&#10;È giunto il momento, come azienda, di capire che l’era del monopolio è finita, e se non migliori il tuo servizio, non fai in modo che le tue fatture siano convenienti, verrai chiuso dall&#x27;azienda... semplici regole di marketing</p><b>Tina Anagnostou</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Tina Anagnostou</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Gianni Giulia Giada Luisa</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Ero passato a Plenitude perché mi avevano garantito delle tariffe migliori di Enel energia, in pratica la fattura che mi è arrivata del mese di riferimento... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Gianni Giulia Giada Luisa</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ero passato a Plenitude perché mi avevano garantito delle tariffe migliori di Enel energia, in pratica la fattura che mi è arrivata del mese di riferimento mi hanno anche fregato 95 m³ in più di gas, ho chiamato decine di volte il call center e mi hanno detto e garantito che avrebbero rettificato la fattura ma oggi, da marzo che avevamo parlato, mi è arrivata una raccomandata dove mi dicono che se non pago procederanno per vie legali, ci tengo a precisare che io ho sempre pagato tutto nella mia vita e non ho mai ricevuto insoluti&#10;Dopo questo sono tornato a Enel energia ma ho voluto scrivere questa recensione perché purtroppo loro giocano sul fatto che comunque per 170 € uno non va da un avvocato a reclamare, gli avevo mandato la lettura e le foto come mi avevano chiesto al call center però poi se ne sono fregati e hanno mandato la raccomandata lo stesso, in pratica il suo gioco e’ stato temporeggiare per poi fregarti&#10;Spero che questa recensione sia utile a qualcuno a non vivere la mia situazione&#10;Quello che ho scritto e’ tutto documentato dalle mie mail e dalle loro registrazioni delle numerose telefonate&#10;In piu’ dopo delle mie recensioni che spiegavo quanto accaduto mi hanno contattato e mi hanno chiesto 3-4 giorni di tempo per fare la rettifica promettendogli poi di togliere le recensioni, ne sono passati 20 e ancora non ho notizie veramente ridicoli&#10;&#10;SALUTI</p><b>Gianni Giulia Giada Luisa</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Gianni Giulia Giada Luisa</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>La Fra</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Operatori arroganti e maleducati !! Chi fa scena muta per provocazione quando le viene chiesto di cambiare tono e atteggiamento supponente e arrogante, chi ti... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>La Fra</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Operatori arroganti e maleducati !! Chi fa scena muta per provocazione quando le viene chiesto di cambiare tono e atteggiamento supponente e arrogante, chi ti chiude il telefono in faccia o addirittura ti ride in faccia, a noi consumatori che facciamo i salti mortali per pagare le bollette e i loro stipendi !!&#10;il prezzo concordato all’atto del contratto non corrisponde mai a quello pattuito contratti incomprensibili e illeggibili e chissà perché hanno sempre ragione loro !!!  Assistenza vergognosa compagnia vergognosa !!!Ritornerò con vecchio fornitore anche io come i molti altri  che ho letto sotto questo post !!!</p><b>La Fra</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>La Fra</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,9 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:69"><strong>6,9<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Sul digitale, i <strong>35 commenti</strong> mostrano un quadro meno compatto. Alcuni utenti trovano l'app comoda, mentre altri collegano l'esperienza a <strong>bollette poco chiare, letture, importi inattesi e documenti da controllare</strong>.</p>
+    <div class="pn-points"><p>App e area clienti aiutano quando rendono visibili consumi, pagamenti e stato della fornitura. Le critiche crescono invece quando l'utente deve ricostruire addebiti, letture o documenti dopo un cambio fornitore, oppure quando i servizi digitali non chiariscono il costo reale.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>App descritta come comoda in alcuni commenti</strong></td><td class="is-minus"><strong>Bolletta e consumi non sempre facili da interpretare</strong></td></tr>
+            <tr><td class="is-plus"><strong>Area clienti utile per seguire documenti e pagamenti</strong></td><td class="is-minus"><strong>App o servizi digitali giudicati insufficienti in alcuni casi</strong></td></tr>
+            <tr><td class="is-plus"><strong>Servizi digitali collegati a energia e mobilità elettrica</strong></td><td class="is-minus"><strong>Importi stimati e documenti da verificare con attenzione</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@paolodinicuolo3362</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Bravo Flavio bel video app promettente, concordo con gli altri followers costi in AC elevati, congrui sui 40 cent. Purtroppo in Italia siamo poco... <label class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@paolodinicuolo3362</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Bravo Flavio bel video app promettente, concordo con gli altri followers costi in AC elevati, congrui sui 40 cent. Purtroppo in Italia siamo poco competitivi rispetto alla vicina Francia dove trovi in autostrada numerose DC a 47 cent.</p><b>@paolodinicuolo3362</b><a class="pn-link" href="https://www.youtube.com/watch?v=SKC8P4V3RO4" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@paolodinicuolo3362</b><a class="pn-link" href="https://www.youtube.com/watch?v=SKC8P4V3RO4" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@nicola.paganini.75</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">I prezzi sono un po’ alti, ma l’app è molto comoda, la uso senza problemi 👍👍👍</p><b>@nicola.paganini.75</b><a class="pn-link" href="https://www.youtube.com/watch?v=SKC8P4V3RO4" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@Corraconti</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Ho controllato meticolosamente ed in tutta la provincia di Torino non c’è nessuna colonnina in sconto …. Ennesima app installata e disinstallata nel giro di... <label class="pn-more" for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source youtube"><span>YouTube</span><span>@Corraconti</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ho controllato meticolosamente ed in tutta la provincia di Torino non c’è nessuna colonnina in sconto …. Ennesima app installata e disinstallata nel giro di pochi minuti 🤷‍♂️ peccato</p><b>@Corraconti</b><a class="pn-link" href="https://www.youtube.com/watch?v=v6Gpi5ZNFDM" rel="noopener">Leggi commento</a>
+              </div>
+            </article>
+          </div><b>@Corraconti</b><a class="pn-link" href="https://www.youtube.com/watch?v=v6Gpi5ZNFDM" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">Salve a tutti, ero cliente eni plenitude. A inizio gennaio ho fatto la richiesta per il passaggio a octopus per la luce e alperia per il gas. Dal 1... <label class="pn-more" for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>n/d</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Salve a tutti, ero cliente eni plenitude.&#10;&#10;A inizio gennaio ho fatto la richiesta per il passaggio a octopus per la luce e alperia per il gas.&#10;&#10;Dal 1 febbraio dovrebbero partire le nuove forniture ma mi stanno arrivando 10 telefonate al giorno da gente che si spaccia per eni dicendo che mi danno offerte più vantaggiose se resto con loro sparando cifre a caso.&#10;&#10;Offerta a soli 0,14€ bloccato per 1 anno !!&#10;&#10;L’ultimo l’ho fatto parlare un po’ di più e mi ha detto che è tenuto a chiamarmi per permettere il passaggio ad altro fornitore.&#10;&#10;A me sembrano truffe, l’ho fatto io il passaggio volontariamente dandogli pure il numero di capelli in testa, che vuol dire che mi devi chiamare per chiedere la conferma e sbloccare il passaggio ad altro fornitore ?&#10;&#10;È una pratica normale ?</p><b>n/d</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qecb1q/spam_dopo_cambio_fornitore/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>n/d</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qecb1q/spam_dopo_cambio_fornitore/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@StefanoMilanesi-d4z</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Meglio parlare dei prezzi che fanno, piuttosto delle funzionalità della app😅</p><b>@StefanoMilanesi-d4z</b><a class="pn-link" href="https://www.youtube.com/watch?v=SKC8P4V3RO4" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,3 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:63"><strong>6,3<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Per attivazione e cambio fornitore, i <strong>48 commenti</strong> parlano soprattutto di <strong>allacci, recessi, passaggi non richiesti e pratiche bloccate</strong>. Plenitude appare più fragile quando entrano in gioco venditore, distributore e conferme contrattuali.</p>
+    <div class="pn-points"><p>Le esperienze più delicate riguardano nuovo contatore, allaccio luce e gas, contratti attivati in modo poco chiaro, recesso o passaggio verso un altro operatore. La parte da verificare prima di procedere è concreta: POD, PDR, date di decorrenza e conferme scritte.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Processi standard possibili tramite canali ufficiali</strong></td><td class="is-minus"><strong>Allacci e attivazioni segnalati come bloccati</strong></td></tr>
+            <tr><td class="is-plus"><strong>Documenti e codici fornitura utili per seguire la pratica</strong></td><td class="is-minus"><strong>Contratti o proposte percepiti come poco chiari</strong></td></tr>
+            <tr><td class="is-plus"><strong>Passaggio gestibile se tempi e responsabilità sono chiari</strong></td><td class="is-minus"><strong>Recessi, passaggi e decorrenze da monitorare con prove scritte</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Anna Arthemalle</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">Arrivata dopo aver denunciato rottura contatore, illeggibile anche dal tecnico che lo ha sostituito in casa disabitata con consumi presunti assurdi!una vera... <label class="pn-more" for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Anna Arthemalle</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Arrivata dopo aver denunciato rottura contatore, illeggibile anche dal tecnico che lo ha sostituito in casa disabitata con consumi presunti assurdi!una vera truffa!non mi rimane che cambiare fornitore!!!!!!!!!!!!!mi stanno addebitando da più di un anno consumi mai fatti visto che la casa è disabitata e il contatore non è leggibile da oltre un anno!!!!</p><b>Anna Arthemalle</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Anna Arthemalle</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Brenda Bergo</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-13" aria-hidden="true">
+          <p class="pn-quote">Buonasera Sono stata contattata da una sede di plenitude del mio paese e mi dice che passerà un consulente per la nuova offerta. Chiamo plenitude e... <label class="pn-more" for="pn-css-comment-13" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-13" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-13" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Brenda Bergo</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buonasera &#10;Sono stata contattata da una sede di plenitude del mio paese e mi dice che passerà un consulente per la nuova offerta. &#10;Chiamo plenitude e chiedo se hanno anche.consulenti che vengono a casa e la risposta è affermativa.&#10;Il.consulente oltre alle proposte plenitude mi offre un offerta di Acea molto conveniente. &#10;Mi dice che comunque Acea è stata rilevata da Eniplude.&#10;Io ribadisco che voglio rimanere eniplude.&#10;Mi dice che rimango comunque eniplude perché acea ora è di plenitude.&#10;Dopo 10 gg mi arriva mail di eniplide che dice che la data di cessazione del contratto sarà a fine mese? É una truffa?&#10;Mi hanno garantito una cosa non vera?</p><b>Brenda Bergo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25931659659802449/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Brenda Bergo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/25931659659802449/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Chiara Berlato</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-14" aria-hidden="true">
+          <p class="pn-quote">Il cambiamento vero dovrebbe avvenire nelle vostre procedure. Vi ho contattati 1 mese fa per aderire a una vostra offerta in occasione dell’attivazione di un... <label class="pn-more" for="pn-css-comment-14" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-14" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-14" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Chiara Berlato</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Il cambiamento vero dovrebbe avvenire nelle vostre procedure. Vi ho contattati 1 mese fa per aderire a una vostra offerta in occasione dell’attivazione di un nuovo contatore e ad oggi unareti non è ancora uscita per procedere all’attivazione. Ora devo traslocare urgentemente con un bimbo di 10 mesi e non ho ancora la luce in casa. &#10;I vostri addetti contattati a più riprese hanno sempre detto che la pratica sarebbe stata gestita “entro il giorno successivo” e questo è il risultato. Solo oggi ho saputo che potrei dover attendere altri 20 giorni.&#10;Non posso nemmeno cucinare o fare una doccia…&#10;Veramente delusa dal livello scadente di servizio offerto. &#10;Da sconsigliare a chiunque anche per tutte le bugie che raccontano gli addetti al call center, intrappolati in procedure e tempistiche da ente statale che nel 2024 non sono minimamente competitive con il mercato.&#10;Veramente pentita della scelta fatta.</p><b>Chiara Berlato</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Chiara Berlato</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Antonio Tavino</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-15" aria-hidden="true">
+          <p class="pn-quote">Buongiorno oggi tramite call center una Vs operatrice mi ha attivato un contratto facendolo passare come una forma di proposta di offerta. Inoltre sul vostro... <label class="pn-more" for="pn-css-comment-15" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-15" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-15" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Antonio Tavino</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buongiorno oggi tramite call center una Vs operatrice mi ha attivato un contratto facendolo passare come una forma di proposta di offerta. Inoltre sul vostro sito non funziona la compilazione del diritto di recesso. &#10;Gradirei fare una segnalazione circa la scorrettezza adottata dalla signorina ,il numero che mi ha chiamato è 0238236294. PUBBLICAMENTE VI RICHIEDO IL DIRITTO DI RECESSO PER L’offerta luce e Gas. Attendo vs riscontro.</p><b>Antonio Tavino</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Antonio Tavino</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Mariaserena Peterlin</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-16" aria-hidden="true">
+          <p class="pn-quote">Abbiamo fatto domanda per allaccio Gas e Luce con Plenitude da ormai un mese. Non viene fornita assistenza e, con varie motivazioni , le domande sono... <label class="pn-more" for="pn-css-comment-16" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-16" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-16" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Mariaserena Peterlin</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Abbiamo fatto domanda per allaccio Gas e Luce con Plenitude da ormai un mese. Non viene fornita assistenza e, con varie motivazioni , le domande sono state bloccate benchè corredate da documenti, firma e tutto quanto richiesto.&#10;Abbiamo telefonato più volte volte al vostro call center che non risolve nulla ma si limita a dare risposte generiche e a rimandare il problema.&#10;Siamo fuori casa e dobbiamo pagare un albergo perchè siamo senza luce e senza gas.&#10;In ogni caso Voi non avete risolto nessun problema, ma date solo risposte palliative e impedite l&#x27;uso di un appartamento di proprietà.&#10;Questo è inammissibile. Siamo costretti a sporgere reclamo. Non abbiamo nessuna difficoltà a metterci in contatto con Voi, ma siete voi che sviate ogni tentativo di soluzione.</p><b>Mariaserena Peterlin</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Mariaserena Peterlin</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 6,8 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:68"><strong>6,8<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nei <strong>41 commenti</strong> sulla reputazione, il marchio Eni resta un elemento forte, ma la fiducia verso Plenitude viene frenata da <strong>telefonate commerciali, dubbi sulla trasparenza e storie di clienti molto critici</strong>.</p>
+    <div class="pn-points"><p>La reputazione si muove tra due poli: clienti soddisfatti da anni e interventi duri su chiamate, cessazioni, pratiche commerciali e chiarezza contrattuale. La fiducia migliora quando prezzi, consenso, rinnovi e canali ufficiali sono spiegati senza ambiguità.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Marchio noto e riconoscibile nel mercato energia</strong></td><td class="is-minus"><strong>Telefonate commerciali e consenso percepiti come delicati</strong></td></tr>
+            <tr><td class="is-plus"><strong>Clienti di lungo periodo che dichiarano soddisfazione</strong></td><td class="is-minus"><strong>Critiche severe su correttezza e comunicazioni</strong></td></tr>
+            <tr><td class="is-plus"><strong>Ecosistema luce, gas, app e servizi collegati</strong></td><td class="is-minus"><strong>Fiducia condizionata dalla gestione dei problemi</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Claudio Murelli</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Secondo alcuni comparatori per luce e gas ermeio in italia é ENI di cui io sono soddisfatto ormai da10 anni funziona a meraviglia anche con la sua applicazione MY ENI</p><b>Claudio Murelli</b><a class="pn-link" href="https://www.facebook.com/groups/608991699173581/posts/5256274964445208/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Elisabetta Afilani</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Vi consiglio ENI plenitude</p><b>Elisabetta Afilani</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Shini Ste</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-17" aria-hidden="true">
+          <p class="pn-quote">ATTENZIONE: DIFFIDA FORMALE A ENI PLENITUDE PER MOLESTIE TELEFONICHE ‼️ BASTA CHIAMATE MOLESTE! ‼️ Con questo post diffido pubblicamente ENI PLENITUDE... <label class="pn-more" for="pn-css-comment-17" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-17" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-17" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Shini Ste</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">ATTENZIONE: DIFFIDA FORMALE A ENI PLENITUDE PER MOLESTIE TELEFONICHE&#10;&#10;‼️ BASTA CHIAMATE MOLESTE! ‼️&#10;&#10;Con questo post diffido pubblicamente ENI PLENITUDE dal continuare a contattarmi con chiamate insistenti e non richieste, che stanno violando la mia privacy e disturbando gravemente la mia vita quotidiana e lavorativa.&#10;&#10;📢 Dal [data di inizio delle chiamate], sto ricevendo fino a 10-15 chiamate ogni 12 ore, ovvero circa 3 telefonate al giorno, da vostri operatori o call center che si identificano come rappresentanti di Eni Plenitude.&#10;&#10;🔴 VI AVVERTO CHE:&#10; • Ho già espresso il mio rifiuto a ricevere chiamate di telemarketing.&#10; • Queste telefonate mi impediscono di svolgere la mia attività lavorativa e di ricevere comunicazioni importanti, inclusi contatti di carattere medico e ospedaliero.&#10; • Tale comportamento è una violazione dell’Art. 130 del Codice della Privacy (D.lgs. 196/2003) e dell’Art. 66-quater del Codice del Consumo (D.lgs. 206/2005).&#10; • La vostra condotta costituisce una pratica commerciale aggressiva, sanzionabile ai sensi della normativa vigente.&#10;&#10;⚠️ SE NON CESSATE IMMEDIATAMENTE QUESTE CHIAMATE:&#10;📌 Provvederò a segnalare ufficialmente il vostro operato all’AGCOM, all’Antitrust (AGCM) e al Garante della Privacy.&#10;📌 Valuterò un’azione legale per molestie telefoniche e violazione della privacy.&#10;📌 Diffonderò pubblicamente questa pratica scorretta, affinché altri utenti possano tutelarsi dalle vostre condotte.&#10;&#10;VI INVITO A CESSARE IMMEDIATAMENTE QUALSIASI ULTERIORE CONTATTO TELEFONICO CON IL MIO NUMERO.&#10;&#10;📢 Se anche voi state subendo lo stesso problema, vi invito a segnalare Eni Plenitude alle autorità competenti e a diffondere questo post. Basta molestie telefoniche!&#10;&#10;#EniPlenitude #StopChiamateMoleste #PrivacyViolata #TelemarketingAggressivo #Diffida</p><b>Shini Ste</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Shini Ste</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Daniele Vicini</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-18" aria-hidden="true">
+          <p class="pn-quote">Segnalo un episodio gravissimo, mi è stato arbitrariamente cessato il contratto che avevo con voi il 31 Gennaio, mi sono accorto della cosa dalla mia... <label class="pn-more" for="pn-css-comment-18" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-18" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-18" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Daniele Vicini</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Segnalo un episodio gravissimo, mi è stato arbitrariamente cessato il contratto che avevo con voi il 31 Gennaio, mi sono accorto della cosa dalla mia area personale. Ho provveduto a riattivarlo ieri e mi viene detto che oramai Febbraio mi sarà fatturato da un altro gestore che non ho assolutamente idea di chi sia. Una cosa che viene detta dagli operatori è contattare Arera per conoscere chi ha fatto questo cambio ripeto arbitrario. Mi chiedo come abbiate potuto dare i miei dati a qualcun&#x27;altro</p><b>Daniele Vicini</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Daniele Vicini</b><a class="pn-link" href="https://www.facebook.com/eniplenitude" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source youtube"><span>YouTube</span><span>@gunghi92</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io sono loro cliente luce e gas e purtroppo loro sono l&#x27;unica compagnia che non copre la mia zona..Peccato</p><b>@gunghi92</b><a class="pn-link" href="https://www.youtube.com/watch?v=BoPdAeZSH1k" rel="noopener">Leggi commento</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE ENI PLENITUDE
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-eni-plenitude"} -->
+<h2 class="wp-block-heading" id="offerte-eni-plenitude">Le offerte disponibili di Eni Plenitude</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili di Eni Plenitude ci sono formule a <strong>prezzo fisso</strong> e soluzioni <strong>indicizzate</strong>. Le schede più utili da confrontare sono Fixa Time, Energia Sempre Più e Trend Casa, perché separano esigenze diverse: bloccare il prezzo, puntare su sconti progressivi o seguire PUN e PSV.</p>
+    <p class="pn-desc">Prima di attivare conviene controllare la scheda aggiornata, durata delle condizioni, quota fissa e sconti collegati a domiciliazione o programma fedeltà, perché il costo finale cambia anche con consumi, imposte e componenti regolate.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Fixa Time, Energia Sempre Più e Trend Casa</h3>
+
+  <!-- FIXA TIME - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,3 / 5</b> <span style="font-size:12px;color:#555;">(180 voti)</span></div>
+      <div style="font-size: 13px; color: #555;">Eni Plenitude</div>
+      <div style="font-size: 20px; font-weight: bold;">Fixa Time</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce: 0,1306 €/kWh</b>
+      <p style="margin-top: 4px;"><b>Prezzo gas: 0,4370 €/Smc · CCV: 12 €/mese per fornitura</b></p>
+      <b>Prezzo bloccato per 12 mesi su luce e gas</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Sconto Web fino a <strong>40€</strong></li><li style="margin-bottom: 5px;">Sconto <strong>5%</strong> con domiciliazione bancaria</li><li style="margin-bottom: 0;">Energia rinnovabile certificata e gas con CO₂ compensata</li></ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">68,10€</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">270 kWh + 80 Smc</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-smart/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- FIXA TIME - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,3 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Eni Plenitude</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Fixa Time</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">68,10€</div>
+        <div style="font-size: 10px; color: #666;">Luce + Gas</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce: 0,1306 €/kWh</b>
+      <div style="margin-top: 4px;"><b>Prezzo gas: 0,4370 €/Smc · CCV: 12 €/mese per fornitura</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Sconto Web fino a <strong>40€</strong></li><li style="margin-bottom: 5px;">Sconto <strong>5%</strong> con domiciliazione bancaria</li><li style="margin-bottom: 0;">Energia rinnovabile certificata e gas con CO₂ compensata</li></ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-smart/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+  <!-- ENERGIA SEMPRE PIÙ - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,2 / 5</b> <span style="font-size:12px;color:#555;">(150 voti)</span></div>
+      <div style="font-size: 13px; color: #555;">Eni Plenitude</div>
+      <div style="font-size: 20px; font-weight: bold;">Energia Sempre Più</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce: 0,1662 €/kWh</b>
+      <p style="margin-top: 4px;"><b>Prezzo gas: 0,5415 €/Smc · CCV: verifica scheda offerta</b></p>
+      <b>Prezzo bloccato per 24 mesi con sconto progressivo</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Sconto fino al <strong>20%</strong> in 24 mesi</li><li style="margin-bottom: 5px;">Bonus Plenitude Insieme fino a <strong>40€</strong></li><li style="margin-bottom: 0;">Gestione digitale tramite app e Area Clienti</li></ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">88,19€</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">270 kWh + 80 Smc</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- ENERGIA SEMPRE PIÙ - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,2 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Eni Plenitude</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Energia Sempre Più</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">88,19€</div>
+        <div style="font-size: 10px; color: #666;">Luce + Gas</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce: 0,1662 €/kWh</b>
+      <div style="margin-top: 4px;"><b>Prezzo gas: 0,5415 €/Smc · CCV: verifica scheda offerta</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Sconto fino al <strong>20%</strong> in 24 mesi</li><li style="margin-bottom: 5px;">Bonus Plenitude Insieme fino a <strong>40€</strong></li><li style="margin-bottom: 0;">Gestione digitale tramite app e Area Clienti</li></ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+  <!-- TREND CASA LUCE E GAS - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,1 / 5</b> <span style="font-size:12px;color:#555;">(134 voti)</span></div>
+      <div style="font-size: 13px; color: #555;">Eni Plenitude</div>
+      <div style="font-size: 20px; font-weight: bold;">Trend Casa luce e gas</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce: PUN + 0,0220 €/kWh</b>
+      <p style="margin-top: 4px;"><b>Prezzo gas: PSV + 0,1500 €/Smc · CCV: 144 €/anno per fornitura</b></p>
+      <b>Prezzo indicizzato al mercato con contributi fissi</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Formula indicizzata a <strong>PUN</strong> e <strong>PSV</strong></li><li style="margin-bottom: 5px;">Sconto domiciliazione fino a <strong>24€</strong></li><li style="margin-bottom: 0;">Condizioni economiche indicate per 24 mesi</li></ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">67,99€</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">270 kWh + 80 Smc</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/trend-casa/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- TREND CASA LUCE E GAS - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,1 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Eni Plenitude</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Trend Casa luce e gas</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">67,99€</div>
+        <div style="font-size: 10px; color: #666;">Luce + Gas</div>
+        <div style="font-size: 10px; color: #666;">270 kWh + 80 Smc</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce: PUN + 0,0220 €/kWh</b>
+      <div style="margin-top: 4px;"><b>Prezzo gas: PSV + 0,1500 €/Smc · CCV: 144 €/anno per fornitura</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;"><li style="margin-bottom: 5px;">Formula indicizzata a <strong>PUN</strong> e <strong>PSV</strong></li><li style="margin-bottom: 5px;">Sconto domiciliazione fino a <strong>24€</strong></li><li style="margin-bottom: 0;">Condizioni economiche indicate per 24 mesi</li></ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/trend-casa/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+  <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime mensili indicative tratte dalle schede offerta disponibili: Fixa Time ed Energia Sempre Più usano il riferimento 270 kWh luce e 80 Smc gas; per Trend Casa il prezzo segue PUN e PSV, quindi la stima può cambiare con gli indici. Il costo finale in bolletta include anche trasporto, oneri, imposte e IVA.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$
+</main></body></html>

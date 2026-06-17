@@ -1,0 +1,1290 @@
+<!-- ============================================================
+     SORGENIA BODY — Category sections (5 areas x { H2 + card })
+     Multi-block: ogni cluster = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+  .pn-body .pn-offers-list ppn-deal {
+    display: block;
+    margin-bottom: 8px;
+    min-height: 168px;
+    padding-block: 12px;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(price),
+  .pn-body .pn-offers-list ppn-deal::part(deal-price),
+  .pn-body .pn-offers-list ppn-deal::part(pricing) {
+    white-space: pre-line;
+    line-height: 1.25
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(deal-subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(description) {
+    color: var(--pn-ink);
+    line-height: 1.25;
+    font-weight: 900
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(actions),
+  .pn-body .pn-offers-list ppn-deal::part(cta),
+  .pn-body .pn-offers-list ppn-deal::part(buttons) {
+    margin-top: 14px;
+    padding-bottom: 6px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch;
+    box-shadow: 0 8px 18px rgba(33, 36, 49, .04)
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 14px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: var(--pn-pri);
+    border-bottom: 1px solid var(--pn-line)
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 12px 14px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: middle;
+    border-top: 1px solid var(--pn-line)
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center;
+    font-size: .94rem;
+    line-height: 1.35
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid var(--pn-line)
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f1fbf7
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff4f6
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: block
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: none
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 8px 7px
+    }
+
+    .pn-body .pn-fd td strong {
+      font-size: .86rem;
+      line-height: 1.32
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CATEGORIA — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc pn-desc-desktop">Le tariffe sono il punto più discusso, con circa <strong>34 commenti</strong>. Alcuni utenti sono soddisfatti dell’offerta a prezzo fisso e raccontano bollette stabili, mentre altri, spesso parlando di offerte variabili o promozioni scadute, lamentano condizioni economiche più alte rispetto ad altri fornitori.</p>
+    <p class="pn-desc pn-desc-desktop">Il confronto va letto sull’intero contratto: prezzo unitario, quota fissa, durata dell’offerta, costi di commercializzazione e momento dell’attivazione possono cambiare molto la percezione di convenienza.</p>
+    <p class="pn-desc pn-desc-mobile">Tariffe e risparmio dividono i <strong>34 commenti</strong>: prezzo fisso e bollette stabili convincono una parte degli utenti, mentre altri citano offerte concorrenti più basse.</p>
+  </article>
+  <div class="pn-analysis-wrap"><div class="pn-analysis"><div class="pn-points"><p>Nei commenti più utili il risparmio viene descritto attraverso confronti con il precedente fornitore, prezzo bloccato, valori di kWh e Smc o costi fissi. Quando il mercato propone condizioni più basse, il prezzo diventa subito il motivo principale per cambiare.</p></div>
+      <div class="pn-fd-wrap"><table class="pn-fd"><thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead><tbody>
+            <tr><td class="is-plus"><strong>Prezzi bloccati e bollette stabili</strong></td><td class="is-minus"><strong>Offerte concorrenti più aggressive</strong></td></tr>
+            <tr><td class="is-plus"><strong>Risparmio rispetto al precedente fornitore</strong></td><td class="is-minus"><strong>Uscite motivate dal costo</strong></td></tr>
+            <tr><td class="is-plus"><strong>Dettagli concreti su kWh, Smc e quota fissa</strong></td><td class="is-minus"><strong>Costi fissi da verificare prima della firma</strong></td></tr>
+          </tbody></table></div></div></div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>BringTheThunder_</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">Io ho bloccato la luce a 0,11€/kWh e il gas a 0,37€/smc che quando l&#x27;ho fatta io erano prezzi abbastanza bassi e in linea con la concorrenza. Pago 8€... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>BringTheThunder_</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Io ho bloccato la luce a 0,11€/kWh e il gas a 0,37€/smc che quando l&#x27;ho fatta io erano prezzi abbastanza bassi e in linea con la concorrenza. Pago 8€ di costi di commercializzazione e con il precedente fornitore ne pagavo 12. In termini di qualità, Sorgenia è attiva anche per temi legati alla violenza sulle donne, all&#x27;energia green e alla sostenibilità che (almeno per me) sono stati fattori rilevanti quando si è trattato di compiere la scelta. Il customer care è un&#x27;aggiunta non da poco, calcolando che prima venivo lasciato allo sbaraglio e non avevo alcun tipo di riferimento se non ore di attesa senza poi avere alcun tipo di risoluzione.&#10;&#10;Specifico anche che, come dicevo nel mio commento, io il loro customer care l&#x27;ho sentito solo in fase di attivazione perché per fortuna non ho mai avuto problemi tali da doverli risentire. Io ho fatto la mia scelta basandomi su: prezzo, eventuale servizio clienti, affidabilità dell&#x27;azienda (sempre percepita eh, non si può mai sapere), recensioni positive ed esperienze positive di amici e colleghi</p><b>BringTheThunder_</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/comment/o3vsofz/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>BringTheThunder_</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/comment/o3vsofz/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant 683</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">io abito sorgenia dopo enel mi hanno fatto risparmiare poi mi hanno fatto prezzo fisso e durante la guerra russa ucraina mettere tutti ricevevano bollette folli... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant 683</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">io abito sorgenia dopo enel mi hanno fatto risparmiare&#10;poi mi hanno fatto prezzo fisso e durante la&#10;guerra russa ucraina mettere tutti ricevevano bollette folli io ho continuato a pagare pochissimo&#10;sì sono sempre comportati bene&#10;ho cambiato solo perché con il mio lavoro riesco a passare tanta gente in octopus quindi prendo tanti codici sconto e in più ho la luce bloccata a 0.09&#10;e gas cambiato perché dolomiti faceva 0.31 per 3 anni&#10;altrimenti non avrei mai cambiato sorgenia&#10;consiglio personale falla in questo momento molto buona</p><b>Anonymous participant 683</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26184418224526590/" rel="noopener">Vedi post originale</a></div>
+            </article>
+          </div><b>Anonymous participant 683</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26184418224526590/" rel="noopener">Vedi post originale</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>@SuperErmy</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Gestore Sorgenia? Da 4 mesi tra luce e gas sto pagando €500 al mese e vivo da sola.</p><b>@SuperErmy</b><a class="pn-link" href="https://x.com/SuperErmy/status/1912789757181968829" rel="noopener">Vedi post</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Ikki985</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Appena cambiato da Sorgenia a Octopus. Costavano il doppio e sinceramente non ne vedo il motivo</p><b>Ikki985</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/okaijoc/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Cristian Facheris</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">ho sorgenia prezzo bloccato per 24 mesi bollette stabili e chiare. Come metodo di addebito ho messo addebito su conto corrente. Luce pago 0.11 a kw mentre prima pagavo... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Cristian Facheris</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">ho sorgenia prezzo bloccato per 24 mesi bollette stabili e chiare. Come metodo di addebito ho messo addebito su conto corrente. Luce pago 0.11 a kw mentre prima pagavo 0.16 a kw il gas pago 0.39 mentre prima 0.46. Se non si blocca il prezzo è normale che segue l&#x27;andamento del mercato.</p><b>Cristian Facheris</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26069349089366838/" rel="noopener">Vedi post originale</a></div>
+            </article>
+          </div><b>Cristian Facheris</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26069349089366838/" rel="noopener">Vedi post originale</a></div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CATEGORIA — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc pn-desc-desktop">Quando si parla di assistenza, le voci degli utenti si diversificano. Nei <strong>27 commenti</strong> alcuni parlano di un call center chiaro e di informazioni utili, mentre altri lamentano problemi tecnici lasciati aperti e risposte giudicate incoerenti.</p>
+    <p class="pn-desc pn-desc-desktop">Il giudizio dipende molto dai casi reali, come variazioni del contratto, letture del contatore o gestione dei reclami. Le esperienze positive citano spiegazioni trasparenti e tempi accettabili, mentre le critiche riguardano soprattutto pratiche non chiuse o risposte diverse tra operatori.</p>
+    <p class="pn-desc pn-desc-mobile">Assistenza in chiaroscuro nei <strong>27 commenti</strong>: call center chiaro in alcuni casi, reclami tecnici e risposte incoerenti in altri.</p>
+  </article>
+  <div class="pn-analysis-wrap"><div class="pn-analysis"><div class="pn-points"><p>Per questo la parte più importante è la capacità di risolvere il caso, oltre al semplice contatto con il servizio clienti. Se un reclamo resta aperto o due operatori danno indicazioni diverse, il giudizio sull’assistenza peggiora anche quando il primo contatto era stato positivo.</p></div>
+      <div class="pn-fd-wrap"><table class="pn-fd"><thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead><tbody>
+            <tr><td class="is-plus"><strong>Call center chiaro in fase di attivazione</strong></td><td class="is-minus"><strong>Risposte contraddittorie tra operatori</strong></td></tr>
+            <tr><td class="is-plus"><strong>Gestione delle letture con il distributore</strong></td><td class="is-minus"><strong>Reclami tecnici non sempre risolti</strong></td></tr>
+            <tr><td class="is-plus"><strong>Informazioni trasparenti e tempi accettabili</strong></td><td class="is-minus"><strong>Pratiche urgenti da seguire con attenzione</strong></td></tr>
+          </tbody></table></div></div></div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>BringTheThunder_</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Sono attualmente cliente di Sorgenia da ormai 6 mesi e mi trovo davvero molto bene. Ho scelto una tariffa fissa ma più per indole personale che per altro... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>BringTheThunder_</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Sono attualmente cliente di Sorgenia da ormai 6 mesi e mi trovo davvero molto bene. Ho scelto una tariffa fissa ma più per indole personale che per altro. Sorgenia ha un servizio clienti eccezionale, il call center per l’attivazione funziona benissimo e ti dà tutte le informazioni che ti servono in modo chiaro e trasparente, cosa che altri non fanno. Io, da attuale cliente, la consiglio.</p><b>BringTheThunder_</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/perché_so" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>BringTheThunder_</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/perché_so" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>DrFreeman66</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Sono con loro da parecchi anni. Inizialmente avevo una tariffa luce e gas a prezzo fisso molto conveniente, che alla scadenza è diventata a prezzo variabile, con... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>DrFreeman66</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Sono con loro da parecchi anni. Inizialmente avevo una tariffa luce e gas a prezzo fisso molto conveniente, che alla scadenza è diventata a prezzo variabile, con fee che mi sembra ragionevole e costo fisso per POD/PDR che era rimasto invariato (per le nuove offerte mi sembra sia aumentato). Non saprei dirti se un&#x27;offerta nuova oggi con loro sia più o meno conveniente rispetto ad altri operatori, ma devo dire che non ho mai avuto problemi con loro, l&#x27;area riservata è ben fatta e così anche l&#x27;app. Una volta ho invitato un amico con promo invita un amico e il bonus mi è stato riconosciuto correttamente. Il loro programma fedeltà Greeners permette di accumulare punti con piccoli quiz e attività del genere e a fine anno consente di avere qualche piccolo sconto in bolletta (utilizzo più utile dei punti, secondo me). L&#x27;unica volta che ho avuto bisogno della loro assistenza è stato quando il contatore gas non mostrava più le letture (si era scaricata la batteria dello schermo). Non era competenza loro, mi hanno rimandato alla società di distribuzione, che ha sostituito il contatore, ma evidentemente non ha trasmesso a Sorgenia la lettura di chiusura. Contattata Sorgenia per segnalare il problema, si sono occupati loro di contattare la società di distribuzione e farsi dare le letture corrette, il tutto in tempi accettabili. Quindi nel complesso mi sento sicuramente di consigliarli.</p><b>DrFreeman66</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka1hyq/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>DrFreeman66</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka1hyq/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>@paolacontini64</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Gentile @sorgenia, se ho un contratto da 6kw non esiste che mi fai saltare il contatore con il solo condizionatore.</p><b>@paolacontini64</b><a class="pn-link" href="https://x.com/paolacontini64/status/1933245369674314046" rel="noopener">Vedi post</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Mauro P.</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Servizio clienti a dir poco vergognoso. Ogni operatore dice una cosa diversa, nessuno ti risolve niente.</p><b>Mauro P.</b></div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CATEGORIA — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,9 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:79"><strong>7,9<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc pn-desc-desktop">Il digitale è uno dei punti più apprezzati di Sorgenia. Nei <strong>22 commenti</strong> dedicati al tema ricorrono app funzionale, area riservata ordinata, bollette comprensibili e funzioni utili per seguire i consumi.</p>
+    <p class="pn-desc pn-desc-desktop">Le critiche si concentrano soprattutto sul rapporto tra esperienza online e prezzo. Alcuni utenti si dicono soddisfatti del digitale, ma spiegano di aver cambiato quando la promozione è scaduta o quando altri fornitori sono diventati più convenienti.</p>
+    <p class="pn-desc pn-desc-mobile">Nel digitale, i <strong>22 commenti</strong> premiano app, area clienti e bollette chiare, ma il prezzo resta decisivo quando l’offerta cambia.</p>
+  </article>
+  <div class="pn-analysis-wrap"><div class="pn-analysis"><div class="pn-points"><p>L’app viene elogiata quando riduce i dubbi, perché consumi visibili, documenti recuperabili e voci in bolletta leggibili aiutano a controllare la fornitura. Resta però uno strumento di controllo: se la bolletta sale, la buona esperienza digitale non basta a trattenere il cliente.</p></div>
+      <div class="pn-fd-wrap"><table class="pn-fd"><thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead><tbody>
+            <tr><td class="is-plus"><strong>App funzionale e valutazioni positive</strong></td><td class="is-minus"><strong>Log-out casuali segnalati in un caso</strong></td></tr>
+            <tr><td class="is-plus"><strong>Voci in bolletta chiare</strong></td><td class="is-minus"><strong>Prezzo più decisivo della comodità digitale</strong></td></tr>
+            <tr><td class="is-plus"><strong>Area riservata, bonus e programma fedeltà</strong></td><td class="is-minus"><strong>Esperienza online positiva ma non sempre determinante</strong></td></tr>
+          </tbody></table></div></div></div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Sufficient-Sort-6701</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Mi sono sempre trovato bene, soprattutto per la chiarezza delle voci di costo nelle bollette. Non ho mai usufruito dell&#x27;assistenza clienti. L&#x27;app invece funziona... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Sufficient-Sort-6701</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Mi sono sempre trovato bene, soprattutto per la chiarezza delle voci di costo nelle bollette. Non ho mai usufruito dell&#x27;assistenza clienti.&#10;&#10;L&#x27;app invece funziona bene, mi piace in particolare la funzionalità con la quale stimano i consumi elettrici dei vari dispositivi in casa (frigo, luce, tv, etc.).</p><b>Sufficient-Sort-6701</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka11yy/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>Sufficient-Sort-6701</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka11yy/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Madfred100</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Sorgenia va tutto benissimo. App e assistenza top. Mai avuto un problema. L’ho avuta per 5-6 anni. Ora sono passato a Octopus perché aveva tariffe migliori. Mio... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Madfred100</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Sorgenia va tutto benissimo. App e assistenza top. Mai avuto un problema. L’ho avuta per 5-6 anni. Ora sono passato a Octopus perché aveva tariffe migliori. Mio fratello mi ha parlato bene anche di Octopus.</p><b>Madfred100</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/okf6mgi/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>Madfred100</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/okf6mgi/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>look47</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Avuta, mai un problema. App 9/10, mai avuto problemi ma a volte fa log-out a caso. Ho cambiato perché era scaduta la promozione.</p><b>look47</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/okaj3y8/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Beginning-Park8286</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Cliente luce da un po’ di anni e mi trovo bene sia come app che tariffe. Prima avevo A2A e non mi trovavo assolutamente bene.</p><b>Beginning-Park8286</b><a class="pn-link" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1t5hb6o/comment/oka7epu/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CATEGORIA — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,8 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:78"><strong>7,8<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc pn-desc-desktop">Abbiamo trovato <strong>19 commenti</strong> su attivazione e cambio del fornitore. Le opinioni mostrano un quadro abbastanza definito: viene valorizzata la rapidità delle pratiche e la possibilità di attivare un contratto senza troppe chiamate.</p>
+    <p class="pn-desc pn-desc-desktop">La parte da controllare riguarda il tipo di operazione, perché un semplice cambio del fornitore non ha lo stesso peso di una voltura. I commenti distinguono gratuità, tempi, intestazione del contratto e costi amministrativi.</p>
+    <p class="pn-desc pn-desc-mobile">Attivazione e cambio del fornitore compaiono in <strong>19 commenti</strong>: rapidità e poche chiamate sono i segnali positivi più chiari.</p>
+  </article>
+  <div class="pn-analysis-wrap"><div class="pn-analysis"><div class="pn-points"><p>In questa categoria conviene separare il prezzo dal processo di attivazione. Alcuni commenti citano offerte convenienti insieme a pratiche rapide, ma quando cambia l’intestatario entrano in gioco tempi e costi diversi rispetto al solo passaggio da un fornitore all’altro.</p></div>
+      <div class="pn-fd-wrap"><table class="pn-fd"><thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead><tbody>
+            <tr><td class="is-plus"><strong>Attivazione senza telefonate inutili</strong></td><td class="is-minus"><strong>Pochi commenti diretti sul processo</strong></td></tr>
+            <tr><td class="is-plus"><strong>Rapidità nella nuova fornitura</strong></td><td class="is-minus"><strong>Passaggi citati spesso per ragioni di prezzo</strong></td></tr>
+            <tr><td class="is-plus"><strong>Cambio semplice nei casi standard</strong></td><td class="is-minus"><strong>Costi di voltura da verificare a parte</strong></td></tr>
+          </tbody></table></div></div></div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Io sono con loro al momento con prezzo fisso bloccato per 24 mesi e mi trovo molto bene, anche con l&#x27;attivazione sono stati rapidi. Se devi fare solo il... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Io sono con loro al momento con prezzo fisso bloccato per 24 mesi e mi trovo molto bene, anche con l&#x27;attivazione sono stati rapidi. Se devi fare solo il cambio fornitore è gratis, la voltura (cioè se devi cambiare il nome dell&#x27;intestatario della fornitura ma hai già Sorgenia) mi pare costi intorno ai 25€ per la luce e 23€ + iva per il gas</p><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/CasualIT/comments/1nssnp1/passaggio_a_sorgenia_gas_e_luce/nh75zi8/" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/CasualIT/comments/1nssnp1/passaggio_a_sorgenia_gas_e_luce/nh75zi8/" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>polyterative</span></div>
+        <div class="pn-cbody"><p class="pn-quote">A me sta piacendo, rispetto a Octopus oppure NeN mi hanno attivato tutto senza nessuna telefonata al servizio clienti, zero problemi veramente</p><b>polyterative</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1qwjxuj/comment/o3s8nfv/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>anonimo</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Cambia in fretta, possibilmente passando ad un&#x27;offerta a prezzo fisso visto il periodo</p><b>anonimo</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rlx0ef/conviene_rimanere_con_sorgenia/o8vh448/" rel="noopener">Apri thread</a></div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CATEGORIA — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,9 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:79"><strong>7,9<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc pn-desc-desktop">Sorgenia viene percepita come un fornitore serio, con condizioni rispettate e poche sorprese nel tempo. Nei <strong>22 commenti</strong> sulla reputazione tornano spesso prezzo fisso mantenuto, contratto rispettato e disponibilità a tornare con l’offerta giusta.</p>
+    <p class="pn-desc pn-desc-desktop">Questa fiducia nasce soprattutto da esperienze concrete, non da un giudizio generico sul marchio. Quando un utente ricorda che il prezzo fisso è stato rispettato anche in periodi difficili, il legame sembra però restare molto vicino alla convenienza dell’offerta.</p>
+    <p class="pn-desc pn-desc-mobile">Reputazione positiva nei <strong>22 commenti</strong>: pesano contratto rispettato, prezzo fisso mantenuto e poche sorprese nel tempo.</p>
+  </article>
+  <div class="pn-analysis-wrap"><div class="pn-analysis"><div class="pn-points"><p>Il punto da valutare è quanto la fedeltà dipenda dal brand e quanto dall’offerta sottoscritta. Nei commenti più favorevoli la reputazione cresce quando prezzo, comunicazioni e continuità del servizio restano allineati, mentre il passaparola diventa più fragile quando il confronto si sposta su tariffe più basse.</p></div>
+      <div class="pn-fd-wrap"><table class="pn-fd"><thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead><tbody>
+            <tr><td class="is-plus"><strong>Contratto a prezzo fisso rispettato</strong></td><td class="is-minus"><strong>Fiducia legata alla convenienza</strong></td></tr>
+            <tr><td class="is-plus"><strong>Disponibilità a tornare con un’offerta adatta</strong></td><td class="is-minus"><strong>Giudizi positivi a volte molto sintetici</strong></td></tr>
+            <tr><td class="is-plus"><strong>Assenza di sorprese nel tempo</strong></td><td class="is-minus"><strong>Passaparola sensibile al prezzo</strong></td></tr>
+          </tbody></table></div></div></div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>ov3rburn</span></div>
+        <div class="pn-cbody"><input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Per mia esperienza, società molto seria. Durante la pandemia c’erano operatori che facevano saltare contratti a costo fisso a causa dell’aumento del costo... <label class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di più</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>ov3rburn</span></div>
+              <div class="pn-cbody"><p class="pn-quote pn-quote-full">Per mia esperienza, società molto seria. Durante la pandemia c’erano operatori che facevano saltare contratti a costo fisso a causa dell’aumento del costo materie prime. Con Sorgenia avevo un contratto stipulato a costo fisso per 24 mesi e non hanno fatto una piega. Hanno mantenuto fede al contratto, rassicurando inoltre i clienti che non ci sarebbero state sorprese (anche via chiamata telefonica).&#10;&#10;Considerati i soldi che mi hanno fatto risparmiare in quel periodo storico, sono rimasto fedele a loro nel tempo e non ho mai avuto problemi o sorprese strane (considera che hanno anche un programma di sconto fedeltà progressivo negli anni sulle spese di commercializzazione)</p><b>ov3rburn</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1t5h9n6/comment/okl3zao/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+            </article>
+          </div><b>ov3rburn</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1t5h9n6/comment/okl3zao/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>Toni</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Sono passato a Sorgenia 4 anni fa, mi ci trovo benissimo rispetto al precedente gestore.</p><b>Toni</b></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Gilfrid_b</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Idem, mi accodo. Nessuna sorpresa finora.</p><b>Gilfrid_b</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1t5h9n6/comment/okj9q81/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>alea97</span></div>
+        <div class="pn-cbody"><p class="pn-quote">Io ho sorgenia finora tutto ok</p><b>alea97</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1t5h9n6/comment/okfwvyk/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a></div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE SORGENIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-sorgenia"} -->
+<h2 class="wp-block-heading" id="offerte-sorgenia">Le offerte disponibili di Sorgenia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Tra le offerte disponibili compaiono due formule diverse. <strong>Sorgenia Next Energy 24</strong> blocca il prezzo per 24 mesi. <strong>Sorgenia Next Energy Sunlight</strong> segue l’andamento del mercato e applica uno sconto sulla componente energia nel primo anno.</p>
+    <p class="pn-desc">Prima di attivare, controlla la scheda aggiornata perché prezzi e disponibilità possono cambiare. Vale la pena verificare anche quota fissa, durata delle condizioni e copertura luce e gas nella propria area.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Sorgenia Next Energy 24 e Next Energy Sunlight</h3>
+
+  <!-- SORGENIA NEXT ENERGY 24 - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,0 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">Sorgenia</div>
+      <div style="font-size: 20px; font-weight: bold;">Next Energy 24</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> 0,113 €/kWh
+      <p style="margin-top: 4px;"><b>CCV:</b> 8,10 €/mese (97,20 €/anno)</p>
+      <b>Prezzo fisso luce e gas per uso domestico</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo luce <strong>0,113 €/kWh</strong> bloccato per 24 mesi.</li>
+          <li style="margin-bottom: 5px;">Gas a <strong>0,410 €/Smc</strong> bloccato per 24 mesi.</li>
+          <li style="margin-bottom: 0;">Soluzione adatta a chi cerca stabilità della materia prima.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">34 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: 0,113 €/kWh - mono</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- SORGENIA NEXT ENERGY 24 - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Sorgenia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Next Energy 24</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">34 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">0,113 €/kWh</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,113 €/kWh · <b>CCV:</b> 8,10 €/mese (97,20 €/anno)
+      <div style="margin-top: 4px;"><b>Prezzo fisso · uso domestico</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Luce <strong>0,113 €/kWh</strong>.</li>
+          <li style="margin-bottom: 5px;">Gas <strong>0,410 €/Smc</strong>.</li>
+          <li style="margin-bottom: 0;">Prezzo bloccato 24 mesi.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+
+  <!-- SORGENIA NEXT ENERGY SUNLIGHT - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,0 / 5</b></div>
+      <div style="font-size: 13px; color: #555;">Sorgenia</div>
+      <div style="font-size: 20px; font-weight: bold;">Next Energy Sunlight</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN + 0,006 €/kWh
+      <p style="margin-top: 4px;"><b>CCV:</b> 6,70 €/mese (80,40 €/anno)</p>
+      <b>Prezzo indicizzato per uso domestico</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo luce indicizzato al <strong>PUN</strong> con spread fisso.</li>
+          <li style="margin-bottom: 5px;">Spread luce pari a <strong>0,006 €/kWh</strong>.</li>
+          <li style="margin-bottom: 0;">Energia elettrica <strong>100% rinnovabile</strong> certificata GO.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">34 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: PUN + 0,006 €/kWh</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/next-energy-sunlight/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- SORGENIA NEXT ENERGY SUNLIGHT - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Sorgenia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b></div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Sorgenia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Next Energy Sunlight</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">34 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">PUN + 0,006</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,006 €/kWh · <b>CCV:</b> 6,70 €/mese (80,40 €/anno)
+      <div style="margin-top: 4px;"><b>Prezzo indicizzato · uso domestico</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Prezzo legato al <strong>PUN</strong>.</li>
+          <li style="margin-bottom: 5px;">Spread <strong>0,006 €/kWh</strong>.</li>
+          <li style="margin-bottom: 0;">Energia 100% rinnovabile.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/next-energy-sunlight/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+  <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stima mensile calcolata su 2.700 kWh/anno (225 kWh/mese), considerando componente energia e CCV. Per Next Energy Sunlight la stima usa un PUN indicativo di 0,116 €/kWh; il costo finale in bolletta varia in base a consumi, PUN mensile, oneri, trasporto, imposte e IVA.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

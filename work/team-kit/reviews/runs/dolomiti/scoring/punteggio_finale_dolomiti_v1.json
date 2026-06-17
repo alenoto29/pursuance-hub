@@ -1,0 +1,92 @@
+{
+  "provider": "Dolomiti Energia",
+  "generated_at": "2026-05-18",
+  "source_raw_csv": "data/raw/commenti social fornitori - DOLOMITI.csv",
+  "raw_rows": 23,
+  "included_comments": 23,
+  "excluded_comments": 0,
+  "excluded_reasons": {},
+  "recency_rule": "data_commento assente nel CSV: r_i=0.80 per tutti i commenti inclusi",
+  "formula": "B=2.5, m=10, w_i=0.35+0.45*q_i+0.20*r_i",
+  "overall": 7.6847,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 11,
+      "sum_w_i": 9.3225,
+      "mu_k": 0.3364,
+      "Bonus_k_raw": 3.3411,
+      "lambda_k": 0.5238,
+      "Bonus_k": 2.9406,
+      "Score_k": 7.9406,
+      "positivi": 9,
+      "neutri": 0,
+      "negativi": 2
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 5,
+      "sum_w_i": 4.2375,
+      "mu_k": 0.2119,
+      "Bonus_k_raw": 3.0299,
+      "lambda_k": 0.3333,
+      "Bonus_k": 2.6766,
+      "Score_k": 7.6766,
+      "positivi": 3,
+      "neutri": 0,
+      "negativi": 2
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 1,
+      "sum_w_i": 0.8475,
+      "mu_k": 0.8,
+      "Bonus_k_raw": 4.5,
+      "lambda_k": 0.0909,
+      "Bonus_k": 2.6818,
+      "Score_k": 7.6818,
+      "positivi": 1,
+      "neutri": 0,
+      "negativi": 0
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 1,
+      "sum_w_i": 0.8475,
+      "mu_k": -0.85,
+      "Bonus_k_raw": 0.375,
+      "lambda_k": 0.0909,
+      "Bonus_k": 2.3068,
+      "Score_k": 7.3068,
+      "positivi": 0,
+      "neutri": 0,
+      "negativi": 1
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 5,
+      "sum_w_i": 4.2375,
+      "mu_k": 0.0153,
+      "Bonus_k_raw": 2.5383,
+      "lambda_k": 0.3333,
+      "Bonus_k": 2.5128,
+      "Score_k": 7.5128,
+      "positivi": 3,
+      "neutri": 0,
+      "negativi": 2
+    }
+  ],
+  "label_distribution": {
+    "negativo": 7,
+    "positivo": 16
+  },
+  "target_scope_distribution": {
+    "diretto": 22,
+    "misto": 1
+  }
+}

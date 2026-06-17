@@ -1,0 +1,97 @@
+{
+  "fornitore": "Hera",
+  "provider_key": "hera",
+  "version": "v3",
+  "input": "data/raw/commenti social fornitori - HERA.csv",
+  "raw_rows": 44,
+  "included_comments": 44,
+  "excluded_comments": 0,
+  "recency_rule": "data mancante=0.80; 1-6 mesi=1.00; 7-9 mesi=0.90; 1 anno=0.80",
+  "overall": 7.2053,
+  "primary_cluster_counts": {
+    "Tariffe e risparmio": 19,
+    "Assistenza e cambio tariffa": 2,
+    "App, bolletta e digitale": 6,
+    "Attivazione e cambio fornitore": 3,
+    "Reputazione e trasparenza": 14
+  },
+  "secondary_cluster_counts": {
+    "Tariffe e risparmio": 5,
+    "Assistenza e cambio tariffa": 10,
+    "App, bolletta e digitale": 3,
+    "Attivazione e cambio fornitore": 8,
+    "Reputazione e trasparenza": 7
+  },
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha": 0.3,
+      "n_k": 19,
+      "sum_w": 16.745,
+      "mu_k": -0.4296,
+      "bonus_raw": 1.426,
+      "lambda_k": 0.6552,
+      "bonus_k": 1.7963,
+      "Score_k": 6.7963,
+      "positivi": 3,
+      "neutri": 1,
+      "negativi": 15
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha": 0.3,
+      "n_k": 2,
+      "sum_w": 1.8475,
+      "mu_k": 0.55,
+      "bonus_raw": 3.875,
+      "lambda_k": 0.1667,
+      "bonus_k": 2.7292,
+      "Score_k": 7.7292,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 0
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha": 0.15,
+      "n_k": 6,
+      "sum_w": 5.5425,
+      "mu_k": -0.2016,
+      "bonus_raw": 1.9959,
+      "lambda_k": 0.375,
+      "bonus_k": 2.311,
+      "Score_k": 7.311,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 4
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha": 0.15,
+      "n_k": 3,
+      "sum_w": 2.88,
+      "mu_k": -0.55,
+      "bonus_raw": 1.125,
+      "lambda_k": 0.2308,
+      "bonus_k": 2.1827,
+      "Score_k": 7.1827,
+      "positivi": 0,
+      "neutri": 1,
+      "negativi": 2
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha": 0.1,
+      "n_k": 14,
+      "sum_w": 11.615,
+      "mu_k": -0.5237,
+      "bonus_raw": 1.1908,
+      "lambda_k": 0.5833,
+      "bonus_k": 1.7363,
+      "Score_k": 6.7363,
+      "positivi": 2,
+      "neutri": 1,
+      "negativi": 11
+    }
+  ]
+}

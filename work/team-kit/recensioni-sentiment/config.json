@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "created": "2026-04-19",
+    "phase": 2,
+    "phase_started": "2026-04-28",
+    "min_comments_per_supplier": 20,
+    "cutoff_date": "2024-04-28",
+    "lang": "it",
+    "lang_confidence_threshold": 0.9,
+    "min_comment_chars": 20,
+    "max_comment_chars": 2000,
+    "scope": "5 social platforms only (Reddit, YouTube, X, Facebook, Instagram). No Trustpilot / Google Reviews / forum.",
+    "gold_standard_xlsx": "MAIN SCRAPING RECENSIONI.xlsx",
+    "phase1_done": ["enel", "plenitude", "iren"],
+    "phase2_targets": ["sorgenia", "edison", "acea", "a2a", "hera", "estra", "illumia", "dolomiti", "octopus"]
+  },
+  "suppliers": {
+    "enel": {
+      "display_name": "Enel Energia",
+      "keywords_positive": [
+        "Enel Energia",
+        "bolletta Enel",
+        "offerta Enel luce",
+        "offerta Enel gas",
+        "recensione Enel",
+        "opinioni Enel",
+        "Enel mercato libero",
+        "Enel contratto luce",
+        "cambiare fornitore Enel",
+        "Enel assistenza clienti"
+      ],
+      "keywords_negative": [
+        "Enel X",
+        "Enel Green Power",
+        "Servizio Elettrico Nazionale",
+        "SEN"
+      ],
+      "facebook_page_url": "https://www.facebook.com/EnelEnergia"
+    },
+    "plenitude": {
+      "display_name": "Eni Plenitude",
+      "keywords_positive": [
+        "Plenitude",
+        "Eni Plenitude",
+        "Eni gas e luce",
+        "bolletta Plenitude",
+        "offerta Plenitude",
+        "recensione Plenitude",
+        "opinioni Plenitude",
+        "Plenitude luce",
+        "Plenitude gas",
+        "Plenitude assistenza"
+      ],
+      "keywords_negative": [
+        "Plenitude stations",
+        "Plenitude mobility"
+      ],
+      "facebook_page_url": "https://www.facebook.com/eniplenitude"
+    },
+    "iren": {
+      "display_name": "Iren Mercato",
+      "keywords_positive": [
+        "Iren Mercato",
+        "Iren luce",
+        "Iren gas",
+        "bolletta Iren",
+        "offerta Iren",
+        "recensione Iren",
+        "opinioni Iren",
+        "Iren contratto",
+        "Iren assistenza",
+        "Iren Luce Gas e Servizi"
+      ],
+      "keywords_negative": [
+        "Iren Ambiente",
+        "Iren acqua",
+        "Iren teleriscaldamento"
+      ],
+      "facebook_page_url": "https://www.facebook.com/irenmercato"
+    },
+    "sorgenia": {
+      "display_name": "Sorgenia",
+      "keywords_positive": [
+        "Sorgenia",
+        "Sorgenia luce",
+        "Sorgenia gas",
+        "bolletta Sorgenia",
+        "offerta Sorgenia",
+        "recensione Sorgenia",
+        "opinioni Sorgenia",
+        "Sorgenia contratto",
+        "Sorgenia assistenza",
+        "Next Energy Sorgenia"
+      ],
+      "keywords_negative": [],
+      "facebook_page_url": "https://www.facebook.com/Sorgenia"
+    },
+    "edison": {
+      "display_name": "Edison Energia",
+      "keywords_positive": [
+        "Edison Energia",
+        "Edison luce",
+        "Edison gas",
+        "bolletta Edison",
+        "offerta Edison",
+        "recensione Edison",
+        "opinioni Edison",
+        "Edison contratto",
+        "Edison assistenza",
+        "Edison World"
+      ],
+      "keywords_negative": [
+        "Thomas Edison",
+        "Edison Park"
+      ],
+      "facebook_page_url": "https://www.facebook.com/EdisonEnergiaItalia"
+    },
+    "acea": {
+      "display_name": "Acea Energia",
+      "keywords_positive": [
+        "Acea Energia",
+        "Acea luce",
+        "Acea gas",
+        "bolletta Acea",
+        "offerta Acea",
+        "recensione Acea",
+        "opinioni Acea",
+        "Acea contratto",
+        "Acea assistenza",
+        "Acea Energia bolletta"
+      ],
+      "keywords_negative": [
+        "Acea Ato",
+        "Acea acqua",
+        "Acea Ambiente"
+      ],
+      "facebook_page_url": "https://www.facebook.com/AceaEnergia"
+    },
+    "a2a": {
+      "display_name": "A2A Energia",
+      "keywords_positive": [
+        "A2A Energia",
+        "A2A luce",
+        "A2A gas",
+        "bolletta A2A",
+        "offerta A2A",
+        "recensione A2A",
+        "opinioni A2A",
+        "A2A contratto",
+        "A2A assistenza",
+        "A2A Click"
+      ],
+      "keywords_negative": [
+        "A2A Ambiente",
+        "A2A Calore",
+        "A2A Smart City",
+        "A2A azioni"
+      ],
+      "facebook_page_url": "https://www.facebook.com/A2A.Energia"
+    },
+    "hera": {
+      "display_name": "Hera Comm",
+      "keywords_positive": [
+        "Hera Comm",
+        "Hera luce",
+        "Hera gas",
+        "bolletta Hera",
+        "offerta Hera",
+        "recensione Hera",
+        "opinioni Hera",
+        "Hera contratto",
+        "Hera assistenza",
+        "Hera Energia"
+      ],
+      "keywords_negative": [
+        "Hera Ambiente",
+        "Hera rifiuti",
+        "Hera acqua",
+        "AcegasApsAmga"
+      ],
+      "facebook_page_url": "https://www.facebook.com/HeraComm"
+    },
+    "estra": {
+      "display_name": "Estra Energie",
+      "keywords_positive": [
+        "Estra Energie",
+        "Estra luce",
+        "Estra gas",
+        "bolletta Estra",
+        "offerta Estra",
+        "recensione Estra",
+        "opinioni Estra",
+        "Estra contratto",
+        "Estra assistenza",
+        "Estra Clima"
+      ],
+      "keywords_negative": [
+        "Estra Reti",
+        "Estranet"
+      ],
+      "facebook_page_url": "https://www.facebook.com/EstraEnergie"
+    },
+    "illumia": {
+      "display_name": "Illumia",
+      "keywords_positive": [
+        "Illumia",
+        "Illumia luce",
+        "Illumia gas",
+        "bolletta Illumia",
+        "offerta Illumia",
+        "recensione Illumia",
+        "opinioni Illumia",
+        "Illumia contratto",
+        "Illumia assistenza",
+        "Illumia Energia"
+      ],
+      "keywords_negative": [],
+      "facebook_page_url": "https://www.facebook.com/Illumia"
+    },
+    "dolomiti": {
+      "display_name": "Dolomiti Energia",
+      "keywords_positive": [
+        "Dolomiti Energia",
+        "Dolomiti luce",
+        "Dolomiti gas",
+        "bolletta Dolomiti Energia",
+        "offerta Dolomiti Energia",
+        "recensione Dolomiti Energia",
+        "opinioni Dolomiti Energia",
+        "Dolomiti Energia contratto",
+        "Dolomiti Energia assistenza",
+        "DolomitiEnergia"
+      ],
+      "keywords_negative": [
+        "Dolomiti Superski",
+        "Dolomiti UNESCO",
+        "rifugio Dolomiti"
+      ],
+      "facebook_page_url": "https://www.facebook.com/dolomitienergia"
+    },
+    "octopus": {
+      "display_name": "Octopus Energy Italia",
+      "keywords_positive": [
+        "Octopus Energy",
+        "Octopus Italia",
+        "Octopus luce",
+        "Octopus gas",
+        "bolletta Octopus",
+        "offerta Octopus Energy",
+        "recensione Octopus Energy",
+        "opinioni Octopus Energy",
+        "Octopus contratto",
+        "Octopus assistenza"
+      ],
+      "keywords_negative": [
+        "Octopus pesce",
+        "Octopus deploy",
+        "Paul the Octopus"
+      ],
+      "facebook_page_url": "https://www.facebook.com/octopusenergyitalia"
+    }
+  },
+  "platforms": {
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        "r/italy",
+        "r/finanzapersonale",
+        "r/bollette",
+        "r/ItaliaCareerAdvice",
+        "r/italyinformatica"
+      ],
+      "max_posts_per_keyword": 10,
+      "max_comments_per_post": 15,
+      "time_filter": "year",
+      "sort": "relevance",
+      "min_score": 3,
+      "min_body_chars": 50
+    },
+    "youtube": {
+      "enabled": true,
+      "max_videos_per_keyword": 15,
+      "max_comments_per_video": 100,
+      "lang": "it"
+    },
+    "x": {
+      "enabled": true,
+      "max_results_per_keyword": 100,
+      "lang": "it"
+    },
+    "facebook": {
+      "enabled": true,
+      "max_posts_per_keyword": 20,
+      "max_comments_per_post": 50,
+      "_note": "Richiede Apify actor residential proxy, lento"
+    },
+    "instagram": {
+      "enabled": true,
+      "max_posts_per_keyword": 20,
+      "max_comments_per_post": 50,
+      "_note": "Richiede Apify actor residential proxy, lento"
+    }
+  },
+  "spam_patterns": {
+    "link_patterns": [
+      "bit\\.ly",
+      "t\\.me",
+      "onlyfans",
+      "whatsapp\\.com/channel"
+    ],
+    "min_unique_words_ratio": 0.4
+  },
+  "profanity_list_path": "references/profanity_it.txt"
+}

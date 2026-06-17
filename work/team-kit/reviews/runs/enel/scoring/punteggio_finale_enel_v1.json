@@ -1,0 +1,98 @@
+{
+  "provider": "Enel",
+  "generated_at": "2026-05-21",
+  "source_raw_csv": "data/raw/commenti social fornitori - ENEL.csv",
+  "source_annotation_xlsx": "runs/enel/sentiment/enel_sentiment_scores_v1_readable.xlsx",
+  "raw_rows": 156,
+  "included_comments": 79,
+  "excluded_comments": 77,
+  "excluded_reasons": {
+    "riferimento a wattene.it/Wattene escluso da guida sentiment": 3,
+    "off-topic o non selezionato: non contiene giudizio utilizzabile verso Enel come fornitore": 74
+  },
+  "recency_rule": "data_commento assente nel CSV: r_i=0.80 per tutti i commenti inclusi",
+  "formula": "B=2.5, m=10, w_i=0.35+0.45*q_i+0.20*r_i",
+  "overall": 7.1553,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 16,
+      "sum_w_i": 13.4475,
+      "mu_k": -0.2287,
+      "Bonus_k_raw": 1.9283,
+      "lambda_k": 0.6154,
+      "Bonus_k": 2.1482,
+      "Score_k": 7.1482,
+      "positivi": 3,
+      "neutri": 3,
+      "negativi": 10
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 7,
+      "sum_w_i": 6.1575,
+      "mu_k": -0.4482,
+      "Bonus_k_raw": 1.3796,
+      "lambda_k": 0.4118,
+      "Bonus_k": 2.0386,
+      "Score_k": 7.0386,
+      "positivi": 0,
+      "neutri": 2,
+      "negativi": 5
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 11,
+      "sum_w_i": 8.76,
+      "mu_k": 0.094,
+      "Bonus_k_raw": 2.7351,
+      "lambda_k": 0.5238,
+      "Bonus_k": 2.6232,
+      "Score_k": 7.6232,
+      "positivi": 4,
+      "neutri": 3,
+      "negativi": 4
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 29,
+      "sum_w_i": 25.0275,
+      "mu_k": -0.1474,
+      "Bonus_k_raw": 2.1315,
+      "lambda_k": 0.7436,
+      "Bonus_k": 2.226,
+      "Score_k": 7.226,
+      "positivi": 0,
+      "neutri": 15,
+      "negativi": 14
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 16,
+      "sum_w_i": 12.66,
+      "mu_k": -0.5076,
+      "Bonus_k_raw": 1.231,
+      "lambda_k": 0.6154,
+      "Bonus_k": 1.7191,
+      "Score_k": 6.7191,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 14
+    }
+  ],
+  "label_distribution": {
+    "negativo": 47,
+    "positivo": 9,
+    "neutro": 23
+  },
+  "target_scope_distribution": {
+    "diretto": 49,
+    "indiretto": 6,
+    "misto": 24
+  }
+}

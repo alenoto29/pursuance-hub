@@ -1,0 +1,122 @@
+{
+  "provider": "Plenitude",
+  "generated_at": "2026-05-21",
+  "source_raw_csv": "data/raw/commenti social fornitori - PLENITUDE.csv",
+  "source_legacy_cluster_md": ".claude/worktrees/interesting-chatterjee-7e7687/plenitude_commenti_cluster.md",
+  "raw_rows": 235,
+  "included_comments": 216,
+  "excluded_comments": 19,
+  "excluded_reasons": {
+    "commento escluso per riferimento a wattene": 3,
+    "critica il video e non Plenitude": 1,
+    "consiglio generico sulla lettura bollette senza giudizio su Plenitude": 1,
+    "esperienza generica su SDD senza giudizio su Plenitude": 1,
+    "commento generale sull'auto elettrica, non sul fornitore": 1,
+    "parla di errore su app Electroverse, non di Plenitude": 1,
+    "promuove offerta Electra e non valuta Plenitude": 1,
+    "racconto su roaming CoopVoce, non su Plenitude": 1,
+    "commento su iPhone e Wi-Fi, non sul servizio Plenitude": 1,
+    "descrive PosteMobile/fibra in generale, non Plenitude": 1,
+    "messaggio al creator senza giudizio sul fornitore": 1,
+    "insulto al video/creator senza giudizio su Plenitude": 1,
+    "domanda su Iliad fibra, non Plenitude": 1,
+    "risposta generale su truffe/call center, non esperienza con Plenitude": 1,
+    "consiglio generico su numero separato, non giudizio su Plenitude": 1,
+    "discussione sul data breach/call center senza giudizio diretto su Plenitude": 1,
+    "ipotesi su agenzie e CRM, non giudizio diretto su Plenitude": 1
+  },
+  "cluster_source_distribution": {
+    "legacy_validated": 232,
+    "rule_inferred": 2,
+    "manual_override": 1
+  },
+  "legacy_mismatch_excel_rows": [
+    25,
+    51
+  ],
+  "recency_rule": "data_commento assente nel CSV: r_i=0.80 per tutti i commenti inclusi",
+  "formula": "B=2.5, m=10, w_i=0.35+0.45*q_i+0.20*r_i",
+  "overall": 6.541,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 64,
+      "sum_w_i": 50.7525,
+      "mu_k": -0.3165,
+      "Bonus_k_raw": 1.7088,
+      "lambda_k": 0.8649,
+      "Bonus_k": 1.8157,
+      "Score_k": 6.8157,
+      "positivi": 3,
+      "neutri": 26,
+      "negativi": 35
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 47,
+      "sum_w_i": 38.7075,
+      "mu_k": -0.6812,
+      "Bonus_k_raw": 0.7969,
+      "lambda_k": 0.8246,
+      "Bonus_k": 1.0957,
+      "Score_k": 6.0957,
+      "positivi": 0,
+      "neutri": 6,
+      "negativi": 41
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 56,
+      "sum_w_i": 43.635,
+      "mu_k": -0.271,
+      "Bonus_k_raw": 1.8226,
+      "lambda_k": 0.8485,
+      "Bonus_k": 1.9252,
+      "Score_k": 6.9252,
+      "positivi": 4,
+      "neutri": 25,
+      "negativi": 27
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 27,
+      "sum_w_i": 21.645,
+      "mu_k": -0.6496,
+      "Bonus_k_raw": 0.876,
+      "lambda_k": 0.7297,
+      "Bonus_k": 1.3149,
+      "Score_k": 6.3149,
+      "positivi": 0,
+      "neutri": 5,
+      "negativi": 22
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 22,
+      "sum_w_i": 15.945,
+      "mu_k": -0.3984,
+      "Bonus_k_raw": 1.5041,
+      "lambda_k": 0.6875,
+      "Bonus_k": 1.8153,
+      "Score_k": 6.8153,
+      "positivi": 2,
+      "neutri": 7,
+      "negativi": 13
+    }
+  ],
+  "label_distribution": {
+    "negativo": 138,
+    "neutro": 69,
+    "positivo": 9
+  },
+  "target_scope_distribution": {
+    "diretto": 201,
+    "misto": 13,
+    "indiretto": 2
+  }
+}

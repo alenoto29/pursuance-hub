@@ -1,0 +1,1457 @@
+<!-- ============================================================
+     DOLOMITI BODY — Cluster sections (5 categorie x { H2 + card })
+     Multi-block: ogni categoria = [wp:heading H2] + [wp:html card body]
+     CSS scoped sotto .pn-body — definito una sola volta nel primo blocco
+     ============================================================ -->
+
+<!-- wp:html -->
+<style>
+  .pn-body,
+  .pn-body *,
+  .pn-body *::before,
+  .pn-body *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body {
+    --pn-pri: #5a52ff;
+    --pn-pri-2: #3e38b2;
+    --pn-teal: #02c5ae;
+    --pn-ink: #212431;
+    --pn-text: #383c4c;
+    --pn-muted: #63697f;
+    --pn-line: #e7e5e4;
+    --pn-pos: #00bc7d;
+    --pn-neu: #fd9a00;
+    --pn-neg: #ff2056;
+    --pn-rd: #ff4500;
+    --pn-yt: #ff0033;
+    --pn-x: #111;
+    --pn-fb: #1877f2;
+    color: var(--pn-text);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 0 14px;
+  }
+
+  .pn-body.pn-modal-portal {
+    max-width: none;
+    margin: 0;
+    padding: 0
+  }
+
+  .pn-body .pn-cluster {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 208px;
+    gap: 10px 24px;
+    align-items: start
+  }
+
+  .pn-body .pn-desc {
+    grid-column: 1;
+    line-height: 1.52
+  }
+
+  .pn-body .pn-desc-mobile {
+    display: none
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-meta {
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--pn-muted)
+  }
+
+  .pn-body .pn-offers-title {
+    margin-top: 14px;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-offers-list {
+    display: block;
+    margin-top: 8px
+  }
+
+  .pn-body .pn-offers-list ppn-deal {
+    display: block;
+    margin-bottom: 8px;
+    min-height: 168px;
+    padding-block: 12px;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(price),
+  .pn-body .pn-offers-list ppn-deal::part(deal-price),
+  .pn-body .pn-offers-list ppn-deal::part(pricing) {
+    white-space: pre-line;
+    line-height: 1.25
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(deal-subtitle),
+  .pn-body .pn-offers-list ppn-deal::part(description) {
+    color: var(--pn-ink);
+    line-height: 1.25;
+    font-weight: 900
+  }
+
+  .pn-body .pn-offers-list ppn-deal::part(actions),
+  .pn-body .pn-offers-list ppn-deal::part(cta),
+  .pn-body .pn-offers-list ppn-deal::part(buttons) {
+    margin-top: 14px;
+    padding-bottom: 6px
+  }
+
+
+  .pn-body .mobile-card {
+    display: none
+  }
+
+  @media (max-width:640px) {
+    .pn-body .desktop-card {
+      display: none !important
+    }
+
+    .pn-body .mobile-card {
+      display: flex !important
+    }
+  }
+
+  .pn-body .pn-h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    color: var(--pn-ink);
+    font-weight: 900
+  }
+
+  .pn-body .pn-h3-out {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 2px
+  }
+
+  .pn-body .pn-analysis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  .pn-body .pn-analysis-wrap {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none
+  }
+
+  .pn-body .pn-points {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent
+  }
+
+  .pn-body .pn-points p {
+    line-height: 1.45;
+    margin-bottom: 10px
+  }
+
+  .pn-body .pn-fd-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    align-self: stretch
+  }
+
+  .pn-body .pn-fd {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+  }
+
+  .pn-body .pn-fd th {
+    padding: 12px 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: #6054fc;
+    border-bottom: 1px solid #eee
+  }
+
+  .pn-body .pn-fd th+th {
+    border-left: 1px solid rgba(255, 255, 255, .28)
+  }
+
+  .pn-body .pn-fd td {
+    padding: 11px 10px;
+    line-height: 1.42;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid #eee
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block;
+    text-align: center
+  }
+
+  .pn-body .pn-fd tbody tr:first-child td {
+    border-top: 0
+  }
+
+  .pn-body .pn-fd td+td {
+    border-left: 1px solid #eee
+  }
+
+  .pn-body .pn-fd .is-plus {
+    background: #f2faf2
+  }
+
+  .pn-body .pn-fd .is-minus {
+    background: #fff5f5
+  }
+
+  .pn-body .pn-lists {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+  }
+
+  .pn-body .pn-list {
+    border: 1px solid var(--pn-line);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafaff
+  }
+
+  .pn-body .pn-list h4 {
+    color: var(--pn-ink);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px
+  }
+
+  .pn-body .pn-list ul {
+    display: grid;
+    gap: 4px
+  }
+
+  .pn-body .pn-list li {
+    list-style: none;
+    line-height: 1.35;
+    padding-left: 10px;
+    position: relative
+  }
+
+  .pn-body .pn-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    position: absolute;
+    left: 0;
+    top: .42em
+  }
+
+  .pn-body .pn-list.plus li::before {
+    background: var(--pn-pos)
+  }
+
+  .pn-body .pn-list.minus li::before {
+    background: var(--pn-neg)
+  }
+
+  .pn-body .pn-cluster-score {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 192px;
+    margin-right: 16px;
+    height: 150px;
+    border: 1px solid var(--pn-line);
+    border-radius: 8px;
+    padding: 8px 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateX(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px
+  }
+
+  .pn-body .pn-cluster-score:hover {
+    border-color: #c9c2b3;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .08)
+  }
+
+  .pn-body .pn-cluster-score:focus-visible {
+    outline: 3px solid rgba(90, 82, 255, .22);
+    outline-offset: 3px
+  }
+
+  .pn-body .pn-score-label {
+    color: var(--pn-muted);
+    font-size: .66rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  .pn-body .pn-score-ring {
+    --score: 0;
+    --ring-color: var(--pn-pos);
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+    display: grid;
+    place-items: center;
+    position: relative
+  }
+
+  .pn-body .pn-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(33, 36, 49, .06)
+  }
+
+  .pn-body .pn-score-ring strong {
+    position: relative;
+    z-index: 1;
+    color: var(--pn-ink);
+    font-size: 1.14rem;
+    line-height: 1;
+    font-weight: 900
+  }
+
+  .pn-body .pn-score-ring small {
+    color: var(--pn-muted);
+    font-size: .68em
+  }
+
+  .pn-body .pn-score-ring.fill-green {
+    --ring-color: var(--pn-pos)
+  }
+
+  .pn-body .pn-score-ring.fill-orange {
+    --ring-color: var(--pn-neu)
+  }
+
+  .pn-body .pn-score-ring.fill-red {
+    --ring-color: var(--pn-neg)
+  }
+
+  .pn-body .pn-comments-wrap {
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05)
+  }
+
+  .pn-body .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-right: 6px
+  }
+
+  .pn-body .pn-comments::-webkit-scrollbar {
+    display: none
+  }
+
+  .pn-body .pn-comment {
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--pn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    scroll-snap-align: start
+  }
+
+  .pn-body .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comments:has(.pn-modal-toggle:checked),
+  .pn-body .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase
+  }
+
+  .pn-body .pn-source span {
+    min-width: 0
+  }
+
+  .pn-body .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right
+  }
+
+  .pn-body .pn-source.reddit {
+    background: var(--pn-rd)
+  }
+
+  .pn-body .pn-source.youtube {
+    background: var(--pn-yt)
+  }
+
+  .pn-body .pn-source.x {
+    background: var(--pn-x)
+  }
+
+  .pn-body .pn-source.facebook {
+    background: var(--pn-fb)
+  }
+
+  .pn-body .pn-cbody {
+    padding: 9px
+  }
+
+  .pn-body .pn-cbody p {
+    font-size: .79rem;
+    line-height: 1.42
+  }
+
+  .pn-body .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    font-size: .69rem;
+    color: var(--pn-pri-2)
+  }
+
+  .pn-body .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .68rem;
+    font-weight: 900;
+    color: var(--pn-pri-2);
+    text-decoration: none
+  }
+
+  .pn-body .pn-link:hover {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--pn-pri-2);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  .pn-body .pn-more:hover,
+  .pn-body .pn-more:focus-visible {
+    text-decoration: underline
+  }
+
+  .pn-body .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none
+  }
+
+  .pn-body .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate
+  }
+
+  .pn-body .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .pn-body .pn-comment-modal.pn-js-open {
+    display: flex
+  }
+
+  .pn-body .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer
+  }
+
+  .pn-body .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30)
+  }
+
+  .pn-body .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding-right: 58px
+  }
+
+  .pn-body .pn-comment-expanded .pn-cbody {
+    padding: 16px
+  }
+
+  .pn-body .pn-comment-expanded .pn-quote-full {
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line
+  }
+
+  .pn-body .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer
+  }
+
+  body.pn-review-modal-lock {
+    overflow: hidden
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-desc-desktop {
+      display: none
+    }
+
+    .pn-body .pn-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pn-body .pn-desc-mobile {
+      display: block
+    }
+
+    .pn-body .pn-cluster-score {
+      order: -1;
+      width: 100%;
+      height: auto;
+      transform: none;
+      aspect-ratio: auto;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px 14px
+    }
+
+    .pn-body .pn-score-label {
+      text-align: left;
+      padding-right: 82px;
+      line-height: 1.1
+    }
+
+    .pn-body .pn-score-ring {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ring-color) calc(var(--score) * 1%), #e8e7e4 0);
+      display: block;
+      flex: 0 0 auto;
+      margin-top: 4px;
+      overflow: visible
+    }
+
+    .pn-body .pn-score-ring::before {
+      display: none
+    }
+
+    .pn-body .pn-score-ring strong {
+      position: absolute;
+      right: 0;
+      top: -28px;
+      z-index: 1;
+      margin: 0;
+      width: max-content;
+      line-height: 1
+    }
+
+    .pn-body .pn-analysis {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-lists {
+      grid-template-columns: 1fr
+    }
+
+    .pn-body .pn-fd th,
+    .pn-body .pn-fd td {
+      padding: 6px
+    }
+
+    .pn-body .pn-comments {
+      display: flex;
+      overflow-x: auto
+    }
+
+    .pn-body .pn-comment-modal {
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    .pn-body .pn-comment {
+      flex: 0 0 66vw;
+      min-width: 66vw;
+      max-width: 66vw
+    }
+
+    .pn-body .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      min-width: 0;
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px))
+    }
+
+    .pn-body .pn-comment-expanded .pn-source {
+      min-height: 40px;
+      padding-right: 52px;
+      font-size: .61rem
+    }
+
+    .pn-body .pn-modal-close {
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem
+    }
+
+    .pn-body .pn-comment-expanded .pn-cbody {
+      padding: 14px
+    }
+
+    .pn-body .pn-comment-expanded .pn-quote-full {
+      font-size: .92rem;
+      line-height: 1.5
+    }
+
+    .pn-body .pn-source {
+      font-size: .6rem
+    }
+
+    .pn-body .pn-source span:last-child {
+      max-width: 58%
+    }
+  }
+  .pn-body {
+    max-width: min(980px, 100%);
+    overflow-x: hidden
+  }
+
+  .pn-body:has(.pn-modal-toggle:checked) {
+    overflow: visible
+  }
+
+  .pn-body .pn-comments-wrap {
+    overflow: hidden;
+    contain: paint
+  }
+
+  .pn-body .pn-analysis-wrap {
+    margin-top: 18px
+  }
+
+  .pn-body .pn-cluster>.pn-points {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0
+  }
+
+  .pn-body .pn-cluster>.pn-points p {
+    margin-bottom: 0
+  }
+
+  .pn-body .pn-offers-intro {
+    display: block
+  }
+
+  .pn-body .pn-offers-intro .pn-desc+.pn-desc {
+    margin-top: 10px
+  }
+
+  .pn-body .pn-fd td,
+  .pn-body .pn-fd td strong {
+    text-align: center
+  }
+
+  .pn-body .pn-fd td strong {
+    display: block
+  }
+
+  @media (max-width:820px) {
+    .pn-body .pn-analysis-wrap {
+      margin-top: 12px
+    }
+  }
+
+</style>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     CLUSTER — Tariffe e risparmio
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-tariffe-risparmio"} -->
+<h2 class="wp-block-heading" id="cluster-tariffe-risparmio">Tariffe e risparmio</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 8,1 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:81"><strong>8,1<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">La parte economica resta il segnale più forte, con <strong>22 commenti</strong> in cui tornano <strong>prezzi gas competitivi</strong>, bollette coerenti e risparmi quantificati anche da profili con consumi elevati.</p>
+    <div class="pn-points"><p>Il quadro è favorevole ma non automatico, perché prima del passaggio conviene controllare <strong>soglie di consumo</strong>, quota fissa, durata del prezzo bloccato e data di partenza dell'offerta.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Prezzi gas giudicati molto competitivi</strong></td><td class="is-minus"><strong>Limite di 4000 kWh annui da verificare prima del passaggio</strong></td></tr>
+            <tr><td class="is-plus"><strong>Risparmio annuo quantificato da clienti con consumi alti</strong></td><td class="is-minus"><strong>Data di partenza dell&#x27;offerta da controllare con attenzione</strong></td></tr>
+            <tr><td class="is-plus"><strong>Prime bollette coerenti con il prezzo atteso</strong></td><td class="is-minus"><strong>Convenienza meno netta per alcuni profili rispetto a Octopus</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Anonymous participant 239</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io ho un consumo di 1500 smc x anno e l&#x27;ho fatto. Rispetto al variabile dell&#x27;anno appena passato risparmio 600€</p><b>Anonymous participant 239</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/24612806315021130/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Giorgio Sancassan</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-01" aria-hidden="true">
+          <p class="pn-quote">attenzione che Dolomiti ha il limite di 4000 KwH/Anno nelle sue tariffe buone (quelle fisse per 24 o 36 mesi) se si superano non so a che tariffe poi... <label class="pn-more" for="pn-css-comment-01" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-01" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Giorgio Sancassan</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">attenzione che Dolomiti ha il limite di 4000 KwH/Anno nelle sue tariffe buone (quelle fisse per 24 o 36 mesi) se si superano non so a che tariffe poi fattureranno... Non sono passato con loro solo per questo</p><b>Giorgio Sancassan</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Giorgio Sancassan</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Ivan Mariutti</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-02" aria-hidden="true">
+          <p class="pn-quote">Bene ma non benissimo, avevo anch&#x27;io Dolomiti. Octopus è più conveniente anche perché offre la funzione Intelligent per la ricarica delle auto elettriche... <label class="pn-more" for="pn-css-comment-02" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-02" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-02" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Ivan Mariutti</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Bene ma non benissimo, avevo anch&#x27;io Dolomiti. Octopus è più conveniente anche perché offre la funzione Intelligent per la ricarica delle auto elettriche, inoltre è flessibile nel cambio contratto se esce un&#x27;offerta più conveniente😉 Più eventuali bonus amico di benvenuto cumulabili.&#10;Con la funzione Intelligent hai uno sconto solo sulla materia prima di circa 20-25% però carichi quando a loro è più conveniente. Di solito carico la notte a 5,5KWp e la mattina ho sempre trovato l&#x27;auto carica come desideravo✌🏻</p><b>Ivan Mariutti</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Ivan Mariutti</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Partecipante anonimo</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">arrivata la prima fattura di dolomiti con prezzo bloccato a 0.31 per 3 anni non male direi ora rimane solo da sperare che non facciano aumenti bilaterali….</p><b>Partecipante anonimo</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26337733429195068/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Popovici T Cristina</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Anch&#x27;io ho bloccato per 3 anni a 0,308 smc ... qualcosina si è alzato ma forse perché dipende da Arera ma cmq visto i tempi direi ottimo</p><b>Popovici T Cristina</b><a class="pn-link" href="https://www.facebook.com/groups/truffeelettriche/posts/26337733429195068/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Assistenza e cambio tariffa
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-assistenza-cambio-tariffa"} -->
+<h2 class="wp-block-heading" id="cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,7 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:77"><strong>7,7<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Sull'assistenza il quadro è meno lineare, perché nei <strong>23 commenti</strong> clienti storici raccontano <strong>operatori impeccabili</strong>, WhatsApp e chiamate efficaci, mentre altri faticano a ottenere chiarimenti su bollette o pratiche.</p>
+    <div class="pn-points"><p>Il servizio clienti sembra funzionare meglio nei contatti ordinari e nelle esperienze lunghe, ma quando servono <strong>spiegazioni puntuali</strong>, una rettifica o un processo da sbloccare, la rapidità della risposta diventa decisiva.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Operatori e servizio clienti valutati bene da clienti storici</strong></td><td class="is-minus"><strong>Chiarimenti tariffari non sempre risolti</strong></td></tr>
+            <tr><td class="is-plus"><strong>WhatsApp e chiamate utili nei casi gestiti correttamente</strong></td><td class="is-minus"><strong>Contatto con un operatore talvolta difficile</strong></td></tr>
+            <tr><td class="is-plus"><strong>Buon servizio citato insieme a trasparenza e affidabilità</strong></td><td class="is-minus"><strong>Spiegazioni su bolletta e prezzo effettivo da rafforzare</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>not_my_real_usernam3</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-03" aria-hidden="true">
+          <p class="pn-quote">Ho dolomiti energia sia per il gas che per l&#x27;energia elettrica da circa 8 anni. Le volte che ho avuto bisogno di parlare con operatori sono sempre stati impeccabili... <label class="pn-more" for="pn-css-comment-03" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-03" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-03" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>not_my_real_usernam3</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ho dolomiti energia sia per il gas che per l&#x27;energia elettrica da circa 8 anni.&#10;&#10;Le volte che ho avuto bisogno di parlare con operatori sono sempre stati impeccabili. Forse non i più economici sul mercato ma  almeno per l&#x27;energia elettrica, ho una tariffa che mi permette di non pagare un mese all&#x27;anno</p><b>not_my_real_usernam3</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1kanax6/dolomiti_energia_è_affidabile/mqcjetk/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>not_my_real_usernam3</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1kanax6/dolomiti_energia_è_affidabile/mqcjetk/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Mountain_Owl5837</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Le volte che ho avuto a che fare con il servizio clienti di dolomiti ne sono sempre uscito soddisfatto, whatsapp e chiamate.</p><b>Mountain_Owl5837</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rq86dk/comment/o9qkntf/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Aenaryon</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-04" aria-hidden="true">
+          <p class="pn-quote">Si l assistenza di Dolomiti energia e pari a 0, ho provato più volte a chiedere chiarimenti su una bolletta perché la tariffa che mi applicano è più alta... <label class="pn-more" for="pn-css-comment-04" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-04" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-04" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>Aenaryon</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Si l assistenza di Dolomiti energia e pari a 0, ho provato più volte a chiedere chiarimenti su una bolletta perché la tariffa che mi applicano è più alta di quella pubblicizzata (semplicemente loro non includono nel prezzo le perdite di rete come altri operatori ma le aggiungono alla tariffa pubblicizzata) sono stato con loro tre mesi da dopodomani passo ad altro</p><b>Aenaryon</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1pyyj88/assistenza_dolomiti_en/nwmuj98/" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>Aenaryon</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1pyyj88/assistenza_dolomiti_en/nwmuj98/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>utente eliminato</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-05" aria-hidden="true">
+          <p class="pn-quote">Sono Dolomiti energia DA SEMPRE essendo Trentino Unica cosa, che credo sia anche con gli altri, se vuoi parlare con un operatore buona fortuna La strada più facile... <label class="pn-more" for="pn-css-comment-05" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-05" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-05" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>utente eliminato</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Sono Dolomiti energia DA SEMPRE essendo Trentino Unica cosa, che credo sia anche con gli altri, se vuoi parlare con un operatore buona fortuna La strada più facile è andare di persona</p><b>utente eliminato</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1m9ogrm/comment/n5qqonl/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>utente eliminato</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1m9ogrm/comment/n5qqonl/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>InformalAttorney1913</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">È il mio fornitore da circa un anno, sito fatto bene, prezzi decenti, assistenza efficiente, io mi ci trovo bene.</p><b>InformalAttorney1913</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1kanax6/dolomiti_energia_è_affidabile/mpq9pam/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — App, bolletta e digitale
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-app-bolletta-digitale"} -->
+<h2 class="wp-block-heading" id="cluster-app-bolletta-digitale">App, bolletta e digitale</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,7 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:77"><strong>7,7<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Quando si guarda al digitale, i segnali sono meno numerosi di prezzi e assistenza, ma nei <strong>22 commenti</strong> disponibili l'<strong>area clienti semplice</strong>, il sito e le bollette coerenti aiutano a verificare contratto e costi.</p>
+    <div class="pn-points"><p>Il tema non è ampio, però incide sulla percezione di ordine operativo, perché <strong>documenti, sito e area clienti</strong> chiari rendono più semplice confrontare tariffa promessa e tariffa applicata.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Area clienti semplice ed efficiente</strong></td><td class="is-minus"><strong>Pochi segnali specifici su app e canali digitali</strong></td></tr>
+            <tr><td class="is-plus"><strong>Sito web valutato positivamente anche senza app</strong></td><td class="is-minus"><strong>Assenza dell&#x27;app indicata come limite</strong></td></tr>
+            <tr><td class="is-plus"><strong>Bolletta e prezzo letti con buona chiarezza nei casi favorevoli</strong></td><td class="is-minus"><strong>Prezzo effettivo non sempre chiarito dalla sola bolletta</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Opinius_Maximus</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Sto con loro da un anno. Mai avuto problemi, prezzi come concordati sul contratto, area clienti molto semplice ed efficiente. 10/10</p><b>Opinius_Maximus</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1m9ogrm/comment/n58ides/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Alessandro Maresca</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-06" aria-hidden="true">
+          <p class="pn-quote">Finalmente arrivata la prima bolletta di Dolomiti. Prezzo medio senza spese fisse di circa 0,19€, che diventano 0,21€ se volessimo considerare anche quelle... <label class="pn-more" for="pn-css-comment-06" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-06" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-06" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Alessandro Maresca</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Finalmente arrivata la prima bolletta di Dolomiti. Prezzo medio senza spese fisse di circa 0,19€, che diventano 0,21€ se volessimo considerare anche quelle. Che dire? Molto molto soddisfatto.</p><b>Alessandro Maresca</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Alessandro Maresca</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Daniele Proservi</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-07" aria-hidden="true">
+          <p class="pn-quote">Ottima. In realtà senza costi fissi paghi meno. Devi prendere il prezzo unitario e aggiungere l&#x27;iva. Quindi 0.165 circa. A differenza di Octopus, Dolomiti include... <label class="pn-more" for="pn-css-comment-07" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-07" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-07" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Daniele Proservi</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Ottima. In realtà senza costi fissi paghi meno. Devi prendere il prezzo unitario e aggiungere l&#x27;iva. Quindi 0.165 circa. A differenza di Octopus, Dolomiti include già le perdite nel prezzo (invece Octupus aggiunge il 10% di kWh in più in fattura per compensare)</p><b>Daniele Proservi</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Daniele Proservi</b><a class="pn-link" href="https://www.facebook.com/groups/quellicheviaggianoinelettrico/posts/1187657909706392/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>Agitated_Promise3836</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Azienda seria. Contratto e bollette come da delibere Arera. Non hanno l&#x27; app ma il sito web funziona bene. Trasparenti. Offerte verificabili sul portale offerte.</p><b>Agitated_Promise3836</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1m9ogrm/comment/n7z6o25/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+
+
+<!-- ============================================================
+     CLUSTER — Attivazione e cambio fornitore
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-attivazione-cambio-fornitore"} -->
+<h2 class="wp-block-heading" id="cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,1 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-orange" style="--score:71"><strong>7,1<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Nei circa <strong>20 commenti</strong> su attivazione, allaccio e cessazione il tono diventa più critico, con <strong>tempi lunghi</strong>, pratiche online difficili e casi in cui il cliente resta esposto a costi o ritardi.</p>
+    <div class="pn-points"><p>Il tema è più chiaro rispetto alla prima lettura, perché accanto all'allaccio da 10 kW rimasto fermo compaiono una <strong>cessazione gas non chiusa</strong> e una nota sui tempi di partenza dell'offerta dopo il giorno 5 del mese.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Informazioni utili sui tempi di partenza dell&#x27;offerta</strong></td><td class="is-minus"><strong>Processo bloccato per oltre 45 giorni</strong></td></tr>
+            <tr><td class="is-plus"><strong>Dettagli concreti su allaccio, cessazione e canali usati</strong></td><td class="is-minus"><strong>Cessazione gas ancora aperta dopo la richiesta</strong></td></tr>
+            <tr><td class="is-plus"><strong>Esperienze utili per sapere cosa verificare prima della richiesta</strong></td><td class="is-minus"><strong>Risposte telefoniche percepite come inefficaci</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Alessandra Dotto</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-08" aria-hidden="true">
+          <p class="pn-quote">Buongiorno, ho grossi problemi con i contratti online di Dolomiti Energia, lunghi tempi per attivarli e adesso per disattivarli. Al call center finiscono sempre... <label class="pn-more" for="pn-css-comment-08" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-08" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-08" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Alessandra Dotto</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Buongiorno, ho grossi problemi con i contratti online di Dolomiti Energia, lunghi tempi per attivarli e adesso per disattivarli. &#10;Al call center finiscono sempre per dirti &quot;eh purtroppo i servizi online vanno così infatti preferiamo per telefono&quot;, ma anche per telefono non sto riuscendo ad ottenere risultati...&#10;Oggi, 17 novembre, il mio contratto gas in una casa dove non sto più dal 30 ottobre e potenzialmente possono consumare altri a mie spese è ancora attivo dopo 20 giorni dalla richiesta di cessazione (su modulo on line, come dettomi dal call center, non mi hanno dato altri modi).&#10;Questo nonostante che sul loro sito sia scritto:&#10;&quot;Per evitare di rimanere senza la fornitura, la richiesta va inoltrata a Dolomiti Energia solo l’ultimo giorno utile in cui si usufruiscono i servizi di fornitura in quanto lo stacco può essere effettuato dal distributore anche nella stessa giornata.&quot;&#10;Una volta mi hanno telefonato e dato appuntamento al 10 novembre per chiudere il contatore (senza necessità della mia presenza poiché è accessibile all&#x27;esterno), poi però non l&#x27;hanno fatto (è appunto ancora aperto) e non mi hanno dato spiegazioni addossando vagamente a &quot;forse-problemi-del-distributore locale&quot;.&#10;Dato che il call center mi ha comunicato la lettura al 31 ottobre (purtroppo solo a voce), sapete se in casi come questo ci si può opporre al pagamento di ulteriori consumi che dovessero risultare nel periodo tenuto aperto oltre la mia richiesta? Grazie se potete darmi qualche idea.  &#10;Aggiungo che le bollette già pagate mi sono costate il doppio di quanto previsto dai rating di Altroconsumo, magari ho usato male io la caldaia (prima esperienza) o è il caso le verifichi in dettaglio?</p><b>Alessandra Dotto</b><a class="pn-link" href="https://www.facebook.com/groups/truffegaseluce/posts/385625412751829/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Alessandra Dotto</b><a class="pn-link" href="https://www.facebook.com/groups/truffegaseluce/posts/385625412751829/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>@jungianwarlock</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-09" aria-hidden="true">
+          <p class="pn-quote">Quando mi sono trasferito ho provato a stipulare un contratto con Dolomiti Energia per la fornitura dell’energia elettrica perché l’avevo anche... <label class="pn-more" for="pn-css-comment-09" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-09" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-09" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source reddit"><span>Reddit</span><span>@jungianwarlock</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Quando mi sono trasferito ho provato a stipulare un contratto con Dolomiti Energia per la fornitura dell’energia elettrica perché l’avevo anche nell’abitazione precedente e hanno sempre fatto il loro lavoro. Ho chiesto una fornitura di 10 kW. Non lo avessi mai fatto. Sono finito in un limbo di oltre 45 giorni in cui chiamavo anche due volte al giorno il servizio clienti per sapere che fine avesse fatto il mio allacciamento, per ricevere le risposte più disparate e casuali. Alla fine ho attivato una fornitura con Enel che in 3 giorni l’ha attivata.</p><b>@jungianwarlock</b><a class="pn-link" href="https://www.reddit.com/r/italy/comments/fy2t5j/fornitori_di_" rel="noopener">Apri thread</a>
+              </div>
+            </article>
+          </div><b>@jungianwarlock</b><a class="pn-link" href="https://www.reddit.com/r/italy/comments/fy2t5j/fornitori_di_" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Paolo Arena</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-10" aria-hidden="true">
+          <p class="pn-quote">Qualche settimana fa sul gas sono passato da una tariffa variabile Hera alla fissa di Dolomiti (il cui prezzo unitario era addirittura più economico... <label class="pn-more" for="pn-css-comment-10" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-10" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-10" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Paolo Arena</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Qualche settimana fa sul gas sono passato da una tariffa variabile Hera alla fissa di Dolomiti (il cui prezzo unitario era addirittura più economico della variabile che lasciavo).&#10;Però considera che su Dolomiti superato il 5 del mese l&#x27;allaccio viene fatto dal primo giorno del secondo mese successivo. Cioè se la richiesta la effettui il 6/1 la tariffa di Dolomiti scatterà dal 1/3. Se il 5/1 dal 1/2.</p><b>Paolo Arena</b><a class="pn-link" href="https://www.facebook.com/groups/octopus.energy.italia.unofficial/posts/1105150300901702/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Paolo Arena</b><a class="pn-link" href="https://www.facebook.com/groups/octopus.energy.italia.unofficial/posts/1105150300901702/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- ============================================================
+     CLUSTER — Reputazione e trasparenza
+     ============================================================ -->
+<!-- wp:heading {"anchor":"cluster-trasparenza-brand-reputazione"} -->
+<h2 class="wp-block-heading" id="cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster">
+    <a href="#recensioni-intro" class="pn-cluster-score" aria-label="Voto categoria 7,6 su 10">
+      <span class="pn-score-label">Voto della categoria</span>
+      <div class="pn-score-ring fill-green" style="--score:76"><strong>7,6<small>/10</small></strong></div>
+    </a>
+    <p class="pn-desc">Dolomiti viene spesso percepita come <strong>seria, trasparente e affidabile</strong>, anche se nei <strong>19 commenti</strong> sulla reputazione compaiono data breach, mancato risarcimento e riferimento ad AGCM.</p>
+    <div class="pn-points"><p>I segnali positivi sono concreti, soprattutto quando parlano di affidabilità e offerte verificabili, mentre le critiche toccano <strong>sicurezza dati</strong>, aumenti e fiducia da controllare insieme alle condizioni contrattuali.</p></div>
+  </article>
+  <div class="pn-analysis-wrap">
+    <div class="pn-analysis">
+      <div class="pn-fd-wrap">
+        <table class="pn-fd">
+          <thead><tr><th scope="col">Punti di forza</th><th scope="col">Punti da valutare</th></tr></thead>
+          <tbody>
+            <tr><td class="is-plus"><strong>Serietà, efficienza e trasparenza citate nei giudizi positivi</strong></td><td class="is-minus"><strong>Data breach e mancato risarcimento citati in modo critico</strong></td></tr>
+            <tr><td class="is-plus"><strong>Offerte verificabili sul Portale Offerte</strong></td><td class="is-minus"><strong>Condanna AGCM rilevante per la percezione di correttezza</strong></td></tr>
+            <tr><td class="is-plus"><strong>Commenti brevi ma rassicuranti sull&#x27;esperienza complessiva</strong></td><td class="is-minus"><strong>Cautele sugli aumenti bilaterali e fiducia non pienamente stabile</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="pn-h3 pn-h3-out">Commenti</h3>
+  <div class="pn-comments-wrap"><div class="pn-comments">
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>honestlyme91</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Avuto per un anno, tutto ok. Puoi andare tranquillo</p><b>honestlyme91</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1kanax6/comment/mptuhkj/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source x"><span>X</span><span>@Grazia95195167</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-11" aria-hidden="true">
+          <p class="pn-quote">In Italia ci fregano con i fornitori di energia e gas che hanno aumentato unilateralmente i prezzi e spammano gli aumenti ai clienti ignari nonostante il divieto... <label class="pn-more" for="pn-css-comment-11" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-11" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-11" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source x"><span>X</span><span>@Grazia95195167</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">In Italia ci fregano  con i fornitori di energia e gas che hanno aumentato unilateralmente i prezzi e spammano gli aumenti  ai clienti ignari nonostante il divieto di aumentare i prezzi fino al 30 aprile  Dolomiti energia condannata dall autorità  AGCM. CONTROLLATE  le BOLLETTE</p><b>@Grazia95195167</b><a class="pn-link" href="https://x.com/Grazia95195167/status/1651687902441533458?s=20" rel="noopener">Vedi post</a>
+              </div>
+            </article>
+          </div><b>@Grazia95195167</b><a class="pn-link" href="https://x.com/Grazia95195167/status/1651687902441533458?s=20" rel="noopener">Vedi post</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>RaptorArk</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Ti dico solo che si sono fatti bucare i database clienti e non hanno risarcito nessuno</p><b>RaptorArk</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1pyyj88/comment/nwm9nru/?utm_source=share&amp;utm_medium=web3x&amp;utm_name=web3xcss&amp;utm_term=1&amp;utm_content=share_button" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source facebook"><span>Facebook</span><span>Lorenzo Dalle Crode</span></div>
+        <div class="pn-cbody">
+          <input class="pn-modal-toggle" type="checkbox" id="pn-css-comment-12" aria-hidden="true">
+          <p class="pn-quote">Puoi farlo, non hai alcuna penale… Solo ti consiglio di valutare bene, se con i tuoi consumi avresti una differenza in bolletta così elevata, e soprattutto se... <label class="pn-more" for="pn-css-comment-12" role="button" tabindex="0">Scopri di pi&ugrave;</label></p>
+          <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+            <label class="pn-modal-backdrop" for="pn-css-comment-12" aria-label="Chiudi commento completo"></label>
+            <article class="pn-comment pn-comment-expanded" role="document">
+              <label class="pn-modal-close" for="pn-css-comment-12" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+              <div class="pn-source facebook"><span>Facebook</span><span>Lorenzo Dalle Crode</span></div>
+              <div class="pn-cbody">
+                <p class="pn-quote pn-quote-full">Puoi farlo, non hai alcuna penale… Solo ti consiglio di valutare bene, se con i tuoi consumi avresti una differenza in bolletta così elevata, e soprattutto se il fornitore è affidabile… Io ho scelto Dolomiti perché comunque è un fornitore trasparente e ha un buon servizio assistenza</p><b>Lorenzo Dalle Crode</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/posts/922422630569624/" rel="noopener">Vedi post originale</a>
+              </div>
+            </article>
+          </div><b>Lorenzo Dalle Crode</b><a class="pn-link" href="https://www.facebook.com/groups/302835222528371/posts/922422630569624/" rel="noopener">Vedi post originale</a>
+        </div>
+      </article>
+      <article class="pn-comment">
+        <div class="pn-source reddit"><span>Reddit</span><span>garione_</span></div>
+        <div class="pn-cbody">
+          <p class="pn-quote">Io mi trovo bene. Mai avuto bisogno dì assistenza ma posso consigliarlo.</p><b>garione_</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1kanax6/dolomiti_energia_è_affidabile/mqldaxp/" rel="noopener">Apri thread</a>
+        </div>
+      </article>
+    </div></div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<script>
+  (function () {
+    if (window.__pnReviewModalPortalReady) return;
+    window.__pnReviewModalPortalReady = true;
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'pn-body pn-modal-portal';
+      portal.setAttribute('data-pn-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('pn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('pn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('pn-review-modal-lock');
+
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.pn-more[for^="pn-css-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+<!-- /wp:html -->
+
+
+<!-- ============================================================
+     OFFERTE DOLOMITI ENERGIA
+     ============================================================ -->
+<!-- wp:heading {"anchor":"offerte-dolomiti-energia"} -->
+<h2 class="wp-block-heading" id="offerte-dolomiti-energia">Le offerte disponibili di Dolomiti Energia</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="pn-body">
+  <article class="pn-cluster pn-offers-intro">
+    <p class="pn-desc">Per Dolomiti Energia abbiamo selezionato due offerte indicizzate della linea Flex 24, una per la luce e una per il gas. In entrambi i casi il prezzo segue l'andamento del mercato, ma con uno spread dichiarato e condizioni economiche definite per 24 mesi.</p>
+    <p class="pn-desc">Prima di attivare conviene controllare la scheda offerta aggiornata e confrontare il costo completo, inclusi quota fissa, durata delle condizioni, sconti del primo anno e profilo reale di consumo.</p>
+  </article>
+
+  <h3 class="pn-offers-title">Dolomiti Flex 24 Luce e Flex 24 Gas</h3>
+
+  <!-- DOLOMITI FLEX 24 LUCE - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (124 voti)</div>
+      <div style="font-size: 13px; color: #555;">Dolomiti Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">Dolomiti Flex 24 Luce</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo luce:</b> PUN x 1,1 + 0,01 €/kWh
+      <p style="margin-top: 4px;"><b>CCV:</b> 10,42 €/mese (125 €/anno)</p>
+      <b>Prezzo indicizzato per uso domestico</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula bioraria <strong>PUN F1/F23 x 1,1 + 0,01 €/kWh</strong>.</li>
+          <li style="margin-bottom: 5px;">CCV pari a <strong>125 €/anno</strong>.</li>
+          <li style="margin-bottom: 0;">Sconto di <strong>4,5 €/mese</strong> per i primi 12 mesi.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">44 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">225 kWh/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: indicizzato PUN</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/flex-24-luce/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- DOLOMITI FLEX 24 LUCE - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (124 voti)</div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Dolomiti Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Dolomiti Flex 24 Luce</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">44 €</div>
+        <div style="font-size: 10px; color: #666;">225 kWh/mese</div>
+        <div style="font-size: 10px; color: #666;">PUN + spread</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN x 1,1 + 0,01 €/kWh · <b>CCV:</b> 125 €/anno
+      <div style="margin-top: 4px;"><b>Prezzo indicizzato · uso domestico</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula bioraria con spread <strong>0,01 €/kWh</strong>.</li>
+          <li style="margin-bottom: 5px;">CCV <strong>125 €/anno</strong>.</li>
+          <li style="margin-bottom: 0;">Sconto 4,5 €/mese per 12 mesi.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/flex-24-luce/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+
+  <!-- DOLOMITI FLEX 24 GAS - DESKTOP -->
+  <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 15px; line-height: 1.2;">
+    <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+      <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="font-size: 16px;">⭐ <b>4,0 / 5</b> (124 voti)</div>
+      <div style="font-size: 13px; color: #555;">Dolomiti Energia</div>
+      <div style="font-size: 20px; font-weight: bold;">Dolomiti Flex 24 Gas</div>
+    </div>
+    <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;"><b>Prezzo gas:</b> PSV-DA + 0,09 €/Smc
+      <p style="margin-top: 4px;"><b>CCV:</b> 10 €/mese (120 €/anno)</p>
+      <b>Prezzo indicizzato per uso domestico</b>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Formula gas <strong>PSV-DA + 0,09 €/Smc</strong>.</li>
+          <li style="margin-bottom: 5px;">CCV pari a <strong>120 €/anno</strong>.</li>
+          <li style="margin-bottom: 0;">Sconto di <strong>4,5 €/mese</strong> per i primi 12 mesi.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+      <div style="font-size: 13px; color: #555;">Stima mensile*</div>
+      <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">90 €</div>
+      <div style="font-size: 12px; color: #333; margin-top: 4px;">130 Smc/mese</div>
+      <div style="font-size: 11px; color: #666; margin-top: 4px;">Prezzo: indicizzato PSV</div>
+      <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/flex-24-gas/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:14px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+    </div>
+  </div>
+  <!-- DOLOMITI FLEX 24 GAS - MOBILE -->
+  <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 8px; padding: 16px 14px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); max-width: 360px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.35; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/dolomiti-energia.png" alt="Dolomiti Energia" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;" /></div>
+        <div style="font-size: 13px; color: #555;">⭐ <b>4,0 / 5</b> (124 voti)</div>
+        <div style="font-size: 12px; color: #555; margin-top: 3px;">Dolomiti Energia</div>
+        <div style="font-size: 17px; font-weight: bold; margin-top: 4px; line-height: 1.2;">Dolomiti Flex 24 Gas</div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #555;">Stima mensile*</div>
+        <div style="font-size: 26px; font-weight: bold; color: #5a51ff; line-height: 1.1;">90 €</div>
+        <div style="font-size: 10px; color: #666;">130 Smc/mese</div>
+        <div style="font-size: 10px; color: #666;">PSV + spread</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> PSV-DA + 0,09 €/Smc · <b>CCV:</b> 120 €/anno
+      <div style="margin-top: 4px;"><b>Prezzo indicizzato · uso domestico</b></div>
+      <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 6px; border: 1px solid #5A51FF; line-height: 1.4;">
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 5px;">Spread gas <strong>0,09 €/Smc</strong>.</li>
+          <li style="margin-bottom: 5px;">CCV <strong>120 €/anno</strong>.</li>
+          <li style="margin-bottom: 0;">Sconto 4,5 €/mese per 12 mesi.</li>
+        </ul>
+      </div>
+    </div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/flex-24-gas/" target="_blank" rel="noopener" style="text-decoration:none;display:block;margin-top:10px;color:#ffffff;"><div style="width:100%;padding:16px 20px;background:#00c5af;color:#ffffff;border-radius:9999px;font-weight:700;font-size:18px;text-align:center;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,197,175,0.25);letter-spacing:0.3px;white-space:nowrap;">Scopri di più</div></a>
+  </div>
+  <span style="font-size: 11px; line-height: 1.5; margin: 0.4em; display: block; text-align: center; padding: 0.1em 0.6em;"><em>*Stime mensili indicative: luce su 2.700 kWh/anno (225 kWh/mese) e gas su 1.560 Smc/anno (130 Smc/mese). Le stime considerano componente energia/gas e quota fissa, ma il costo finale in bolletta varia in base a consumi, andamento degli indici, oneri, trasporto, imposte e IVA.</em></span>
+</div>
+<!-- /wp:html -->
+
+<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce e gas per te per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+
+&nbsp;
+
+$IT_AI_disclaimer$

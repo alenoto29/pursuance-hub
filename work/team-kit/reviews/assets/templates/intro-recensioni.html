@@ -5,7 +5,7 @@
      Compare UX = mobile-style (VS card layout shift + bars /10 colored)
      Provider grid = auto-scrolling carousel (desktop), scroll-snap (mobile)
      ============================================================ -->
-<div class="ppn-octopus-reviews" data-por-root>
+<div class="ppn-octopus-reviews" id="recensioni-intro" data-por-root>
 
   <style>
     .ppn-octopus-reviews {
@@ -51,6 +51,11 @@
     .ppn-octopus-reviews .por-header {
       margin: 0 0 18px;
       max-width: 880px;
+    }
+
+    .ppn-octopus-reviews .por-mobile-copy {
+      display: none;
+      margin: 14px 0 0;
     }
 
     .ppn-octopus-reviews .por-copy {
@@ -110,6 +115,8 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: center center;
+      transform: translateY(1px);
       display: block;
     }
 
@@ -455,6 +462,56 @@
       text-align: center;
     }
 
+    .ppn-octopus-reviews .pn-ranking-jump {
+      margin: 24px auto;
+      padding: 14px 16px;
+      border: 1px solid #dde2f7;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 4px 18px rgba(33, 36, 49, .06);
+    }
+
+    .ppn-octopus-reviews .pn-ranking-jump-copy {
+      min-width: 0;
+    }
+
+
+    .ppn-octopus-reviews .pn-ranking-jump-title {
+      margin: 0;
+      color: #555;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .ppn-octopus-reviews .pn-ranking-jump-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #5a52ff;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(90, 82, 255, .20);
+    }
+
+    .ppn-octopus-reviews .pn-ranking-jump-link:hover,
+    .ppn-octopus-reviews .pn-ranking-jump-link:focus-visible {
+      background: #4841dd;
+      color: #fff;
+      outline: 0;
+    }
+
     /* PROVIDER CAROUSEL */
     .ppn-octopus-reviews .por-track-mask {
       overflow: hidden;
@@ -596,8 +653,21 @@
       background: linear-gradient(135deg, #8b5cf6, #b894ff)
     }
 
-    .ppn-octopus-reviews .p-nen {
+    .ppn-octopus-reviews .p-estra {
       background: linear-gradient(135deg, #4056f3, #7f91ff)
+    }
+
+    .ppn-octopus-reviews .p-acea {
+      background: linear-gradient(135deg, #0066a4, #36a7e8)
+    }
+
+    .ppn-octopus-reviews .p-hera {
+      background: linear-gradient(135deg, #f28c28, #ffc15a);
+      color: #3f2500
+    }
+
+    .ppn-octopus-reviews .p-dolomiti {
+      background: linear-gradient(135deg, #00a3e0, #6bd4ff)
     }
 
     .ppn-octopus-reviews .por-compare-actions {
@@ -842,6 +912,9 @@
       background: #fff;
       padding: 8px 9px;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .ppn-octopus-reviews .por-m-side-left {
@@ -875,6 +948,8 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: center center;
+      transform: translateY(1px);
       display: block;
     }
 
@@ -1122,6 +1197,10 @@
         display: none
       }
 
+      .ppn-octopus-reviews .por-mobile-copy {
+        display: block
+      }
+
       .ppn-octopus-reviews .por-mobile-only {
         display: block
       }
@@ -1152,6 +1231,20 @@
 
       .ppn-octopus-reviews .por-compare-lead {
         font-size: .9rem;
+      }
+
+      .ppn-octopus-reviews .pn-ranking-jump {
+        justify-content: center;
+        padding: 12px;
+        gap: 0;
+      }
+
+      .ppn-octopus-reviews .pn-ranking-jump-copy {
+        display: none;
+      }
+
+      .ppn-octopus-reviews .pn-ranking-jump-link {
+        width: 100%;
       }
 
       .ppn-octopus-reviews .por-track-mask {
@@ -1256,78 +1349,43 @@
                 </span>
                 <span class="por-m-brand-name">Octopus Energy</span>
               </span>
-              <div class="por-m-rank"><strong><span class="por-m-rank-n">#1</span> di 12 fornitori analizzati</strong>
+              <div class="por-m-rank"><strong><span class="por-m-rank-n">#1</span> di 14 fornitori analizzati</strong>
               </div>
             </div>
             <div class="por-m-overall-box">
-              <small>Overall ranking</small>
-              <b>7,4<span>/10</span></b>
+              <small>Voto complessivo</small>
+              <b>8,2<span>/10</span></b>
               <p class="por-m-score-note">150+ commenti analizzati</p>
             </div>
           </article>
 
           <nav class="por-m-clusters">
-            <a class="por-m-tab" href="#cluster-tariffe-risparmio"><span class="por-m-tab-main"><span
-                  class="por-m-txt">Tariffe e risparmio</span><span class="por-m-impact-row"><span
-                    class="por-m-impact"><i class="is-green" style="width:86%"></i></span><span
-                    class="por-m-rate"><b>8,6</b><small>/10</small></span></span></span></a>
-            <a class="por-m-tab" href="#cluster-assistenza-cambio-tariffa"><span class="por-m-tab-main"><span
-                  class="por-m-txt">Assistenza e cambio tariffa</span><span class="por-m-impact-row"><span
-                    class="por-m-impact"><i class="is-green" style="width:86%"></i></span><span
-                    class="por-m-rate"><b>8,6</b><small>/10</small></span></span></span></a>
-            <a class="por-m-tab" href="#cluster-app-bolletta-digitale"><span class="por-m-tab-main"><span
-                  class="por-m-txt">App, bolletta e digitale</span><span class="por-m-impact-row"><span
-                    class="por-m-impact"><i class="is-orange" style="width:68%"></i></span><span
-                    class="por-m-rate"><b>6,8</b><small>/10</small></span></span></span></a>
-            <a class="por-m-tab" href="#cluster-attivazione-cambio-fornitore"><span class="por-m-tab-main"><span
-                  class="por-m-txt">Attivazione e cambio fornitore</span><span class="por-m-impact-row"><span
-                    class="por-m-impact"><i class="is-green" style="width:79%"></i></span><span
-                    class="por-m-rate"><b>7,9</b><small>/10</small></span></span></span></a>
-            <a class="por-m-tab" href="#cluster-trasparenza-brand-reputazione"><span class="por-m-tab-main"><span
-                  class="por-m-txt">Reputazione e trasparenza</span><span class="por-m-impact-row"><span
-                    class="por-m-impact"><i class="is-orange" style="width:65%"></i></span><span
-                    class="por-m-rate"><b>6,5</b><small>/10</small></span></span></span></a>
+            <a class="por-m-tab" href="#cluster-tariffe-risparmio"><span class="por-m-tab-main"><span class="por-m-txt">Tariffe e risparmio</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-green" style="width:84%"></i></span><span class="por-m-rate"><b>8,4</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-assistenza-cambio-tariffa"><span class="por-m-tab-main"><span class="por-m-txt">Assistenza e cambio tariffa</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-green" style="width:85%"></i></span><span class="por-m-rate"><b>8,5</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-app-bolletta-digitale"><span class="por-m-tab-main"><span class="por-m-txt">App, bolletta e digitale</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-green" style="width:77%"></i></span><span class="por-m-rate"><b>7,7</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-attivazione-cambio-fornitore"><span class="por-m-tab-main"><span class="por-m-txt">Attivazione e cambio fornitore</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-green" style="width:79%"></i></span><span class="por-m-rate"><b>7,9</b><small>/10</small></span></span></span></a><a class="por-m-tab" href="#cluster-trasparenza-brand-reputazione"><span class="por-m-tab-main"><span class="por-m-txt">Reputazione e trasparenza</span><span class="por-m-impact-row"><span class="por-m-impact"><i class="is-green" style="width:80%"></i></span><span class="por-m-rate"><b>8,0</b><small>/10</small></span></span></span></a>
           </nav>
 
           <details class="por-m-method">
             <summary>Come calcoliamo il punteggio</summary>
             <div class="por-m-method-body">
-              <p><b>Base dell’analisi:</b> il punteggio nasce da <b>oltre 150 commenti raccolti sui social media</b>,
-                letti e classificati per capire come gli utenti parlano davvero di Octopus Energy.</p>
+          <p><b>Base dell’analisi:</b> prima della pubblicazione definiamo un campione editoriale dichiarato di commenti analizzati. Questo numero serve a raccontare la dimensione della lettura in pagina; il calcolo tecnico usa invece solo i commenti validi presenti negli export di analisi.</p>
 
-              <p><b>Formula di calcolo:</b> ogni area tematica riceve un peso diverso. Non contiamo solo quanti commenti
-                parlano di un tema, ma valutiamo anche quanto quei commenti sono recenti, dettagliati e rilevanti per
-                chi sta scegliendo un fornitore luce e gas.</p>
+          <p><b>Classificazione:</b> ogni commento viene assegnato a una categoria principale tra tariffe, assistenza, digitale, attivazione e reputazione. Quando utile, può avere anche una categoria secondaria per gestire sezioni con pochi commenti senza duplicare la stessa citazione in più H2.</p>
 
-              <p>• <b>Volume dei commenti:</b> un tema citato spesso pesa di più, perché segnala un’esperienza
-                ricorrente tra gli utenti.</p>
+          <p><b>Tono del commento:</b> a ogni commento valido assegniamo un valore <b>s_i</b> su scala <b>-1 / +1</b>. Valori negativi indicano esperienze critiche, valori vicini allo zero indicano segnali misti o informativi, valori positivi indicano soddisfazione esplicita verso il fornitore.</p>
 
-              <p>• <b>Sentiment espresso:</b> distinguiamo commenti positivi, neutri e negativi per capire se il tema
-                migliora o peggiora la percezione del fornitore.</p>
+          <p><b>Qualità del commento:</b> il coefficiente <b>q_i</b> misura quanto il commento è utile per valutare il servizio. È la media di quattro dimensioni: esperienza diretta, specificità, chiarezza del riferimento al fornitore e utilità decisionale.</p>
 
-              <p>• <b>Data del commento:</b> le opinioni più recenti hanno maggiore peso, perché raccontano meglio
-                l’esperienza attuale con il servizio.</p>
+          <p><b>Peso operativo:</b> qualità e recenza entrano nel peso del commento con la formula <b>w_i = 0,35 + 0,45 × q_i + 0,20 × r_i</b>. In questo modo i commenti più concreti e più recenti incidono di più, senza eliminare del tutto le recensioni meno dettagliate.</p>
 
-              <p>• <b>Interazioni ricevute:</b> upvote, risposte e discussioni aiutano a capire se un commento è stato
-                considerato utile anche da altri utenti.</p>
+          <p><b>Media del tono per categoria:</b> per ogni categoria calcoliamo <b>μ_k = Σ(w_i × s_i) / Σw_i</b>. Questo valore sintetizza il tono medio dei commenti della categoria, pesando di più le recensioni più informative.</p>
 
-              <p>• <b>Qualità della recensione:</b> un commento lungo, concreto e basato su un’esperienza diretta pesa
-                più di una frase generica.</p>
+          <p><b>Trasformazione in voto:</b> il segnale della categoria viene trasformato in bonus con <b>Bonus_k_grezzo = 2,5 + 2,5 × μ_k</b>. Poi applichiamo una correzione di robustezza <b>λ_k = n_k / (n_k + 10)</b>, così una categoria con pochi commenti non viene sovrastimata o penalizzata in modo eccessivo.</p>
 
-              <p>• <b>Rilevanza nel percorso cliente:</b> tariffe, assistenza, attivazione, digitale e reputazione non
-                incidono tutti allo stesso modo sulla scelta finale.</p>
+          <p><b>Voto della categoria:</b> il valore corretto è <b>Bonus_k = λ_k × Bonus_k_grezzo + (1 - λ_k) × 2,5</b>. Da qui otteniamo il voto della categoria su 10, indicato nella formula come <b>V_k</b> e usato nelle barre dell’introduzione e del corpo pagina.</p>
 
-              <p>Il supporto di un modello linguistico ci aiuta a classificare i commenti in modo coerente, riconoscendo
-                tema principale, tono della recensione e livello di dettaglio. Il risultato non è quindi una semplice
-                lettura manuale, ma una valutazione strutturata dei segnali raccolti.</p>
+          <p><b>Voto complessivo:</b> il voto finale è una media pesata delle cinque categorie: <b>V_finale = Σ α_k × V_k</b>. Tariffe e assistenza pesano ciascuna <b>30%</b>, app e attivazione <b>15%</b> ciascuna, reputazione e trasparenza <b>10%</b>.</p>
 
-              <p><b>Punteggio finale:</b> l’overall ranking è espresso <b>su 10</b> e non corrisponde alla media
-                semplice delle singole aree. Il valore finale combina i punteggi pesati di <b>tariffe, assistenza,
-                  digitale, attivazione e reputazione</b>.</p>
+          <p><b>Colori delle barre:</b> il <b>verde</b> indica un voto pari o superiore a 7,5, l’<b>arancione</b> un’area intermedia da 6,2 a 7,4 e il <b>rosso</b> un’area sotto 6,2.</p>
 
-              <p><b>Colori delle barre:</b> il <b>verde</b> indica un risultato forte, l’<b>arancione</b> segnala un
-                giudizio intermedio e il <b>rosso</b> evidenzia un’area più critica. La barra mostra quanto quel tema
-                contribuisce alla valutazione complessiva.</p>
             </div>
 
           </details>
@@ -1337,7 +1395,7 @@
   </section>
 
   <!-- DESKTOP HERO + CLUSTERS + COMPARE -->
-  <section class="por-card" aria-label="Dashboard sentiment Octopus">
+  <section class="por-card" aria-label="Scheda recensioni Octopus">
     <div class="por-hero">
       <div class="por-brand-head" aria-label="Octopus Energy">
         <span class="por-brand-logo">
@@ -1348,13 +1406,13 @@
       </div>
       <div class="por-hero-row">
         <div>
-          <div class="por-score">7,4<small>/10</small></div>
+          <div class="por-score">8,2<small>/10</small></div>
           <div class="por-score-meta">150+ commenti analizzati</div>
         </div>
         <div class="por-rank" aria-label="Posizionamento Octopus Energy">
-          <div class="por-rank-pos">#1<small>di 12 fornitori analizzati</small></div>
+          <div class="por-rank-pos">#1<small>di 14 fornitori analizzati</small></div>
           <div class="por-rank-meta">Octopus Energy guida la classifica Papernest sui fornitori luce e gas analizzati
-            nel 2026. Il 7,4 finale nasce dal calcolo pesato dei cluster, non dalla loro media aritmetica.</div>
+            nel 2026. Il 8,2 finale nasce dal calcolo pesato delle categorie, non dalla loro media aritmetica.</div>
         </div>
       </div>
     </div>
@@ -1367,162 +1425,103 @@
         <div class="por-cluster-row">
           <a class="por-cluster-box por-cluster-link" href="#cluster-tariffe-risparmio">Tariffe e risparmio</a>
           <div class="por-cluster-box por-cluster-meter">
-            <div class="por-track" aria-label="Voto 8,6 su 10"><i class="fill-green" style="width:86%"></i></div>
-            <div class="por-pts">8,6<small>/10</small></div>
+            <div class="por-track" aria-label="Voto 8,4 su 10"><i class="fill-green" style="width:84%"></i></div>
+            <div class="por-pts">8,4<small>/10</small></div>
           </div>
         </div>
         <div class="por-cluster-row">
-          <a class="por-cluster-box por-cluster-link" href="#cluster-assistenza-cambio-tariffa">Assistenza e cambio
-            tariffa</a>
+          <a class="por-cluster-box por-cluster-link" href="#cluster-assistenza-cambio-tariffa">Assistenza e cambio tariffa</a>
           <div class="por-cluster-box por-cluster-meter">
-            <div class="por-track" aria-label="Voto 8,6 su 10"><i class="fill-green" style="width:86%"></i></div>
-            <div class="por-pts">8,6<small>/10</small></div>
+            <div class="por-track" aria-label="Voto 8,5 su 10"><i class="fill-green" style="width:85%"></i></div>
+            <div class="por-pts">8,5<small>/10</small></div>
           </div>
         </div>
         <div class="por-cluster-row">
           <a class="por-cluster-box por-cluster-link" href="#cluster-app-bolletta-digitale">App, bolletta e digitale</a>
           <div class="por-cluster-box por-cluster-meter">
-            <div class="por-track" aria-label="Voto 6,8 su 10"><i class="fill-orange" style="width:68%"></i></div>
-            <div class="por-pts">6,8<small>/10</small></div>
+            <div class="por-track" aria-label="Voto 7,7 su 10"><i class="fill-green" style="width:77%"></i></div>
+            <div class="por-pts">7,7<small>/10</small></div>
           </div>
         </div>
         <div class="por-cluster-row">
-          <a class="por-cluster-box por-cluster-link" href="#cluster-attivazione-cambio-fornitore">Attivazione e cambio
-            fornitore</a>
+          <a class="por-cluster-box por-cluster-link" href="#cluster-attivazione-cambio-fornitore">Attivazione e cambio fornitore</a>
           <div class="por-cluster-box por-cluster-meter">
             <div class="por-track" aria-label="Voto 7,9 su 10"><i class="fill-green" style="width:79%"></i></div>
             <div class="por-pts">7,9<small>/10</small></div>
           </div>
         </div>
         <div class="por-cluster-row">
-          <a class="por-cluster-box por-cluster-link" href="#cluster-trasparenza-brand-reputazione">Reputazione e
-            trasparenza</a>
+          <a class="por-cluster-box por-cluster-link" href="#cluster-trasparenza-brand-reputazione">Reputazione e trasparenza</a>
           <div class="por-cluster-box por-cluster-meter">
-            <div class="por-track" aria-label="Voto 6,5 su 10"><i class="fill-orange" style="width:65%"></i></div>
-            <div class="por-pts">6,5<small>/10</small></div>
+            <div class="por-track" aria-label="Voto 8,0 su 10"><i class="fill-green" style="width:80%"></i></div>
+            <div class="por-pts">8,0<small>/10</small></div>
           </div>
         </div>
       </div>
-      <div class="por-final-value" aria-label="Overall pesato finale 7,4 su 10">7,4<small>/10</small></div>
+      <div class="por-final-value" aria-label="Voto finale pesato 8,2 su 10">8,2<small>/10</small></div>
     </div>
 
     <div class="por-d-method">
       <details>
         <summary>Come calcoliamo il punteggio</summary>
         <div class="por-m-method-body">
-          <p><b>Base dell’analisi:</b> il punteggio nasce da <b>oltre 150 commenti raccolti sui social media</b>, letti
-            e classificati per capire come gli utenti parlano davvero di Octopus Energy.</p>
+          <p><b>Base dell’analisi:</b> prima della pubblicazione definiamo un campione editoriale dichiarato di commenti analizzati. Questo numero serve a raccontare la dimensione della lettura in pagina; il calcolo tecnico usa invece solo i commenti validi presenti negli export di analisi.</p>
 
-          <p><b>Formula di calcolo:</b> ogni area tematica riceve un peso diverso. Non contiamo solo quanti commenti
-            parlano di un tema, ma valutiamo anche quanto quei commenti sono recenti, dettagliati e rilevanti per chi
-            sta scegliendo un fornitore luce e gas.</p>
+          <p><b>Classificazione:</b> ogni commento viene assegnato a una categoria principale tra tariffe, assistenza, digitale, attivazione e reputazione. Quando utile, può avere anche una categoria secondaria per gestire sezioni con pochi commenti senza duplicare la stessa citazione in più H2.</p>
 
-          <p>• <b>Volume dei commenti:</b> un tema citato spesso pesa di più, perché segnala un’esperienza ricorrente
-            tra gli utenti.</p>
+          <p><b>Tono del commento:</b> a ogni commento valido assegniamo un valore <b>s_i</b> su scala <b>-1 / +1</b>. Valori negativi indicano esperienze critiche, valori vicini allo zero indicano segnali misti o informativi, valori positivi indicano soddisfazione esplicita verso il fornitore.</p>
 
-          <p>• <b>Sentiment espresso:</b> distinguiamo commenti positivi, neutri e negativi per capire se il tema
-            migliora o peggiora la percezione del fornitore.</p>
+          <p><b>Qualità del commento:</b> il coefficiente <b>q_i</b> misura quanto il commento è utile per valutare il servizio. È la media di quattro dimensioni: esperienza diretta, specificità, chiarezza del riferimento al fornitore e utilità decisionale.</p>
 
-          <p>• <b>Data del commento:</b> le opinioni più recenti hanno maggiore peso, perché raccontano meglio
-            l’esperienza attuale con il servizio.</p>
+          <p><b>Peso operativo:</b> qualità e recenza entrano nel peso del commento con la formula <b>w_i = 0,35 + 0,45 × q_i + 0,20 × r_i</b>. In questo modo i commenti più concreti e più recenti incidono di più, senza eliminare del tutto le recensioni meno dettagliate.</p>
 
-          <p>• <b>Interazioni ricevute:</b> upvote, risposte e discussioni aiutano a capire se un commento è stato
-            considerato utile anche da altri utenti.</p>
+          <p><b>Media del tono per categoria:</b> per ogni categoria calcoliamo <b>μ_k = Σ(w_i × s_i) / Σw_i</b>. Questo valore sintetizza il tono medio dei commenti della categoria, pesando di più le recensioni più informative.</p>
 
-          <p>• <b>Qualità della recensione:</b> un commento lungo, concreto e basato su un’esperienza diretta pesa più
-            di una frase generica.</p>
+          <p><b>Trasformazione in voto:</b> il segnale della categoria viene trasformato in bonus con <b>Bonus_k_grezzo = 2,5 + 2,5 × μ_k</b>. Poi applichiamo una correzione di robustezza <b>λ_k = n_k / (n_k + 10)</b>, così una categoria con pochi commenti non viene sovrastimata o penalizzata in modo eccessivo.</p>
 
-          <p>• <b>Rilevanza nel percorso cliente:</b> tariffe, assistenza, attivazione, digitale e reputazione non
-            incidono tutti allo stesso modo sulla scelta finale.</p>
+          <p><b>Voto della categoria:</b> il valore corretto è <b>Bonus_k = λ_k × Bonus_k_grezzo + (1 - λ_k) × 2,5</b>. Da qui otteniamo il voto della categoria su 10, indicato nella formula come <b>V_k</b> e usato nelle barre dell’introduzione e del corpo pagina.</p>
 
-          <p>Il supporto di un modello linguistico ci aiuta a classificare i commenti in modo coerente, riconoscendo
-            tema principale, tono della recensione e livello di dettaglio. Il risultato non è quindi una semplice
-            lettura manuale, ma una valutazione strutturata dei segnali raccolti.</p>
+          <p><b>Voto complessivo:</b> il voto finale è una media pesata delle cinque categorie: <b>V_finale = Σ α_k × V_k</b>. Tariffe e assistenza pesano ciascuna <b>30%</b>, app e attivazione <b>15%</b> ciascuna, reputazione e trasparenza <b>10%</b>.</p>
 
-          <p><b>Punteggio finale:</b> l’overall ranking è espresso <b>su 10</b> e non corrisponde alla media semplice
-            delle singole aree. Il valore finale combina i punteggi pesati di <b>tariffe, assistenza, digitale,
-              attivazione e reputazione</b>.</p>
+          <p><b>Colori delle barre:</b> il <b>verde</b> indica un voto pari o superiore a 7,5, l’<b>arancione</b> un’area intermedia da 6,2 a 7,4 e il <b>rosso</b> un’area sotto 6,2.</p>
 
-          <p><b>Colori delle barre:</b> il <b>verde</b> indica un risultato forte, l’<b>arancione</b> segnala un
-            giudizio intermedio e il <b>rosso</b> evidenzia un’area più critica. La barra mostra quanto quel tema
-            contribuisce alla valutazione complessiva.</p>
         </div>
       </details>
     </div>
 
     <div class="por-compare-wrap">
       <p class="por-compare-title">Confronta ora le recensioni di Octopus con quelle degli altri fornitori</p>
-      <div class="por-compare-box" aria-label="Comparatore recensioni Octopus vs altri fornitori" data-por-compare>
-        <p class="por-compare-lead">Seleziona fino a 4 fornitori e confronta il voto complessivo e i cluster principali
+      <div class="por-compare-box" aria-label="Confronto recensioni Octopus vs altri fornitori" data-por-compare>
+        <p class="por-compare-lead">Seleziona fino a 4 fornitori e confronta il voto complessivo e le categorie principali
           con Octopus.</p>
         <div class="por-track-mask">
-          <div class="por-provider-track" data-por-track>
-            <button type="button" class="por-provider" data-provider="enel" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg"
-                  alt="Logo Enel" loading="lazy"></span><span class="por-provider-name">Enel</span></button>
-            <button type="button" class="por-provider" data-provider="a2a" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png"
-                  alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
-            <button type="button" class="por-provider" data-provider="edison" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg"
-                  alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
-            <button type="button" class="por-provider" data-provider="plenitude" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg"
-                  alt="Logo Eni Plenitude" loading="lazy"></span><span class="por-provider-name">Eni
-                Plenitude</span></button>
-            <button type="button" class="por-provider" data-provider="sorgenia" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png"
-                  alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
-            <button type="button" class="por-provider" data-provider="iren" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg"
-                  alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
-            <button type="button" class="por-provider" data-provider="illumia" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png"
-                  alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
-            <button type="button" class="por-provider" data-provider="nen" aria-pressed="false"><span
-                class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/logo_nen_blu.png"
-                  alt="Logo NeN" loading="lazy"></span><span class="por-provider-name">NeN</span></button>
-            <button type="button" class="por-provider" data-provider="enel" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg"
-                  alt="Logo Enel" loading="lazy"></span><span class="por-provider-name">Enel</span></button>
-            <button type="button" class="por-provider" data-provider="a2a" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png"
-                  alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
-            <button type="button" class="por-provider" data-provider="edison" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg"
-                  alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
-            <button type="button" class="por-provider" data-provider="plenitude" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg"
-                  alt="Logo Eni Plenitude" loading="lazy"></span><span class="por-provider-name">Eni
-                Plenitude</span></button>
-            <button type="button" class="por-provider" data-provider="sorgenia" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png"
-                  alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
-            <button type="button" class="por-provider" data-provider="iren" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg"
-                  alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
-            <button type="button" class="por-provider" data-provider="illumia" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png"
-                  alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
-            <button type="button" class="por-provider" data-provider="nen" data-duplicate aria-hidden="true"
-              tabindex="-1"><span class="por-provider-logo"><img
-                  src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/logo_nen_blu.png"
-                  alt="Logo NeN" loading="lazy"></span><span class="por-provider-name">NeN</span></button>
+                    <div class="por-provider-track" data-por-track>
+            <button type="button" class="por-provider" data-provider="dolomiti" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Logo Dolomiti Energia" loading="lazy"></span><span class="por-provider-name">Dolomiti Energia</span></button>
+            <button type="button" class="por-provider" data-provider="engie" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Logo ENGIE" loading="lazy"></span><span class="por-provider-name">ENGIE</span></button>
+            <button type="button" class="por-provider" data-provider="sorgenia" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
+            <button type="button" class="por-provider" data-provider="magis" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Logo MAGIS (ex AGSM)" loading="lazy"></span><span class="por-provider-name">MAGIS (ex AGSM)</span></button>
+            <button type="button" class="por-provider" data-provider="illumia" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
+            <button type="button" class="por-provider" data-provider="iren" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
+            <button type="button" class="por-provider" data-provider="edison" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg" alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
+            <button type="button" class="por-provider" data-provider="estra" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Logo Estra" loading="lazy"></span><span class="por-provider-name">Estra</span></button>
+            <button type="button" class="por-provider" data-provider="acea" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png" alt="Logo Acea" loading="lazy"></span><span class="por-provider-name">Acea</span></button>
+            <button type="button" class="por-provider" data-provider="a2a" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
+            <button type="button" class="por-provider" data-provider="hera" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Logo Hera" loading="lazy"></span><span class="por-provider-name">Hera</span></button>
+            <button type="button" class="por-provider" data-provider="enel" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" alt="Logo Enel" loading="lazy"></span><span class="por-provider-name">Enel</span></button>
+            <button type="button" class="por-provider" data-provider="plenitude" aria-pressed="false"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" loading="lazy"></span><span class="por-provider-name">Eni Plenitude</span></button>
+            <button type="button" class="por-provider" data-provider="dolomiti" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Logo Dolomiti Energia" loading="lazy"></span><span class="por-provider-name">Dolomiti Energia</span></button>
+            <button type="button" class="por-provider" data-provider="engie" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg" alt="Logo ENGIE" loading="lazy"></span><span class="por-provider-name">ENGIE</span></button>
+            <button type="button" class="por-provider" data-provider="sorgenia" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png" alt="Logo Sorgenia" loading="lazy"></span><span class="por-provider-name">Sorgenia</span></button>
+            <button type="button" class="por-provider" data-provider="magis" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Logo MAGIS (ex AGSM)" loading="lazy"></span><span class="por-provider-name">MAGIS (ex AGSM)</span></button>
+            <button type="button" class="por-provider" data-provider="illumia" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Logo Illumia" loading="lazy"></span><span class="por-provider-name">Illumia</span></button>
+            <button type="button" class="por-provider" data-provider="iren" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg" alt="Logo Iren" loading="lazy"></span><span class="por-provider-name">Iren</span></button>
+            <button type="button" class="por-provider" data-provider="edison" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg" alt="Logo Edison" loading="lazy"></span><span class="por-provider-name">Edison</span></button>
+            <button type="button" class="por-provider" data-provider="estra" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png" alt="Logo Estra" loading="lazy"></span><span class="por-provider-name">Estra</span></button>
+            <button type="button" class="por-provider" data-provider="acea" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png" alt="Logo Acea" loading="lazy"></span><span class="por-provider-name">Acea</span></button>
+            <button type="button" class="por-provider" data-provider="a2a" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="Logo A2A" loading="lazy"></span><span class="por-provider-name">A2A</span></button>
+            <button type="button" class="por-provider" data-provider="hera" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg" alt="Logo Hera" loading="lazy"></span><span class="por-provider-name">Hera</span></button>
+            <button type="button" class="por-provider" data-provider="enel" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg" alt="Logo Enel" loading="lazy"></span><span class="por-provider-name">Enel</span></button>
+            <button type="button" class="por-provider" data-provider="plenitude" data-duplicate aria-hidden="true" tabindex="-1"><span class="por-provider-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" alt="Logo Eni Plenitude" loading="lazy"></span><span class="por-provider-name">Eni Plenitude</span></button>
           </div>
         </div>
         <div class="por-compare-actions">
@@ -1544,12 +1543,22 @@
     </div>
   </section>
 
+  <!-- CTA CLASSIFICA FORNITORI -->
+  <div class="pn-ranking-jump">
+    <div class="pn-ranking-jump-copy">
+      <p class="pn-ranking-jump-title">Scopri dove si posiziona questo fornitore rispetto agli altri!</p>
+    </div>
+    <a class="pn-ranking-jump-link" href="https://www.papernest.it/luce-gas/compara/classifica-recensioni-fornitori/">
+      Classifica recensioni fornitori completa <span aria-hidden="true">&#8594;</span>
+    </a>
+  </div>
+  <!-- /CTA CLASSIFICA FORNITORI -->
+
   <header class="por-header">
     <p class="por-copy">Abbiamo raccolto <strong>i commenti dei clienti e degli ex clienti</strong> di Octopus Energy,
       li
-      abbiamo letti uno a uno e raggruppati per tema. Cluster come tariffe, assistenza, app e attivazione hanno ciascuno
-      un <strong>voto su 10</strong>: il risultato finale non è una media semplice, ma un <strong>overall
-        pesato</strong> che sintetizza il contributo dei cluster.
+      abbiamo letti uno a uno e raggruppati per tema. Temi come tariffe, assistenza, app e attivazione hanno ciascuno
+      un <strong>voto su 10</strong>: il risultato finale non è una media semplice, ma un <strong>voto complessivo pesato</strong> che sintetizza il contributo delle categorie.
     </p>
   </header>
 
@@ -1558,38 +1567,260 @@
     $IT_NRJ_CTA_fullwidth_general_nrj0$
   </div>
 
+  <header class="por-mobile-copy">
+    <p class="por-copy">Abbiamo raccolto <strong>i commenti dei clienti e degli ex clienti</strong> di Octopus Energy,
+      li
+      abbiamo letti uno a uno e raggruppati per tema. Temi come tariffe, assistenza, app e attivazione hanno ciascuno
+      un <strong>voto su 10</strong>: il risultato finale non è una media semplice, ma un <strong>voto complessivo pesato</strong> che sintetizza il contributo delle categorie.
+    </p>
+  </header>
+
   <!-- ================== DATA ================== -->
   <script type="application/json" id="por-data">
+
 {
+  "mainProvider": "octopus",
   "categories": [
-    {"id":"tariffe","name":"Tariffe e risparmio","short":"Tariffe"},
-    {"id":"assistenza","name":"Assistenza e cambio tariffa","short":"Assistenza"},
-    {"id":"app","name":"App, bolletta e digitale","short":"App"},
-    {"id":"attivazione","name":"Attivazione e cambio fornitore","short":"Attivazione"},
-    {"id":"reputazione","name":"Reputazione e trasparenza","short":"Reputazione"}
+    {
+      "id": "tariffe",
+      "name": "Tariffe e risparmio",
+      "short": "Tariffe"
+    },
+    {
+      "id": "assistenza",
+      "name": "Assistenza e cambio tariffa",
+      "short": "Assistenza"
+    },
+    {
+      "id": "app",
+      "name": "App, bolletta e digitale",
+      "short": "App"
+    },
+    {
+      "id": "attivazione",
+      "name": "Attivazione e cambio fornitore",
+      "short": "Attivazione"
+    },
+    {
+      "id": "reputazione",
+      "name": "Reputazione e trasparenza",
+      "short": "Reputazione"
+    }
   ],
   "providers": {
-    "octopus":   {"id":"octopus","label":"Octopus","short":"OC","badge":"p-octopus","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png","score":7.4,
-      "cats":{"tariffe":8.6,"assistenza":8.6,"app":6.8,"attivazione":7.9,"reputazione":6.5}},
-    "enel":      {"id":"enel","label":"Enel","short":"EN","badge":"p-enel","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg","score":6.8,
-      "cats":{"tariffe":6.5,"assistenza":5.9,"app":6.2,"attivazione":6.5,"reputazione":6.4}},
-    "a2a":       {"id":"a2a","label":"A2A","short":"A2","badge":"p-a2a","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png","score":6.7,
-      "cats":{"tariffe":6.8,"assistenza":6.5,"app":6.4,"attivazione":6.3,"reputazione":6.7}},
-    "edison":    {"id":"edison","label":"Edison","short":"ED","badge":"p-edison","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg","score":6.6,
-      "cats":{"tariffe":6.5,"assistenza":6.3,"app":6.1,"attivazione":6.4,"reputazione":6.8}},
-    "plenitude": {"id":"plenitude","label":"Eni Plenitude","short":"PL","badge":"p-plenitude","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg","score":6.7,
-      "cats":{"tariffe":6.8,"assistenza":6.5,"app":6.4,"attivazione":6.2,"reputazione":6.9}},
-    "sorgenia":  {"id":"sorgenia","label":"Sorgenia","short":"SO","badge":"p-sorgenia","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png","score":6.6,
-      "cats":{"tariffe":6.9,"assistenza":6.1,"app":6.3,"attivazione":6.2,"reputazione":6.5}},
-    "iren":      {"id":"iren","label":"Iren","short":"IR","badge":"p-iren","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg","score":6.5,
-      "cats":{"tariffe":6.3,"assistenza":6.0,"app":6.1,"attivazione":6.5,"reputazione":6.7}},
-    "illumia":   {"id":"illumia","label":"Illumia","short":"IL","badge":"p-illumia","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png","score":6.5,
-      "cats":{"tariffe":6.4,"assistenza":6.8,"app":5.9,"attivazione":6.2,"reputazione":6.6}},
-    "nen":       {"id":"nen","label":"NeN","short":"NN","badge":"p-nen","logo":"https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/logo_nen_blu.png","score":6.6,
-      "cats":{"tariffe":7.1,"assistenza":6.2,"app":6.8,"attivazione":6.3,"reputazione":6.5}}
+    "octopus": {
+      "id": "octopus",
+      "label": "Octopus Energy",
+      "short": "OC",
+      "badge": "p-octopus",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png",
+      "score": 8.19,
+      "cats": {
+        "tariffe": 8.38,
+        "assistenza": 8.46,
+        "app": 7.69,
+        "attivazione": 7.89,
+        "reputazione": 7.98
+      }
+    },
+    "dolomiti": {
+      "id": "dolomiti",
+      "label": "Dolomiti Energia",
+      "short": "DO",
+      "badge": "p-dolomiti",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png",
+      "score": 7.7,
+      "cats": {
+        "tariffe": 8.06,
+        "assistenza": 7.68,
+        "app": 7.68,
+        "attivazione": 7.13,
+        "reputazione": 7.6
+      }
+    },
+    "engie": {
+      "id": "engie",
+      "label": "ENGIE",
+      "short": "EG",
+      "badge": "p-engie",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-seeklogo.svg",
+      "score": 7.61,
+      "cats": {
+        "tariffe": 7.84,
+        "assistenza": 7.31,
+        "app": 7.47,
+        "attivazione": 7.58,
+        "reputazione": 8.07
+      }
+    },
+    "sorgenia": {
+      "id": "sorgenia",
+      "label": "Sorgenia",
+      "short": "SO",
+      "badge": "p-sorgenia",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png",
+      "score": 7.49,
+      "cats": {
+        "tariffe": 7.34,
+        "assistenza": 7.42,
+        "app": 7.73,
+        "attivazione": 7.62,
+        "reputazione": 7.59
+      }
+    },
+    "magis": {
+      "id": "magis",
+      "label": "MAGIS (ex AGSM)",
+      "short": "MG",
+      "badge": "p-magis",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png",
+      "score": 7.41,
+      "cats": {
+        "tariffe": 7.3,
+        "assistenza": 7.4,
+        "app": 7.47,
+        "attivazione": 7.31,
+        "reputazione": 7.86
+      }
+    },
+    "illumia": {
+      "id": "illumia",
+      "label": "Illumia",
+      "short": "IL",
+      "badge": "p-illumia",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png",
+      "score": 7.4,
+      "cats": {
+        "tariffe": 7.65,
+        "assistenza": 7.17,
+        "app": 7.41,
+        "attivazione": 7.35,
+        "reputazione": 7.43
+      }
+    },
+    "iren": {
+      "id": "iren",
+      "label": "Iren",
+      "short": "IR",
+      "badge": "p-iren",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg",
+      "score": 7.4,
+      "cats": {
+        "tariffe": 7.76,
+        "assistenza": 7.05,
+        "app": 7.37,
+        "attivazione": 7.25,
+        "reputazione": 7.58
+      }
+    },
+    "edison": {
+      "id": "edison",
+      "label": "Edison",
+      "short": "ED",
+      "badge": "p-edison",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/logo-edison.jpg",
+      "score": 7.39,
+      "cats": {
+        "tariffe": 7.61,
+        "assistenza": 7.38,
+        "app": 7.17,
+        "attivazione": 7.19,
+        "reputazione": 7.41
+      }
+    },
+    "estra": {
+      "id": "estra",
+      "label": "Estra",
+      "short": "ES",
+      "badge": "p-estra",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/estra_og_image.png",
+      "score": 7.39,
+      "cats": {
+        "tariffe": 7.59,
+        "assistenza": 7.32,
+        "app": 7.18,
+        "attivazione": 7.31,
+        "reputazione": 7.38
+      }
+    },
+    "acea": {
+      "id": "acea",
+      "label": "Acea",
+      "short": "AC",
+      "badge": "p-acea",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/05/acea_logo.svg.png",
+      "score": 7.35,
+      "cats": {
+        "tariffe": 7.78,
+        "assistenza": 7.17,
+        "app": 7.25,
+        "attivazione": 6.87,
+        "reputazione": 7.44
+      }
+    },
+    "a2a": {
+      "id": "a2a",
+      "label": "A2A",
+      "short": "A2",
+      "badge": "p-a2a",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png",
+      "score": 7.32,
+      "cats": {
+        "tariffe": 6.97,
+        "assistenza": 7.55,
+        "app": 7.31,
+        "attivazione": 7.6,
+        "reputazione": 7.21
+      }
+    },
+    "hera": {
+      "id": "hera",
+      "label": "Hera",
+      "short": "HE",
+      "badge": "p-hera",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/hera-foto.jpg",
+      "score": 7.21,
+      "cats": {
+        "tariffe": 6.8,
+        "assistenza": 7.73,
+        "app": 7.31,
+        "attivazione": 7.18,
+        "reputazione": 6.74
+      }
+    },
+    "enel": {
+      "id": "enel",
+      "label": "Enel",
+      "short": "EN",
+      "badge": "p-enel",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/enel.svg",
+      "score": 7.16,
+      "cats": {
+        "tariffe": 7.15,
+        "assistenza": 7.04,
+        "app": 7.62,
+        "attivazione": 7.23,
+        "reputazione": 6.72
+      }
+    },
+    "plenitude": {
+      "id": "plenitude",
+      "label": "Eni Plenitude",
+      "short": "PL",
+      "badge": "p-plenitude",
+      "logo": "https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg",
+      "score": 6.54,
+      "cats": {
+        "tariffe": 6.82,
+        "assistenza": 6.1,
+        "app": 6.93,
+        "attivazione": 6.31,
+        "reputazione": 6.82
+      }
+    }
   }
 }
-</script>
+  </script>
 
   <!-- ================== CONTROLLER ================== -->
   <script>

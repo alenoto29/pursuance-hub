@@ -13,7 +13,7 @@ Sintesi dei token e delle regole riusabili per pagine recensioni HTML/Gutenberg.
 | Secondary dark | `#018979` | hover teal, stato attivo secondario |
 | Success | `#00bc7d` | sentiment positivo, barre alte |
 | Warning | `#fd9a00` | sentiment neutro/intermedio |
-| Negative | `#ff2056` | criticita', barre basse |
+| Negative | `#ff2056` | criticità, barre basse |
 | Info blue | `#0c68d3` | informazione o dato di contesto |
 | Heading | `#212431` | titoli e testo forte |
 | Body | `#383c4c` | testo principale |
@@ -37,7 +37,7 @@ Body:
 - secondary: `--pn-teal`
 - status: `--pn-pos`, `--pn-neu`, `--pn-neg`
 
-Quando si adatta un template, preferire i token gia' presenti nel file invece di introdurre nuove variabili.
+Quando si adatta un template, preferire i token già presenti nel file invece di introdurre nuove variabili.
 
 ## Spacing, Radius, Ombre
 
@@ -61,7 +61,7 @@ Quando si adatta un template, preferire i token gia' presenti nel file invece di
 - Provider selector: logo, nome, stato `aria-pressed`, limite selezione se previsto dal JS.
 - Bar chart: label leggibile, valore visibile, colore coerente con score.
 - Source badge: piattaforma + community/canale, vicino al commento.
-- Deals block: preservare `<ppn-deals-list>` e `<ppn-deal>`.
+- Offers block: usare card HTML desktop/mobile del template (`.desktop-card` e `.mobile-card`), con CTA teal e bordo viola.
 
 ## Do / Don't
 

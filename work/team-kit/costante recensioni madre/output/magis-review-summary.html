@@ -1,0 +1,868 @@
+<style>
+  .ppn-magis-review-brief,
+  .ppn-magis-review-brief *,
+  .ppn-magis-review-brief *::before,
+  .ppn-magis-review-brief *::after {
+    box-sizing: border-box;
+    letter-spacing: 0;
+  }
+
+  .ppn-magis-review-brief {
+    --ppn-primary: #5a52ff;
+    --ppn-primary-dark: #3e38b2;
+    --ppn-primary-bg: #f6f5ff;
+    --ppn-teal: #02c5ae;
+    --ppn-ink: #212431;
+    --ppn-text: #383c4c;
+    --ppn-muted: #63697f;
+    --ppn-line: #e7e5e4;
+    --ppn-youtube: #ff0033;
+    --ppn-facebook: #1877f2;
+    --ppn-reddit: #ff4500;
+    --ppn-x: #111111;
+    margin: 22px 0;
+    border: 1px solid var(--ppn-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--ppn-text);
+    box-shadow: 0 10px 24px rgba(33, 36, 49, .08);
+  }
+
+  .ppn-magis-review-brief__top {
+    display: grid;
+    grid-template-columns: 172px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 20px 22px;
+    background: var(--ppn-primary-bg);
+    border-bottom: 1px solid var(--ppn-line);
+  }
+
+  .ppn-magis-review-brief__score-wrap {
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .ppn-magis-review-brief__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--ppn-muted);
+    font-size: .78rem;
+    line-height: 1.2;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .ppn-magis-review-brief__meta::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--ppn-teal);
+    box-shadow: 0 0 0 6px rgba(2, 197, 174, .16);
+    flex: 0 0 auto;
+  }
+
+  .ppn-magis-review-brief__score {
+    text-align: center;
+    padding: 4px 0;
+  }
+
+  .ppn-magis-review-brief__score strong {
+    display: block;
+    color: var(--ppn-primary);
+    font-size: 2.7rem;
+    line-height: 1;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ppn-magis-review-brief__score span {
+    display: block;
+    margin-top: 4px;
+    color: var(--ppn-muted);
+    font-weight: 800;
+  }
+
+  .ppn-magis-review-brief__mobile-rank {
+    display: none;
+  }
+
+  .ppn-magis-review-brief__rank {
+    min-width: 0;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid var(--ppn-line);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(33, 36, 49, .05);
+  }
+
+  .ppn-magis-review-brief__rank-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .ppn-magis-review-brief__rank-pos {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 0;
+    color: var(--ppn-primary);
+    font-size: 1.7rem;
+    line-height: 1;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ppn-magis-review-brief__rank-pos small {
+    color: var(--ppn-muted);
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .ppn-magis-review-brief__method {
+    color: var(--ppn-muted);
+    font-size: .78rem;
+    line-height: 1.35;
+    font-style: italic;
+  }
+
+  .ppn-magis-review-brief__method a {
+    color: var(--ppn-primary-dark);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .ppn-magis-review-brief__method a:hover {
+    text-decoration: underline;
+  }
+
+  .ppn-magis-review-brief__method.is-mobile {
+    display: none;
+  }
+
+  .ppn-magis-review-brief__copy {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .ppn-magis-review-brief__comments {
+    padding: 18px 20px 20px;
+    background: #fafaff;
+  }
+
+  .ppn-magis-review-brief__comments h3 {
+    margin: 0 0 10px;
+    color: var(--ppn-ink);
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .ppn-magis-review-brief .pn-comments-wrap {
+    position: relative;
+    border: 1px solid var(--ppn-line);
+    border-radius: 10px;
+    padding: 10px 42px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(33, 36, 49, .05);
+  }
+
+  .ppn-magis-review-brief .pn-comments {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 0;
+  }
+
+  .ppn-magis-review-brief .pn-comments::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ppn-magis-review-brief .pn-comments-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    width: 30px;
+    height: 42px;
+    transform: translateY(-50%);
+    border: 1px solid var(--ppn-line);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ppn-primary-dark);
+    font-size: 1.45rem;
+    line-height: 1;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(33, 36, 49, .1);
+  }
+
+  .ppn-magis-review-brief .pn-comments-nav:hover,
+  .ppn-magis-review-brief .pn-comments-nav:focus-visible {
+    background: var(--ppn-primary-bg);
+  }
+
+  .ppn-magis-review-brief .pn-comments-nav.is-prev {
+    left: 8px;
+  }
+
+  .ppn-magis-review-brief .pn-comments-nav.is-next {
+    right: 8px;
+  }
+
+  .ppn-magis-review-brief .pn-comment {
+    position: relative;
+    flex: 0 0 300px;
+    min-width: 300px;
+    border: 1px solid var(--ppn-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    scroll-snap-align: start;
+  }
+
+  .ppn-magis-review-brief .pn-source {
+    min-height: 28px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #ffffff;
+    font-size: .64rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .ppn-magis-review-brief .pn-source span:last-child {
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+  }
+
+  .ppn-magis-review-brief .pn-source.youtube { background: var(--ppn-youtube); }
+  .ppn-magis-review-brief .pn-source.facebook { background: var(--ppn-facebook); }
+  .ppn-magis-review-brief .pn-source.reddit { background: var(--ppn-reddit); }
+  .ppn-magis-review-brief .pn-source.x { background: var(--ppn-x); }
+
+  .ppn-magis-review-brief .pn-cbody {
+    padding: 9px;
+  }
+
+  .ppn-magis-review-brief .pn-cbody p {
+    margin: 0;
+    color: var(--ppn-text);
+    font-size: .79rem;
+    line-height: 1.42;
+  }
+
+  .ppn-magis-review-brief .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    color: var(--ppn-primary-dark);
+    font-size: .69rem;
+  }
+
+  .ppn-magis-review-brief .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--ppn-primary-dark);
+    font-size: .68rem;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  .ppn-magis-review-brief .pn-link:hover {
+    text-decoration: underline;
+  }
+
+  .ppn-magis-review-brief .pn-more {
+    display: inline;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ppn-primary-dark);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ppn-magis-review-brief .pn-more:hover,
+  .ppn-magis-review-brief .pn-more:focus-visible {
+    text-decoration: underline;
+  }
+
+  .ppn-magis-review-brief .pn-modal-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ppn-magis-review-brief .pn-comment-modal,
+  .ppn-magis-review-brief-modal-portal .pn-comment-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    isolation: isolate;
+  }
+
+  .ppn-magis-review-brief .pn-modal-toggle:checked ~ .pn-comment-modal,
+  .ppn-magis-review-brief-modal-portal .pn-comment-modal.ppn-js-open {
+    display: flex;
+  }
+
+  .ppn-magis-review-brief .pn-comments-wrap:has(.pn-modal-toggle:checked),
+  .ppn-magis-review-brief .pn-comments:has(.pn-modal-toggle:checked),
+  .ppn-magis-review-brief .pn-comment:has(.pn-modal-toggle:checked) {
+    overflow: visible;
+  }
+
+  .ppn-magis-review-brief .pn-modal-backdrop,
+  .ppn-magis-review-brief-modal-portal .pn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(22, 24, 33, .68);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+  }
+
+  .ppn-magis-review-brief-modal-portal {
+    --ppn-primary-dark: #3e38b2;
+    --ppn-text: #383c4c;
+    --ppn-line: #e7e5e4;
+    --ppn-youtube: #ff0033;
+    --ppn-facebook: #1877f2;
+    --ppn-reddit: #ff4500;
+    --ppn-x: #111111;
+  }
+
+  .ppn-magis-review-brief-modal-portal,
+  .ppn-magis-review-brief-modal-portal * {
+    box-sizing: border-box;
+    letter-spacing: 0;
+  }
+
+  .ppn-magis-review-brief .pn-comment-expanded,
+  .ppn-magis-review-brief-modal-portal .pn-comment-expanded {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 min(640px, calc(100vw - 36px));
+    max-width: min(640px, calc(100vw - 36px));
+    max-height: min(78vh, 720px);
+    overflow: auto;
+    border: 1px solid var(--ppn-line);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 22px 64px rgba(22, 24, 33, .30);
+  }
+
+  .ppn-magis-review-brief .pn-comment-expanded .pn-source,
+  .ppn-magis-review-brief-modal-portal .pn-comment-expanded .pn-source {
+    min-height: 42px;
+    padding: 0 58px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #ffffff;
+    font-size: .68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .ppn-magis-review-brief-modal-portal .pn-source.youtube { background: var(--ppn-youtube); }
+  .ppn-magis-review-brief-modal-portal .pn-source.facebook { background: var(--ppn-facebook); }
+  .ppn-magis-review-brief-modal-portal .pn-source.reddit { background: var(--ppn-reddit); }
+  .ppn-magis-review-brief-modal-portal .pn-source.x { background: var(--ppn-x); }
+
+  .ppn-magis-review-brief-modal-portal .pn-cbody {
+    padding: 16px;
+  }
+
+  .ppn-magis-review-brief-modal-portal .pn-cbody b {
+    display: block;
+    margin-top: 7px;
+    color: var(--ppn-primary-dark);
+    font-size: .69rem;
+  }
+
+  .ppn-magis-review-brief-modal-portal .pn-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--ppn-primary-dark);
+    font-size: .68rem;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  .ppn-magis-review-brief .pn-comment-expanded .pn-quote-full,
+  .ppn-magis-review-brief-modal-portal .pn-comment-expanded .pn-quote-full {
+    margin: 0;
+    color: var(--ppn-text);
+    font-size: .95rem;
+    line-height: 1.55;
+    white-space: pre-line;
+  }
+
+  .ppn-magis-review-brief .pn-modal-close,
+  .ppn-magis-review-brief-modal-portal .pn-modal-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  body.ppn-review-modal-lock {
+    overflow: hidden;
+  }
+
+  .ppn-magis-review-brief .pn-comment.is-more {
+    min-height: 145px;
+  }
+
+  .ppn-magis-review-brief .pn-comment.is-more .pn-cbody {
+    filter: blur(3px);
+    opacity: .38;
+    user-select: none;
+  }
+
+  .ppn-magis-review-brief .pn-more-card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ppn-magis-review-brief .pn-more-overlay {
+    position: absolute;
+    inset: 28px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .95));
+    text-align: center;
+  }
+
+  .ppn-magis-review-brief .pn-more-overlay a {
+    display: inline-flex;
+    max-width: 220px;
+    color: var(--ppn-primary-dark);
+    font-size: .84rem;
+    line-height: 1.35;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .ppn-magis-review-brief__top {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+
+    .ppn-magis-review-brief__meta {
+      justify-content: center;
+    }
+
+    .ppn-magis-review-brief__score {
+      width: 100%;
+      justify-self: center;
+      background: #ffffff;
+      border: 1px solid #ded8ca;
+      border-radius: 8px;
+      padding: 10px 8px;
+    }
+
+    .ppn-magis-review-brief__score strong {
+      font-size: 2.25rem;
+    }
+
+    .ppn-magis-review-brief__rank {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .ppn-magis-review-brief__rank-pos {
+      display: none;
+    }
+
+    .ppn-magis-review-brief__rank .ppn-magis-review-brief__method {
+      display: none;
+    }
+
+    .ppn-magis-review-brief__mobile-rank {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      margin-top: 7px;
+      color: var(--ppn-primary);
+      font-size: 1.15rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .ppn-magis-review-brief__mobile-rank small {
+      color: var(--ppn-muted);
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .ppn-magis-review-brief__score .ppn-magis-review-brief__method.is-mobile {
+      display: block;
+      margin-top: 7px;
+      font-size: .73rem;
+    }
+
+    .ppn-magis-review-brief__comments h3 {
+      text-align: center;
+    }
+
+    .ppn-magis-review-brief .pn-comments-wrap {
+      padding: 10px 38px;
+    }
+
+    .ppn-magis-review-brief .pn-comments {
+      overflow-x: hidden;
+      padding-right: 0;
+    }
+
+    .ppn-magis-review-brief .pn-comment {
+      flex: 0 0 100%;
+      min-width: 100%;
+    }
+
+    .ppn-magis-review-brief .pn-comment.is-mobile-hidden {
+      display: none;
+    }
+
+    .ppn-magis-review-brief .pn-comments-nav {
+      width: 28px;
+      height: 40px;
+    }
+
+    .ppn-magis-review-brief .pn-comment-modal,
+    .ppn-magis-review-brief-modal-portal .pn-comment-modal {
+      padding: 14px;
+    }
+
+    .ppn-magis-review-brief .pn-comment-expanded,
+    .ppn-magis-review-brief-modal-portal .pn-comment-expanded {
+      flex-basis: min(360px, calc(100vw - 28px));
+      max-width: min(360px, calc(100vw - 28px));
+      max-height: min(82vh, calc(100dvh - 28px));
+    }
+  }
+</style>
+
+<h2>Recensioni Magis: cosa emerge dalle opinioni dei clienti</h2>
+
+<div class="ppn-magis-review-brief">
+  <div class="ppn-magis-review-brief__top">
+    <div class="ppn-magis-review-brief__score-wrap">
+      <div class="ppn-magis-review-brief__meta">79 commenti analizzati</div>
+      <div class="ppn-magis-review-brief__score">
+        <strong>7,4</strong>
+        <span>voto medio /10</span>
+        <div class="ppn-magis-review-brief__mobile-rank">#5<small>di 14 fornitori nel confronto</small></div>
+        <div class="ppn-magis-review-brief__method is-mobile">In base all'<a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/recensioni/">analisi dei commenti raccolti sui social</a></div>
+      </div>
+    </div>
+
+    <div class="ppn-magis-review-brief__rank" aria-label="Posizionamento Magis">
+      <div class="ppn-magis-review-brief__rank-head">
+        <div class="ppn-magis-review-brief__rank-pos">#5<small>di 14 fornitori nel confronto</small></div>
+        <div class="ppn-magis-review-brief__method">In base all'<a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/recensioni/">analisi dei commenti raccolti sui social</a></div>
+      </div>
+      <p class="ppn-magis-review-brief__copy">Dai commenti emerge il profilo di un fornitore <strong>storico</strong>, con segnali positivi su <strong>prezzo fisso e affidabilità percepita</strong>; restano da valutare <strong>assistenza, rincari e pratiche amministrative</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ppn-magis-review-brief__comments">
+    <h3>Alcuni commenti analizzati</h3>
+
+    <div class="pn-comments-wrap">
+      <button class="pn-comments-nav is-prev" type="button" aria-label="Commento precedente">&#8249;</button>
+      <div class="pn-comments">
+        <article class="pn-comment">
+          <div class="pn-source reddit"><span>Reddit</span><span>mg95tux</span></div>
+          <div class="pn-cbody">
+            <p class="pn-quote">La compagnia è affidabile, è la somma di AIM (municipalizzata Vicenza) e AGSM (Verona) Se la tariffa ti torna, non vedo perché no</p>
+            <b>mg95tux</b><a class="pn-link" href="https://www.reddit.com/r/bollette/comments/1rowsji/offerta_magis_agsm/o9gvfy8/" rel="noopener">Apri thread</a>
+          </div>
+        </article>
+        <article class="pn-comment">
+          <div class="pn-source facebook"><span>Facebook</span><span>Emanuele Chichi</span></div>
+          <div class="pn-cbody">
+            <input class="pn-modal-toggle" type="checkbox" id="ppn-magis-comment-01" aria-hidden="true">
+            <p class="pn-quote">AGSM AIM Energia Se si prova a chiamare si passano delle mezz&#x27;ore ad aspettare, poi si chiede di essere ricontattati e nulla!!!... <label class="pn-more" for="ppn-magis-comment-01" role="button" tabindex="0">Scopri di più</label></p>
+            <div class="pn-comment-modal" role="dialog" aria-modal="true" aria-label="Commento completo">
+              <label class="pn-modal-backdrop" for="ppn-magis-comment-01" aria-label="Chiudi commento completo"></label>
+              <article class="pn-comment pn-comment-expanded" role="document">
+                <label class="pn-modal-close" for="ppn-magis-comment-01" role="button" tabindex="0" aria-label="Chiudi">&times;</label>
+                <div class="pn-source facebook"><span>Facebook</span><span>Emanuele Chichi</span></div>
+                <div class="pn-cbody">
+                  <p class="pn-quote pn-quote-full">AGSM AIM Energia Se si prova a chiamare si passano delle mezz&#x27;ore ad aspettare, poi si chiede di essere ricontattati e nulla!!! Quindi a cosa serve la pagina dei contatti se poi nessuno risponde?!?</p>
+                  <b>Emanuele Chichi</b><a class="pn-link" href="https://www.facebook.com/MagisEnergia/posts/pfbid02DSESJbpfaZxtZUo2KQ9ZavJpLVLvh9vpnvSUfUe9qWBPuJ4S3w6Y7H4HoNEgcuqTl?comment_id=715309148165239&amp;reply_comment_id=1286026749490130" rel="noopener">Vedi post originale</a>
+                </div>
+              </article>
+            </div>
+            <b>Emanuele Chichi</b><a class="pn-link" href="https://www.facebook.com/MagisEnergia/posts/pfbid02DSESJbpfaZxtZUo2KQ9ZavJpLVLvh9vpnvSUfUe9qWBPuJ4S3w6Y7H4HoNEgcuqTl?comment_id=715309148165239&amp;reply_comment_id=1286026749490130" rel="noopener">Vedi post originale</a>
+          </div>
+        </article>
+        <article class="pn-comment is-mobile-hidden">
+          <div class="pn-source facebook"><span>Facebook</span><span>Murad Saeed</span></div>
+          <div class="pn-cbody">
+            <p class="pn-quote">Ho già pagato la bolletta della luce, ma nell&#x27;app Magis risulta ancora &quot;non pagata&quot;. Quando provo a richiedere la modifica dello stato della bolletta, ricevo sempre un errore. Mi trovo a Vicenza, come posso risolvere?</p>
+            <b>Murad Saeed</b><a class="pn-link" href="https://www.facebook.com/reel/1471715851174274/?comment_id=3473875206093179" rel="noopener">Vedi post originale</a>
+          </div>
+        </article>
+
+        <article class="pn-comment is-more" aria-label="Altri commenti disponibili nella pagina recensioni Magis">
+          <a class="pn-more-card-link" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/recensioni/#cluster-tariffe-risparmio" aria-label="Vai alla sezione recensioni Magis"></a>
+          <div class="pn-source reddit"><span>Reddit</span><span>Playful-Club-2640</span></div>
+          <div class="pn-cbody" aria-hidden="true">
+            <p class="pn-quote">Si, Vedo che le foto si vedono sfocate, aggiungi qui i dettagli: Magis fisso 24 mesi: 0,1079 con fisso annuo 96€...</p>
+            <b>Playful-Club-2640</b><span class="pn-link">Apri thread</span>
+          </div>
+          <div class="pn-more-overlay">
+            <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/recensioni/#cluster-tariffe-risparmio">Per vedere tutti i commenti e la nostra analisi, clicca qui per consultare la pagina recensioni Magis</a>
+          </div>
+        </article>
+      </div>
+      <button class="pn-comments-nav is-next" type="button" aria-label="Commento successivo">&#8250;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    if (window.__MagisReviewModalPortalReady) return;
+    window.__MagisReviewModalPortalReady = true;
+
+    document.querySelectorAll('.ppn-magis-review-brief .pn-comments-wrap').forEach(function (wrap) {
+      var rail = wrap.querySelector('.pn-comments');
+      var prev = wrap.querySelector('.pn-comments-nav.is-prev');
+      var next = wrap.querySelector('.pn-comments-nav.is-next');
+      if (!rail || !prev || !next) return;
+
+      function move(direction) {
+        if (window.matchMedia('(min-width: 701px)').matches) {
+          rail.scrollTo({
+            left: direction > 0 ? rail.scrollWidth - rail.clientWidth : 0,
+            behavior: 'smooth'
+          });
+          return;
+        }
+
+        var card = rail.querySelector('.pn-comment');
+        var step = card ? card.getBoundingClientRect().width + 8 : 308;
+        rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
+
+      prev.addEventListener('click', function () { move(-1); });
+      next.addEventListener('click', function () { move(1); });
+    });
+
+    var activeTrigger = null;
+    var activeToggle = null;
+    var portal = null;
+
+    function closest(el, selector) {
+      while (el && el !== document) {
+        if (el.matches && el.matches(selector)) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function ensurePortal() {
+      if (portal) return portal;
+      portal = document.createElement('div');
+      portal.className = 'ppn-magis-review-brief-modal-portal';
+      portal.setAttribute('data-magis-modal-portal', '');
+      document.body.appendChild(portal);
+      return portal;
+    }
+
+    function closeModal() {
+      if (portal) portal.innerHTML = '';
+      document.body.classList.remove('ppn-review-modal-lock');
+      if (activeToggle) activeToggle.checked = false;
+      if (activeTrigger && activeTrigger.focus) activeTrigger.focus();
+      activeTrigger = null;
+      activeToggle = null;
+    }
+
+    function openModal(trigger) {
+      var id = trigger.getAttribute('for');
+      var toggle = id ? document.getElementById(id) : null;
+      var source = toggle ? toggle.parentNode.querySelector('.pn-comment-modal') : null;
+      if (!source) return;
+
+      var clone = source.cloneNode(true);
+      clone.classList.add('ppn-js-open');
+      clone.setAttribute('aria-hidden', 'false');
+      Array.prototype.forEach.call(clone.querySelectorAll('.pn-modal-backdrop, .pn-modal-close'), function (label) {
+        label.removeAttribute('for');
+        label.setAttribute('role', 'button');
+        if (!label.hasAttribute('tabindex')) label.setAttribute('tabindex', '0');
+      });
+
+      activeTrigger = trigger;
+      activeToggle = toggle;
+      if (activeToggle) activeToggle.checked = false;
+
+      ensurePortal().innerHTML = '';
+      portal.appendChild(clone);
+      document.body.classList.add('ppn-review-modal-lock');
+      var close = clone.querySelector('.pn-modal-close');
+      if (close && close.focus) close.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = closest(event.target, '.ppn-magis-review-brief .pn-more[for^="ppn-magis-comment-"]');
+      if (trigger) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.contains(event.target) && closest(event.target, '.pn-modal-backdrop, .pn-modal-close')) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var trigger = closest(event.target, '.ppn-magis-review-brief .pn-more[for^="ppn-magis-comment-"]');
+      if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openModal(trigger);
+        return;
+      }
+
+      if (portal && portal.firstChild && closest(event.target, '.pn-modal-backdrop, .pn-modal-close') && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+
+<!-- CTA CLASSIFICA FORNITORI -->
+<style>
+  .pn-ranking-jump {
+    margin: 24px auto;
+    padding: 14px 16px;
+    border: 1px solid #dde2f7;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 4px 18px rgba(33, 36, 49, .06);
+  }
+
+  .pn-ranking-jump-copy { min-width: 0; }
+
+  .pn-ranking-jump-title {
+    margin: 0;
+    color: #555;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pn-ranking-jump-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #5a52ff;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(90, 82, 255, .20);
+  }
+
+  .pn-ranking-jump-link:hover,
+  .pn-ranking-jump-link:focus-visible {
+    background: #4841dd;
+    color: #fff;
+    outline: 0;
+  }
+
+  @media (max-width: 640px) {
+    .pn-ranking-jump {
+      justify-content: center;
+      padding: 12px;
+      gap: 0;
+    }
+
+    .pn-ranking-jump-copy { display: none; }
+    .pn-ranking-jump-link { width: 100%; }
+  }
+</style>
+
+<div class="pn-ranking-jump">
+  <div class="pn-ranking-jump-copy">
+    <p class="pn-ranking-jump-title">Scopri dove si posiziona questo fornitore rispetto agli altri!</p>
+  </div>
+  <a class="pn-ranking-jump-link" href="https://www.papernest.it/luce-gas/compara/classifica-recensioni-fornitori/">
+    Classifica recensioni fornitori completa <span aria-hidden="true">&#8594;</span>
+  </a>
+</div>
+<!-- /CTA CLASSIFICA FORNITORI -->

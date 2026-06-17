@@ -1,0 +1,135 @@
+{
+  "provider": "E.ON",
+  "version": "v2",
+  "generated_at": "2026-06-02",
+  "source_raw_csv": "data/raw/commenti social fornitori - E.ON.csv",
+  "raw_rows": 46,
+  "included_comments": 43,
+  "excluded_comments": 3,
+  "excluded_reasons": {
+    "riferimento esplicito a wattene.it, escluso secondo guida operativa": 2,
+    "non valuta E.ON come fornitore energia: cita solo Kraken in un confronto su Octopus": 1
+  },
+  "sentiment_distribution": {
+    "positivo": 16,
+    "neutro": 12,
+    "negativo": 15
+  },
+  "target_scope_distribution": {
+    "diretto": 35,
+    "indiretto": 7,
+    "misto": 1
+  },
+  "cluster_confidence_distribution": {
+    "alta": 27,
+    "media": 15,
+    "bassa": 1
+  },
+  "primary_cluster_counts": {
+    "Tariffe e risparmio": 20,
+    "Assistenza e cambio tariffa": 6,
+    "App, bolletta e digitale": 2,
+    "Attivazione e cambio fornitore": 4,
+    "Reputazione e trasparenza": 11
+  },
+  "secondary_cluster_counts": {
+    "Tariffe e risparmio": 10,
+    "Assistenza e cambio tariffa": 4,
+    "App, bolletta e digitale": 2,
+    "Attivazione e cambio fornitore": 13,
+    "Reputazione e trasparenza": 9
+  },
+  "formula": {
+    "B": 2.5,
+    "m": 10,
+    "alpha": {
+      "Tariffe e risparmio": 0.3,
+      "Assistenza e cambio tariffa": 0.3,
+      "App, bolletta e digitale": 0.15,
+      "Attivazione e cambio fornitore": 0.15,
+      "Reputazione e trasparenza": 0.1
+    }
+  },
+  "raw_overall": 7.148396,
+  "overall": 7.444873,
+  "hypothetical_ranking_source": "reports/riepilogo_punteggi_fornitori_2026-05-26.md + E.ON v2",
+  "hypothetical_position": 5,
+  "hypothetical_total_providers": 15,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 20,
+      "sum_w_i": 17.8425,
+      "mu_k": 0.1219,
+      "Bonus_k_raw": 2.8047,
+      "Score_k_raw": 7.8047,
+      "lambda_k": 0.6667,
+      "Bonus_k": 2.7031,
+      "Score_k": 7.7031,
+      "positivi": 8,
+      "neutri": 10,
+      "negativi": 2
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 6,
+      "sum_w_i": 4.785,
+      "mu_k": -0.1812,
+      "Bonus_k_raw": 2.0469,
+      "Score_k_raw": 7.0469,
+      "lambda_k": 0.375,
+      "Bonus_k": 2.3301,
+      "Score_k": 7.3301,
+      "positivi": 2,
+      "neutri": 0,
+      "negativi": 4
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 2,
+      "sum_w_i": 1.8675,
+      "mu_k": -0.3975,
+      "Bonus_k_raw": 1.5062,
+      "Score_k_raw": 6.5062,
+      "lambda_k": 0.1667,
+      "Bonus_k": 2.3344,
+      "Score_k": 7.3344,
+      "positivi": 0,
+      "neutri": 0,
+      "negativi": 2
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 4,
+      "sum_w_i": 3.29,
+      "mu_k": -0.4762,
+      "Bonus_k_raw": 1.3095,
+      "Score_k_raw": 6.3095,
+      "lambda_k": 0.2857,
+      "Bonus_k": 2.1598,
+      "Score_k": 7.1598,
+      "positivi": 0,
+      "neutri": 1,
+      "negativi": 3
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 11,
+      "sum_w_i": 8.88,
+      "mu_k": 0.0823,
+      "Bonus_k_raw": 2.7057,
+      "Score_k_raw": 7.7057,
+      "lambda_k": 0.5238,
+      "Bonus_k": 2.6077,
+      "Score_k": 7.6077,
+      "positivi": 6,
+      "neutri": 1,
+      "negativi": 4
+    }
+  ]
+}

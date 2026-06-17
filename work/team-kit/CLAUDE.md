@@ -11,9 +11,6 @@ Profilo team + processo standard end-to-end → `contesto_team.md`. Architettura
 
 ## Struttura
 
-> **Subtree generati**: `page-checker/`, `design-system/`, `skills/arera-comparator/`, `skills/ui-ux-pro-max/` sono copie dei canonici nel repo, NON tracciate in git. Rigenerarle con `python3 work/team-kit/build_team_kit.py` prima di condividere il kit.
-
-
 ```
 team-kit/
 ├── CLAUDE.md                  ← questo file
@@ -58,6 +55,7 @@ Dettagli completi → `architettura-reference.md`.
 | seo-audit-bundle | `skills/seo-audit-bundle/{seo-audit,page-analyzer,serp-analyzer,gap-finder,data-analyzer}/` | **Bundle 5 sub-skill** per audit SEO completo (orchestrator + analyzer) |
 | ui-ux-pro-max | `skills/ui-ux-pro-max/SKILL.md` | UI/UX (templates, scripts, data) — include LICENSE propria |
 | skill-builder | `skills/skill-builder/SKILL.md` | Crea/migliora skill seguendo l'anatomia canonica |
+| component-inserter | `skills/component-inserter/SKILL.md` | Inserisce componenti riusabili dalla libreria in pagine WP — Scenario A (brief → HTML) e B (Content esistente → Content modificato). Nome componente in italiano, markup byte-identico al donor |
 | papernest-review-page-builder | `reviews/SKILL.md` | Pagine recensioni fornitori energia (replica template Octopus) — usa `assets/templates/`, `references/`, `guardrails/` |
 
 ### Routing (in ordine)
@@ -110,6 +108,15 @@ Validi per QUALSIASI output HTML destinato a papernest.it (Gutenberg).
 | Selettore `~` | Funziona solo tra siblings diretti dello stesso parent |
 | Plugin | Zero — non si possono installare plugin |
 | Font external | Non caricare font esterni — usare quelli già nel tema |
+
+## Trigger automatico: component-inserter
+
+La skill si attiva automaticamente quando il messaggio contiene:
+- Le parole **mettimi**, **inserisci componente**, **aggiungi componente**
+- Il nome di un componente dalla lista (es. "Lista passaggi stilizzata con numeri", "Tabella comparativa stilizzata", "Box callout bordo viola", ...)
+
+In questi casi: leggi `skills/component-inserter/SKILL.md` prima di rispondere.
+Guida completa → `skills/component-inserter/GUIDE.md`
 
 ## Brief SEO (input principale di content-revamp)
 

@@ -1,0 +1,89 @@
+{
+  "provider": "EDISON",
+  "version": "v1",
+  "source": "data/raw/commenti social fornitori - EDISON.csv",
+  "commenti_inclusi": 30,
+  "commenti_esclusi": 0,
+  "overall": 7.391629,
+  "overall_raw_no_robustezza": 6.789606,
+  "cluster_scores": [
+    {
+      "cluster": "Tariffe e risparmio",
+      "alpha_k": 0.3,
+      "n_k": 20,
+      "positivi": 11,
+      "neutri": 2,
+      "negativi": 7,
+      "sum_w": 17.5475,
+      "mu_k": 0.067552,
+      "bonus_raw": 2.668881,
+      "lambda_k": 0.666667,
+      "score_k": 7.612587,
+      "score_raw_no_robustezza": 7.668881
+    },
+    {
+      "cluster": "Assistenza e cambio tariffa",
+      "alpha_k": 0.3,
+      "n_k": 2,
+      "positivi": 0,
+      "neutri": 1,
+      "negativi": 1,
+      "sum_w": 1.5525,
+      "mu_k": -0.294928,
+      "bonus_raw": 1.762681,
+      "lambda_k": 0.166667,
+      "score_k": 7.377114,
+      "score_raw_no_robustezza": 6.762681
+    },
+    {
+      "cluster": "App, bolletta e digitale",
+      "alpha_k": 0.15,
+      "n_k": 2,
+      "positivi": 0,
+      "neutri": 0,
+      "negativi": 2,
+      "sum_w": 1.85,
+      "mu_k": -0.802973,
+      "bonus_raw": 0.492568,
+      "lambda_k": 0.166667,
+      "score_k": 7.165428,
+      "score_raw_no_robustezza": 5.492568
+    },
+    {
+      "cluster": "Attivazione e cambio fornitore",
+      "alpha_k": 0.15,
+      "n_k": 3,
+      "positivi": 0,
+      "neutri": 0,
+      "negativi": 3,
+      "sum_w": 2.655,
+      "mu_k": -0.529802,
+      "bonus_raw": 1.175494,
+      "lambda_k": 0.230769,
+      "score_k": 7.194345,
+      "score_raw_no_robustezza": 6.175494
+    },
+    {
+      "cluster": "Reputazione e trasparenza",
+      "alpha_k": 0.1,
+      "n_k": 3,
+      "positivi": 1,
+      "neutri": 0,
+      "negativi": 2,
+      "sum_w": 2.625,
+      "mu_k": -0.160286,
+      "bonus_raw": 2.099286,
+      "lambda_k": 0.230769,
+      "score_k": 7.407527,
+      "score_raw_no_robustezza": 7.099286
+    }
+  ],
+  "sentiment_distribution": {
+    "positivo": 12,
+    "negativo": 15,
+    "neutro": 3
+  },
+  "avg_s_i": -0.091667,
+  "avg_q_i": 0.8,
+  "avg_r_i": 0.821667
+}
