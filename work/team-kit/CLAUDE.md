@@ -13,14 +13,23 @@ Profilo team + processo standard end-to-end → `contesto_team.md`. Architettura
 
 ```
 team-kit/
-├── CLAUDE.md                  ← questo file
-├── contesto_team.md           ← chi siamo, processo, regole qualità contenuto
-├── architettura-reference.md  ← spec-driven, anatomia SKILL.md, pattern L4, Output Contract
-├── design-system/             ← Design System CAT (gate HTML/CSS) — ha CLAUDE.md proprio
-├── skills/                    ← skill condivise (vedi tabella sotto)
-├── reviews/                   ← skill `papernest-review-page-builder` + template intro/body
-├── acquisizione/              ← scratch (placeholder)
-└── numero_verde/              ← scratch (placeholder)
+├── CLAUDE.md                       ← questo file
+├── contesto_team.md                ← chi siamo, processo, regole qualità contenuto
+├── architettura-reference.md       ← spec-driven, anatomia SKILL.md, pattern L4, Output Contract
+├── design-system/                  ← Design System CAT (gate HTML/CSS) — ha CLAUDE.md proprio
+├── skills/                         ← skill condivise (vedi tabella sotto)
+├── reviews/                        ← skill `papernest-review-page-builder` + template intro/body
+├── costante recensioni madre/      ← skill `papernest-provider-review-summary` (blocco H2 recensioni, pattern Enel)
+├── creazione_articoli_da_brief/    ← skill pagina numero-verde/contatti fornitore da brief (README + SKILL.md)
+├── unique-content/                 ← skill angoli editoriali unici per pagina fornitore (SKILL.md)
+├── PR/                             ← skill outreach giornalisti (db-expander, db-sport-expander, email-finder) — ha README proprio
+├── pulizia 4xx/                    ← tool fix link interni 404 (CSV WP export + Screaming Frog → output) — ha CLAUDE.md proprio
+├── page-checker/                   ← audit pagina migrata (Script pyton/ + references/ + scratch/)
+├── recensioni-sentiment/           ← progetto sentiment recensioni (path con spazio interno assente, OK)
+├── Caveman/                        ← skill plugin "caveman mode" vendored (compressione token) — repo proprio, non operativo
+├── AAA_before start/               ← scratch onboarding (grillme.md, write a skill.md, skills-lock.json)
+├── acquisizione/                   ← scratch (placeholder)
+└── numero_verde/                   ← scratch (placeholder)
 ```
 
 `design-system/CLAUDE.md` è la fonte autorevole per palette, typography, spacing, componenti CAT, Do's & Don'ts del design team. Leggere SEMPRE prima di scrivere HTML/CSS per papernest.it.
@@ -56,6 +65,15 @@ Dettagli completi → `architettura-reference.md`.
 | ui-ux-pro-max | `skills/ui-ux-pro-max/SKILL.md` | UI/UX (templates, scripts, data) — include LICENSE propria |
 | skill-builder | `skills/skill-builder/SKILL.md` | Crea/migliora skill seguendo l'anatomia canonica |
 | component-inserter | `skills/component-inserter/SKILL.md` | Inserisce componenti riusabili dalla libreria in pagine WP — Scenario A (brief → HTML) e B (Content esistente → Content modificato). Nome componente in italiano, markup byte-identico al donor |
+| content-dedup-cluster-kit | `skills/content-dedup-cluster-kit/SKILL.md` | Dedup + clustering contenuti (anti-cannibalizzazione) |
+| papernest-italian-final-check | `skills/papernest-italian-final-check/SKILL.md` | Proofreading italiano pre-pubblicazione su HTML/URL (2 fasi + gate umano). Solo lingua, MAI dati/prezzi/link/markup |
+| grill-me | `skills/grill-me/SKILL.md` | Interview/stress-test piano o insight (pure interview, non scrive doc) |
+| pr-db-expander | `skills/pr-db-expander/` + `PR/pr-db-expander/` | Espande DB giornalisti per outreach (vedi `PR/README.md`) |
+| pr-db-sport-expander | `skills/pr-db-sport-expander/` + `PR/pr-db-sport-expander/` | Variante sport del db-expander |
+| pr-email-finder | `skills/pr-email-finder/` + `PR/pr-email-finder/` | Trova email redazionali giornali Small senza contatto |
+| papernest-provider-review-summary | `costante recensioni madre/SKILL.md` | Blocco H2 review-summary fornitore (score, ranking, social cards, CTA) — pattern Enel |
+| unique-content | `unique-content/SKILL.md` | Angoli editoriali unici per pagina fornitore (cosa né fornitore né competitor dicono) |
+| creazione-articoli-da-brief | `creazione_articoli_da_brief/SKILL.md` | Pagina numero-verde/contatti fornitore da brief, pronta WordPress |
 | papernest-review-page-builder | `reviews/SKILL.md` | Pagine recensioni fornitori energia (replica template Octopus) — usa `assets/templates/`, `references/`, `guardrails/` |
 
 ### Routing (in ordine)
