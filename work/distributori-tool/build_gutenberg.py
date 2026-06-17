@@ -2,6 +2,7 @@
 """Create a Gutenberg Custom HTML block."""
 
 import argparse
+import base64
 from html import escape
 from pathlib import Path
 
@@ -71,6 +72,12 @@ def main() -> None:
         type=Path,
         default=ROOT / "wordpress-iframe-embed.html",
         help="Small WordPress snippet that embeds the hosted widget.",
+    )
+    parser.add_argument(
+        "--wp-data-iframe-output",
+        type=Path,
+        default=ROOT / "wordpress-data-iframe-embed.html",
+        help="Copy-paste iframe using a data URL, for WordPress fields that block scripts/srcdoc.",
     )
     parser.add_argument(
         "--hosted-url",
@@ -161,6 +168,24 @@ def main() -> None:
     wp_embed_target.parent.mkdir(parents=True, exist_ok=True)
     wp_embed_target.write_text(wp_embed, encoding="utf-8")
     print(f"Wrote {wp_embed_target.name} ({wp_embed_target.stat().st_size:,} bytes)")
+
+    data_url = "data:text/html;base64," + base64.b64encode(
+        iframe_doc.encode("utf-8")
+    ).decode("ascii")
+    wp_data_embed = (
+        "<!-- Incolla questo in WordPress se script inline e srcdoc sono bloccati -->\n"
+        '<div style="width:100%;max-width:760px;margin:0 auto;">\n'
+        '<iframe title="Trova il tuo distributore luce e gas" '
+        f'src="{data_url}" '
+        'loading="lazy" '
+        'style="width:100%;height:680px;border:0;display:block;overflow:hidden;" '
+        'referrerpolicy="no-referrer"></iframe>\n'
+        "</div>\n"
+    )
+    wp_data_embed_target = args.wp_data_iframe_output
+    wp_data_embed_target.parent.mkdir(parents=True, exist_ok=True)
+    wp_data_embed_target.write_text(wp_data_embed, encoding="utf-8")
+    print(f"Wrote {wp_data_embed_target.name} ({wp_data_embed_target.stat().st_size:,} bytes)")
 
     if args.write_data_script:
         data_target = ROOT / "distributori-data.js"

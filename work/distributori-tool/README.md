@@ -50,6 +50,10 @@ anche gli script dentro `srcdoc`. In quel caso usare `wordpress-iframe-embed.htm
 il widget vive in `hosted-widget.html` e WordPress riceve solo un iframe con `src`
 pubblico, senza script inline.
 
+Se non si vuole dipendere da hosting esterno, usare `wordpress-data-iframe-embed.html`:
+contiene un iframe `data:` self-contained. E' l'ultima variante copy-paste possibile
+prima di dover passare da shortcode/plugin o da un file statico caricato sul sito.
+
 Per rigenerare prima il dataset compatto:
 
 ```bash
@@ -62,6 +66,7 @@ In WordPress aggiungere un blocco **HTML personalizzato** e incollare l'intero
 contenuto di `gutenberg-block.html`. Nei campi che filtrano gli script inline,
 incollare invece l'intero contenuto di `gutenberg-block-iframe.html`.
 Nei campi piu' restrittivi incollare solo `wordpress-iframe-embed.html`.
+Se l'hosting esterno non e' disponibile, incollare `wordpress-data-iframe-embed.html`.
 
 Non usare i blocchi Codice, Paragrafo o HTML convertito. Per vedere il risultato usare
 **Anteprima** o la pagina pubblicata: Gutenberg non esegue JavaScript nell'editor.
