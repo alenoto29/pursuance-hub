@@ -52,7 +52,7 @@ def run() -> None:
 
         trapani = browser.new_page(viewport={"width": 1024, "height": 768})
         trapani.goto(BASE_URL, wait_until="networkidle")
-        select_location(trapani, "91100", "Trapani (TP)")
+        select_location(trapani, "trapani", "Trapani (TP)")
         assert trapani.get_by_role("heading", name="Trapani (TP)").is_visible()
         assert not trapani.locator(".dt-loader").is_visible()
 

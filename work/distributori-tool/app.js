@@ -22,6 +22,8 @@
   let places = [];
   let matches = [];
   let activeIndex = -1;
+  let dataReady = false;
+  let dataPromise = null;
 
   const normalize = (value) => value
     .toLocaleLowerCase("it")
@@ -212,6 +214,12 @@
       closeSuggestions();
       return;
     }
+    if (!dataReady) {
+      suggestions.innerHTML = '<li class="dt-unavailable">Caricamento dati in corso...</li>';
+      suggestions.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      return;
+    }
     renderSuggestions();
   });
 
@@ -250,62 +258,91 @@
 
   const dataSource = root.dataset.source;
   const loadData = () => {
-    if (window.__DT_DISTRIBUTORI_DATA__) {
-      return Promise.resolve(window.__DT_DISTRIBUTORI_DATA__);
+    try {
+      if (window.__DT_DISTRIBUTORI_DATA__) {
+        return Promise.resolve(window.__DT_DISTRIBUTORI_DATA__);
+      }
+      if (!dataSource) {
+        return Promise.reject(new Error("Missing data source"));
+      }
+      if (dataSource.endsWith(".js")) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          const timeout = window.setTimeout(() => {
+            script.remove();
+            reject(new Error("Data load timeout"));
+          }, 10000);
+          script.src = dataSource;
+          script.async = true;
+          script.onload = () => {
+            window.clearTimeout(timeout);
+            if (window.__DT_DISTRIBUTORI_DATA__) {
+              resolve(window.__DT_DISTRIBUTORI_DATA__);
+            } else {
+              reject(new Error("Invalid data script"));
+            }
+          };
+          script.onerror = () => {
+            window.clearTimeout(timeout);
+            reject(new Error("Data script unavailable"));
+          };
+          document.head.appendChild(script);
+        });
+      }
+      return Promise.race([
+        fetch(dataSource).then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        }),
+        new Promise((_, reject) => window.setTimeout(
+          () => reject(new Error("Data load timeout")),
+          10000
+        ))
+      ]);
+    } catch (error) {
+      return Promise.reject(error);
     }
-    if (dataSource.endsWith(".js")) {
-      return new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        const timeout = window.setTimeout(() => {
-          script.remove();
-          reject(new Error("Data load timeout"));
-        }, 10000);
-        script.src = dataSource;
-        script.async = true;
-        script.onload = () => {
-          window.clearTimeout(timeout);
-          if (window.__DT_DISTRIBUTORI_DATA__) {
-            resolve(window.__DT_DISTRIBUTORI_DATA__);
-          } else {
-            reject(new Error("Invalid data script"));
-          }
-        };
-        script.onerror = () => {
-          window.clearTimeout(timeout);
-          reject(new Error("Data script unavailable"));
-        };
-        document.head.appendChild(script);
-      });
-    }
-    return Promise.race([
-      fetch(dataSource).then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      }),
-      new Promise((_, reject) => window.setTimeout(
-        () => reject(new Error("Data load timeout")),
-        10000
-      ))
-    ]);
   };
 
-  loadData()
-    .then((data) => {
-      places = expandDataset(data).map((place) => ({
-        ...place,
-        searchName: normalize(`${place.municipality} ${place.province} ${place.region}`)
-      }));
-      search.classList.add("dt-ready");
-      input.disabled = false;
-      status.textContent = "Ricerca pronta";
-    })
-    .catch(() => {
-      search.classList.add("dt-ready");
-      input.disabled = true;
-      results.hidden = false;
-      results.innerHTML = '<div class="dt-error-state" role="alert"><strong>Impossibile caricare i dati.</strong><br>Ricarica la pagina o riprova tra poco.</div>';
-      status.textContent = "Errore nel caricamento dei dati";
-    });
+  const ensureData = () => {
+    if (dataReady) return Promise.resolve();
+    if (dataPromise) return dataPromise;
 
-  input.disabled = true;
+    search.classList.remove("dt-ready");
+    status.textContent = "Caricamento dati";
+    dataPromise = loadData()
+      .then((data) => {
+        places = expandDataset(data).map((place) => ({
+          ...place,
+          searchName: normalize(`${place.municipality} ${place.province} ${place.region}`)
+        }));
+        dataReady = true;
+        search.classList.add("dt-ready");
+        input.disabled = false;
+        status.textContent = "Ricerca pronta";
+      })
+      .catch(() => {
+        search.classList.add("dt-ready");
+        input.disabled = true;
+        results.hidden = false;
+        results.innerHTML = '<div class="dt-error-state" role="alert"><strong>Impossibile caricare i dati.</strong><br>Ricarica la pagina o riprova tra poco.</div>';
+        status.textContent = "Errore nel caricamento dei dati";
+      });
+    return dataPromise;
+  };
+
+  input.addEventListener("focus", () => {
+    ensureData();
+  }, { once: true });
+
+  input.addEventListener("input", () => {
+    if (!dataReady) {
+      ensureData().then(() => {
+        if (input.value.trim()) renderSuggestions();
+      });
+    }
+  });
+
+  search.classList.add("dt-ready");
+  input.disabled = false;
 })();

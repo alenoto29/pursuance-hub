@@ -30,13 +30,27 @@ Il frontend non effettua chiamate esterne: carica solo `data/distributors.json`.
 
 ## Gutenberg
 
-Generare il frammento self-contained:
+Generare il frammento WordPress self-contained:
 
 ```bash
 python3 build_gutenberg.py
 ```
 
-Il blocco generato usa l'URL pubblico del dataset compatto. Per rigenerarlo localmente:
+Il file da consegnare/incollare e' `gutenberg-block.html`.
+Contiene markup, CSS, JavaScript e dataset compatto inline: non richiede Apps Script,
+upload manuali, CDN o chiamate esterne obbligatorie a runtime.
+
+Se WordPress non esegue gli script nel campo in cui viene incollato il blocco
+(sintomo: rotella che gira all'infinito e nessun suggerimento durante la ricerca),
+usare `gutenberg-block-iframe.html`: contiene lo stesso widget isolato in un iframe
+self-contained e lazy-loaded.
+
+Se anche `gutenberg-block-iframe.html` non funziona, il campo WordPress sta filtrando
+anche gli script dentro `srcdoc`. In quel caso usare `wordpress-iframe-embed.html`:
+il widget vive in `hosted-widget.html` e WordPress riceve solo un iframe con `src`
+pubblico, senza script inline.
+
+Per rigenerare prima il dataset compatto:
 
 ```bash
 python3 build_data.py --caps /path/to/gi_comuni_cap.csv \
@@ -44,17 +58,13 @@ python3 build_data.py --caps /path/to/gi_comuni_cap.csv \
 python3 build_gutenberg.py
 ```
 
-Alternativa con hosting WordPress:
-
-Il file consegnato è già configurato con il dataset pubblico ospitato su GitHub:
-
-`https://cdn.jsdelivr.net/gh/alenoto29/SKILLS@9fdb2fb9f49cad9bf26a62d7c766f497fcceca8c/data/distributori-data.js`
-
 In WordPress aggiungere un blocco **HTML personalizzato** e incollare l'intero
-contenuto di `gutenberg-block.html`. Non servono upload o sostituzioni manuali.
+contenuto di `gutenberg-block.html`. Nei campi che filtrano gli script inline,
+incollare invece l'intero contenuto di `gutenberg-block-iframe.html`.
+Nei campi piu' restrittivi incollare solo `wordpress-iframe-embed.html`.
 
 Non usare i blocchi Codice, Paragrafo o HTML convertito. Per vedere il risultato usare
 **Anteprima** o la pagina pubblicata: Gutenberg non esegue JavaScript nell'editor.
 
-I dati restano fuori dalla pagina: `gutenberg-block.html` contiene solo markup, CSS e
-logica, mentre il browser scarica `distributori-data.js` una volta dall'URL pubblico.
+Per ridurre l'impatto sui Core Web Vitals, il dataset viene indicizzato solo quando
+l'utente entra nel campo di ricerca o inizia a digitare.
