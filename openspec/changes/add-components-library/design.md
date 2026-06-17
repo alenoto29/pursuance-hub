@@ -6,7 +6,7 @@ papernest.it pages live in WordPress as raw HTML inside custom-HTML blocks (Gute
 
 Source of truth for all page code: WP CSV export (`Title, wysiwyg-intro, Content, Permalink`; 4367 rows, 1017 non-empty). Colleagues use mixed LLMs (Claude, GPT, Gemini) and have no repo access.
 
-All design decisions below were locked in a grill-me session (2026-06-11).
+Design decisions were locked in a grill-me session (2026-06-11) and **refined in a second grill-me session (2026-06-16)** — see decisions 6, 7, 9, 10 and the updated non-goals/open-questions for what changed.
 
 ## Goals / Non-Goals
 
@@ -18,7 +18,7 @@ All design decisions below were locked in a grill-me session (2026-06-11).
 **Non-Goals:**
 - Authoring NEW components (that stays under the design-system gate).
 - WP API integration / auto-publish — colleague pastes result back manually.
-- Automated screenshots (deferred; manual for v1's ~15 components).
+- Hosting infra for v1 (local single-file HTML; Fly.io deferred — see decision 6).
 - Covering all 1017 pages — only donor pages of chosen components are committed.
 
 ## Decisions
@@ -31,13 +31,17 @@ All design decisions below were locked in a grill-me session (2026-06-11).
 
 4. **Style-dependency detection at extraction time.** Extractor collects classes/ids used by the component, resolves them against the donor page's `<style>` blocks, and stores matched rules in `meta.json` (`carried_styles`). Components classified `raw` (inline styles, fully portable) or `ppn` (theme-rendered, zero CSS to carry). This is the first-shot guarantee for the 488 pages using `<style>` blocks.
 
-5. **Insertion contract: structure frozen, content swapped.** Markup + styles byte-identical except: text content, link hrefs, anchor ids (deduped against target page). Content is *reformulated from the target page only* — no new facts (regulated energy domain), output flagged for human review. LLM responses in caveman:ultra style (token economy, instruction embedded in the copy-prompt and the skill).
+5. **Insertion contract: structure frozen, content swapped.** Markup + styles **byte-identical to the donor's `Content` slice** — this is what makes the output Gutenberg-correct by construction (the `Content` column is the WP editor source; some pages carry `wp:` block comments, most are raw HTML + `ppn-*` shortcodes — preserve whatever the donor had, verbatim). Only these change: visible text, link hrefs, anchor ids (deduped against target page). Text is *reformulated from the target page only* — no new facts (regulated energy domain). **Links/CTA targets are flagged for manual swap, never invented** (a wrong papernest URL = 404; colleagues in a generic chat lack the internal-link DB). Missing facts/numbers emitted as `[DA COMPILARE]`, never hallucinated. LLM responses in caveman:ultra style. *(2026-06-16: links downgraded from "may be rewritten" to "flagged only".)*
 
-6. **Hosting: tiny dedicated Fly.io static app.** One `index.html` + `photos/`. Separate from papernest-outreach (different audience, different deploy cadence). Alternative rejected: static route inside outreach backend (couples unrelated deploys).
+6. **Hosting: local single-file `library.html` for v1.** One self-contained HTML with photos base64-inlined; shared via Slack/drive, opens offline in any browser, zero infra. *(2026-06-16: reversed the original Fly.io static-app decision — the portable-prompt model means colleagues don't need an always-live URL; promote to Fly.io only if "always-latest" becomes a real need.)*
 
-7. **Two consumption paths, one contract.** (a) Portable copy-prompt in the gallery for any LLM; (b) Claude Code skill in `work/skills/` for Alessandro, same rules plus automated QA gates (style collision, duplicate anchors, HTML validity). The copy-prompt is the canonical contract; the skill is a superset.
+7. **Portable copy-prompt is the primary deliverable; CC skill deferred.** The team uses mixed LLMs with no repo access (decision B), so the canonical surface is a self-contained copy-prompt per component, working pasted into any chat. It covers two scenarios: **(1)** page does not exist → emit component with text reformulated to the target topic; **(2)** page exists → colleague pastes the prompt + the page's full `Content`, and the model returns the **whole modified page `Content`** (one paste back, model owns anchor-collision safety). A Claude Code skill in `work/skills/` for Alessandro is an optional superset (adds automated QA gates) — built only if the prompt proves insufficient. *(2026-06-16: skill demoted from co-primary to deferred-optional; whole-page return for scenario 2 locked.)*
 
-8. **Component IDs stable and human-citable.** `<type>-<n>` (e.g. `accordion-2`, `cta-1`), assigned once at extraction, never renumbered — colleagues will refer to them verbally. New components append.
+8. **Component IDs stable and human-citable.** `<type>-<n>` (e.g. `accordion-2`, `cta-1`), assigned once at extraction, never renumbered. Colleagues see an Italian `display_name` (in `meta.json`); the `id` stays internal for the pipeline. New components append.
+
+9. **Library UI = two-pane, cluster → variants.** Left pane = a **fixed cluster taxonomy** (~9: Accordion, Callout/Box, CTA, Deals, Table, Cards, Nav, Carousel, Help) that grows only by deliberate addition; right pane = the variant cards of the selected cluster (photo + display_name + donor link + code + "Copia prompt"). `meta.json` gains `cluster` + `display_name`. *(2026-06-16: replaced the original flat-card gallery.)*
+
+10. **v1 set = 14 already extracted ∪ everything in `photo_components/`.** The cropped screenshots in `photo_components/<page>/` are already one-per-component and serve as the v1 photo assets; each `<page>` dir name maps deterministically to a single donor slug, from which the component code is extracted (byte-identical to that page's `Content` slice). Ambiguous tail dirs (`a2a-madre`, `plenitude-offerte`) confirmed with Alessandro at extraction. *(2026-06-16: photos are no longer shot manually later — the by-page screenshots define and illustrate the set.)*
 
 ## Risks / Trade-offs
 
@@ -45,13 +49,15 @@ All design decisions below were locked in a grill-me session (2026-06-11).
 - [Class collision: target page already defines a class the component carries] → skill QA gate detects and namespaces the carried rules (`.cl-accordion-2 …`); portable prompt instructs the LLM to check and rename.
 - [Colleague's LLM ignores "structure frozen" rule] → copy-prompt puts the component code in a fenced block with explicit "do not modify markup/styles" + a final self-check instruction; residual risk accepted (human review gate before publish).
 - [CSV is a point-in-time snapshot (09-06)] → acceptable: components change rarely; refresh = drop new CSV in, re-run pipeline.
-- [Manual screenshots go stale] → structure is frozen by contract, so photos change only when a component is re-extracted; regenerate photo then.
+- [Screenshots in `photo_components/` go stale] → structure is frozen by contract, so a photo changes only when its component is re-extracted; re-crop then.
+- [Scenario 2 whole-page return is large for big pages] → `Content` is editor HTML, normally fine; if a page is huge the colleague can fall back to snippet-only placement (accepted edge case).
+- [Wrong donor slug for ambiguous `photo_components` dir] → Alessandro confirms the tail cases at extraction; deterministic for the rest.
 
 ## Migration Plan
 
-Greenfield — no migration. Deploy = `fly launch` once, `fly deploy` on each library rebuild. Rollback = previous Fly release.
+Greenfield — no migration. v1 ships as a local file (no deploy). If promoted to Fly.io later: `fly launch` once, `fly deploy` per rebuild, rollback = previous release.
 
 ## Open Questions
 
-- Final pick of the ~15 v1 components (Alessandro chooses from scan candidates).
-- Fly app name + whether it needs basic auth (internal tool, papernest pages are public anyway → default: no auth).
+- Exact donor slug for `photo_components/a2a-madre` and `plenitude-offerte` (resolve at extraction).
+- Whether any photo_components component duplicates one of the existing 14 (dedup at extraction).

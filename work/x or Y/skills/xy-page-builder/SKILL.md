@@ -6,7 +6,7 @@ model_rationale: "Orchestrator pagine nuove. Richiede ragionamento su pattern ed
 
 # XY Page Builder
 
-Genera una pagina X-or-Y completa (INTRO + TESTO + WP_METADATA) per Papernest dal nome di due fornitori. Codifica TUTTI i pattern editoriali validati da Alessandro nel ciclo di pagine 2026.
+Genera una pagina X-or-Y completa (`INTRO.html`, `TESTO.html`, `YOAST.md`) per Papernest dal nome di due fornitori. Codifica TUTTI i pattern editoriali validati da Alessandro nel ciclo di pagine 2026.
 
 Skill complementare a:
 - **xy-review-carousel** — fornisce il carousel recensioni e [reviews.json](../xy-review-carousel/data/reviews.json)
@@ -14,10 +14,10 @@ Skill complementare a:
 
 ## Intent
 
-- **Obiettivo**: produrre 3 file (INTRO + TESTO + WP_METADATA) coerenti col template canonico [enel-o-edison/FINAL_TESTO.html](../../enel-o-edison/FINAL_TESTO.html) e [enel-o-edison/FINAL_INTRO.html](../../enel-o-edison/FINAL_INTRO.html), con offerte REALI dai siti dei fornitori e stime mensili calcolate
+- **Obiettivo**: produrre 3 file canonical (`INTRO.html`, `TESTO.html`, `YOAST.md`) coerenti col template canonico [enel-o-edison/TESTO.html](../../enel-o-edison/TESTO.html) e [enel-o-edison/INTRO.html](../../enel-o-edison/INTRO.html), con offerte REALI dai siti dei fornitori e stime mensili calcolate
 - **Ottimizza per**: qualità editoriale + accuratezza fattuale + tono comparativo neutrale > velocità
 - **Sacrifica**: varietà strutturale (template-based, niente creatività libera)
-- **Successo**: Alessandro dà 2 nomi + focus keyword → riceve 3 file pronti per WP, audit READY al primo colpo
+- **Successo**: Alessandro dà 2 nomi + focus keyword → riceve `INTRO.html`, `TESTO.html`, `YOAST.md` pronti per WP, audit READY al primo colpo
 - **Fallimento**: pagina con SEO-internal data nel body, FAQ block, claim editoriali vaghi, citazioni utenti nei pros/cons, prezzi non verificati
 
 ## Gotchas (LEGGERE PRIMA DI INIZIARE)
@@ -38,7 +38,7 @@ Skill complementare a:
 
 4. **Recensioni utenti SOLO nel carousel** — le citazioni con nome/handle (gaspy75, Ok_Gold_2107, r/ItaliaPersonalFinance) vengono dalla [reviews.json](../xy-review-carousel/data/reviews.json) e appaiono SOLO nel carousel. MAI nei pros/cons o nelle offer notes. Per riferirsi a un feedback nei pros/cons usare "alcuni utenti segnalano" generico.
 
-5. **Niente FAQ block, calc box, identity block** — il template di [enel-o-edison/FINAL_TESTO.html](../../enel-o-edison/FINAL_TESTO.html) NON ha FAQ, NON ha box calcolo bolletta annua, NON ha sezione "stessa cosa/acquisizione". Non aggiungere queste sezioni.
+5. **Niente FAQ block, calc box, identity block** — il template di [enel-o-edison/TESTO.html](../../enel-o-edison/TESTO.html) NON ha FAQ, NON ha box calcolo bolletta annua, NON ha sezione "stessa cosa/acquisizione". Non aggiungere queste sezioni.
 
 6. **Niente score "89/100 nel nostro indice"** ripetuto nel testo. Il valore appare SOLO come numerino sul radar nell'INTRO.
 
@@ -72,16 +72,16 @@ Skill complementare a:
 ### Radar chart
 
 12. **Valori radar canonici** — prendere i valori dalle pagine esistenti dove esistono. NON inventare.
-    - Eni Plenitude: `[93, 62, 70, 51, 77]` (da [eni-o-enel](../../eni-o-enel/ENI-O-ENEL_INTRO.html))
-    - Acea Energia: `[68, 59, 70, 76, 52]` (da [acea-o-enel](../../acea-o-enel/ACEA-O-ENEL_INTRO.html))
-    - Enel Energia: `[96, 57, 85, 85, 72]` (da [enel-o-edison](../../enel-o-edison/ENEL-O-EDISON_INTRO.html), versione attiva — NON la FINAL revisionata)
-    - A2A Energia: `[85, 62, 62, 68, 72]` (da [a2a-o-hera](../../a2a-o-hera/A2A-O-HERA_INTRO.html))
-    - Edison Energia: `[82, 64, 77, 85, 81]` (da [enel-o-edison](../../enel-o-edison/ENEL-O-EDISON_INTRO.html))
-    - Hera Comm: `[74, 61, 54, 34, 68]` (da [enel-o-hera/FINAL](../../enel-o-hera/FINAL_INTRO.html))
-    - Sorgenia: `[88, 73, 15, 17, 85]` (da [eni-o-sorgenia](../../eni-o-sorgenia/ENI-O-SORGENIA_INTRO.html))
-    - Iren: `[70, 61, 70, 68, 75]` (da [enel-o-iren](../../enel-o-iren/ENEL-O-IREN_INTRO.html))
+    - Eni Plenitude: `[93, 62, 70, 51, 77]` (da [eni-o-enel](../../eni-o-enel/INTRO.html))
+    - Acea Energia: `[68, 59, 70, 76, 52]` (da [acea-o-enel](../../acea-o-enel/INTRO.html))
+    - Enel Energia: `[96, 57, 85, 85, 72]` (da [enel-o-edison](../../enel-o-edison/INTRO.html))
+    - A2A Energia: `[85, 62, 62, 68, 72]` (da [a2a-o-hera](../../a2a-o-hera/INTRO.html))
+    - Edison Energia: `[82, 64, 77, 85, 81]` (da [enel-o-edison](../../enel-o-edison/INTRO.html))
+    - Hera Comm: `[74, 61, 54, 34, 68]` (da [enel-o-hera](../../enel-o-hera/INTRO.html))
+    - Sorgenia: `[88, 73, 15, 17, 85]` (da [eni-o-sorgenia](../../eni-o-sorgenia/INTRO.html))
+    - Iren: `[70, 61, 70, 68, 75]` (da [enel-o-iren](../../enel-o-iren/INTRO.html))
 
-13. **Numerini sul radar** — devono essere DENTRO il grafico, posizionati a ciascun vertice del poligono dei valori, con piccolo offset per leggibilità (vedi `scripts/build_page.py` funzione `radar_svg`). Format identico a [enel-o-edison/FINAL_INTRO.html](../../enel-o-edison/FINAL_INTRO.html).
+13. **Numerini sul radar** — devono essere DENTRO il grafico, posizionati a ciascun vertice del poligono dei valori, con piccolo offset per leggibilità (vedi `scripts/build_page.py` funzione `radar_svg`). Format identico a [enel-o-edison/INTRO.html](../../enel-o-edison/INTRO.html).
 
 14. **Ordine cards e CSS class** — la prima card usa class `--enel` (purple) e ospita il `vals_a` (poly[0]). La seconda card usa class `--eni` (teal) e ospita `vals_b` (poly[1]). Il nome `--enel`/`--eni` è cosmetico, NON il fornitore reale.
 
@@ -111,25 +111,29 @@ Skill complementare a:
     4. Methodology accordion
     5. CTA block (open + closed)
 
-17. **CSS classes da preservare** — `ppn-list-clean`, `ppn-pros-cons-table`, `ppn-supplier`, `ppn-deals-row`, `ppn-deal`, `ppn-offer-note ppn-offer-note--enel`, `ppn-offer-note ppn-offer-note--eni`, `ppn-review-carousel`, `ppn-review-slide`, `expert-grid`, `expert-item--enel|--eni`, `review-card`, `author-box`. Tutti i pattern usati da [enel-o-edison/FINAL_TESTO.html](../../enel-o-edison/FINAL_TESTO.html).
+17. **CSS classes da preservare** — `ppn-list-clean`, `ppn-pros-cons-table`, `ppn-supplier`, `ppn-deals-row`, `ppn-deal`, `ppn-offer-note ppn-offer-note--enel`, `ppn-offer-note ppn-offer-note--eni`, `ppn-review-carousel`, `ppn-review-slide`, `expert-grid`, `expert-item--enel|--eni`, `review-card`, `author-box`. Tutti i pattern usati da [enel-o-edison/TESTO.html](../../enel-o-edison/TESTO.html).
 
 ### Sicurezza e compliance
 
 18. **Placeholder `$IT_*` intatti** — `$IT_NRJ_BOX_Orari_Apertura$`, `$IT_CTA_Info_Hover_Text$`, `$IT_CTA_Testo$`, `$IT_today_date$`, `$IT_NRJ_CTA_fullwidth_general_nrj0$` MAI modificare.
 
-19. **CTA info-text obbligatorio** — `Annuncio: Papernest non e' partner di {Supplier A} ne' di {Supplier B}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐` (formato canonico).
+19. **Partner Papernest aggiornati** — partner: `Iren`, `Engie`, `Magis`, `Illumia`. Tutti gli altri sono non partner, inclusi `Eni Plenitude`, `Enel`, `Edison`, `A2A`, `Acea`, `Hera`, `Sorgenia`, `Dolomiti`, `Estra`, `Octopus`.
 
-20. **No inline JS handlers** — solo `addEventListener`, wrap script in `setTimeout(fn, 300) + try/catch`.
+20. **CTA info-text finale corretto per partner/non partner** — non usare più automaticamente "Papernest non è partner di A né di B". Se uno dei due fornitori è partner, il legal text deve dirlo esplicitamente e indicare l'altro come non partner. Se entrambi sono partner, non dichiarare non partnership.
 
-21. **Link deal cards** — sempre `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/offerte/` (slug del fornitore senza spazi, lowercase).
+21. **No inline JS handlers** — solo `addEventListener`, wrap script in `setTimeout(fn, 300) + try/catch`.
 
-21b. **Doppia CTA card offerte** — ogni `<ppn-deal>` deve avere 2 CTA:
-   - **cta-left**: "Scopri l'offerta" → URL fornitore (`cta-left-color="secondary-reverse"`)
-   - **cta-right**: "Chiama per trovare l'offerta più adatta a te" → `tel:0282953724` (`cta-right-color="primary"` viola, `is-cta-right-displayed=""` obbligatorio)
-   Pattern attributi:
+21b. **`<ppn-deal>` con UNA SOLA CTA** — ogni card offerta deve avere una sola CTA.
+   - Partner (`Iren`, `Engie`, `Magis`, `Illumia`): solo CTA telefono, `cta-left-href="tel:0282953724"`, testo con "Chiama", nessuna CTA secondaria.
+   - Non partner: mai `tel:` e mai numero di telefono nella card. La CTA va alla pagina `/offerte/` del fornitore se esiste nel database interno; altrimenti alla pagina madre fornitore.
+   - Correggere link doppi, `iren-2`, sottopagine prodotto usate come CTA generica e link autoreferenziali.
+   Pattern partner:
    ```
-   cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" cta-left-href="..."
-   is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"
+   cta-left-color="primary" cta-left-text="Chiama per confrontare le offerte" cta-left-href="tel:0282953724" cta-left-href-app="tel:0282953724"
+   ```
+   Pattern non partner:
+   ```
+   cta-left-color="secondary-reverse" cta-left-text="Scopri l'offerta" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/offerte/"
    ```
 
 22. **Citazioni recensioni testuali NON modificare** — i `<p class="ppn-review-text">` contengono citazioni letterali da `reviews.json`. Anche se citano "Eni" senza "Plenitude" o usano forme grammaticali strane, vanno lasciate intatte.
@@ -190,6 +194,12 @@ Se uno di questi 404 nel database, sostituire con alternativa coerente.
     4. xy-prepub-audit (opzionale ma consigliato) → score >= 80
     Se uno fallisce → fix nel config, rebuild, ri-verifica. Vedi Workflow Step 8.
 
+29. **Nessun escape RTF visibile** — prima di consegnare, gli HTML canonical non devono contenere residui come `\'80`, `\'93`, `\'94`, `\'92`, `\'95`, `\'e0`, `\'f2`, `\'f9` o parole rotte tipo `pi\'f9`, `qualit\'e0`, `pu\'f2`. Convertire solo errori evidenti, senza riscrittura editoriale massiva.
+
+30. **Recensioni responsive** — carousel e box recensioni devono restare dentro il contenitore su mobile e desktop: niente overflow laterale, testo invisibile, box sovrapposti, meta/autore/fonte illeggibili. Aggiungere guard CSS scoped se necessario.
+
+31. **Archive duplicati pagina** — ogni cartella pagina deve mantenere solo `INTRO.html`, `TESTO.html`, `YOAST.md` come file canonical. Duplicati/vecchi file pagina (`FINAL_*`, `{SLUG}_INTRO.html`, `{SLUG}_TESTO.html`, review standalone, `WP_METADATA.md`) vanno spostati in `_archive_pre_cleanup/`, non cancellati.
+
 ## Runtime Rules
 
 1. **Leggere PRIMA di iniziare**: [CLAUDE.md root](../../../../CLAUDE.md), [CLAUDE.md x or Y](../../CLAUDE.md), [SKILL.md xy-review-carousel](../xy-review-carousel/SKILL.md), [reviews.json](../xy-review-carousel/data/reviews.json) per i fornitori coinvolti
@@ -198,8 +208,8 @@ Se uno di questi 404 nel database, sostituire con alternativa coerente.
 4. **Match** opzionale su Portale Offerte ARERA o snapshot `work/arera/{data}/`
 5. **Calcolare** le stime mensili con la formula documentata
 6. **Riempire** il config Python (vedi `examples/`) con tutti i campi richiesti
-7. **Eseguire** `python3 scripts/build_page.py` per generare i 3 file
-8. **Validare** struttura: 2 H2, 5 H3, $IT_* preservati, deal links corretti, no SEO-internal data
+7. **Eseguire** `python3 scripts/build_page.py` per generare i 3 file canonical
+8. **Validare** struttura: 2 H2, 5 H3, $IT_* preservati, deal CTA partner/non partner corrette, no SEO-internal data
 9. **Pre-pub checks OBBLIGATORI** (vedi Gotcha #28):
    - `score_headings.py` su H1+H2 → page_verdict GREEN, page_avg_ai < 20, page_avg_spam < 20
    - `compute_gulpease.py` su 3+ paragrafi (>30 parole) → media in 55-70
@@ -283,10 +293,12 @@ python3 scripts/build_page.py {config_file}
 ```
 
 ### Step 6 — Output
-3 file scritti in `work/x or Y/{folder}/`:
-- `{SLUG}_INTRO.html`
-- `{SLUG}_TESTO.html`
-- `WP_METADATA.md`
+3 file canonical scritti in `work/x or Y/{folder}/`:
+- `INTRO.html`
+- `TESTO.html`
+- `YOAST.md`
+
+Se trovi file legacy già presenti (`{SLUG}_INTRO.html`, `{SLUG}_TESTO.html`, `FINAL_*`, `WP_METADATA.md`, review standalone), promuovere i contenuti più aggiornati a canonical e spostare i legacy in `_archive_pre_cleanup/`.
 
 ### Step 7 — Audit opzionale
 Eseguire [xy-prepub-audit](../xy-prepub-audit/SKILL.md) per verificare che la pagina sia READY.
@@ -295,9 +307,10 @@ Eseguire [xy-prepub-audit](../xy-prepub-audit/SKILL.md) per verificare che la pa
 
 ```
 work/x or Y/{slug}/
-├── {SLUG}_INTRO.html        # 13-14 KB, ~9 div, 2 H3 (nomi card), 6 placeholder $IT_*
-├── {SLUG}_TESTO.html        # 30-32 KB, ~55-60 div, 2 H2, 5 H3, 8 placeholder $IT_*
-└── WP_METADATA.md           # H1, title, meta description, focus keyword
+├── INTRO.html               # intro/radar/methodology/CTA iniziale
+├── TESTO.html               # corpo pagina, 2 H2, 5 H3, deal cards, recensioni, expert card, CTA finale
+├── YOAST.md                 # H1, title, meta description, focus keyword, slug, canonical URL, note compliance partner/non partner
+└── _archive_pre_cleanup/    # solo duplicati legacy della pagina, mai cancellati
 ```
 
 ### Validazione strutturale post-generazione
@@ -313,6 +326,7 @@ for f in [intro_path, testo_path]:
                  'score \\d+/100 nel nostro indice']
     for f_pat in forbidden:
         assert not re.search(f_pat, c), f"VIETATO trovato: {f_pat}"
+    assert not re.search(r"\\'80|\\'9[2345]|\\'e0|\\'f2|\\'f9", c), "Escape RTF visibile"
 ```
 
 ## QA Gates
@@ -329,13 +343,19 @@ for f in [intro_path, testo_path]:
 - [ ] Tono comparativo neutrale: nessun "tra i più", "uno dei", "praticamente imbattuto"
 - [ ] $IT_* placeholder intatti (6 INTRO + 8 TESTO = 14), nuovo nome `$IT_NRJ_CTA_fullwidth_general_nrj0$` (non più `_MLluce_fullwidth_convenienti`)
 - [ ] Costante `$IT_NRJ_CTA_fullwidth_general_nrj0$` posizionata DOPO tabella pros/cons, PRIMA H2 confronto offerte
-- [ ] Deal links: `/luce-gas/fornitori-energia-elettrica/{slug}/offerte/`
-- [ ] **Doppia CTA su ogni ppn-deal**: cta-left "Scopri l'offerta" + cta-right "Chiama per trovare l'offerta più adatta a te" (tel:0282953724, color primary)
+- [ ] Partner Papernest applicati: Iren, Engie, Magis, Illumia
+- [ ] Ogni `<ppn-deal>` ha una sola CTA
+- [ ] Partner: solo CTA telefono `tel:0282953724`, nessuna CTA secondaria
+- [ ] Non partner: nessun `tel:`/telefono nella card, CTA a `/offerte/` verificata o pagina madre se `/offerte/` non esiste
+- [ ] Nessun link CTA errato (`//`, `iren-2`, sottopagine prodotto generiche, link autoreferenziali)
+- [ ] Nessun escape RTF visibile negli HTML canonical
+- [ ] Recensioni/carousel stabili su mobile e desktop
+- [ ] Duplicati pagina archiviati in `_archive_pre_cleanup/`
 - [ ] Carousel: prima slide con `--active`, recensioni letterali da reviews.json
 - [ ] Expert card Daniele Pjetri con 4 box qualitativi
-- [ ] CTA finale con info-text non-partnership corretto
+- [ ] CTA finale con info-text partner/non partner corretto
 - [ ] No inline JS handlers (solo addEventListener), script in setTimeout + try/catch
-- [ ] WP_METADATA.md generato con H1, title, meta, focus keyword
+- [ ] YOAST.md generato con H1, title tag, meta description, focus keyword, slug, canonical URL, note compliance partner/non partner
 - [ ] Div balanciati, HTML valido
 - [ ] **H2/H3 anti-spam**: pattern corto canonico, no suffisso "Confronto offerte luce e gas, recensioni e convenienza", no vague intensifier
 - [ ] **score_headings.py GREEN**: page_avg_ai < 20, page_avg_spam < 20, page_verdict GREEN
@@ -352,7 +372,7 @@ for f in [intro_path, testo_path]:
 | Niente "score nel testo" | Aprile 2026 — Alessandro: "leva tutte queste 'Score 89/100 nel nostro indice'" |
 | Subtitle senza Fonte | Aprile 2026 — Alessandro: "leva la fonte" + 2026-05-04: "leva robe tipo Fonte: enel.it aprile 2026" |
 | Costante `$IT_NRJ_CTA_fullwidth_general_nrj0$` | 2026-05-04 — Alessandro: nuovo placeholder CTA fullwidth, sostituisce `$IT_NRJ0_MLluce_fullwidth_convenienti$`. Posizione: dopo tabella pros/cons, prima H2 confronto offerte |
-| Doppia CTA card offerte (cta-right Chiama tel:0282953724) | 2026-05-04 — Alessandro: ogni card deve avere bottone viola "Chiama per trovare l'offerta più adatta a te" oltre a Scopri l'offerta |
+| Una sola CTA card offerte, differenziata partner/non partner | 2026-06-17 — partner Papernest ricevono solo CTA telefono; non partner ricevono solo CTA pagina fornitore/offerte |
 | Pochi numeri nel body | Aprile 2026 — Alessandro: "leva tutte queste stime numeriche, lasciane poche" |
 | Citazioni utenti solo nel carousel | Aprile 2026 — Alessandro: "la citazione del commento id youtube nella tabella, sistemale bene" |
 | Numerini DENTRO il radar | Aprile 2026 — Alessandro: "i numerini li hai messi dentro il grafico?" |

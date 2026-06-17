@@ -111,9 +111,8 @@ def write_page(a_key: str, b_key: str, folder: str) -> None:
     page = batch.page_config(a_key, b_key, folder)
     batch.bp.write_page(page)
     root = batch.ROOT / folder
-    prefix = folder.upper()
-    batch.fix_generated_links(root, prefix)
-    testo_path = root / f"{prefix}_TESTO.html"
+    batch.fix_generated_links(root, folder.upper())
+    testo_path = root / "TESTO.html"
     testo = testo_path.read_text(encoding="utf-8").replace(
         "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/offerte/",
         "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/",
@@ -127,8 +126,6 @@ def write_page(a_key: str, b_key: str, folder: str) -> None:
         "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/",
     )
     testo_path.write_text(testo, encoding="utf-8")
-    shutil.copyfile(root / f"{prefix}_INTRO.html", root / "FINAL_INTRO.html")
-    shutil.copyfile(root / f"{prefix}_TESTO.html", root / "FINAL_TESTO.html")
     write_audit(root, page)
 
 

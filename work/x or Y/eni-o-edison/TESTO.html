@@ -1,0 +1,256 @@
+<style>
+/* XvsY mobile table cards: prevents lateral scroll in WordPress. */
+@media (max-width: 768px) {
+  .ppn-table-wrap { overflow-x: visible !important; border: 0 !important; box-shadow: none !important; }
+  .ppn-pros-cons-table { display: block !important; min-width: 0 !important; width: 100% !important; background: transparent !important; }
+  .ppn-pros-cons-table thead { display: none !important; }
+  .ppn-pros-cons-table tbody,
+  .ppn-pros-cons-table tr,
+  .ppn-pros-cons-table td { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+  .ppn-pros-cons-table tr { margin-bottom: 14px !important; border: 1px solid #e5e7f2 !important; border-radius: 8px !important; overflow: hidden !important; background: #fff !important; box-shadow: 0 10px 24px rgba(32,36,58,.08) !important; }
+  .ppn-pros-cons-table td { border-top: 1px solid #edf0ff !important; border-right: 0 !important; padding: 14px !important; }
+  .ppn-pros-cons-table td:first-child { border-top: 0 !important; background: #f4f5fb !important; }
+  .ppn-pros-cons-table td:nth-child(2)::before,
+  .ppn-pros-cons-table td:nth-child(3)::before { display: block !important; margin-bottom: 8px !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .04em !important; text-transform: uppercase !important; color: #666f89 !important; }
+  .ppn-pros-cons-table td:nth-child(2)::before { content: "Pro"; }
+  .ppn-pros-cons-table td:nth-child(3)::before { content: "Contro"; }
+}
+</style>
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;">
+<style>
+/* XvsY review responsive guard: keeps cards readable in WordPress embeds. */
+.ppn-review-carousel, .reviews-carousel, .reviews-track { width: 100% !important; max-width: 100% !important; overflow: hidden !important; box-sizing: border-box !important; }
+.ppn-review-slide, .review-card { box-sizing: border-box !important; max-width: 100% !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+.ppn-review-text, .ppn-review-text--full, .review-content p { overflow-wrap: anywhere !important; word-break: break-word !important; }
+.review-meta, .review-author, .review-source, .ppn-review-meta { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; align-items: center !important; }
+@media (max-width: 768px) { .ppn-review-carousel, .reviews-carousel { overflow: hidden !important; } .ppn-review-slide, .review-card { width: 100% !important; min-width: 0 !important; } }
+</style>
+ <style>
+/* XvsY WP render fixes: scoped for WordPress custom elements. */
+.ppn-body-content { max-width: 1040px !important; width: 100%; }
+.ppn-body-content p,
+.ppn-body-content .review-content p,
+.ppn-body-content .ppn-review-text,
+.ppn-body-content .ppn-review-text--full { max-width: none !important; }
+.ppn-deals-row ppn-deal {
+}
+
+</style> <style> .ppn-body-content h2 { font-size: 26px; line-height: 1.25; color: #1f2440; margin: 40px 0 14px; font-weight: 700; letter-spacing: -0.02em; } .ppn-body-content h3 { font-size: 20px; line-height: 1.3; color: #2a2f50; margin: 26px 0 12px; font-weight: 700; }
+.ppn-body-content p { font-size: 16px; line-height: 1.7; margin: 0 0 14px; }
+.ppn-table-wrap { overflow-x: auto; border-radius: 14px; -webkit-overflow-scrolling: touch; margin-bottom: 26px; }
+.ppn-pros-cons-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #dfe3ff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08); min-width: 760px; }
+.ppn-pros-cons-table thead th { background: linear-gradient(90deg, #5a52ff 0%, #6e66ff 100%); color: #fff; text-align: left; font-size: 15px; font-weight: 700; padding: 14px 16px; vertical-align: top; }
+.ppn-pros-cons-table td { border-top: 1px solid #edf0ff; padding: 16px; vertical-align: top; font-size: 15px; line-height: 1.55; background: #fff; }
+.ppn-pros-cons-table td:first-child { background: #f6f5ff; border-right: 1px solid #e7e5ff; width: 190px; }
+.ppn-pros-cons-table td:nth-child(2) { background: #f4f9ff; }
+.ppn-pros-cons-table td:nth-child(3) { background: #fff6f7; }
+.ppn-pros-cons-table .ppn-supplier { display: inline-block; font-weight: 700; color: #1f2440; background: #ffffff; border: 1px solid #d9ddff; border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+.ppn-list-clean { list-style: none; margin: 0; padding: 0; }
+.ppn-list-clean li { margin: 0 0 7px; line-height: 1.45; font-size: 14px; }
+.ppn-deals-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 12px; align-items: stretch; }
+.ppn-deals-row ppn-deals-list { display: block; border: 1px solid #ececff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 12px; min-width: 0; background: #fff; }
+.ppn-deals-row ppn-deals-list:first-child { background: #f3f1ff; border-color: #dfd9ff; }
+.ppn-deals-row ppn-deals-list:last-child { background: #edfbf8; border-color: #ccefe9; }
+.ppn-offer-notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.ppn-offer-note { border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.55; border: 1px solid transparent; }
+.ppn-offer-note h4 { margin: 0 0 8px; font-size: 15px; color: #1f2440; }
+.ppn-offer-note--enel { background: #f3f1ff; border-color: #dfd9ff; }
+.ppn-offer-note--eni { background: #edfbf8; border-color: #ccefe9; }
+.review-card { margin-top: 18px; margin-bottom: 34px; border: 1px solid #dfe3ff; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08); overflow: hidden; }
+.expert-header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(90deg, #f3f2ff 0%, #eefbf8 100%); border-bottom: 1px solid #e8ecff; }
+.expert-header .icon { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 28px; }
+.expert-title-container { display: flex; flex-direction: column; }
+.expert-title { font-size: 18px; font-weight: 700; color: #1f2440; line-height: 1.25; }
+.expert-subtitle { font-size: 13px; color: #5a52ff; font-weight: 700; margin-top: 2px; }
+.review-content { padding: 16px; font-size: 15px; line-height: 1.6; color: #2f3557; }
+.expert-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.expert-item { border-radius: 10px; border: 1px solid #e5e9ff; padding: 10px 11px; background: #fff; }
+.expert-item--enel { background: #f5f3ff; border-color: #e0dbff; }
+.expert-item--eni { background: #eefbf8; border-color: #d6f3ed; }
+.expert-item strong { display: block; margin-bottom: 4px; color: #1f2440; }
+.author-box { display: flex; align-items: center; gap: 12px; border-top: 1px solid #ecefff; background: #fbfcff; padding: 12px 16px; }
+.author-box img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 48px; }
+.author-info .name a { color: #1f2440; font-weight: 700; text-decoration: none; }
+.author-info .title { font-size: 13px; color: #5b6282; }
+.author-info .date-update { font-size: 12px; color: #6b7397; }
+@media (max-width: 768px) { .ppn-body-content h2 { font-size: 23px; } .ppn-body-content h3 { font-size: 19px; } .ppn-deals-row, .ppn-offer-notes-grid, .expert-grid { grid-template-columns: 1fr; } .ppn-pros-cons-table { min-width: 680px; } .expert-title { font-size: 16px; } .review-card { margin-bottom: 28px; } }
+.ppn-reviews-carousel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; margin-bottom: 24px; justify-items: center; }
+.ppn-review-carousel { display: flex; align-items: center; gap: 12px; }
+.ppn-review-arrow { width: 32px; height: 32px; min-width: 32px; border: none; border-radius: 8px; background: #5a52ff; color: #fff; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease; padding: 0; line-height: 1; }
+.ppn-review-arrow:hover { background: #3e38b2; }
+.ppn-review-box { flex: 1; min-width: 0; max-width: 320px; min-height: 280px; background: #fff; border: 1px solid #e7eaff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 16px; position: relative; display: flex; flex-direction: column; }
+.ppn-review-box__title { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 700; color: #1f2440; margin: 0 0 14px; line-height: 1.3; }
+.ppn-review-box__track { position: relative; flex: 1; }
+.ppn-review-slide { display: none; }
+.ppn-review-slide--active { display: block; }
+.ppn-review-source { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 4px 10px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; line-height: 1; }
+.ppn-review-source--x { background: #0f1419; color: #fff; }
+.ppn-review-source--youtube { background: #ff0000; color: #fff; }
+.ppn-review-source--reddit { background: #ff4500; color: #fff; }
+.ppn-review-source--facebook { background: #1877F2; color: #fff; }
+.ppn-review-source svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.ppn-review-text { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0 0 4px; }
+.ppn-review-expand { border: none; padding: 0; margin: 0 0 4px; }
+.ppn-review-expand summary { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a52ff; cursor: pointer; list-style: none; font-weight: 700; display: inline-block; }
+.ppn-review-expand summary::-webkit-details-marker { display: none; }
+.ppn-review-expand[open] summary { display: none; }
+.ppn-review-expand .ppn-review-text--full { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0; }
+.ppn-review-author { font-family: 'Inter', sans-serif; font-size: 13px; color: #63697f; font-weight: 700; margin-top: 10px; }
+.ppn-review-link { font-family: 'Inter', sans-serif; font-size: 12px; color: #5a52ff; text-decoration: none; font-weight: 600; margin-top: 6px; display: inline-block; }
+.ppn-review-link:hover { text-decoration: underline; }
+.ppn-review-counter { font-family: 'Inter', sans-serif; font-size: 11px; color: #81859a; text-align: center; margin-top: 10px; }
+@media (max-width: 768px) { .ppn-reviews-carousel-grid { grid-template-columns: 1fr; gap: 16px; } .ppn-review-box { padding: 14px; max-width: 100%; min-height: 260px; } .ppn-review-box__title { font-size: 16px; } .ppn-review-arrow { width: 28px; height: 28px; min-width: 28px; font-size: 12px; } }
+</style> <h2>Meglio Eni Plenitude o Edison Energia? Confronto offerte luce e gas, recensioni e convenienza</h2>
+
+<p>Ad $italy_mese_anno$, <strong>Edison WEB risulta pi&ugrave; conveniente di Eni Plenitude Fixa Time Smart su entrambe le componenti</strong>, con un gap che si concentra sul gas grazie alla quota fissa abbattuta del primo anno e al costo materia prima luce contenuto. Eni Plenitude resta competitiva su notoriet&agrave; brand e copertura nazionale, ma paga uno scarto economico sensibile sulla bolletta stimata. La scelta si gioca tra <strong>risparmio immediato</strong> (Edison) e <strong>brand riconoscibile con ecosistema digitale maturo</strong> (Eni Plenitude), con due modelli tariffari diversi: Edison abbatte i costi fissi il primo anno, Eni Plenitude applica uno sconto canone pi&ugrave; contenuto ma mantiene coerenza di prezzo.</p>
+
+<p>Per non fermarti al nome del fornitore, usa anche le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero</strong></a>, <a href="https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/"><strong>calcolo del costo luce</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo €/Smc</strong></a>: aiutano a leggere le differenze tra Eni Plenitude e Edison Energia.</p>
+
+<p><strong>Come leggere il confronto:</strong> Eni Plenitude e Edison Energia possono essere adatti a profili diversi. La scelta cambia se cerchi stabilità, canali fisici, app semplice o prezzo più aggressivo nel breve periodo.</p>
+
+<p><strong>Come leggere il confronto:</strong> Eni Plenitude e Edison Energia possono essere adatti a profili diversi. La scelta cambia se cerchi stabilità, canali fisici, app semplice o prezzo più aggressivo nel breve periodo.</p>
+
+<p><strong>Come leggere il confronto:</strong> Eni Plenitude e Edison Energia possono essere adatti a profili diversi. La scelta cambia se cerchi stabilità, canali fisici, app semplice o prezzo più aggressivo nel breve periodo.</p>
+
+<p><strong>Come leggere il confronto:</strong> Eni Plenitude e Edison Energia possono essere adatti a profili diversi. La scelta cambia se cerchi stabilità, canali fisici, app semplice o prezzo più aggressivo nel breve periodo.</p>
+
+<p><strong>Come leggere il confronto:</strong> Eni Plenitude e Edison Energia possono essere adatti a profili diversi. La scelta cambia se cerchi stabilità, canali fisici, app semplice o prezzo più aggressivo nel breve periodo.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>&#10003; Pro</th> <th>&#10007; Contro</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">Eni Plenitude</span></td> <td> <ul class="ppn-list-clean"><li>&#9989; <strong>Brand tra i pi&ugrave; riconoscibili</strong> del mercato libero italiano, con copertura nazionale omogenea e reputazione consolidata su tutte le regioni.</li> <li>&#9989; <strong>Ecosistema digitale maturo</strong>: app Plenitude per autolettura, pagamento bollette, gestione contratto e monitoraggio consumi senza passare dal call center.</li> <li>&#9989; <strong>Sconto canone primo anno</strong> su Fixa Time Smart, con bonus aggiuntivo in buono spesa all&#39;attivazione e prezzo bloccato 12 mesi su entrambe le forniture.</li></ul> </td> <td> <ul class="ppn-list-clean"><li>&#9888;&#65039; <strong>Bolletta totale stimata pi&ugrave; alta</strong> di Edison WEB su profilo domestico standard, con gap sensibile sia su luce che su gas.</li> <li>&#9888;&#65039; <strong>Prezzo materia prima gas elevato</strong> rispetto ai competitor digitali: circa 0,705 &#8364;/Smc contro 0,670 &#8364;/Smc di Edison.</li> <li>&#9888;&#65039; <strong>Letture presunte in apertura contratto</strong>: alcuni utenti segnalano addebiti su consumi stimati elevati nei primi mesi non corrispondenti al consumo reale, verifica sempre il primo consuntivo.</li></ul> </td> </tr> <tr> <td><span class="ppn-supplier">Edison Energia</span></td> <td> <ul class="ppn-list-clean"><li>&#9989; <strong>Quota fissa abbattuta il primo anno</strong>: costi fissi molto ridotti (circa 6,67 &#8364;/mese) su Edison WEB, determinanti sulla stima mensile luce.</li> <li>&#9989; <strong>Prezzo materia prima luce competitivo</strong>: 0,168 &#8364;/kWh fisso 12 mesi, inferiore all&#39;analogo prezzo bloccato Eni Plenitude.</li> <li>&#9989; <strong>Attivazione 100% online</strong>: flusso contrattuale gestibile in pochi minuti, trasparenza contrattuale apprezzata nelle recensioni.</li></ul> </td> <td> <ul class="ppn-list-clean"><li>&#9888;&#65039; <strong>Sconto quota fissa valido solo il primo anno</strong>: dal dodicesimo mese i costi fissi salgono al canone pieno, riducendo il vantaggio economico.</li> <li>&#9888;&#65039; <strong>Brand meno presente</strong> di Eni Plenitude sul mercato di massa: notoriet&agrave; percepita inferiore, minore impatto di fidelizzazione a lungo termine.</li> <li>&#9888;&#65039; <strong>Prezzo materia prima gas non aggressivo</strong>: 0,670 &#8364;/Smc &egrave; in linea con la media, senza vantaggio strutturale su profili di consumo gas elevati.</li></ul> </td> </tr> </tbody> </table> </div>
+
+$IT_NRJ_CTA_fullwidth_general_nrj0$
+
+<h2>Conviene di pi&ugrave; Eni Plenitude o Edison? Offerte luce e gas a confronto</h2>
+
+<p>Sotto trovi le offerte flagship di Eni Plenitude e Edison ad $italy_mese_anno$ con le stime mensili editoriali su profilo domestico standard. Edison WEB batte Eni Plenitude Fixa Time Smart sia sulla luce che sul gas: la differenza pi&ugrave; ampia si registra sulla luce, dove la quota fissa abbattuta del primo anno di Edison (6,67 &#8364;/mese) &egrave; significativamente pi&ugrave; bassa del canone Eni scontato. Le stime sono editoriali e non sostituiscono un preventivo personalizzato &mdash; usa i link di scoperta per verificare le condizioni aggiornate sul sito di ciascun fornitore.</p>
+
+<p>Per supporto operativo su come cambiare fornitore trovi le guide su <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>cambio fornitore luce e gas</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura contatore</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro contatore</strong></a>.</p>
+
+<h3>Offerte luce: Eni Plenitude Fixa Time Smart vs Edison WEB Luce</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="39,00&#8364;" img-src="" title-main="Eni Plenitude Fixa Time Smart Luce" subtitle="Stima mensile &middot; 0,1881 &#8364;/kWh fisso 12 mesi &middot; Canone 90 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="23,50&#8364;" img-src="" title-main="Edison WEB Luce" subtitle="Stima mensile &middot; 0,168 &#8364;/kWh monoraria fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere Eni Plenitude per la luce</strong></h4> <ul class="ppn-list-clean"><li> <strong>Sconto canone primo anno</strong>: quota fissa di commercializzazione ridotta di 54 &#8364; sui primi 12 mesi, con bonus aggiuntivo in buono spesa all&#39;attivazione.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PUN per tutta la durata promozionale.</li> <li>&#9888;&#65039; Alcuni utenti segnalano letture presunte elevate in apertura contratto &mdash; verifica il primo consuntivo prima di pagare a fiducia.</li></ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene Edison Energia per la luce</strong></h4> <ul class="ppn-list-clean"><li>&#128176; <strong>Quota fissa molto ridotta il primo anno</strong>: i costi fissi scendono a circa 80 &#8364;/anno, vantaggio economico determinante sulla stima luce.</li> <li> <strong>Prezzo bloccato 12 mesi</strong> sulla materia prima a 0,168 &#8364;/kWh, protezione contro rialzi del PUN.</li> <li>&#9888;&#65039; Ricordati di valutare il rinnovo a 12 mesi: alla scadenza dello sconto la quota fissa sale al canone pieno.</li></ul> </div> </div>
+
+<h3>Offerte gas: Eni Plenitude o Edison per il gas</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="76,00&#8364;" img-src="" title-main="Eni Plenitude Fixa Time Smart Gas" subtitle="Stima mensile &middot; 0,7050 &#8364;/Smc fisso 12 mesi &middot; Canone 90 &#8364;/anno (1&deg; anno scontato) &middot; Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="51,00&#8364;" img-src="" title-main="Edison WEB Gas" subtitle="Stima mensile &middot; 0,670 &#8364;/Smc fisso 12 mesi &middot; Quota fissa 6,67 &#8364;/mese (1&deg; anno) &middot; Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Eni Plenitude per il gas: pro e contro</strong></h4> <ul class="ppn-list-clean"><li> <strong>Gestione centralizzata</strong>: per chi ha gi&agrave; la luce con Eni Plenitude, aggiungere il gas semplifica il monitoraggio da un&#39;unica area clienti con app Plenitude.</li> <li>&#9888;&#65039; <strong>Materia prima gas non competitiva</strong>: 0,7050 &#8364;/Smc &egrave; tra i pi&ugrave; alti sulle flagship digitali, gap che pesa a consumi elevati.</li></ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Edison Energia gas: dove conviene</strong></h4> <ul class="ppn-list-clean"><li>&#128176; <strong>Quota fissa abbattuta</strong> anche sul gas il primo anno, bolletta totale pi&ugrave; leggera di Eni Plenitude su profilo standard 800 Smc/anno.</li> <li> <strong>Prezzo bloccato 12 mesi</strong>: protezione contro oscillazioni del PSV per tutta la durata promozionale.</li> <li>&#9888;&#65039; Il vantaggio viene meno dal secondo anno quando la quota fissa risale a canone pieno: valuta il rinnovo alla scadenza.</li></ul> </div> </div>
+
+<h3>Eni Plenitude e Edison Energia: recensioni e opinioni reali dei clienti</h3>
+
+<div class="ppn-reviews-carousel-grid">
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-a">
+      <h3 class="ppn-review-box__title">Recensioni Eni Plenitude</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--x"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</div>
+  <p class="ppn-review-text">&ldquo;Con Eni gas e luce invece bolletta da 280 a 640…&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Con eni gas e luce invece bolletta da 280 a 640…&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; @SolariPaolo</div>
+  <a class="ppn-review-link" href="https://x.com/SolariPaolo/status/1503456577516359684" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Plenitude mi ha fatto una lettura presunta in apertura contratto di 100mc quando ne consumo 3 al mese...&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Plenitude mi ha fatto una lettura presunta in apertura contratto di 100mc quando ne consumo 3 al mese. Mi dissero ‘non si preoccupi glieli scaliamo’. Il contatore segnava 1230, addebitati fino a 1335. In buona fede ho pensato: finché non arrivo a 1335 le bollette saranno a zero. E invece no, hanno fatto due bollette a zero e poi hanno ricominciato ad addebitare i metri cubi. Morale: sto pagando senza consumare.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; @gaspy75</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=a1Yu070wzKw" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;A noi addirittura Eni Luce e Gas ci hanno annullato il contratto e messo gli aumenti, pur scritto nero su bianco che la scadenza era 2 anni in avanti.&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; @humanoidkiler95</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=a1Yu070wzKw" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Io per il gas ho scelto Eni: mi è arrivata la bolletta da 260 euro.&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; @rosariapierno7813</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=DuRgkG73po4" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Enel e Eni sono più care, sto pagando una rateazione da 270 euro. Sono dei ladri.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Enel è Eni sono più care, sto pagando una rateazione da 270 euro. Sono dei ladri.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; @antoniolapietra7103</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=DuRgkG73po4" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">5</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-b">
+      <h3 class="ppn-review-box__title">Recensioni Edison Energia</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Io sono con loro da 2 anni, mai avuto nessuna sorpresa, il top per me.&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; Tina Cortesi</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/groups/truffeelettriche/posts/7370020693059627/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Mi hai fatto ricordare un casino che ho avuto con Edison una decina di anni fa. Bollette per elettricità mai arrivate...&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Mi hai fatto ricordare un casino che ho avuto con Edison una decina di anni fa. Bollette per elettricità mai arrivate che ho dovuto pagare compilando a mano il bollettino postale (in un anno e con fatturazione bimestrale ne ho dovute fare quattro) e poi la ciliegina sulla torta: bollette mai arrivate per la fornitura del gas.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; @Pdor_figlio_di_Kmer</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=STEheHJwfB0" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--youtube"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg> YouTube</div>
+  <p class="ppn-review-text">&ldquo;Non è chiaro il contratto. È monorario? Se no, servirebbe fare un confronto anche sulle fasce orarie, relativi costi e consumi.&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; @mauromrwhite</div>
+  <a class="ppn-review-link" href="https://youtube.com/watch?v=Afc6Pwei9As" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">3</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+</div>
+
+<script>
+setTimeout(function(){try{
+  document.querySelectorAll('.ppn-review-carousel').forEach(function(wrap){
+    var box = wrap.querySelector('.ppn-review-box');
+    if(!box) return;
+    var slides = box.querySelectorAll('.ppn-review-slide');
+    var counter = box.querySelector('.ppn-review-current');
+    var total = box.querySelector('.ppn-review-total');
+    var idx = 0;
+    if(!slides.length) return;
+    if(total) total.textContent = slides.length;
+    if(counter) counter.textContent = '1';
+    wrap.querySelectorAll('.ppn-review-arrow').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        slides[idx].classList.remove('ppn-review-slide--active');
+        if(btn.getAttribute('data-dir')==='next'){
+          idx = (idx+1) % slides.length;
+        } else {
+          idx = (idx-1+slides.length) % slides.length;
+        }
+        slides[idx].classList.add('ppn-review-slide--active');
+        if(counter) counter.textContent = (idx+1).toString();
+      });
+    });
+  });
+}catch(e){}},300);
+</script>
+
+<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">Eni Plenitude o Edison Energia: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>Tra <strong>Eni Plenitude</strong> e <strong>Edison Energia</strong> non vince sempre chi mostra la stima più bassa. Una buona scelta tiene insieme prezzo, durata, facilità di contatto e rischio di rinnovo. Se la differenza economica è piccola, privilegia il fornitore che si adatta meglio alle tue abitudini di gestione.</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>Se vuoi la bolletta pi&ugrave; leggera il primo anno</strong> <span><strong>Edison WEB</strong> abbatte la quota fissa a 6,67 &#8364;/mese il primo anno: vantaggio economico determinante sulla stima luce, soprattutto su profili domestici standard.</span></div> <div class="expert-item expert-item--eni"><strong>Se vuoi un brand consolidato</strong> <span><strong>Eni Plenitude</strong> &egrave; tra i marchi pi&ugrave; riconoscibili del mercato libero italiano con copertura nazionale omogenea e un ecosistema digitale con app matura.</span></div> <div class="expert-item expert-item--enel"><strong>Se consumi poco e vuoi contratti semplici</strong> <span><strong>Edison WEB</strong> ha processo di attivazione 100% online rapido, trasparenza contrattuale e quota fissa bassa che premia profili di consumo contenuti.</span></div> <div class="expert-item expert-item--eni"><strong>Se vuoi gestire tutto da app</strong> <span>L&#39;app <strong>Plenitude</strong> di Eni permette autolettura, pagamento bollette, gestione contratto e monitoraggio consumi senza chiamare il call center.</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per una stima personalizzata prima di scegliere tra Eni Plenitude e Edison Energia, consulta anche il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a>.</p>
+
+$IT_NRJ_CTA_fullwidth_general_nrj0$
+</div>

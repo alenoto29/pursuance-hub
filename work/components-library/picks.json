@@ -1,16 +1,239 @@
 [
-  {"id": "accordion-1", "name": "Accordion FAQ (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-accordion", "nth": 1}},
-  {"id": "callout-1", "name": "Callout (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-callout", "nth": 1}},
-  {"id": "deal-1", "name": "Deal card (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-deal", "nth": 1}},
-  {"id": "deals-list-1", "name": "Deals list (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-deals-list", "nth": 1}},
-  {"id": "help-1", "name": "Help box (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-help", "nth": 1}},
-  {"id": "highlight-1", "name": "Highlight (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-highlight", "nth": 1}},
-  {"id": "cta-1", "name": "CTA inline (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-cta", "nth": 1}},
-  {"id": "cta-fullwidth-1", "name": "CTA full-width (ppn)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "ppn-cta-fullwidth", "nth": 1}},
-  {"id": "carousel-1", "name": "Carousel (ppn)", "donor_slug": "luce-gas__fornitori-energia-elettrica__astea-energia", "locator": {"tag": "ppn-carousel", "nth": 1}},
-  {"id": "button-nav-1", "name": "Jump-link button nav", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "div", "nth": 1}},
-  {"id": "table-1", "name": "Styled comparison table", "donor_slug": "luce-gas__bolletta__conservare", "locator": {"tag": "table", "nth": 1}},
-  {"id": "box-1", "name": "Callout box (purple left border)", "donor_slug": "luce-gas__trasloco", "locator": {"tag": "div", "nth": 3}},
-  {"id": "details-accordion-1", "name": "Native accordion (details/summary)", "donor_slug": "luce-gas__compara__a2a-o-dolomiti", "locator": {"tag": "details", "nth": 1}},
-  {"id": "flex-cards-1", "name": "News cards row (3 flex cards)", "donor_slug": "luce-gas__bolletta", "locator": {"tag": "div", "nth": 3}}
+  {
+    "id": "deals-list-1",
+    "name": "Deals list (ppn)",
+    "display_name": "Lista top 3 offerte (ppn)",
+    "cluster": "Deals",
+    "donor_slug": "luce-gas__bolletta",
+    "locator": {
+      "tag": "ppn-deals-list",
+      "nth": 1
+    }
+  },
+  {
+    "id": "help-1",
+    "name": "Help box (ppn)",
+    "display_name": "Box aiuto informativo (ppn)",
+    "cluster": "Callout/Box",
+    "donor_slug": "luce-gas__bolletta",
+    "locator": {
+      "tag": "ppn-help",
+      "nth": 1
+    }
+  },
+  {
+    "id": "button-nav-1",
+    "name": "Jump-link button nav",
+    "display_name": "Navigazione anchor link",
+    "cluster": "Nav",
+    "donor_slug": "luce-gas__bolletta",
+    "locator": {
+      "tag": "div",
+      "nth": 1
+    }
+  },
+  {
+    "id": "table-1",
+    "name": "Styled comparison table",
+    "display_name": "Tabella comparativa stilizzata",
+    "cluster": "Table",
+    "donor_slug": "luce-gas__bolletta__conservare",
+    "locator": {
+      "tag": "table",
+      "nth": 1
+    }
+  },
+  {
+    "id": "box-1",
+    "name": "Callout box (purple left border)",
+    "display_name": "Box callout bordo viola",
+    "cluster": "Callout/Box",
+    "donor_slug": "luce-gas__trasloco",
+    "locator": {
+      "tag": "div",
+      "nth": 3
+    }
+  },
+  {
+    "id": "details-accordion-1",
+    "name": "Native accordion (details/summary)",
+    "display_name": "Accordion nativo (details/summary)",
+    "cluster": "Accordion",
+    "donor_slug": "luce-gas__compara__a2a-o-dolomiti",
+    "locator": {
+      "tag": "details",
+      "nth": 1
+    }
+  },
+  {
+    "id": "flex-cards-1",
+    "name": "News cards row (3 flex cards)",
+    "display_name": "Card notizie 3 colonne",
+    "cluster": "Cards",
+    "donor_slug": "luce-gas__bolletta",
+    "locator": {
+      "tag": "div",
+      "nth": 3
+    }
+  },
+  {
+    "id": "deal-detail-1",
+    "name": "Deal card expanded detail",
+    "display_name": "Card offerta con dettaglio prezzi",
+    "cluster": "Deals",
+    "donor_slug": "luce-gas__compara__offerte-luce",
+    "locator": {
+      "tag": "div",
+      "class": "desktop-card",
+      "nth": 1
+    }
+  },
+  {
+    "id": "charts-1",
+    "name": "Dual line charts PUN/stima",
+    "display_name": "Grafici doppi andamento prezzi",
+    "cluster": "Charts",
+    "donor_slug": "luce-gas__compara__offerte-luce",
+    "locator": {
+      "tag": "div",
+      "id": "ppn-dual-charts",
+      "nth": 1
+    }
+  },
+  {
+    "id": "expert-opinion-1",
+    "name": "Expert opinion editorial box",
+    "display_name": "Box opinione esperto",
+    "cluster": "Callout/Box",
+    "donor_slug": "luce-gas__compara__offerte-gas",
+    "locator": {
+      "tag": "div",
+      "class": "review-card",
+      "nth": 1
+    }
+  },
+  {
+    "id": "podium-deals-1",
+    "name": "Podium 3 deals hexagon (ppn)",
+    "display_name": "Podio offerte esagonale (ppn)",
+    "cluster": "Deals",
+    "donor_slug": "luce-gas__compara__offerte-gas",
+    "locator": {
+      "tag": "ppn-podium",
+      "nth": 1
+    }
+  },
+  {
+    "id": "steps-cards-1",
+    "name": "5-step horizontal process cards",
+    "display_name": "Card metodo a step orizzontali",
+    "cluster": "Cards",
+    "donor_slug": "luce-gas__compara__offerte-luce-gas",
+    "locator": {
+      "tag": "div",
+      "locator_text": "<div style=\"display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 26px 0;\">",
+      "nth": 1
+    }
+  },
+  {
+    "id": "table-colored-1",
+    "name": "Colored heatmap fascia oraria table",
+    "display_name": "Tabella colorata per fasce orarie",
+    "cluster": "Table",
+    "donor_slug": "luce-gas__fornitori-energia-elettrica__eni-plenitude__numero-verde-contatti-assistenza",
+    "locator": {
+      "tag": "table",
+      "nth": 2
+    }
+  },
+  {
+    "id": "table-contacts-1",
+    "name": "Two-column contacts reference table",
+    "display_name": "Tabella contatti e riferimenti",
+    "cluster": "Table",
+    "donor_slug": "luce-gas__fornitori-energia-elettrica__eni-plenitude__numero-verde-contatti-assistenza",
+    "locator": {
+      "tag": "table",
+      "nth": 3
+    }
+  },
+  {
+    "id": "steps-list-1",
+    "name": "Numbered circle steps list (shortcode)",
+    "display_name": "Lista passaggi con cerchi numerati",
+    "cluster": "Steps",
+    "donor_slug": "luce-gas__fornitori-energia-elettrica__eni-plenitude__allaccio",
+    "locator": {
+      "tag": "ol",
+      "nth": 1
+    }
+  },
+  {
+    "id": "icon-cards-1",
+    "name": "Icon illustration cards with CTA (ppn)",
+    "display_name": "Card illustrate con pulsante (ppn)",
+    "cluster": "Cards",
+    "donor_slug": "luce-gas__trasloco",
+    "locator": {
+      "tag": "ppn-deals-list",
+      "nth": 1
+    }
+  },
+  {
+    "id": "comparison-boxes-1",
+    "name": "Two-column comparison callout boxes",
+    "display_name": "Box confronto due colonne",
+    "cluster": "Callout/Box",
+    "donor_slug": "luce-gas__trasloco__attivazione-contatore",
+    "locator": {
+      "tag": "div",
+      "locator_text": "<div style=\"display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 25px;\">",
+      "nth": 1
+    }
+  },
+  {
+    "id": "supplier-cards-1",
+    "name": "Supplier logo + CTA button cards (ppn)",
+    "display_name": "Card fornitori con pulsante (ppn)",
+    "cluster": "Cards",
+    "donor_slug": "luce-gas__trasloco__subentro-contatore",
+    "locator": {
+      "tag": "ppn-deals-list",
+      "nth": 1
+    }
+  },
+  {
+    "id": "icon-cards-2",
+    "name": "Icon illustration cards without CTA (ppn)",
+    "display_name": "Card illustrate senza pulsante (ppn)",
+    "cluster": "Cards",
+    "donor_slug": "luce-gas__trasloco__voltura-contatore",
+    "locator": {
+      "tag": "ppn-deals-list",
+      "nth": 1
+    }
+  },
+  {
+    "id": "steps-list-2",
+    "name": "Styled numbered steps list (pn-step)",
+    "display_name": "Lista passaggi stilizzata con numeri",
+    "cluster": "Steps",
+    "donor_slug": "luce-gas__fornitori-energia-elettrica__enel__allaccio",
+    "locator": {
+      "tag": "ol",
+      "nth": 1
+    }
+  },
+  {
+    "id": "icon-cards-3",
+    "name": "Feature icon cards with square bg",
+    "display_name": "Card feature con icona quadrata",
+    "cluster": "Cards",
+    "donor_slug": "luce-gas__business__lenergia",
+    "locator": {
+      "tag": "div",
+      "locator_text": "<div style=\"display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; width: 100%; max-width: 1200px; margin-top: 40px; margin-bottom: 40px; margin-left: auto; margin-right: auto; box-sizing: border-box;\">",
+      "nth": 1
+    }
+  }
 ]

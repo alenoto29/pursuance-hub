@@ -34,10 +34,39 @@ COMPONENTS = PROJECT / "components"
 VOID_TAGS = {"br", "hr", "img", "input", "meta", "link", "source", "wbr"}
 
 
-def extract_balanced(html: str, tag: str, nth: int) -> str | None:
-    """Return the nth balanced <tag ...>...</tag> block, verbatim."""
-    open_re = re.compile(rf"<{re.escape(tag)}(?=[\s>/])", re.I)
-    starts = [m.start() for m in open_re.finditer(html)]
+def extract_balanced(
+    html: str,
+    tag: str,
+    nth: int,
+    id_attr: str | None = None,
+    class_attr: str | None = None,
+    locator_text: str | None = None,
+) -> str | None:
+    """Return the nth balanced <tag ...>...</tag> block, verbatim.
+
+    id_attr: match element by exact id="..." value (nth is ignored).
+    class_attr: match elements that have this class in their class="..." attribute.
+    locator_text: match elements whose opening tag starts with this exact string.
+    """
+    if locator_text:
+        pos = html.find(locator_text)
+        if pos == -1:
+            return None
+        starts = [pos]
+    elif id_attr:
+        pat = re.compile(
+            rf'<{re.escape(tag)}(?=[\s>/])[^>]*\bid="{re.escape(id_attr)}"', re.I
+        )
+        starts = [m.start() for m in pat.finditer(html)]
+    elif class_attr:
+        pat = re.compile(
+            rf'<{re.escape(tag)}(?=[\s>/])[^>]*\bclass="[^"]*\b{re.escape(class_attr)}\b[^"]*"',
+            re.I,
+        )
+        starts = [m.start() for m in pat.finditer(html)]
+    else:
+        open_re = re.compile(rf"<{re.escape(tag)}(?=[\s>/])", re.I)
+        starts = [m.start() for m in open_re.finditer(html)]
     if len(starts) < nth:
         return None
     start = starts[nth - 1]
@@ -110,7 +139,14 @@ def main() -> int:
             continue
         html = donor.read_text(encoding="utf-8")
         loc = pick["locator"]
-        snippet = extract_balanced(html, loc["tag"], loc.get("nth", 1))
+        snippet = extract_balanced(
+            html,
+            loc["tag"],
+            loc.get("nth", 1),
+            id_attr=loc.get("id"),
+            class_attr=loc.get("class"),
+            locator_text=loc.get("locator_text"),
+        )
 
         out_dir = COMPONENTS / cid
         prev_code = out_dir / "code.html"
@@ -135,6 +171,8 @@ def main() -> int:
         meta = {
             "id": cid,
             "name": pick["name"],
+            "display_name": pick.get("display_name", pick["name"]),
+            "cluster": pick.get("cluster", ""),
             "type": comp_type,
             "donor_slug": pick["donor_slug"],
             "donor_url": index.get(pick["donor_slug"], {}).get("permalink", ""),

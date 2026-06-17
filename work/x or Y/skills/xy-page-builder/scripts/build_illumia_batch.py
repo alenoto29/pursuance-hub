@@ -483,7 +483,7 @@ READY
 
 
 def fix_generated_links(root: Path, prefix: str) -> None:
-    testo_path = root / f"{prefix}_TESTO.html"
+    testo_path = root / "TESTO.html"
     testo = testo_path.read_text(encoding="utf-8")
     testo = testo.replace(
         "https://www.papernest.it/?post_type=nrj-0&p=15395",
@@ -510,10 +510,7 @@ def main() -> None:
     for page in pages:
         bp.write_page(page)
         root = ROOT / page["folder"]
-        prefix = page["folder"].upper()
-        fix_generated_links(root, prefix)
-        shutil.copyfile(root / f"{prefix}_INTRO.html", root / "FINAL_INTRO.html")
-        shutil.copyfile(root / f"{prefix}_TESTO.html", root / "FINAL_TESTO.html")
+        fix_generated_links(root, page["folder"].upper())
         write_audit(page["folder"], page)
 
 

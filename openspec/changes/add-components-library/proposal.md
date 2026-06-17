@@ -6,23 +6,28 @@ The SEO team rebuilds the same page components (accordions, CTA buttons, tables,
 
 ## What Changes
 
+> **Refined in a second grill-me session (2026-06-16).** Five decisions changed from the original draft — see the "vs original draft" notes below.
+
 - New project `work/components-library/` with a deterministic pipeline:
-  - `00_split_export.py` — splits the WP CSV export (`work/nrj0export-09-06.csv`, 1017 non-empty pages) into per-page editor-source HTML files (`pages/<slug>.html`). CSV + full split gitignored; only donor pages committed.
-  - `01_scan_candidates.py` — scans pages for reusable component candidates (raw-HTML blocks with inline styles + `ppn-*` shortcode patterns) and reports frequency, so Alessandro picks the v1 set (~15).
-  - `02_extract_components.py` — extracts each chosen component to `components/<id>/` (`code.html` + `meta.json`) with **style-dependency detection**: classes used by the component are resolved against `<style>` blocks in the donor page and carried along.
-  - `build_library.py` — generates the static gallery `library.html` from `components/`: photo + name + donor-page link + code + portable copy-prompt per component. Library is a generated artifact, never hand-edited.
-- Manual screenshots (one per component, `components/<id>/photo.png`) for v1; automation deferred.
-- Hosted gallery on Fly.io (tiny static app) so colleagues browse via one URL.
-- Portable copy-prompt embedded per component: instructions (structure frozen, content reformulated from target page only, no invented facts, caveman:ultra response style) + component code + style deps. Works pasted into Claude, GPT, or Gemini.
-- New Claude Code skill (insertion workflow for Alessandro) that takes "component X into page Y under heading Z", performs the insertion, and runs QA gates: style-collision check, duplicate anchor IDs, valid HTML round-trip.
+  - `00_split_export.py` — splits the WP CSV export (`work/nrj0export-09-06.csv`, 1017 non-empty pages) into per-page editor-source HTML files (`pages/<slug>.html`). The `Content` column is the editor source and the single source of truth for Gutenberg format. CSV + full split gitignored; only donor pages committed.
+  - `01_scan_candidates.py` — scans pages for reusable component candidates (raw-HTML blocks with inline styles + `ppn-*` shortcode patterns) and reports frequency.
+  - `02_extract_components.py` — extracts each chosen component to `components/<id>/` (`code.html` + `meta.json`) with **style-dependency detection** (classes resolved against the donor page's `<style>` blocks and carried along) and now also records `display_name` (Italian, colleague-facing) and `cluster` in `meta.json`.
+  - `build_library.py` — generates **one self-contained `library.html`** from `components/`: **two-pane layout — clusters on the left, component variants of the selected cluster on the right**. Each variant card shows photo + Italian `display_name` + donor-page link + code + a "Copia prompt" button. Photos inlined as base64 so the file is a single portable artifact. Generated, never hand-edited.
+- **v1 component set = the 14 already extracted ∪ every component shown in `photo_components/`.** The cropped screenshots in `photo_components/<page>/` are the v1 photo assets (already one-per-component); each dir name maps deterministically to a single donor page slug, from which the component code is extracted. (vs original draft: photos were to be shot manually later, and the set was scan-driven only.)
+- **Portable copy-prompt is the primary, team-facing deliverable** (decision B): a self-contained instruction block per component working pasted into any LLM (Claude/GPT/Gemini), zero setup. It encodes the insertion contract for two scenarios:
+  - *Scenario 1 — page does not exist:* emit the component, visible text reformulated to the colleague's target topic.
+  - *Scenario 2 — page exists:* colleague pastes the prompt **plus the page's full current `Content` HTML**; the model returns the **whole modified page `Content`** (one paste back), owning anchor-collision safety.
+  - Rules baked in: structure/markup frozen and **byte-identical to the donor slice** (Gutenberg-correct by construction); visible text reformulated from target context only; **links/CTA targets flagged for manual swap, never invented**; missing facts/numbers emitted as `[DA COMPILARE]`, never hallucinated.
+- **Hosting: local self-contained `library.html`** shared via Slack/drive (vs original draft: Fly.io static app). Fly.io deferred until an always-latest URL is a real need.
+- A Claude Code insertion skill for Alessandro is **optional / deferred** — the portable prompt is canonical; the skill, if built, is a superset adding automated QA gates.
 
 ## Capabilities
 
 ### New Capabilities
 - `export-split`: split WP CSV export into per-page editor-source HTML files, deterministically and re-runnably (new export → re-split).
-- `component-extraction`: extract a named component from a donor page into a self-contained unit (code + metadata + carried style dependencies).
-- `component-library-build`: generate the browsable static gallery (photo, name, source link, code, copy-prompt) from extracted components.
-- `component-insertion`: insert a library component into a target page's editor HTML — structure frozen, content swapped, QA-gated — via portable prompt (any LLM) and Claude Code skill.
+- `component-extraction`: extract a named component from a donor page into a self-contained unit (code + metadata incl. `display_name` + `cluster` + carried style dependencies).
+- `component-library-build`: generate the single-file two-pane gallery (clusters → variants; photo, display_name, source link, code, copy-prompt; photos base64-inlined) from extracted components.
+- `component-insertion`: insert a library component into a target page's editor HTML — structure frozen, content reformulated, links flagged, numbers placeholdered — via the portable prompt for either scenario (new page / existing page → whole-page return).
 
 ### Modified Capabilities
 
@@ -30,8 +35,8 @@ The SEO team rebuilds the same page components (accordions, CTA buttons, tables,
 
 ## Impact
 
-- New directory `work/components-library/` (scripts, `pages/` partial, `components/`, `library.html`).
+- New directory `work/components-library/` (scripts, `pages/` partial, `components/`, `photo_components/`, `library.html`).
 - `.gitignore` additions: CSV export + full `pages/` split (donor pages whitelisted).
-- New Fly.io app (static hosting) — separate from papernest-outreach.
-- New skill in `work/skills/` (shared work skill) + ROUTING.md entry.
+- No hosting infra for v1 (local file). Fly.io deferred.
+- Optional new skill in `work/skills/` (deferred) + ROUTING.md entry if built.
 - No changes to existing projects; reuses nothing destructively. Design-system gate (`work/design-system/CLAUDE.md`) still applies to any NEW component authored later — this change only catalogs existing ones.

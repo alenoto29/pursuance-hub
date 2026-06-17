@@ -387,10 +387,6 @@ def main():
     for a_key, b_key, folder in REQUESTED:
         page = page_config(a_key, b_key, folder)
         bp.write_page(page)
-        root = os.path.join(BASE, folder)
-        prefix = folder.upper()
-        shutil.copyfile(os.path.join(root, f"{prefix}_INTRO.html"), os.path.join(root, "FINAL_INTRO.html"))
-        shutil.copyfile(os.path.join(root, f"{prefix}_TESTO.html"), os.path.join(root, "FINAL_TESTO.html"))
         write_audit(folder, page)
 
 

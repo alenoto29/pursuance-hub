@@ -47,10 +47,10 @@ def load_components():
         code = code_path.read_text() if code_path.exists() else ""
 
         photo_path = comp_dir / "photo.png"
-        if photo_path.exists():
-            img_src = png_to_data_url(photo_path)
-        else:
-            img_src = svg_to_data_url(PLACEHOLDER_SVG)
+        img_src = png_to_data_url(photo_path) if photo_path.exists() else svg_to_data_url(PLACEHOLDER_SVG)
+
+        mobile_path = comp_dir / "photo_mobile.png"
+        img_mobile_src = png_to_data_url(mobile_path) if mobile_path.exists() else None
 
         carried = meta.get("carried_styles", [])
         carried_str = "\n".join(carried) if carried else "nessuno"
@@ -65,6 +65,7 @@ def load_components():
             "carried_styles": carried_str,
             "code": code,
             "img_src": img_src,
+            "img_mobile_src": img_mobile_src,
             "prompt": prompt,
         })
     return components
@@ -120,15 +121,31 @@ def escape_js_string(s: str) -> str:
              .replace("`", "\\`")
              .replace("$", "\\$"))
 
+def render_card_photo(comp: dict) -> str:
+    alt = escape_html(comp["display_name"])
+    if comp.get("img_mobile_src"):
+        return f"""  <div class="card-photo">
+    <div class="photo-slider" data-current="0">
+      <img class="slide active" src="{comp['img_src']}" alt="{alt} — desktop" loading="lazy"/>
+      <img class="slide" src="{comp['img_mobile_src']}" alt="{alt} — mobile" loading="lazy"/>
+      <button class="slide-btn slide-prev" onclick="slidePhoto(this,-1)" title="Desktop">&#8592;</button>
+      <button class="slide-btn slide-next" onclick="slidePhoto(this,1)" title="Mobile">&#8594;</button>
+      <span class="slide-label">Desktop</span>
+    </div>
+  </div>"""
+    return f"""  <div class="card-photo">
+    <img src="{comp['img_src']}" alt="{alt}" loading="lazy"/>
+  </div>"""
+
+
 def render_card(comp: dict) -> str:
     escaped_code = escape_html(comp["code"])
     escaped_prompt = escape_js_string(comp["prompt"])
     donor_display = comp["donor_url"].replace("https://www.papernest.it", "papernest.it")
+    photo_html = render_card_photo(comp)
 
     return f"""<div class="card" data-id="{comp['id']}">
-  <div class="card-photo">
-    <img src="{comp['img_src']}" alt="{escape_html(comp['display_name'])}" loading="lazy"/>
-  </div>
+{photo_html}
   <div class="card-body">
     <div class="card-header">
       <div>
@@ -453,12 +470,82 @@ html, body {{
   position: relative;
 }}
 
-.card-photo img {{
+.card-photo > img {{
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
   background: #0a0a12;
+}}
+
+/* ── PHOTO SLIDER ── */
+.photo-slider {{
+  position: relative;
+  width: 100%;
+  height: 100%;
+}}
+
+.photo-slider .slide {{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0a0a12;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  display: block;
+}}
+
+.photo-slider .slide.active {{
+  opacity: 1;
+  position: relative;
+}}
+
+.slide-btn {{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(12,12,20,0.75);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  z-index: 2;
+  padding: 0;
+}}
+
+.slide-btn:hover {{
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}}
+
+.slide-prev {{ left: 6px; }}
+.slide-next {{ right: 6px; }}
+
+.slide-label {{
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(12,12,20,0.75);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 2;
 }}
 
 .card-body {{
@@ -691,6 +778,20 @@ document.getElementById('searchInput').addEventListener('input', e => {{
   searchQuery = e.target.value.toLowerCase().trim();
   filterCards();
 }});
+
+const SLIDE_LABELS = ['Desktop', 'Mobile'];
+
+function slidePhoto(btn, dir) {{
+  const slider = btn.closest('.photo-slider');
+  const slides = slider.querySelectorAll('.slide');
+  const label = slider.querySelector('.slide-label');
+  let current = parseInt(slider.dataset.current, 10);
+  slides[current].classList.remove('active');
+  current = (current + dir + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  slider.dataset.current = current;
+  if (label) label.textContent = SLIDE_LABELS[current] || '';
+}}
 
 let toastTimer;
 function copyPrompt(btn) {{

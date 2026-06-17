@@ -1,6 +1,6 @@
 # Template Specs (canonical)
 
-Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edison/FINAL_TESTO.html](../../../enel-o-edison/FINAL_TESTO.html) e [enel-o-edison/FINAL_INTRO.html](../../../enel-o-edison/FINAL_INTRO.html).
+Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edison/TESTO.html](../../../enel-o-edison/TESTO.html) e [enel-o-edison/INTRO.html](../../../enel-o-edison/INTRO.html).
 
 ## INTRO (~13-14 KB)
 
@@ -87,14 +87,10 @@ Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edi
         subtitle="Stima mensile · {prezzo €/kWh} fisso 12 mesi · Canone {N} €/anno · Profilo 1.200 kWh/anno"
         cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_a}/offerte/"
         cta-left-color="secondary-reverse"
-        cta-left-text="Scopri l'offerta"
-        is-cta-right-displayed=""
-        cta-right-color="primary"
-        cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te"
-        cta-right-href="tel:0282953724"></ppn-deal>
+        cta-left-text="Scopri l'offerta"></ppn-deal>
     </ppn-deals-list>
     <ppn-deals-list>
-      <ppn-deal price="{stima €}€" title-main="{nome offerta B luce}" subtitle="..." cta-left-href="..." cta-left-text="Scopri l'offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l'offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal>
+      <ppn-deal price="{stima €}€" title-main="{nome offerta B luce}" subtitle="..." cta-left-href="..." cta-left-text="Scopri l'offerta"></ppn-deal>
     </ppn-deals-list>
   </div>
 
@@ -161,27 +157,40 @@ Riferimento canonico per la struttura delle pagine X-or-Y. Basato su [enel-o-edi
 
   <p style="font-size: 12px; color: #666;">Per informazioni sulla spesa personalizzata e altre offerte... www.ilportaleofferte.it</p>
 
-  <ppn-cta-block-double class="show-call-opened" ... info-text="Annuncio: Papernest non e' partner di {A} ne' di {B}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐">$IT_CTA_Testo$</ppn-cta-block-double>
+  <ppn-cta-block-double class="show-call-opened" ... info-text="Annuncio: {nota partner/non partner corretta}. 4,8/5 su Trustpilot ⭐⭐⭐⭐⭐">$IT_CTA_Testo$</ppn-cta-block-double>
   <ppn-cta-block-double class="show-call-closed" ...>$IT_CTA_Testo$</ppn-cta-block-double>
 </div>
 ```
 
-## WP_METADATA.md
+Regola `<ppn-deal>`:
+- Partner Papernest (`Iren`, `Engie`, `Magis`, `Illumia`): una sola CTA telefono con `cta-left-href="tel:0282953724"`, testo "Chiama..." e nessuna CTA secondaria.
+- Non partner: una sola CTA pagina fornitore; usare `/offerte/` se verificata, altrimenti pagina madre. Mai `tel:` o numero telefono.
+
+## YOAST.md
 
 ```markdown
-# WordPress Metadata — {A} o {B}
+# Yoast Metadata — {A} o {B}
 
 ## H1
 Meglio {A} o {B}? Confronto offerte, prezzi e recensioni 2026
 
-## Titolo SEO (title tag)
+## Title tag
 Meglio {A} o {B}? Confronto prezzi e offerte | papernest
 
-## Meta Description
+## Meta description
 Meglio {A} o {B} ad aprile 2026? Confronto offerte luce e gas, prezzi reali, pro e contro con dati ARERA e recensioni verificate. Scopri chi conviene.
 
-## Frase Chiave (focus keyword)
+## Focus keyword
 {focus_keyword}
+
+## Slug
+{slug}
+
+## Canonical URL
+https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug}/
+
+## Note compliance partner/non partner
+Papernest è partner/non partner secondo la coppia fornitori della pagina.
 ```
 
 ## Strutture vietate (NON aggiungere mai)
@@ -199,6 +208,8 @@ Meglio {A} o {B} ad aprile 2026? Confronto offerte luce e gas, prezzi reali, pro
 - ❌ Vague intensifier ("davvero", "veramente", "tantissimo") nei H2 (ai_score alto su page-checker)
 - ❌ Frasi > 25 parole consecutive (Gulpease band hard) — splittare con punto fermo
 - ❌ Registro misto "Lei/tu" — usare SEMPRE tu (es. "puoi consultare", non "puo' consultare")
+- ❌ Escape RTF visibili nel testo (`\'80`, `\'93`, `\'94`, `\'92`, `\'95`, `\'e0`, `\'f2`, `\'f9`)
+- ❌ Doppia CTA nelle card `<ppn-deal>` o CTA telefonica per fornitori non partner
 
 ## Pattern H2/H3 canonico (post 2026-04-28)
 

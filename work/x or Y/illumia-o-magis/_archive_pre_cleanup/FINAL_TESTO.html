@@ -1,0 +1,421 @@
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;"> <style> .ppn-body-content h2 { font-size: 26px; line-height: 1.25; color: #1f2440; margin: 40px 0 14px; font-weight: 700; letter-spacing: -0.02em; } .ppn-body-content h3 { font-size: 20px; line-height: 1.3; color: #2a2f50; margin: 26px 0 12px; font-weight: 700; }
+.ppn-body-content p { font-size: 16px; line-height: 1.7; margin: 0 0 14px; }
+.ppn-table-wrap { overflow-x: auto; border-radius: 14px; -webkit-overflow-scrolling: touch; margin-bottom: 26px; }
+.ppn-pros-cons-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #dfe3ff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08); min-width: 760px; }
+.ppn-pros-cons-table thead th { background: linear-gradient(90deg, #5a52ff 0%, #6e66ff 100%); color: #fff; text-align: left; font-size: 15px; font-weight: 700; padding: 14px 16px; vertical-align: top; }
+.ppn-pros-cons-table td { border-top: 1px solid #edf0ff; padding: 16px; vertical-align: top; font-size: 15px; line-height: 1.55; background: #fff; }
+.ppn-pros-cons-table td:first-child { background: #f6f5ff; border-right: 1px solid #e7e5ff; width: 190px; }
+.ppn-pros-cons-table td:nth-child(2) { background: #f4f9ff; }
+.ppn-pros-cons-table td:nth-child(3) { background: #fff6f7; }
+.ppn-pros-cons-table .ppn-supplier { display: inline-block; font-weight: 700; color: #1f2440; background: #ffffff; border: 1px solid #d9ddff; border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+.ppn-list-clean { list-style: none; margin: 0; padding: 0; }
+.ppn-list-clean li { margin: 0 0 7px; line-height: 1.45; font-size: 14px; }
+.ppn-deals-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 12px; align-items: stretch; }
+.ppn-deals-row ppn-deals-list { display: block; border: 1px solid #ececff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 12px; min-width: 0; background: #fff; }
+.ppn-deals-row ppn-deals-list:first-child { background: #f3f1ff; border-color: #dfd9ff; }
+.ppn-deals-row ppn-deals-list:last-child { background: #edfbf8; border-color: #ccefe9; }
+.ppn-offer-notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.ppn-offer-note { border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.55; border: 1px solid transparent; }
+.ppn-offer-note h4 { margin: 0 0 8px; font-size: 15px; color: #1f2440; }
+.ppn-offer-note--enel { background: #f3f1ff; border-color: #dfd9ff; }
+.ppn-offer-note--eni { background: #edfbf8; border-color: #ccefe9; }
+.review-card { margin-top: 18px; margin-bottom: 34px; border: 1px solid #dfe3ff; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08); overflow: hidden; }
+.expert-header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(90deg, #f3f2ff 0%, #eefbf8 100%); border-bottom: 1px solid #e8ecff; }
+.expert-header .icon { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 28px; }
+.expert-title-container { display: flex; flex-direction: column; }
+.expert-title { font-size: 18px; font-weight: 700; color: #1f2440; line-height: 1.25; }
+.expert-subtitle { font-size: 13px; color: #5a52ff; font-weight: 700; margin-top: 2px; }
+.review-content { padding: 16px; font-size: 15px; line-height: 1.6; color: #2f3557; }
+.expert-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.expert-item { border-radius: 10px; border: 1px solid #e5e9ff; padding: 10px 11px; background: #fff; }
+.expert-item--enel { background: #f5f3ff; border-color: #e0dbff; }
+.expert-item--eni { background: #eefbf8; border-color: #d6f3ed; }
+.expert-item strong { display: block; margin-bottom: 4px; color: #1f2440; }
+.author-box { display: flex; align-items: center; gap: 12px; border-top: 1px solid #ecefff; background: #fbfcff; padding: 12px 16px; }
+.author-box img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 48px; }
+.author-info .name a { color: #1f2440; font-weight: 700; text-decoration: none; }
+.author-info .title { font-size: 13px; color: #5b6282; }
+.author-info .date-update { font-size: 12px; color: #6b7397; }
+@media (max-width: 768px) { .ppn-body-content h2 { font-size: 23px; } .ppn-body-content h3 { font-size: 19px; } .ppn-deals-row, .ppn-offer-notes-grid, .expert-grid { grid-template-columns: 1fr; } .ppn-table-wrap { overflow-x: visible; } .ppn-pros-cons-table { min-width: 0; } .expert-title { font-size: 16px; } .review-card { margin-bottom: 28px; } }
+.ppn-reviews-carousel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; margin-bottom: 24px; justify-items: center; }
+.ppn-review-carousel { display: flex; align-items: center; gap: 12px; }
+.ppn-review-arrow { width: 32px; height: 32px; min-width: 32px; border: none; border-radius: 8px; background: #5a52ff; color: #fff; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s ease; padding: 0; line-height: 1; }
+.ppn-review-arrow:hover { background: #3e38b2; }
+.ppn-review-box { flex: 1; min-width: 0; max-width: 320px; min-height: 280px; background: #fff; border: 1px solid #e7eaff; border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06); padding: 16px; position: relative; display: flex; flex-direction: column; }
+.ppn-review-box__title { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 700; color: #1f2440; margin: 0 0 14px; line-height: 1.3; }
+.ppn-review-box__track { position: relative; flex: 1; }
+.ppn-review-slide { display: none; }
+.ppn-review-slide--active { display: block; }
+.ppn-review-source { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 4px 10px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; line-height: 1; }
+.ppn-review-source--x { background: #0f1419; color: #fff; }
+.ppn-review-source--youtube { background: #ff0000; color: #fff; }
+.ppn-review-source--reddit { background: #ff4500; color: #fff; }
+.ppn-review-source--facebook { background: #1877F2; color: #fff; }
+.ppn-review-source svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.ppn-review-text { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0 0 4px; }
+.ppn-review-expand { border: none; padding: 0; margin: 0 0 4px; }
+.ppn-review-expand summary { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a52ff; cursor: pointer; list-style: none; font-weight: 700; display: inline-block; }
+.ppn-review-expand summary::-webkit-details-marker { display: none; }
+.ppn-review-expand[open] summary { display: none; }
+.ppn-review-expand .ppn-review-text--full { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #2f3557; margin: 0; }
+.ppn-review-author { font-family: 'Inter', sans-serif; font-size: 13px; color: #63697f; font-weight: 700; margin-top: 10px; }
+.ppn-review-link { font-family: 'Inter', sans-serif; font-size: 12px; color: #5a52ff; text-decoration: none; font-weight: 600; margin-top: 6px; display: inline-block; }
+.ppn-review-link:hover { text-decoration: underline; }
+.ppn-review-counter { font-family: 'Inter', sans-serif; font-size: 11px; color: #81859a; text-align: center; margin-top: 10px; }
+@media (max-width: 768px) { .ppn-reviews-carousel-grid { grid-template-columns: 1fr; gap: 16px; } .ppn-review-box { padding: 14px; max-width: 100%; min-height: 260px; } .ppn-review-box__title { font-size: 16px; } .ppn-review-arrow { width: 28px; height: 28px; min-width: 28px; font-size: 12px; } }
+</style> <style>
+.ppn-body-content {
+  --xy-a: #5148e8;
+  --xy-b: #009f91;
+  --xy-ink: #20243a;
+  --xy-text: #3d4358;
+  --xy-muted: #666f89;
+  --xy-line: #e5e7f2;
+  --xy-surface: #ffffff;
+  --xy-soft: #f7f8fc;
+  max-width: 1040px !important;
+  color: var(--xy-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+.ppn-body-content h2,
+.ppn-body-content h3 {
+  color: var(--xy-ink);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.ppn-body-content h2 {
+  padding-top: 4px;
+  border-top: 1px solid var(--xy-line);
+}
+.ppn-body-content p {
+  max-width: none;
+  text-wrap: pretty;
+}
+.ppn-body-content a {
+  color: var(--xy-a);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ppn-body-content a:focus-visible,
+.ppn-review-arrow:focus-visible,
+.ppn-review-expand summary:focus-visible {
+  outline: 3px solid rgba(81, 72, 232, .28);
+  outline-offset: 3px;
+}
+.ppn-table-wrap {
+  border-radius: 8px;
+  border: 1px solid var(--xy-line);
+  box-shadow: 0 14px 34px rgba(32, 36, 58, .08);
+}
+.ppn-pros-cons-table {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ppn-pros-cons-table thead th {
+  background: #282d46;
+  font-weight: 800;
+}
+.ppn-pros-cons-table td {
+  padding: 18px;
+}
+.ppn-pros-cons-table .ppn-supplier {
+  border-radius: 6px;
+  border-color: var(--xy-line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+}
+.ppn-list-clean li {
+  position: relative;
+  margin-bottom: 9px;
+}
+.ppn-deals-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ppn-deals-row ppn-deals-list {
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(32, 36, 58, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ppn-deals-row ppn-deals-list:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(32, 36, 58, .12);
+}
+.ppn-deals-row ppn-deal { display: block; min-width: 0; }
+.ppn-offer-note {
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.ppn-offer-note h4 {
+  font-size: 16px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.ppn-reviews-carousel-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  justify-items: stretch;
+}
+.ppn-review-carousel {
+  width: 100%;
+  gap: 10px;
+}
+.ppn-review-box {
+  max-width: none;
+  min-height: 300px;
+  border-radius: 8px;
+  border-color: var(--xy-line);
+  box-shadow: 0 14px 34px rgba(32, 36, 58, .08);
+}
+.ppn-review-box__title {
+  color: var(--xy-ink);
+  text-wrap: balance;
+}
+.ppn-review-arrow {
+  background: var(--xy-ink);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(32, 36, 58, .16);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.ppn-review-arrow:hover {
+  background: var(--xy-a);
+  transform: translateY(-1px);
+}
+.ppn-review-arrow:active {
+  transform: translateY(0) scale(.98);
+}
+.ppn-review-source {
+  border-radius: 5px;
+}
+.ppn-review-text,
+.ppn-review-expand .ppn-review-text--full {
+  color: var(--xy-text);
+  text-wrap: pretty;
+}
+.ppn-review-link {
+  color: var(--xy-a);
+  margin-top: auto;
+}
+.review-card {
+  border-radius: 8px;
+  border-color: var(--xy-line);
+  box-shadow: 0 16px 40px rgba(32, 36, 58, .10);
+}
+.expert-header {
+  background: #f4f5fb;
+}
+.expert-title {
+  color: var(--xy-ink);
+  text-wrap: balance;
+}
+.expert-item {
+  border-radius: 8px;
+}
+.author-box {
+  background: var(--xy-soft);
+}
+@media (max-width: 768px) {
+  .ppn-body-content { padding: 0 2px; }
+  .ppn-body-content h2 { font-size: 22px; margin-top: 34px; }
+  .ppn-body-content h3 { font-size: 18px; }
+  .ppn-table-wrap {
+    margin-left: 0;
+    margin-right: 0;
+    overflow-x: visible;
+    border: 0;
+    box-shadow: none;
+  }
+  .ppn-pros-cons-table {
+    display: block;
+    min-width: 0 !important;
+    width: 100%;
+    background: transparent;
+  }
+  .ppn-pros-cons-table thead {
+    display: none;
+  }
+  .ppn-pros-cons-table tbody,
+  .ppn-pros-cons-table tr,
+  .ppn-pros-cons-table td {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  .ppn-pros-cons-table tr {
+    margin-bottom: 14px;
+    border: 1px solid var(--xy-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(32, 36, 58, .08);
+  }
+  .ppn-pros-cons-table td {
+    border-top: 1px solid #edf0ff;
+    border-right: 0 !important;
+    padding: 14px;
+  }
+  .ppn-pros-cons-table td:first-child {
+    border-top: 0;
+    background: #f4f5fb;
+  }
+  .ppn-pros-cons-table td:nth-child(2)::before,
+  .ppn-pros-cons-table td:nth-child(3)::before {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--xy-muted);
+  }
+  .ppn-pros-cons-table td:nth-child(2)::before { content: "Pro"; }
+  .ppn-pros-cons-table td:nth-child(3)::before { content: "Contro"; }
+  .ppn-deals-row,
+  .ppn-offer-notes-grid,
+  .ppn-reviews-carousel-grid,
+  .expert-grid { grid-template-columns: 1fr; }
+  .ppn-review-carousel { max-width: 100%; }
+  .ppn-review-box { min-height: 270px; }
+}
+</style> <h2>Illumia o Magis: il verdetto</h2>
+
+<p>A $italy_mese_anno$, <strong>Magis Energia parte pi&ugrave; leggero nelle stime editoriali</strong> su un profilo domestico standard. Illumia punta su prezzo bloccato 36 mesi, canone contenuto e catalogo domestico ampio negli export ARERA di $italy_mese_anno$. Magis Energia risponde con prezzo fisso 24 mesi, radicamento storico in Veneto e canali sia digitali sia fisici. La scelta non dipende solo dalla stima mensile: valuta durata del prezzo, canali di assistenza e modo in cui vuoi gestire bollette e pratiche.</p>
+
+<p>Per approfondire il contesto puoi leggere le guide su <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero dell&rsquo;energia</strong></a>, <a href="https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/"><strong>quanto paghi ogni kWh</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/prezzo-gas-smc/"><strong>prezzo del gas in €/Smc</strong></a>.</p>
+
+<div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>&#10003; Pro</th> <th>&#10007; Contro</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">Illumia</span></td> <td> <ul class="ppn-list-clean"><li>&#9989; <strong>Prezzo bloccato 36 mesi</strong> su Energia Lunghissima Luce ed Energia Lunga Gas.</li> <li>&#9989; <strong>Canone 84 &#8364;/anno</strong> sulle offerte selezionate, pi&ugrave; leggero di molti piani con servizi inclusi.</li> <li>&#9989; <strong>Catalogo domestico visibile negli export ARERA</strong>: 16 offerte luce e 18 offerte gas mercato libero nel dump del $italy_mese_anno$.</li></ul> </td> <td> <ul class="ppn-list-clean"><li>&#9888;&#65039; <strong>Assistenza da verificare sui casi tecnici</strong>: alcuni feedback citano subentri o pratiche gestite con poca chiarezza.</li> <li>&#9888;&#65039; Il blocco 36 mesi protegge dai rialzi, ma pesa se il mercato scende molto.</li> <li>&#9888;&#65039; Presidio fisico meno riconoscibile rispetto alle multiutility territoriali o ai grandi brand nazionali.</li></ul> </td> </tr> <tr> <td><span class="ppn-supplier">Magis Energia</span></td> <td> <ul class="ppn-list-clean"><li>&#9989; <strong>Prezzo bloccato 24 mesi</strong> sulle offerte MIA Fix Web selezionate.</li> <li>&#9989; <strong>Stime competitive</strong> su luce e gas, con quota fissa di 96 &#8364;/anno.</li> <li>&#9989; Radicamento storico in Veneto, con sportelli e canali digitali per la gestione del contratto.</li></ul> </td> <td> <ul class="ppn-list-clean"><li>&#9888;&#65039; <strong>Presenza nazionale meno uniforme</strong> rispetto ai grandi operatori storici.</li> <li>&#9888;&#65039; Alcuni utenti segnalano attese telefoniche e richieste di ricontatto non gestite rapidamente.</li> <li>&#9888;&#65039; Alcuni feedback citano errori nell'aggiornamento dello stato di pagamento in app.</li></ul> </td> </tr> </tbody> </table> </div>
+</div>
+$IT_NRJ_CTA_fullwidth_general_nrj0$
+
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;">
+<h2>Le offerte luce e gas a confronto</h2>
+
+<p>Le card confrontano Illumia Energia Lunghissima Luce e Magis MIA Luce Fix Web per la luce, poi Illumia Energia Lunga Gas e Magis MIA Gas Fix Web per il gas. Le stime sono editoriali, calcolate su 1.200 kWh e 800 Smc. Servono per leggere gli ordini di grandezza e non sostituiscono un preventivo personalizzato.</p>
+
+<p>Per supporto operativo trovi le guide su <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>tempi per il cambio fornitore luce</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura luce e gas</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro</strong></a>.</p>
+
+<h3>Luce: Illumia Energia Lunghissima Luce vs Magis MIA Luce Fix Web</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="28,00&#8364;" img-src="" title-main="Illumia Energia Lunghissima Luce" subtitle="Stima mensile &middot; 0,118998 &#8364;/kWh fisso 36 mesi &middot; Canone 84 &#8364;/anno &middot; Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" cta-left-color="primary" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="27,00&#8364;" img-src="" title-main="Magis MIA Luce Fix Web" subtitle="Stima mensile &middot; 0,1027 &#8364;/kWh fisso 24 mesi &middot; Canone 96 &#8364;/anno &middot; Energia rinnovabile &middot; Profilo 1.200 kWh/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/" cta-left-color="primary" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere Illumia per la luce</strong></h4> <ul class="ppn-list-clean"><li><strong>Blocco lungo</strong>: prezzo kWh invariato per 36 mesi, utile se vuoi programmare.</li> <li>Canone 84 &#8364;/anno, con stima editoriale leggera sul profilo da 1.200 kWh.</li> <li>&#9888;&#65039; Prima della firma controlla penali, recesso e condizioni di rinnovo.</li></ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene Magis Energia per la luce</strong></h4> <ul class="ppn-list-clean"><li><strong>Luce a 0,1027 &#8364;/kWh</strong> con prezzo bloccato 24 mesi.</li> <li>Canone 96 &#8364;/anno ed energia da fonti rinnovabili.</li> <li>&#9888;&#65039; Verifica l'eventuale corrispettivo di recesso anticipato nelle condizioni economiche.</li></ul> </div> </div>
+
+<h3>Gas: Illumia Energia Lunga Gas vs Magis MIA Gas Fix Web</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="59,00&#8364;" img-src="" title-main="Illumia Energia Lunga Gas" subtitle="Stima mensile &middot; 0,530 &#8364;/Smc fisso 36 mesi &middot; Canone 84 &#8364;/anno &middot; Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/" cta-left-color="primary" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="57,00&#8364;" img-src="" title-main="Magis MIA Gas Fix Web" subtitle="Stima mensile &middot; 0,493 &#8364;/Smc fisso 24 mesi &middot; Canone 96 &#8364;/anno &middot; Profilo 800 Smc/anno" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/magis-energia/" cta-left-color="primary" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Illumia per il gas: pro e contro</strong></h4> <ul class="ppn-list-clean"><li><strong>Gas fisso 36 mesi</strong> con materia prima a 0,530 &#8364;/Smc nel dump ARERA del $italy_mese_anno$.</li> <li>Canone 84 &#8364;/anno, pi&ugrave; basso di molte offerte con servizi accessori.</li> <li>&#9888;&#65039; Valuta bene il blocco lungo se segui da vicino l'andamento PSV.</li></ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Magis Energia gas: dove conviene</strong></h4> <ul class="ppn-list-clean"><li><strong>Gas a 0,493 &#8364;/Smc</strong> con prezzo bloccato 24 mesi.</li> <li>Canone 96 &#8364;/anno, competitivo sul profilo domestico standard.</li> <li>&#9888;&#65039; Controlla deposito, domiciliazione e condizioni di rinnovo prima della firma.</li></ul> </div> </div>
+
+<h3>Recensioni e opinioni reali dei clienti</h3>
+
+<div class="ppn-reviews-carousel-grid">
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-a">
+      <h3 class="ppn-review-box__title">Recensioni Illumia</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Ho chiamato al servizio clienti e han fatto. Visti i tempi, bloccare a 3 anni mi sembra un gran vantaggio&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; Holiday_Song4022</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/bollette/comments/1rldra3/comment/o8s3m2u/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Prima bolletta STG con ILLUMIA con potenza al contatore 5 KW e consumo Luglio+ Agosto di 558 kWh. E' corretta?&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Prima bolletta STG con ILLUMIA con potenza al contatore 5 KW e consumo Luglio+ Agosto di 558 kWh. E' corretta? Più IVA 10% e 3 mesi di canone TV TOTALE 161,24 euro.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Vincenzo La Russa</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/8428056547256031/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Volevo illumia per luce condominio, un poco cara.&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; Marco Rossi</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/groups/truffeelettriche/permalink/7534851379909890/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Sono vostro cliente, ma avete rifiutato la richiesta di subentro per luce e gas fatta da mio famigliare per motivi tecnici...&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Sono vostro cliente, ma avete rifiutato la richiesta di subentro per luce e gas fatta da mio famigliare per "motivi tecnici" (tra l'altro, scoperto non da vostra comunicazione, ma solo perché ho contattato io l'assistenza). Sono particolarmente contrariato e annuncio che cambierò fornitore. Avete perso un cliente, e probabilmente ne perderete altri.&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Maurizio Gerardini</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/watch/?v=1824309131309948" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">4</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+
+  <div class="ppn-review-carousel">
+    <button class="ppn-review-arrow" data-dir="prev" aria-label="Recensione precedente">&#9664;</button>
+    <div class="ppn-review-box" data-carousel="supplier-b">
+      <h3 class="ppn-review-box__title">Recensioni Magis Energia</h3>
+      <div class="ppn-review-box__track">
+<div class="ppn-review-slide ppn-review-slide--active">
+  <div class="ppn-review-source ppn-review-source--reddit"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 4.373 0 9.757c0 3.39 2.006 6.4 5.088 8.243-.055.672-.42 2.428-1.658 3.662 0 0 2.59-.424 4.588-1.913A13.2 13.2 0 0 0 12 20.514c6.627 0 12-4.373 12-9.757S18.627 0 12 0zm5.293 11.293a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-6.586 4a5.2 5.2 0 0 0 6.586 0 .5.5 0 1 1 .632.775 6.2 6.2 0 0 1-7.85 0 .5.5 0 0 1 .632-.775zm-4-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> Reddit</div>
+  <p class="ppn-review-text">&ldquo;Si confermo, azienda storica ma è sempre stata forte a livello locale (Verona / Vicenza) e meno a livello nazionale&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Si confermo, azienda storica ma è sempre stata forte a livello locale (Verona / Vicenza) e meno a livello nazionale, anche se forse ora le cose stanno cambiando un po'. Io c'è l'ho avuta per anni e personalmente non ho avuto problemi anche se ora sto cambiando&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; BratzillaPaysNothing</div>
+  <a class="ppn-review-link" href="https://www.reddit.com/r/bollette/comments/1rsqol9/cambio_utenza/oa9tg0e/" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Ho già pagato la bolletta della luce, ma nell'app Magis risulta ancora "non pagata".&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;Ho già pagato la bolletta della luce, ma nell'app Magis risulta ancora "non pagata". Quando provo a richiedere la modifica dello stato della bolletta, ricevo sempre un errore. Mi trovo a Vicenza, come posso risolvere?&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Murad Saeed</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/reel/1471715851174274/?comment_id=3473875206093179" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Se si prova a chiamare si passano delle mezz'ore ad aspettare, poi si chiede di essere ricontattati e nulla.&rdquo;</p>
+  <details class="ppn-review-expand"><summary>Leggi tutto</summary><p class="ppn-review-text--full">&ldquo;AGSM AIM Energia Se si prova a chiamare si passano delle mezz'ore ad aspettare, poi si chiede di essere ricontattati e nulla!!! Quindi a cosa serve la pagina dei contatti se poi nessuno risponde?!?&rdquo;</p></details>
+  <div class="ppn-review-author">&mdash; Emanuele Chichi</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/MagisEnergia/posts/pfbid02DSESJbpfaZxtZUo2KQ9ZavJpLVLvh9vpnvSUfUe9qWBPuJ4S3w6Y7H4HoNEgcuqTl?comment_id=715309148165239&reply_comment_id=1286026749490130" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;é arrivata quella del gas, senza spaventi particolari... meno male.&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; Stefano Adami</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/MagisEnergia/posts/pfbid02a5B6Qc5Ufovdzhq4RkCvxxCsQS3qN7h8hnF3eDUPSqjg2W3QMuazExwPQQXJiHXWl?comment_id=929374393074178&reply_comment_id=981124880916935" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+<div class="ppn-review-slide">
+  <div class="ppn-review-source ppn-review-source--facebook"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</div>
+  <p class="ppn-review-text">&ldquo;Personale serio e qualificato raccomandatissimo un saluto a tutti i componenti dello Staff&rdquo;</p>
+  
+  <div class="ppn-review-author">&mdash; Luigi Palmieri</div>
+  <a class="ppn-review-link" href="https://www.facebook.com/reel/1487680289744338/?comment_id=1652822539198542" target="_blank" rel="noopener noreferrer">Scopri di pi&ugrave;</a>
+</div>
+      </div>
+      <div class="ppn-review-counter"><span class="ppn-review-current">1</span> / <span class="ppn-review-total">5</span></div>
+    </div>
+    <button class="ppn-review-arrow" data-dir="next" aria-label="Recensione successiva">&#9654;</button>
+  </div>
+</div>
+
+<script>
+setTimeout(function(){try{
+  document.querySelectorAll('.ppn-review-carousel').forEach(function(wrap){
+    var box = wrap.querySelector('.ppn-review-box');
+    if(!box) return;
+    var slides = box.querySelectorAll('.ppn-review-slide');
+    var counter = box.querySelector('.ppn-review-current');
+    var total = box.querySelector('.ppn-review-total');
+    var idx = 0;
+    if(!slides.length) return;
+    if(total) total.textContent = slides.length;
+    if(counter) counter.textContent = '1';
+    wrap.querySelectorAll('.ppn-review-arrow').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        slides[idx].classList.remove('ppn-review-slide--active');
+        if(btn.getAttribute('data-dir')==='next'){
+          idx = (idx+1) % slides.length;
+        } else {
+          idx = (idx-1+slides.length) % slides.length;
+        }
+        slides[idx].classList.add('ppn-review-slide--active');
+        if(counter) counter.textContent = (idx+1).toString();
+      });
+    });
+  });
+}catch(e){}},300);
+</script>
+
+<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">Illumia o Magis Energia: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>Per un profilo domestico standard, <strong>Magis Energia &egrave; la scelta pi&ugrave; leggera sulla stima complessiva</strong>. Illumia resta da valutare se per te contano di pi&ugrave; blocco triennale e quota fissa da 84 euro/anno sulle offerte Energia Lunga. Il mio consiglio: scegli Magis se vuoi dare priorit&agrave; alla spesa stimata. Scegli Illumia se il suo modello di servizio e la durata dell'offerta sono pi&ugrave; adatti alle tue abitudini.</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>Perch&eacute; scegliere Illumia</strong> <span><strong>Illumia</strong> &egrave; pi&ugrave; interessante se cerchi blocco triennale e quota fissa da 84 euro/anno sulle offerte Energia Lunga.</span></div> <div class="expert-item expert-item--eni"><strong>Perch&eacute; scegliere Magis</strong> <span><strong>Magis Energia</strong> &egrave; pi&ugrave; interessante se cerchi blocco biennale e presenza territoriale tra Verona e Vicenza.</span></div> <div class="expert-item expert-item--enel"><strong>Attenzione al contratto</strong> <span>Controlla durata, quota fissa e rinnovo: assistenza e pratiche tecniche da controllare con attenzione, specie su subentri e casi non standard per Illumia, mentre assistenza e stato dei pagamenti da controllare nei casi non standard per Magis.</span></div> <div class="expert-item expert-item--eni"><strong>Prima della firma</strong> <span>Usa sempre il preventivo personalizzato e confronta la scheda economica con il tuo consumo reale.</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili sul mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p>
+</div>
+
+$IT_NRJ_CTA_fullwidth_general_nrj0$

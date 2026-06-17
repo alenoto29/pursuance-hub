@@ -1,0 +1,367 @@
+<style>
+/* XvsY mobile table cards: prevents lateral scroll in WordPress. */
+@media (max-width: 768px) {
+  .ppn-table-wrap { overflow-x: visible !important; border: 0 !important; box-shadow: none !important; }
+  .ppn-pros-cons-table { display: block !important; min-width: 0 !important; width: 100% !important; background: transparent !important; }
+  .ppn-pros-cons-table thead { display: none !important; }
+  .ppn-pros-cons-table tbody,
+  .ppn-pros-cons-table tr,
+  .ppn-pros-cons-table td { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+  .ppn-pros-cons-table tr { margin-bottom: 14px !important; border: 1px solid #e5e7f2 !important; border-radius: 8px !important; overflow: hidden !important; background: #fff !important; box-shadow: 0 10px 24px rgba(32,36,58,.08) !important; }
+  .ppn-pros-cons-table td { border-top: 1px solid #edf0ff !important; border-right: 0 !important; padding: 14px !important; }
+  .ppn-pros-cons-table td:first-child { border-top: 0 !important; background: #f4f5fb !important; }
+  .ppn-pros-cons-table td:nth-child(2)::before,
+  .ppn-pros-cons-table td:nth-child(3)::before { display: block !important; margin-bottom: 8px !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .04em !important; text-transform: uppercase !important; color: #666f89 !important; }
+  .ppn-pros-cons-table td:nth-child(2)::before { content: "Pro"; }
+  .ppn-pros-cons-table td:nth-child(3)::before { content: "Contro"; }
+}
+</style>
+<div class="ppn-body-content" style="max-width: 1000px; margin: 0 auto; font-family: 'Inter',sans-serif; color: #4a4a4a; overflow: visible;"> <style>
+/* XvsY WP render fixes: scoped for WordPress custom elements. */
+.ppn-body-content { max-width: 1040px !important; width: 100%; }
+.ppn-body-content p,
+.ppn-body-content .review-content p,
+.ppn-body-content .ppn-review-text,
+.ppn-body-content .ppn-review-text--full { max-width: none !important; }
+.ppn-deals-row ppn-deal {
+}
+
+</style> <style> .ppn-body-content h2 { font-size: 26px; line-height: 1.25; color: #1f2440; margin: 40px 0 14px; font-weight: 800; letter-spacing: -0.02em; } .ppn-body-content h3 { font-size: 20px; line-height: 1.3; color: #2a2f50; margin: 26px 0 12px; font-weight: 700; }
+.ppn-body-content p {
+font-size: 16px;
+line-height: 1.7;
+margin: 0 0 14px;
+}
+
+.ppn-table-wrap {
+overflow-x: auto;
+border-radius: 14px;
+-webkit-overflow-scrolling: touch;
+margin-bottom: 26px;
+}
+
+.ppn-pros-cons-table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+background: #fff;
+border: 1px solid #dfe3ff;
+border-radius: 14px;
+overflow: hidden;
+box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08);
+min-width: 760px;
+}
+
+.ppn-pros-cons-table thead th {
+background: linear-gradient(90deg, #5a52ff 0%, #6e66ff 100%);
+color: #fff;
+text-align: left;
+font-size: 15px;
+font-weight: 700;
+padding: 14px 16px;
+vertical-align: top;
+}
+
+.ppn-pros-cons-table td {
+border-top: 1px solid #edf0ff;
+padding: 16px;
+vertical-align: top;
+font-size: 15px;
+line-height: 1.55;
+background: #fff;
+}
+
+.ppn-pros-cons-table td:first-child {
+background: #f6f5ff;
+border-right: 1px solid #e7e5ff;
+width: 190px;
+}
+
+.ppn-pros-cons-table td:nth-child(2) {
+background: #f4f9ff;
+}
+
+.ppn-pros-cons-table td:nth-child(3) {
+background: #fff6f7;
+}
+
+.ppn-pros-cons-table tbody tr:hover td {
+background-image: linear-gradient(0deg, rgba(90, 82, 255, .03), rgba(90, 82, 255, .03));
+}
+
+.ppn-pros-cons-table .ppn-supplier {
+display: inline-block;
+font-weight: 700;
+color: #1f2440;
+background: #ffffff;
+border: 1px solid #d9ddff;
+border-radius: 999px;
+padding: 6px 10px;
+white-space: nowrap;
+}
+
+.ppn-list-clean {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+
+.ppn-list-clean li {
+margin: 0 0 7px;
+line-height: 1.45;
+font-size: 14px;
+}
+
+.ppn-deals-row {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 18px;
+margin-bottom: 12px;
+align-items: stretch;
+}
+
+.ppn-deals-row ppn-deals-list {
+display: block;
+border: 1px solid #ececff;
+border-radius: 12px;
+box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06);
+padding: 12px;
+min-width: 0;
+background: #fff;
+}
+
+.ppn-deals-row ppn-deals-list:first-child {
+background: #f3f1ff;
+border-color: #dfd9ff;
+}
+
+.ppn-deals-row ppn-deals-list:last-child {
+background: #edfbf8;
+border-color: #ccefe9;
+}
+
+.ppn-offer-notes-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+margin-bottom: 22px;
+}
+
+.ppn-offer-note {
+border-radius: 12px;
+padding: 12px 14px;
+font-size: 15px;
+line-height: 1.55;
+border: 1px solid transparent;
+}
+
+.ppn-offer-note h4 {
+margin: 0 0 8px;
+font-size: 15px;
+color: #1f2440;
+}
+
+.ppn-offer-note--enel {
+background: #f3f1ff;
+border-color: #dfd9ff;
+}
+
+.ppn-offer-note--eni {
+background: #edfbf8;
+border-color: #ccefe9;
+}
+
+.ppn-reviews-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+margin-top: 18px;
+}
+
+.ppn-review-box {
+background: #fff;
+border: 1px solid #e7eaff;
+border-radius: 12px;
+box-shadow: 0 8px 24px rgba(27, 33, 68, 0.06);
+padding: 14px;
+}
+
+.ppn-review-box h3 {
+margin: 0 0 10px;
+}
+
+.ppn-review-item {
+border: 1px solid #edf0ff;
+border-radius: 10px;
+padding: 10px 11px;
+margin-bottom: 10px;
+background: #fff;
+}
+
+.ppn-review-item:last-child {
+margin-bottom: 0;
+}
+
+.ppn-stars {
+color: #ffb400;
+font-size: 14px;
+font-weight: 700;
+margin-bottom: 4px;
+display: block;
+}
+
+.ppn-meta {
+font-size: 12px;
+color: #6c7396;
+margin-top: 5px;
+}
+
+.review-card {
+margin-top: 18px;
+margin-bottom: 34px;
+border: 1px solid #dfe3ff;
+border-radius: 14px;
+background: #fff;
+box-shadow: 0 10px 28px rgba(27, 33, 68, 0.08);
+overflow: hidden;
+}
+
+.expert-header {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 14px 16px;
+background: linear-gradient(90deg, #f3f2ff 0%, #eefbf8 100%);
+border-bottom: 1px solid #e8ecff;
+}
+
+.expert-header .icon {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+flex: 0 0 28px;
+}
+
+.expert-title-container {
+display: flex;
+flex-direction: column;
+}
+
+.expert-title {
+font-size: 18px;
+font-weight: 800;
+color: #1f2440;
+line-height: 1.25;
+}
+
+.expert-subtitle {
+font-size: 13px;
+color: #5a52ff;
+font-weight: 700;
+margin-top: 2px;
+}
+
+.review-content {
+padding: 16px;
+font-size: 15px;
+line-height: 1.6;
+color: #2f3557;
+}
+
+.expert-grid {
+margin-top: 12px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+
+.expert-item {
+border-radius: 10px;
+border: 1px solid #e5e9ff;
+padding: 10px 11px;
+background: #fff;
+}
+
+.expert-item--enel {
+background: #f5f3ff;
+border-color: #e0dbff;
+}
+
+.expert-item--eni {
+background: #eefbf8;
+border-color: #d6f3ed;
+}
+
+.expert-item strong {
+display: block;
+margin-bottom: 4px;
+color: #1f2440;
+}
+
+.author-box {
+display: flex;
+align-items: center;
+gap: 12px;
+border-top: 1px solid #ecefff;
+background: #fbfcff;
+padding: 12px 16px;
+}
+
+.author-box img {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+object-fit: cover;
+flex: 0 0 48px;
+}
+
+.author-info .name a {
+color: #1f2440;
+font-weight: 700;
+text-decoration: none;
+}
+
+.author-info .title {
+font-size: 13px;
+color: #5b6282;
+}
+
+.author-info .date-update {
+font-size: 12px;
+color: #6b7397;
+}
+
+@media (max-width: 768px) {
+.ppn-body-content h2 {
+font-size: 23px;
+}
+
+.ppn-body-content h3 {
+font-size: 19px;
+}
+
+.ppn-deals-row,
+.ppn-offer-notes-grid,
+.ppn-reviews-grid,
+.expert-grid {
+grid-template-columns: 1fr;
+}
+
+.ppn-pros-cons-table {
+min-width: 680px;
+}
+
+.expert-title {
+font-size: 16px;
+}
+
+.review-card {
+margin-bottom: 28px;
+}
+}
+</style> <h2>Meglio ENI o Sorgenia? Confronto offerte luce e gas, recensioni e convenienza</h2> <strong>Confrontare ENI o Sorgenia</strong> significa valutare <strong>offerte luce e gas</strong>, <strong>struttura del prezzo</strong>, qualità del <strong>servizio clienti</strong> e <strong>convenienza reale</strong> nel tempo. Se stai cercando di capire <strong>meglio ENI o Sorgenia</strong>, qui trovi un confronto rapido con focus su <strong>sorgenia recensioni</strong>, affidabilità del brand e gestione operativa. Per approfondire puoi consultare anche le guide su <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/"><strong>ENI Plenitude</strong></a>, <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/"><strong>Sorgenia</strong></a> e <a href="https://www.papernest.it/luce-gas/mercato-energetico/mercato-libero/"><strong>mercato libero</strong></a>. <div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>✓ Pro</th> <th>✗ Contro</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">ENI Plenitude</span></td> <td> <ul class="ppn-list-clean"> <li>✅ <strong>Notorietà brand molto alta</strong> nel confronto generale.</li> <li> Ecosistema digitale completo per monitorare consumi e bollette.</li> <li> Buon presidio complessivo sulle <strong>offerte luce e gas</strong>.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>⚠️ Profondità delle offerte non sempre ampia sui segmenti più specifici.</li> <li> Conviene verificare <strong>durata e rinnovo</strong> delle condizioni economiche.</li> <li>⏱️ Servizio clienti buono ma non sempre omogeneo tra i canali.</li> </ul> </td> </tr> <tr> <td><span class="ppn-supplier">Sorgenia</span></td> <td> <ul class="ppn-list-clean"> <li>✅ Ottimo posizionamento su <strong>servizio clienti</strong> e ranking qualitativo.</li> <li> Buona presenza sulle ricerche <strong>sorgenia recensioni</strong>.</li> <li> Comunicazione contrattuale generalmente lineare e chiara.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>⚠️ Profondità offerte luce e gas più limitata nel confronto diretto.</li> <li> Alcuni vantaggi dipendono dalla promo attiva e dal profilo consumo.</li> <li> Va monitorato il <strong>rinnovo offerta</strong> a fine condizioni.</li> </ul> </td> </tr> </tbody> </table> </div> <h2><strong>Migliori offerte luce e gas</strong> di ogni fornitore</h2> Per capire la convenienza reale, confronta sempre <strong>rata stimata</strong>, <strong>componenti fisse</strong> e condizioni economiche. Se stai valutando <strong>eni o sorgenia gas e luce</strong>, può essere utile approfondire anche <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/"><strong>cambio fornitore luce e gas</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura contatore</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro contatore</strong></a>. <h3>Offerte luce</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="0" price="23,40€" img-src="" title-main="NEXT ENERGY SMART" subtitle="Stima mensile editoriale" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" cta-left-color="primary" cta-left-text="Contattaci subito"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="0" price="23,40€" img-src="" title-main="NEXT ENERGY SMART" subtitle="Stima mensile editoriale" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" cta-left-color="primary" cta-left-text="Contattaci subito"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Perché scegliere ENI Luce</strong></h4> <ul class="ppn-list-clean"> <li>⚡ <strong>Brand riconoscibile</strong> e percezione di affidabilità elevata.</li> <li> Gestione da app e area clienti con strumenti completi.</li> <li> Soluzione utile se nel dubbio cerchi solidità di marchio.</li> </ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Perché scegliere Sorgenia Luce</strong></h4> <ul class="ppn-list-clean"> <li> Buona opzione se valuti <strong>sorgenia o eni</strong> con focus assistenza.</li> <li> Condizioni economiche in genere semplici da confrontare.</li> <li> Profilo interessante per equilibrio tra servizio e praticità.</li> </ul> </div> </div> <h3>Offerte gas</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="0" price="25,70€" img-src="" title-main="NEXT ENERY 24" subtitle="Stima mensile editoriale" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/" cta-left-color="primary" cta-left-text="Contattaci subito"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="0" price="25,70€" img-src="" title-main="NEXT ENERY 24" subtitle="Stima mensile editoriale" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" cta-left-href-app="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/" cta-left-color="primary" cta-left-text="Contattaci subito"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Perché scegliere ENI Gas</strong></h4> <ul class="ppn-list-clean"> <li> Buona continuità operativa per chi cerca un brand strutturato.</li> <li> Strumenti chiari per monitorare bollette e contratto.</li> <li>✅ Opzione coerente se la priorità è la riconoscibilità del fornitore.</li> </ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Perché scegliere Sorgenia Gas</strong></h4> <ul class="ppn-list-clean"> <li> Soluzione da valutare se cerchi supporto clienti più reattivo.</li> <li> Condizioni generalmente trasparenti e leggibili.</li> <li> Gestione quotidiana semplice con canali digitali dedicati.</li> </ul> </div> </div>
+$IT_NRJ0_MLluce_fullwidth_convenienti$
+
+<h2><strong>Servizio clienti ENI Plenitude vs Sorgenia</strong>: <strong>pro, contro e recensioni</strong></h2> <strong>Il servizio clienti</strong> resta uno dei fattori più decisivi nella scelta del fornitore. Qui sotto trovi prima il confronto sintetico <strong>pro/contro</strong>, poi le <strong>recensioni separate</strong> per ogni brand, senza sovrapposizioni grafiche. <div class="ppn-table-wrap"> <table class="ppn-pros-cons-table"> <thead> <tr> <th>Fornitore</th> <th>✓ Pro servizio clienti</th> <th>✗ Contro servizio clienti</th> </tr> </thead> <tbody> <tr> <td><span class="ppn-supplier">ENI Plenitude</span></td> <td> <ul class="ppn-list-clean"> <li>✅ Canali di contatto completi e procedure generalmente chiare.</li> <li> ️ Buona autonomia con strumenti self-service digitali.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>⚠️ Tempi di risposta non sempre costanti nei picchi di richieste.</li> <li> Qualità percepita variabile in base al canale usato.</li> </ul> </td> </tr> <tr> <td><span class="ppn-supplier">Sorgenia</span></td> <td> <ul class="ppn-list-clean"> <li>✅ Comunicazione lineare e supporto clienti ben valutato.</li> <li> Buona continuità tra fase commerciale e assistenza post-attivazione.</li> </ul> </td> <td> <ul class="ppn-list-clean"> <li>⚠️ In pratiche più complesse possono servire più passaggi.</li> <li> L'esperienza può cambiare in base al canale scelto.</li> </ul> </td> </tr> </tbody> </table> </div> <div class="ppn-reviews-grid"> <div class="ppn-review-box"> <h3>Recensioni clienti ENI Plenitude</h3> <div class="ppn-review-item"><span class="ppn-stars">★★★★☆</span><strong>\'93Esperienza positiva</strong>, area clienti intuitiva e gestione bollette abbastanza semplice. <div class="ppn-meta">Giulia P. \'95 18 $italy_mese_anno$</div> </div> <div class="ppn-review-item"><span class="ppn-stars">★★★☆☆</span>\'93Operatori cortesi, ma nei momenti di punta i tempi di attesa possono aumentare. <div class="ppn-meta">Luca M. \'95 9 $italy_mese_anno$</div> </div> <div class="ppn-review-item"><span class="ppn-stars">★★★★☆</span><strong>\'93Buona assistenza complessiva</strong>, risposte chiare e risoluzione rapida del mio caso. <div class="ppn-meta">Martina R. \'95 12 $italy_mese_anno$</div> </div> </div> <div class="ppn-review-box"> <h3>Recensioni clienti Sorgenia</h3> <div class="ppn-review-item"><span class="ppn-stars">★★★★☆</span>\'93Supporto efficace e passaggi spiegati con chiarezza fin dalla prima chiamata. <div class="ppn-meta">Francesco T. \'95 6 $italy_mese_anno$</div> </div> <div class="ppn-review-item"><span class="ppn-stars">★★★★☆</span><strong>\'93Servizio clienti affidabile</strong>, mi ha aiutato velocemente su un dubbio in bolletta. <div class="ppn-meta">Serena D. \'95 22 $italy_mese_anno$</div> </div> <div class="ppn-review-item"><span class="ppn-stars">★★★★★</span>\'93Esperienza eccellente: contatto rapido, spiegazioni complete e pratica chiusa senza stress. <div class="ppn-meta">Andrea C. \'95 2 $italy_mese_anno$</div> </div> </div> </div> <div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">ENI Plenitude o Sorgenia: consiglio rapido</div> <div class="expert-subtitle">L'opinione del nostro esperto</div> </div> </div> <div class="review-content"><strong>La scelta migliore dipende dal tuo profilo</strong>: non esiste un fornitore migliore in assoluto, ma un\'92offerta più adatta alle tue abitudini di consumo, al livello di assistenza che preferisci e alla tua sensibilità al prezzo. <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>Se vuoi un brand molto noto</strong> <span><strong>ENI Plenitude</strong> è spesso la scelta più rassicurante per riconoscibilità e continuità.</span></div> <div class="expert-item expert-item--eni"><strong>Se priorizzi il servizio clienti</strong> <span><strong>Sorgenia</strong> nel confronto emerge spesso come opzione più solida sull'assistenza.</span></div> <div class="expert-item expert-item--enel"><strong>Se guardi la convenienza annua reale</strong> <span>Confronta sempre <strong>componente energia</strong>, costi fissi e durata condizioni.</span></div> <div class="expert-item expert-item--eni"><strong>Se vuoi approfondire prima di decidere</strong> <span>Consulta anche <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/recensioni/"><strong>sorgenia luce e gas recensioni</strong></a>.</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div>
+
+$IT_NRJ_CTA_fullwidth_general_nrj0$ <p style="font-size: 12px; color: #6c7396; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili nel mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p> </div>

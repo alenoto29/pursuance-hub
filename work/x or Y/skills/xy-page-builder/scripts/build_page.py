@@ -1,10 +1,45 @@
 #!/usr/bin/env python3
-"""One-shot generator for ENI-O-ACEA and ENEL-O-A2A pages.
-Based on enel-o-edison FINAL structure."""
-import os, math, json
+"""One-shot generator for X-or-Y pages.
+Based on the canonical INTRO/TESTO/YOAST structure."""
+import os, math, json, shutil
 from pathlib import Path
 
 BASE = str(Path(__file__).resolve().parents[3])
+PARTNER_SLUGS = {"iren", "engie", "magis-energia", "illumia"}
+OFFERTE_SLUGS = {"a2a", "acea", "edison", "enel", "engie", "eni-plenitude", "hera", "iren", "sorgenia"}
+SUPPLIER_PAGE_BASE = "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/"
+
+def supplier_cta(slug):
+    """Return the only CTA allowed for a ppn-deal under partner rules."""
+    if slug in PARTNER_SLUGS:
+        return {
+            "href": "tel:0282953724",
+            "color": "primary",
+            "text": "Chiama per confrontare le offerte",
+        }
+    suffix = "/offerte/" if slug in OFFERTE_SLUGS else "/"
+    return {
+        "href": f"{SUPPLIER_PAGE_BASE}{slug}{suffix}",
+        "color": "secondary-reverse",
+        "text": "Scopri l&#39;offerta",
+    }
+
+def deal_card(price, title, subtitle, slug):
+    cta = supplier_cta(slug)
+    return (
+        f'<ppn-deal rate="" price="{price}" img-src="" title-main="{title}" subtitle="{subtitle}" '
+        f'cta-left-href="{cta["href"]}" cta-left-href-app="{cta["href"]}" '
+        f'cta-left-color="{cta["color"]}" cta-left-text="{cta["text"]}"></ppn-deal>'
+    )
+
+def legal_note(name_a, slug_a, name_b, slug_b):
+    partners = [name for name, slug in [(name_a, slug_a), (name_b, slug_b)] if slug in PARTNER_SLUGS]
+    non_partners = [name for name, slug in [(name_a, slug_a), (name_b, slug_b)] if slug not in PARTNER_SLUGS]
+    if partners and non_partners:
+        return f"Papernest &egrave; partner di {', '.join(partners)} e non &egrave; partner di {', '.join(non_partners)}."
+    if partners:
+        return f"Papernest &egrave; partner di {', '.join(partners)}."
+    return f"Papernest non &egrave; partner di {name_a} n&eacute; di {name_b}."
 
 def radar_points(vals):
     """5-axis pentagon radar polygon points string."""
@@ -298,6 +333,22 @@ TESTO_POLISH_CSS = """<style>
   outline: 3px solid rgba(81, 72, 232, .28);
   outline-offset: 3px;
 }
+.ppn-review-carousel,
+.ppn-review-box,
+.ppn-review-slide,
+.review-card {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ppn-review-text,
+.ppn-review-text--full,
+.review-content p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .ppn-table-wrap {
   border-radius: 8px;
   border: 1px solid var(--xy-line);
@@ -513,6 +564,10 @@ def build_testo(cfg):
     reviews_b = cfg["reviews_b"]
     carousel_a = build_carousel(a, reviews_a, "supplier-a")
     carousel_b = build_carousel(b, reviews_b, "supplier-b")
+    luce_a_deal = deal_card(cfg["luce_a_price"], cfg["luce_a_title"], cfg["luce_a_sub"], slug_a)
+    luce_b_deal = deal_card(cfg["luce_b_price"], cfg["luce_b_title"], cfg["luce_b_sub"], slug_b)
+    gas_a_deal = deal_card(cfg["gas_a_price"], cfg["gas_a_title"], cfg["gas_a_sub"], slug_a)
+    gas_b_deal = deal_card(cfg["gas_b_price"], cfg["gas_b_title"], cfg["gas_b_sub"], slug_b)
 
     return f'''{body_open} {TESTO_CSS} {TESTO_POLISH_CSS} <h2>{cfg["h2_main"]}</h2>
 
@@ -531,9 +586,9 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 
 <p>Per supporto operativo trovi le guide su <a href="https://www.papernest.it/?post_type=nrj-0&p=15395"><strong>tempi per il cambio fornitore luce</strong></a>, <a href="https://www.papernest.it/luce-gas/trasloco/voltura-contatore/"><strong>voltura luce e gas</strong></a> e <a href="https://www.papernest.it/luce-gas/trasloco/subentro-contatore/"><strong>subentro</strong></a>.</p>
 
-<h3>{cfg["h3_luce"]}</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="{cfg["luce_a_price"]}" img-src="" title-main="{cfg["luce_a_title"]}" subtitle="{cfg["luce_a_sub"]}" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_a}/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="{cfg["luce_b_price"]}" img-src="" title-main="{cfg["luce_b_title"]}" subtitle="{cfg["luce_b_sub"]}" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_b}/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere {a} per la luce</strong></h4> <ul class="ppn-list-clean">{cfg["note_luce_a"]}</ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene {b} per la luce</strong></h4> <ul class="ppn-list-clean">{cfg["note_luce_b"]}</ul> </div> </div>
+<h3>{cfg["h3_luce"]}</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> {luce_a_deal} </ppn-deals-list> <ppn-deals-list title-component="" as=""> {luce_b_deal} </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>Quando scegliere {a} per la luce</strong></h4> <ul class="ppn-list-clean">{cfg["note_luce_a"]}</ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>Quando conviene {b} per la luce</strong></h4> <ul class="ppn-list-clean">{cfg["note_luce_b"]}</ul> </div> </div>
 
-<h3>{cfg["h3_gas"]}</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="{cfg["gas_a_price"]}" img-src="" title-main="{cfg["gas_a_title"]}" subtitle="{cfg["gas_a_sub"]}" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_a}/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> <ppn-deals-list title-component="" as=""> <ppn-deal rate="" price="{cfg["gas_b_price"]}" img-src="" title-main="{cfg["gas_b_title"]}" subtitle="{cfg["gas_b_sub"]}" cta-left-href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{slug_b}/offerte/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#39;offerta" is-cta-right-displayed="" cta-right-color="primary" cta-right-text="Chiama per trovare l&#39;offerta pi&ugrave; adatta a te" cta-right-href="tel:0282953724"></ppn-deal> </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>{a} per il gas: pro e contro</strong></h4> <ul class="ppn-list-clean">{cfg["note_gas_a"]}</ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>{b} gas: dove conviene</strong></h4> <ul class="ppn-list-clean">{cfg["note_gas_b"]}</ul> </div> </div>
+<h3>{cfg["h3_gas"]}</h3> <div class="ppn-deals-row"> <ppn-deals-list title-component="" as=""> {gas_a_deal} </ppn-deals-list> <ppn-deals-list title-component="" as=""> {gas_b_deal} </ppn-deals-list> </div> <div class="ppn-offer-notes-grid"> <div class="ppn-offer-note ppn-offer-note--enel"> <h4><strong>{a} per il gas: pro e contro</strong></h4> <ul class="ppn-list-clean">{cfg["note_gas_a"]}</ul> </div> <div class="ppn-offer-note ppn-offer-note--eni"> <h4><strong>{b} gas: dove conviene</strong></h4> <ul class="ppn-list-clean">{cfg["note_gas_b"]}</ul> </div> </div>
 
 <h3>{cfg["h3_reviews"]}</h3>
 
@@ -545,7 +600,7 @@ $IT_NRJ_CTA_fullwidth_general_nrj0$
 
 {CAROUSEL_SCRIPT}
 
-<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">{a} o {b}: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>{cfg["expert_p"]}</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box1_title"]}</strong> <span>{cfg["expert_box1_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box2_title"]}</strong> <span>{cfg["expert_box2_text"]}</span></div> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box3_title"]}</strong> <span>{cfg["expert_box3_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box4_title"]}</strong> <span>{cfg["expert_box4_text"]}</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili sul mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a></p>
+<div class="review-card"> <div class="expert-header"><img class="icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Logo" /> <div class="expert-title-container"> <div class="expert-title">{a} o {b}: il verdetto del nostro esperto</div> <div class="expert-subtitle">L&#39;opinione di Daniele Pjetri, esperto in energia</div> </div> </div> <div class="review-content"><p>{cfg["expert_p"]}</p> <div class="expert-grid"> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box1_title"]}</strong> <span>{cfg["expert_box1_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box2_title"]}</strong> <span>{cfg["expert_box2_text"]}</span></div> <div class="expert-item expert-item--enel"><strong>{cfg["expert_box3_title"]}</strong> <span>{cfg["expert_box3_text"]}</span></div> <div class="expert-item expert-item--eni"><strong>{cfg["expert_box4_title"]}</strong> <span>{cfg["expert_box4_text"]}</span></div> </div> </div> <div class="author-box"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri" /> <div class="author-info"> <div class="name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div> <div class="title">Esperto in energia</div> <div class="date-update">Ultimo aggiornamento: <strong>$IT_today_date$</strong></div> </div> </div> </div> <p style="font-size: 12px; color: #666; margin-top: 16px;">Per informazioni sulla spesa personalizzata e altre offerte disponibili sul mercato puoi consultare il Portale Offerte Luce e Gas <a href="https://www.ilportaleofferte.it" target="_blank" rel="noopener noreferrer">www.ilportaleofferte.it</a>. Nota compliance: {legal_note(a, slug_a, b, slug_b)}</p>
 </div>
 
 {cta_block(a, b)}'''
@@ -947,34 +1002,66 @@ def write_page(page):
     os.makedirs(folder, exist_ok=True)
     intro = build_intro(page["intro"], page["name_a"], page["name_b"], page["vals_a"], page["vals_b"])
     testo = build_testo(page)
-    slug_upper = page["folder"].upper().replace("-", "-")
-    intro_path = os.path.join(folder, f"{slug_upper}_INTRO.html")
-    testo_path = os.path.join(folder, f"{slug_upper}_TESTO.html")
+    intro_path = os.path.join(folder, "INTRO.html")
+    testo_path = os.path.join(folder, "TESTO.html")
     with open(intro_path, "w") as f:
         f.write(intro)
     with open(testo_path, "w") as f:
         f.write(testo)
-    meta_path = os.path.join(folder, "WP_METADATA.md")
+    meta_path = os.path.join(folder, "YOAST.md")
     h1 = page.get("h1", f"Meglio {page['name_a']} o {page['name_b']}? Confronto offerte, prezzi e recensioni $italy_mese_anno$")
     title = page.get("title_tag", f"Meglio {page['name_a']} o {page['name_b']}? Confronto prezzi e offerte | papernest")
     desc = page.get("meta_description", f"Meglio {page['name_a']} o {page['name_b']} ad $italy_mese_anno$? Confronto offerte luce e gas, prezzi reali, pro e contro e recensioni verificate.")
     focus = page.get("focus_keyword", f"{page['name_a']} o {page['name_b']}".lower())
-    metadata = f"""# WordPress Metadata — {page['name_a']} o {page['name_b']}
+    canonical = f"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{page['folder']}/"
+    compliance = legal_note(page["name_a"], page["slug_a"], page["name_b"], page["slug_b"])
+    metadata = f"""# Yoast Metadata — {page['name_a']} o {page['name_b']}
 
 ## H1
 {h1}
 
-## Titolo SEO (title tag)
+## Title tag
 {title}
 
-## Meta Description
+## Meta description
 {desc}
 
-## Frase Chiave (focus keyword)
+## Focus keyword
 {focus}
+
+## Slug
+{page['folder']}
+
+## Canonical URL
+{canonical}
+
+## Note compliance partner/non partner
+{compliance}
 """
     with open(meta_path, "w") as f:
         f.write(metadata)
+    archive_dir = os.path.join(folder, "_archive_pre_cleanup")
+    slug_upper = page["folder"].upper()
+    legacy_names = [
+        f"{slug_upper}_INTRO.html",
+        f"{slug_upper}_TESTO.html",
+        "FINAL_INTRO.html",
+        "FINAL_TESTO.html",
+        "WP_METADATA.md",
+    ]
+    for legacy_name in legacy_names:
+        src = os.path.join(folder, legacy_name)
+        if not os.path.exists(src):
+            continue
+        os.makedirs(archive_dir, exist_ok=True)
+        dest = os.path.join(archive_dir, legacy_name)
+        if os.path.exists(dest):
+            stem, ext = os.path.splitext(legacy_name)
+            i = 2
+            while os.path.exists(os.path.join(archive_dir, f"{stem}.{i}{ext}")):
+                i += 1
+            dest = os.path.join(archive_dir, f"{stem}.{i}{ext}")
+        shutil.move(src, dest)
     print(f"Wrote {intro_path} ({len(intro)} bytes)")
     print(f"Wrote {testo_path} ({len(testo)} bytes)")
     print(f"Wrote {meta_path} ({len(metadata)} bytes)")
