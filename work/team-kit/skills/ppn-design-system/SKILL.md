@@ -80,6 +80,7 @@ work/landing-risparmio/design-system/design_tokens.css        # CSS variables pr
 2. Se il task riguarda un componente PPN (callout, CTA, deal, form, etc.):
    - Verificare nella sezione 8 (PPN Components) le varianti disponibili
    - Rispettare le dimensioni e struttura documentate
+   - **Eseguire la UX Advisory Surface** (sezione dedicata sotto) — Pillar 3 comportamentale, advisory non bloccante
 
 3. Se il task riguarda una landing/pagina WP:
    - Applicare i vincoli WP del progetto specifico (leggere il CLAUDE.md del progetto)
@@ -105,6 +106,7 @@ La skill aggiunge al processo di qualsiasi task HTML/CSS:
 - Conformità tipografica
 - Conformità spacing e radius
 - Compatibilità con componenti PPN esistenti
+- **UX advisory** (Pillar 3): riquadro "💡 UX da considerare" con principi comportamentali rilevanti al goal del componente (non bloccante)
 
 ## QA Gates
 
@@ -118,6 +120,48 @@ La skill aggiunge al processo di qualsiasi task HTML/CSS:
 | 6 | Prefisso CSS presente | Classi con prefisso progetto | Classi generiche senza prefisso |
 | 7 | No conflitto con componenti PPN | HTML custom non sovrascrive stili PPN | Override di stili `ppn-*` |
 | 8 | Responsive coerente | Breakpoint allineati al design system | Breakpoint inventati |
+
+## UX Advisory Surface (Pillar 3 — behavioral)
+
+Oltre alla conformità visiva (Pillar 1+2 sopra), questa gate **fa emergere principi UX comportamentali** rilevanti per il componente in lavorazione. È **advisory, MAI bloccante**: la teoria UX è giudizio, non pass/fail. Fonte: `data/ux-principles.json` (corpus curato, generato dalla pipeline `work/ux-guidelines/`).
+
+**Quando**: ogni build di un componente (stesso trigger della gate visiva).
+
+**Retrieval a 3 stadi** (vedi OpenSpec `add-ux-guidelines-rag`):
+
+```
+Stage-0  Dichiara il GOAL del componente (il "perché").
+         Inferiscilo dal task; se ambiguo, chiedi UNA riga.
+         es. "pricing table per spingere l'utente al piano mid-tier"
+            │
+Stage-1  Recall deterministico: filtra ux-principles.json per applies_to
+         che include il tipo di componente (tag da component-vocab.md).
+         es. tipo "pricing-table" -> candidati {Hick, Choice Overload, ...}
+            │
+Stage-2  Match sul goal (Opus): tra i candidati, seleziona le regole il cui
+         campo `when` combacia col goal. Aggiungi le `related` dal grafo.
+         Ogni regola emessa porta UNA why-line legata al goal.
+```
+
+**Output**: un riquadro "💡 UX da considerare" con N principi, ciascuno `Principio — azione — why (legata al goal)`. L'umano applica giudizio e procede. Nessun ack richiesto, nessun reject.
+
+**Corpus assente** → salta lo step in silenzio e continua la gate visiva normale.
+
+### Esempio (worked)
+
+Task: *"crea una pricing table per le offerte luce, vogliamo spingere al piano mid-tier"*
+
+- **Stage-0 goal**: guidare la scelta verso il piano intermedio.
+- **Stage-1** (tag `pricing-table`): candidati Hick's Law, Choice Overload, Anchoring, Von Restorff, Fitts's Law.
+- **Stage-2** (match sul goal "spingere mid-tier"):
+
+> 💡 **UX da considerare**
+> - **Anchoring** — mostra prima un piano più caro accanto al mid-tier → il mid-tier sembra conveniente. *Why: il goal è far percepire il mid-tier come scelta di valore.*
+> - **Von Restorff (isolation effect)** — evidenzia visivamente SOLO il mid-tier (badge "consigliato", bordo `--cat-primary`). *Why: l'opzione distinta cattura l'attenzione e diventa il default percepito.*
+> - **Hick's Law** — non superare 3-4 piani visibili; troppe opzioni paralizzano. *Why: meno scelte = decisione più rapida verso il piano spinto.*
+> - *(related dal grafo)* **Choice Overload** — se i piani sono >4, raggruppa o usa progressive disclosure.
+
+Nota: Anchoring e Von Restorff NON emergono dal solo tag `pricing-table` — li sblocca lo Stage-0 goal. Questo è il valore del retrieval goal-aware vs checklist statica.
 
 ## Quick Reference — Token Core
 

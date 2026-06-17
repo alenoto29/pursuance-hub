@@ -74,3 +74,9 @@ work/components-library/pages/*
 
 # report-outreach harvester: extracted-fields disk cache (rigenerabile, no token)
 .crawl_cache/
+# ux-guidelines distill cache (content-hash -> rules, rigenerabile)
+.distill_cache/
+
+# scratch output throwaway (scrape xlsx, skill run dirs) — convenzione: non committare
+outputs/
+**/skills/report-outreach/runs/
