@@ -63,21 +63,34 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--scenario", required=True)
-    ap.add_argument("--plan-agent", required=True)
-    ap.add_argument("--discovery-agent", required=True)
-    ap.add_argument("--complete-agent", required=True)
+    ap.add_argument("--plan-agent")
+    ap.add_argument("--discovery-agent")
+    ap.add_argument("--complete-agent")
+    ap.add_argument("--no-cost", action="store_true",
+                    help="salta il pricing da transcript (quando gli agent id non sono disponibili): "
+                         "scrive solo overlap@25/QA/rows/mix. Cost = null.")
     args = ap.parse_args()
 
     run = Path(args.run_dir)
     models = SPEC["scenarios"][args.scenario]  # {first, discovery, complete}
-    stages = {
-        "plan": cc.compute(args.plan_agent, models["first"]),
-        "discovery": cc.compute(args.discovery_agent, models["discovery"]),
-        "harvest": {"model": "python", "cost_usd": 0.0,
-                    "note": "00c_harvest.py — out-of-context, zero model tokens"},
-        "complete": cc.compute(args.complete_agent, models["complete"]),
-    }
-    total = round(sum(s["cost_usd"] for s in stages.values()), 6)
+    harvest = {"model": "python", "cost_usd": 0.0,
+               "note": "00c_harvest.py — out-of-context, zero model tokens"}
+    if args.no_cost:
+        stages = {"plan": {"model": models["first"], "cost_usd": None},
+                  "discovery": {"model": models["discovery"], "cost_usd": None},
+                  "harvest": harvest,
+                  "complete": {"model": models["complete"], "cost_usd": None}}
+        total = None
+    else:
+        if not (args.plan_agent and args.discovery_agent and args.complete_agent):
+            raise SystemExit("servono --plan-agent/--discovery-agent/--complete-agent (o usa --no-cost)")
+        stages = {
+            "plan": cc.compute(args.plan_agent, models["first"]),
+            "discovery": cc.compute(args.discovery_agent, models["discovery"]),
+            "harvest": harvest,
+            "complete": cc.compute(args.complete_agent, models["complete"]),
+        }
+        total = round(sum(s["cost_usd"] for s in stages.values()), 6)
 
     slug = run.name
     log = json.loads((run / "OUTPUT" / "run_log.json").read_text())
@@ -88,7 +101,7 @@ def main() -> None:
         "stages": stages,
         "total_cost_usd": total,
         "overlap_at_25": overlap_at_25(run, slug),
-        "cost_ceiling_ok": total <= 0.50,
+        "cost_ceiling_ok": (total <= 0.50) if total is not None else None,
         "csv_rows": log.get("csv", {}).get("rows"),
         "source_mix": log.get("selection", {}).get("counts"),
         "qa": log.get("qa", {}).get("result"),
@@ -97,8 +110,9 @@ def main() -> None:
     }
     (run / "cost.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     ov = out["overlap_at_25"]
-    print(f"cost.json written: {args.scenario}/{slug} total=${total:.4f} "
-          f"(ceiling {'OK' if out['cost_ceiling_ok'] else 'EXCEEDED'}) "
+    tot_s = "n/a" if total is None else f"${total:.4f}"
+    ceil_s = "n/a" if out["cost_ceiling_ok"] is None else ("OK" if out["cost_ceiling_ok"] else "EXCEEDED")
+    print(f"cost.json written: {args.scenario}/{slug} total={tot_s} (ceiling {ceil_s}) "
           f"overlap@25={ov['overlap']} ({ov['hit']}/{ov['golden_total']}) "
           f"rows={out['csv_rows']} qa={out['qa']}")
 
