@@ -8,9 +8,9 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$HOME/.claude/skills"
 mkdir -p "$DEST"
 
-for s in jarvis radio coffee; do
+for s in jarvis radio coffee ppn-design-system; do
   ln -sf "$REPO/personal/skills/$s" "$DEST/$s"
   echo "✓ /$s registrato → $REPO/personal/skills/$s"
 done
 
-echo "Fatto. Riavvia la sessione Claude Code: /jarvis /radio /coffee saranno disponibili."
+echo "Fatto. Riavvia la sessione Claude Code: /jarvis /radio /coffee /ppn-design-system saranno disponibili."
