@@ -1,0 +1,288 @@
+<style>
+  /* ===== offerte-business revamp — scope .tkb- (testo business) ===== */
+  .tkb { font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; color: #212430; }
+
+  /* methodology + date */
+  .tkb-meth h3 { font-family: inherit; font-size: 14px; font-weight: 700; color: #212430; margin: 10px 0 4px; }
+  .tkb-meth p, .tkb-meth li { font-size: 13px; line-height: 1.5; }
+
+  /* expert review card */
+  .tkb-expert { border: 1px solid #DDE2F7; border-radius: 12px; padding: 20px; max-width: 1000px; background-color: #f7f5ff; font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .tkb-expert .tkb-eop { display: flex; align-items: center; margin-bottom: 5px; }
+  .tkb-expert .tkb-eop .tkb-ic { width: 40px; height: 40px; border-radius: 8px; display: inline-block; margin-right: 15px; }
+  .tkb-expert .tkb-eop .tkb-ttl { font-weight: 800; color: #5a52ff; font-size: 1.2em; }
+  .tkb-expert .tkb-eop .tkb-sub { display: block; font-size: 0.9em; font-weight: 400; color: #63697f; }
+  .tkb-expert .tkb-rc { color: #212430; margin-top: 15px; }
+  .tkb-expert .tkb-au { display: flex; align-items: center; margin-top: 15px; }
+  .tkb-expert .tkb-au img { border-radius: 50%; width: 50px; height: 50px; margin-right: 10px; }
+  .tkb-expert .tkb-au .tkb-name { font-weight: 700; }
+  .tkb-expert .tkb-au .tkb-date { font-weight: 700; color: #63697f; }
+
+  /* tables */
+  .tkb-tbl-wrap { overflow-x: auto; }
+  .tkb-tbl { width: 100%; border-collapse: collapse; font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .tkb-tbl th { text-align: center; background-color: #5a52ff; color: #ffffff; padding: 12px; border: 1px solid #DDE2F7; font-weight: 800; }
+  .tkb-tbl td { padding: 12px; border: 1px solid #e7e5e4; color: #212430; }
+  .tkb-tbl tr:nth-child(even) td { background-color: #fafaf9; }
+  .tkb-tbl-note { font-size: 12px; color: #63697f; margin-top: 8px; }
+
+  /* supplier nav */
+  .tkb-suppliers { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .tkb-suppliers a { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #5a52ff; background-color: #ffffff; color: #5a52ff; font-size: 16px; font-weight: 500; text-decoration: none; margin-right: 12px; margin-bottom: 10px; transition: background-color 0.3s ease; }
+  .tkb-suppliers a:hover { background-color: #f1f0ff; }
+
+  /* news cards */
+  .tkb-news { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 15px; }
+  .tkb-news-item { width: 30%; border: 1px solid #DDE2F7; border-radius: 12px; box-shadow: 0 2px 12px 1px rgba(127,131,152,0.20); background: #ffffff; display: flex; flex-direction: column; }
+  .tkb-news-item .tkb-pad { padding: 16px; }
+  .tkb-news-item h4 { font-size: 16px; font-weight: 800; color: #212430; margin-bottom: 8px; }
+  .tkb-news-item p { font-size: 14px; color: #63697f; margin-bottom: 12px; }
+  .tkb-news-item a { color: #5a52ff; font-size: 16px; font-weight: 800; text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .tkb-news-item { width: 100%; }
+    .tkb-news { flex-direction: column; margin-bottom: 10px; }
+  }
+</style>
+
+<div class="tkb">
+
+<h2>Offerte luce business e gas: la selezione di $italy_mese_anno$</h2>
+
+<p>Le <strong>offerte luce business</strong> richiedono un confronto accurato tra prezzo energia, quota fissa e servizi inclusi. Gli <strong>esperti energetici di Papernest</strong> hanno analizzato le principali tariffe luce e gas per <strong>aziende e Partita IVA</strong> con prezzi pubblici a <strong>$italy_mese_anno$</strong>, ordinandole per stima di spesa su un profilo tipo.</p>
+
+<div style="margin: 0 0 6px; max-width: 920px;">
+  <ppn-accordion title="Metodologia: come abbiamo costruito la classifica business" as="div">
+    <div class="tkb-meth">
+      <p style="margin: 0 0 10px;">La classifica considera solo offerte con <strong>prezzi pubblicati dai fornitori</strong> e applica un criterio di calcolo uniforme. Le offerte business disponibili solo su preventivo non entrano in classifica.</p>
+
+      <h3>Fonti dati e aggiornamento</h3>
+      <ul style="margin: 0 0 10px 18px;">
+        <li><strong>PUN</strong> e <strong>PSV</strong>: rilevazioni ufficiali <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/" rel="noopener">GME</a> e mercato gas, riferimento $italy_mese_anno$.</li>
+        <li><strong>Condizioni delle offerte</strong>: schede pubbliche dei fornitori business, aggiornate alla data in cima alla pagina.</li>
+        <li><strong>Cadenza</strong>: ricalcolata ogni mese con i valori più recenti.</li>
+      </ul>
+
+      <h3>Profilo di consumo</h3>
+      <p style="margin: 0 0 10px;">Stime calcolate su un <strong>profilo microimpresa tipo</strong>: 6.000 kWh/anno luce (monorario) e 2.000 Smc/anno gas. Se i consumi della tua azienda sono diversi, la stima va ricalcolata in proporzione.</p>
+
+      <h3>Formula di calcolo della stima mensile</h3>
+      <ul style="margin: 0 0 10px 18px;">
+        <li><strong>Indicizzata luce</strong>: ((PUN + spread) × 500&nbsp;kWh) + quota fissa mensile.</li>
+        <li><strong>Indicizzata gas</strong>: ((PSV + spread) × 167&nbsp;Smc) + quota fissa mensile.</li>
+        <li>Le stime includono solo componente energia e quota fissa. <strong>Non includono</strong> oneri di sistema, trasporto, accise e IVA: voci regolate ARERA, uguali per tutti i fornitori.</li>
+      </ul>
+
+      <h3>Relazione coi fornitori</h3>
+      <p style="margin: 0 0 10px;">Papernest è un <strong>intermediario indipendente</strong>. L'eventuale accordo commerciale con un fornitore <strong>non influenza i prezzi che paghi</strong> (sono quelli pubblicati dal fornitore) ma può rendere possibile l'attivazione telefonica al numero 02 94 75 68 03.</p>
+
+      <h3>Limiti delle stime</h3>
+      <p style="margin: 0;">Le stime sono indicative e <strong>non costituiscono un preventivo</strong>. Il costo reale in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> dipende da consumi effettivi, fasce orarie, zona, oneri e imposte regolati da ARERA. Prima di attivare un'offerta consulta sempre la Scheda Sintetica del fornitore.</p>
+    </div>
+  </ppn-accordion>
+</div>
+
+<!-- ===== PODIO TOP 3 (offerte dual luce+gas, prezzi pubblici, ordinate per stima crescente) ===== -->
+<div class="ppn-deals-row">
+  <ppn-deals-list title-component="" as="">
+    <ppn-deal price="191€" img-src="" title-main="Acea Sprint Business (luce + gas)" subtitle="Stima mensile luce+gas: 191€ | Luce: PUN + 0,0164 €/kWh | Gas: PSV + 0,0815 €/Smc | Quota fissa: 13€/mese a fornitura | Indicizzata" cta-left-href="https://www.papernest.it/luce-gas/business/acea/" cta-left-href-app="https://www.papernest.it/luce-gas/business/acea/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal>
+  </ppn-deals-list>
+  <ppn-deals-list title-component="" as="">
+    <ppn-deal price="202€" img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/06/1280px-a2a_unternehmen.svg_.png" title-main="A2A Smart Business (luce + gas)" subtitle="Stima mensile luce+gas: 202€ | Luce: PUN + 0,0200 €/kWh | Gas: PSV + 0,11 €/Smc | Quota fissa: 15€/mese a fornitura | Indicizzata" cta-left-href="https://www.papernest.it/luce-gas/business/a2a/" cta-left-href-app="https://www.papernest.it/luce-gas/business/a2a/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal>
+  </ppn-deals-list>
+  <ppn-deals-list title-component="" as="">
+    <ppn-deal price="207€" img-src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg" title-main="Eni Plenitude Trend Business (luce + gas)" subtitle="Stima mensile luce+gas: 207€ | Luce: PUN + 0,0253 €/kWh | Gas: PSV + 0,115 €/Smc | Quota fissa: 16€/mese a fornitura | Indicizzata" cta-left-href="https://www.papernest.it/luce-gas/business/eni-plenitude/" cta-left-href-app="https://www.papernest.it/luce-gas/business/eni-plenitude/" cta-left-color="secondary-reverse" cta-left-text="Scopri l&#x27;offerta"></ppn-deal>
+  </ppn-deals-list>
+</div>
+
+<p>La selezione considera <strong>convenienza economica</strong>, <strong>trasparenza contrattuale</strong>, qualità dell'assistenza e coerenza con il profilo di consumo di <strong>imprese e professionisti con Partita IVA</strong>.</p>
+
+<div class="tkb-expert">
+  <div class="tkb-eop">
+    <img class="tkb-ic" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Papernest">
+    <div>
+      <span class="tkb-ttl">L'opinione del nostro esperto sulle offerte business indicizzate</span>
+      <span class="tkb-sub">Analisi editoriale Papernest</span>
+    </div>
+  </div>
+  <div class="tkb-rc">
+    <em><p>"Per molte aziende con consumi variabili una <strong>formula indicizzata al PUN/PSV</strong> con spread basso resta la scelta più razionale: paghi la materia prima al valore di mercato e la differenza tra fornitori si gioca su spread e quota fissa. Acea Sprint, A2A Smart ed Eni Plenitude Trend hanno oggi le condizioni pubbliche più lineari per il profilo business."</p></em>
+  </div>
+  <div class="tkb-au">
+    <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri">
+    <div>
+      <div class="tkb-name"><u><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></u></div>
+      <div class="tkb-title">Esperto in energia</div>
+      <div class="tkb-date">Ultimo aggiornamento: <strong>$italy_mese_anno$</strong></div>
+    </div>
+  </div>
+</div>
+
+&nbsp;
+
+<ppn-callout type="info" title="&#128161; Papernest ti consiglia!">
+Ricorda: la scelta tra <strong>offerte luce business indicizzate o a prezzo fisso</strong> dipende dal tuo profilo di consumo. Se l'azienda ha picchi stagionali, una tariffa indicizzata può essere utile; se preferisci budget prevedibile, valuta offerte a prezzo bloccato e verifica sempre condizioni di rinnovo e quota fissa.
+</ppn-callout>
+
+&nbsp;
+
+<!-- ===== SIMULATORE (costante WP) — confermare nome esatto della costante ===== -->
+<h3>Simula la spesa energetica della tua azienda</h3>
+<p>Rispondi a poche domande sul profilo di consumo e ottieni una stima della spesa con le offerte business più adatte.</p>
+$IT_NRJ_CTA_Simulatore$
+
+&nbsp;
+
+<ppn-cta-fullwidth title="Vuoi attivare una delle offerte luce business più adatte alla tua azienda? Contattaci subito!" info-text="Annuncio: servizio senza costi aggiuntivi" hover-text="Papernest supporta il confronto tra fornitori business con consulenza dedicata">
+  <ppn-cta call-href="tel:0294756803" call-text="02 94 75 68 03" cta-color="primary" cta-radius="round" cta-call-icon="phone" cta-position="left" cta-width-mobile="full" data-layer-target="ppn-cta-fullwidth-single"></ppn-cta>
+</ppn-cta-fullwidth>
+
+<h2 id="luce">Quali offerte luce business convengono oggi per Partita IVA?</h2>
+
+<p>Le <strong>offerte luce business</strong> non sono tutte uguali: cambiano spread, quota fissa, eventuale multioraria e servizi inclusi. Di seguito le principali <strong>tariffe luce Partita IVA</strong> con prezzo pubblico a <strong>$italy_mese_anno$</strong>, ordinate dalla più conveniente.</p>
+
+<div class="tkb-tbl-wrap">
+  <table class="tkb-tbl">
+    <tbody>
+      <tr>
+        <th>Offerta luce business</th>
+        <th>&#128161; Prezzo energia</th>
+        <th>Tipo</th>
+      </tr>
+      <tr><td><strong>Acea Sprint Business</strong></td><td>PUN + 0,0164 €/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>A2A Smart Business</strong></td><td>PUN + 0,0200 €/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Eni Plenitude Trend Business</strong></td><td>PUN + 0,0253 €/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Eneide Idea Luce Business</strong></td><td>PUN + 0,0428 €/kWh (F1)</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Edison Placet Variabile Luce P.IVA</strong></td><td>PUN + 0,0500 €/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>A2A Prezzo Sicuro Business</strong></td><td>0,1520 €/kWh (monorario)</td><td>Fisso</td></tr>
+      <tr><td><strong>Enel Fix Business Start Luce</strong></td><td>0,1767 €/kWh</td><td>Fisso</td></tr>
+      <tr><td><strong>Acea Placet Fissa Luce Business</strong></td><td>0,2541 €/kWh (F1)</td><td>Fisso</td></tr>
+      <tr><td><strong>Edison Placet Fissa Luce P.IVA</strong></td><td>0,2600 €/kWh</td><td>Fisso</td></tr>
+    </tbody>
+  </table>
+  <p class="tkb-tbl-note">Prezzi pubblici della sola componente energia, IVA esclusa. La quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
+</div>
+
+<ppn-help info-text="Le offerte luce <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/pun/'>PUN</a> (Prezzo Unico Nazionale), ovvero il <strong>costo all'ingrosso dell'energia elettrica</strong> nel mercato italiano. Il prezzo dell'energia <strong>può variare ogni mese</strong> in base all'andamento del mercato elettrico." color-background="main" color-text="font-c-global" disable-padding="">
+</ppn-help>
+
+<ppn-callout type="info" title="&#128161; Attenzione alle fasce orarie!">
+Le <strong>offerte luce business</strong> possono prevedere prezzi diversi per fasce F1, F2 e F3. Prima di attivare una tariffa, verifica il profilo orario dei consumi aziendali: con attività diurne può convenire una struttura diversa rispetto a chi consuma soprattutto in fascia serale o nel weekend.
+</ppn-callout>
+
+&nbsp;
+
+<h2 id="gas">Offerte gas business per imprese e Partita IVA</h2>
+
+<p>Per molte attività il gas incide in modo rilevante sulla spesa energetica annuale. Le <strong>offerte gas business</strong> dedicate a imprese e Partita IVA possono essere a prezzo fisso o indicizzate al mercato: confrontare spread, quota fissa e servizi di assistenza è essenziale per scegliere bene.</p>
+
+<div class="tkb-tbl-wrap">
+  <table class="tkb-tbl">
+    <tbody>
+      <tr>
+        <th>Offerta gas business</th>
+        <th>&#128293; Prezzo gas</th>
+        <th>Tipo</th>
+      </tr>
+      <tr><td><strong>Acea Sprint Business</strong></td><td>PSV + 0,0815 €/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>A2A Smart Business</strong></td><td>PSV + 0,1100 €/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Eni Plenitude Trend Business</strong></td><td>PSV + 0,1150 €/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Eneide Idea Gas Business</strong></td><td>PSV + 0,1700 €/Smc</td><td>Indicizzata</td></tr>
+    </tbody>
+  </table>
+  <p class="tkb-tbl-note">Prezzi pubblici della sola componente gas, IVA esclusa. La quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
+</div>
+
+<h3>Hai più sedi? Scegli una gestione unica delle forniture</h3>
+
+<p>Se la tua azienda ha più sedi, conviene confrontare offerte con condizioni uniformi per semplificare budget, attivazioni e monitoraggio dei consumi. Valuta quota fissa per punto di fornitura, supporto operativo e flessibilità contrattuale in caso di aperture o trasferimenti.</p>
+
+<ppn-callout type="info" title="&#128161; Consiglio Papernest per aziende multisede">
+Per chi gestisce più sedi, centralizzare l'analisi di POD/PDR e fasce orarie aiuta a ridurre inefficienze e a scegliere offerte business più coerenti con i consumi reali.
+</ppn-callout>
+
+<ppn-help info-text="Le offerte gas <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/psv/'>PSV</a> (Punto di Scambio Virtuale), ovvero il valore di riferimento del <b>prezzo del gas all'ingrosso in Italia</b>. Questo significa che il costo della materia prima <strong>può cambiare ogni mese</strong> in base all'andamento del mercato." color-background="main" color-text="font-c-global" disable-padding="">
+</ppn-help>
+
+<caption><p style="text-align: center; font-size: 18px;"><strong>Le domande frequenti degli utenti sulle offerte luce e gas per imprese e P.IVA:</strong></p></caption>
+
+<ppn-accordion title="Da cosa dipende il costo di un'offerta luce business?" as="p">
+  <p>Il <strong>costo finale di un'offerta luce business</strong> dipende da variabili di mercato e da elementi contrattuali specifici della tua fornitura:</p>
+  <ul>
+    <li>&#128178; <strong>Andamento dei mercati energetici:</strong> le tariffe indicizzate seguono i prezzi all'ingrosso di <strong>PUN</strong> (luce) e <strong>PSV</strong> (gas).</li>
+    <li>&#128197; <strong>Profilo di consumo:</strong> usare più energia in fasce di punta (F1) o in periodi stagionali influisce direttamente sulla spesa.</li>
+    <li>&#128161; <strong>Tipo di tariffa:</strong> prezzo fisso o indicizzato, con eventuali servizi aggiuntivi e assistenza dedicata.</li>
+    <li>&#128267; <strong>Consumo complessivo:</strong> più <strong>kWh</strong> o <strong>Smc</strong> consumi, maggiore sarà il totale in bolletta.</li>
+    <li>&#128188; <strong>Voci contrattuali:</strong> quota fissa mensile, costi di commercializzazione e condizioni di rinnovo.</li>
+  </ul>
+</ppn-accordion>
+
+<ppn-accordion title="Posso cambiare fornitore con Partita IVA senza interrompere la fornitura?" as="p">
+  <p>Sì, le aziende con <strong>Partita IVA</strong> possono cambiare fornitore luce e gas senza interruzioni del servizio. Prima del cambio, però, è utile verificare alcuni aspetti contrattuali:</p>
+  <ul>
+    <li>&#128197; <strong>Tempi tecnici:</strong> il passaggio richiede in media alcune settimane, in base a distributore e fornitore.</li>
+    <li>&#128221; <strong>Durata e recesso:</strong> alcune offerte business prevedono vincoli o condizioni specifiche di uscita.</li>
+    <li>&#10060; <strong>Penali o costi di uscita:</strong> in presenza di vincoli contrattuali possono essere previsti costi di chiusura anticipata.</li>
+    <li>&#128222; <strong>Preavviso:</strong> alcuni contratti richiedono un periodo minimo di preavviso prima del cambio.</li>
+  </ul>
+  <p>Prima di procedere, confronta le nuove condizioni con il contratto in corso e verifica sempre i dettagli economici in scheda sintetica.</p>
+</ppn-accordion>
+
+<ppn-accordion title="Come attivare un'offerta luce business in modo rapido?" as="p">
+  <p>Per attivare una nuova offerta luce business, segui questi <strong>passaggi principali</strong>:</p>
+  <ol class='shortcode shortcode--lugia list list--steps'>
+    <li><strong>Analizza i consumi attuali:</strong> verifica bollette recenti e distribuzione oraria F1/F2/F3.</li>
+    <li><strong>Confronta le offerte:</strong> valuta tariffe fisse e indicizzate in base a prezzo energia e quota fissa.</li>
+    <li><strong>Prepara i dati necessari:</strong> codici POD/PDR, dati aziendali e documento del referente.</li>
+    <li><strong>Attiva l'offerta:</strong> puoi procedere online, al telefono o con supporto consulenziale.</li>
+    <li><strong>Conferma finale:</strong> ricevi la data di decorrenza e continui a usare la fornitura senza interruzioni.</li>
+  </ol>
+</ppn-accordion>
+
+&nbsp;
+
+<caption style="display: block;"><p style="text-align: center; font-size: 18px;"><strong>Scopri tutte le offerte business dei fornitori energetici:</strong></p></caption>
+<div style="max-width: 100%; overflow-x: auto;">
+  <div class="tkb-suppliers">
+    <a href="https://www.papernest.it/luce-gas/business/enel/">Enel</a>
+    <a href="https://www.papernest.it/luce-gas/business/iren/">Iren</a>
+    <a href="https://www.papernest.it/luce-gas/business/sorgenia/">Sorgenia</a>
+    <a href="https://www.papernest.it/luce-gas/business/a2a/">A2A</a>
+    <a href="https://www.papernest.it/luce-gas/business/eni-plenitude/">Eni Plenitude</a>
+    <a href="https://www.papernest.it/luce-gas/business/acea/">Acea</a>
+    <a href="https://www.papernest.it/luce-gas/business/repower/">Repower</a>
+    <a href="https://www.papernest.it/luce-gas/business/hera/">Hera</a>
+    <a href="https://www.papernest.it/luce-gas/business/iberdrola/">Iberdrola</a>
+  </div>
+</div>
+
+<ppn-cta-block-double class='show-call-opened' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' first-cta-active-mode='call' text-title="Chiama ora un esperto Papernest per attivare l'offerta luce e gas più adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-text='02 94 75 68 03' first-cta-href='tel:0294756803' first-cta-icon='phone' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='call'>$IT_CTA_Testo$</ppn-cta-block-double>
+
+<ppn-cta-block-double class='show-call-closed' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' text-title="Fatti richiamare da un esperto Papernest per attivare l'offerta luce e gas più adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-icon='computer' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='app'>$IT_CTA_Testo$</ppn-cta-block-double>
+
+<h3>Altre informazioni utili su offerte luce business e forniture</h3>
+<div class="tkb-news">
+  <div class="tkb-news-item">
+    <div class="tkb-pad">
+      <h4>Come leggere la bolletta di luce e gas aziendale</h4>
+      <p>Guida pratica per interpretare le voci di costo e valutare se la tua tariffa business è davvero competitiva.</p>
+      <a href="https://www.papernest.it/luce-gas/bolletta/"><strong>Leggi l'articolo</strong></a>
+    </div>
+  </div>
+  <div class="tkb-news-item">
+    <div class="tkb-pad">
+      <h4>Come funziona il contatore luce e gas per imprese</h4>
+      <p>Differenze tra contatori tradizionali e smart meter, con focus su letture e gestione dei consumi aziendali.</p>
+      <a href="https://www.papernest.it/luce-gas/contatore/"><strong>Leggi l'articolo</strong></a>
+    </div>
+  </div>
+  <div class="tkb-news-item">
+    <div class="tkb-pad">
+      <h4>Come gestire luce e gas business in caso di trasloco</h4>
+      <p>Se stai cambiando sede, questa guida ti aiuta a trasferire o riattivare le forniture senza perdere le migliori offerte luce business.</p>
+      <a href="https://www.papernest.it/luce-gas/trasloco/"><strong>Leggi l'articolo</strong></a>
+    </div>
+  </div>
+</div>
+
+</div>
