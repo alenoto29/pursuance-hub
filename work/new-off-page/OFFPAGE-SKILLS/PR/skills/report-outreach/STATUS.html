@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Outreach — Stato Progetto</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d24; --muted:#6b7280;
+    --line:#e5e7eb; --green:#16a34a; --greenbg:#dcfce7; --amber:#d97706;
+    --amberbg:#fef3c7; --red:#dc2626; --redbg:#fee2e2; --blue:#2563eb;
+    --bluebg:#dbeafe; --ink2:#374151;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;padding:32px 20px;}
+  .wrap{max-width:920px;margin:0 auto;}
+  h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px;}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:28px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+    color:var(--muted);margin-bottom:16px;}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .stat .label{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px;}
+  .stat .big{font-size:34px;font-weight:800;letter-spacing:-1px;}
+  .stat .big small{font-size:16px;font-weight:600;color:var(--muted);}
+  .arrow{color:var(--green);font-weight:800;}
+  .stat .note{font-size:13px;color:var(--muted);margin-top:6px;}
+  /* gauge */
+  .gauge-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+  .gauge{flex:1;min-width:260px;}
+  .bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;}
+  .bar > span{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);}
+  .gauge .pct{font-size:42px;font-weight:800;letter-spacing:-1px;}
+  .gauge .pct small{font-size:16px;color:var(--muted);font-weight:600;}
+  .verdict{background:var(--amberbg);color:var(--amber);border-radius:10px;
+    padding:14px 16px;font-weight:600;font-size:14px;border:1px solid #fcd34d;}
+  /* phases */
+  .phase{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
+  .phase:last-child{border-bottom:none;}
+  .dot{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;}
+  .done{background:var(--green);} .now{background:var(--blue);} .todo{background:#cbd5e1;}
+  .phase .t{font-weight:700;font-size:15px;}
+  .phase .d{font-size:13.5px;color:var(--muted);margin-top:2px;}
+  .tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;margin-left:8px;}
+  .tag.done{background:var(--greenbg);color:var(--green);}
+  .tag.now{background:var(--bluebg);color:var(--blue);}
+  .tag.todo{background:#f1f5f9;color:#64748b;}
+  /* how it works */
+  .flow{display:flex;flex-direction:column;gap:14px;}
+  .flowrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+  .flowrow .who{font-size:11px;font-weight:700;width:90px;flex-shrink:0;color:var(--muted);text-transform:uppercase;}
+  .chip{background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;}
+  .chip.key{background:var(--bluebg);border-color:#93c5fd;color:var(--blue);}
+  .chip.zero{background:var(--greenbg);border-color:#86efac;color:var(--green);}
+  .go{color:#94a3b8;font-weight:800;}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+  td.c,th.c{text-align:center;}
+  .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;}
+  .pill.pass{background:var(--greenbg);color:var(--green);}
+  .pill.fail{background:var(--redbg);color:var(--red);}
+  .ov{font-weight:700;}
+  .ov.lo{color:var(--red);} .ov.mid{color:var(--amber);} .ov.hi{color:var(--green);}
+  /* blockers */
+  .block{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
+  .block:last-child{border-bottom:none;}
+  .bnum{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:var(--redbg);
+    color:var(--red);font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .block .bt{font-weight:700;font-size:14.5px;}
+  .block .bd{font-size:13.5px;color:var(--ink2);margin-top:3px;}
+  .next{background:var(--bluebg);border:1px solid #93c5fd;border-radius:12px;padding:20px;}
+  .next .t{font-weight:800;font-size:16px;color:var(--blue);margin-bottom:6px;}
+  .next .d{font-size:14px;color:var(--ink2);}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;}
+  .legend{font-size:12px;color:var(--muted);margin-top:12px;}
+  @media(max-width:600px){.hero{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Report Outreach — dove siamo</h1>
+  <p class="sub">Lo strumento che, partito da un report, trova i giornalisti giusti a cui mandarlo.
+    Aggiornato 18 giu 2026.</p>
+
+  <!-- HERO: the win -->
+  <div class="card">
+    <h2>Il problema risolto</h2>
+    <div class="hero">
+      <div class="stat">
+        <div class="label">Costo per report — PRIMA</div>
+        <div class="big">~$11,70</div>
+        <div class="note">Un solo report bruciava quasi l'intero limite giornaliero. ~40 min.</div>
+      </div>
+      <div class="stat">
+        <div class="label">Costo per report — ORA <span class="arrow">↓</span></div>
+        <div class="big">~$0 <small>(modello)</small></div>
+        <div class="note">Lo scarico delle pagine è uscito dal cervello dell'AI: ora lo fa uno script gratis.</div>
+      </div>
+    </div>
+    <p class="legend">In breve: prima l'AI si "rileggeva" ogni pagina web ad ogni passo, pagando ogni volta.
+      Ora le pagine le legge uno script Python a parte (costo zero) e all'AI arriva solo un riassunto pulito.</p>
+  </div>
+
+  <!-- DEPLOY GAUGE -->
+  <div class="card">
+    <h2>Pronto per l'uso ufficiale?</h2>
+    <div class="gauge-wrap">
+      <div class="gauge">
+        <div class="pct">40% <small>/ 100%</small></div>
+        <div class="bar"><span style="width:40%"></span></div>
+      </div>
+      <div class="verdict">⚠️ Non ancora. Il motore funziona ed è economico,
+        ma la qualità dei nomi trovati va ancora rifinita e approvata.</div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="card">
+    <h2>Le 5 fasi del lavoro</h2>
+
+    <div class="phase">
+      <div class="dot done">✓</div>
+      <div><div class="t">1 · Costruzione del nuovo motore <span class="tag done">FATTO</span></div>
+        <div class="d">Scritto lo script che scarica le pagine fuori dall'AI. Barriera di sicurezza attiva:
+          l'AI in fase di ricerca <b>non può più</b> aprire pagine (impossibile rifare l'errore costoso).</div></div>
+    </div>
+
+    <div class="phase">
+      <div class="dot done">✓</div>
+      <div><div class="t">2 · Test su 12 esecuzioni <span class="tag done">FATTO</span></div>
+        <div class="d">6 report provati con 2 livelli di AI-giudice (Sonnet e Haiku). Raccolti tutti i risultati
+          e i costi. Costruita la dashboard di confronto.</div></div>
+    </div>
+
+    <div class="phase">
+      <div class="dot now">3</div>
+      <div><div class="t">3 · Rifinitura sulla qualità <span class="tag now">SIAMO QUI</span></div>
+        <div class="d">Alessandro legge i nomi trovati e segna cosa è buono e cosa no.
+          Ogni critica diventa una correzione (filtri, query di ricerca, istruzioni al giudice).</div></div>
+    </div>
+
+    <div class="phase">
+      <div class="dot todo">4</div>
+      <div><div class="t">4 · Nuovo test + approvazione <span class="tag todo">DA FARE</span></div>
+        <div class="d">Si rilancia coi miglioramenti e si verifica che ogni report superi la soglia di qualità.
+          Gate finale: Alessandro dice "sono soddisfatto".</div></div>
+    </div>
+
+    <div class="phase">
+      <div class="dot todo">5</div>
+      <div><div class="t">5 · Rilascio al team <span class="tag todo">DA FARE</span></div>
+        <div class="d">Si scrive la guida d'uso, si documenta l'installazione e si consegna allo strumento al team.</div></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="card">
+    <h2>Come funziona adesso (3 passi)</h2>
+    <div class="flow">
+      <div class="flowrow"><span class="who">1 · Cerca</span>
+        <span class="chip">AI cerca su Google</span><span class="go">→</span>
+        <span class="chip">raccoglie solo i <b>link</b> degli articoli</span><span class="go">→</span>
+        <span class="chip key">lista URL</span></div>
+      <div class="flowrow"><span class="who">2 · Scarica</span>
+        <span class="chip">Script Python apre i link</span><span class="go">→</span>
+        <span class="chip">estrae nome, data, testata</span><span class="go">→</span>
+        <span class="chip zero">costo zero</span></div>
+      <div class="flowrow"><span class="who">3 · Giudica</span>
+        <span class="chip">AI legge il riassunto pulito</span><span class="go">→</span>
+        <span class="chip">sceglie i giornalisti in target</span><span class="go">→</span>
+        <span class="chip key">lista finale</span></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card">
+    <h2>Risultati dei 12 test</h2>
+    <table>
+      <thead><tr>
+        <th>Report</th>
+        <th class="c">Giudice Sonnet</th><th class="c">Somiglianza*</th>
+        <th class="c">Giudice Haiku</th><th class="c">Somiglianza*</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Costo condizionatore</td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov lo">0%</span></td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov mid">44%</span></td></tr>
+        <tr><td>Ventilatore vs AC</td>
+          <td class="c"><span class="pill pass">OK</span></td><td class="c"><span class="ov mid">44%</span></td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov mid">44%</span></td></tr>
+        <tr><td>Guerra prezzi 5 anni</td>
+          <td class="c"><span class="pill pass">OK</span></td><td class="c"><span class="ov lo">16%</span></td>
+          <td class="c"><span class="pill pass">OK</span></td><td class="c"><span class="ov lo">20%</span></td></tr>
+        <tr><td>Finale Champions</td>
+          <td class="c"><span class="pill pass">OK</span></td><td class="c"><span class="ov mid">36%</span></td>
+          <td class="c"><span class="pill pass">OK</span></td><td class="c"><span class="ov lo">28%</span></td></tr>
+        <tr><td>Condizionatori Spagna</td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov lo">8%</span></td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov lo">28%</span></td></tr>
+        <tr><td>BnB mare vs città</td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov lo">20%</span></td>
+          <td class="c"><span class="pill fail">SOTTO SOGLIA</span></td><td class="c"><span class="ov lo">28%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="legend">"OK" = ha prodotto il numero giusto di contatti (20-30). "Sotto soglia" = ne ha trovati troppo pochi.<br>
+      *Somiglianza = quanti nomi coincidono col vecchio metodo costoso (riferimento, soglia desiderata 80%).
+      <b>Numeri bassi qui non significano per forza "peggio": significano "nomi diversi"</b> — sta ad Alessandro
+      giudicare se i nuovi nomi sono buoni (è esattamente la Fase 3).</p>
+  </div>
+
+  <!-- BLOCKERS -->
+  <div class="card">
+    <h2>Cosa manca prima del rilascio</h2>
+    <div class="block"><div class="bnum">1</div>
+      <div><div class="bt">Somiglianza col riferimento ancora bassa (max 44%, obiettivo 80%)</div>
+        <div class="bd">Il nuovo metodo trova giornalisti diversi dal vecchio. Va capito se sono ugualmente buoni
+          o se la ricerca va allargata. Decisione umana, non automatica.</div></div></div>
+    <div class="block"><div class="bnum">2</div>
+      <div><div class="bt">Il giudice "economico" (Haiku) non è affidabile</div>
+        <div class="bd">Restituisce schede vuote (nomi mancanti) sui contatti nuovi. Conclusione: serve il
+          giudice più forte (Sonnet). Costa pochissimo lo stesso.</div></div></div>
+    <div class="block"><div class="bnum">3</div>
+      <div><div class="bt">Su alcuni report escono pochi contatti</div>
+        <div class="bd">Per i report "premium" il filtro qualità taglia troppo: restano sotto i 20 nomi richiesti.
+          Va allargata la ricerca o ammorbiditi i filtri.</div></div></div>
+  </div>
+
+  <!-- NEXT -->
+  <div class="next">
+    <div class="t">→ Prossimo passo</div>
+    <div class="d">Alessandro legge i 12 risultati e dà i feedback concreti. Quei feedback diventano correzioni,
+      poi si rilancia il test e si punta a 5 report buoni su 6. Stima: 1-2 sessioni di lavoro.</div>
+  </div>
+
+  <p class="foot">Report Outreach · changelog tecnico in openspec/changes/optimize-report-outreach-discovery</p>
+
+</div>
+</body>
+</html>
