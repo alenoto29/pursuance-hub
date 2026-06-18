@@ -130,8 +130,11 @@ Oltre alla conformità visiva (Pillar 1+2 sopra), questa gate **fa emergere prin
 **Retrieval a 3 stadi** (vedi OpenSpec `add-ux-guidelines-rag`):
 
 ```
-Stage-0  Dichiara il GOAL del componente (il "perché").
-         Inferiscilo dal task; se ambiguo, chiedi UNA riga.
+Stage-0  Dichiara il GOAL del componente (il "perché") + allinea su QUALE teoria serve.
+         Inferisci il goal dal task; poi avvia una sessione `/grill-me` per
+         capire bene quale teoria UX potrebbe servire in QUESTO caso specifico
+         e raggiungere un punto di vista comune LLM↔umano PRIMA di matchare.
+         (caso triviale/goal già chiaro → salta il grill, dichiara il goal e prosegui)
          es. "pricing table per spingere l'utente al piano mid-tier"
             │
 Stage-1  Recall deterministico: filtra ux-principles.json per applies_to
@@ -174,7 +177,7 @@ Risultato: l'advisory finale non è solo i match diretti dello Stage-2, ma inclu
 
 Task: *"crea una pricing table per le offerte luce, vogliamo spingere al piano mid-tier"*
 
-- **Stage-0 goal**: guidare la scelta verso il piano intermedio.
+- **Stage-0 goal + grill**: `/grill-me` converge su goal "guidare al piano intermedio" e su quali leve servono (anchoring/saliency vs riduzione opzioni) → punto di vista comune prima del match.
 - **Stage-1** (tag `pricing-table`): candidati Hick's Law, Choice Overload, Anchoring, Von Restorff, Fitts's Law.
 - **Stage-2** (match sul goal "spingere mid-tier"):
 
