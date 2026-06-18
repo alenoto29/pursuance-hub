@@ -1,0 +1,2642 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "above-fold-cta",
+      "principle": "Above-the-Fold CTA",
+      "summary": "Many visitors never scroll, so a CTA must be visible in the initial viewport to capture users who won't explore further.",
+      "applies_to": [
+        "hero",
+        "cta"
+      ],
+      "when": "designing the top section of a landing or conversion page",
+      "action": "Always include at least one CTA button visible without scrolling on the hero or header section.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "single-primary-cta-hero",
+        "gutenberg-cta-placement"
+      ]
+    },
+    {
+      "id": "actionable-link-buttons",
+      "principle": "Actionable Link Buttons",
+      "summary": "Plain text links often lack the affordance needed outside of body copy; using a button-style link with action-oriented copy improves click-through.",
+      "applies_to": [
+        "button",
+        "cta"
+      ],
+      "when": "placing navigation or action links outside of article body text (e.g., in cards, banners)",
+      "action": "Render standalone action links as styled buttons with verb-led labels that hint at the destination or action",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "card-explicit-cta"
+      ]
+    },
+    {
+      "id": "actionable-modal-button-copy",
+      "principle": "Contextual Button Copy in Modals",
+      "summary": "Generic confirmation labels like 'Yes' or 'No' in destructive-action modals cause confusion; explicit action verbs communicate consequences clearly.",
+      "applies_to": [
+        "modal",
+        "button"
+      ],
+      "when": "presenting confirmation dialogs for irreversible actions",
+      "action": "Write button labels as short imperative phrases describing the specific action (e.g., 'Delete account') instead of generic yes/no labels.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "validate-deletion"
+      ]
+    },
+    {
+      "id": "active-state-highlight",
+      "principle": "Active State Highlight",
+      "summary": "Visually marking the currently active item in a menu removes ambiguity about where the user is.",
+      "applies_to": [
+        "nav"
+      ],
+      "when": "a menu can reflect a current selection or active page",
+      "action": "Highlight the active tab or menu item with a distinct visual treatment (color, weight, or indicator) to orient users.",
+      "source_url": "https://www.uidesign.tips/ui-tips/better-menus",
+      "related": [
+        "menu-icon-labels"
+      ]
+    },
+    {
+      "id": "aesthetic-usability-effect",
+      "principle": "Aesthetic-Usability Effect",
+      "summary": "Users perceive visually attractive interfaces as easier to use, which increases tolerance for minor usability flaws.",
+      "applies_to": [
+        "card",
+        "hero",
+        "pricing-table",
+        "offer-card"
+      ],
+      "when": "designing any user-facing interface, especially first impressions",
+      "action": "invest in visual polish; be aware that good aesthetics can mask real usability issues during testing — always validate actual functionality separately",
+      "source_url": "https://lawsofux.com/aesthetic-usability-effect",
+      "related": [
+        "law-of-pragnanz",
+        "doherty-threshold"
+      ]
+    },
+    {
+      "id": "align-uneven-elements-equal-width",
+      "principle": "Equal-Width Alignment for Uneven Elements",
+      "summary": "When aligning items of different sizes, giving them all the same width (matching the largest) produces a cleaner visual result than relying on equal spacing alone.",
+      "applies_to": [
+        "card",
+        "nav",
+        "button"
+      ],
+      "when": "laying out a row or grid of elements that vary significantly in size",
+      "action": "set a uniform width equal to the widest element across all items in the group to achieve visual alignment consistency",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/alignment",
+      "related": []
+    },
+    {
+      "id": "align-uneven-items",
+      "principle": "Align Uneven Items by Width",
+      "summary": "Uneven elements with identical spacing can look visually misaligned; normalizing their widths to the largest item creates optical alignment.",
+      "applies_to": [
+        "nav",
+        "button",
+        "card"
+      ],
+      "when": "aligning a row of elements that differ in size",
+      "action": "Set all elements in a row to the width of the largest item so spacing appears optically equal",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "attention-direction-media",
+      "principle": "Direct Attention with Media",
+      "summary": "Human gaze naturally follows the direction another person is looking, so using imagery of people or arrows pointing toward key UI elements steers attention there.",
+      "applies_to": [
+        "hero",
+        "cta"
+      ],
+      "when": "hero section uses a human photo or illustration",
+      "action": "Orient faces or arrows in hero imagery toward the primary CTA or key information to exploit innate gaze-following behaviour.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "single-primary-cta-hero"
+      ]
+    },
+    {
+      "id": "auto-submit-fixed-length-code",
+      "principle": "Auto-Submit Fixed-Length Verification Codes",
+      "summary": "When a verification code input reaches its known fixed length, submitting automatically removes an unnecessary extra step and feels natural to users.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "the input has a predetermined fixed length and completion of entry unambiguously signals user intent to proceed",
+      "action": "Trigger form submission automatically when all digits of a fixed-length code are entered; immediately show a loading state and disable the input while processing, and refocus on error so the user can retry.",
+      "source_url": "https://uxgoodpatterns.com/example/auto-submit-code",
+      "related": [
+        "verification-code-paste"
+      ]
+    },
+    {
+      "id": "avatar-transparent-background-fix",
+      "principle": "Handle Transparent Avatar Backgrounds",
+      "summary": "Transparent PNG avatars can break visual consistency; adding a matching background color or a subtle same-color border prevents them from blending awkwardly into the UI.",
+      "applies_to": [
+        "card",
+        "reviews"
+      ],
+      "when": "user-uploaded avatars are displayed and may be transparent PNGs",
+      "action": "Apply a background color or a border matching the app background behind every avatar to ensure it always appears distinct from surrounding content",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/avatar",
+      "related": []
+    },
+    {
+      "id": "avatar-transparent-fallback",
+      "principle": "Avatar Transparent Fallback",
+      "summary": "PNG avatars with transparent backgrounds can break visual consistency; adding a subtle background color and border matching the app's background prevents rendering artifacts.",
+      "applies_to": [
+        "card",
+        "nav"
+      ],
+      "when": "displaying user-uploaded PNG avatars against non-white or variable backgrounds",
+      "action": "Apply a background color and thin border to avatar containers that match the surrounding surface color, neutralizing transparency bleed.",
+      "source_url": "https://www.uidesign.tips/ui-tips/avatar-background-1",
+      "related": []
+    },
+    {
+      "id": "avoid-disabled-submit-button",
+      "principle": "Keep Submit Buttons Enabled",
+      "summary": "Disabling a form's submit button until all fields are valid leaves users confused about why they cannot proceed; showing inline error messages on submission is more helpful.",
+      "applies_to": [
+        "form",
+        "button",
+        "input"
+      ],
+      "when": "a form has validation requirements before submission is allowed",
+      "action": "Keep the submit button always enabled; validate on submit and display specific inline error messages (with aria-invalid and aria-describedby) next to each invalid field",
+      "source_url": "https://uxgoodpatterns.com/example/form-validation-feedback",
+      "related": [
+        "descriptive-error-messages",
+        "form-inline-validation"
+      ]
+    },
+    {
+      "id": "bar-chart-discrete-data",
+      "principle": "Bar Charts for Discrete Data",
+      "summary": "Line charts imply continuous data between points; when x-axis categories are discrete, a bar chart is more accurate and less misleading.",
+      "applies_to": [
+        "chart"
+      ],
+      "when": "charting data with a small number of distinct x-axis categories (e.g., months)",
+      "action": "Use a bar chart instead of a line chart when x-axis values are discrete categories to avoid implying false intermediate values",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "border-radius-consistency",
+      "principle": "Nested Border Radius Consistency",
+      "summary": "Inner elements rounded inside a container look odd if the radii are unrelated; the outer radius should be roughly double the inner plus padding.",
+      "applies_to": [
+        "card"
+      ],
+      "when": "placing rounded elements (images, badges) inside rounded containers",
+      "action": "Set outer border-radius to approximately 2× the inner element's border-radius to maintain visual harmony",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "brand-color-restraint",
+      "principle": "Restrained Brand Color Use",
+      "summary": "Overusing the primary brand color dilutes its signaling power; reserving it for the most important interactive elements makes those elements stand out.",
+      "applies_to": [
+        "button",
+        "cta"
+      ],
+      "when": "applying color across a multi-element interface",
+      "action": "Limit the primary brand color to the main CTA and key highlights; use tints and shades for supporting elements.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "von-restorff-effect"
+      ]
+    },
+    {
+      "id": "button-link-upgrade",
+      "principle": "Use Buttons Instead of Plain Links for Key Actions",
+      "summary": "Standalone links outside nav/footer/body text convert better when styled as buttons with actionable copy.",
+      "applies_to": [
+        "button",
+        "cta"
+      ],
+      "when": "a call-to-action appears outside its natural text context",
+      "action": "Replace bare hyperlinks with button components and write copy that names the action (e.g. 'Start free trial' not 'Click here')",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/button",
+      "related": [
+        "single-primary-cta-hero",
+        "card-clickability-cta"
+      ]
+    },
+    {
+      "id": "card-border-radius-consistency",
+      "principle": "Consistent Border Radius on Cards",
+      "summary": "The outer border-radius of a card containing a rounded inner element should be roughly double the inner radius to maintain visual harmony.",
+      "applies_to": [
+        "card",
+        "offer-card"
+      ],
+      "when": "a card contains rounded images or inner elements with their own border-radius",
+      "action": "Set the card's outer border-radius to approximately 2× the inner element's border-radius to prevent mismatched rounding",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/card",
+      "related": []
+    },
+    {
+      "id": "card-clickability-cta",
+      "principle": "Cards Must Signal Clickability with an Explicit CTA",
+      "summary": "Cards without a visible action button rely on assumption; an explicit button eliminates ambiguity about what clicking does.",
+      "applies_to": [
+        "card",
+        "cta",
+        "button"
+      ],
+      "when": "a card represents a navigable or selectable item",
+      "action": "Add an actionable CTA button inside the card rather than relying solely on hover effects or implicit clickability",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/button",
+      "related": [
+        "single-primary-cta-hero",
+        "visual-distinction-multi-attribute"
+      ]
+    },
+    {
+      "id": "card-explicit-clickability",
+      "principle": "Make Cards Explicitly Clickable",
+      "summary": "Cards that are interactive must include a visible action button rather than relying on hover effects or user assumptions to indicate clickability.",
+      "applies_to": [
+        "card",
+        "offer-card",
+        "cta"
+      ],
+      "when": "a card is the primary clickable unit (e.g. product card, offer card)",
+      "action": "Add a labeled action button inside the card; never rely solely on hover states or cursor changes to communicate interactivity",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/card",
+      "related": [
+        "cta-copy-clarity"
+      ]
+    },
+    {
+      "id": "card-explicit-cta",
+      "principle": "Cards Need Explicit CTA",
+      "summary": "Cards that rely solely on hover effects or user intuition to signal clickability miss users who don't explore; an explicit action button removes ambiguity.",
+      "applies_to": [
+        "card",
+        "cta"
+      ],
+      "when": "card component is interactive and leads to a detail view or action",
+      "action": "Include a visible button with an action-oriented label inside the card rather than relying on the entire card being clickable.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "inform-users-beforehand"
+      ]
+    },
+    {
+      "id": "chart-type-selection",
+      "principle": "Match Chart Type to Data Structure",
+      "summary": "Choosing the wrong chart type can misrepresent data — use bar charts for discrete categorical x-axes and reserve line charts for continuous data series.",
+      "applies_to": [
+        "chart"
+      ],
+      "when": "the x-axis contains a limited number of distinct categories rather than a continuous time series",
+      "action": "Use a bar chart when x-axis options are discrete and finite; avoid line charts that imply false intermediate values between data points.",
+      "source_url": "https://www.uidesign.tips/ui-tips/right-chart-type",
+      "related": []
+    },
+    {
+      "id": "checkbox-for-deferred-grouped-selection",
+      "principle": "Checkboxes for Deferred Grouped Selection",
+      "summary": "Checkboxes communicate 'select now, confirm later' semantics, while toggle switches imply instant individual effect, so mixing them misleads users about when an action takes effect.",
+      "applies_to": [
+        "checkbox-radio",
+        "form",
+        "modal"
+      ],
+      "when": "users must select multiple related options that are processed together after a confirmation button",
+      "action": "Use checkboxes (not toggles) for any grouped selection that requires a submit/apply step, and use toggle switches only for settings that activate immediately",
+      "source_url": "https://uxgoodpatterns.com/example/checkbox-grouped-selection",
+      "related": []
+    },
+    {
+      "id": "checkbox-grouped-selection",
+      "principle": "Checkboxes for Grouped Selection",
+      "summary": "Checkboxes are appropriate when users select from a group and the action is deferred until an explicit submit or confirm step.",
+      "applies_to": [
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "users must choose multiple items from a list before triggering an action",
+      "action": "Use checkboxes with a submit/confirm button for grouped selection; do not use toggles for this pattern",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "toggle-immediate-settings",
+        "checkbox-hierarchical-selection"
+      ]
+    },
+    {
+      "id": "checkbox-hierarchical-indeterminate",
+      "principle": "Checkboxes for Hierarchical Selection",
+      "summary": "Use checkboxes with an indeterminate state for parent-child option trees because toggle switches cannot represent partial selection of children.",
+      "applies_to": [
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "presenting options with a parent-child structure where partial sub-selection must be visible",
+      "action": "use checkboxes (not toggles) with indented child items; show a mixed/dash state on the parent when only some children are selected",
+      "source_url": "https://uxgoodpatterns.com/example/checkbox-hierarchical-options",
+      "related": [
+        "checkbox-grouped-selection",
+        "toggle-immediate-effect"
+      ]
+    },
+    {
+      "id": "checkbox-hierarchical-selection",
+      "principle": "Checkbox Indeterminate State for Hierarchies",
+      "summary": "Parent checkboxes in a tree must show an indeterminate state when only some children are selected, something toggles cannot express.",
+      "applies_to": [
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "building hierarchical option trees where parent and child items can be independently selected",
+      "action": "Use checkboxes with indeterminate state on parent items when partial child selections exist; avoid toggles for hierarchy",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "checkbox-grouped-selection"
+      ]
+    },
+    {
+      "id": "choice-overload",
+      "principle": "Choice Overload",
+      "summary": "Presenting too many options simultaneously degrades decision quality and overall satisfaction, making users less likely to commit to any choice.",
+      "applies_to": [
+        "pricing-table",
+        "deals-list",
+        "podium",
+        "nav"
+      ],
+      "when": "the interface presents multiple selectable options at the same time",
+      "action": "Reduce visible options by featuring a recommended default, provide search/filter tools to narrow choices, and use side-by-side comparison only for a small shortlist",
+      "source_url": "https://lawsofux.com/choice-overload",
+      "related": [
+        "hicks-law",
+        "progressive-disclosure"
+      ]
+    },
+    {
+      "id": "choose-chart-type-carefully",
+      "principle": "Match Chart Type to Data Structure",
+      "summary": "Line charts imply continuous data and can introduce misleading intermediate values when data is actually discrete or sparse; bar charts are safer for categorical x-axes.",
+      "applies_to": [
+        "chart"
+      ],
+      "when": "selecting chart type for data with a limited, non-continuous x-axis (months, categories)",
+      "action": "Use bar charts when x-axis values are discrete categories; reserve line charts for truly continuous time-series data to avoid implying non-existent intermediate data points.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "chunking",
+      "principle": "Chunking",
+      "summary": "Breaking information into visually distinct, semantically related groups helps users scan quickly and understand how pieces of content relate to each other.",
+      "applies_to": [
+        "table",
+        "card",
+        "pricing-table",
+        "steps"
+      ],
+      "when": "presenting a list or set of data items where relationships matter",
+      "action": "Group related items into visually separated modules with clear labels; use whitespace, dividers, and heading hierarchy to mark boundaries between groups",
+      "source_url": "https://lawsofux.com/chunking",
+      "related": [
+        "millers-law",
+        "selective-attention"
+      ]
+    },
+    {
+      "id": "clear-ux-copy-cta",
+      "principle": "Unambiguous CTA Microcopy",
+      "summary": "Vague CTA labels ('Record', 'Start') cause users to pause and second-guess what will happen; specific language describing the exact outcome eliminates hesitation.",
+      "applies_to": [
+        "cta",
+        "button"
+      ],
+      "when": "CTA triggers a process whose immediate effect is unclear (recording, posting, submitting)",
+      "action": "Write CTA labels that name the immediate result (e.g., 'Preview recording before posting') not just the action.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "inform-users-beforehand"
+      ]
+    },
+    {
+      "id": "clipboard-copy-feedback",
+      "principle": "Copy-to-Clipboard Visual Feedback",
+      "summary": "When a user triggers a copy action, immediately show visible confirmation so they know the operation succeeded before moving on.",
+      "applies_to": [
+        "button",
+        "alert"
+      ],
+      "when": "the interface includes a 'copy' button for codes, links, API keys, or any clipboard-destined content",
+      "action": "change button state or show a brief inline/toast notification confirming the copy succeeded; avoid silently doing nothing",
+      "source_url": "https://uxgoodpatterns.com/example/copy-feedback",
+      "related": [
+        "toast-vs-inline-feedback",
+        "progressive-loading-messages"
+      ]
+    },
+    {
+      "id": "cognitive-bias-awareness",
+      "principle": "Cognitive Bias",
+      "summary": "Users rely on mental shortcuts shaped by past experience, which can skew judgment in predictable ways that designers can account for.",
+      "applies_to": [
+        "alert",
+        "modal",
+        "callout",
+        "cta"
+      ],
+      "when": "design decisions involve persuasion, warnings, or presenting comparative information",
+      "action": "Audit UI copy and layouts for confirmation-bias traps and framing effects; present balanced information and avoid patterns that exploit shortcuts to manipulate rather than assist users.",
+      "source_url": "https://lawsofux.com/cognitive-bias",
+      "related": [
+        "peak-end-rule",
+        "serial-position-effect",
+        "chunking"
+      ]
+    },
+    {
+      "id": "cognitive-load",
+      "principle": "Cognitive Load",
+      "summary": "The mental effort required to process an interface is finite, and exceeding it causes errors, missed details, and user frustration.",
+      "applies_to": [
+        "form",
+        "modal",
+        "table",
+        "steps"
+      ],
+      "when": "an interface presents dense information or requires the user to track multiple things simultaneously",
+      "action": "Eliminate extraneous design elements that add no informational value (extraneous load) and break complex tasks into smaller steps so intrinsic load stays within comfortable limits.",
+      "source_url": "https://lawsofux.com/cognitive-load",
+      "related": [
+        "chunking",
+        "working-memory",
+        "millers-law"
+      ]
+    },
+    {
+      "id": "color-blind-label-fallback",
+      "principle": "Use Labels Cleverly 2",
+      "summary": "Color-only differentiation fails for color-blind users; text labels must accompany color swatches or coded elements.",
+      "applies_to": [
+        "tag-chip",
+        "select",
+        "form"
+      ],
+      "when": "using color as the primary differentiator between options (e.g., color picker)",
+      "action": "Keep text labels on color swatches and coded elements even if the design would look cleaner without them, as color-blind users need the textual fallback.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/accessibility",
+      "related": [
+        "multi-attribute-distinction"
+      ]
+    },
+    {
+      "id": "color-label-accessibility",
+      "principle": "Color Labels for Accessibility",
+      "summary": "When using color swatches or pickers, keep text labels visible to support users with color vision deficiencies.",
+      "applies_to": [
+        "select",
+        "checkbox-radio"
+      ],
+      "when": "color is the primary differentiator between options in a form control",
+      "action": "show text labels alongside color swatches by default; only omit them when context makes color unambiguous AND accessibility is not a concern",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/labels",
+      "related": [
+        "visual-label-preview"
+      ]
+    },
+    {
+      "id": "constrain-line-width",
+      "principle": "Constrain Text Line Width",
+      "summary": "Long text lines force readers to track far across the screen, increasing fatigue; keeping lines between 500–700px improves readability.",
+      "applies_to": [
+        "intro",
+        "callout"
+      ],
+      "when": "displaying body copy or long-form text",
+      "action": "Limit paragraph width to 500–700px or 60–75 characters per line using max-width or the CSS ch unit",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "contextual-label-omission",
+      "principle": "Contextual Label Omission",
+      "summary": "Labels can be omitted when the UI element itself communicates its meaning visually, but should be kept whenever color alone is used so color-blind users still have a text reference.",
+      "applies_to": [
+        "input",
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "a control uses a purely visual representation (such as a color swatch) to convey its value",
+      "action": "Omit the text label only when the visual representation is unambiguous for all users; always retain a visible text label when the control relies solely on color to distinguish options.",
+      "source_url": "https://www.uidesign.tips/ui-tips/use-labels-cleverly-2",
+      "related": []
+    },
+    {
+      "id": "copy-clipboard-feedback",
+      "principle": "Copy-to-Clipboard Feedback",
+      "summary": "Users need immediate visual confirmation that a copy action succeeded because the clipboard is invisible by nature.",
+      "applies_to": [
+        "button",
+        "callout"
+      ],
+      "when": "providing a one-click copy action for codes, links, or values",
+      "action": "Change the copy button label or icon immediately after click (e.g., to a checkmark) to confirm the value was copied",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "inline-feedback-over-toast"
+      ]
+    },
+    {
+      "id": "correct-input-element",
+      "principle": "Pick The Correct Element",
+      "summary": "Matching the UI control to the type of value being entered reduces friction and speeds up user input.",
+      "applies_to": [
+        "input",
+        "form",
+        "slider"
+      ],
+      "when": "user must enter a constrained numeric or enumerated value",
+      "action": "Use a stepper (+/-) control for small integer quantities instead of a free-text field; reserve text inputs only for open-ended values.",
+      "source_url": "https://www.uidesign.tips/ui-tips/number-input-1",
+      "related": [
+        "postels-law"
+      ]
+    },
+    {
+      "id": "cta-copy-clarity",
+      "principle": "Descriptive CTA Copy",
+      "summary": "Vague button labels like 'Yes' or 'No' create uncertainty; action-specific copy eliminates guessing and reduces hesitation.",
+      "applies_to": [
+        "button",
+        "cta",
+        "modal"
+      ],
+      "when": "writing copy for any button that triggers a significant or irreversible action",
+      "action": "Replace generic labels (Yes/No/Submit/Send) with sentence-style copy that names the exact action (e.g. 'Delete Account', 'Send Feedback', 'Reserve Now')",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/cta",
+      "related": [
+        "avoid-disabled-submit-button"
+      ]
+    },
+    {
+      "id": "cta-copy-no-surprises",
+      "principle": "CTA Copy Eliminates Surprises",
+      "summary": "Button and CTA labels must precisely describe what will happen next so users are never left uncertain about the outcome of their action.",
+      "applies_to": [
+        "cta",
+        "button"
+      ],
+      "when": "a button or CTA triggers an action whose immediate consequence may be ambiguous to the user",
+      "action": "Write action-specific copy that states the exact outcome (e.g., \"Preview before sending\" vs. \"Record\") to remove ambiguity and prevent friction from unexpected results",
+      "source_url": "https://www.uidesign.tips/ui-tips/users-hate-surprises",
+      "related": [
+        "inform-users-beforehand",
+        "clear-button-copy"
+      ]
+    },
+    {
+      "id": "cta-prominence",
+      "principle": "How To Enhance Hierarchy",
+      "summary": "The primary CTA must be the most visually prominent element on a page so users know exactly what to do first.",
+      "applies_to": [
+        "cta",
+        "button",
+        "card"
+      ],
+      "when": "multiple interactive elements coexist on a page or card",
+      "action": "Make the primary CTA the standout element using size, color, and weight; ensure secondary elements like tags look visually distinct from primary buttons.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/visual-effect",
+      "related": [
+        "de-emphasize-dangerous-actions"
+      ]
+    },
+    {
+      "id": "cta-visual-hierarchy",
+      "principle": "CTA Visual Prominence",
+      "summary": "The primary call-to-action must be the most visually prominent element so users immediately know what action to take.",
+      "applies_to": [
+        "cta",
+        "button",
+        "hero"
+      ],
+      "when": "designing any interface with a primary action",
+      "action": "Make the primary CTA the highest-contrast, most visually distinct element on the screen; ensure secondary elements like tags do not compete with it",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "hero-single-primary-cta"
+      ]
+    },
+    {
+      "id": "de-emphasize-dangerous-actions",
+      "principle": "De-emphasize Dangerous Actions",
+      "summary": "Destructive actions should be visually subordinate to safe defaults by using multiple visual attributes (color, size, weight, placement) to reduce accidental triggering.",
+      "applies_to": [
+        "button",
+        "modal"
+      ],
+      "when": "UI includes an irreversible action alongside a primary safe action",
+      "action": "Style destructive buttons as secondary using color, smaller size, and ghost/text style; never give them the same visual weight as the primary action.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "validate-deletion",
+        "actionable-modal-button-copy"
+      ]
+    },
+    {
+      "id": "deemphasize-destructive-actions",
+      "principle": "De-emphasize Destructive Actions",
+      "summary": "Dangerous or irreversible actions should be visually subordinate to the primary action to reduce the risk of accidental execution.",
+      "applies_to": [
+        "button",
+        "modal"
+      ],
+      "when": "presenting a choice between a safe default action and a destructive one",
+      "action": "Use secondary visual style (smaller, ghost/text button, lower contrast) for the destructive action and full-emphasis primary style for the safe action",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "descriptive-modal-button-labels"
+      ]
+    },
+    {
+      "id": "descriptive-error-messages",
+      "principle": "Provide Specific Error Messages",
+      "summary": "Generic error messages leave users unable to fix their mistakes; explaining the exact problem and how to resolve it is essential.",
+      "applies_to": [
+        "form",
+        "input",
+        "alert"
+      ],
+      "when": "a form field fails validation",
+      "action": "Display an inline error message next to the invalid field that explains the specific problem and what the user must do to fix it",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "avoid-disabled-submit-button"
+      ]
+    },
+    {
+      "id": "descriptive-modal-button-copy",
+      "principle": "Descriptive Modal Button Copy",
+      "summary": "Confirmation dialog buttons must describe the specific action they perform rather than using generic words like 'Yes' or 'No' that lose meaning without context.",
+      "applies_to": [
+        "modal",
+        "button"
+      ],
+      "when": "a modal or confirmation dialog has action buttons",
+      "action": "Write button labels as short sentences that name the outcome (e.g. 'Delete account', 'Cancel subscription') instead of 'Yes', 'No', 'OK', or 'Confirm'.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/dangerous-actions",
+      "related": [
+        "validate-deletion",
+        "deemphasize-destructive-actions"
+      ]
+    },
+    {
+      "id": "descriptive-modal-button-labels",
+      "principle": "Descriptive Modal Button Labels",
+      "summary": "Generic confirmation labels like 'Yes' or 'No' on destructive action dialogs increase the chance of user error; action-specific labels clarify consequences.",
+      "applies_to": [
+        "modal",
+        "button",
+        "cta"
+      ],
+      "when": "showing a confirmation dialog for a destructive or irreversible action",
+      "action": "Write button labels that describe the action they perform (e.g., 'Delete account' instead of 'Yes'); de-emphasize the destructive option visually",
+      "source_url": "https://www.uidesign.tips/ui-tips/quick-ui-fixes",
+      "related": []
+    },
+    {
+      "id": "display-options-toggle",
+      "principle": "Visible Options Over Dropdown for Small Sets",
+      "summary": "When users must choose between 2–5 mutually exclusive options, showing all choices simultaneously as radio buttons or selectable cards eliminates one interaction and lets users compare before deciding.",
+      "applies_to": [
+        "checkbox-radio",
+        "select",
+        "card",
+        "pricing-table"
+      ],
+      "when": "a selection has 2–5 distinct options that users need to evaluate side by side",
+      "action": "Replace the dropdown with visible radio buttons, selectable cards, or a segmented control; fall back to a dropdown only when the option count reaches 6 or more, or when horizontal space is severely constrained.",
+      "source_url": "https://uxgoodpatterns.com/example/display-options",
+      "related": [
+        "searchable-combobox-for-long-lists",
+        "hicks-law"
+      ]
+    },
+    {
+      "id": "distinguish-selected-items",
+      "principle": "Visually Distinguish Selected State",
+      "summary": "Selected items in a list or grid must be immediately recognisable at a glance to confirm user choices and reduce cognitive strain.",
+      "applies_to": [
+        "checkbox-radio",
+        "tag-chip",
+        "table"
+      ],
+      "when": "user can select one or more items from a list or grid",
+      "action": "Change the background color (and optionally add a checkmark) on selected items so selection state is unambiguous without hovering.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "von-restorff-effect"
+      ]
+    },
+    {
+      "id": "dob-input-split-fields",
+      "principle": "Date of Birth Split Fields",
+      "summary": "Three separate text inputs with auto-advance for day/month/year outperform native date pickers or long dropdowns for date of birth entry.",
+      "applies_to": [
+        "form",
+        "input"
+      ],
+      "when": "collecting date of birth in a form, especially on mobile",
+      "action": "Use three labeled text fields (DD / MM / YYYY) with auto-focus advancing on completion instead of a date picker or dropdown",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "input-auto-format"
+      ]
+    },
+    {
+      "id": "dob-split-fields",
+      "principle": "Date of Birth Split Fields",
+      "summary": "Splitting date-of-birth input into three separate text fields with auto-advance is faster and more mobile-friendly than native date pickers or long dropdowns.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "collecting a known historical date (birth date, anniversary, expiry) in a form",
+      "action": "Use three text inputs (day, month, year) with inputmode=\"numeric\", maxLength enforcement, auto-advance on completion, backspace-to-previous-field support, and paste parsing; add autocomplete bday-day/bday-month/bday-year attributes",
+      "source_url": "https://uxgoodpatterns.com/example/date-of-birth-input",
+      "related": [
+        "input-auto-format",
+        "dropdown-usability"
+      ]
+    },
+    {
+      "id": "doherty-threshold",
+      "principle": "Doherty Threshold",
+      "summary": "System responses under 400ms keep users in flow; delays above this threshold break concentration and reduce productivity.",
+      "applies_to": [
+        "progress",
+        "button",
+        "alert"
+      ],
+      "when": "any user action triggers a system operation that takes noticeable time",
+      "action": "Respond to every user action within 400ms at minimum with visual acknowledgement; use progress bars or animations to manage perceived wait time for longer operations, and consider that a slight artificial delay can increase perceived quality for trust-sensitive actions.",
+      "source_url": "https://lawsofux.com/doherty-threshold",
+      "related": [
+        "flow"
+      ]
+    },
+    {
+      "id": "dont-block-input-at-limit",
+      "principle": "Allow Input Beyond Character Limit",
+      "summary": "Silently blocking typing at a character limit hides the user's intent; showing overflow with visual feedback is less frustrating.",
+      "applies_to": [
+        "input",
+        "form",
+        "helper-text"
+      ],
+      "when": "input fields or textareas have a character limit",
+      "action": "Let users type past the limit, highlight the overflow text in red, and display a counter showing characters over the limit so users can decide what to trim",
+      "source_url": "https://uxgoodpatterns.com/example/dont-limit-user-input",
+      "related": [
+        "input-auto-format"
+      ]
+    },
+    {
+      "id": "dropdown-vs-radio-threshold",
+      "principle": "Use Radio Buttons for Three or Fewer Options",
+      "summary": "Dropdowns hide all options behind an extra click; for three or fewer choices, radio buttons allow users to compare all options at once.",
+      "applies_to": [
+        "select",
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "choosing a form control for a field with a fixed set of mutually exclusive options",
+      "action": "Use radio buttons when there are 3 or fewer options (all visible at once); switch to a dropdown/select only when there are 4 or more options",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": []
+    },
+    {
+      "id": "empty-state-templates",
+      "principle": "Empty State Templates",
+      "summary": "Replacing blank empty states with pre-made content templates accelerates onboarding by letting users experience product value immediately.",
+      "applies_to": [
+        "callout",
+        "card"
+      ],
+      "when": "user encounters a zero-content state (first use, empty list, cleared data)",
+      "action": "Populate empty states with actionable template starters instead of blank screens or plain 'No data' messages.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "empty-state-with-templates",
+      "principle": "Empty States Should Provide Starting Templates",
+      "summary": "Showing pre-made templates in an empty state accelerates onboarding by letting users experience product value immediately instead of starting from a blank slate.",
+      "applies_to": [
+        "intro",
+        "callout",
+        "steps"
+      ],
+      "when": "a user lands on an empty data view for the first time",
+      "action": "Replace blank empty states with ready-to-use templates that demonstrate the product's core value and reduce time-to-first-success",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/on-boarding",
+      "related": [
+        "inform-users-beforehand"
+      ]
+    },
+    {
+      "id": "fab-hide-on-scroll-down",
+      "principle": "FAB Visibility on Scroll",
+      "summary": "Hiding a Floating Action Button when scrolling down reduces clutter and restoring it on scroll-up keeps the primary action accessible.",
+      "applies_to": [
+        "button",
+        "nav"
+      ],
+      "when": "a FAB overlays a long scrollable list or feed",
+      "action": "Hide the FAB on downward scroll and show it again on upward scroll to keep the primary action reachable without blocking content",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "scroll-to-top-button"
+      ]
+    },
+    {
+      "id": "fitts-law-shortcut-proximity",
+      "principle": "Fitts's Law — Shortcut Key Proximity",
+      "summary": "Placing keyboard shortcuts visually adjacent to their corresponding buttons reduces the memory load for power users without cluttering the UI.",
+      "applies_to": [
+        "button",
+        "cta",
+        "nav"
+      ],
+      "when": "an interface exposes keyboard shortcuts for frequently used actions",
+      "action": "Display the shortcut key label directly next to or inside the action button so users learn it passively while using the primary trigger",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/cta",
+      "related": []
+    },
+    {
+      "id": "fittss-law",
+      "principle": "Fitts's Law",
+      "summary": "The time needed to tap or click a target grows with distance and shrinks with target size, so interactive elements should be large and placed close to where user attention already sits.",
+      "applies_to": [
+        "button",
+        "cta",
+        "input",
+        "nav"
+      ],
+      "when": "sizing or positioning any interactive control",
+      "action": "Make touch/click targets generously large, add adequate spacing between adjacent targets, and place primary actions near the user's natural focus area rather than far from related content",
+      "source_url": "https://lawsofux.com/fittss-law",
+      "related": [
+        "choice-overload",
+        "doherty-threshold"
+      ]
+    },
+    {
+      "id": "floating-action-button-persistence",
+      "principle": "Persistent Primary Action (FAB)",
+      "summary": "A floating action button that stays visible during scroll ensures the primary action is always one tap away, reducing friction and preventing broken intent flow.",
+      "applies_to": [
+        "button",
+        "nav",
+        "cta"
+      ],
+      "when": "the page has a single dominant action and content is long enough to scroll",
+      "action": "Keep the primary action button fixed and visible at all times; do not let it scroll out of view — use a FAB in the bottom-right corner on mobile and a persistent sidebar or header placement on desktop.",
+      "source_url": "https://uxgoodpatterns.com/example/floating-action-button",
+      "related": [
+        "fittss-law"
+      ]
+    },
+    {
+      "id": "flow",
+      "principle": "Flow",
+      "summary": "Users reach optimal engagement when task difficulty is balanced with their skill level and the interface removes unnecessary friction.",
+      "applies_to": [
+        "steps",
+        "form",
+        "progress"
+      ],
+      "when": "designing multi-step or skill-dependent interactions",
+      "action": "Match task challenge to user skill; provide continuous feedback on progress and actions taken; eliminate unnecessary friction and surface content progressively to prevent disengagement.",
+      "source_url": "https://lawsofux.com/flow",
+      "related": [
+        "doherty-threshold",
+        "goal-gradient-effect"
+      ]
+    },
+    {
+      "id": "form-cta-placement",
+      "principle": "Place the Submit CTA at Form End",
+      "summary": "Users expect to submit after filling the last field; a CTA placed near the beginning or in an unexpected location violates this mental model.",
+      "applies_to": [
+        "form",
+        "button",
+        "cta"
+      ],
+      "when": "adding a submit or primary action button to any form",
+      "action": "Position the submit button immediately below the last form field so it falls naturally at the end of the completion flow",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "fitts-law-shortcut-proximity",
+        "single-primary-cta"
+      ]
+    },
+    {
+      "id": "form-field-constraints-upfront",
+      "principle": "Disclose Field Constraints Before Input",
+      "summary": "Revealing character limits, number ranges, or format restrictions only after the user submits causes frustration; showing them up front prevents errors.",
+      "applies_to": [
+        "input",
+        "form",
+        "helper-text"
+      ],
+      "when": "a form field has any length, range, or format constraint",
+      "action": "Display the constraint (e.g. character counter, min/max range, accepted formats) as helper text below the field before the user starts typing",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "descriptive-error-messages"
+      ]
+    },
+    {
+      "id": "form-group-related-fields",
+      "principle": "Group Related Form Fields",
+      "summary": "Long undivided forms feel daunting; visually grouping related fields into sub-sections makes completion feel more manageable.",
+      "applies_to": [
+        "form",
+        "steps"
+      ],
+      "when": "a form has more than five fields covering distinct topics",
+      "action": "Cluster related fields into labeled sub-sections and optionally provide a partial save button per section to reduce perceived effort",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "form-single-column-layout"
+      ]
+    },
+    {
+      "id": "form-labels-above-fields",
+      "principle": "Place Labels Above Input Fields",
+      "summary": "Labels placed to the left of fields create a Z-pattern that slows scanning; placing them above allows a faster vertical read.",
+      "applies_to": [
+        "form",
+        "input"
+      ],
+      "when": "adding a label to any form field",
+      "action": "Position the label directly above the input field it describes; if left-aligned labels are unavoidable, right-align their text to minimize scan distance",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "form-labels-always-visible",
+        "form-single-column-layout"
+      ]
+    },
+    {
+      "id": "form-labels-always-visible",
+      "principle": "Keep Form Labels Permanently Visible",
+      "summary": "Hiding labels after a field is filled prevents users from reviewing their entries, causing confusion and errors.",
+      "applies_to": [
+        "form",
+        "input"
+      ],
+      "when": "designing any input field in a form",
+      "action": "Always display labels above input fields and never hide them when the field is filled; use floating labels only if they remain fully visible in the filled state",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "form-labels-above-fields",
+        "form-placeholder-guidance"
+      ]
+    },
+    {
+      "id": "form-optional-required-labeling",
+      "principle": "Mark Only the Minority Field Type",
+      "summary": "Annotating every required field when most are required (or vice versa) creates unnecessary clutter; mark only the exception.",
+      "applies_to": [
+        "form",
+        "input"
+      ],
+      "when": "a form mixes required and optional fields",
+      "action": "Identify which type (required or optional) is in the minority and annotate only those fields, leaving the majority unmarked",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": []
+    },
+    {
+      "id": "form-placeholder-guidance",
+      "principle": "Use Placeholders to Show Expected Format",
+      "summary": "Placeholder text that shows an example value (not just a label repeat) helps users understand the required format before they start typing.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "a field expects data in a specific format (dates, phone numbers, codes, etc.)",
+      "action": "Set placeholder text to a realistic example of the expected value (e.g. '07 12 34 56 78') rather than repeating the field label",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "form-labels-always-visible"
+      ]
+    },
+    {
+      "id": "form-single-column-layout",
+      "principle": "Use Single-Column Form Layout",
+      "summary": "Multi-column form grids force users into a Z-shaped reading path that is harder to follow than a simple vertical scan.",
+      "applies_to": [
+        "form",
+        "input"
+      ],
+      "when": "a form has more than one or two fields",
+      "action": "Arrange form fields in a single vertical column so users can scan from top to bottom without visual zigzagging",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "form-labels-above-fields"
+      ]
+    },
+    {
+      "id": "gaze-direction-attention",
+      "principle": "Gaze Direction for Attention",
+      "summary": "Humans instinctively follow the eye gaze of faces in images, so pointing a character's gaze toward a CTA draws user focus there.",
+      "applies_to": [
+        "hero",
+        "cta"
+      ],
+      "when": "using human or avatar imagery alongside a CTA in the hero section",
+      "action": "Orient the subject in hero imagery to face or gaze toward the primary CTA or the next section to guide user attention naturally",
+      "source_url": "https://www.uidesign.tips/ui-tips/hero-section-cta-2",
+      "related": [
+        "hero-scroll-prompt",
+        "hero-always-cta"
+      ]
+    },
+    {
+      "id": "gaze-direction-for-attention",
+      "principle": "Gaze Direction for Attention",
+      "summary": "People instinctively follow another person's eye direction in images, so positioning a subject looking toward a key UI element steers user attention there without explicit instructions.",
+      "applies_to": [
+        "hero",
+        "cta"
+      ],
+      "when": "a hero or banner uses a photo of a person alongside a primary CTA or content element",
+      "action": "Orient the subject's gaze toward the CTA, headline, or scroll direction; use downward-looking poses to encourage scrolling and face-toward poses to highlight adjacent content.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/attention",
+      "related": []
+    },
+    {
+      "id": "goal-gradient-effect",
+      "principle": "Goal-Gradient Effect",
+      "summary": "Users accelerate effort and stay motivated as they perceive themselves getting closer to completing a goal, so visible progress increases task completion.",
+      "applies_to": [
+        "progress",
+        "steps",
+        "form"
+      ],
+      "when": "user is partway through a multi-step task or funnel and motivation may wane",
+      "action": "Display a clear progress indicator and consider providing artificial early progress to trigger the goal-gradient motivation boost and reduce drop-off.",
+      "source_url": "https://lawsofux.com/goal-gradient-effect",
+      "related": [
+        "hicks-law",
+        "fittss-law"
+      ]
+    },
+    {
+      "id": "gutenberg-cta-placement",
+      "principle": "Gutenberg Z-Pattern CTA",
+      "summary": "Users' eyes follow a Z-shaped path from top-left to bottom-right, so placing the primary CTA at the end of this flow captures maximum attention.",
+      "applies_to": [
+        "cta",
+        "hero"
+      ],
+      "when": "designing landing pages or full-width hero sections",
+      "action": "Position the primary CTA at the bottom-right of the above-the-fold area to align with the natural Z-pattern eye flow.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "single-primary-cta-hero"
+      ]
+    },
+    {
+      "id": "gutenberg-principle",
+      "principle": "Gutenberg Principle (Z-Pattern Layout)",
+      "summary": "In text-heavy layouts users scan in a Z-pattern from top-left to bottom-right, so placing the primary CTA at the end of that path aligns with natural eye flow.",
+      "applies_to": [
+        "cta",
+        "hero",
+        "intro"
+      ],
+      "when": "designing text-heavy or homepage layouts where eye flow determines engagement",
+      "action": "Position the primary call-to-action at the bottom-right terminal point of the Z-scan path to capture users after they have absorbed the key content.",
+      "source_url": "https://www.uidesign.tips/ui-tips/gutenburg-principle",
+      "related": [
+        "fittss-law"
+      ]
+    },
+    {
+      "id": "gutenberg-z-pattern-cta",
+      "principle": "Gutenberg Z-Pattern CTA Placement",
+      "summary": "Users' eyes naturally follow a Z-shaped path from top-left to bottom-right, so placing the primary CTA at the bottom-right of a layout section increases the chance of it being seen after key content.",
+      "applies_to": [
+        "cta",
+        "hero",
+        "card"
+      ],
+      "when": "designing a content block or hero where a single action should follow the reading flow",
+      "action": "Position the primary CTA at the terminal point of the Z-pattern (bottom-right) so it appears after the user has absorbed headline and supporting content",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/cta",
+      "related": [
+        "single-primary-cta"
+      ]
+    },
+    {
+      "id": "header-type-hierarchy",
+      "principle": "The Perfect Header",
+      "summary": "A clear type scale and contrast hierarchy in headers guides readers from title to description without cognitive effort.",
+      "applies_to": [
+        "hero",
+        "intro",
+        "card"
+      ],
+      "when": "designing a page or section header with a title and supporting description",
+      "action": "Apply a 1.25x type scale between title and subtitle, use lower contrast for secondary text, set adequate line-height, and left-align for readability.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/visual-effect",
+      "related": []
+    },
+    {
+      "id": "header-typographic-hierarchy",
+      "principle": "Header Typographic Hierarchy",
+      "summary": "A well-structured header uses a consistent type scale, weight contrast, and left alignment to guide the reader's eye from title to description.",
+      "applies_to": [
+        "hero",
+        "intro"
+      ],
+      "when": "designing page headers or hero sections with title plus supporting text",
+      "action": "Use a 1.25× type scale between title and subtitle; lower subtitle contrast; set appropriate line-height; left-align for LTR reading.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "header-typography-hierarchy",
+      "principle": "Header Typography Hierarchy",
+      "summary": "A well-structured header uses a clear typographic scale (title larger, subtitle smaller with lower contrast) and left alignment to guide the reader's eye from headline to description.",
+      "applies_to": [
+        "hero",
+        "intro",
+        "callout"
+      ],
+      "when": "designing any section that leads with a headline and a supporting description",
+      "action": "Use a consistent type scale (e.g. 1.25x ratio), set the subtitle to lower contrast, add adequate line-height on body text, and align text left for readability",
+      "source_url": "https://www.uidesign.tips/ui-tips/how-to-design-the-perfect-header",
+      "related": []
+    },
+    {
+      "id": "hero-always-cta",
+      "principle": "Above-the-Fold CTA",
+      "summary": "Many visitors never scroll, so the hero section must always contain a clear call-to-action to capture conversion opportunity immediately.",
+      "applies_to": [
+        "hero",
+        "cta"
+      ],
+      "when": "designing a landing page or homepage above the fold",
+      "action": "Always include at least one primary CTA button visible without scrolling in the hero section",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/conversions",
+      "related": [
+        "hero-single-primary-cta",
+        "hero-scroll-prompt"
+      ]
+    },
+    {
+      "id": "hero-scroll-prompt",
+      "principle": "Scroll Prompt",
+      "summary": "Showing a sliver of the next section below the fold signals to users that more content exists and triggers curiosity to scroll.",
+      "applies_to": [
+        "hero"
+      ],
+      "when": "the hero section does not fully communicate the product value on its own",
+      "action": "Reveal the top edge of the next section or add a visible scroll cue (arrow/animation) to indicate scrollable content below",
+      "source_url": "https://www.uidesign.tips/ui-tips/hero-section-prompt-scroll",
+      "related": [
+        "hero-always-cta",
+        "gaze-direction-attention"
+      ]
+    },
+    {
+      "id": "hero-single-primary-cta",
+      "principle": "Single Primary CTA in Hero",
+      "summary": "Multiple inconsistent buttons in the hero confuse visitors; a single, consistent primary CTA focuses attention and intent.",
+      "applies_to": [
+        "hero",
+        "button",
+        "cta"
+      ],
+      "when": "designing the header/hero section of a landing page",
+      "action": "Use exactly one primary CTA button in the hero section with consistent styling and a clear action-oriented label",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "hero-always-cta"
+      ]
+    },
+    {
+      "id": "hicks-law",
+      "principle": "Hick's Law",
+      "summary": "Decision time grows logarithmically with the number and complexity of available choices, so reducing options speeds up user actions.",
+      "applies_to": [
+        "nav",
+        "pricing-table",
+        "form",
+        "select"
+      ],
+      "when": "user faces a set of options to choose from and response speed matters",
+      "action": "Limit the number of visible choices, highlight a recommended option, group related items, and use progressive disclosure to surface complexity only when needed.",
+      "source_url": "https://lawsofux.com/hicks-law",
+      "related": [
+        "choice-overload",
+        "doherty-threshold",
+        "fittss-law"
+      ]
+    },
+    {
+      "id": "highlight-best-pricing-plan",
+      "principle": "Highlight the Recommended Pricing Plan",
+      "summary": "Make your most popular or preferred pricing option visually stand out so users can quickly identify the best-fit choice.",
+      "applies_to": [
+        "pricing-table",
+        "card"
+      ],
+      "when": "displaying multiple pricing tiers or subscription plans side by side",
+      "action": "use at least two visual differentiators (color, size, elevation/shadow) to make the recommended plan pop out from the rest",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/pricing",
+      "related": [
+        "visual-hierarchy-cta-prominence",
+        "hicks-law"
+      ]
+    },
+    {
+      "id": "highlight-popular-pricing-plan",
+      "principle": "Highlight the Best Pricing Plan",
+      "summary": "Visually distinguishing the recommended pricing tier (using color, size, and elevation together) helps users identify the most popular choice and drives selection toward the intended plan.",
+      "applies_to": [
+        "pricing-table",
+        "offer-card"
+      ],
+      "when": "presenting multiple pricing tiers or subscription options",
+      "action": "Apply at least two differentiating styles (e.g., accent color + drop shadow + badge) to the recommended plan; never rely on a single visual cue.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "von-restorff-effect"
+      ]
+    },
+    {
+      "id": "highlight-recommended-plan",
+      "principle": "Highlight Recommended Pricing Plan",
+      "summary": "Visually elevating the most popular plan helps users quickly identify the best choice and nudges them toward the preferred offering.",
+      "applies_to": [
+        "pricing-table",
+        "offer-card",
+        "card"
+      ],
+      "when": "displaying multiple pricing tiers or product plans side by side",
+      "action": "Differentiate the recommended plan using at least two visual attributes (color, elevation/shadow, and/or larger size)",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "icon-label-support",
+      "principle": "Always Label Icons",
+      "summary": "Icons alone are frequently misinterpreted across user groups and cultures, especially on mobile where hover labels are unavailable.",
+      "applies_to": [
+        "button",
+        "nav",
+        "cta"
+      ],
+      "when": "icons are used as standalone interactive elements without accompanying text",
+      "action": "Add a short text label beneath or beside every icon used as a standalone action, particularly in mobile navigation and toolbars",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/mobile",
+      "related": [
+        "mobile-tooltip-tap-trigger"
+      ]
+    },
+    {
+      "id": "icon-menu-labels",
+      "principle": "Icon Labels in Menus",
+      "summary": "Adding text labels next to menu icons reduces the cognitive effort required to identify actions without having to read every label fully.",
+      "applies_to": [
+        "nav"
+      ],
+      "when": "designing menus or navigation with action items",
+      "action": "Pair each menu action with a recognizable icon and highlight the active item; add text labels alongside icons for clarity",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "support-icons-with-text"
+      ]
+    },
+    {
+      "id": "icon-plus-text-menu",
+      "principle": "Design Better Menus",
+      "summary": "Adding an icon alongside each menu item lets users scan and identify actions without reading every label.",
+      "applies_to": [
+        "nav"
+      ],
+      "when": "designing a menu or navigation list with multiple actions",
+      "action": "Pair each menu item with a recognizable icon and highlight the currently active tab to reduce reading load and orient the user.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/visual-effect",
+      "related": [
+        "support-icons-with-labels"
+      ]
+    },
+    {
+      "id": "icon-text-label",
+      "principle": "Support Icons With Labels",
+      "summary": "Icons alone are ambiguous — pairing them with a short text label removes interpretation errors and improves accessibility across cultures and experience levels.",
+      "applies_to": [
+        "button",
+        "nav"
+      ],
+      "when": "using icons as standalone interactive or informational elements, especially on mobile where hover tooltips are unavailable",
+      "action": "Add a concise text label beneath or beside every icon to make its purpose unambiguous without relying on hover effects.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/icon",
+      "related": []
+    },
+    {
+      "id": "icon-text-label-pairing",
+      "principle": "Support Icons With Labels",
+      "summary": "Icons without text labels are frequently misunderstood, especially across cultures or by inexperienced users, and are inaccessible on mobile.",
+      "applies_to": [
+        "nav",
+        "button",
+        "tag-chip"
+      ],
+      "when": "icons serve as the primary affordance for an action or navigation item",
+      "action": "Add a concise text label near every non-universal icon; on mobile where hover is unavailable, this is essential since tooltips cannot be triggered.",
+      "source_url": "https://www.uidesign.tips/ui-tips/support-icons-with-text",
+      "related": [
+        "responsive-tooltips",
+        "color-blind-label-fallback"
+      ]
+    },
+    {
+      "id": "inform-users-beforehand",
+      "principle": "Inform Before Action",
+      "summary": "Users hesitate to click CTAs when they are uncertain what will happen next; clarifying the outcome in advance removes conversion friction.",
+      "applies_to": [
+        "cta",
+        "button"
+      ],
+      "when": "CTA triggers a significant commitment or unclear next step (e.g., 'Reserve', 'Start')",
+      "action": "Add supporting microcopy near the CTA that previews the next step or confirms no payment/commitment is made on click.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "inline-feedback-over-toast",
+      "principle": "Inline Feedback Over Toast",
+      "summary": "Contextual inline feedback tied to the triggering element is clearer than a disconnected toast notification.",
+      "applies_to": [
+        "alert",
+        "callout"
+      ],
+      "when": "an action (e.g., copy link) produces a result that can be shown near the action itself",
+      "action": "Show feedback inline next to the element that triggered the action instead of a floating toast that appears away from context",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "copy-clipboard-feedback"
+      ]
+    },
+    {
+      "id": "input-auto-format",
+      "principle": "Input Auto-Formatting",
+      "summary": "Automatically formatting structured inputs (phone, credit card, IBAN) as the user types reduces errors and cognitive load.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "collecting structured numeric inputs like phone numbers, credit card numbers, or IBANs",
+      "action": "Apply real-time formatting masks to structured fields so the value formats itself as the user types",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "dob-input-split-fields"
+      ]
+    },
+    {
+      "id": "input-auto-format-structured-data",
+      "principle": "Auto-Format Structured Input Fields",
+      "summary": "Automatically inserting visual separators (spaces, dashes) as the user types structured data like credit card numbers or IBANs makes long strings easier to verify and reduces errors.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "a field collects structured numeric data that users need to read back and verify (credit cards, IBANs, phone numbers)",
+      "action": "Format the displayed value with visual separators as the user types; store the raw value without spaces internally; handle paste events to clean and reformat pasted content",
+      "source_url": "https://uxgoodpatterns.com/example/input-auto-format",
+      "related": [
+        "right-input-type-for-content",
+        "form-placeholder-guidance"
+      ]
+    },
+    {
+      "id": "input-self-explanatory",
+      "principle": "Self-Explanatory Inputs",
+      "summary": "Placeholder text and appropriate input type together guide users on what to enter and reduce wrong-format submissions.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "designing form fields that require specific formats (phone, email, country code, etc.)",
+      "action": "Use placeholder text to demonstrate the expected format, not to repeat the label; set the correct input type and use predefined values (e.g., country code selector) for common patterns.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "inputmode-numeric-over-type-number",
+      "principle": "Use inputmode='numeric' Instead of type='number'",
+      "summary": "The type='number' attribute introduces browser inconsistencies and unwanted spinner controls; inputmode='numeric' triggers the numeric keyboard on mobile without those side effects.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "a field collects pure numeric data (credit cards, codes, IBANs) that should display the numeric keyboard on mobile",
+      "action": "Set inputmode='numeric' (or type='tel' for phone numbers) instead of type='number' to get the mobile numeric keyboard without spinner arrows or scientific notation issues",
+      "source_url": "https://uxgoodpatterns.com/example/input-auto-format",
+      "related": [
+        "input-auto-format-structured-data",
+        "right-input-type-for-content"
+      ]
+    },
+    {
+      "id": "jakobs-law",
+      "principle": "Jakob's Law",
+      "summary": "Users build expectations from other products they use frequently, so designs that match familiar conventions reduce learning effort and feel more intuitive.",
+      "applies_to": [
+        "nav",
+        "form",
+        "button"
+      ],
+      "when": "making structural or interaction design decisions, especially for widely-used UI patterns",
+      "action": "Default to established conventions for navigation, controls, and layouts; when introducing a redesign, let users switch back to the familiar version temporarily so they can adapt at their own pace",
+      "source_url": "https://lawsofux.com/jakobs-law",
+      "related": [
+        "mental-model",
+        "aesthetic-usability-effect"
+      ]
+    },
+    {
+      "id": "keep-submit-button-enabled",
+      "principle": "Never Disable Submit Buttons",
+      "summary": "Disabled submit buttons give no explanation for why submission is blocked; keeping them enabled and showing errors on submit is more helpful.",
+      "applies_to": [
+        "button",
+        "form",
+        "alert"
+      ],
+      "when": "a form has required fields or validation rules",
+      "action": "Keep the submit button enabled at all times; show inline validation errors on submit attempt rather than disabling the button pre-emptively",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": []
+    },
+    {
+      "id": "keyboard-shortcuts-visible",
+      "principle": "Display Keyboard Shortcuts Near Actions",
+      "summary": "Power users benefit from keyboard shortcuts but often forget them; placing the shortcut hint directly next to the action button removes the memory burden.",
+      "applies_to": [
+        "button",
+        "nav"
+      ],
+      "when": "UI has keyboard shortcuts for frequently used actions",
+      "action": "Show keyboard shortcut keys as secondary labels adjacent to their corresponding action buttons or menu items.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "label-as-value-preview",
+      "principle": "Use Labels Cleverly",
+      "summary": "Labels can do double duty by showing a preview of the selected value rather than just repeating the field name.",
+      "applies_to": [
+        "input",
+        "select",
+        "form"
+      ],
+      "when": "a field selection has a visually meaningful output that can be previewed",
+      "action": "Style labels to reflect the actual selected state (e.g., show capitalization style as it will appear) so users confirm their choice without switching context.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/forms",
+      "related": [
+        "self-explanatory-inputs"
+      ]
+    },
+    {
+      "id": "law-of-common-region",
+      "principle": "Law of Common Region",
+      "summary": "Elements enclosed within a shared boundary or background are automatically perceived as a group, making it a reliable tool for communicating structure.",
+      "applies_to": [
+        "card",
+        "form",
+        "table",
+        "pricing-table"
+      ],
+      "when": "you need to signal that a set of elements belongs together as a logical unit",
+      "action": "Wrap related elements in a visible container — a border, a distinct background fill, or a card surface — to create a clear visual grouping without relying solely on proximity.",
+      "source_url": "https://lawsofux.com/law-of-common-region",
+      "related": [
+        "law-of-proximity",
+        "law-of-uniform-connectedness"
+      ]
+    },
+    {
+      "id": "law-of-pragnanz",
+      "principle": "Law of Prägnanz",
+      "summary": "The brain automatically interprets complex visuals in the simplest possible way to minimize cognitive load, so simpler UI shapes are processed and remembered more easily.",
+      "applies_to": [
+        "card",
+        "hero",
+        "modal",
+        "nav"
+      ],
+      "when": "designing any visual element that must be quickly understood",
+      "action": "reduce visual complexity to its simplest meaningful form; avoid ornamental complexity that forces the eye to work harder to interpret the element",
+      "source_url": "https://lawsofux.com/law-of-pr%C3%A4gnanz",
+      "related": [
+        "hicks-law",
+        "choice-overload",
+        "law-of-common-region"
+      ]
+    },
+    {
+      "id": "law-of-proximity",
+      "principle": "Law of Proximity",
+      "summary": "Elements placed close together are perceived as a related group, so spatial arrangement directly communicates relationships between UI components.",
+      "applies_to": [
+        "card",
+        "form",
+        "table",
+        "nav"
+      ],
+      "when": "laying out any set of related UI elements that should be perceived as a unit",
+      "action": "Place related elements close together with clearly smaller gaps than the space separating unrelated groups; use whitespace to create visual clusters that reflect semantic relationships",
+      "source_url": "https://lawsofux.com/law-of-proximity",
+      "related": [
+        "law-of-common-region",
+        "law-of-uniform-connectedness"
+      ]
+    },
+    {
+      "id": "law-of-similarity",
+      "principle": "Law of Similarity",
+      "summary": "The human eye groups visually similar elements together, so consistent shape, color, and size signal shared functionality while visual differences signal distinct interactive types.",
+      "applies_to": [
+        "nav",
+        "button",
+        "tag-chip"
+      ],
+      "when": "designing interfaces with multiple element types that must be perceived as distinct groups",
+      "action": "Use consistent visual styling (color, shape, size, movement) for elements sharing the same function; visually differentiate navigation links from body text and buttons from tags to prevent mis-grouping.",
+      "source_url": "https://lawsofux.com/law-of-similarity",
+      "related": [
+        "law-of-common-region",
+        "law-of-proximity",
+        "law-of-pragnanz"
+      ]
+    },
+    {
+      "id": "law-of-uniform-connectedness",
+      "principle": "Law of Uniform Connectedness",
+      "summary": "Elements that share a visible visual container, color, or connecting line are automatically perceived as belonging to the same group, making this a reliable tool for expressing relationships without text.",
+      "applies_to": [
+        "card",
+        "table",
+        "callout",
+        "tag-chip"
+      ],
+      "when": "two or more elements need to communicate that they are related or part of the same category",
+      "action": "Enclose related elements in a shared border, background, or frame; use a consistent color or connecting line to signal their relationship rather than relying on proximity alone.",
+      "source_url": "https://lawsofux.com/law-of-uniform-connectedness",
+      "related": [
+        "law-of-common-region",
+        "law-of-proximity"
+      ]
+    },
+    {
+      "id": "limit-line-width",
+      "principle": "Constrain Paragraph Line Width",
+      "summary": "Full-width text paragraphs cause reader fatigue and make it hard to track from the end of one line to the start of the next.",
+      "applies_to": [
+        "intro",
+        "callout",
+        "card"
+      ],
+      "when": "rendering long-form text content in any component wider than a narrow column",
+      "action": "Cap paragraph width to 500–700px (or roughly 60–80 characters per line using the CSS 'ch' unit) to maintain comfortable readability",
+      "source_url": "https://www.uidesign.tips/ui-tips/line-width",
+      "related": []
+    },
+    {
+      "id": "limit-paragraph-line-width",
+      "principle": "Limit Paragraph Line Width",
+      "summary": "Text blocks that span the full container width force users to scan excessively long lines, hurting readability; capping width between 500–700 px (or ~60–80 ch) keeps reading comfortable.",
+      "applies_to": [
+        "intro",
+        "callout",
+        "card"
+      ],
+      "when": "body text or long-form content is placed in a wide container",
+      "action": "Constrain paragraph max-width to 500–700 px or use the CSS 'ch' unit (e.g. max-width: 70ch) to limit characters per line regardless of font size.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/text",
+      "related": []
+    },
+    {
+      "id": "line-width-readability",
+      "principle": "Optimal Line Width",
+      "summary": "Text lines wider than 700px cause readability fatigue; constraining line length to 500-700px or 60-80 characters per line improves reading comfort.",
+      "applies_to": [
+        "intro",
+        "callout"
+      ],
+      "when": "displaying blocks of body text on wide screens",
+      "action": "Cap paragraph widths at 700px or use the CSS `ch` unit (60-80ch) to prevent excessively long line lengths.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "link-as-button",
+      "principle": "Upgrade Key Links to Buttons",
+      "summary": "Inline text links outside of articles or headers are easy to miss; styling them as buttons gives them the affordance and visual weight they need for conversion-critical paths.",
+      "applies_to": [
+        "button",
+        "cta"
+      ],
+      "when": "a navigation or conversion link appears outside of nav bars, footers, or article body text",
+      "action": "Replace plain text links for important actions with clearly styled button components; always use action-oriented copy.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "single-primary-cta-hero"
+      ]
+    },
+    {
+      "id": "link-as-button-for-key-actions",
+      "principle": "Link-as-Button for Key Actions",
+      "summary": "Standalone calls to action that live outside headers, footers, or body text are more effective when styled as buttons rather than plain hyperlinks.",
+      "applies_to": [
+        "cta",
+        "button"
+      ],
+      "when": "a navigational or conversion link sits in an isolated position away from surrounding text content",
+      "action": "Style the link as a full button with background, padding, and clear label; use plain hyperlink style only within flowing prose or nav/footer contexts.",
+      "source_url": "https://www.uidesign.tips/ui-tips/engaging-links",
+      "related": [
+        "single-primary-cta-hero"
+      ]
+    },
+    {
+      "id": "mental-model",
+      "principle": "Mental Model",
+      "summary": "Users approach new interfaces by mapping them onto familiar systems, so designs that match existing mental models reduce the learning curve.",
+      "applies_to": [
+        "nav",
+        "card",
+        "form",
+        "steps"
+      ],
+      "when": "designing navigation structures, flows, or component layouts for a domain users already know from other products",
+      "action": "Follow established conventions for your domain (e.g. product cards, cart, checkout for e-commerce) and run user research to identify gaps between your design's model and users' expectations",
+      "source_url": "https://lawsofux.com/mental-model",
+      "related": [
+        "jakobs-law"
+      ]
+    },
+    {
+      "id": "menu-icon-labels",
+      "principle": "Menu Icon Labels",
+      "summary": "Pairing icons with menu action text helps users recognize options at a glance without reading each label fully.",
+      "applies_to": [
+        "nav"
+      ],
+      "when": "designing dropdown or contextual menus with multiple actions",
+      "action": "Add a distinct icon next to each menu item to support visual scanning and reduce reliance on text alone.",
+      "source_url": "https://www.uidesign.tips/ui-tips/better-menus",
+      "related": []
+    },
+    {
+      "id": "millers-law",
+      "principle": "Miller's Law",
+      "summary": "Working memory can hold roughly 7 items at once, so grouping related information into meaningful chunks reduces cognitive overload and aids comprehension.",
+      "applies_to": [
+        "nav",
+        "form",
+        "pricing-table",
+        "steps"
+      ],
+      "when": "presenting lists, options, or sequential steps to users",
+      "action": "Organize content into chunks of 5-9 items; use visual grouping (headers, whitespace, dividers) to break larger sets into digestible sub-groups; do not arbitrarily cap lists at 7 without user testing.",
+      "source_url": "https://lawsofux.com/millers-law",
+      "related": [
+        "chunking",
+        "hicks-law",
+        "cognitive-load"
+      ]
+    },
+    {
+      "id": "mobile-responsive-tooltips",
+      "principle": "Mobile-Responsive Tooltips",
+      "summary": "Hover-triggered tooltips are invisible on touch devices, so a tappable help icon must be added as an alternative trigger on mobile interfaces.",
+      "applies_to": [
+        "helper-text",
+        "button",
+        "input"
+      ],
+      "when": "a tooltip is attached to an element that mobile users will interact with",
+      "action": "Next to any hover-only tooltip, place a small tappable icon (e.g. a question mark); on tap, reveal the tooltip text inline or as a popup so touch users can access the same contextual help.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/tooltip",
+      "related": []
+    },
+    {
+      "id": "mobile-tooltip-tap-trigger",
+      "principle": "Make Tooltips Touch-Accessible",
+      "summary": "Hover-triggered tooltips are invisible on touch devices, so a dedicated tap target must be provided to surface the same information on mobile.",
+      "applies_to": [
+        "button",
+        "input",
+        "helper-text"
+      ],
+      "when": "a UI element has a tooltip that is triggered on hover in the desktop layout",
+      "action": "Add a tappable help icon (e.g. info circle) adjacent to the element that reveals the tooltip text on tap for touch devices",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/mobile",
+      "related": [
+        "icon-label-support"
+      ]
+    },
+    {
+      "id": "modal-autofocus",
+      "principle": "Modal Autofocus",
+      "summary": "Automatically focusing the primary input when a modal opens eliminates the extra click users would otherwise need to start interacting.",
+      "applies_to": [
+        "modal",
+        "input",
+        "form"
+      ],
+      "when": "a modal contains a single input field or a clearly primary field (e.g. search, quick-add)",
+      "action": "Set autofocus on the main input when the modal opens; reserve this only for single-field or search modals, not confirmation dialogs or multi-field forms without clear hierarchy.",
+      "source_url": "https://uxgoodpatterns.com/example/autofocus-modal",
+      "related": [
+        "modal-closing-interactions"
+      ]
+    },
+    {
+      "id": "modal-autofocus-input",
+      "principle": "Autofocus Modal Input",
+      "summary": "When a modal contains a single primary input, auto-focusing it saves the user a tap and speeds up task completion.",
+      "applies_to": [
+        "modal",
+        "input"
+      ],
+      "when": "a modal opens with a single input field as its primary purpose",
+      "action": "Set autofocus on the input when the modal opens so the user can start typing immediately without clicking",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "modal-multiple-close-methods"
+      ]
+    },
+    {
+      "id": "modal-multiple-close-methods",
+      "principle": "Modal Multiple Close Methods",
+      "summary": "Standard modals should support at least three dismissal paths — X button, backdrop click, and Escape key — to respect different user preferences and interaction styles.",
+      "applies_to": [
+        "modal"
+      ],
+      "when": "implementing any standard dialog, lightbox, settings panel, or non-critical modal",
+      "action": "Enable X button, outside-click, and Escape key dismissal by default; disable outside-click only for destructive confirmations, loading states, or multi-step wizards, but always keep explicit Cancel/Confirm buttons; return focus to the triggering element on close",
+      "source_url": "https://uxgoodpatterns.com/example/modal-closing",
+      "related": [
+        "autofocus-modal-input"
+      ]
+    },
+    {
+      "id": "multi-attribute-differentiation",
+      "principle": "Multi-Attribute Visual Differentiation",
+      "summary": "Relying on color alone to differentiate elements creates accessibility barriers for color-blind users; combining color with shape, icon, and size ensures all users can distinguish elements.",
+      "applies_to": [
+        "button",
+        "tag-chip",
+        "alert"
+      ],
+      "when": "designing elements that must be visually distinct (e.g., primary vs secondary button, error vs success)",
+      "action": "Always combine at least two attributes (color + icon, or color + shape) when distinguishing functionally different elements.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "de-emphasize-dangerous-actions"
+      ]
+    },
+    {
+      "id": "multi-attribute-distinction",
+      "principle": "Multi-Attribute Visual Distinction",
+      "summary": "Using only color to distinguish interactive element types fails for colorblind users; always combine color with another attribute.",
+      "applies_to": [
+        "button",
+        "tag-chip",
+        "cta"
+      ],
+      "when": "differentiating interactive elements that could be confused with one another",
+      "action": "Combine at least two visual attributes (color + icon, color + shape, color + label) to distinguish element types for accessibility",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "nested-border-radius-ratio",
+      "principle": "Nested Border-Radius Ratio",
+      "summary": "When a rounded element sits inside another rounded container, the outer radius should be roughly twice the inner radius to keep the geometry visually coherent.",
+      "applies_to": [
+        "card",
+        "modal"
+      ],
+      "when": "placing an image, avatar, or inner element with its own border-radius inside a card or container that also has rounded corners",
+      "action": "Set outer border-radius to approximately 2x the inner element's border-radius to avoid mismatched curvatures",
+      "source_url": "https://www.uidesign.tips/ui-tips/border-radius-consistency",
+      "related": []
+    },
+    {
+      "id": "occams-razor",
+      "principle": "Occam's Razor",
+      "summary": "Prefer the simplest design that achieves the goal; strip every element that does not contribute to function.",
+      "applies_to": [
+        "form",
+        "modal",
+        "nav",
+        "card"
+      ],
+      "when": "reviewing a design for unnecessary complexity or redundant elements",
+      "action": "Remove UI elements one by one; keep removing until further removal would break the design's core function.",
+      "source_url": "https://lawsofux.com/occams-razor",
+      "related": [
+        "aesthetic-usability-effect",
+        "pareto-principle"
+      ]
+    },
+    {
+      "id": "otp-auto-submit",
+      "principle": "OTP Auto-Submit",
+      "summary": "Auto-submitting a verification code when the last digit is entered removes a redundant confirmation step.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "collecting a fixed-length OTP or verification code",
+      "action": "Trigger form submission automatically once all digits are filled; do not require the user to press a verify button",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "otp-paste-support"
+      ]
+    },
+    {
+      "id": "otp-paste-support",
+      "principle": "OTP Paste Support",
+      "summary": "Allowing users to paste a full verification code into OTP fields eliminates error-prone digit-by-digit typing and dramatically improves mobile usability.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "collecting verification codes, 2FA tokens, or any multi-digit OTP",
+      "action": "Enable clipboard paste on OTP input fields so the entire code fills automatically; auto-advance focus between digit fields when typing manually.",
+      "source_url": "https://uxgoodpatterns.com/example/verification-code-input",
+      "related": [
+        "auto-submit-verification-code"
+      ]
+    },
+    {
+      "id": "paradox-of-the-active-user",
+      "principle": "Paradox of the Active User",
+      "summary": "Users skip documentation and start using products immediately, so guidance must be embedded contextually in the interface rather than front-loaded as instructions.",
+      "applies_to": [
+        "intro",
+        "callout",
+        "helper-text"
+      ],
+      "when": "designing onboarding or feature introduction for new users",
+      "action": "Embed contextual guidance (tooltips, inline hints, progressive disclosure) within the flow of actual tasks rather than requiring users to read manuals or tutorials before starting",
+      "source_url": "https://lawsofux.com/paradox-of-the-active-user",
+      "related": [
+        "aesthetic-usability-effect",
+        "occams-razor"
+      ]
+    },
+    {
+      "id": "pareto-principle",
+      "principle": "Pareto Principle",
+      "summary": "Roughly 80% of outcomes stem from 20% of causes, so design effort should concentrate on the small set of features and flows that deliver the most value to most users.",
+      "applies_to": [
+        "nav",
+        "cta",
+        "hero",
+        "steps"
+      ],
+      "when": "prioritising which features or UI areas to improve",
+      "action": "Identify the 20% of actions or features your users rely on most and optimise those paths first before tackling long-tail edge cases.",
+      "source_url": "https://lawsofux.com/pareto-principle",
+      "related": [
+        "occams-razor",
+        "aesthetic-usability-effect"
+      ]
+    },
+    {
+      "id": "parkinsons-law",
+      "principle": "Parkinson's Law",
+      "summary": "Tasks expand to fill the time available for them, so designing forms and flows to match users' expected completion time directly improves experience.",
+      "applies_to": [
+        "form",
+        "steps",
+        "input"
+      ],
+      "when": "designing multi-step flows, checkout processes, or any form where completion speed matters",
+      "action": "Reduce actual task completion time to below the user's mental estimate by enabling autofill, smart defaults, and progressive disclosure; eliminate unnecessary steps and fields to prevent task inflation",
+      "source_url": "https://lawsofux.com/parkinsons-law",
+      "related": [
+        "doherty-threshold",
+        "paradox-of-the-active-user"
+      ]
+    },
+    {
+      "id": "peak-end-rule",
+      "principle": "Peak-End Rule",
+      "summary": "Users judge the overall quality of an experience by its emotional peak and its final moment, not by the average of all moments.",
+      "applies_to": [
+        "modal",
+        "steps",
+        "alert",
+        "progress"
+      ],
+      "when": "designing the emotional arc of a user journey or flow",
+      "action": "Invest heavily in the most impactful moments (e.g., success confirmation, completion screens) and the final step of any flow; add delight, personality, or relief at those points because they disproportionately shape lasting memory.",
+      "source_url": "https://lawsofux.com/peak-end-rule",
+      "related": [
+        "serial-position-effect"
+      ]
+    },
+    {
+      "id": "perfect-header-hierarchy",
+      "principle": "Header Typography Hierarchy",
+      "summary": "A well-structured header uses stronger weight for the title, a scaled type system, lower contrast for subtitles, and proper line height to guide reading order.",
+      "applies_to": [
+        "hero",
+        "intro"
+      ],
+      "when": "designing a page or section header",
+      "action": "Apply bolder weight to titles, use a 1.25× type scale between levels, reduce subtitle contrast, and set appropriate line height for descriptive text",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "constrain-line-width"
+      ]
+    },
+    {
+      "id": "postels-law",
+      "principle": "Postel's Law",
+      "summary": "Interfaces should accept a wide range of user inputs flexibly while producing consistent, well-formed output.",
+      "applies_to": [
+        "form",
+        "input",
+        "select"
+      ],
+      "when": "designing how an interface accepts and processes user input",
+      "action": "Accept variable, imperfect input from users gracefully (auto-correct, normalize, tolerate edge cases) and provide clear feedback when boundaries are exceeded — never force the user to conform to brittle input rules.",
+      "source_url": "https://lawsofux.com/postels-law",
+      "related": [
+        "hicks-law",
+        "law-of-pragnanz"
+      ]
+    },
+    {
+      "id": "prioritize-ux-over-conversions",
+      "principle": "Prioritize UX Over Short-Term Conversions",
+      "summary": "Placing commercially motivated elements in positions that generate accidental clicks trades a few extra conversions for significant user frustration and long-term trust erosion.",
+      "applies_to": [
+        "nav",
+        "cta"
+      ],
+      "when": "considering placement of revenue-generating features in habitual navigation spots",
+      "action": "Never replace high-frequency utility navigation items with promotional elements; accidental clicks from habit create negative experiences.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "progressive-loading-messages",
+      "principle": "Progressive Loading Messages",
+      "summary": "Displaying contextual status messages during long operations tells users what is happening and reduces perceived wait time.",
+      "applies_to": [
+        "progress",
+        "alert"
+      ],
+      "when": "an operation takes more than 2–3 seconds to complete",
+      "action": "Replace a static spinner with sequential contextual messages that describe what the system is currently doing",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "skeleton-loading"
+      ]
+    },
+    {
+      "id": "prompt-scroll-peek",
+      "principle": "Prompt to Scroll with Peek",
+      "summary": "Showing a sliver of the next section below the fold signals that more content exists and encourages users to scroll rather than bounce.",
+      "applies_to": [
+        "hero",
+        "intro"
+      ],
+      "when": "hero content alone doesn't fully convey product value",
+      "action": "Crop the hero section so that the top edge of the next section is partially visible, prompting curiosity-driven scrolling.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "responsive-tooltips",
+      "principle": "Make Tooltips Responsive",
+      "summary": "Hover-triggered tooltips fail on mobile; a tappable help icon is needed to surface the same information on touch devices.",
+      "applies_to": [
+        "helper-text",
+        "button",
+        "input"
+      ],
+      "when": "a tooltip provides essential context for an element on both desktop and mobile",
+      "action": "Add a dedicated tappable help icon (e.g., question mark) next to the element so mobile users can access tooltip content without relying on hover.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/accessibility",
+      "related": [
+        "support-icons-with-labels"
+      ]
+    },
+    {
+      "id": "responsive-tooltips-mobile",
+      "principle": "Mobile-Friendly Tooltips",
+      "summary": "Hover-triggered tooltips are invisible on touch devices; replacing them with tap-activated help icons ensures mobile users can access supplementary information.",
+      "applies_to": [
+        "button",
+        "helper-text"
+      ],
+      "when": "UI uses hover tooltips for contextual help on elements that also appear on mobile",
+      "action": "Add a tappable help icon (e.g., ?) next to the trigger element that reveals tooltip text on tap, replacing or supplementing hover-only behavior.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "right-input-element",
+      "principle": "Choose the Right Input Control",
+      "summary": "Matching the UI control type to the nature of the value (e.g., stepper for small integers vs. free-text field) makes data entry faster and reduces errors.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "collecting numeric or bounded values from users",
+      "action": "Replace generic text inputs with purpose-built controls (number stepper, date picker, select) when the expected value range is small or well-defined.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "input-self-explanatory"
+      ]
+    },
+    {
+      "id": "right-input-type-for-content",
+      "principle": "Match Input Type to Data Type",
+      "summary": "Using a generic text field for specialized data (phone numbers, dates, colors) creates unnecessary friction; native or purpose-built input types reduce effort.",
+      "applies_to": [
+        "input",
+        "form",
+        "select"
+      ],
+      "when": "a field collects a known structured data type",
+      "action": "Use the semantically correct input type or a dedicated control for each data type (e.g. number picker for integer quantities, date picker for dates, tel for phone)",
+      "source_url": "https://www.uidesign.tips/blog/top-ui-ux-design-tips-for-better-forms",
+      "related": [
+        "form-placeholder-guidance"
+      ]
+    },
+    {
+      "id": "rounded-card-edge-padding",
+      "principle": "Increase Padding on Non-Rounded Card Edges",
+      "summary": "When a card has rounded corners but contains sharp-edged elements near the boundary, use larger padding on those edges to avoid visual tension.",
+      "applies_to": [
+        "card",
+        "offer-card"
+      ],
+      "when": "a card has a significant border-radius but inner content (text, icons) sits close to a straight edge",
+      "action": "Apply double the default padding on card edges where the content is not itself rounded",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/card",
+      "related": [
+        "card-border-radius-consistency"
+      ]
+    },
+    {
+      "id": "rounded-card-padding",
+      "principle": "Rounded Card Padding Compensation",
+      "summary": "Flat-edged content (text, icons) inside rounded cards needs extra inner padding on the non-rounded edges to look optically balanced.",
+      "applies_to": [
+        "card",
+        "offer-card"
+      ],
+      "when": "a rounded card contains flat-edged elements like icons or left-aligned text near the card border",
+      "action": "Apply approximately double padding on the side where non-rounded elements (text, icons) meet the card edge to achieve visual balance.",
+      "source_url": "https://www.uidesign.tips/ui-tips/round-card-padding",
+      "related": []
+    },
+    {
+      "id": "scroll-prompt",
+      "principle": "Prompt User to Scroll",
+      "summary": "Revealing a glimpse of below-the-fold content signals there is more to see and encourages scrolling.",
+      "applies_to": [
+        "hero",
+        "intro"
+      ],
+      "when": "the hero section alone does not convey the full product value",
+      "action": "Show the top edge of the next section or a scroll indicator so users know more content exists below.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/visual-effect",
+      "related": []
+    },
+    {
+      "id": "scroll-to-top-button",
+      "principle": "Scroll-to-Top Shortcut",
+      "summary": "Long pages should provide a floating scroll-to-top button that appears only after the user scrolls past a threshold, offering an instant way back without requiring manual reverse scrolling.",
+      "applies_to": [
+        "nav",
+        "button"
+      ],
+      "when": "page content exceeds 2-3 viewport heights",
+      "action": "Show a fixed bottom-right arrow button after 300-500px of scroll; use smooth scroll behavior; hide on short pages or when sticky nav already covers this need.",
+      "source_url": "https://uxgoodpatterns.com/example/scroll-to-top",
+      "related": []
+    },
+    {
+      "id": "searchable-combobox-for-long-lists",
+      "principle": "Searchable Combobox for Long Lists",
+      "summary": "When a dropdown has more than roughly 10–15 options, replacing it with a type-to-filter combobox dramatically reduces selection time and cognitive load.",
+      "applies_to": [
+        "select",
+        "input",
+        "form"
+      ],
+      "when": "a select element contains 15 or more options, or the list is data-driven and can grow",
+      "action": "Replace the native select with a searchable combobox; show recently used or popular items first for very large lists, and display a clear 'No results' state when the query matches nothing.",
+      "source_url": "https://uxgoodpatterns.com/example/dropdown-usability",
+      "related": [
+        "display-options-toggle",
+        "hicks-law"
+      ]
+    },
+    {
+      "id": "searchable-select",
+      "principle": "Searchable Select for Long Lists",
+      "summary": "A native dropdown with many options is hard to scan; a searchable select component drastically reduces the effort needed to find an option.",
+      "applies_to": [
+        "select",
+        "form"
+      ],
+      "when": "a dropdown contains more than 10–15 options",
+      "action": "Replace long native dropdowns with a searchable select component that filters options as the user types",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": []
+    },
+    {
+      "id": "selectable-cards-for-options",
+      "principle": "Selectable Cards or Radio Buttons for Display Options",
+      "summary": "Selectable card groups or radio buttons make single-choice options clearer and more visually intuitive than ambiguous checkboxes.",
+      "applies_to": [
+        "checkbox-radio",
+        "card",
+        "form"
+      ],
+      "when": "users must choose one option from a small set of mutually exclusive display configurations",
+      "action": "Use selectable cards or radio button groups instead of checkboxes for exclusive single-choice options like subscription plans",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "toggle-immediate-settings"
+      ]
+    },
+    {
+      "id": "selective-attention",
+      "principle": "Selective Attention",
+      "summary": "Users automatically filter out stimuli unrelated to their current goal, so designers must actively guide attention toward relevant actions and information.",
+      "applies_to": [
+        "hero",
+        "callout",
+        "alert",
+        "card"
+      ],
+      "when": "placing important content or actions on a page that also contains secondary information",
+      "action": "Guide focus with strong visual hierarchy; avoid ad-like styling for real content, and ensure simultaneous competing changes don't cancel each other's noticeability",
+      "source_url": "https://lawsofux.com/selective-attention",
+      "related": [
+        "chunking",
+        "von-restorff-effect"
+      ]
+    },
+    {
+      "id": "self-demonstrating-labels",
+      "principle": "Self-Demonstrating Labels",
+      "summary": "When possible, render option labels in the style they represent so users can preview the effect of their choice before selecting it.",
+      "applies_to": [
+        "select",
+        "input",
+        "form"
+      ],
+      "when": "a control lets users choose a visual style, format, or transformation (e.g. text capitalization, font, color)",
+      "action": "Style each option label to visually reflect what selecting it would produce, so the label doubles as a live preview.",
+      "source_url": "https://www.uidesign.tips/ui-tips/use-labels-cleverly",
+      "related": []
+    },
+    {
+      "id": "self-explanatory-inputs",
+      "principle": "Self-Explanatory Input Fields",
+      "summary": "Input placeholders that guide rather than repeat labels, combined with the right input type, reduce user confusion and data errors.",
+      "applies_to": [
+        "input",
+        "form"
+      ],
+      "when": "designing form inputs, especially for structured data like phone numbers or country codes",
+      "action": "Write placeholder text that gives an example or contextual hint; use input type and predefined values (e.g., country code prefix) to constrain format",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "input-auto-format"
+      ]
+    },
+    {
+      "id": "serial-position-effect",
+      "principle": "Serial Position Effect",
+      "summary": "Users most reliably recall the first and last items in any sequence, so item placement in lists and navigation directly affects what gets remembered.",
+      "applies_to": [
+        "nav",
+        "deals-list",
+        "steps",
+        "podium"
+      ],
+      "when": "ordering items in a list, menu, or sequential flow",
+      "action": "place the most important actions or items at the beginning or end of sequences; put low-priority items in the middle where recall is weakest",
+      "source_url": "https://lawsofux.com/serial-position-effect",
+      "related": [
+        "peak-end-rule",
+        "chunking"
+      ]
+    },
+    {
+      "id": "shortcut-proximity",
+      "principle": "Place Keyboard Shortcuts Next to Their Action",
+      "summary": "Displaying keyboard shortcut hints directly adjacent to the action button removes the need to memorise them, leveraging Fitts's Law to minimise the cognitive distance between hint and action.",
+      "applies_to": [
+        "button",
+        "cta",
+        "nav"
+      ],
+      "when": "an interface has power-user keyboard shortcuts for important actions",
+      "action": "Show the shortcut key label physically next to its corresponding button so users discover and learn shortcuts in context",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/on-boarding",
+      "related": [
+        "fittss-law"
+      ]
+    },
+    {
+      "id": "shortcuts-next-to-actions",
+      "principle": "Display Shortcuts Next to Actions",
+      "summary": "Placing keyboard shortcut hints adjacent to their associated button removes the need to memorize them.",
+      "applies_to": [
+        "button",
+        "nav"
+      ],
+      "when": "designing interfaces that support keyboard shortcuts for power users",
+      "action": "Show keyboard shortcut hints inline next to the action button they trigger",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": []
+    },
+    {
+      "id": "single-primary-cta",
+      "principle": "One Primary CTA per Screen",
+      "summary": "Multiple competing primary buttons fragment attention and lower conversion; a single dominant action focus guides users more effectively.",
+      "applies_to": [
+        "cta",
+        "hero",
+        "button"
+      ],
+      "when": "designing a hero section, landing page fold, or any high-stakes conversion surface",
+      "action": "Limit the screen to one visually dominant CTA; demote secondary actions to ghost or text-link variants",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/cta",
+      "related": [
+        "gutenberg-z-pattern-cta"
+      ]
+    },
+    {
+      "id": "single-primary-cta-hero",
+      "principle": "Single Primary CTA in Hero",
+      "summary": "Using multiple competing CTAs in the hero section confuses visitors; a single consistently styled primary button focuses conversion intent.",
+      "applies_to": [
+        "hero",
+        "cta",
+        "button"
+      ],
+      "when": "designing the hero or above-the-fold section of a landing or product page",
+      "action": "Restrict the hero to one primary CTA button; ensure its style (color, size, copy) is consistent and not duplicated elsewhere in the hero.",
+      "source_url": "https://www.uidesign.tips/ui-tips/hero-section-consistency",
+      "related": [
+        "above-fold-cta",
+        "gutenberg-cta-placement"
+      ]
+    },
+    {
+      "id": "skeleton-loading",
+      "principle": "Skeleton Loading",
+      "summary": "Showing placeholder shapes that mirror expected content layout makes loading feel faster and less disruptive than a generic spinner.",
+      "applies_to": [
+        "card",
+        "table",
+        "deals-list"
+      ],
+      "when": "content takes more than ~300ms to load and has a predictable structure",
+      "action": "Replace spinners with animated skeleton shapes that match the dimensions and layout of the actual content; fade them out smoothly once data arrives.",
+      "source_url": "https://uxgoodpatterns.com/example/skeleton-loading",
+      "related": [
+        "progressive-loading-messages"
+      ]
+    },
+    {
+      "id": "social-login-placement",
+      "principle": "Social Login First",
+      "summary": "Placing social login options above email/password authentication lowers friction and boosts conversion by surfacing the fastest path first.",
+      "applies_to": [
+        "form",
+        "button"
+      ],
+      "when": "designing authentication or registration screens",
+      "action": "Put social login buttons at the top; keep email/password below as a fallback for privacy-conscious users.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": [
+        "single-primary-cta-hero"
+      ]
+    },
+    {
+      "id": "submit-button-loading-state",
+      "principle": "Submit Button Loading State",
+      "summary": "Showing a loading indicator on a submit button after click prevents double submissions and confirms the action was received.",
+      "applies_to": [
+        "button",
+        "form"
+      ],
+      "when": "a form submission triggers an async operation",
+      "action": "Disable the submit button and show a spinner or loading label immediately after the first click, until the operation completes",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "keep-submit-button-enabled"
+      ]
+    },
+    {
+      "id": "support-icons-with-labels",
+      "principle": "Support Icons With Labels",
+      "summary": "Icons alone are ambiguous across cultures and experience levels; a text label alongside each icon ensures universal comprehension.",
+      "applies_to": [
+        "nav",
+        "button",
+        "tag-chip"
+      ],
+      "when": "using icons as primary UI affordances, especially on mobile where hover is unavailable",
+      "action": "Always pair icons with a visible text label unless the icon meaning is universally unambiguous (e.g., X for close); this is non-negotiable on mobile.",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/accessibility",
+      "related": [
+        "responsive-tooltips"
+      ]
+    },
+    {
+      "id": "support-icons-with-text",
+      "principle": "Support Icons With Text Labels",
+      "summary": "Icons alone are ambiguous across cultures and experience levels, especially on mobile where hover tooltips are unavailable.",
+      "applies_to": [
+        "button",
+        "nav"
+      ],
+      "when": "using icons as the sole identifier for actions, especially in mobile interfaces",
+      "action": "Add a short text label beneath or beside each icon to eliminate ambiguity; do not rely on hover tooltips for mobile",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/ui",
+      "related": [
+        "icon-menu-labels"
+      ]
+    },
+    {
+      "id": "support-icons-with-text-labels",
+      "principle": "Label Every Icon",
+      "summary": "Icons alone are frequently misinterpreted across different cultures and experience levels; adding a short text label eliminates ambiguity, especially on mobile where hover is unavailable.",
+      "applies_to": [
+        "button",
+        "nav"
+      ],
+      "when": "using icons as standalone interactive elements, especially on mobile",
+      "action": "Add a short descriptive text label beneath or beside every icon that serves as an interactive control; on mobile this is mandatory.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "teslers-law",
+      "principle": "Tesler's Law",
+      "summary": "Every system has irreducible complexity that must be handled either by the product or the user — good design absorbs it so users don't have to.",
+      "applies_to": [
+        "form",
+        "steps",
+        "modal"
+      ],
+      "when": "simplifying complex processes or workflows",
+      "action": "Invest engineering and design effort to absorb inherent task complexity internally (smart defaults, contextual help, auto-fill) rather than exposing that complexity to users through extra steps or decisions.",
+      "source_url": "https://lawsofux.com/teslers-law",
+      "related": [
+        "hicks-law",
+        "law-of-pragnanz"
+      ]
+    },
+    {
+      "id": "toggle-for-immediate-effect",
+      "principle": "Toggle Switches for Immediate Settings",
+      "summary": "Toggle switches communicate instant on/off changes, while checkboxes imply deferred selection requiring explicit submission.",
+      "applies_to": [
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "a setting takes effect immediately and is independent of other settings",
+      "action": "Use a toggle switch for any independent on/off preference that applies instantly; reserve checkboxes for grouped selections that require a submit action or have parent-child relationships.",
+      "source_url": "https://uxgoodpatterns.com/example/toggle-immediate-effect",
+      "related": []
+    },
+    {
+      "id": "toggle-immediate-settings",
+      "principle": "Toggle for Immediate Settings",
+      "summary": "Toggles signal that a setting takes effect instantly, while checkboxes imply deferred action requiring an explicit save.",
+      "applies_to": [
+        "checkbox-radio",
+        "form"
+      ],
+      "when": "building settings panels where options activate immediately without a submit step",
+      "action": "Use toggle switches for independent, instantly-applied settings; reserve checkboxes for batch selections that require confirmation",
+      "source_url": "https://uxgoodpatterns.com",
+      "related": [
+        "checkbox-grouped-selection",
+        "checkbox-hierarchical-selection"
+      ]
+    },
+    {
+      "id": "uniform-width-for-uneven-elements",
+      "principle": "Uniform Width for Uneven Elements",
+      "summary": "When aligning a row of elements with different natural widths, giving all items the same fixed width — based on the widest element — makes the layout feel optically balanced even with equal spacing.",
+      "applies_to": [
+        "card",
+        "button",
+        "tag-chip"
+      ],
+      "when": "a horizontal group of items have varying label lengths or icon sizes that make equal-gap alignment look misaligned",
+      "action": "Measure the widest element, then apply that width to all siblings in the row so spacing appears consistent to the eye.",
+      "source_url": "https://www.uidesign.tips/ui-tips/align-unever-items",
+      "related": []
+    },
+    {
+      "id": "ux-over-accidental-clicks",
+      "principle": "UX Over Accidental Conversions",
+      "summary": "Optimizing placement to generate accidental clicks degrades the experience for many users and harms long-term retention more than any conversion gain is worth.",
+      "applies_to": [
+        "nav",
+        "cta"
+      ],
+      "when": "considering layout changes that trade user experience for short-term conversion metrics",
+      "action": "Reject any placement decision that generates accidental clicks; prioritize intuitive, expected positioning over conversion-baiting",
+      "source_url": "https://www.uidesign.tips/ui-tips/ux-vs-conversions",
+      "related": []
+    },
+    {
+      "id": "validate-deletion",
+      "principle": "Validate Deletion",
+      "summary": "Permanent delete actions must be confirmed before execution to protect users from accidental data loss caused by misclicks.",
+      "applies_to": [
+        "modal",
+        "button"
+      ],
+      "when": "user triggers an irreversible delete or destructive action",
+      "action": "Always intercept deletion with an inline or modal confirmation step; offer undo where engineering allows; never execute permanent deletes on a single unconfirmed click.",
+      "source_url": "https://www.uidesign.tips/ui-tips/how-to-validate-deletion",
+      "related": [
+        "de-emphasize-dangerous-actions",
+        "actionable-modal-button-copy"
+      ]
+    },
+    {
+      "id": "visual-distinction-multi-attribute",
+      "principle": "Use Multiple Attributes to Distinguish Elements",
+      "summary": "Differentiating UI elements with both color and icon (not color alone) improves accessibility for colorblind users while strengthening visual hierarchy.",
+      "applies_to": [
+        "button",
+        "alert",
+        "tag-chip"
+      ],
+      "when": "elements of different types or states appear together and must be told apart",
+      "action": "Combine at least two visual attributes (e.g. color + icon) to distinguish elements; never rely on color alone",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/button",
+      "related": []
+    },
+    {
+      "id": "visual-hierarchy-cta-prominence",
+      "principle": "CTA Visual Hierarchy",
+      "summary": "The primary action must be the most visually dominant element on screen, clearly distinct from secondary elements like tags or links.",
+      "applies_to": [
+        "cta",
+        "button",
+        "card"
+      ],
+      "when": "a screen contains multiple interactive elements of varying importance",
+      "action": "make the primary CTA visually dominant using weight, size, and color; ensure secondary elements (tags, labels) look distinctly different from primary buttons",
+      "source_url": "https://www.uidesign.tips/ui-tips/quick-ui-fixes-1",
+      "related": [
+        "above-fold-cta",
+        "right-input-element"
+      ]
+    },
+    {
+      "id": "visual-hierarchy-hacks",
+      "principle": "Visual Hierarchy Techniques",
+      "summary": "Combining opacity reduction, bold weight, consistent type-scale ratios, left alignment, and element grouping creates a clear visual hierarchy that guides user attention in the intended order.",
+      "applies_to": [
+        "hero",
+        "card",
+        "intro"
+      ],
+      "when": "designing any content-heavy layout that needs to communicate priority",
+      "action": "Reduce opacity of secondary text, apply bold to primary labels, scale type at 1.25× between levels, left-align for LTR layouts, and group semantically related elements spatially.",
+      "source_url": "https://www.uidesign.tips/ui-tips/visual-hierarchy",
+      "related": [
+        "header-typographic-hierarchy",
+        "whitespace-over-dividers"
+      ]
+    },
+    {
+      "id": "visual-label-preview",
+      "principle": "Visual Label Preview",
+      "summary": "Complement option labels with a live visual preview of the selected value so users can judge outcomes before committing.",
+      "applies_to": [
+        "select",
+        "checkbox-radio",
+        "input"
+      ],
+      "when": "a form control has options whose appearance or effect can be visually shown (e.g. text style, color)",
+      "action": "render labels as styled examples of their own value (e.g. show capitalization label in that capitalization style) to make choice outcomes self-evident",
+      "source_url": "https://www.uidesign.tips/ui-tips/tags/labels",
+      "related": []
+    },
+    {
+      "id": "von-restorff-effect",
+      "principle": "Von Restorff Effect",
+      "summary": "Among visually similar items, the one that stands out visually is most likely to be noticed and remembered, so important actions or information should be made distinctively different.",
+      "applies_to": [
+        "button",
+        "cta",
+        "pricing-table",
+        "offer-card"
+      ],
+      "when": "one item in a set of similar elements (plan, feature, action) needs to be prioritised",
+      "action": "Make the key element visually distinctive using color, size, shape, or motion; do not rely on color alone to ensure accessibility for users with color vision deficiencies; apply emphasis sparingly to avoid dilution.",
+      "source_url": "https://lawsofux.com/von-restorff-effect",
+      "related": [
+        "highlight-popular-pricing-plan",
+        "multi-attribute-differentiation"
+      ]
+    },
+    {
+      "id": "whitespace-over-dividers",
+      "principle": "Prefer Whitespace Over Dividers",
+      "summary": "Using whitespace to separate menu sections reduces visual noise compared to dividers, making the UI feel cleaner while still providing enough separation.",
+      "applies_to": [
+        "nav",
+        "divider"
+      ],
+      "when": "separating distinct groups within a navigation menu or list",
+      "action": "Use whitespace between groups as the primary separator; add dividers only between major sections if extra emphasis is needed; avoid dividers between every individual item.",
+      "source_url": "https://www.uidesign.tips/ui-tips",
+      "related": []
+    },
+    {
+      "id": "working-memory-limits",
+      "principle": "Working Memory",
+      "summary": "Human working memory can hold only 4-7 chunks of information for about 20-30 seconds, so interfaces must minimise what users need to memorise.",
+      "applies_to": [
+        "form",
+        "table",
+        "steps",
+        "modal"
+      ],
+      "when": "users must carry information from one screen or step to another",
+      "action": "Carry critical information forward across screens (e.g. comparison tables, order summaries), differentiate visited items visually, and provide breadcrumbs so users never have to rely on recall.",
+      "source_url": "https://lawsofux.com/working-memory",
+      "related": [
+        "chunking",
+        "cognitive-load",
+        "millers-law"
+      ]
+    },
+    {
+      "id": "zeigarnik-effect",
+      "principle": "Zeigarnik Effect",
+      "summary": "People retain uncompleted tasks more readily in memory than completed ones, so showing partial progress motivates users to return and finish.",
+      "applies_to": [
+        "progress",
+        "steps"
+      ],
+      "when": "user is partway through a multi-step process and may abandon before completing",
+      "action": "Display clear progress indicators and provide artificial progress toward a goal (e.g., profile completion bars) to increase motivation to finish; add signifiers hinting at content still to be discovered.",
+      "source_url": "https://lawsofux.com/zeigarnik-effect",
+      "related": [
+        "goal-gradient-effect",
+        "chunking"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 
 - [x] 2.1 `00_crawl.py`: seed 3 sites, 1-hop same-domain, per-site cap, `.crawl_cache/` SHA1-by-URL (reuse report-outreach pattern), `--no-cache` flag
 - [x] 2.2 Emit `harvest_log.json` (urls_in, fetched, cache_hits, dropped+reasons, skipped-for-bounds)
-- [ ] 2.3 Verify: 2nd run = ~0 fetches (cache hit) — RUN-BLOCKED (crawl4ai not installed; run after `pip install`)
+- [x] 2.3 Verify: 2nd run = ~0 fetches (cache hit) — DONE 2026-06-18: 142 pages cached, re-run fetched=0
 
 ## 3. Distill pipeline (content-hash gated)
 
@@ -30,4 +30,4 @@
 
 - [x] 6.1 `04_export.py`: copy built `ux-principles.json` + graph into `work/team-kit/skills/ppn-design-system/data/`
 - [x] 6.2 Add `.crawl_cache/`/`.distill_cache/`/`.tmp/`/`.venv/` to gitignore (all present); corpus+graph committed once built
-- [ ] 6.3 v1 acceptance check against proposal criteria — RUN-BLOCKED (needs pipeline run: crawl, distill, graph, export)
+- [x] 6.3 v1 acceptance check — DONE 2026-06-18: 7/7 criteria PASS (142 pages, 172 rules 0-incomplete, 30 tags, graph 172n/446e/10c, worked example fires on real corpus, team-kit self-contained, growth.design deferred)

@@ -52,8 +52,10 @@ def mode_queue():
 def _validate_rule(rule, vocab):
     errs = []
     for fld in RULE_FIELDS:
-        if fld not in rule or rule[fld] in (None, "", []):
-            errs.append(f"missing/empty '{fld}'")
+        if fld not in rule:
+            errs.append(f"missing '{fld}'")
+        elif fld != "related" and rule[fld] in (None, "", []):   # related may be empty
+            errs.append(f"empty '{fld}'")
     for tag in rule.get("applies_to", []):
         if tag not in vocab:
             errs.append(f"unknown applies_to tag '{tag}'")
@@ -75,7 +77,7 @@ def mode_ingest():
             flagged += 1
             report.append({"file": f.name, "errors": bad})
             continue
-        ch = rules[0].get("_content_hash") or data.get("content_hash")
+        ch = data.get("content_hash") or (rules[0].get("_content_hash") if rules else None)
         (DISTILL_CACHE / f.name).write_text(json.dumps(
             {"content_hash": ch, "rules": [{k: v for k, v in r.items() if not k.startswith("_")} for r in rules]},
             ensure_ascii=False), encoding="utf-8")

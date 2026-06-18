@@ -42,7 +42,7 @@ pip install -r requirements.txt && playwright install chromium   # crawl4ai need
 | 00 | `crawl_distill/00_crawl.py` | seed 3 sites, 1-hop same-domain, per-site cap, `.crawl_cache/` SHA1-by-URL dedup, `harvest_log.json` | $0 model |
 | 01 | `crawl_distill/01_distill.py` | content-hash gate; prepare per-page batches for Sonnet distill (subagent step) → rule objects; validate schema + vocab tags | Sonnet (changed pages only) |
 | 02 | `crawl_distill/02_corpus.py` | merge distilled rules → `ux-principles.json` | $0 |
-| 03 | `crawl_distill/03_graph.py` | graphify corpus → `graph/graph.json` + html | $0 model |
+| 03 | `crawl_distill/03_graph.py` | renders `graph/corpus.md` → then build via `/graphify` SKILL (no CLI build-from-doc) → outputs into `graph/` | LLM (graphify) |
 | 04 | `crawl_distill/04_export.py` | copy corpus + graph → `../team-kit/skills/ppn-design-system/data/` | $0 |
 
 Re-run = incremental: `.crawl_cache/` skips unchanged fetches; distill skips unchanged content-hashes.
@@ -71,3 +71,5 @@ Each rule:
 - growth.design = deferred, do NOT add to crawl seeds.
 - `.crawl_cache/`, `.tmp/`, `.venv/` = gitignored. Built `ux-principles.json` + `graph/` ARE committed.
 - distill is a SUBAGENT step (Sonnet via Agent tool), not an API-key-in-python call — keeps repo pattern.
+- graphify has NO non-LLM "build graph from arbitrary doc" CLI (`update` is AST-only for code). Build = `/graphify` skill on `graph/corpus.md`. If the skill subagent dies, the chunk can be built deterministically from `ux-principles.json` (nodes=rules, EXTRACTED edges from `related`, INFERRED edges from shared `applies_to` tag-chains) — that's how the v1 graph was built 2026-06-18.
+- v1 run (2026-06-18): 142 pages → 232 raw rules → 172 after id-dedup. Semantic near-duplicates survive (e.g. 3× "Highlight Recommended Pricing Plan" with different ids from different pages) — id-dedup only. Acceptable v1; a semantic-dedup pass is a future improvement.
