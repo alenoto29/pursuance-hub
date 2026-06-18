@@ -147,6 +147,29 @@ Stage-2  Match sul goal (Opus): tra i candidati, seleziona le regole il cui
 
 **Corpus assente** → salta lo step in silenzio e continua la gate visiva normale.
 
+### Navigare il grafo (NON rigenerarlo)
+
+Il grafo è statico e già costruito: `data/graph/graph.json` (172 nodi, 446 edge, 10 community; vista umana in `data/graph/graph.html`, mappa in `data/graph/GRAPH_REPORT.md`). **Non va mai rigenerato** in fase di consumo — si NAVIGA per capire contesto e cosa fare seguendo i collegamenti.
+
+Dopo lo Stage-2, l'agente DEVE esplorare i collegamenti dei principi matchati, non fermarsi alla lista piatta:
+
+1. **Per ogni principio matchato** → guarda i suoi vicini nel grafo (edge `conceptually_related_to` = EXTRACTED, `semantically_similar_to` = INFERRED). Vicini = principi da considerare anche se non emersi dal tag.
+2. **Bridge tra community** → un edge che collega due community diverse segnala un principio non ovvio (es. una regola di "CTA" collegata a una di "Gestalt"). Sono i "Surprising Connections" del report — vale la pena seguirli.
+3. **God nodes** (Hick's Law, Prägnanz, Aesthetic-Usability, Chunking) = hub: se un god node è vicino al tuo componente, quasi sempre rilevante.
+
+Come navigare (usa graphify se installato; altrimenti leggi `graph.json` a mano — è JSON con `nodes`/`links`):
+
+```bash
+# vicini di un principio (cosa è collegato e perché)
+graphify explain "Highlight the Recommended Pricing Plan" --graph data/graph/graph.json
+# percorso tra due concetti (come un principio si lega a un altro)
+graphify path "Hick's Law" "Von Restorff Effect" --graph data/graph/graph.json
+# domanda libera sul grafo (traversata BFS)
+graphify query "what UX rules apply to a pricing table that pushes one plan?" --graph data/graph/graph.json
+```
+
+Risultato: l'advisory finale non è solo i match diretti dello Stage-2, ma include i vicini significativi scoperti navigando (etichettati `(via grafo)`).
+
 ### Esempio (worked)
 
 Task: *"crea una pricing table per le offerte luce, vogliamo spingere al piano mid-tier"*
