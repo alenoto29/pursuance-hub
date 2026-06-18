@@ -22,7 +22,12 @@
       S/H (judge unica variabile, D10) + golden_scenario; make_prompts.py rende `discovery` (1.x);
       record_cost.py stage plan/discovery/harvest($0)/complete + overlap@25 + cost_ceiling_ok;
       PLAN.md riscritto col nuovo flow. Validato offline (build_dashboard + overlap A-vs-A=1.0).
-- [ ] 2.2 Run 6 report × {judge=Sonnet, judge=Haiku} = 12 run; `03 --mock` + `04 --mock` (isolare la discovery, niente quota Hunter/Ahrefs)
+- [x] 2.2 Run 6 report × {judge=Sonnet, judge=Haiku} = 12 run; `03 --mock` + `04 --mock` (isolare la discovery, niente quota Hunter/Ahrefs)
+      → DONE 2026-06-18: S+H 12/12 run completati. Eval mock pipeline: 01→mock_dr_gate→02→mock_resolve→05→06.
+        S (judge=sonnet): 3/6 QA PASS (ventilatore-vs-ac 21r, guerra-prezzi 25r, finale-champions 25r); 3 FAIL thin_pool (consumo 16r, condizionatori-spagna 18r, bnb-mare 18r). Overlap@25 range 0.0–0.44.
+        H (judge=haiku): 2/6 QA PASS (finale-champions 25r, guerra-prezzi 25r); 4 FAIL. Haiku produce discovery candidates con first_name/last_name/on_topic VUOTI → mock_resolve dropa. Overlap@25 range 0.2–0.44.
+        Findings: (1) overlap@25 ben sotto 0.8 target su tutti i run — discovery nuova trova giornalisti diversi dal golden A (vecchio flow in-context); (2) haiku non adatto come judge discovery; (3) thin_pool su report TOP con pochi articoli scraped. Dashboard: eval/dashboard.html (25 run).
+        Note tecnica: tools 03/04 non hanno --mock flag; eval usa eval/mock_dr_gate.py + eval/mock_resolve.py come stand-in.
 - [x] 2.3 Golden = output scenario A esistente; calcolare overlap@25 per ogni run (riusare `tests/eval/run_eval.py`)
       → overlap@25 per-persona (nome+dominio) automatizzato in record_cost.py:overlap_at_25, golden = runs/A/<slug>. Verificato A-vs-A = 1.0 (18/18, 25/25).
 - [x] 2.4 `eval/dashboard.html`: aggiungere colonne overlap@25, costo/stage, judge model; scatter cost×quality
