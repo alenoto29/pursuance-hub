@@ -1,0 +1,9 @@
+**[CRITICO]** Link interno rotto a pagina numero verde Energia Comune — Internal linking — sezione "Assistenza, reclami e il ruolo dell'EnergyTeller" — anchor "numero verde" punta a `https://www.papernest.it/luce-gas/fornitori-energia-elettrica/energia-comune/numero-verde/`, che restituisce HTTP 404 e non esiste in `link_pool.json` — creare la pagina nel pool o rimuovere/sostituire il link.
+**[CRITICO]** Target interni fuori dal link pool — Internal linking — link in-body — 5 URL non risultano in `link_pool.json`: `prezzo-variabile/`, `energia-comune/numero-verde/`, `free-luce-gas/`, `unicoge/`, `/reclami/` — aggiornare il pool o sostituire con target canonici presenti.
+**[MEDIO]** Anchor fuorviante verso Coop — Internal linking — sezione "Altri fornitori luce e gas:" — anchor "Accendi Luce e gas" punta alla pagina `coop-luce-e-gas/`, con mismatch semantico tra anchor e destinazione — correggere anchor o URL.
+**[MEDIO]** H1 con marker di test — AI/Spam heading — H1 — "Test_ Tutto su Energia Comune: informazioni utili e offerte" espone `Test_` in pagina pubblica e attiva pattern title-case/colon structure — rimuovere il marker e usare un H1 editoriale pulito.
+**[BASSO]** Emoji in heading del tool — AI/Spam heading — H3/H4 sotto "L'ecosistema digitale" — "🔍 Simula la tua bolletta luce e gas", "⚡ Le offerte consigliate per te", "📈 Confronto costo annuale" usano emoji in heading indicizzabili — spostare le emoji fuori dagli heading o usare label testuali.
+**[BASSO]** Refusi e spaziatura italiana — Italiano — più sezioni — spazi prima della punteggiatura ("business .", "Ecom S.p.A. ,", "utenti :"), "bolleta", "sopratutto", "pec" minuscolo, "Brand" in maiuscolo inglese — correggere refusi e normalizzare punteggiatura/registro.
+
+---
+2 critici | 2 medi | 2 bassi — Verdetto: Da revisionare
