@@ -1,8 +1,6 @@
 <style>
-  /* ===== offerte-business revamp — scope .tkb- (testo business) ===== */
+  /* ===== offerte-business revamp — scope .tkb- / .bpod- ===== */
   .tkb { font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; color: #212430; }
-
-  /* methodology + date */
   .tkb-meth h3 { font-family: inherit; font-size: 14px; font-weight: 700; color: #212430; margin: 10px 0 4px; }
   .tkb-meth p, .tkb-meth li { font-size: 13px; line-height: 1.5; }
 
@@ -39,51 +37,7 @@
   .tkb-news-item p { font-size: 14px; color: #63697f; margin-bottom: 12px; }
   .tkb-news-item a { color: #5a52ff; font-size: 16px; font-weight: 800; text-decoration: none; }
 
-  @media (max-width: 768px) {
-    .tkb-news-item { width: 100%; }
-    .tkb-news { flex-direction: column; margin-bottom: 10px; }
-  }
-</style>
-
-<div class="tkb">
-
-<h2>Offerte luce business e gas: la selezione di $italy_mese_anno$</h2>
-
-<p>Le <strong>offerte luce business</strong> richiedono un confronto accurato tra prezzo energia, quota fissa e servizi inclusi. Gli <strong>esperti energetici di Papernest</strong> hanno analizzato le principali tariffe luce e gas per <strong>aziende e Partita IVA</strong> con prezzi pubblici a <strong>$italy_mese_anno$</strong>, ordinandole per stima di spesa su un profilo tipo.</p>
-
-<div style="margin: 0 0 6px; max-width: 920px;">
-  <ppn-accordion title="Metodologia: come abbiamo costruito la classifica business" as="div">
-    <div class="tkb-meth">
-      <p style="margin: 0 0 10px;">La classifica considera solo offerte con <strong>prezzi pubblicati dai fornitori</strong> e applica un criterio di calcolo uniforme. Le offerte business disponibili solo su preventivo non entrano in classifica.</p>
-
-      <h3>Fonti dati e aggiornamento</h3>
-      <ul style="margin: 0 0 10px 18px;">
-        <li><strong>PUN</strong> e <strong>PSV</strong>: rilevazioni ufficiali <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/" rel="noopener">GME</a> e mercato gas, riferimento $italy_mese_anno$.</li>
-        <li><strong>Condizioni delle offerte</strong>: schede pubbliche dei fornitori business, aggiornate alla data in cima alla pagina.</li>
-        <li><strong>Cadenza</strong>: ricalcolata ogni mese con i valori più recenti.</li>
-      </ul>
-
-      <h3>Profilo di consumo</h3>
-      <p style="margin: 0 0 10px;">Stime calcolate su un <strong>profilo microimpresa tipo</strong>: 6.000 kWh/anno luce (monorario) e 2.000 Smc/anno gas. Se i consumi della tua azienda sono diversi, la stima va ricalcolata in proporzione.</p>
-
-      <h3>Formula di calcolo della stima mensile</h3>
-      <ul style="margin: 0 0 10px 18px;">
-        <li><strong>Indicizzata luce</strong>: ((PUN + spread) × 500&nbsp;kWh) + quota fissa mensile.</li>
-        <li><strong>Indicizzata gas</strong>: ((PSV + spread) × 167&nbsp;Smc) + quota fissa mensile.</li>
-        <li>Le stime includono solo componente energia e quota fissa. <strong>Non includono</strong> oneri di sistema, trasporto, accise e IVA: voci regolate ARERA, uguali per tutti i fornitori.</li>
-      </ul>
-
-      <h3>Relazione coi fornitori</h3>
-      <p style="margin: 0 0 10px;">Papernest è un <strong>intermediario indipendente</strong>. L'eventuale accordo commerciale con un fornitore <strong>non influenza i prezzi che paghi</strong> (sono quelli pubblicati dal fornitore) ma può rendere possibile l'attivazione telefonica al numero 02 94 75 68 03.</p>
-
-      <h3>Limiti delle stime</h3>
-      <p style="margin: 0;">Le stime sono indicative e <strong>non costituiscono un preventivo</strong>. Il costo reale in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> dipende da consumi effettivi, fasce orarie, zona, oneri e imposte regolati da ARERA. Prima di attivare un'offerta consulta sempre la Scheda Sintetica del fornitore.</p>
-    </div>
-  </ppn-accordion>
-</div>
-
-<!-- ===== PODIO LUCE — toggle Fisso/Indicizzato (CSS radio-gate, WP-safe, no JS) ===== -->
-<style>
+  /* podio toggle */
   .bpod { font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 960px; margin: 0 auto 8px; }
   .bpod-radio { position: absolute; opacity: 0; pointer-events: none; }
   .bpod-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
@@ -106,16 +60,56 @@
   .bpod-est { font-size: 13px; color: #212430; margin: 6px 0 2px; }
   .bpod-est strong { color: #5a52ff; }
   .bpod-quota { font-size: 12px; color: #63697f; margin-bottom: 10px; }
-  .bpod-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 14px; border-radius: 99px; font-weight: 800; font-size: 14px; text-decoration: none; }
-  .bpod-cta--site { background: #ffffff; color: #5a52ff !important; border: 1px solid #5a52ff; }
+  .bpod-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 14px; border-radius: 99px; font-weight: 800; font-size: 14px; text-decoration: none; background: #ffffff; color: #5a52ff !important; border: 1px solid #5a52ff; }
   .bpod-fine { font-size: 11px; color: #63697f; text-align: center; margin: 10px 0 0; }
+
+  /* sticky mobile call bar (Fitts / persistent primary action) */
+  .tkb-sticky { display: none; }
   @media (max-width: 768px) {
     .bpod-row { flex-wrap: wrap; }
     .bpod-card { flex: 0 0 100%; }
     .bpod-tablabel { padding: 0 16px; font-size: 14px; }
+    .tkb-news-item { width: 100%; }
+    .tkb-news { flex-direction: column; margin-bottom: 10px; }
+    .tkb-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; gap: 8px; padding: 10px 12px; background: #ffffff; border-top: 1px solid #DDE2F7; box-shadow: 0 -2px 12px 1px rgba(127,131,152,0.20); }
+    .tkb-sticky a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; border-radius: 99px; font-weight: 800; font-size: 15px; text-decoration: none; }
+    .tkb-sticky .tkb-sticky-call { background: #00c5af; color: #ffffff !important; }
   }
 </style>
 
+<div class="tkb">
+
+<h2>Offerte luce business e gas: la selezione di $italy_mese_anno$</h2>
+
+<p>Le <strong>offerte luce business</strong> richiedono un confronto accurato tra prezzo energia, quota fissa e servizi inclusi. Gli <strong>esperti energetici di Papernest</strong> hanno analizzato le tariffe luce e gas per <strong>aziende e Partita IVA</strong> dei principali fornitori, sui dati del <strong>Portale Offerte ARERA</strong> aggiornati a $italy_mese_anno$, ordinandole per stima di spesa su un profilo tipo.</p>
+
+<div style="margin: 0 0 6px; max-width: 920px;">
+  <ppn-accordion title="Metodologia: come abbiamo costruito la classifica business" as="div">
+    <div class="tkb-meth">
+      <p style="margin: 0 0 10px;">La classifica considera solo i <strong>principali fornitori nazionali</strong> e i prezzi pubblicati sul <strong>Portale Offerte ARERA</strong>, con un criterio di calcolo uniforme.</p>
+      <h3>Fonti dati e aggiornamento</h3>
+      <ul style="margin: 0 0 10px 18px;">
+        <li><strong>Offerte e prezzi</strong>: Portale Offerte ARERA, snapshot del 17 giugno 2026.</li>
+        <li><strong>PUN</strong> 0,10717 &euro;/kWh e <strong>PSV</strong> 0,5018 &euro;/Smc: rilevazioni di mercato di riferimento.</li>
+        <li><strong>Cadenza</strong>: ricalcolata a ogni nuovo aggiornamento ARERA.</li>
+      </ul>
+      <h3>Profilo di consumo</h3>
+      <p style="margin: 0 0 10px;">Stime su un <strong>profilo microimpresa tipo</strong>: 4.000 kWh/anno luce (6 kW) e 2.000 Smc/anno gas. Con consumi diversi la stima va ricalcolata in proporzione.</p>
+      <h3>Formula di calcolo della stima mensile</h3>
+      <ul style="margin: 0 0 10px 18px;">
+        <li><strong>Indicizzata</strong>: ((PUN o PSV + spread) &times; consumo) + quota fissa, divisa per 12.</li>
+        <li><strong>Fissa</strong>: (prezzo bloccato &times; consumo) + quota fissa, divisa per 12.</li>
+        <li>Le stime includono solo componente energia e quota fissa. <strong>Non includono</strong> oneri di sistema, trasporto, accise e IVA: voci regolate ARERA, uguali per tutti i fornitori.</li>
+      </ul>
+      <h3>Relazione con i fornitori</h3>
+      <p style="margin: 0 0 10px;">Papernest &egrave; un <strong>intermediario indipendente</strong>. L'eventuale accordo commerciale con un fornitore <strong>non influenza i prezzi che paghi</strong> (sono quelli pubblicati sul Portale Offerte ARERA), ma rende possibile l'attivazione assistita con il nostro supporto.</p>
+      <h3>Limiti delle stime</h3>
+      <p style="margin: 0;">Le stime sono indicative e <strong>non costituiscono un preventivo</strong>. Il costo reale in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> dipende da consumi effettivi, fasce orarie, zona, oneri e imposte. Consulta sempre la Scheda Sintetica del fornitore.</p>
+    </div>
+  </ppn-accordion>
+</div>
+
+<!-- ===== PODIO LUCE — toggle Fisso/Indicizzato (CSS radio-gate, WP-safe, no JS) ===== -->
 <div class="bpod">
   <input type="radio" name="bpod-tab" id="bpod-fisso" class="bpod-radio" checked>
   <input type="radio" name="bpod-tab" id="bpod-indic" class="bpod-radio">
@@ -134,29 +128,29 @@
 
         <div class="bpod-card bpod-card--partner">
           <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Magis Proxima Fix Luce</div>
-          <div class="bpod-price">0,1502 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~90&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 15&euro;/mese &middot; fino a 16,5 kW</div>
-          <a class="bpod-cta bpod-cta--site" href="https://www.magisenergia.it/it/business/offerte-luce-business" target="_blank" rel="nofollow noopener">Scopri sul sito Magis</a>
-        </div>
-
-        <div class="bpod-card">
-          <span class="bpod-badge bpod-badge--np">Non partner</span>
-          <div class="bpod-name">A2A Prezzo Sicuro Business</div>
-          <div class="bpod-price">0,1520 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~91&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 15&euro;/mese (monorario)</div>
-          <a class="bpod-cta bpod-cta--site" href="https://www.a2a.it/business/professionisti/prezzo-sicuro-business-a2a" target="_blank" rel="nofollow noopener">Scopri sul sito A2A</a>
+          <div class="bpod-name">Illumia Prezzo Garantito Luce</div>
+          <div class="bpod-price">0,1410 <small>&euro;/kWh</small></div>
+          <div class="bpod-est">Stima: <strong>~57&euro;/mese</strong></div>
+          <div class="bpod-quota">Quota fissa 120&euro;/anno &middot; prezzo bloccato</div>
+          <a class="bpod-cta" href="https://www.illumia.it/" target="_blank" rel="nofollow noopener">Scopri sul sito Illumia</a>
         </div>
 
         <div class="bpod-card bpod-card--partner">
           <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Iren Tua Azienda Luce Fisso</div>
-          <div class="bpod-price">0,154 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~92&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 15&euro;/mese &middot; bloccato 24 mesi</div>
-          <a class="bpod-cta bpod-cta--site" href="https://www.irenlucegas.it/business/offerte-luce-gas-pmi/iren-tua-azienda-luce-fisso" target="_blank" rel="nofollow noopener">Scopri sul sito Iren</a>
+          <div class="bpod-name">Magis Proxima Fix Smart Luce</div>
+          <div class="bpod-price">0,1379 <small>&euro;/kWh</small></div>
+          <div class="bpod-est">Stima: <strong>~58&euro;/mese</strong></div>
+          <div class="bpod-quota">Quota fissa 140&euro;/anno &middot; prezzo bloccato</div>
+          <a class="bpod-cta" href="https://www.magisenergia.it/it/business/offerte-luce-business" target="_blank" rel="nofollow noopener">Scopri sul sito Magis</a>
+        </div>
+
+        <div class="bpod-card">
+          <span class="bpod-badge bpod-badge--np">Non partner</span>
+          <div class="bpod-name">Dolomiti Fisso Luce 36 Corporate</div>
+          <div class="bpod-price">0,1489 <small>&euro;/kWh</small></div>
+          <div class="bpod-est">Stima: <strong>~62&euro;/mese</strong></div>
+          <div class="bpod-quota">Quota fissa 150&euro;/anno &middot; bloccato 36 mesi</div>
+          <a class="bpod-cta" href="https://www.dolomitienergia.it/" target="_blank" rel="nofollow noopener">Scopri sul sito Dolomiti</a>
         </div>
 
       </div>
@@ -165,41 +159,41 @@
     <div class="bpod-panel bpod-panel--indic">
       <div class="bpod-row">
 
+        <div class="bpod-card bpod-card--partner">
+          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
+          <div class="bpod-name">Magis Proxima Small Luce</div>
+          <div class="bpod-price">PUN + 0,0132 <small>&euro;/kWh</small></div>
+          <div class="bpod-est">Stima: <strong>~53&euro;/mese</strong></div>
+          <div class="bpod-quota">Quota fissa 160&euro;/anno &middot; energia rinnovabile</div>
+          <a class="bpod-cta" href="https://www.magisenergia.it/it/business/offerte-luce-business" target="_blank" rel="nofollow noopener">Scopri sul sito Magis</a>
+        </div>
+
+        <div class="bpod-card bpod-card--partner">
+          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
+          <div class="bpod-name">Illumia Over 50 Autentico</div>
+          <div class="bpod-price">PUN + 0,0129 <small>&euro;/kWh</small></div>
+          <div class="bpod-est">Stima: <strong>~54&euro;/mese</strong></div>
+          <div class="bpod-quota">Quota fissa 168&euro;/anno</div>
+          <a class="bpod-cta" href="https://www.illumia.it/" target="_blank" rel="nofollow noopener">Scopri sul sito Illumia</a>
+        </div>
+
         <div class="bpod-card">
           <span class="bpod-badge bpod-badge--np">Non partner</span>
-          <div class="bpod-name">Acea Sprint Business</div>
+          <div class="bpod-name">Acea Energia Sprint Business</div>
           <div class="bpod-price">PUN + 0,0164 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~81&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 13&euro;/mese</div>
-          <a class="bpod-cta bpod-cta--site" href="https://www.aceaenergia.it/offerte-business/acea-sprint-business" target="_blank" rel="nofollow noopener">Scopri sul sito Acea</a>
-        </div>
-
-        <div class="bpod-card bpod-card--partner">
-          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Engie eFLEX Luce</div>
-          <div class="bpod-price">PUN + 0,0200 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~84&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 14&euro;/mese</div>
-          <a class="bpod-cta bpod-cta--site" href="https://www.engie.it/business-enti/offerte-luce-gas-aziende/partita-iva/eflex/" target="_blank" rel="nofollow noopener">Scopri sul sito Engie</a>
-        </div>
-
-        <div class="bpod-card bpod-card--partner">
-          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Iren Tua Azienda Luce Variabile</div>
-          <div class="bpod-price">PUN + 0,0198 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~85&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 15&euro;/mese &middot; fino a 30.000 kWh/anno</div>
-          <a class="bpod-cta bpod-cta--site" href="https://www.irenlucegas.it/business" target="_blank" rel="nofollow noopener">Scopri sul sito Iren</a>
+          <div class="bpod-est">Stima: <strong>~54&euro;/mese</strong></div>
+          <div class="bpod-quota">Quota fissa 156&euro;/anno</div>
+          <a class="bpod-cta" href="https://www.aceaenergia.it/offerte-business/acea-sprint-business" target="_blank" rel="nofollow noopener">Scopri sul sito Acea</a>
         </div>
 
       </div>
     </div>
 
   </div>
-  <p class="bpod-fine">Stime su profilo microimpresa tipo (6.000 kWh/anno luce, PUN 0,1195 &euro;/kWh giu 2026), sola componente energia + quota fissa, IVA esclusa. Non costituiscono un preventivo &mdash; vedi metodologia sopra.</p>
+  <p class="bpod-fine">Stime su profilo microimpresa tipo (4.000 kWh/anno luce, PUN 0,10717 &euro;/kWh, dati ARERA giu 2026), sola componente energia + quota fissa, IVA esclusa. Non costituiscono un preventivo &mdash; vedi metodologia sopra.</p>
 </div>
 
-<p>La selezione considera <strong>convenienza economica</strong>, <strong>trasparenza contrattuale</strong>, qualità dell'assistenza e coerenza con il profilo di consumo di <strong>imprese e professionisti con Partita IVA</strong>.</p>
+<p>La selezione considera <strong>convenienza economica</strong>, <strong>trasparenza contrattuale</strong>, qualit&agrave; dell'assistenza e coerenza con il profilo di consumo di <strong>imprese e professionisti con Partita IVA</strong>.</p>
 
 <div class="tkb-expert">
   <div class="tkb-eop">
@@ -210,13 +204,13 @@
     </div>
   </div>
   <div class="tkb-rc">
-    <em><p>"Se l'azienda vuole <strong>budget prevedibile</strong>, una luce a <strong>prezzo fisso</strong> come Magis Proxima Fix o Iren Tua Azienda blocca il costo per 12-24 mesi. Se invece i consumi variano e vuoi seguire il mercato, un'<strong>indicizzata al PUN</strong> con spread basso (es. Engie eFLEX) spesso costa meno nel medio periodo. La differenza vera tra fornitori si gioca su spread e quota fissa: con il supporto Papernest attivi quella giusta per il tuo profilo."</p></em>
+    <em><p>"Se l'azienda vuole <strong>budget prevedibile</strong>, una luce a <strong>prezzo fisso</strong> come Illumia Prezzo Garantito o Magis Proxima Fix blocca il costo per tutta la durata del contratto. Se invece i consumi variano e vuoi seguire il mercato, un'<strong>indicizzata al PUN</strong> con spread basso (oggi Magis Proxima Small e Acea Sprint hanno tra i migliori) di solito costa meno nel medio periodo. La differenza vera tra fornitori si gioca su spread e quota fissa: con il supporto Papernest attivi quella giusta per il tuo profilo."</p></em>
   </div>
   <div class="tkb-au">
     <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri">
     <div>
       <div class="tkb-name"><u><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></u></div>
-      <div class="tkb-title">Esperto in energia</div>
+      <div class="tkb-role">Esperto in energia</div>
       <div class="tkb-date">Ultimo aggiornamento: <strong>$italy_mese_anno$</strong></div>
     </div>
   </div>
@@ -225,25 +219,25 @@
 &nbsp;
 
 <ppn-callout type="info" title="&#128161; Papernest ti consiglia!">
-Ricorda: la scelta tra <strong>offerte luce business indicizzate o a prezzo fisso</strong> dipende dal tuo profilo di consumo. Se l'azienda ha picchi stagionali, una tariffa indicizzata può essere utile; se preferisci budget prevedibile, valuta offerte a prezzo bloccato e verifica sempre condizioni di rinnovo e quota fissa.
+Ricorda: la scelta tra <strong>offerte luce business indicizzate o a prezzo fisso</strong> dipende dal tuo profilo di consumo. Se l'azienda ha picchi stagionali, una tariffa indicizzata pu&ograve; essere utile; se preferisci budget prevedibile, valuta offerte a prezzo bloccato e verifica sempre condizioni di rinnovo e quota fissa.
 </ppn-callout>
 
 &nbsp;
 
 <!-- ===== SIMULATORE (costante WP) — confermare nome esatto della costante ===== -->
 <h3>Simula la spesa energetica della tua azienda</h3>
-<p>Rispondi a poche domande sul profilo di consumo e ottieni una stima della spesa con le offerte business più adatte.</p>
+<p>Rispondi a poche domande sul profilo di consumo e ottieni una stima della spesa con le offerte business pi&ugrave; adatte.</p>
 $IT_NRJ_CTA_Simulatore$
 
 &nbsp;
 
-<ppn-cta-fullwidth title="Vuoi attivare una delle offerte luce business più adatte alla tua azienda? Contattaci subito!" info-text="Annuncio: servizio senza costi aggiuntivi" hover-text="Papernest supporta il confronto tra fornitori business con consulenza dedicata">
+<ppn-cta-fullwidth title="Vuoi attivare una delle offerte luce business pi&ugrave; adatte alla tua azienda? Contattaci subito!" info-text="Annuncio: servizio senza costi aggiuntivi" hover-text="Papernest supporta il confronto tra fornitori business con consulenza dedicata">
   <ppn-cta call-href="tel:0294756803" call-text="02 94 75 68 03" cta-color="primary" cta-radius="round" cta-call-icon="phone" cta-position="left" cta-width-mobile="full" data-layer-target="ppn-cta-fullwidth-single"></ppn-cta>
 </ppn-cta-fullwidth>
 
 <h2 id="luce">Quali offerte luce business convengono oggi per Partita IVA?</h2>
 
-<p>Le <strong>offerte luce business</strong> non sono tutte uguali: cambiano spread, quota fissa, eventuale multioraria e servizi inclusi. Di seguito le principali <strong>tariffe luce Partita IVA</strong> con prezzo pubblico a <strong>$italy_mese_anno$</strong>, ordinate dalla più conveniente.</p>
+<p>Le <strong>offerte luce business</strong> non sono tutte uguali: cambiano spread, quota fissa, eventuale multioraria e servizi inclusi. Di seguito le principali <strong>tariffe luce Partita IVA</strong> dei fornitori nazionali, da dati <strong>Portale Offerte ARERA</strong> a $italy_mese_anno$, ordinate dalla pi&ugrave; conveniente.</p>
 
 <div class="tkb-tbl-wrap">
   <table class="tkb-tbl">
@@ -253,30 +247,31 @@ $IT_NRJ_CTA_Simulatore$
         <th>&#128161; Prezzo energia</th>
         <th>Tipo</th>
       </tr>
-      <tr><td><strong>Acea Sprint Business</strong></td><td>PUN + 0,0164 €/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Iren Tua Azienda Luce Variabile</strong> &#9733;</td><td>PUN + 0,0198 €/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Engie eFLEX Luce</strong> &#9733;</td><td>PUN + 0,0200 €/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Magis Proxima Extrasmall Luce</strong> &#9733;</td><td>PUN + 0,0286 €/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Magis Proxima Fix Luce</strong> &#9733;</td><td>0,1502 €/kWh</td><td>Fisso</td></tr>
-      <tr><td><strong>A2A Prezzo Sicuro Business</strong></td><td>0,1520 €/kWh (monorario)</td><td>Fisso</td></tr>
-      <tr><td><strong>Iren Tua Azienda Luce Fisso</strong> &#9733;</td><td>0,1540 €/kWh</td><td>Fisso</td></tr>
+      <tr><td><strong>Magis Proxima Small Luce</strong> &#9733;</td><td>PUN + 0,0132 &euro;/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Illumia Over 50 Autentico</strong> &#9733;</td><td>PUN + 0,0129 &euro;/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Acea Energia Sprint Business</strong></td><td>PUN + 0,0164 &euro;/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Illumia Luce Premium Flex Business</strong> &#9733;</td><td>PUN + 0,0250 &euro;/kWh</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Magis Proxima Fix Smart Luce</strong> &#9733;</td><td>0,1379 &euro;/kWh</td><td>Fisso</td></tr>
+      <tr><td><strong>Illumia Prezzo Garantito Luce</strong> &#9733;</td><td>0,1410 &euro;/kWh</td><td>Fisso</td></tr>
+      <tr><td><strong>Dolomiti Fisso Luce 36 Corporate</strong></td><td>0,1489 &euro;/kWh</td><td>Fisso</td></tr>
+      <tr><td><strong>A2A Prezzo Sicuro Verde Business</strong></td><td>0,1520 &euro;/kWh</td><td>Fisso</td></tr>
     </tbody>
   </table>
-  <p class="tkb-tbl-note">&#9733; = fornitore partner di papernest, attivabile con il nostro supporto. Prezzi della sola componente energia, IVA esclusa; la quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
+  <p class="tkb-tbl-note">&#9733; = fornitore partner di papernest, attivabile con il nostro supporto. Prezzi della sola componente energia (dati ARERA giu 2026), IVA esclusa; la quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
 </div>
 
-<ppn-help info-text="Le offerte luce <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/pun/'>PUN</a> (Prezzo Unico Nazionale), ovvero il <strong>costo all'ingrosso dell'energia elettrica</strong> nel mercato italiano. Il prezzo dell'energia <strong>può variare ogni mese</strong> in base all'andamento del mercato elettrico." color-background="main" color-text="font-c-global" disable-padding="">
+<ppn-help info-text="Le offerte luce <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/pun/'>PUN</a> (Prezzo Unico Nazionale), ovvero il <strong>costo all'ingrosso dell'energia elettrica</strong> nel mercato italiano. Il prezzo dell'energia <strong>pu&ograve; variare ogni mese</strong> in base all'andamento del mercato elettrico." color-background="main" color-text="font-c-global" disable-padding="">
 </ppn-help>
 
 <ppn-callout type="info" title="&#128161; Attenzione alle fasce orarie!">
-Le <strong>offerte luce business</strong> possono prevedere prezzi diversi per fasce F1, F2 e F3. Prima di attivare una tariffa, verifica il profilo orario dei consumi aziendali: con attività diurne può convenire una struttura diversa rispetto a chi consuma soprattutto in fascia serale o nel weekend.
+Le <strong>offerte luce business</strong> possono prevedere prezzi diversi per fasce F1, F2 e F3. Prima di attivare una tariffa, verifica il profilo orario dei consumi aziendali: con attivit&agrave; diurne pu&ograve; convenire una struttura diversa rispetto a chi consuma soprattutto in fascia serale o nel weekend.
 </ppn-callout>
 
 &nbsp;
 
 <h2 id="gas">Offerte gas business per imprese e Partita IVA</h2>
 
-<p>Per molte attività il gas incide in modo rilevante sulla spesa energetica annuale. Le <strong>offerte gas business</strong> dedicate a imprese e Partita IVA possono essere a prezzo fisso o indicizzate al mercato: confrontare spread, quota fissa e servizi di assistenza è essenziale per scegliere bene.</p>
+<p>Per molte attivit&agrave; il gas incide in modo rilevante sulla spesa energetica annuale. Le <strong>offerte gas business</strong> dedicate a imprese e Partita IVA possono essere a prezzo fisso o indicizzate al mercato: confrontare spread, quota fissa e servizi di assistenza &egrave; essenziale per scegliere bene.</p>
 
 <div class="tkb-tbl-wrap">
   <table class="tkb-tbl">
@@ -286,25 +281,27 @@ Le <strong>offerte luce business</strong> possono prevedere prezzi diversi per f
         <th>&#128293; Prezzo gas</th>
         <th>Tipo</th>
       </tr>
-      <tr><td><strong>Acea Sprint Business</strong></td><td>PSV + 0,0815 €/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Engie eFLEX Gas</strong> &#9733;</td><td>PSV + 0,1100 €/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Magis Proxima Extrasmall Gas</strong> &#9733;</td><td>PSV + 0,1200 €/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Iren Tua Azienda Gas Variabile</strong> &#9733;</td><td>PSV + 0,1400 €/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Iren Tua Azienda Gas Fisso</strong> &#9733;</td><td>0,5660 €/Smc</td><td>Fisso</td></tr>
+      <tr><td><strong>Illumia Over Limpido Gas</strong> &#9733;</td><td>PSV + 0,0590 &euro;/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Magis Proxima Small Gas</strong> &#9733;</td><td>PSV + 0,0800 &euro;/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Acea Energia Sprint Business</strong></td><td>PSV + 0,0815 &euro;/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>Dolomiti Flex Gas Corporate</strong></td><td>PSV + 0,0850 &euro;/Smc</td><td>Indicizzata</td></tr>
+      <tr><td><strong>A2A Prezzo Sicuro Gas Business</strong></td><td>0,5100 &euro;/Smc</td><td>Fisso</td></tr>
+      <tr><td><strong>Illumia Over Blindato Gas</strong> &#9733;</td><td>0,5190 &euro;/Smc</td><td>Fisso</td></tr>
+      <tr><td><strong>Iren Tua Azienda Gas Fisso</strong> &#9733;</td><td>0,5810 &euro;/Smc</td><td>Fisso</td></tr>
     </tbody>
   </table>
-  <p class="tkb-tbl-note">&#9733; = fornitore partner di papernest, attivabile con il nostro supporto. Prezzi della sola componente gas, IVA esclusa; la quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
+  <p class="tkb-tbl-note">&#9733; = fornitore partner di papernest, attivabile con il nostro supporto. Prezzi della sola componente gas (dati ARERA giu 2026), IVA esclusa; la quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
 </div>
 
-<h3>Hai più sedi? Scegli una gestione unica delle forniture</h3>
+<h3>Hai pi&ugrave; sedi? Scegli una gestione unica delle forniture</h3>
 
-<p>Se la tua azienda ha più sedi, conviene confrontare offerte con condizioni uniformi per semplificare budget, attivazioni e monitoraggio dei consumi. Valuta quota fissa per punto di fornitura, supporto operativo e flessibilità contrattuale in caso di aperture o trasferimenti.</p>
+<p>Se la tua azienda ha pi&ugrave; sedi, conviene confrontare offerte con condizioni uniformi per semplificare budget, attivazioni e monitoraggio dei consumi. Valuta quota fissa per punto di fornitura, supporto operativo e flessibilit&agrave; contrattuale in caso di aperture o trasferimenti.</p>
 
 <ppn-callout type="info" title="&#128161; Consiglio Papernest per aziende multisede">
-Per chi gestisce più sedi, centralizzare l'analisi di POD/PDR e fasce orarie aiuta a ridurre inefficienze e a scegliere offerte business più coerenti con i consumi reali.
+Per chi gestisce pi&ugrave; sedi, centralizzare l'analisi di POD/PDR e fasce orarie aiuta a ridurre inefficienze e a scegliere offerte business pi&ugrave; coerenti con i consumi reali.
 </ppn-callout>
 
-<ppn-help info-text="Le offerte gas <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/psv/'>PSV</a> (Punto di Scambio Virtuale), ovvero il valore di riferimento del <b>prezzo del gas all'ingrosso in Italia</b>. Questo significa che il costo della materia prima <strong>può cambiare ogni mese</strong> in base all'andamento del mercato." color-background="main" color-text="font-c-global" disable-padding="">
+<ppn-help info-text="Le offerte gas <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/psv/'>PSV</a> (Punto di Scambio Virtuale), ovvero il valore di riferimento del <b>prezzo del gas all'ingrosso in Italia</b>. Questo significa che il costo della materia prima <strong>pu&ograve; cambiare ogni mese</strong> in base all'andamento del mercato." color-background="main" color-text="font-c-global" disable-padding="">
 </ppn-help>
 
 <caption><p style="text-align: center; font-size: 18px;"><strong>Le domande frequenti degli utenti sulle offerte luce e gas per imprese e P.IVA:</strong></p></caption>
@@ -313,15 +310,15 @@ Per chi gestisce più sedi, centralizzare l'analisi di POD/PDR e fasce orarie ai
   <p>Il <strong>costo finale di un'offerta luce business</strong> dipende da variabili di mercato e da elementi contrattuali specifici della tua fornitura:</p>
   <ul>
     <li>&#128178; <strong>Andamento dei mercati energetici:</strong> le tariffe indicizzate seguono i prezzi all'ingrosso di <strong>PUN</strong> (luce) e <strong>PSV</strong> (gas).</li>
-    <li>&#128197; <strong>Profilo di consumo:</strong> usare più energia in fasce di punta (F1) o in periodi stagionali influisce direttamente sulla spesa.</li>
+    <li>&#128197; <strong>Profilo di consumo:</strong> usare pi&ugrave; energia in fasce di punta (F1) o in periodi stagionali influisce direttamente sulla spesa.</li>
     <li>&#128161; <strong>Tipo di tariffa:</strong> prezzo fisso o indicizzato, con eventuali servizi aggiuntivi e assistenza dedicata.</li>
-    <li>&#128267; <strong>Consumo complessivo:</strong> più <strong>kWh</strong> o <strong>Smc</strong> consumi, maggiore sarà il totale in bolletta.</li>
+    <li>&#128267; <strong>Consumo complessivo:</strong> pi&ugrave; <strong>kWh</strong> o <strong>Smc</strong> consumi, maggiore sar&agrave; il totale in bolletta.</li>
     <li>&#128188; <strong>Voci contrattuali:</strong> quota fissa mensile, costi di commercializzazione e condizioni di rinnovo.</li>
   </ul>
 </ppn-accordion>
 
 <ppn-accordion title="Posso cambiare fornitore con Partita IVA senza interrompere la fornitura?" as="p">
-  <p>Sì, le aziende con <strong>Partita IVA</strong> possono <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/">cambiare fornitore luce e gas</a> senza interruzioni del servizio. Prima del cambio, però, è utile verificare alcuni aspetti contrattuali:</p>
+  <p>S&igrave;, le aziende con <strong>Partita IVA</strong> possono <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/">cambiare fornitore luce e gas</a> senza interruzioni del servizio. Prima del cambio, per&ograve;, &egrave; utile verificare alcuni aspetti contrattuali:</p>
   <ul>
     <li>&#128197; <strong>Tempi tecnici:</strong> il passaggio richiede in media alcune settimane, in base a distributore e fornitore.</li>
     <li>&#128221; <strong>Durata e recesso:</strong> alcune offerte business prevedono vincoli o condizioni specifiche di uscita.</li>
@@ -353,22 +350,20 @@ Per chi gestisce più sedi, centralizzare l'analisi di POD/PDR e fasce orarie ai
     <a href="https://www.papernest.it/luce-gas/business/a2a/">A2A</a>
     <a href="https://www.papernest.it/luce-gas/business/eni-plenitude/">Eni Plenitude</a>
     <a href="https://www.papernest.it/luce-gas/business/acea/">Acea</a>
-    <a href="https://www.papernest.it/luce-gas/business/repower/">Repower</a>
     <a href="https://www.papernest.it/luce-gas/business/hera/">Hera</a>
-    <a href="https://www.papernest.it/luce-gas/business/iberdrola/">Iberdrola</a>
   </div>
 </div>
 
-<ppn-cta-block-double class='show-call-opened' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' first-cta-active-mode='call' text-title="Chiama ora un esperto Papernest per attivare l'offerta luce e gas più adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-text='02 94 75 68 03' first-cta-href='tel:0294756803' first-cta-icon='phone' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='call'>$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class='show-call-opened' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' first-cta-active-mode='call' text-title="Chiama ora un esperto Papernest per attivare l'offerta luce e gas pi&ugrave; adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-text='02 94 75 68 03' first-cta-href='tel:0294756803' first-cta-icon='phone' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='call'>$IT_CTA_Testo$</ppn-cta-block-double>
 
-<ppn-cta-block-double class='show-call-closed' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' text-title="Fatti richiamare da un esperto Papernest per attivare l'offerta luce e gas più adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-icon='computer' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='app'>$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double class='show-call-closed' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' text-title="Fatti richiamare da un esperto Papernest per attivare l'offerta luce e gas pi&ugrave; adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-icon='computer' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='app'>$IT_CTA_Testo$</ppn-cta-block-double>
 
 <h3>Altre informazioni utili su offerte luce business e forniture</h3>
 <div class="tkb-news">
   <div class="tkb-news-item">
     <div class="tkb-pad">
       <h4>Come leggere la bolletta di luce e gas aziendale</h4>
-      <p>Guida pratica per interpretare le voci di costo e valutare se la tua tariffa business è davvero competitiva.</p>
+      <p>Guida pratica per interpretare le voci di costo e valutare se la tua tariffa business &egrave; davvero competitiva.</p>
       <a href="https://www.papernest.it/luce-gas/bolletta/"><strong>Leggi la guida alla bolletta luce e gas</strong></a>
     </div>
   </div>
@@ -388,4 +383,9 @@ Per chi gestisce più sedi, centralizzare l'analisi di POD/PDR e fasce orarie ai
   </div>
 </div>
 
+</div>
+
+<!-- sticky call bar — mobile only, persistent primary action (Fitts) -->
+<div class="tkb-sticky">
+  <a class="tkb-sticky-call" href="tel:0294756803">&#128222; Chiama un esperto P.IVA</a>
 </div>
