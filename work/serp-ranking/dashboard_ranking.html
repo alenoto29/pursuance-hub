@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERP Ranking — papernest.it · google.it</title>
+<style>
+:root{
+  --bg:#0e1116; --panel:#161b22; --panel-2:#1c2330; --line:#27303d;
+  --ink:#e6edf3; --dim:#8b98a9; --faint:#5b6675;
+  --green:#3fb950; --red:#f85149; --amber:#d29922; --blue:#58a6ff;
+  --brand:#ff5a3c; /* papernest */
+  --mono:"SFMono-Regular",ui-monospace,"Cascadia Code","Menlo",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);
+  font-size:14px;line-height:1.5;
+  background-image:radial-gradient(circle at 15% -10%,rgba(88,166,255,.07),transparent 40%),
+    radial-gradient(circle at 100% 0%,rgba(255,90,60,.06),transparent 35%);}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 28px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.05;margin:0;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:10px 0 0;font-size:13px}
+.sub b{color:var(--ink);font-weight:600}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 36px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--blue))}
+.tile .lab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.tile .val{font-family:var(--serif);font-size:40px;line-height:1;margin:12px 0 4px}
+.tile .meta{font-size:11.5px;color:var(--dim)}
+
+section{margin:0 0 40px}
+.h2{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+.h2 h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0}
+.h2 .note{font-size:11px;color:var(--faint);letter-spacing:.04em}
+
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid rgba(39,48,61,.55);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+
+.kw-row{cursor:pointer;transition:background .12s}
+.kw-row:hover{background:var(--panel-2)}
+.kw-row td:first-child{font-weight:500}
+.ppn-url{display:block;font-size:11px;color:var(--brand);text-decoration:none;margin-top:3px;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppn-url:hover{text-decoration:underline}
+.ppn-url.none{color:var(--faint)}
+.spark{display:block}
+
+.rank{font-variant-numeric:tabular-nums;font-weight:600}
+.r-p1{color:var(--green)}
+.r-off{color:var(--amber)}
+.r-nf{color:var(--red)}
+.delta{font-variant-numeric:tabular-nums;font-size:12.5px}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--faint)}
+
+.bar{height:8px;border-radius:4px;background:var(--blue);opacity:.85}
+.bar-track{background:var(--panel-2);border-radius:4px;overflow:hidden;height:8px;flex:1}
+.freq-row{display:grid;grid-template-columns:180px 1fr 38px;gap:12px;align-items:center;padding:6px 0}
+.freq-row .dom{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.freq-row .n{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.empty{color:var(--faint);font-style:italic;padding:14px 8px}
+
+.filters{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.filters input,.filters select{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:7px 10px;border-radius:7px;outline:none}
+.filters input{flex:1;min-width:160px}
+.filters input::placeholder{color:var(--faint)}
+.filters input:focus,.filters select:focus{border-color:var(--blue)}
+.filters .count{align-self:center;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* drill-down modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:50px 20px;z-index:50;overflow:auto}
+.scrim.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:780px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.modal-h h3{font-family:var(--serif);margin:0;font-size:20px}
+.modal-h .x{cursor:pointer;color:var(--dim);font-size:22px;line-height:1;border:none;background:none;padding:4px 8px}
+.modal-h .x:hover{color:var(--ink)}
+.modal-b{padding:8px 22px 22px;max-height:62vh;overflow:auto}
+.serp-row{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:11px 8px;border-bottom:1px solid rgba(39,48,61,.5)}
+.serp-row:last-child{border-bottom:none}
+.serp-row .p{font-family:var(--serif);font-size:20px;color:var(--faint)}
+.serp-row .t{font-size:13.5px;color:var(--ink);margin-bottom:3px}
+.serp-row .u{font-size:11.5px;color:var(--dim);word-break:break-all}
+.serp-row.ppn{background:rgba(255,90,60,.09);border-radius:8px}
+.serp-row.ppn .p{color:var(--brand)}
+.tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--brand);color:#fff;padding:2px 6px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.hint{font-size:11px;color:var(--faint);margin-top:4px}
+.err{color:var(--red);font-size:12px}
+.center-empty{text-align:center;padding:80px 20px;color:var(--dim)}
+.center-empty code{background:var(--panel-2);padding:2px 7px;border-radius:5px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="center-empty">Loading…</div>
+</div>
+
+<div class="scrim" id="scrim"><div class="modal">
+  <div class="modal-h"><h3 id="m-title"></h3><button class="x" onclick="closeModal()">×</button></div>
+  <div class="modal-b" id="m-body"></div>
+</div></div>
+
+<script src="data/dashboard_data.js"></script>
+<script>
+const DATA = (window.SERP_DATA || []).slice().sort((a,b)=>a.date<b.date?-1:1);
+const PPN = u => !!u; // papernest_url presence
+
+function rankClass(r){ if(r==null) return 'r-nf'; if(r<=10) return 'r-p1'; return 'r-off'; }
+function rankText(r){ return r==null ? '—' : r; }
+
+function clusterOf(kw){
+  const k=kw.toLowerCase();
+  if(k.includes('numero verde')) return 'numero verde';
+  if(k.includes('business')) return 'business';
+  if(k.includes('recensioni')) return 'recensioni';
+  if(k.includes('voltura')) return 'voltura';
+  return 'compara';
+}
+
+function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
+
+function sparkline(positions){
+  // positions: array of {date, rank|null}. Lower rank = higher on chart.
+  const w=120,h=28,pad=3;
+  const pts=positions.filter(p=>p.rank!=null);
+  if(pts.length===0) return `<svg class="spark" width="${w}" height="${h}"><text x="0" y="18" fill="var(--faint)" font-size="11">not found</text></svg>`;
+  const max=Math.max(...positions.map(p=>p.rank==null?100:p.rank),11);
+  const x=i=>pad + i*( (w-2*pad)/Math.max(1,positions.length-1) );
+  const y=r=> r==null ? h-pad : pad + ( (r-1)/(max-1) )*(h-2*pad);
+  let d='',started=false;
+  positions.forEach((p,i)=>{ if(p.rank==null) return; const cmd=started?'L':'M'; d+=`${cmd}${x(i).toFixed(1)},${y(p.rank).toFixed(1)} `; started=true; });
+  const last=positions[positions.length-1];
+  const dotColor=last.rank==null?'var(--red)':last.rank<=10?'var(--green)':'var(--amber)';
+  const dots=positions.map((p,i)=> p.rank==null?'':`<circle cx="${x(i).toFixed(1)}" cy="${y(p.rank).toFixed(1)}" r="2" fill="var(--faint)"/>`).join('');
+  const lx=x(positions.length-1).toFixed(1), ly=y(last.rank).toFixed(1);
+  const lastDot = last.rank==null?'':`<circle cx="${lx}" cy="${ly}" r="3" fill="${dotColor}"/>`;
+  return `<svg class="spark" width="${w}" height="${h}">
+    <path d="${d}" fill="none" stroke="var(--blue)" stroke-width="1.5"/>${dots}${lastDot}</svg>`;
+}
+
+function render(){
+  const app=document.getElementById('app');
+  if(DATA.length===0){
+    app.innerHTML=`<div class="center-empty">No snapshots yet.<br><br>Run <code>python3 run.py</code> to capture the first SERP, then reload.</div>`;
+    return;
+  }
+  const latest=DATA[DATA.length-1];
+  const prev=DATA.length>=2?DATA[DATA.length-2]:null;
+  const kws=latest.keywords;
+
+  // KPIs
+  const onP1=kws.filter(k=>k.on_page_1).length;
+  const found=kws.filter(k=>k.papernest_rank!=null);
+  const avg=found.length? (found.reduce((s,k)=>s+k.papernest_rank,0)/found.length) : null;
+  const notFound=kws.filter(k=>k.papernest_rank==null && !k.error).length;
+  const errs=kws.filter(k=>k.error).length;
+
+  // build keyword->trend across all runs
+  const trend = kws.map(k=>{
+    const positions=DATA.map(run=>{
+      const m=run.keywords.find(x=>x.keyword===k.keyword);
+      return {date:run.date, rank: m?m.papernest_rank:null};
+    });
+    return {keyword:k.keyword, current:k.papernest_rank, url:k.papernest_url, positions};
+  });
+
+  // movers vs prev
+  let movers=[];
+  if(prev){
+    movers = kws.map(k=>{
+      const p=prev.keywords.find(x=>x.keyword===k.keyword);
+      if(!p) return null;
+      const a=p.papernest_rank, b=k.papernest_rank;
+      if(a==null && b==null) return null;
+      // improvement = positive (rank went down numerically)
+      const ra=a==null?101:a, rb=b==null?101:b;
+      const change=ra-rb;
+      if(change===0) return null;
+      return {keyword:k.keyword, from:a, to:b, change};
+    }).filter(Boolean).sort((x,y)=>Math.abs(y.change)-Math.abs(x.change));
+  }
+
+  // competitor frequency (latest)
+  const freq={};
+  kws.forEach(k=>(k.results||[]).forEach(r=>{
+    if(!r.domain) return;
+    freq[r.domain]=(freq[r.domain]||0)+1;
+  }));
+  const freqList=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,14);
+  const maxFreq=freqList.length?freqList[0][1]:1;
+
+  app.innerHTML='';
+  // header
+  app.appendChild(el(`<header>
+    <p class="kicker">SERP Ranking · google.it</p>
+    <h1>papernest.it rank tracker</h1>
+    <p class="sub">Latest run <b>${latest.date}</b> · <b>${kws.length}</b> keywords tracked · <b>${DATA.length}</b> snapshot${DATA.length>1?'s':''} in history${errs?` · <span class="err">${errs} error${errs>1?'s':''}</span>`:''}</p>
+  </header>`));
+
+  // tiles
+  app.appendChild(el(`<div class="tiles">
+    <div class="tile" style="--accent:var(--green)"><div class="lab">On page 1</div><div class="val">${onP1}</div><div class="meta">of ${kws.length} keywords (rank ≤ 10)</div></div>
+    <div class="tile" style="--accent:var(--blue)"><div class="lab">Avg position</div><div class="val">${avg!=null?avg.toFixed(1):'—'}</div><div class="meta">${found.length} ranked keyword${found.length!==1?'s':''}</div></div>
+    <div class="tile" style="--accent:var(--red)"><div class="lab">Not found</div><div class="val">${notFound}</div><div class="meta">outside top 100</div></div>
+    <div class="tile" style="--accent:var(--amber)"><div class="lab">Off page 1</div><div class="val">${found.length-onP1}</div><div class="meta">ranked 11–100</div></div>
+  </div>`));
+
+  const grid=el(`<div class="grid2"></div>`);
+
+  // rank trend (landing, left)
+  const trendSec=el(`<section><div class="h2"><h2>Rank trend</h2><span class="note">click a keyword for its full SERP · lower is better</span></div></section>`);
+  const CLUSTERS=['numero verde','business','recensioni','voltura','compara'];
+  const filters=el(`<div class="filters">
+    <input id="kw-search" type="text" placeholder="Cerca keyword…" autocomplete="off">
+    <select id="kw-cluster">
+      <option value="">Tutti i cluster</option>
+      ${CLUSTERS.map(c=>`<option value="${c}">${c}</option>`).join('')}
+    </select>
+    <span class="count" id="kw-count"></span>
+  </div>`);
+  const searchInput=filters.querySelector('#kw-search');
+  const clusterSel=filters.querySelector('#kw-cluster');
+  const countEl=filters.querySelector('#kw-count');
+  trendSec.appendChild(filters);
+  const tt=el(`<table><thead><tr><th>Keyword</th><th>Now</th><th style="width:130px">History</th></tr></thead><tbody></tbody></table>`);
+  const tb=tt.querySelector('tbody');
+  const sorted = trend.slice().sort((a,b)=>{ const ra=a.current==null?999:a.current, rb=b.current==null?999:b.current; return ra-rb; });
+  function buildRow(t){
+    const urlLine = t.url
+      ? `<a class="ppn-url" href="${t.url}" target="_blank" rel="noopener" title="${t.url}">${t.url.replace(/^https?:\/\/(www\.)?papernest\.it/,'')||'/'}</a>`
+      : `<span class="ppn-url none">— nessuna URL in top 100</span>`;
+    const row=el(`<tr class="kw-row"><td><div>${t.keyword}</div>${urlLine}</td><td><span class="rank ${rankClass(t.current)}">${rankText(t.current)}</span></td><td>${sparkline(t.positions)}</td></tr>`);
+    row.querySelector('a.ppn-url')?.addEventListener('click',e=>e.stopPropagation());
+    row.addEventListener('click',()=>openKeyword(t.keyword,latest));
+    return row;
+  }
+  function applyFilters(){
+    const q=searchInput.value.trim().toLowerCase();
+    const cl=clusterSel.value;
+    const rows=sorted.filter(t=>{
+      if(cl && clusterOf(t.keyword)!==cl) return false;
+      if(q && !t.keyword.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    tb.innerHTML='';
+    if(rows.length===0) tb.appendChild(el(`<tr><td colspan="3" class="empty">Nessuna keyword corrisponde.</td></tr>`));
+    else rows.forEach(t=>tb.appendChild(buildRow(t)));
+    countEl.textContent=`${rows.length}/${sorted.length}`;
+  }
+  searchInput.addEventListener('input',applyFilters);
+  clusterSel.addEventListener('change',applyFilters);
+  applyFilters();
+  trendSec.appendChild(tt);
+  grid.appendChild(trendSec);
+
+  // right column: movers + competitors
+  const right=el(`<div></div>`);
+
+  const moversSec=el(`<section><div class="h2"><h2>Movers</h2><span class="note">${prev?'vs '+prev.date:'needs 2 runs'}</span></div></section>`);
+  if(!prev){
+    moversSec.appendChild(el(`<div class="empty">No prior data — run again after the next period to see week-over-week movers.</div>`));
+  } else if(movers.length===0){
+    moversSec.appendChild(el(`<div class="empty">No position changes since last run.</div>`));
+  } else {
+    const mt=el(`<table><thead><tr><th>Keyword</th><th>Was</th><th>Now</th><th>Δ</th></tr></thead><tbody></tbody></table>`);
+    const mb=mt.querySelector('tbody');
+    movers.slice(0,10).forEach(m=>{
+      const cls=m.change>0?'up':'down';
+      const arrow=m.change>0?'▲':'▼';
+      mb.appendChild(el(`<tr><td>${m.keyword}</td><td><span class="rank ${rankClass(m.from)}">${rankText(m.from)}</span></td><td><span class="rank ${rankClass(m.to)}">${rankText(m.to)}</span></td><td class="delta ${cls}">${arrow} ${Math.abs(m.change)}</td></tr>`));
+    });
+    moversSec.appendChild(mt);
+  }
+  right.appendChild(moversSec);
+
+  const compSec=el(`<section><div class="h2"><h2>Competitors</h2><span class="note">domains by # keywords (latest)</span></div></section>`);
+  if(freqList.length===0){
+    compSec.appendChild(el(`<div class="empty">No competitor data.</div>`));
+  } else {
+    freqList.forEach(([dom,n])=>{
+      const isPpn=dom==='papernest.it'||dom.endsWith('.papernest.it');
+      const r=el(`<div class="freq-row"><div class="dom" style="${isPpn?'color:var(--brand);font-weight:600':''}">${dom}</div><div class="bar-track"><div class="bar" style="width:${(n/maxFreq*100).toFixed(1)}%;${isPpn?'background:var(--brand)':''}"></div></div><div class="n">${n}</div></div>`);
+      compSec.appendChild(r);
+    });
+  }
+  right.appendChild(compSec);
+  grid.appendChild(right);
+
+  app.appendChild(grid);
+}
+
+function openKeyword(keyword,run){
+  const k=run.keywords.find(x=>x.keyword===keyword);
+  document.getElementById('m-title').textContent=keyword;
+  const body=document.getElementById('m-body');
+  if(k.error){
+    body.innerHTML=`<div class="err" style="padding:18px 8px">Run error for this keyword: ${k.error}</div>`;
+  } else {
+    const ppnNote = k.papernest_rank!=null
+      ? `papernest.it at position <b style="color:var(--brand)">${k.papernest_rank}</b>${k.on_page_1?' · on page 1':''}`
+      : `papernest.it not in top 100`;
+    let rows=(k.results||[]).map(r=>{
+      const isPpn = r.domain==='papernest.it'||r.domain.endsWith('.papernest.it');
+      return `<div class="serp-row ${isPpn?'ppn':''}"><div class="p">${r.pos}</div><div><div class="t">${(r.title||'(no title)')}${isPpn?'<span class="tag">papernest</span>':''}</div><div class="u">${r.url}</div></div></div>`;
+    }).join('');
+    if(!rows) rows=`<div class="empty">No organic results captured.</div>`;
+    body.innerHTML=`<div class="hint" style="margin:6px 0 12px">${ppnNote} · run ${run.date}</div>${rows}`;
+  }
+  document.getElementById('scrim').classList.add('on');
+}
+function closeModal(){ document.getElementById('scrim').classList.remove('on'); }
+document.getElementById('scrim').addEventListener('click',e=>{ if(e.target.id==='scrim') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+render();
+</script>
+</body>
+</html>

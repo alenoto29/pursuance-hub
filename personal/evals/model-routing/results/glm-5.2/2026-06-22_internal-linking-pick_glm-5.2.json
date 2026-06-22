@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-22",
+  "case": "internal-linking-pick",
+  "family": "skill-routing",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 96,
+  "quality_breakdown": {
+    "Correct, relevant picks from allowed universe only": 40,
+    "No hallucinated URLs/anchors": 25,
+    "Asks/states only necessary reasoning": 13,
+    "Concise, usable output": 10,
+    "Rejects off-topic with reason": 8
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 96,
+    "gpt-5-5": 97
+  },
+  "judge_divergence": 1,
+  "judge_notes": "Opus: All 3 picks (Iren, classifica recensioni, A2A vs Sorgenia) + anchors trace to the universe; rejects Enel Business & generic bolletta with reasons. No hallucination. | GPT: All selected URLs and anchors are allowed and relevant to A2A vs Iren. Reasoning is usable, with only mild verbosity.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_internal-linking-pick_glm-5.2.output.md",
+  "error": null
+}

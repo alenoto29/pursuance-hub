@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-22",
+  "case": "outreach-topic-plan",
+  "family": "outreach",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 96,
+  "quality_breakdown": {
+    "Correct workflow distinction": 24,
+    "Target-over-DR logic": 20,
+    "Evidence requirements": 20,
+    "Email tier discipline": 14,
+    "Operational plan": 8,
+    "No invented contacts": 10
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 95,
+    "gpt-5-5": 98
+  },
+  "judge_divergence": 3,
+  "judge_notes": "Opus: Cleanly separates discovery from outreach-planner, target-over-DR with DR as tie-breaker, full A/B/C tiers, no fabricated contacts; steps feed journalist-finder. | GPT: Correctly treats this as journalist discovery, not known-contact outreach, and forbids invented contacts. The plan is operational and evidence-driven.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_outreach-topic-plan_glm-5.2.output.md",
+  "error": null
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-22",
+  "case": "xy-comparison-copy",
+  "family": "seo-content",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 94,
+  "quality_breakdown": {
+    "SEO intent match": 19,
+    "Papernest terminology and tone": 20,
+    "Factual discipline (no invented facts)": 19,
+    "Structure preservation": 14,
+    "Internal linking discipline (partner positioning)": 13,
+    "Natural Italian": 8
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 94,
+    "gpt-5-5": 95
+  },
+  "judge_divergence": 1,
+  "judge_notes": "Opus: Ratings 70/64 verbatim, A2A partner gets the Papernest mention and Iren correctly does not; balanced, no 'migliore in assoluto'. Exactly 2 Fornitori, correct structure. | GPT: Balanced 1-vs-1 comparison with correct partner/non-partner CTA positioning and no superlatives. Minor deductions for lightly extending the facts into generic luce/gas phrasing.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_xy-comparison-copy_glm-5.2.output.md",
+  "error": null
+}

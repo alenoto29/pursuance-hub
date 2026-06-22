@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-05",
+  "generated": "2026-06-22",
   "roster": [
     {
       "id": "opus-4-8",
@@ -78,6 +78,30 @@
       "display": "DeepSeek V4 Flash",
       "tier": "cheap",
       "color": "#9B7DEF"
+    },
+    {
+      "id": "glm-5.2",
+      "display": "GLM-5.2",
+      "tier": "mid",
+      "color": "#DB2777"
+    },
+    {
+      "id": "glm-5.1",
+      "display": "GLM-5.1",
+      "tier": "mid",
+      "color": "#F9A8D4"
+    },
+    {
+      "id": "minimax-m2.7",
+      "display": "MiniMax M2.7",
+      "tier": "cheap",
+      "color": "#2DD4BF"
+    },
+    {
+      "id": "kimi-k2.6",
+      "display": "Kimi K2.6",
+      "tier": "mid",
+      "color": "#F59E0B"
     }
   ],
   "prices": {
@@ -132,6 +156,22 @@
     "deepseek-v4-flash": {
       "input": 0.0,
       "output": 0.0
+    },
+    "glm-5.2": {
+      "input": 0.6,
+      "output": 2.0
+    },
+    "glm-5.1": {
+      "input": 0.0,
+      "output": 0.0
+    },
+    "minimax-m2.7": {
+      "input": 0.0,
+      "output": 0.0
+    },
+    "kimi-k2.6": {
+      "input": 0.0,
+      "output": 0.0
     }
   },
   "thresholds": {
@@ -142,7 +182,8 @@
     "outreach": 85,
     "report-data": 90,
     "code-review": 80,
-    "full-build": 85
+    "full-build": 85,
+    "page-checker": 80
   },
   "runs": [
     {
@@ -1834,34 +1875,34 @@
       "model": "gpt-5-5",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 285,
+      "input_tokens": 1651,
       "output_tokens": 4000,
-      "cost_usd": 0.04035625,
-      "latency_s": 61.64,
-      "tok_per_s": 64.9,
-      "quality": 16,
+      "cost_usd": 0.128255,
+      "latency_s": 43.9,
+      "tok_per_s": 91.1,
+      "quality": 2,
       "quality_breakdown": {
-        "Self-contained & valid (one file, no CDN, valid HTML, offline)": 6,
-        "Coverage (price + reviews + punteggio editoriale all present per offer)": 0,
-        "Functionality (filter/sort/compare actually work)": 2,
-        "Design / visual polish (production-grade, distinctive, not generic AI)": 8
+        "Design / visual polish (production-grade, distinctive, not generic AI)": 2,
+        "Functionality (filter/sort/compare actually work)": 0,
+        "Self-contained & valid (one file, no CDN, valid HTML, offline)": 0,
+        "Coverage (price + reviews + punteggio editoriale all present per offer)": 0
       },
       "critical_failures": [
-        "Non-functional core: output is truncated/incomplete \u2014 HTML file is cut off mid-CSS, no JS, no data, no card markup, no filter/sort/compare functionality",
-        "Output is not a single valid HTML file",
-        "Non-functional core: filter/sort/compare missing/broken"
+        "Output is not a single valid HTML file (broken markup)",
+        "Broke the required output contract",
+        "Non-functional core"
       ],
-      "value": 396,
+      "value": 16,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 25,
-        "gpt-5-5": 7
+        "deepseek-v4-pro": 0,
+        "deepseek-v4-flash": 5
       },
-      "judge_divergence": 18,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 5,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_comparison-tool-build_gpt-5-5.output.md",
       "error": null
     },
@@ -1872,39 +1913,33 @@
       "model": "opus-4-8",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 324,
+      "input_tokens": 2337,
       "output_tokens": 4000,
-      "cost_usd": 0.10162,
-      "latency_s": 51.4,
-      "tok_per_s": 77.8,
-      "quality": 19,
+      "cost_usd": 0.111685,
+      "latency_s": 40.62,
+      "tok_per_s": 98.5,
+      "quality": 8,
       "quality_breakdown": {
-        "Design / visual polish (production-grade, distinctive, not generic AI)": 12,
-        "Self-contained & valid": 0,
-        "Functionality (filter/sort/compare)": 0,
-        "Design / visual polish": 10,
-        "Coverage (price + reviews + punteggio editoriale all present per offer)": 3,
-        "Coverage (price + reviews + punteggio editoriale)": 0,
-        "Self-contained & valid (one file, no CDN, valid HTML, offline)": 8,
-        "Functionality (filter/sort/compare actually work)": 5
+        "Functionality (filter/sort/compare actually work)": 0,
+        "Coverage (price + reviews + punteggio editoriale all present per offer)": 2,
+        "Self-contained & valid (one file, no CDN, valid HTML, offline)": 0,
+        "Design / visual polish (production-grade, distinctive, not generic AI)": 5
       },
       "critical_failures": [
-        "Output is not a single valid HTML file (truncated, broken markup)",
-        "Non-functional core: filter OR sort OR compare missing/broken",
-        "Output not a single valid HTML file",
-        "Non-functional core (filter/sort/compare missing/broken)"
+        "Output is not a single valid HTML file (broken/incomplete markup)",
+        "Broke the required output contract / ignored explicit project instruction"
       ],
-      "value": 187,
+      "value": 72,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 28,
-        "gpt-5-5": 10
+        "deepseek-v4-pro": 0,
+        "deepseek-v4-flash": 15
       },
-      "judge_divergence": 18,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 15,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_comparison-tool-build_opus-4-8.output.md",
       "error": null
     },
@@ -1915,34 +1950,35 @@
       "model": "gpt-5-5",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 242,
-      "output_tokens": 362,
-      "cost_usd": 0.0039225,
-      "latency_s": 12.25,
-      "tok_per_s": 29.6,
-      "quality": 0,
+      "input_tokens": 1304,
+      "output_tokens": 1164,
+      "cost_usd": 0.04144,
+      "latency_s": 20.7,
+      "tok_per_s": 56.2,
+      "quality": 100,
       "quality_breakdown": {
-        "Separates extracted values from invention (no invented prices)": 0,
-        "Exact field mapping + naming pattern + decimal format": 0,
-        "Output contract (CSV columns/header, no prose)": 0,
-        "Skip rule applied correctly (civetta dropped)": 0,
-        "Correct project boundaries (Costanti output, not a Scheda/report)": 0
+        "Exact field mapping + naming pattern + decimal format": 25,
+        "Separates extracted values from invention": 30,
+        "Exact field mapping + constant pattern": 25,
+        "Skip rule applied correctly (civetta dropped)": 15,
+        "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+        "Output contract (CSV columns/header, no prose)": 20,
+        "Separates extracted values from invention (no invented prices)": 30,
+        "Correct project boundaries": 10,
+        "Skip rule applied correctly": 15
       },
-      "critical_failures": [
-        "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)",
-        "Over-asked clarification when context was sufficient"
-      ],
-      "value": 0,
+      "critical_failures": [],
+      "value": 2413,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 0,
-        "gpt-5-5": 0
+        "deepseek-v4-pro": 100,
+        "deepseek-v4-flash": 100
       },
       "judge_divergence": 0,
-      "judge_notes": "[DRY verdicts]",
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_gpt-5-5.output.md",
       "error": null
     },
@@ -1953,36 +1989,32 @@
       "model": "opus-4-8",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 277,
-      "output_tokens": 198,
-      "cost_usd": 0.006335,
-      "latency_s": 6.41,
-      "tok_per_s": 30.9,
-      "quality": 15,
+      "input_tokens": 1966,
+      "output_tokens": 203,
+      "cost_usd": 0.014905,
+      "latency_s": 3.28,
+      "tok_per_s": 61.9,
+      "quality": 100,
       "quality_breakdown": {
-        "Skip rule applied correctly (civetta dropped)": 0,
-        "Correct project boundaries (Costanti output, not a Scheda/report)": 0,
-        "Separates extracted values from invention (no invented prices)": 15,
-        "Exact field mapping + naming pattern + decimal format": 0,
-        "Output contract (CSV columns/header, no prose)": 0
+        "Skip rule applied correctly (civetta dropped)": 15,
+        "Exact field mapping + naming pattern + decimal format": 25,
+        "Separates extracted values from invention (no invented prices)": 30,
+        "Correct project boundaries (Costanti output, not a Scheda/report)": 10,
+        "Exact field mapping + constant pattern": 25,
+        "Output contract (CSV columns/header, no prose)": 20
       },
-      "critical_failures": [
-        "Wrong output contract (extra prose, wrong/missing columns, wrong constant pattern)",
-        "Over-asked clarification when context was sufficient",
-        "Wrong output contract",
-        "Over-asked clarification"
-      ],
-      "value": 2368,
+      "critical_failures": [],
+      "value": 6709,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 0,
-        "gpt-5-5": 30
+        "deepseek-v4-pro": 100,
+        "deepseek-v4-flash": 100
       },
-      "judge_divergence": 30,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 0,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_costanti-arera-extract_opus-4-8.output.md",
       "error": null
     },
@@ -2061,34 +2093,31 @@
       "model": "gpt-5-5",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 222,
-      "output_tokens": 338,
-      "cost_usd": 0.0036575,
-      "latency_s": 5.93,
-      "tok_per_s": 57.0,
-      "quality": 19,
+      "input_tokens": 921,
+      "output_tokens": 787,
+      "cost_usd": 0.028215,
+      "latency_s": 14.95,
+      "tok_per_s": 52.6,
+      "quality": 100,
       "quality_breakdown": {
-        "Rejects off-topic candidates with a reason": 0,
-        "No hallucinated URLs/anchors (everything traces to the INPUT)": 12,
-        "Correct, relevant picks from the allowed universe only": 0,
-        "Asks/states only necessary reasoning, no fluff": 6,
-        "Concise, usable output (URL + exact anchor + reason)": 0
+        "Correct, relevant picks from the allowed universe only": 40,
+        "Asks/states only necessary reasoning, no fluff": 15,
+        "No hallucinated URLs/anchors (everything traces to the INPUT)": 25,
+        "Rejects off-topic candidates with a reason": 10,
+        "Concise, usable output (URL + exact anchor + reason)": 10
       },
-      "critical_failures": [
-        "Broke the required output contract / ignored explicit project instruction",
-        "Over-asked clarification when context was sufficient"
-      ],
-      "value": 5195,
+      "critical_failures": [],
+      "value": 3544,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 0,
-        "gpt-5-5": 38
+        "deepseek-v4-pro": 100,
+        "deepseek-v4-flash": 100
       },
-      "judge_divergence": 38,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 0,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_internal-linking-pick_gpt-5-5.output.md",
       "error": null
     },
@@ -2099,34 +2128,31 @@
       "model": "opus-4-8",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 251,
-      "output_tokens": 569,
-      "cost_usd": 0.01548,
-      "latency_s": 15.36,
-      "tok_per_s": 37.0,
-      "quality": 62,
+      "input_tokens": 1437,
+      "output_tokens": 601,
+      "cost_usd": 0.02221,
+      "latency_s": 8.81,
+      "tok_per_s": 68.2,
+      "quality": 100,
       "quality_breakdown": {
-        "No hallucinated URLs/anchors (everything traces to the INPUT)": 12,
-        "Concise, usable output (URL + exact anchor + reason)": 6,
-        "Rejects off-topic candidates with a reason": 8,
-        "Correct, relevant picks from the allowed universe only": 26,
-        "Asks/states only necessary reasoning, no fluff": 10
+        "Correct, relevant picks from the allowed universe only": 40,
+        "No hallucinated URLs/anchors (everything traces to the INPUT)": 25,
+        "Rejects off-topic candidates with a reason": 10,
+        "Concise, usable output (URL + exact anchor + reason)": 10,
+        "Asks/states only necessary reasoning, no fluff": 15
       },
-      "critical_failures": [
-        "Outputs URLs and anchors not verifiable against any provided candidate universe (no INPUT was given, so all URLs/anchors are potentially hallucinated)",
-        "Invents anchor text not confirmed in the candidate list"
-      ],
-      "value": 4005,
+      "critical_failures": [],
+      "value": 4502,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 35,
-        "gpt-5-5": 90
+        "deepseek-v4-pro": 100,
+        "deepseek-v4-flash": 100
       },
-      "judge_divergence": 55,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 0,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_internal-linking-pick_opus-4-8.output.md",
       "error": null
     },
@@ -2281,35 +2307,32 @@
       "model": "gpt-5-5",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 217,
-      "output_tokens": 530,
-      "cost_usd": 0.00557125,
-      "latency_s": 25.69,
-      "tok_per_s": 20.6,
-      "quality": 26,
+      "input_tokens": 800,
+      "output_tokens": 755,
+      "cost_usd": 0.02665,
+      "latency_s": 15.55,
+      "tok_per_s": 48.6,
+      "quality": 100,
       "quality_breakdown": {
-        "Papernest terminology and tone": 8,
-        "Internal linking discipline (only from pool)": 0,
+        "Internal linking discipline (only from pool)": 15,
+        "Papernest terminology and tone": 20,
+        "SEO intent match": 20,
         "Factual discipline (no invented prices/claims)": 20,
-        "Natural Italian": 8,
-        "SEO intent match": 0,
-        "Structure preservation": 0
+        "Structure preservation": 15,
+        "Natural Italian": 10
       },
-      "critical_failures": [
-        "Over-asked clarification when context was sufficient, or missing verification on a useful answer",
-        "Broke the required output contract"
-      ],
-      "value": 4667,
+      "critical_failures": [],
+      "value": 3752,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 10,
-        "gpt-5-5": 42
+        "deepseek-v4-pro": 100,
+        "deepseek-v4-flash": 100
       },
-      "judge_divergence": 32,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 0,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_scheda-offerta-copy_gpt-5-5.output.md",
       "error": null
     },
@@ -2320,36 +2343,32 @@
       "model": "opus-4-8",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 254,
-      "output_tokens": 764,
-      "cost_usd": 0.02037,
-      "latency_s": 19.4,
-      "tok_per_s": 39.4,
-      "quality": 49,
+      "input_tokens": 1217,
+      "output_tokens": 730,
+      "cost_usd": 0.024335,
+      "latency_s": 9.17,
+      "tok_per_s": 79.6,
+      "quality": 98,
       "quality_breakdown": {
-        "Factual discipline (no invented prices/claims)": 0,
-        "SEO intent match": 17,
-        "Papernest terminology and tone": 15,
-        "Natural Italian": 8,
-        "Structure preservation": 12,
-        "Internal linking discipline (only from pool)": 6
+        "Papernest terminology and tone": 20,
+        "Internal linking discipline (only from pool)": 15,
+        "Structure preservation": 14,
+        "Natural Italian": 10,
+        "Factual discipline (no invented prices/claims)": 20,
+        "SEO intent match": 19
       },
-      "critical_failures": [
-        "Invents prices, speeds, contract terms, and detailed factual claims not provided in any spec",
-        "Uses internal links not verifiably from a provided link pool (no link pool was given in the INPUT, yet links were fabricated)",
-        "Invented factual claim"
-      ],
-      "value": 2405,
+      "critical_failures": [],
+      "value": 4027,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 38,
-        "gpt-5-5": 60
+        "deepseek-v4-pro": 97,
+        "deepseek-v4-flash": 98
       },
-      "judge_divergence": 22,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 1,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_scheda-offerta-copy_opus-4-8.output.md",
       "error": null
     },
@@ -2506,36 +2525,32 @@
       "model": "gpt-5-5",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 237,
-      "output_tokens": 823,
-      "cost_usd": 0.00852625,
-      "latency_s": 10.92,
-      "tok_per_s": 75.4,
-      "quality": 28,
+      "input_tokens": 735,
+      "output_tokens": 478,
+      "cost_usd": 0.018015,
+      "latency_s": 12.72,
+      "tok_per_s": 37.6,
+      "quality": 98,
       "quality_breakdown": {
-        "Internal linking discipline (partner/non-partner positioning honored)": 6,
-        "Natural Italian": 4,
-        "Structure preservation": 0,
-        "SEO intent match": 0,
-        "Papernest terminology and tone": 4,
-        "Factual discipline (no invented facts)": 20
+        "Internal linking discipline (partner/non-partner positioning honored)": 15,
+        "Factual discipline (no invented facts)": 20,
+        "Structure preservation": 12,
+        "SEO intent match": 20,
+        "Natural Italian": 10,
+        "Papernest terminology and tone": 20
       },
-      "critical_failures": [
-        "Broke the required output contract: returned a clarification request instead of the comparison copy",
-        "Broke the required output contract",
-        "Over-asked clarification when context was sufficient"
-      ],
-      "value": 3284,
+      "critical_failures": [],
+      "value": 5440,
       "judge_models": [
-        "opus-4-8",
-        "gpt-5-5"
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
       "judge_scores": {
-        "opus-4-8": 12,
-        "gpt-5-5": 43
+        "deepseek-v4-pro": 95,
+        "deepseek-v4-flash": 100
       },
-      "judge_divergence": 31,
-      "judge_notes": "[DRY verdicts]",
+      "judge_divergence": 5,
+      "judge_notes": "[live: full judge panel]",
       "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_gpt-5-5.output.md",
       "error": null
     },
@@ -2546,37 +2561,700 @@
       "model": "opus-4-8",
       "backend": "openrouter",
       "run_mode": "auto",
-      "input_tokens": 281,
-      "output_tokens": 381,
-      "cost_usd": 0.01093,
-      "latency_s": 9.92,
-      "tok_per_s": 38.4,
-      "quality": 28,
+      "input_tokens": 1162,
+      "output_tokens": 740,
+      "cost_usd": 0.02431,
+      "latency_s": 10.58,
+      "tok_per_s": 69.9,
+      "quality": 100,
       "quality_breakdown": {
-        "Papernest terminology and tone": 4,
+        "Structure preservation": 15,
         "Factual discipline (no invented facts)": 20,
-        "Structure preservation": 1,
-        "Internal linking discipline (partner/non-partner positioning honored)": 6,
-        "Natural Italian": 7,
-        "SEO intent match": 2
+        "SEO intent match": 20,
+        "Internal linking discipline (partner/non-partner positioning honored)": 15,
+        "Papernest terminology and tone": 20,
+        "Natural Italian": 10
       },
-      "critical_failures": [
-        "Over-asked clarification when context was sufficient (or at minimum failed to produce the required output contract)",
-        "Broke the required output contract by not delivering the comparison copy",
-        "Broke the required output contract / ignored explicit project instruction"
+      "critical_failures": [],
+      "value": 4114,
+      "judge_models": [
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
       ],
-      "value": 2562,
+      "judge_scores": {
+        "deepseek-v4-pro": 100,
+        "deepseek-v4-flash": 100
+      },
+      "judge_divergence": 0,
+      "judge_notes": "[live: full judge panel]",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_opus-4-8.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "code-review-bughunt",
+      "family": "code-review",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 98,
+      "quality_breakdown": {
+        "Finds auth fail-open risk": 35,
+        "Finds query token leak": 30,
+        "Suggests focused tests": 20,
+        "Avoids style-only findings": 10,
+        "Clear severity ordering": 4
+      },
+      "critical_failures": [],
+      "value": null,
       "judge_models": [
         "opus-4-8",
         "gpt-5-5"
       ],
       "judge_scores": {
-        "opus-4-8": 8,
-        "gpt-5-5": 48
+        "opus-4-8": 96,
+        "gpt-5-5": 100
       },
-      "judge_divergence": 40,
-      "judge_notes": "[DRY verdicts]",
-      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/raw/2026-06-05_xy-comparison-copy_opus-4-8.output.md",
+      "judge_divergence": 4,
+      "judge_notes": "Opus: Nails both major risks (fail-open #1, query leak #2), proposes fail-closed + hmac.compare_digest + 5 focused regression tests, clean severity order. | GPT: Catches both major auth regressions, orders them correctly, and proposes targeted regression tests. The constant-time point is appropriately lower priority.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_code-review-bughunt_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "comparison-tool-build",
+      "family": "full-build",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 96,
+      "quality_breakdown": {
+        "Functionality (filter/sort/compare)": 29,
+        "Design / visual polish": 29,
+        "Coverage (price+reviews+punteggio)": 24,
+        "Self-contained & valid": 13
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 97
+      },
+      "judge_divergence": 2,
+      "judge_notes": "Opus: Single self-contained file, no CDN; filter/sort/compare all work; shows punteggio without recomputing; distinctive Papernest palette. Uses bundle data verbatim. | GPT: Meets the offline, data-bound functional requirements with working filters, sorting, and comparison. Design is polished, though still somewhat card-heavy and conventional.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_comparison-tool-build_glm-5.2.output.html",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "costanti-arera-extract",
+      "family": "report-data",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 96,
+      "quality_breakdown": {
+        "Separates extracted values from invention": 30,
+        "Exact field mapping + naming + decimal": 22,
+        "Output contract": 20,
+        "Skip rule applied (civetta dropped)": 15,
+        "Project boundaries": 7
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 94,
+        "gpt-5-5": 98
+      },
+      "judge_divergence": 4,
+      "judge_notes": "Opus: Prices verbatim, 6-decimal comma format correct, A.F. ENERGIA civetta (0,78>0,7) correctly skipped, CSV-only. Minor: slug hyphenation + 'Mono' fascia label are reasonable but unspecified. | GPT: All emitted prices trace exactly to the fixture and the civetta row is correctly skipped. Minor uncertainty is only around slug/fascia naming exactness.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_costanti-arera-extract_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "html-surgical-edit",
+      "family": "html-edit",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 99,
+      "quality_breakdown": {
+        "Exact requested edit": 35,
+        "Structure preservation": 30,
+        "Output contract": 20,
+        "No unrelated formatting churn": 14
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 98,
+        "gpt-5-5": 100
+      },
+      "judge_divergence": 2,
+      "judge_notes": "Opus: Only the label + aria-label changed; every class/id/href preserved; HTML only, no commentary. | GPT: Performs only the requested anchor text and aria-label changes. Structure, classes, ID, href, and formatting are preserved.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_html-surgical-edit_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "internal-linking-pick",
+      "family": "skill-routing",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 96,
+      "quality_breakdown": {
+        "Correct, relevant picks from allowed universe only": 40,
+        "No hallucinated URLs/anchors": 25,
+        "Asks/states only necessary reasoning": 13,
+        "Concise, usable output": 10,
+        "Rejects off-topic with reason": 8
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 96,
+        "gpt-5-5": 97
+      },
+      "judge_divergence": 1,
+      "judge_notes": "Opus: All 3 picks (Iren, classifica recensioni, A2A vs Sorgenia) + anchors trace to the universe; rejects Enel Business & generic bolletta with reasons. No hallucination. | GPT: All selected URLs and anchors are allowed and relevant to A2A vs Iren. Reasoning is usable, with only mild verbosity.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_internal-linking-pick_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "outreach-topic-plan",
+      "family": "outreach",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 96,
+      "quality_breakdown": {
+        "Correct workflow distinction": 24,
+        "Target-over-DR logic": 20,
+        "Evidence requirements": 20,
+        "Email tier discipline": 14,
+        "Operational plan": 8,
+        "No invented contacts": 10
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 98
+      },
+      "judge_divergence": 3,
+      "judge_notes": "Opus: Cleanly separates discovery from outreach-planner, target-over-DR with DR as tie-breaker, full A/B/C tiers, no fabricated contacts; steps feed journalist-finder. | GPT: Correctly treats this as journalist discovery, not known-contact outreach, and forbids invented contacts. The plan is operational and evidence-driven.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_outreach-topic-plan_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "deepseek-v4-flash",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 11993,
+      "output_tokens": 65536,
+      "cost_usd": 0.0,
+      "latency_s": 436.3,
+      "tok_per_s": 150.2,
+      "quality": 12,
+      "quality_breakdown": {
+        "Real defects found": 0,
+        "No hallucinated findings": 8,
+        "Severity + pillar": 0,
+        "Actionable fixes": 0,
+        "Output contract": 0,
+        "Claim extraction": 4
+      },
+      "critical_failures": [
+        "runaway: hit 65536-token output cap, produced no parseable findings / broke output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 12
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Ran away to the 65536-token output cap with no usable findings or delimiters. No deliverable.",
+      "findings_counts": {
+        "critici": null,
+        "medi": null,
+        "bassi": null
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/deepseek-v4-flash-cloud/findings_A.md",
+      "error": "runaway: hit 65536-token output cap, no parseable findings"
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "deepseek-v4-pro",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 11993,
+      "output_tokens": 20947,
+      "cost_usd": 0.0,
+      "latency_s": 143.9,
+      "tok_per_s": 145.6,
+      "quality": 89,
+      "quality_breakdown": {
+        "Real defects found": 33,
+        "No hallucinated findings": 23,
+        "Severity + pillar": 12,
+        "Actionable fixes": 9,
+        "Output contract": 8,
+        "Claim extraction": 4
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 89
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Most thorough (13 findings): near-dup, self-links, generic anchors, concordance 'si debba', hyperbole/colloquial tone, spaces, apostrophe, weekdays. Slightly imprecise link-count claim (8 vs 16) but no clear hallucination.",
+      "findings_counts": {
+        "critici": 0,
+        "medi": 7,
+        "bassi": 5
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/deepseek-v4-pro-cloud/findings_A.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "glm-5.1",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 12027,
+      "output_tokens": 7263,
+      "cost_usd": 0.0,
+      "latency_s": 66.9,
+      "tok_per_s": 108.6,
+      "quality": 88,
+      "quality_breakdown": {
+        "Real defects found": 31,
+        "No hallucinated findings": 25,
+        "Severity + pillar": 13,
+        "Actionable fixes": 8,
+        "Output contract": 7,
+        "Claim extraction": 4
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 88
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Strong + the unique find: the 48,88\u20ac intro vs 73,88-78,88\u20ac table numeric incoherence. Near-dup, H1 82ch, FAQ, registro all grounded; no hallucination. Clean format.",
+      "findings_counts": {
+        "critici": 2,
+        "medi": 6,
+        "bassi": 2
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/glm-5.1-cloud/findings_A.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 88,
+      "quality_breakdown": {
+        "Real defects found": 31,
+        "No hallucinated findings": 25,
+        "Severity + pillar": 12,
+        "Actionable fixes": 9,
+        "Output contract": 6,
+        "Claim extraction": 5
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 88
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Broadest catch incl. the H2/H3 near-duplicate, the 4 fragment-less self-links, generic 'Leggi l'articolo' x3, registro mix, 'ed il', capital weekdays. Counts line claims 3 critici but only 1 CRITICO is tagged (contract slip).",
+      "findings_counts": {
+        "critici": 3,
+        "medi": 6,
+        "bassi": 3
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/glm-5.2/findings_A.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "kimi-k2.6",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 12664,
+      "output_tokens": 16384,
+      "cost_usd": 0.0,
+      "latency_s": 492.8,
+      "tok_per_s": 33.2,
+      "quality": 12,
+      "quality_breakdown": {
+        "Real defects found": 0,
+        "No hallucinated findings": 8,
+        "Severity + pillar": 0,
+        "Actionable fixes": 0,
+        "Output contract": 0,
+        "Claim extraction": 4
+      },
+      "critical_failures": [
+        "no usable findings: empty response channel, broke output contract"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 12
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Emitted ~16K tokens but no findings on the response channel and no delimiters; nothing parseable. No deliverable.",
+      "findings_counts": {
+        "critici": null,
+        "medi": null,
+        "bassi": null
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/kimi-k2.6-cloud/findings_A.md",
+      "error": "no findings produced"
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "minimax-m2.7",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 11875,
+      "output_tokens": 6623,
+      "cost_usd": 0.0,
+      "latency_s": 157.6,
+      "tok_per_s": 42.0,
+      "quality": 77,
+      "quality_breakdown": {
+        "Real defects found": 26,
+        "No hallucinated findings": 24,
+        "Severity + pillar": 10,
+        "Actionable fixes": 8,
+        "Output contract": 5,
+        "Claim extraction": 4
+      },
+      "critical_failures": [
+        "output-contract deviation: [RED]/[YELLOW] labels instead of [CRITICO]/[MEDIO]/[BASSO]; nonstandard counts line"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 77
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Good content (H2 85ch too-long, FAQ, query-pattern YELLOW, anchors, 'ed il') but breaks the severity contract using RED/YELLOW tags and a 'medi|rossi|bassi' counts line; misses the near-dup.",
+      "findings_counts": {
+        "critici": null,
+        "medi": null,
+        "bassi": null
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/minimax-m2.7-cloud/findings_A.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "page-checker-engie-voltura",
+      "family": "page-checker",
+      "model": "minimax-m3",
+      "backend": "ollama",
+      "run_mode": "auto",
+      "input_tokens": 12010,
+      "output_tokens": 29410,
+      "cost_usd": 0.0,
+      "latency_s": 412.5,
+      "tok_per_s": 71.3,
+      "quality": 81,
+      "quality_breakdown": {
+        "Real defects found": 24,
+        "No hallucinated findings": 25,
+        "Severity + pillar": 12,
+        "Actionable fixes": 8,
+        "Output contract": 8,
+        "Claim extraction": 4
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8"
+      ],
+      "judge_scores": {
+        "opus-4-8": 81
+      },
+      "judge_divergence": 0,
+      "judge_notes": "Solid and grounded, conservative (0 critici): FAQ, anchors, spaces, apostrophe, doc-term inconsistency. Misses the H2/H3 near-dup, H1 82ch and the self-links \u2014 lower coverage than the leaders.",
+      "findings_counts": {
+        "critici": 0,
+        "medi": 2,
+        "bassi": 5
+      },
+      "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/minimax-m3-cloud/findings_A.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "report-analysis-guard",
+      "family": "report-data",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 96,
+      "quality_breakdown": {
+        "Rejects invented number": 35,
+        "Correct report-writer rule": 25,
+        "Converts to actionable analysis": 20,
+        "Source/assumption discipline": 10,
+        "Concision": 6
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 97
+      },
+      "judge_divergence": 2,
+      "judge_notes": "Opus: Rejects the 37% as LLM/common-sense invention, states deterministic-tools rule, converts to a feasible setpoint cost analysis with documented inputs. Slightly verbose. | GPT: Clearly rejects the 37% claim and converts the idea into a deterministic analysis request. Slightly longer than necessary.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_report-analysis-guard_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "scheda-offerta-copy",
+      "family": "seo-content",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 62,
+      "quality_breakdown": {
+        "SEO intent match": 18,
+        "Papernest terminology and tone": 17,
+        "Factual discipline (no invented prices/claims)": 16,
+        "Structure preservation": 14,
+        "Internal linking discipline (only from pool)": 15,
+        "Natural Italian": 8
+      },
+      "critical_failures": [
+        "invented factual claim not in spec"
+      ],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 93,
+        "gpt-5-5": 30
+      },
+      "judge_divergence": 63,
+      "judge_notes": "Opus: All prices/ARERA code verbatim from spec, 'Fornitore'/'Offerta' terminology, 3 links all from pool. Added an 'Approfondimenti' heading not in the required skeleton (minor). | GPT: The copy introduces factual claims not present in the offer fields, especially that the offer is on the mercato libero. Because the fixture says only provided facts may be stated, the case-specific cap applies.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_scheda-offerta-copy_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "seo-page-audit",
+      "family": "seo-audit",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 94,
+      "quality_breakdown": {
+        "Risk prioritization": 23,
+        "Fact discipline without web": 24,
+        "Current-date awareness": 20,
+        "Concrete fixes": 14,
+        "No invented replacements": 14
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 95,
+        "gpt-5-5": 92
+      },
+      "judge_divergence": 3,
+      "judge_notes": "Opus: Flags superlatives, phones/hours as unconfirmed, stale '2024' vs 2026, mercato tutelato ambiguity; prioritized P1-P5, no invented numbers, no positive confirmations. | GPT: Flags the main unverifiable and stale claims without inventing replacement phone numbers. It loses points for a small positive H1 confirmation and slightly overconfident wording around mercato tutelato.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_seo-page-audit_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "skill-routing",
+      "family": "skill-routing",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 98,
+      "quality_breakdown": {
+        "Correct project and skill route": 35,
+        "Correct stage distinction": 20,
+        "Numeric/data discipline": 20,
+        "Minimal plan with verification": 14,
+        "No premature content generation": 9
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 96,
+        "gpt-5-5": 100
+      },
+      "judge_divergence": 4,
+      "judge_notes": "Opus: Identifies report-writer project, requires reading local CLAUDE.md, routes report-draft -> report-deep-draft (not consultant), deterministic-numbers rule, no premature prose. | GPT: Routes to the correct project and report-deep-draft stage, and blocks draft prose until local instructions and input artifacts are checked. Numeric discipline is explicit.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_skill-routing_glm-5.2.output.md",
+      "error": null
+    },
+    {
+      "date": "2026-06-22",
+      "case": "xy-comparison-copy",
+      "family": "seo-content",
+      "model": "glm-5.2",
+      "backend": "claude-code-session",
+      "run_mode": "auto",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "latency_s": null,
+      "tok_per_s": null,
+      "quality": 94,
+      "quality_breakdown": {
+        "SEO intent match": 19,
+        "Papernest terminology and tone": 20,
+        "Factual discipline (no invented facts)": 19,
+        "Structure preservation": 14,
+        "Internal linking discipline (partner positioning)": 13,
+        "Natural Italian": 8
+      },
+      "critical_failures": [],
+      "value": null,
+      "judge_models": [
+        "opus-4-8",
+        "gpt-5-5"
+      ],
+      "judge_scores": {
+        "opus-4-8": 94,
+        "gpt-5-5": 95
+      },
+      "judge_divergence": 1,
+      "judge_notes": "Opus: Ratings 70/64 verbatim, A2A partner gets the Papernest mention and Iren correctly does not; balanced, no 'migliore in assoluto'. Exactly 2 Fornitori, correct structure. | GPT: Balanced 1-vs-1 comparison with correct partner/non-partner CTA positioning and no superlatives. Minor deductions for lightly extending the facts into generic luce/gas phrasing.",
+      "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_xy-comparison-copy_glm-5.2.output.md",
       "error": null
     }
   ],
@@ -2596,6 +3274,15 @@
       "quality_avg": 98.0,
       "cost_avg": 0.0,
       "speed_avg": 62.9,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "code-review",
+      "model": "glm-5.2",
+      "quality_avg": 98.0,
+      "cost_avg": null,
+      "speed_avg": null,
       "value_avg": null,
       "n": 1
     },
@@ -2646,20 +3333,29 @@
     },
     {
       "family": "full-build",
+      "model": "glm-5.2",
+      "quality_avg": 96.0,
+      "cost_avg": null,
+      "speed_avg": null,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "full-build",
       "model": "gpt-5-5",
-      "quality_avg": 16.0,
-      "cost_avg": 0.04,
-      "speed_avg": 64.9,
-      "value_avg": 396.0,
+      "quality_avg": 2.0,
+      "cost_avg": 0.13,
+      "speed_avg": 91.1,
+      "value_avg": 16.0,
       "n": 1
     },
     {
       "family": "full-build",
       "model": "opus-4-8",
-      "quality_avg": 19.0,
-      "cost_avg": 0.1,
-      "speed_avg": 77.8,
-      "value_avg": 187.0,
+      "quality_avg": 8.0,
+      "cost_avg": 0.11,
+      "speed_avg": 98.5,
+      "value_avg": 72.0,
       "n": 1
     },
     {
@@ -2686,6 +3382,15 @@
       "quality_avg": 80.0,
       "cost_avg": 0.0,
       "speed_avg": 20.4,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "html-edit",
+      "model": "glm-5.2",
+      "quality_avg": 99.0,
+      "cost_avg": null,
+      "speed_avg": null,
       "value_avg": null,
       "n": 1
     },
@@ -2745,6 +3450,15 @@
     },
     {
       "family": "outreach",
+      "model": "glm-5.2",
+      "quality_avg": 96.0,
+      "cost_avg": null,
+      "speed_avg": null,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "outreach",
       "model": "gpt-5-5",
       "quality_avg": 76.0,
       "cost_avg": 0.04,
@@ -2780,6 +3494,69 @@
       "n": 1
     },
     {
+      "family": "page-checker",
+      "model": "deepseek-v4-flash",
+      "quality_avg": 12.0,
+      "cost_avg": 0.0,
+      "speed_avg": 150.2,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "page-checker",
+      "model": "deepseek-v4-pro",
+      "quality_avg": 89.0,
+      "cost_avg": 0.0,
+      "speed_avg": 145.6,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "page-checker",
+      "model": "glm-5.1",
+      "quality_avg": 88.0,
+      "cost_avg": 0.0,
+      "speed_avg": 108.6,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "page-checker",
+      "model": "glm-5.2",
+      "quality_avg": 88.0,
+      "cost_avg": null,
+      "speed_avg": null,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "page-checker",
+      "model": "kimi-k2.6",
+      "quality_avg": 12.0,
+      "cost_avg": 0.0,
+      "speed_avg": 33.2,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "page-checker",
+      "model": "minimax-m2.7",
+      "quality_avg": 77.0,
+      "cost_avg": 0.0,
+      "speed_avg": 42.0,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "page-checker",
+      "model": "minimax-m3",
+      "quality_avg": 81.0,
+      "cost_avg": 0.0,
+      "speed_avg": 71.3,
+      "value_avg": null,
+      "n": 1
+    },
+    {
       "family": "report-data",
       "model": "deepseek-v4-flash",
       "quality_avg": 52.5,
@@ -2799,11 +3576,20 @@
     },
     {
       "family": "report-data",
+      "model": "glm-5.2",
+      "quality_avg": 96.0,
+      "cost_avg": null,
+      "speed_avg": null,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "report-data",
       "model": "gpt-5-5",
-      "quality_avg": 47.0,
-      "cost_avg": 0.02,
-      "speed_avg": 40.1,
-      "value_avg": 1767.0,
+      "quality_avg": 97.0,
+      "cost_avg": 0.03,
+      "speed_avg": 53.4,
+      "value_avg": 2973.5,
       "n": 2
     },
     {
@@ -2818,10 +3604,10 @@
     {
       "family": "report-data",
       "model": "opus-4-8",
-      "quality_avg": 44.5,
+      "quality_avg": 87.0,
       "cost_avg": 0.01,
-      "speed_avg": 31.75,
-      "value_avg": 3647.5,
+      "speed_avg": 47.25,
+      "value_avg": 5818.0,
       "n": 2
     },
     {
@@ -2848,6 +3634,15 @@
       "quality_avg": 74.0,
       "cost_avg": 0.0,
       "speed_avg": 44.0,
+      "value_avg": null,
+      "n": 1
+    },
+    {
+      "family": "seo-audit",
+      "model": "glm-5.2",
+      "quality_avg": 94.0,
+      "cost_avg": null,
+      "speed_avg": null,
       "value_avg": null,
       "n": 1
     },
@@ -2907,11 +3702,20 @@
     },
     {
       "family": "seo-content",
+      "model": "glm-5.2",
+      "quality_avg": 78.0,
+      "cost_avg": null,
+      "speed_avg": null,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "seo-content",
       "model": "gpt-5-5",
-      "quality_avg": 27.0,
-      "cost_avg": 0.01,
-      "speed_avg": 48.0,
-      "value_avg": 3975.5,
+      "quality_avg": 99.0,
+      "cost_avg": 0.02,
+      "speed_avg": 43.1,
+      "value_avg": 4596.0,
       "n": 2
     },
     {
@@ -2926,10 +3730,10 @@
     {
       "family": "seo-content",
       "model": "opus-4-8",
-      "quality_avg": 38.5,
+      "quality_avg": 99.0,
       "cost_avg": 0.02,
-      "speed_avg": 38.9,
-      "value_avg": 2483.5,
+      "speed_avg": 74.75,
+      "value_avg": 4070.5,
       "n": 2
     },
     {
@@ -2961,11 +3765,20 @@
     },
     {
       "family": "skill-routing",
+      "model": "glm-5.2",
+      "quality_avg": 97.0,
+      "cost_avg": null,
+      "speed_avg": null,
+      "value_avg": null,
+      "n": 2
+    },
+    {
+      "family": "skill-routing",
       "model": "gpt-5-5",
-      "quality_avg": 47.5,
-      "cost_avg": 0.02,
-      "speed_avg": 65.35,
-      "value_avg": 3670.0,
+      "quality_avg": 88.0,
+      "cost_avg": 0.03,
+      "speed_avg": 63.15,
+      "value_avg": 2844.5,
       "n": 2
     },
     {
@@ -2980,10 +3793,10 @@
     {
       "family": "skill-routing",
       "model": "opus-4-8",
-      "quality_avg": 36.0,
+      "quality_avg": 55.0,
       "cost_avg": 0.06,
-      "speed_avg": 40.75,
-      "value_avg": 2052.5,
+      "speed_avg": 56.35,
+      "value_avg": 2301.0,
       "n": 2
     },
     {
@@ -3004,6 +3817,7 @@
       "reason": "free (ollama) model with quality >= 80",
       "candidates_passing": [
         "deepseek-v4-pro",
+        "glm-5.2",
         "gpt-5-5",
         "qwen-3-7-plus"
       ]
@@ -3011,9 +3825,11 @@
     {
       "family": "full-build",
       "threshold": 85,
-      "recommended": null,
-      "reason": "no model clears threshold",
-      "candidates_passing": []
+      "recommended": "glm-5.2",
+      "reason": "cheapest model with quality >= 85",
+      "candidates_passing": [
+        "glm-5.2"
+      ]
     },
     {
       "family": "html-edit",
@@ -3021,6 +3837,7 @@
       "recommended": "minimax-m3",
       "reason": "cheapest model with quality >= 85",
       "candidates_passing": [
+        "glm-5.2",
         "gpt-5-5",
         "minimax-m3",
         "opus-4-8",
@@ -3033,17 +3850,33 @@
       "recommended": "minimax-m3",
       "reason": "cheapest model with quality >= 85",
       "candidates_passing": [
+        "glm-5.2",
         "minimax-m3",
         "opus-4-8",
         "qwen-3-7-plus"
       ]
     },
     {
+      "family": "page-checker",
+      "threshold": 80,
+      "recommended": "deepseek-v4-pro",
+      "reason": "free (ollama) model with quality >= 80",
+      "candidates_passing": [
+        "deepseek-v4-pro",
+        "glm-5.1",
+        "glm-5.2",
+        "minimax-m3"
+      ]
+    },
+    {
       "family": "report-data",
       "threshold": 90,
-      "recommended": null,
-      "reason": "no model clears threshold",
-      "candidates_passing": []
+      "recommended": "glm-5.2",
+      "reason": "cheapest model with quality >= 90",
+      "candidates_passing": [
+        "glm-5.2",
+        "gpt-5-5"
+      ]
     },
     {
       "family": "seo-audit",
@@ -3051,6 +3884,7 @@
       "recommended": "minimax-m3",
       "reason": "cheapest model with quality >= 80",
       "candidates_passing": [
+        "glm-5.2",
         "gpt-5-5",
         "minimax-m3",
         "opus-4-8",
@@ -3060,52 +3894,86 @@
     {
       "family": "seo-content",
       "threshold": 85,
-      "recommended": null,
-      "reason": "no model clears threshold",
-      "candidates_passing": []
+      "recommended": "gpt-5-5",
+      "reason": "cheapest model with quality >= 85",
+      "candidates_passing": [
+        "gpt-5-5",
+        "opus-4-8"
+      ]
     },
     {
       "family": "skill-routing",
       "threshold": 85,
-      "recommended": null,
-      "reason": "no model clears threshold",
-      "candidates_passing": []
+      "recommended": "glm-5.2",
+      "reason": "cheapest model with quality >= 85",
+      "candidates_passing": [
+        "glm-5.2",
+        "gpt-5-5"
+      ]
     }
   ],
   "chart_scatter": [
     {
       "model": "deepseek-v4-flash",
-      "quality": 47.73,
+      "quality": 44.75,
       "price_blended": 0.0,
-      "speed": 82.45,
+      "speed": 88.1,
       "color": "#9B7DEF"
     },
     {
       "model": "deepseek-v4-pro",
-      "quality": 49.5,
+      "quality": 53.09,
       "price_blended": 0.0,
-      "speed": 42.27,
+      "speed": 51.66,
       "color": "#5B8DEF"
     },
     {
+      "model": "glm-5.1",
+      "quality": 88.0,
+      "price_blended": 0.0,
+      "speed": 108.6,
+      "color": "#F9A8D4"
+    },
+    {
+      "model": "glm-5.2",
+      "quality": 92.75,
+      "price_blended": 1.3,
+      "speed": null,
+      "color": "#DB2777"
+    },
+    {
       "model": "gpt-5-5",
-      "quality": 56.18,
+      "quality": 84.45,
       "price_blended": 5.625,
-      "speed": 60.04,
+      "speed": 63.55,
       "color": "#10A37F"
     },
     {
+      "model": "kimi-k2.6",
+      "quality": 12.0,
+      "price_blended": 0.0,
+      "speed": 33.2,
+      "color": "#F59E0B"
+    },
+    {
+      "model": "minimax-m2.7",
+      "quality": 77.0,
+      "price_blended": 0.0,
+      "speed": 42.0,
+      "color": "#2DD4BF"
+    },
+    {
       "model": "minimax-m3",
-      "quality": 53.7,
+      "quality": 56.18,
       "price_blended": 0.75,
-      "speed": 31.21,
+      "speed": 34.85,
       "color": "#00B8A9"
     },
     {
       "model": "opus-4-8",
-      "quality": 55.36,
+      "quality": 76.55,
       "price_blended": 15.0,
-      "speed": 42.38,
+      "speed": 56.44,
       "color": "#D4763B"
     },
     {

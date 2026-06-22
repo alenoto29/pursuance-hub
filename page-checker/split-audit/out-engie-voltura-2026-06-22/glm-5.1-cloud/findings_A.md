@@ -1,0 +1,12 @@
+- **[MEDIO]** Registro misto tu/impersonale — ITALIANO — Sez. FAQ — "quando si cambia fornitore o si attiva" vs registro tu — Unificare in seconda persona: "quando cambi fornitore o attivi".
+- **[BASSO]** Spaziatura punteggiatura — ITALIANO — Varie — "documenti .", "Engie ,", "ARERA ." — Rimuovere lo spazio prima di virgola e punto.
+- **[MEDIO]** Ripetizione lessicale — ITALIANO — Sez. Documenti — "Dati anagrafici del nuovo intestatario... e email del nuovo intestatario" — Sostituire il secondo con "e la sua email".
+- **[MEDIO]** Incoerenza numerica — ITALIANO — Intro vs Sez. Costi — Intro cita "48,88€", la tabella sotto cita totale "€ 73,88 - € 78,88" — Chiarire la composizione del costo o uniformare i dati.
+- **[MEDIO]** H1 troppo lungo — AI/SPAM — H1 — 82 caratteri (limite 80ch) — Accorciare, es: "Engie voltura: guida a costi, tempi e documenti".
+- **[BASSO]** H2 troppo corto — AI/SPAM — H2 "FAQ" — 3 caratteri (<15ch) — Espandere, es: "Domande frequenti sulla voltura Engie".
+- **[MEDIO]** Near-duplicate heading — AI/SPAM — H2 vs H3 — "Come fare la voltura con Engie?" (H3) condivide le prime 5 parole con l'H2 omonimo — Riscrivere H3, es: "Procedura per la voltura Engie".
+- **[MEDIO]** AI filler phrase — AI/SPAM — Sez. Voltura mortis causa — "è importante considerare che" — Eliminare la frase riempitiva, andare diretti al concetto.
+- **[CRITICO]** Anchor self-referencing — INTERNAL LINKING — Introduzione — 4 link ("Procedura", "Documenti", "Costi", "Tempistiche") puntano all'URL della pagina stessa senza fragment — Aggiungere #anchor di sezione o rimuovere i link in-body.
+- **[MEDIO]** Anchor generico — INTERNAL LINKING — Sez. Procedura e Tariffe — "Scopri ora la classifica", "Leggi l'articolo" (x3) — Sostituire con anchor descrittivi: "offerte luce mercato libero", "disdire il contratto Engie", "recensioni Engie".
+---
+2 critici | 6 medi | 2 bassi — Verdetto: Sufficiente, necessita correzioni di coerenza, ridondanza AI e fix strutturali ai link.

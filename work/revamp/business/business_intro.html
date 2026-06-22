@@ -1,62 +1,71 @@
-<ppn-intro>Scegliere la giusta <strong>offerta luce e gas per la tua azienda</strong> incide direttamente sui <strong>costi energetici mensili</strong>. In questa guida confronti le <strong>tariffe business aggiornate a $italy_mese_anno$</strong> per Partita IVA, sia a <strong>prezzo fisso</strong> sia indicizzate, sui dati del Portale Offerte ARERA. Tra le più competitive a prezzo fisso: <strong>Illumia Prezzo Garantito Luce</strong> (0,1410&nbsp;€/kWh) e <strong>Magis Proxima Fix Luce</strong> (0,1379&nbsp;€/kWh); tra le indicizzate <strong>Magis Proxima Small</strong> (PUN&nbsp;+&nbsp;0,0132&nbsp;€/kWh). Un esperto Papernest ti aiuta ad attivare l'offerta più adatta alla tua attività.</ppn-intro>
+<ppn-intro>Confrontare le <strong>offerte luce e gas business</strong> aiuta aziende e Partita IVA a capire quanto incidono prezzo energia, quota fissa e indicizzazione sui costi mensili. In questa guida trovi una <strong>selezione di tariffe business aggiornata a $italy_mese_anno$</strong>, costruita sui dati del Portale Offerte ARERA per un profilo tipo da 4.000 kWh/anno, 6 kW e 2.000 Smc/anno.</ppn-intro>
 
 <style>
-  a.tkb-pill {
+  .tkb-intro-links {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .tkb-intro-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .tkb-intro-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 40px;
+    min-height: 40px;
     padding: 0 16px;
     border-radius: 8px;
     border: 1px solid #5a52ff;
     background-color: #ffffff;
     color: #5a52ff;
-    font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 16px;
     font-weight: 500;
     text-decoration: none;
     margin-right: 12px;
-    margin-bottom: 10px;
-    transition: background-color 0.3s ease;
+    margin-bottom: 12px;
   }
-  a.tkb-pill:hover { background-color: #f1f0ff; }
+  .tkb-intro-link:hover {
+    background-color: #f1f0ff;
+  }
   .tkb-date-pill {
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
     background-color: #f6f5ff;
     border: 1px solid #ceccff;
-    border-radius: 99px;
+    border-radius: 9999px;
     margin-bottom: 12px;
   }
-  .tkb-date-pill span.tkb-dot {
-    height: 8px; width: 8px;
+  .tkb-date-pill-dot {
+    width: 8px;
+    height: 8px;
     background-color: #5a52ff;
-    border-radius: 50%;
+    border-radius: 9999px;
     display: inline-block;
     margin-right: 8px;
   }
-  .tkb-date-pill span.tkb-lbl {
-    font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 11px; font-weight: 800; color: #5a52ff;
+  .tkb-date-pill-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #5a52ff;
   }
 </style>
 
 <div class="tkb-date-pill">
-  <span class="tkb-dot"></span>
-  <span class="tkb-lbl">Prezzi pubblici dei fornitori aggiornati a: $IT_today_date$</span>
+  <span class="tkb-date-pill-dot"></span>
+  <span class="tkb-date-pill-label">Prezzi pubblici dei fornitori aggiornati a: $IT_today_date$</span>
 </div>
 
-<div style="max-width: 100%; overflow-x: auto;">
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
-    <a class="tkb-pill" href="#dual">Luce + Gas</a>
-    <a class="tkb-pill" href="#luce">Luce</a>
-    <a class="tkb-pill" href="#gas">Gas</a>
+<div class="tkb-intro-links">
+  <div class="tkb-intro-links-row">
+    <a class="tkb-intro-link" href="#luce-business-podio">Luce business</a>
+    <a class="tkb-intro-link" href="#gas">Gas business</a>
   </div>
 </div>
-
-<ppn-cta-block-double class="show-call-opened" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" first-cta-active-mode="call" text-title="Le bollette della tua azienda sono troppo care? Chiama un esperto Papernest e risparmia subito!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
-
-<ppn-cta-block-double class="show-call-closed" style="--primary-color: #5a52ff; --cta-txt-color: white; --cta-hover-color: #5a52ff; --cta-bg-color: #00c5af;" type="default" picture-url="" text-title="Le bollette della tua azienda sono troppo care? Fatti richiamare da un esperto Papernest e risparmia subito!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00c5af" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>
+$IT_NRJ0_no_foto_menu_mobile$
+<ppn-cta-block-double style="--primary-color: #5a52ff; --cta-txt-color: #ffffff; --cta-hover-color: #5a52ff; --cta-bg-color: #02c5ae;" type="default" picture-url="" first-cta-active-mode="call" text-title="Vuoi confrontare le offerte luce e gas per la tua azienda? Chiama un esperto Papernest." compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#02c5ae" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
 
 Inviando i dati si accetta l'<a href="https://www.papernest.it/confidenzialita/" target="_blank" rel="noopener">informativa sulla privacy</a>

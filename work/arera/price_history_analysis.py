@@ -29,7 +29,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SNAPSHOT_DATES = [
     "2026-03-23", "2026-03-31", "2026-04-07", "2026-04-13",
     "2026-04-15", "2026-04-22", "2026-04-27", "2026-05-04",
-    "2026-05-18", "2026-06-01",
+    "2026-05-18", "2026-06-01", "2026-06-17", "2026-06-22",
 ]
 
 # Overrides for snapshot dirs with non-standard naming

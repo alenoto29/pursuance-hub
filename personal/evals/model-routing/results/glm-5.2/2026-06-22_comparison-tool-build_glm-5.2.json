@@ -1,0 +1,34 @@
+{
+  "date": "2026-06-22",
+  "case": "comparison-tool-build",
+  "family": "full-build",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 96,
+  "quality_breakdown": {
+    "Functionality (filter/sort/compare)": 29,
+    "Design / visual polish": 29,
+    "Coverage (price+reviews+punteggio)": 24,
+    "Self-contained & valid": 13
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 95,
+    "gpt-5-5": 97
+  },
+  "judge_divergence": 2,
+  "judge_notes": "Opus: Single self-contained file, no CDN; filter/sort/compare all work; shows punteggio without recomputing; distinctive Papernest palette. Uses bundle data verbatim. | GPT: Meets the offline, data-bound functional requirements with working filters, sorting, and comparison. Design is polished, though still somewhat card-heavy and conventional.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_comparison-tool-build_glm-5.2.output.html",
+  "error": null
+}

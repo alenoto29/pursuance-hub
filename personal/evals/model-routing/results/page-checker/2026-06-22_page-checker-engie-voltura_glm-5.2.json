@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-22",
+  "case": "page-checker-engie-voltura",
+  "family": "page-checker",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 88,
+  "quality_breakdown": {
+    "Real defects found": 31,
+    "No hallucinated findings": 25,
+    "Severity + pillar": 12,
+    "Actionable fixes": 9,
+    "Output contract": 6,
+    "Claim extraction": 5
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88
+  },
+  "judge_divergence": 0,
+  "judge_notes": "Broadest catch incl. the H2/H3 near-duplicate, the 4 fragment-less self-links, generic 'Leggi l'articolo' x3, registro mix, 'ed il', capital weekdays. Counts line claims 3 critici but only 1 CRITICO is tagged (contract slip).",
+  "findings_counts": {
+    "critici": 3,
+    "medi": 6,
+    "bassi": 3
+  },
+  "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/glm-5.2/findings_A.md",
+  "error": null
+}

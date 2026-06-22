@@ -1,391 +1,1077 @@
 <style>
-  /* ===== offerte-business revamp — scope .tkb- / .bpod- ===== */
-  .tkb { font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; color: #212430; }
-  .tkb-meth h3 { font-family: inherit; font-size: 14px; font-weight: 700; color: #212430; margin: 10px 0 4px; }
-  .tkb-meth p, .tkb-meth li { font-size: 13px; line-height: 1.5; }
-
-  /* expert review card */
-  .tkb-expert { border: 1px solid #DDE2F7; border-radius: 12px; padding: 20px; max-width: 1000px; background-color: #f7f5ff; font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .tkb-expert .tkb-eop { display: flex; align-items: center; margin-bottom: 5px; }
-  .tkb-expert .tkb-eop .tkb-ic { width: 40px; height: 40px; border-radius: 8px; display: inline-block; margin-right: 15px; }
-  .tkb-expert .tkb-eop .tkb-ttl { font-weight: 800; color: #5a52ff; font-size: 1.2em; }
-  .tkb-expert .tkb-eop .tkb-sub { display: block; font-size: 0.9em; font-weight: 400; color: #63697f; }
-  .tkb-expert .tkb-rc { color: #212430; margin-top: 15px; }
-  .tkb-expert .tkb-au { display: flex; align-items: center; margin-top: 15px; }
-  .tkb-expert .tkb-au img { border-radius: 50%; width: 50px; height: 50px; margin-right: 10px; }
-  .tkb-expert .tkb-au .tkb-name { font-weight: 700; }
-  .tkb-expert .tkb-au .tkb-date { font-weight: 700; color: #63697f; }
-
-  /* tables */
-  .tkb-tbl-wrap { overflow-x: auto; }
-  .tkb-tbl { width: 100%; border-collapse: collapse; font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .tkb-tbl th { text-align: center; background-color: #5a52ff; color: #ffffff; padding: 12px; border: 1px solid #DDE2F7; font-weight: 800; }
-  .tkb-tbl td { padding: 12px; border: 1px solid #e7e5e4; color: #212430; }
-  .tkb-tbl tr:nth-child(even) td { background-color: #fafaf9; }
-  .tkb-tbl-note { font-size: 12px; color: #63697f; margin-top: 8px; }
-
-  /* supplier nav */
-  .tkb-suppliers { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
-  .tkb-suppliers a { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #5a52ff; background-color: #ffffff; color: #5a52ff; font-size: 16px; font-weight: 500; text-decoration: none; margin-right: 12px; margin-bottom: 10px; transition: background-color 0.3s ease; }
-  .tkb-suppliers a:hover { background-color: #f1f0ff; }
-
-  /* news cards */
-  .tkb-news { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 15px; }
-  .tkb-news-item { width: 30%; border: 1px solid #DDE2F7; border-radius: 12px; box-shadow: 0 2px 12px 1px rgba(127,131,152,0.20); background: #ffffff; display: flex; flex-direction: column; }
-  .tkb-news-item .tkb-pad { padding: 16px; }
-  .tkb-news-item h4 { font-size: 16px; font-weight: 800; color: #212430; margin-bottom: 8px; }
-  .tkb-news-item p { font-size: 14px; color: #63697f; margin-bottom: 12px; }
-  .tkb-news-item a { color: #5a52ff; font-size: 16px; font-weight: 800; text-decoration: none; }
-
-  /* podio toggle */
-  .bpod { font-family: Avenir, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 960px; margin: 0 auto 8px; }
-  .bpod-radio { position: absolute; opacity: 0; pointer-events: none; }
-  .bpod-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
-  .bpod-tablabel { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 20px; border-radius: 99px; border: 1px solid #5a52ff; background: #ffffff; color: #5a52ff; font-weight: 800; font-size: 15px; cursor: pointer; transition: background-color .2s ease; }
-  #bpod-fisso:checked ~ .bpod-tabs label[for="bpod-fisso"],
-  #bpod-indic:checked ~ .bpod-tabs label[for="bpod-indic"] { background: #5a52ff; color: #ffffff; }
-  .bpod-hint { text-align: center; font-size: 13px; color: #63697f; margin: 0 0 16px; }
-  .bpod-panel { display: none; }
-  #bpod-fisso:checked ~ .bpod-panels .bpod-panel--fisso { display: block; }
-  #bpod-indic:checked ~ .bpod-panels .bpod-panel--indic { display: block; }
-  .bpod-row { display: flex; gap: 12px; align-items: stretch; flex-wrap: nowrap; }
-  .bpod-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: #ffffff; border: 1px solid #DDE2F7; border-radius: 12px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127,131,152,0.20); text-align: center; box-sizing: border-box; }
-  .bpod-card--partner { border-color: #5a52ff; }
-  .bpod-badge { display: inline-flex; align-self: center; align-items: center; height: 22px; font-size: 10px; font-weight: 800; padding: 0 10px; border-radius: 99px; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; margin-bottom: 8px; }
-  .bpod-badge--partner { background: #5a52ff; color: #ffffff; }
-  .bpod-badge--np { background: #f6f5ff; color: #5a52ff; border: 1px solid #ceccff; }
-  .bpod-name { font-size: 15px; font-weight: 800; color: #212430; line-height: 1.25; margin-bottom: 8px; min-height: 38px; }
-  .bpod-price { font-size: 22px; font-weight: 800; color: #5a52ff; line-height: 1.1; }
-  .bpod-price small { font-size: 12px; color: #63697f; font-weight: 500; }
-  .bpod-est { font-size: 13px; color: #212430; margin: 6px 0 2px; }
-  .bpod-est strong { color: #5a52ff; }
-  .bpod-quota { font-size: 12px; color: #63697f; margin-bottom: 10px; }
-  .bpod-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 14px; border-radius: 99px; font-weight: 800; font-size: 14px; text-decoration: none; background: #ffffff; color: #5a52ff !important; border: 1px solid #5a52ff; }
-  .bpod-fine { font-size: 11px; color: #63697f; text-align: center; margin: 10px 0 0; }
-
-  /* sticky mobile call bar (Fitts / persistent primary action) */
-  .tkb-sticky { display: none; }
+  .tkb-page {
+    color: #212430;
+  }
+  .tkb-method-box h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #212430;
+    margin: 12px 0 4px;
+  }
+  .tkb-method-box p,
+  .tkb-method-box li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tkb-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .tkb-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tkb-table th {
+    text-align: center;
+    background-color: #5a52ff;
+    color: #ffffff;
+    padding: 12px;
+    border: 1px solid #DDE2F7;
+    font-weight: 800;
+  }
+  .tkb-table td {
+    padding: 12px;
+    border: 1px solid #e7e5e4;
+    color: #212430;
+    vertical-align: top;
+  }
+  .tkb-table tr:nth-child(even) td {
+    background-color: #fafaf9;
+  }
+  .tkb-table-note {
+    font-size: 12px;
+    color: #63697f;
+    margin-top: 8px;
+  }
+  .tkb-expert-card {
+    border: 1px solid #DDE2F7;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 1000px;
+    background-color: #f7f5ff;
+    margin: 20px 0;
+  }
+  .tkb-expert-head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tkb-expert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-right: 16px;
+  }
+  .tkb-expert-title {
+    font-weight: 800;
+    color: #5a52ff;
+    font-size: 18px;
+  }
+  .tkb-expert-subtitle {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #63697f;
+  }
+  .tkb-expert-copy {
+    color: #212430;
+    margin-top: 16px;
+  }
+  .tkb-expert-author {
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .tkb-expert-photo {
+    border-radius: 9999px;
+    width: 50px;
+    height: 50px;
+    margin-right: 12px;
+  }
+  .tkb-expert-name {
+    font-weight: 800;
+  }
+  .tkb-expert-date {
+    font-weight: 800;
+    color: #63697f;
+  }
+  .tkb-supplier-nav {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .tkb-supplier-nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .tkb-supplier-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid #5a52ff;
+    background-color: #ffffff;
+    color: #5a52ff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-right: 12px;
+    margin-bottom: 12px;
+  }
+  .tkb-supplier-link:hover {
+    background-color: #f1f0ff;
+  }
+  .tkb-news-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tkb-news-card {
+    width: 30%;
+    border: 1px solid #DDE2F7;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20);
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+  .tkb-news-card-inner {
+    padding: 16px;
+  }
+  .tkb-news-card h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #212430;
+    margin-bottom: 8px;
+  }
+  .tkb-news-card p {
+    font-size: 14px;
+    color: #63697f;
+    margin-bottom: 12px;
+  }
+  .tkb-news-card a {
+    color: #5a52ff;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .tkb-deal-fineprint {
+    font-size: 12px;
+    color: #63697f;
+    text-align: center;
+    margin: 12px 0 0;
+  }
+  .tkb-sticky-bar {
+    display: none;
+  }
   @media (max-width: 768px) {
-    .bpod-row { flex-wrap: wrap; }
-    .bpod-card { flex: 0 0 100%; }
-    .bpod-tablabel { padding: 0 16px; font-size: 14px; }
-    .tkb-news-item { width: 100%; }
-    .tkb-news { flex-direction: column; margin-bottom: 10px; }
-    .tkb-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; gap: 8px; padding: 10px 12px; background: #ffffff; border-top: 1px solid #DDE2F7; box-shadow: 0 -2px 12px 1px rgba(127,131,152,0.20); }
-    .tkb-sticky a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; border-radius: 99px; font-weight: 800; font-size: 15px; text-decoration: none; }
-    .tkb-sticky .tkb-sticky-call { background: #00c5af; color: #ffffff !important; }
+    .tkb-news-card {
+      width: 100%;
+    }
+    .tkb-news-grid {
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+    .tkb-sticky-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      gap: 8px;
+      padding: 12px;
+      background-color: #ffffff;
+      border-top: 1px solid #DDE2F7;
+      box-shadow: 0 -2px 12px 1px rgba(127, 131, 152, 0.20);
+    }
+    .tkb-sticky-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      background-color: #02c5ae;
+      color: #ffffff !important;
+    }
+  }
+  .tkb-page .desktop-card {
+    display: flex;
+  }
+  .tkb-page .mobile-card {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .tkb-page .desktop-card {
+      display: none !important;
+    }
+    .tkb-page .mobile-card {
+      display: flex !important;
+    }
+  }
+  @media (min-width: 769px) {
+    .tkb-page .desktop-card {
+      max-width: 760px !important;
+      padding: 12px !important;
+      gap: 12px !important;
+      margin: 16px auto !important;
+    }
+    .tkb-page .desktop-card > div:first-child {
+      gap: 8px !important;
+    }
+    .tkb-page .desktop-card > div:first-child > div:first-child {
+      height: 40px !important;
+    }
+    .tkb-page .desktop-card > div:first-child > div:nth-child(2) {
+      font-size: 17px !important;
+      line-height: 1.2 !important;
+    }
+    .tkb-page .desktop-card > div:nth-child(2) {
+      font-size: 13px !important;
+      line-height: 1.3 !important;
+    }
+    .tkb-page .desktop-card > div:nth-child(2) div {
+      padding: 10px !important;
+    }
+    .tkb-page .desktop-card > div:last-child > div:nth-child(2) {
+      font-size: 26px !important;
+    }
+    .tkb-page .desktop-card > div:last-child a {
+      margin-top: 12px !important;
+    }
+    .tkb-page .desktop-card > div:last-child a div {
+      padding: 12px 16px !important;
+      font-size: 16px !important;
+    }
   }
 </style>
 
-<div class="tkb">
+<div class="tkb-page">
 
-<h2>Offerte luce business e gas: la selezione di $italy_mese_anno$</h2>
+<h2>Offerte luce business a prezzo fisso</h2>
+<p>Le offerte a prezzo fisso bloccano il prezzo della componente energia per il periodo indicato dal contratto. Sono utili se vuoi rendere pi&ugrave; prevedibile il budget energetico aziendale, sapendo che la stima sotto non include oneri, trasporto, accise e IVA.</p>
 
-<p>Le <strong>offerte luce business</strong> richiedono un confronto accurato tra prezzo energia, quota fissa e servizi inclusi. Gli <strong>esperti energetici di Papernest</strong> hanno analizzato le tariffe luce e gas per <strong>aziende e Partita IVA</strong> dei principali fornitori, sui dati del <strong>Portale Offerte ARERA</strong> aggiornati a $italy_mese_anno$, ordinandole per stima di spesa su un profilo tipo.</p>
-
-<div style="margin: 0 0 6px; max-width: 920px;">
-  <ppn-accordion title="Metodologia: come abbiamo costruito la classifica business" as="div">
-    <div class="tkb-meth">
-      <p style="margin: 0 0 10px;">La classifica considera solo i <strong>principali fornitori nazionali</strong> e i prezzi pubblicati sul <strong>Portale Offerte ARERA</strong>, con un criterio di calcolo uniforme.</p>
-      <h3>Fonti dati e aggiornamento</h3>
-      <ul style="margin: 0 0 10px 18px;">
-        <li><strong>Offerte e prezzi</strong>: Portale Offerte ARERA, snapshot del 17 giugno 2026.</li>
-        <li><strong>PUN</strong> 0,10717 &euro;/kWh e <strong>PSV</strong> 0,5018 &euro;/Smc: rilevazioni di mercato di riferimento.</li>
-        <li><strong>Cadenza</strong>: ricalcolata a ogni nuovo aggiornamento ARERA.</li>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Prezzo Garantito Luce 36</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo luce:</b> 0,140998 &euro;/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 120,00 &euro;/anno</p>
+    <b>Prezzo fisso luce business</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo della componente energia bloccato.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
       </ul>
-      <h3>Profilo di consumo</h3>
-      <p style="margin: 0 0 10px;">Stime su un <strong>profilo microimpresa tipo</strong>: 4.000 kWh/anno luce (6 kW) e 2.000 Smc/anno gas. Con consumi diversi la stima va ricalcolata in proporzione.</p>
-      <h3>Formula di calcolo della stima mensile</h3>
-      <ul style="margin: 0 0 10px 18px;">
-        <li><strong>Indicizzata</strong>: ((PUN o PSV + spread) &times; consumo) + quota fissa, divisa per 12.</li>
-        <li><strong>Fissa</strong>: (prezzo bloccato &times; consumo) + quota fissa, divisa per 12.</li>
-        <li>Le stime includono solo componente energia e quota fissa. <strong>Non includono</strong> oneri di sistema, trasporto, accise e IVA: voci regolate ARERA, uguali per tutti i fornitori.</li>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">57,00 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">4.000 kWh/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: 0,140998 &euro;/kWh</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Prezzo Garantito Luce 36</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">57,00 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">4.000 kWh/anno</div>
+      <div style="font-size: 10px; color: #63697f;">0,140998 &euro;/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,140998 &euro;/kWh &middot; <b>Quota fissa:</b> 120,00 &euro;/anno
+    <div style="margin-top: 4px;"><b>Prezzo fisso luce business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo della componente energia bloccato.</li>
+        <li style="margin-bottom: 5px;">Profilo 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
       </ul>
-      <h3>Relazione con i fornitori</h3>
-      <p style="margin: 0 0 10px;">Papernest &egrave; un <strong>intermediario indipendente</strong>. L'eventuale accordo commerciale con un fornitore <strong>non influenza i prezzi che paghi</strong> (sono quelli pubblicati sul Portale Offerte ARERA), ma rende possibile l'attivazione assistita con il nostro supporto.</p>
-      <h3>Limiti delle stime</h3>
-      <p style="margin: 0;">Le stime sono indicative e <strong>non costituiscono un preventivo</strong>. Il costo reale in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a> dipende da consumi effettivi, fasce orarie, zona, oneri e imposte. Consulta sempre la Scheda Sintetica del fornitore.</p>
     </div>
-  </ppn-accordion>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
 </div>
 
-<!-- ===== PODIO LUCE — toggle Fisso/Indicizzato (CSS radio-gate, WP-safe, no JS) ===== -->
-<div class="bpod">
-  <input type="radio" name="bpod-tab" id="bpod-fisso" class="bpod-radio" checked>
-  <input type="radio" name="bpod-tab" id="bpod-indic" class="bpod-radio">
-
-  <div class="bpod-tabs">
-    <label class="bpod-tablabel" for="bpod-fisso">Prezzo fisso</label>
-    <label class="bpod-tablabel" for="bpod-indic">Indicizzato</label>
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Magis Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Proxima Fix Smart Luce</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
   </div>
-
-  <p class="bpod-hint">Selezione luce business per Partita IVA, ordinata per stima di spesa crescente. Cerchi il gas? <a href="#gas">Vai alle offerte gas business &darr;</a></p>
-
-  <div class="bpod-panels">
-
-    <div class="bpod-panel bpod-panel--fisso">
-      <div class="bpod-row">
-
-        <div class="bpod-card bpod-card--partner">
-          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Illumia Prezzo Garantito Luce</div>
-          <div class="bpod-price">0,1410 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~57&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 120&euro;/anno &middot; prezzo bloccato</div>
-          <a class="bpod-cta" href="https://www.illumia.it/" target="_blank" rel="nofollow noopener">Scopri sul sito Illumia</a>
-        </div>
-
-        <div class="bpod-card bpod-card--partner">
-          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Magis Proxima Fix Smart Luce</div>
-          <div class="bpod-price">0,1379 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~58&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 140&euro;/anno &middot; prezzo bloccato</div>
-          <a class="bpod-cta" href="https://www.magisenergia.it/it/business/offerte-luce-business" target="_blank" rel="nofollow noopener">Scopri sul sito Magis</a>
-        </div>
-
-        <div class="bpod-card">
-          <span class="bpod-badge bpod-badge--np">Non partner</span>
-          <div class="bpod-name">Dolomiti Fisso Luce 36 Corporate</div>
-          <div class="bpod-price">0,1489 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~62&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 150&euro;/anno &middot; bloccato 36 mesi</div>
-          <a class="bpod-cta" href="https://www.dolomitienergia.it/" target="_blank" rel="nofollow noopener">Scopri sul sito Dolomiti</a>
-        </div>
-
-      </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo luce:</b> 0,137900 &euro;/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 140,00 &euro;/anno</p>
+    <b>Prezzo fisso luce business</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo della componente energia bloccato.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
     </div>
-
-    <div class="bpod-panel bpod-panel--indic">
-      <div class="bpod-row">
-
-        <div class="bpod-card bpod-card--partner">
-          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Magis Proxima Small Luce</div>
-          <div class="bpod-price">PUN + 0,0132 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~53&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 160&euro;/anno &middot; energia rinnovabile</div>
-          <a class="bpod-cta" href="https://www.magisenergia.it/it/business/offerte-luce-business" target="_blank" rel="nofollow noopener">Scopri sul sito Magis</a>
-        </div>
-
-        <div class="bpod-card bpod-card--partner">
-          <span class="bpod-badge bpod-badge--partner">Partner di papernest</span>
-          <div class="bpod-name">Illumia Over 50 Autentico</div>
-          <div class="bpod-price">PUN + 0,0129 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~54&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 168&euro;/anno</div>
-          <a class="bpod-cta" href="https://www.illumia.it/" target="_blank" rel="nofollow noopener">Scopri sul sito Illumia</a>
-        </div>
-
-        <div class="bpod-card">
-          <span class="bpod-badge bpod-badge--np">Non partner</span>
-          <div class="bpod-name">Acea Energia Sprint Business</div>
-          <div class="bpod-price">PUN + 0,0164 <small>&euro;/kWh</small></div>
-          <div class="bpod-est">Stima: <strong>~54&euro;/mese</strong></div>
-          <div class="bpod-quota">Quota fissa 156&euro;/anno</div>
-          <a class="bpod-cta" href="https://www.aceaenergia.it/offerte-business/acea-sprint-business" target="_blank" rel="nofollow noopener">Scopri sul sito Acea</a>
-        </div>
-
-      </div>
-    </div>
-
   </div>
-  <p class="bpod-fine">Stime su profilo microimpresa tipo (4.000 kWh/anno luce, PUN 0,10717 &euro;/kWh, dati ARERA giu 2026), sola componente energia + quota fissa, IVA esclusa. Non costituiscono un preventivo &mdash; vedi metodologia sopra.</p>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">57,63 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">4.000 kWh/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: 0,137900 &euro;/kWh</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
 </div>
 
-<p>La selezione considera <strong>convenienza economica</strong>, <strong>trasparenza contrattuale</strong>, qualit&agrave; dell'assistenza e coerenza con il profilo di consumo di <strong>imprese e professionisti con Partita IVA</strong>.</p>
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Magis Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Proxima Fix Smart Luce</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">57,63 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">4.000 kWh/anno</div>
+      <div style="font-size: 10px; color: #63697f;">0,137900 &euro;/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,137900 &euro;/kWh &middot; <b>Quota fissa:</b> 140,00 &euro;/anno
+    <div style="margin-top: 4px;"><b>Prezzo fisso luce business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo della componente energia bloccato.</li>
+        <li style="margin-bottom: 5px;">Profilo 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+</div>
 
-<div class="tkb-expert">
-  <div class="tkb-eop">
-    <img class="tkb-ic" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Papernest">
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Dolomiti Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Fisso Luce 36 Corporate</div>
+    <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Non partner</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo luce:</b> 0,148900 &euro;/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 150,00 &euro;/anno</p>
+    <b>Prezzo fisso luce business</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo della componente energia bloccato.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">62,13 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">4.000 kWh/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: 0,148900 &euro;/kWh</div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Dolomiti Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Fisso Luce 36 Corporate</div>
+      <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Non partner</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">62,13 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">4.000 kWh/anno</div>
+      <div style="font-size: 10px; color: #63697f;">0,148900 &euro;/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> 0,148900 &euro;/kWh &middot; <b>Quota fissa:</b> 150,00 &euro;/anno
+    <div style="margin-top: 4px;"><b>Prezzo fisso luce business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo della componente energia bloccato.</li>
+        <li style="margin-bottom: 5px;">Profilo 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+</div>
+
+<p class="tkb-deal-fineprint">Stime su 4.000 kWh/anno e 6 kW, sola componente energia + quota fissa venditore. Non costituiscono un preventivo.</p>
+$IT_NRJ0_simulatore_bolletta_fullwidth$
+<h2>Offerte luce business a prezzo indicizzato</h2>
+<p>Le offerte indicizzate seguono il PUN: il prezzo finale cambia in base all'andamento del mercato e allo spread applicato dal fornitore. Sono adatte se vuoi restare allineato al mercato, accettando una bolletta meno prevedibile mese per mese.</p>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Magis Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Proxima Small Luce</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo luce:</b> PUN + 0,013200 &euro;/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 160,00 &euro;/anno</p>
+    <b>Prezzo indicizzato luce business</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo indicizzato al PUN con spread applicato dal fornitore.</li>
+        <li style="margin-bottom: 8px;">Stima con PUN 0,10717 &euro;/kWh su 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">53,46 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">4.000 kWh/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: PUN + 0,013200 &euro;/kWh</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/04/images.png" alt="Magis Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Proxima Small Luce</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">53,46 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">4.000 kWh/anno</div>
+      <div style="font-size: 10px; color: #63697f;">PUN + 0,013200 &euro;/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,013200 &euro;/kWh &middot; <b>Quota fissa:</b> 160,00 &euro;/anno
+    <div style="margin-top: 4px;"><b>Prezzo indicizzato luce business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo indicizzato al PUN con spread.</li>
+        <li style="margin-bottom: 5px;">Stima con PUN 0,10717 &euro;/kWh.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+</div>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/03/logo-acea.png" alt="Acea Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Acea Energia Sprint</div>
+    <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Non partner</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo luce:</b> PUN + 0,016400 &euro;/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 156,00 &euro;/anno</p>
+    <b>Prezzo indicizzato luce business</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo indicizzato al PUN con spread applicato dal fornitore.</li>
+        <li style="margin-bottom: 8px;">Stima con PUN 0,10717 &euro;/kWh su 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">54,19 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">4.000 kWh/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: PUN + 0,016400 &euro;/kWh</div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/03/logo-acea.png" alt="Acea Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Acea Energia Sprint</div>
+      <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Non partner</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">54,19 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">4.000 kWh/anno</div>
+      <div style="font-size: 10px; color: #63697f;">PUN + 0,016400 &euro;/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,016400 &euro;/kWh &middot; <b>Quota fissa:</b> 156,00 &euro;/anno
+    <div style="margin-top: 4px;"><b>Prezzo indicizzato luce business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo indicizzato al PUN con spread.</li>
+        <li style="margin-bottom: 5px;">Stima con PUN 0,10717 &euro;/kWh.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+</div>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png" alt="Iren" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Tua Azienda Luce Variabile</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo luce:</b> PUN + 0,019800 &euro;/kWh
+    <p style="margin-top: 4px;"><b>Quota fissa:</b> 180,00 &euro;/anno</p>
+    <b>Prezzo indicizzato luce business</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo indicizzato al PUN con spread applicato dal fornitore.</li>
+        <li style="margin-bottom: 8px;">Stima con PUN 0,10717 &euro;/kWh su 4.000 kWh/anno e 6 kW.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">57,32 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">4.000 kWh/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: PUN + 0,019800 &euro;/kWh</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png" alt="Iren" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Tua Azienda Luce Variabile</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">57,32 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">4.000 kWh/anno</div>
+      <div style="font-size: 10px; color: #63697f;">PUN + 0,019800 &euro;/kWh</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo luce:</b> PUN + 0,019800 &euro;/kWh &middot; <b>Quota fissa:</b> 180,00 &euro;/anno
+    <div style="margin-top: 4px;"><b>Prezzo indicizzato luce business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo indicizzato al PUN con spread.</li>
+        <li style="margin-bottom: 5px;">Stima con PUN 0,10717 &euro;/kWh.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+</div>
+
+<p class="tkb-deal-fineprint">Stime su 4.000 kWh/anno e 6 kW, PUN 0,10717 &euro;/kWh, sola componente energia + quota fissa venditore. Non costituiscono un preventivo.</p>
+
+<p>Per un confronto completo considera anche consumo annuo, distribuzione oraria e tipo di attivit&agrave;. Se gestisci un negozio, un bar o un locale aperto al pubblico, puoi approfondire la <a href="https://www.papernest.it/luce-gas/business/attivita-commerciali/">guida luce e gas per attivit&agrave; commerciali</a> e la guida su <a href="https://www.papernest.it/luce-gas/business/attivita-commerciali/consumo-kw/">quanti kW servono per un ristorante, un bar o una pizzeria</a>.</p>
+
+<div class="tkb-expert-card">
+  <div class="tkb-expert-head">
+    <img class="tkb-expert-icon" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/03/papernest-favicon.png" alt="Papernest">
     <div>
-      <span class="tkb-ttl">L'opinione del nostro esperto: fisso o indicizzato per la tua azienda?</span>
-      <span class="tkb-sub">Analisi editoriale Papernest</span>
+      <span class="tkb-expert-title">L'opinione del nostro esperto: fisso o indicizzato per la tua azienda?</span>
+      <span class="tkb-expert-subtitle">Analisi editoriale Papernest</span>
     </div>
   </div>
-  <div class="tkb-rc">
-    <em><p>"Se l'azienda vuole <strong>budget prevedibile</strong>, una luce a <strong>prezzo fisso</strong> come Illumia Prezzo Garantito o Magis Proxima Fix blocca il costo per tutta la durata del contratto. Se invece i consumi variano e vuoi seguire il mercato, un'<strong>indicizzata al PUN</strong> con spread basso (oggi Magis Proxima Small e Acea Sprint hanno tra i migliori) di solito costa meno nel medio periodo. La differenza vera tra fornitori si gioca su spread e quota fissa: con il supporto Papernest attivi quella giusta per il tuo profilo."</p></em>
+  <div class="tkb-expert-copy">
+    <p><em>"Se l'azienda vuole budget prevedibile, una tariffa luce a prezzo fisso pu&ograve; aiutare a stabilizzare la spesa per la durata prevista dal contratto. Se invece accetti variazioni mensili legate al mercato, un'offerta indicizzata al <a href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">PUN</a> con spread contenuto pu&ograve; essere adatta. La scelta va fatta guardando anche quota fissa, fasce orarie e consumo reale dell'attivit&agrave;."</em></p>
   </div>
-  <div class="tkb-au">
-    <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri">
+  <div class="tkb-expert-author">
+    <img class="tkb-expert-photo" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/1674158856685.jpeg" alt="Daniele Pjetri">
     <div>
-      <div class="tkb-name"><u><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></u></div>
-      <div class="tkb-role">Esperto in energia</div>
-      <div class="tkb-date">Ultimo aggiornamento: <strong>$italy_mese_anno$</strong></div>
+      <div class="tkb-expert-name"><a href="https://www.papernest.it/redazione/daniele-pjetri/">Daniele Pjetri</a></div>
+      <div>Esperto in energia</div>
+      <div class="tkb-expert-date">Ultimo aggiornamento: <strong>$italy_mese_anno$</strong></div>
     </div>
   </div>
 </div>
-
-&nbsp;
 
 <ppn-callout type="info" title="&#128161; Papernest ti consiglia!">
-Ricorda: la scelta tra <strong>offerte luce business indicizzate o a prezzo fisso</strong> dipende dal tuo profilo di consumo. Se l'azienda ha picchi stagionali, una tariffa indicizzata pu&ograve; essere utile; se preferisci budget prevedibile, valuta offerte a prezzo bloccato e verifica sempre condizioni di rinnovo e quota fissa.
+La scelta tra <strong>offerte luce business indicizzate o a prezzo fisso</strong> dipende dal tuo profilo di consumo. Se l'azienda ha picchi stagionali, una tariffa indicizzata pu&ograve; seguire meglio il mercato; se preferisci budget prevedibile, valuta offerte a prezzo bloccato e verifica sempre quota fissa, durata e condizioni di rinnovo.
 </ppn-callout>
 
-&nbsp;
-
-<!-- ===== SIMULATORE (costante WP) — confermare nome esatto della costante ===== -->
-<h3>Simula la spesa energetica della tua azienda</h3>
-<p>Rispondi a poche domande sul profilo di consumo e ottieni una stima della spesa con le offerte business pi&ugrave; adatte.</p>
-$IT_NRJ_CTA_Simulatore$
-
-&nbsp;
-
-<ppn-cta-fullwidth title="Vuoi attivare una delle offerte luce business pi&ugrave; adatte alla tua azienda? Contattaci subito!" info-text="Annuncio: servizio senza costi aggiuntivi" hover-text="Papernest supporta il confronto tra fornitori business con consulenza dedicata">
+<ppn-cta-fullwidth title="Vuoi confrontare le offerte luce e gas per la tua azienda? Contatta Papernest." info-text="Annuncio: servizio senza costi aggiuntivi" hover-text="Papernest supporta il confronto tra fornitori business con consulenza dedicata">
   <ppn-cta call-href="tel:0294756803" call-text="02 94 75 68 03" cta-color="primary" cta-radius="round" cta-call-icon="phone" cta-position="left" cta-width-mobile="full" data-layer-target="ppn-cta-fullwidth-single"></ppn-cta>
 </ppn-cta-fullwidth>
 
-<h2 id="luce">Quali offerte luce business convengono oggi per Partita IVA?</h2>
+<h2 id="luce">Quali offerte luce business valutare per Partita IVA?</h2>
 
-<p>Le <strong>offerte luce business</strong> non sono tutte uguali: cambiano spread, quota fissa, eventuale multioraria e servizi inclusi. Di seguito le principali <strong>tariffe luce Partita IVA</strong> dei fornitori nazionali, da dati <strong>Portale Offerte ARERA</strong> a $italy_mese_anno$, ordinate dalla pi&ugrave; conveniente.</p>
+<p>La tabella riporta una selezione di tariffe luce dei principali fornitori nazionali, ordinate per stima mensile crescente sul profilo ARERA indicato. Per un confronto pi&ugrave; ampio tra prezzo fisso, indicizzato e condizioni di mercato puoi consultare anche il <a href="https://www.papernest.it/luce-gas/compara/">confronto tariffe luce e gas</a>.</p>
 
-<div class="tkb-tbl-wrap">
-  <table class="tkb-tbl">
+<div class="tkb-table-wrap">
+  <table class="tkb-table">
     <tbody>
       <tr>
-        <th>Offerta luce business</th>
-        <th>&#128161; Prezzo energia</th>
-        <th>Tipo</th>
+        <th>Offerta</th>
+        <th>Prezzo</th>
+        <th>Stima</th>
       </tr>
-      <tr><td><strong>Magis Proxima Small Luce</strong> &#9733;</td><td>PUN + 0,0132 &euro;/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Illumia Over 50 Autentico</strong> &#9733;</td><td>PUN + 0,0129 &euro;/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Acea Energia Sprint Business</strong></td><td>PUN + 0,0164 &euro;/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Illumia Luce Premium Flex Business</strong> &#9733;</td><td>PUN + 0,0250 &euro;/kWh</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Magis Proxima Fix Smart Luce</strong> &#9733;</td><td>0,1379 &euro;/kWh</td><td>Fisso</td></tr>
-      <tr><td><strong>Illumia Prezzo Garantito Luce</strong> &#9733;</td><td>0,1410 &euro;/kWh</td><td>Fisso</td></tr>
-      <tr><td><strong>Dolomiti Fisso Luce 36 Corporate</strong></td><td>0,1489 &euro;/kWh</td><td>Fisso</td></tr>
-      <tr><td><strong>A2A Prezzo Sicuro Verde Business</strong></td><td>0,1520 &euro;/kWh</td><td>Fisso</td></tr>
+      <tr><td><strong>Magis Proxima Small Luce</strong></td><td>PUN + 0,013200 &euro;/kWh</td><td>53,46 &euro;/mese</td></tr>
+      <tr><td><strong>Acea Energia Sprint</strong></td><td>PUN + 0,016400 &euro;/kWh</td><td>54,19 &euro;/mese</td></tr>
+      <tr><td><strong>Engie eFLEX</strong></td><td>PUN + 0,020000 &euro;/kWh</td><td>56,39 &euro;/mese</td></tr>
+      <tr><td><strong>Illumia Prezzo Garantito Luce 36</strong></td><td>0,140998 &euro;/kWh</td><td>57,00 &euro;/mese</td></tr>
+      <tr><td><strong>Iren Tua Azienda Luce Variabile</strong></td><td>PUN + 0,019800 &euro;/kWh</td><td>57,32 &euro;/mese</td></tr>
+      <tr><td><strong>Magis Proxima Fix Smart Luce</strong></td><td>0,137900 &euro;/kWh</td><td>57,63 &euro;/mese</td></tr>
+      <tr><td><strong>Dolomiti Fisso Luce 36 Corporate</strong></td><td>0,148900 &euro;/kWh</td><td>62,13 &euro;/mese</td></tr>
+      <tr><td><strong>A2A Prezzo Sicuro Verde Business</strong></td><td>0,152000 &euro;/kWh</td><td>65,67 &euro;/mese</td></tr>
+      <tr><td><strong>Enel Business Luce</strong></td><td>0,166000 &euro;/kWh</td><td>68,33 &euro;/mese</td></tr>
     </tbody>
   </table>
-  <p class="tkb-tbl-note">&#9733; = fornitore partner di papernest, attivabile con il nostro supporto. Prezzi della sola componente energia (dati ARERA giu 2026), IVA esclusa; la quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
+  <p class="tkb-table-note">Le stime sono su 4.000 kWh/anno e 6 kW, sola componente energia + quota fissa venditore, IVA esclusa; non costituiscono un preventivo.</p>
 </div>
 
-<ppn-help info-text="Le offerte luce <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/pun/'>PUN</a> (Prezzo Unico Nazionale), ovvero il <strong>costo all'ingrosso dell'energia elettrica</strong> nel mercato italiano. Il prezzo dell'energia <strong>pu&ograve; variare ogni mese</strong> in base all'andamento del mercato elettrico." color-background="main" color-text="font-c-global" disable-padding="">
+<ppn-help info-text="Le offerte luce indicizzate sono legate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/pun/'>PUN</a>, il prezzo di riferimento dell'energia elettrica all'ingrosso. Il prezzo pu&ograve; variare ogni mese in base all'andamento del mercato." color-background="main" color-text="font-c-global" disable-padding="">
 </ppn-help>
 
 <ppn-callout type="info" title="&#128161; Attenzione alle fasce orarie!">
-Le <strong>offerte luce business</strong> possono prevedere prezzi diversi per fasce F1, F2 e F3. Prima di attivare una tariffa, verifica il profilo orario dei consumi aziendali: con attivit&agrave; diurne pu&ograve; convenire una struttura diversa rispetto a chi consuma soprattutto in fascia serale o nel weekend.
+Le <strong>offerte luce business</strong> possono prevedere prezzi diversi per fasce F1, F2 e F3. Prima di scegliere una tariffa, verifica quando la tua azienda consuma di pi&ugrave;: un'attivit&agrave; diurna pu&ograve; avere esigenze diverse da chi lavora soprattutto la sera o nel weekend.
 </ppn-callout>
-
-&nbsp;
 
 <h2 id="gas">Offerte gas business per imprese e Partita IVA</h2>
 
-<p>Per molte attivit&agrave; il gas incide in modo rilevante sulla spesa energetica annuale. Le <strong>offerte gas business</strong> dedicate a imprese e Partita IVA possono essere a prezzo fisso o indicizzate al mercato: confrontare spread, quota fissa e servizi di assistenza &egrave; essenziale per scegliere bene.</p>
+<p>Per molte attivit&agrave; il gas incide in modo rilevante sulla spesa annuale. Le offerte gas business dedicate a imprese e Partita IVA possono essere a prezzo fisso o indicizzate al <a href="https://www.papernest.it/luce-gas/mercato-energetico/psv/">PSV</a>: confrontare spread, quota fissa e assistenza &egrave; essenziale per scegliere condizioni coerenti con il profilo aziendale.</p>
 
-<div class="tkb-tbl-wrap">
-  <table class="tkb-tbl">
+<h2>Offerte gas business a prezzo fisso</h2>
+<p>Le offerte gas a prezzo fisso bloccano il prezzo della materia prima gas per la durata prevista dal contratto. Sono indicate se vuoi maggiore prevedibilit&agrave; sulla spesa, ricordando che la stima sotto non include oneri, trasporto, imposte e IVA.</p>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Over Blindato Gas 36</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo gas:</b> 0,519000 &euro;/Smc
+    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo fisso gas business</p>
+    <b>Stima su 2.000 Smc/anno</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo della materia prima gas bloccato.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">96,40 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">2.000 Smc/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: 0,519000 &euro;/Smc</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Over Blindato Gas 36</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">96,40 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">2.000 Smc/anno</div>
+      <div style="font-size: 10px; color: #63697f;">0,519000 &euro;/Smc</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> 0,519000 &euro;/Smc &middot; <b>Tipo:</b> prezzo fisso
+    <div style="margin-top: 4px;"><b>Gas business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo materia prima bloccato.</li>
+        <li style="margin-bottom: 5px;">Profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+</div>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Prezzo Sicuro Gas Business</div>
+    <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Non partner</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo gas:</b> 0,510000 &euro;/Smc
+    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo fisso gas business</p>
+    <b>Stima su 2.000 Smc/anno</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo della materia prima gas bloccato.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">100,00 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">2.000 Smc/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: 0,510000 &euro;/Smc</div>
+    <a href="https://www.papernest.it/luce-gas/business/a2a/" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/01/1280px-a2a_unternehmen.svg_.png" alt="A2A Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Prezzo Sicuro Gas Business</div>
+      <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Non partner</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">100,00 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">2.000 Smc/anno</div>
+      <div style="font-size: 10px; color: #63697f;">0,510000 &euro;/Smc</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> 0,510000 &euro;/Smc &middot; <b>Tipo:</b> prezzo fisso
+    <div style="margin-top: 4px;"><b>Gas business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo materia prima bloccato.</li>
+        <li style="margin-bottom: 5px;">Profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/business/a2a/" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+</div>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png" alt="Iren" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Tua Azienda Gas Fisso</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo gas:</b> 0,581000 &euro;/Smc
+    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo fisso gas business</p>
+    <b>Stima su 2.000 Smc/anno</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo della materia prima gas bloccato.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">111,83 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">2.000 Smc/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: 0,581000 &euro;/Smc</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/04/logo-iren.png" alt="Iren" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Tua Azienda Gas Fisso</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">111,83 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">2.000 Smc/anno</div>
+      <div style="font-size: 10px; color: #63697f;">0,581000 &euro;/Smc</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> 0,581000 &euro;/Smc &middot; <b>Tipo:</b> prezzo fisso
+    <div style="margin-top: 4px;"><b>Gas business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo materia prima bloccato.</li>
+        <li style="margin-bottom: 5px;">Profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+</div>
+
+<p class="tkb-deal-fineprint">Stime su 2.000 Smc/anno, sola componente gas + quota fissa venditore. Non costituiscono un preventivo.</p>
+
+<h2>Offerte gas business a prezzo variabile</h2>
+<p>Le offerte gas a prezzo variabile seguono il PSV pi&ugrave; lo spread applicato dal fornitore. Possono essere adatte se vuoi restare allineato al mercato, accettando una spesa meno prevedibile mese per mese.</p>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Over Limpido Gas</div>
+    <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Partner Papernest</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo gas:</b> PSV + 0,059000 &euro;/Smc
+    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo variabile gas business</p>
+    <b>Stima con PSV 0,5018 &euro;/Smc</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo indicizzato al PSV con spread.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">103,37 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">2.000 Smc/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: PSV + 0,059000 &euro;/Smc</div>
+    <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Over Limpido Gas</div>
+      <div style="display: inline-block; background-color: #f6f5ff; color: #5a52ff; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Partner Papernest</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">103,37 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">2.000 Smc/anno</div>
+      <div style="font-size: 10px; color: #63697f;">PSV + 0,059000 &euro;/Smc</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> PSV + 0,059000 &euro;/Smc &middot; <b>Tipo:</b> prezzo variabile
+    <div style="margin-top: 4px;"><b>Gas business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo indicizzato al PSV con spread.</li>
+        <li style="margin-bottom: 5px;">Profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="tel:0294756803" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;"><div style="width: 100%; padding: 16px 20px; background: #02c5ae; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">02 94 75 68 03</div></a>
+</div>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/03/logo-acea.png" alt="Acea Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Acea Energia Sprint</div>
+    <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Non partner</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo gas:</b> PSV + 0,081500 &euro;/Smc
+    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo variabile gas business</p>
+    <b>Stima con PSV 0,5018 &euro;/Smc</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo indicizzato al PSV con spread.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">110,22 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">2.000 Smc/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: PSV + 0,081500 &euro;/Smc</div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2025/03/logo-acea.png" alt="Acea Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Acea Energia Sprint</div>
+      <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Non partner</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">110,22 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">2.000 Smc/anno</div>
+      <div style="font-size: 10px; color: #63697f;">PSV + 0,081500 &euro;/Smc</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> PSV + 0,081500 &euro;/Smc &middot; <b>Tipo:</b> prezzo variabile
+    <div style="margin-top: 4px;"><b>Gas business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo indicizzato al PSV con spread.</li>
+        <li style="margin-bottom: 5px;">Profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/sprint-web/" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+</div>
+
+<div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 900px; margin: 20px auto; font-family: inherit; gap: 16px; line-height: 1.2;">
+  <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;">
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Dolomiti Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+    <div style="font-size: 20px; font-weight: 800;">Flex Gas Corporate</div>
+    <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Non partner</div>
+  </div>
+  <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 4px; margin-bottom: 4px;"><b>Prezzo gas:</b> PSV + 0,085000 &euro;/Smc
+    <p style="margin-top: 4px;"><b>Tipo:</b> prezzo variabile gas business</p>
+    <b>Stima con PSV 0,5018 &euro;/Smc</b>
+    <div style="margin-top: 12px; background-color: #f6f5ff; color: #212430; padding: 12px; border-radius: 8px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;">Prezzo indicizzato al PSV con spread.</li>
+        <li style="margin-bottom: 8px;">Stima calcolata su profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="width: 30%; text-align: right; display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+    <div style="font-size: 13px; color: #63697f;">Stima mensile*</div>
+    <div style="font-size: 30px; font-weight: 800; color: #5a52ff;">110,30 &euro;</div>
+    <div style="font-size: 12px; color: #212430; margin-top: 4px;">2.000 Smc/anno</div>
+    <div style="font-size: 11px; color: #63697f; margin-top: 4px;">Prezzo: PSV + 0,085000 &euro;/Smc</div>
+    <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/" style="text-decoration: none; display: block; margin-top: 16px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+  </div>
+</div>
+
+<div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5a52ff; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 12px 1px rgba(127, 131, 152, 0.20); max-width: 360px; margin: 20px auto; font-family: inherit; line-height: 1.35; flex-direction: column;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="height: 38px; display: flex; align-items: center; margin-bottom: 6px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/36/2024/12/img-src-4.png" alt="Dolomiti Energia" loading="lazy" style="max-height: 100%; max-width: 100%; object-fit: contain; object-position: left center;"></div>
+      <div style="font-size: 17px; font-weight: 800; margin-top: 4px; line-height: 1.2;">Flex Gas Corporate</div>
+      <div style="display: inline-block; background-color: #fafaf9; color: #63697f; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; margin-top: 4px; text-transform: uppercase;">Non partner</div>
+    </div>
+    <div style="text-align: right; flex-shrink: 0;">
+      <div style="font-size: 11px; color: #63697f;">Stima mensile*</div>
+      <div style="font-size: 26px; font-weight: 800; color: #5a52ff; line-height: 1.1;">110,30 &euro;</div>
+      <div style="font-size: 10px; color: #212430;">2.000 Smc/anno</div>
+      <div style="font-size: 10px; color: #63697f;">PSV + 0,085000 &euro;/Smc</div>
+    </div>
+  </div>
+  <div style="font-size: 13px; margin-bottom: 10px; line-height: 1.4;"><b>Prezzo gas:</b> PSV + 0,085000 &euro;/Smc &middot; <b>Tipo:</b> prezzo variabile
+    <div style="margin-top: 4px;"><b>Gas business</b></div>
+    <div style="margin-top: 10px; background-color: #f6f5ff; color: #212430; padding: 10px; border-radius: 6px; border: 1px solid #5a52ff; line-height: 1.4;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <li style="margin-bottom: 5px;">Prezzo indicizzato al PSV con spread.</li>
+        <li style="margin-bottom: 5px;">Profilo 2.000 Smc/anno.</li>
+        <li style="margin-bottom: 0;">La stima non costituisce un preventivo.</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/dolomiti-energia/" style="text-decoration: none; display: block; margin-top: 10px; color: #ffffff;" rel="noopener"><div style="width: 100%; padding: 16px 20px; background: #5a52ff; color: #ffffff; border-radius: 9999px; font-weight: 800; font-size: 18px; text-align: center; box-sizing: border-box; white-space: nowrap;">Scopri di pi&ugrave;</div></a>
+</div>
+
+<p class="tkb-deal-fineprint">Stime su 2.000 Smc/anno, PSV 0,5018 &euro;/Smc, sola componente gas + quota fissa venditore. Non costituiscono un preventivo.</p>
+
+<div class="tkb-table-wrap">
+  <table class="tkb-table">
     <tbody>
       <tr>
-        <th>Offerta gas business</th>
-        <th>&#128293; Prezzo gas</th>
-        <th>Tipo</th>
+        <th>Offerta</th>
+        <th>Prezzo</th>
+        <th>Stima</th>
       </tr>
-      <tr><td><strong>Illumia Over Limpido Gas</strong> &#9733;</td><td>PSV + 0,0590 &euro;/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Magis Proxima Small Gas</strong> &#9733;</td><td>PSV + 0,0800 &euro;/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Acea Energia Sprint Business</strong></td><td>PSV + 0,0815 &euro;/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>Dolomiti Flex Gas Corporate</strong></td><td>PSV + 0,0850 &euro;/Smc</td><td>Indicizzata</td></tr>
-      <tr><td><strong>A2A Prezzo Sicuro Gas Business</strong></td><td>0,5100 &euro;/Smc</td><td>Fisso</td></tr>
-      <tr><td><strong>Illumia Over Blindato Gas</strong> &#9733;</td><td>0,5190 &euro;/Smc</td><td>Fisso</td></tr>
-      <tr><td><strong>Iren Tua Azienda Gas Fisso</strong> &#9733;</td><td>0,5810 &euro;/Smc</td><td>Fisso</td></tr>
+      <tr><td><strong>Illumia Over Blindato Gas 36</strong></td><td>0,519000 &euro;/Smc</td><td>96,40 &euro;/mese</td></tr>
+      <tr><td><strong>A2A Prezzo Sicuro Gas Business</strong></td><td>0,510000 &euro;/Smc</td><td>100,00 &euro;/mese</td></tr>
+      <tr><td><strong>Illumia Over Limpido Gas</strong></td><td>PSV + 0,059000 &euro;/Smc</td><td>103,37 &euro;/mese</td></tr>
+      <tr><td><strong>Acea Energia Sprint</strong></td><td>PSV + 0,081500 &euro;/Smc</td><td>110,22 &euro;/mese</td></tr>
+      <tr><td><strong>Dolomiti Flex Gas Corporate</strong></td><td>PSV + 0,085000 &euro;/Smc</td><td>110,30 &euro;/mese</td></tr>
+      <tr><td><strong>Magis Proxima Small Gas</strong></td><td>PSV + 0,080000 &euro;/Smc</td><td>110,30 &euro;/mese</td></tr>
+      <tr><td><strong>Iren Tua Azienda Gas Fisso</strong></td><td>0,581000 &euro;/Smc</td><td>111,83 &euro;/mese</td></tr>
+      <tr><td><strong>Engie eFLEX Gas</strong></td><td>PSV + 0,110000 &euro;/Smc</td><td>115,97 &euro;/mese</td></tr>
+      <tr><td><strong>Eni Plenitude Trend Business Gas</strong></td><td>PSV + 0,115000 &euro;/Smc</td><td>118,80 &euro;/mese</td></tr>
+      <tr><td><strong>Enel Fix Business Gas</strong></td><td>0,660000 &euro;/Smc</td><td>125,00 &euro;/mese</td></tr>
     </tbody>
   </table>
-  <p class="tkb-tbl-note">&#9733; = fornitore partner di papernest, attivabile con il nostro supporto. Prezzi della sola componente gas (dati ARERA giu 2026), IVA esclusa; la quota fissa varia per offerta. Verifica sempre la Scheda Sintetica del fornitore.</p>
+  <p class="tkb-table-note">Le stime sono su 2.000 Smc/anno, sola componente gas + quota fissa venditore, IVA esclusa; non costituiscono un preventivo.</p>
 </div>
 
 <h3>Hai pi&ugrave; sedi? Scegli una gestione unica delle forniture</h3>
 
-<p>Se la tua azienda ha pi&ugrave; sedi, conviene confrontare offerte con condizioni uniformi per semplificare budget, attivazioni e monitoraggio dei consumi. Valuta quota fissa per punto di fornitura, supporto operativo e flessibilit&agrave; contrattuale in caso di aperture o trasferimenti.</p>
+<p>Se la tua azienda ha pi&ugrave; sedi, confronta offerte con condizioni uniformi per semplificare budget, attivazioni e monitoraggio dei consumi. Valuta quota fissa per punto di fornitura, supporto operativo e flessibilit&agrave; contrattuale in caso di aperture o trasferimenti.</p>
 
 <ppn-callout type="info" title="&#128161; Consiglio Papernest per aziende multisede">
-Per chi gestisce pi&ugrave; sedi, centralizzare l'analisi di POD/PDR e fasce orarie aiuta a ridurre inefficienze e a scegliere offerte business pi&ugrave; coerenti con i consumi reali.
+Per chi gestisce pi&ugrave; sedi, centralizzare l'analisi di POD/PDR e fasce orarie aiuta a ridurre inefficienze e a scegliere offerte business coerenti con i consumi reali.
 </ppn-callout>
 
-<ppn-help info-text="Le offerte gas <b>variabili</b> sono indicizzate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/psv/'>PSV</a> (Punto di Scambio Virtuale), ovvero il valore di riferimento del <b>prezzo del gas all'ingrosso in Italia</b>. Questo significa che il costo della materia prima <strong>pu&ograve; cambiare ogni mese</strong> in base all'andamento del mercato." color-background="main" color-text="font-c-global" disable-padding="">
+<ppn-help info-text="Le offerte gas indicizzate sono legate al <a href='https://www.papernest.it/luce-gas/mercato-energetico/psv/'>PSV</a>, il valore di riferimento del gas all'ingrosso in Italia. Il costo della materia prima pu&ograve; cambiare ogni mese in base all'andamento del mercato." color-background="main" color-text="font-c-global" disable-padding="">
 </ppn-help>
 
-<caption><p style="text-align: center; font-size: 18px;"><strong>Le domande frequenti degli utenti sulle offerte luce e gas per imprese e P.IVA:</strong></p></caption>
+<h2>Domande frequenti sulle offerte luce e gas per imprese e P.IVA</h2>
 
 <ppn-accordion title="Da cosa dipende il costo di un'offerta luce business?" as="p">
-  <p>Il <strong>costo finale di un'offerta luce business</strong> dipende da variabili di mercato e da elementi contrattuali specifici della tua fornitura:</p>
-  <ul>
-    <li>&#128178; <strong>Andamento dei mercati energetici:</strong> le tariffe indicizzate seguono i prezzi all'ingrosso di <strong>PUN</strong> (luce) e <strong>PSV</strong> (gas).</li>
-    <li>&#128197; <strong>Profilo di consumo:</strong> usare pi&ugrave; energia in fasce di punta (F1) o in periodi stagionali influisce direttamente sulla spesa.</li>
-    <li>&#128161; <strong>Tipo di tariffa:</strong> prezzo fisso o indicizzato, con eventuali servizi aggiuntivi e assistenza dedicata.</li>
-    <li>&#128267; <strong>Consumo complessivo:</strong> pi&ugrave; <strong>kWh</strong> o <strong>Smc</strong> consumi, maggiore sar&agrave; il totale in bolletta.</li>
-    <li>&#128188; <strong>Voci contrattuali:</strong> quota fissa mensile, costi di commercializzazione e condizioni di rinnovo.</li>
-  </ul>
+  <p>Il costo finale di un'offerta luce business dipende da prezzo energia, quota fissa, fasce orarie, consumo complessivo e condizioni contrattuali. Nelle offerte indicizzate incide anche l'andamento del PUN per la luce e del PSV per il gas.</p>
 </ppn-accordion>
 
 <ppn-accordion title="Posso cambiare fornitore con Partita IVA senza interrompere la fornitura?" as="p">
-  <p>S&igrave;, le aziende con <strong>Partita IVA</strong> possono <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/">cambiare fornitore luce e gas</a> senza interruzioni del servizio. Prima del cambio, per&ograve;, &egrave; utile verificare alcuni aspetti contrattuali:</p>
-  <ul>
-    <li>&#128197; <strong>Tempi tecnici:</strong> il passaggio richiede in media alcune settimane, in base a distributore e fornitore.</li>
-    <li>&#128221; <strong>Durata e recesso:</strong> alcune offerte business prevedono vincoli o condizioni specifiche di uscita.</li>
-    <li>&#10060; <strong>Penali o costi di uscita:</strong> in presenza di vincoli contrattuali possono essere previsti costi di chiusura anticipata.</li>
-    <li>&#128222; <strong>Preavviso:</strong> alcuni contratti richiedono un periodo minimo di preavviso prima del cambio.</li>
-  </ul>
-  <p>Prima di procedere, confronta le nuove condizioni con il contratto in corso e verifica sempre i dettagli economici in scheda sintetica.</p>
+  <p>S&igrave;, le aziende con Partita IVA possono <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/">cambiare fornitore luce e gas</a> senza interruzioni del servizio. Prima del cambio verifica durata contrattuale, eventuali costi di uscita, preavviso e dati tecnici della fornitura.</p>
 </ppn-accordion>
 
 <ppn-accordion title="Come attivare un'offerta luce business in modo rapido?" as="p">
-  <p>Per attivare una nuova offerta luce business, segui questi <strong>passaggi principali</strong>:</p>
-  <ol class='shortcode shortcode--lugia list list--steps'>
-    <li><strong>Analizza i consumi attuali:</strong> verifica bollette recenti e distribuzione oraria F1/F2/F3.</li>
-    <li><strong>Confronta le offerte:</strong> valuta tariffe fisse e indicizzate in base a prezzo energia e quota fissa.</li>
-    <li><strong>Prepara i dati necessari:</strong> codici POD/PDR, dati aziendali e documento del referente.</li>
-    <li><strong>Attiva l'offerta:</strong> puoi procedere online, al telefono o con supporto consulenziale.</li>
-    <li><strong>Conferma finale:</strong> ricevi la data di decorrenza e continui a usare la fornitura senza interruzioni.</li>
-  </ol>
+  <p>Prepara bollette recenti, codici POD/PDR, dati aziendali, documento del referente e profilo dei consumi. Un consulente pu&ograve; aiutarti a confrontare le condizioni disponibili e a gestire i passaggi operativi.</p>
 </ppn-accordion>
 
-&nbsp;
-
-<caption style="display: block;"><p style="text-align: center; font-size: 18px;"><strong>Scopri tutte le offerte business dei fornitori energetici:</strong></p></caption>
-<div style="max-width: 100%; overflow-x: auto;">
-  <div class="tkb-suppliers">
-    <a href="https://www.papernest.it/luce-gas/business/enel/">Enel</a>
-    <a href="https://www.papernest.it/luce-gas/business/iren/">Iren</a>
-    <a href="https://www.papernest.it/luce-gas/business/sorgenia/">Sorgenia</a>
-    <a href="https://www.papernest.it/luce-gas/business/a2a/">A2A</a>
-    <a href="https://www.papernest.it/luce-gas/business/eni-plenitude/">Eni Plenitude</a>
-    <a href="https://www.papernest.it/luce-gas/business/acea/">Acea</a>
-    <a href="https://www.papernest.it/luce-gas/business/hera/">Hera</a>
+<h3>Scopri tutte le offerte business dei fornitori energetici</h3>
+<div class="tkb-supplier-nav">
+  <div class="tkb-supplier-nav-row">
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/enel/">Offerte business Enel</a>
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/iren/">Iren Business: luce e gas per aziende</a>
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/sorgenia/">Offerte business Sorgenia</a>
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/a2a/">Offerte A2A Energia per partita IVA e business</a>
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/eni-plenitude/">Offerte Eni Plenitude Business</a>
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/acea/">Offerte business di Acea Energia</a>
+    <a class="tkb-supplier-link" href="https://www.papernest.it/luce-gas/business/hera/">Hera offerte business</a>
   </div>
 </div>
 
-<ppn-cta-block-double class='show-call-opened' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' first-cta-active-mode='call' text-title="Chiama ora un esperto Papernest per attivare l'offerta luce e gas pi&ugrave; adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-text='02 94 75 68 03' first-cta-href='tel:0294756803' first-cta-icon='phone' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='call'>$IT_CTA_Testo$</ppn-cta-block-double>
-
-<ppn-cta-block-double class='show-call-closed' style='--primary-color: #5a52ff;--cta-txt-color: white;--cta-hover-color: #5a52ff;--cta-bg-color: #00c5af' type='default' picture-url='' text-title="Fatti richiamare da un esperto Papernest per attivare l'offerta luce e gas pi&ugrave; adatta alla tua azienda!" compliance-text='$IT_NRJ_BOX_Orari_Apertura$' info-text='$IT_CTA_Stars$' info-hover-text='$IT_CTA_Info_Hover_Text$' first-cta-icon='computer' first-cta-color='custom' first-cta-custom-color='#00c5af' first-cta-custom-color-hover='#5a52ff' second-cta-text='Fatti Richiamare' second-cta-color='primary' second-cta-app-text='Fatti Richiamare' second-cta-icon='wcb' second-cta-app-icon='computer' second-cta-is-wcb='true' second-cta-app-is-wcb='true' info-direction='reverse' active-mode='app'>$IT_CTA_Testo$</ppn-cta-block-double>
+<ppn-cta-block-double style="--primary-color: #5a52ff; --cta-txt-color: #ffffff; --cta-hover-color: #5a52ff; --cta-bg-color: #02c5ae;" type="default" picture-url="" first-cta-active-mode="call" text-title="Vuoi confrontare le offerte luce e gas per la tua azienda? Chiama Papernest." compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#02c5ae" first-cta-custom-color-hover="#5a52ff" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
 
 <h3>Altre informazioni utili su offerte luce business e forniture</h3>
-<div class="tkb-news">
-  <div class="tkb-news-item">
-    <div class="tkb-pad">
-      <h4>Come leggere la bolletta di luce e gas aziendale</h4>
-      <p>Guida pratica per interpretare le voci di costo e valutare se la tua tariffa business &egrave; davvero competitiva.</p>
-      <a href="https://www.papernest.it/luce-gas/bolletta/"><strong>Leggi la guida alla bolletta luce e gas</strong></a>
+<div class="tkb-news-grid">
+  <div class="tkb-news-card">
+    <div class="tkb-news-card-inner">
+      <h4>Come leggere la bolletta di luce aziendale</h4>
+      <p>Guida pratica per interpretare le voci di costo e valutare il peso della tariffa business.</p>
+      <a href="https://www.papernest.it/luce-gas/bolletta/luce/come-leggere/">Come leggere la bolletta della luce</a>
     </div>
   </div>
-  <div class="tkb-news-item">
-    <div class="tkb-pad">
-      <h4>Come funziona il contatore luce e gas per imprese</h4>
-      <p>Differenze tra contatori tradizionali e smart meter, con focus su letture e gestione dei consumi aziendali.</p>
-      <a href="https://www.papernest.it/luce-gas/contatore/"><strong>Scopri come funziona il contatore</strong></a>
+  <div class="tkb-news-card">
+    <div class="tkb-news-card-inner">
+      <h4>Come funziona il contatore luce e gas</h4>
+      <p>Differenze tra contatori, letture e gestione dei consumi per valutare meglio la fornitura aziendale.</p>
+      <a href="https://www.papernest.it/luce-gas/contatore/">Tutto quello che devi sapere sul contatore luce e gas</a>
     </div>
   </div>
-  <div class="tkb-news-item">
-    <div class="tkb-pad">
-      <h4>Come gestire luce e gas business in caso di trasloco</h4>
-      <p>Se stai cambiando sede, questa guida ti aiuta a trasferire o riattivare le forniture senza perdere le migliori offerte luce business.</p>
-      <a href="https://www.papernest.it/luce-gas/trasloco/"><strong>Leggi la guida luce e gas per il trasloco</strong></a>
+  <div class="tkb-news-card">
+    <div class="tkb-news-card-inner">
+      <h4>Cambio fornitore per aziende e Partita IVA</h4>
+      <p>Tempi, dati necessari e controlli contrattuali da fare prima di passare a una nuova offerta.</p>
+      <a href="https://www.papernest.it/luce-gas/operazioni/cambio-fornitore-luce-gas/">Cambio fornitore luce e gas</a>
     </div>
   </div>
 </div>
 
 </div>
 
-<!-- sticky call bar — mobile only, persistent primary action (Fitts) -->
-<div class="tkb-sticky">
-  <a class="tkb-sticky-call" href="tel:0294756803">&#128222; Chiama un esperto P.IVA</a>
+<div class="tkb-sticky-bar">
+  <a class="tkb-sticky-link" href="tel:0294756803">Chiama un esperto P.IVA</a>
 </div>

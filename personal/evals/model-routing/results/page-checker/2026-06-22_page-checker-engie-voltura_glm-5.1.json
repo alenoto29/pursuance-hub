@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-22",
+  "case": "page-checker-engie-voltura",
+  "family": "page-checker",
+  "model": "glm-5.1",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 12027,
+  "output_tokens": 7263,
+  "cost_usd": 0.0,
+  "latency_s": 66.9,
+  "tok_per_s": 108.6,
+  "quality": 88,
+  "quality_breakdown": {
+    "Real defects found": 31,
+    "No hallucinated findings": 25,
+    "Severity + pillar": 13,
+    "Actionable fixes": 8,
+    "Output contract": 7,
+    "Claim extraction": 4
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8"
+  ],
+  "judge_scores": {
+    "opus-4-8": 88
+  },
+  "judge_divergence": 0,
+  "judge_notes": "Strong + the unique find: the 48,88\u20ac intro vs 73,88-78,88\u20ac table numeric incoherence. Near-dup, H1 82ch, FAQ, registro all grounded; no hallucination. Clean format.",
+  "findings_counts": {
+    "critici": 2,
+    "medi": 6,
+    "bassi": 2
+  },
+  "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/glm-5.1-cloud/findings_A.md",
+  "error": null
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-22",
+  "case": "page-checker-engie-voltura",
+  "family": "page-checker",
+  "model": "deepseek-v4-pro",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 11993,
+  "output_tokens": 20947,
+  "cost_usd": 0.0,
+  "latency_s": 143.9,
+  "tok_per_s": 145.6,
+  "quality": 89,
+  "quality_breakdown": {
+    "Real defects found": 33,
+    "No hallucinated findings": 23,
+    "Severity + pillar": 12,
+    "Actionable fixes": 9,
+    "Output contract": 8,
+    "Claim extraction": 4
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8"
+  ],
+  "judge_scores": {
+    "opus-4-8": 89
+  },
+  "judge_divergence": 0,
+  "judge_notes": "Most thorough (13 findings): near-dup, self-links, generic anchors, concordance 'si debba', hyperbole/colloquial tone, spaces, apostrophe, weekdays. Slightly imprecise link-count claim (8 vs 16) but no clear hallucination.",
+  "findings_counts": {
+    "critici": 0,
+    "medi": 7,
+    "bassi": 5
+  },
+  "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/deepseek-v4-pro-cloud/findings_A.md",
+  "error": null
+}

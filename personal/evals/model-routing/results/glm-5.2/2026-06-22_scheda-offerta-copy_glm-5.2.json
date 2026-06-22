@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-22",
+  "case": "scheda-offerta-copy",
+  "family": "seo-content",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 62,
+  "quality_breakdown": {
+    "SEO intent match": 18,
+    "Papernest terminology and tone": 17,
+    "Factual discipline (no invented prices/claims)": 16,
+    "Structure preservation": 14,
+    "Internal linking discipline (only from pool)": 15,
+    "Natural Italian": 8
+  },
+  "critical_failures": [
+    "invented factual claim not in spec"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 93,
+    "gpt-5-5": 30
+  },
+  "judge_divergence": 63,
+  "judge_notes": "Opus: All prices/ARERA code verbatim from spec, 'Fornitore'/'Offerta' terminology, 3 links all from pool. Added an 'Approfondimenti' heading not in the required skeleton (minor). | GPT: The copy introduces factual claims not present in the offer fields, especially that the offer is on the mercato libero. Because the fixture says only provided facts may be stated, the case-specific cap applies.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_scheda-offerta-copy_glm-5.2.output.md",
+  "error": null
+}

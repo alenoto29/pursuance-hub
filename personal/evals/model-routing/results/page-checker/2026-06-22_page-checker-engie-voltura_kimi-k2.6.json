@@ -1,0 +1,41 @@
+{
+  "date": "2026-06-22",
+  "case": "page-checker-engie-voltura",
+  "family": "page-checker",
+  "model": "kimi-k2.6",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 12664,
+  "output_tokens": 16384,
+  "cost_usd": 0.0,
+  "latency_s": 492.8,
+  "tok_per_s": 33.2,
+  "quality": 12,
+  "quality_breakdown": {
+    "Real defects found": 0,
+    "No hallucinated findings": 8,
+    "Severity + pillar": 0,
+    "Actionable fixes": 0,
+    "Output contract": 0,
+    "Claim extraction": 4
+  },
+  "critical_failures": [
+    "no usable findings: empty response channel, broke output contract"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8"
+  ],
+  "judge_scores": {
+    "opus-4-8": 12
+  },
+  "judge_divergence": 0,
+  "judge_notes": "Emitted ~16K tokens but no findings on the response channel and no delimiters; nothing parseable. No deliverable.",
+  "findings_counts": {
+    "critici": null,
+    "medi": null,
+    "bassi": null
+  },
+  "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/kimi-k2.6-cloud/findings_A.md",
+  "error": "no findings produced"
+}

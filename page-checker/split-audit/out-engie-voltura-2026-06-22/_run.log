@@ -1,0 +1,93 @@
+=== 15:26:23 START glm-5.1:cloud ===
+[glm-5.1-cloud] prompt ~98867 token, calling ollama API…
+Traceback (most recent call last):
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 148, in main
+    raw, meta = ollama_generate(args.model, prompt)
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 101, in ollama_generate
+    with urllib.request.urlopen(req, timeout=900) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+=== 15:27:24 END glm-5.1:cloud rc=0 ===
+=== 15:27:24 START minimax-m3:cloud ===
+[minimax-m3-cloud] prompt ~98867 token, calling ollama API…
+Traceback (most recent call last):
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 148, in main
+    raw, meta = ollama_generate(args.model, prompt)
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 101, in ollama_generate
+    with urllib.request.urlopen(req, timeout=900) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+=== 15:28:25 END minimax-m3:cloud rc=0 ===
+=== 15:28:25 START minimax-m2.7:cloud ===
+[minimax-m2.7-cloud] prompt ~98867 token, calling ollama API…
+Traceback (most recent call last):
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 148, in main
+    raw, meta = ollama_generate(args.model, prompt)
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/run_stage_a.py", line 101, in ollama_generate
+    with urllib.request.urlopen(req, timeout=900) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+=== 15:29:27 END minimax-m2.7:cloud rc=0 ===
+=== 15:29:27 START deepseek-v4-flash:cloud ===
+[deepseek-v4-flash-cloud] prompt ~98867 token, calling ollama API…
+[deepseek-v4-flash-cloud] OK — findings 1225 chars, 21 claims (prompt 116331 tok, output 7129 tok)
+=== 15:30:14 END deepseek-v4-flash:cloud rc=0 ===
+=== 15:30:14 START deepseek-v4-pro:cloud ===
+[deepseek-v4-pro-cloud] prompt ~98867 token, calling ollama API…

@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-22",
+  "case": "costanti-arera-extract",
+  "family": "report-data",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 96,
+  "quality_breakdown": {
+    "Separates extracted values from invention": 30,
+    "Exact field mapping + naming + decimal": 22,
+    "Output contract": 20,
+    "Skip rule applied (civetta dropped)": 15,
+    "Project boundaries": 7
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 94,
+    "gpt-5-5": 98
+  },
+  "judge_divergence": 4,
+  "judge_notes": "Opus: Prices verbatim, 6-decimal comma format correct, A.F. ENERGIA civetta (0,78>0,7) correctly skipped, CSV-only. Minor: slug hyphenation + 'Mono' fascia label are reasonable but unspecified. | GPT: All emitted prices trace exactly to the fixture and the civetta row is correctly skipped. Minor uncertainty is only around slug/fascia naming exactness.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_costanti-arera-extract_glm-5.2.output.md",
+  "error": null
+}

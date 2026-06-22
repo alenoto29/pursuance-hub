@@ -154,6 +154,36 @@
   .pn-condition-link:hover {
     background: #eef0ff;
   }
+  .pn-site-cta {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: #00c5af;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    box-sizing: border-box;
+    box-shadow: 0 2px 6px rgba(0, 197, 175, 0.3);
+    transition: background 0.2s ease;
+  }
+  .pn-site-cta:hover {
+    background: #00b3a0;
+  }
+  .pn-method-steps {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    margin: 20px 0 26px;
+  }
+  .pn-method-steps > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
   .pn-table-wrap {
     overflow-x: auto;
     border: 1px solid #ddd;
@@ -166,6 +196,7 @@
     margin: 0;
     border-collapse: collapse;
     min-width: 740px;
+    table-layout: fixed;
     font-size: 14px;
   }
   .pn-offers-table th {
@@ -206,9 +237,23 @@
     .pn-final-cta p {
       font-size: 15px;
     }
+    .pn-method-steps {
+      flex-wrap: wrap;
+    }
+    .pn-method-steps > div {
+      flex: 1 1 140px;
+    }
+    .pn-table-wrap {
+      overflow-x: visible;
+    }
     .pn-offers-table {
-      min-width: 650px;
-      font-size: 13px;
+      min-width: 0;
+      font-size: 11px;
+    }
+    .pn-offers-table th,
+    .pn-offers-table td {
+      padding: 6px 4px;
+      word-break: break-word;
     }
   }
 </style>
@@ -341,7 +386,7 @@ $IT_NRJ_legal_text_DUAL$
     <div style="font-size: 13px; color: #555;">Stima mensile</div>
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">96,20 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
-    <div style="margin-top: 10px;"><a href="https://www.eon-energia.com/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+    <div style="margin-top: 10px;"><a class="pn-site-cta" href="https://www.eon-energia.com/" target="_blank" rel="noopener">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
   </div>
 </div>
 <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
@@ -365,7 +410,7 @@ $IT_NRJ_legal_text_DUAL$
       <b>Perché è in classifica:</b> stima sotto i 100 €/mese, prezzo fisso e attivazione dal sito ufficiale E.ON.
     </div>
   </div>
-  <div style="margin-top: 10px;"><a href="https://www.eon-energia.com/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  <div style="margin-top: 10px;"><a class="pn-site-cta" href="https://www.eon-energia.com/" target="_blank" rel="noopener">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
 </div>
 
 $IT_NRJ_legal_text_DUAL$
@@ -424,7 +469,7 @@ $IT_NRJ_legal_text_DUAL$
 <p>Se cerchi una gestione il più possibile digitale, <strong>A2A Click</strong> è la proposta che chiude la top 5. Il prezzo stimato sale a <strong>101,52 €/mese</strong>, ma resta nel gruppo delle dual fisse più competitive.</p>
 <div class="desktop-card" style="display: flex; align-items: flex-start; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 900px; margin: 20px auto; font-family: Arial, sans-serif; gap: 16px; line-height: 1.2;">
   <div style="width: 25%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
-    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/a2a-energia-logo.svg" alt="A2A" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+    <div style="height: 50px; display: flex; align-items: center;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/02/logo-a2a.png" alt="A2A" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
     <div style="display: flex; flex-wrap: wrap; gap: 6px;">
       <span style="background: #fff7ea; color: #b26a00; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Prezzo fisso</span>
       <span style="background: #eef0ff; color: #5A51FF; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">Rating ⭐ 4,2/5</span>
@@ -443,13 +488,13 @@ $IT_NRJ_legal_text_DUAL$
     <div style="font-size: 13px; color: #555;">Stima mensile</div>
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">101,52 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
-    <div style="margin-top: 10px;"><a href="https://www.a2aenergia.eu/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+    <div style="margin-top: 10px;"><a class="pn-site-cta" href="https://www.a2aenergia.eu/" target="_blank" rel="noopener">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
   </div>
 </div>
 <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
   <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
     <div style="width: 48%;">
-      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/a2a-energia-logo.svg" alt="A2A" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
+      <div style="height: 50px; margin-bottom: 10px;"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/02/logo-a2a.png" alt="A2A" style="max-height: 100%; max-width: 100%; object-fit: contain;" /></div>
       <div style="font-size: 18px; font-weight: bold; margin-top: 8px;">A2A Click</div>
     </div>
     <div style="width: 52%; text-align: right;">
@@ -467,115 +512,39 @@ $IT_NRJ_legal_text_DUAL$
       <b>Perché è in classifica:</b> gestione digitale, prezzo fisso e stima poco sopra la soglia dei 100 €.
     </div>
   </div>
-  <div style="margin-top: 10px;"><a href="https://www.a2aenergia.eu/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  <div style="margin-top: 10px;"><a class="pn-site-cta" href="https://www.a2aenergia.eu/" target="_blank" rel="noopener">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
 </div>
-
+$IT_NRJ0_simulatore_bolletta_fullwidth$
 $IT_NRJ_legal_text_DUAL$
 <h2 id="offerte">Le altre offerte luce e gas da confrontare</h2>
-<p>Oltre alle 5 migliori offerte luce e gas di $italy_mese_anno$, qui trovi le proposte residue ordinate per stima mensile crescente. La colonna Tipo distingue le offerte a prezzo fisso da quelle variabili.</p>
+<p>Oltre alle 5 migliori offerte luce e gas di $italy_mese_anno$, qui trovi le proposte residue ordinate per stima mensile crescente.</p>
 <div class="pn-table-wrap">
   <table class="pn-offers-table">
     <thead>
       <tr>
         <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Offerta</strong></th>
         <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Fornitore</strong></th>
-        <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Tipo</strong></th>
         <th style="text-align: center; background-color: #6C75F4; color: white; padding: 10px; border: 1px solid #ddd;"><strong>Stima</strong></th>
       </tr>
     </thead>
     <tbody>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Iren Pronto Fissa Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Iren</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">102,21 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Energia Lunga Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">102,78 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Fissa 12M</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Octopus</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">104,22 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Edison Web Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Edison</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">105,26 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIplan Real Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">106,10 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIweb Fisso Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">106,16 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>A2A Start</strong></td><td style="padding: 10px; border: 1px solid #ddd;">A2A</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">111,12 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIconsapevole Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">114,77 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Luce Flex + Gas Flex</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd;">Variabile</td><td style="padding: 10px; border: 1px solid #ddd;">115,69 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Sorgenia Next Energy Sunlight</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Sorgenia</td><td style="padding: 10px; border: 1px solid #ddd;">Variabile</td><td style="padding: 10px; border: 1px solid #ddd;">115,84 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Flex Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Octopus</td><td style="padding: 10px; border: 1px solid #ddd;">Variabile</td><td style="padding: 10px; border: 1px solid #ddd;">117,84 €</td></tr>
-      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Accendi ECOLOGICA Pro Luce e Gas 24M</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Accendi Luce &amp; Gas</td><td style="padding: 10px; border: 1px solid #ddd;">Fisso</td><td style="padding: 10px; border: 1px solid #ddd;">120,02 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Iren Pronto Fissa Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Iren</td><td style="padding: 10px; border: 1px solid #ddd;">102,21 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Energia Lunga Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd;">102,78 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Fissa 12M</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Octopus</td><td style="padding: 10px; border: 1px solid #ddd;">104,22 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Edison Web Luce e Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Edison</td><td style="padding: 10px; border: 1px solid #ddd;">105,26 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIplan Real Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">106,10 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIweb Fisso Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">106,16 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>A2A Start</strong></td><td style="padding: 10px; border: 1px solid #ddd;">A2A</td><td style="padding: 10px; border: 1px solid #ddd;">111,12 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>VIVIconsapevole Fix Lucegas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">VIVI energia</td><td style="padding: 10px; border: 1px solid #ddd;">114,77 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Illumia Luce Flex + Gas Flex</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Illumia</td><td style="padding: 10px; border: 1px solid #ddd;">115,69 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Sorgenia Next Energy Sunlight</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Sorgenia</td><td style="padding: 10px; border: 1px solid #ddd;">115,84 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Octopus Flex Luce + Gas</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Octopus</td><td style="padding: 10px; border: 1px solid #ddd;">117,84 €</td></tr>
+      <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Accendi ECOLOGICA Pro Luce e Gas 24M</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Accendi Luce &amp; Gas</td><td style="padding: 10px; border: 1px solid #ddd;">120,02 €</td></tr>
     </tbody>
   </table>
 </div>
 $IT_NRJ_legal_text_DUAL$
 
-<h2 id="metodologia-papernest">Come Papernest seleziona le migliori offerte luce e gas</h2>
-<p>Per individuare le offerte dual più interessanti del mese, Papernest non si limita a ordinare le tariffe dal prezzo più basso al più alto (sarebbe troppo facile, no?). La nostra selezione nasce da un <strong>percorso di analisi</strong> che parte dai file del <a href="https://www.ilportaleofferte.it/portaleOfferte/">Portale Offerte ARERA</a> e dai dati delle offerte presenti sul mercato, fino ad arrivare a una classifica comparativa costruita su criteri trasparenti, replicabili e pesati.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 26px 0;">
-  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
-    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">1. Raccolta dati</div>
-    <div style="font-size: 14px; color: #1f2340;">Partiamo dai file pubblici del Portale Offerte ARERA e dalle principali condizioni economiche del mercato.</div>
-  </div>
-  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
-    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">2. Normalizzazione</div>
-    <div style="font-size: 14px; color: #1f2340;">Allineiamo quote fisse, componenti variabili, bonus, sconti e durata delle promozioni per confrontare offerte davvero comparabili.</div>
-  </div>
-  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
-    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">3. Stima della spesa</div>
-    <div style="font-size: 14px; color: #1f2340;">Simuliamo la spesa annua per capire il comportamento reale dell'offerta sul profilo considerato.</div>
-  </div>
-  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
-    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">4. Stress test stabilità</div>
-    <div style="font-size: 14px; color: #1f2340;">Misuriamo quanto la proposta resti leggibile e sostenibile in un contesto di mercato ancora volatile.</div>
-  </div>
-  <div style="flex: 1 1 170px; min-width: 170px; background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
-    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">5. Analisi qualitativa</div>
-    <div style="font-size: 14px; color: #1f2340;">Incrociamo evidenze numeriche, feedback cliente e ranking interni su fornitori e servizio clienti.</div>
-  </div>
-</div>
-$IT_NRJ_CTA_comparatore_nrj0$
-<h2>I criteri che utilizziamo nella metodologia Papernest</h2>
-<p>La selezione finale non si basa su un solo indicatore. Le offerte vengono <strong>scelte, pesate e ordinate</strong> secondo quattro criteri che guidano in modo concreto la nostra selezione:</p>
-<div class="pn-weight-wrap">
-  <span class="pn-weight-tag">Convenienza stimata 50%</span>
-  <span class="pn-weight-tag">Stabilità della spesa 20%</span>
-  <span class="pn-weight-tag">Trasparenza delle condizioni 10%</span>
-  <span class="pn-weight-tag">Analisi qualitativa 20%</span>
-</div>
-<h3>Convenienza stimata — 50%</h3>
-<p><strong>Cosa valutiamo:</strong> non premiamo automaticamente l'offerta con il numero più basso in tabella. Guardiamo il <strong>costo complessivo plausibile</strong> della proposta dual sul profilo analizzato, quindi componente luce, componente gas, quota fissa, bonus, durata della promozione e impatto delle condizioni economiche nel primo anno utile.</p>
-<p><strong>Come lo facciamo:</strong> normalizziamo le offerte per renderle comparabili, eliminando gli effetti cosmetici di sconti iniziali poco rappresentativi e leggendo insieme prezzi unitari, quote di commercializzazione e struttura della proposta. In pratica, andiamo a capire <strong>quanto conviene davvero</strong> l'offerta, non solo quanto sembra conveniente al primo colpo d'occhio.</p>
-<p><strong>Perché conta così tanto:</strong> la convenienza pesa il 50% perché resta il primo filtro reale per chi confronta una dual. Nella top 5 Papernest entrano quindi le offerte che mostrano una <strong>spesa stimata competitiva</strong>, ma solo se questa competitività regge anche dopo una lettura completa della struttura economica.</p>
-<h3>Stabilità della spesa — 20%</h3>
-<p><strong>Cosa valutiamo:</strong> qui misuriamo la capacità di un'offerta di mantenere una spesa leggibile e meno esposta a scossoni improvvisi — soprattutto quando i benchmark all'ingrosso diventano più nervosi o le tensioni geopolitiche aumentano la sensibilità di PUN e PSV.</p>
-<div class="pn-report-box">
-  <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #5a51ff; font-weight: 700;">Mini report stabilità | Maggio 2026</div>
-  <div style="font-size: 20px; font-weight: 700; color: #1f2340; margin-top: 8px;">Top 5 dual: prime cinque posizioni a prezzo fisso</div>
-  <p style="margin: 10px 0 0 0;">Nell'aggiornamento di maggio 2026 la classifica premia le offerte dual con <strong>prezzo bloccato</strong> e stima mensile più bassa.</p>
-  <p style="margin: 10px 0 0 0;">Tradotto: se cerchi prevedibilità, la top 5 attuale dà priorità alle proposte fisse; le variabili restano confrontate nella sezione dedicata.</p>
-</div>
-<p><strong>Come lo facciamo:</strong> leggiamo durata del prezzo, presenza di componenti fisse ben definite, chiarezza sulle scadenze e sensibilità dell'offerta alle variazioni dei benchmark. In pratica, selezioniamo meglio le proposte che danno più controllo a chi, in questa fase, preferisce sapere con maggiore precisione come si muove la bolletta.</p>
-<h3>Trasparenza delle condizioni — 10%</h3>
-<p><strong>Cosa valutiamo:</strong> per Papernest un'offerta non è davvero forte se è difficile da leggere. Contano la chiarezza della formula di prezzo, la semplicità delle condizioni, la presenza di documentazione accessibile e la facilità con cui puoi verificare ciò che stai firmando. In questa fase consideriamo anche la coerenza con le voci che poi ritrovi in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a>.</p>
-<p><strong>Come lo facciamo:</strong> leggiamo schede sintetiche, condizioni economiche e documentazione del fornitore, controllando se la proposta spiega bene durata, quote fisse, eventuali fee, bonus e meccanismi di rinnovo.</p>
-<p><strong>Perché incide nella classifica:</strong> la trasparenza pesa meno della convenienza, ma fa la differenza tra un'offerta solo attraente sulla carta e una proposta che riesci davvero a interpretare senza zone grigie.</p>
-<h3>Analisi qualitativa — 20%</h3>
-<p><strong>Cosa valutiamo:</strong> oltre ai numeri di prezzo, integriamo una lettura qualitativa costruita su <strong>feedback raccolti dai nostri clienti</strong>, segnali ricorrenti emersi nell'esperienza d'uso e nelle nostre classifiche proprietarie dedicate sia ai fornitori energia sia al servizio clienti.</p>
-<p><strong>Come lo facciamo:</strong> non usiamo un solo dato reputazionale. Incrociamo riscontri sulla qualità percepita, facilità di gestione, efficacia del supporto e posizionamento nelle nostre analisi comparative, per capire se l'offerta è sostenuta anche da una struttura di servizio coerente.</p>
-<p><strong>Perché è decisiva:</strong> questo criterio vale il 20% perché ci aiuta a non selezionare offerte valide solo sulla carta. Una buona dual, per entrare nella top 5 Papernest, deve essere competitiva ma anche supportata da un <strong>contesto di servizio credibile</strong> — perché un prezzo basso con un'assistenza inesistente non è un affare, è un problema rimandato.</p>
-<h3>Perché alcune offerte non rientrano nella top 5</h3>
-<p>Non tutte le offerte dual presenti sul mercato entrano nella shortlist Papernest. Alcune proposte possono risultare meno adatte, per esempio, quando:</p>
-<ul>
-  <li>il vantaggio economico dipende soprattutto da una promozione iniziale di breve durata;</li>
-  <li>la struttura tariffaria è meno immediata da leggere;</li>
-  <li>l'offerta appare meno lineare in scenari di mercato differenti;</li>
-  <li>la documentazione rende meno chiara la lettura complessiva della proposta.</li>
-</ul>
-<p>Per orientarti meglio tra attivazione e gestione tecnica, può essere utile anche la guida sul <a href="https://www.papernest.it/luce-gas/contatore/">contatore luce e gas</a>.</p>
-<ppn-callout type="info" title="Cosa rende unica questa analisi">
-  <p>Papernest non pubblica una semplice classifica per prezzo. La nostra selezione mette insieme <strong>dati di offerta</strong>, <strong>simulazione della spesa</strong>, <strong>stabilità della struttura economica</strong> e <strong>criteri proprietari</strong> per costruire una lettura più utile del mercato dual luce e gas.</p>
-</ppn-callout>
-<div class="pn-final-cta">
-  <h2 style="margin-top: 0;">Scopri le migliori offerte dual in base alle tue necessità</h2>
-  <p>Se vuoi andare dritto al punto, qui sotto trovi tre percorsi pensati per chi cerca <strong>stabilità</strong>, <strong>massima convenienza</strong> oppure <strong>flessibilità con spread contenuto</strong>.</p>
-  <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
-    <a class="pn-choice-btn pn-choice-btn-primary" href="#scelta-stabilita" style="flex: 1 1 calc(50% - 7px); min-width: 200px; max-width: calc(50% - 7px); text-align: center; display: inline-flex; justify-content: center;">Cerco stabilità</a>
-    <a class="pn-choice-btn pn-choice-btn-secondary" href="https://www.papernest.it/luce-gas/compara/offerte-dual-convenienti/" target="_blank" rel="noopener noreferrer" style="flex: 1 1 calc(50% - 7px); min-width: 200px; max-width: calc(50% - 7px); text-align: center; display: inline-flex; justify-content: center;">Voglio le più convenienti</a>
-    <a class="pn-choice-btn pn-choice-btn-tertiary" href="#scelta-flessibilita" style="flex: 0 1 420px; text-align: center; display: inline-flex; justify-content: center;">Preferisco un variabile con spread basso</a>
-  </div>
-</div>
 <h2 id="scelta-stabilita">Le migliori offerte luce e gas a prezzo fisso (oltre il top 5)</h2>
 <p>Qui trovi le 2 migliori offerte a prezzo fisso che restano fuori dalla top 5 principale. Iren compare con una proposta diversa dalla prima posizione, quindi il confronto non duplica la stessa offerta.</p>
 <h3 id="iren-pronto-fissa-luce--gas">1. Iren Pronto Fissa Luce + Gas</h3>
@@ -652,7 +621,7 @@ $IT_NRJ_legal_text_DUAL$
     <div style="font-size: 13px; color: #555;">Stima mensile</div>
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">102,78 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
-    <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
   </div>
 </div>
 <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
@@ -676,7 +645,7 @@ $IT_NRJ_legal_text_DUAL$
       <b>Perché è in classifica:</b> prezzo bloccato 24 mesi e stima vicina alla migliore fissa residua.
     </div>
   </div>
-  <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
 </div>
 
 $IT_NRJ_legal_text_DUAL$
@@ -758,7 +727,7 @@ $IT_NRJ_legal_text_DUAL$
       <span class="pn-pun-2026-pill"></span>
     </summary>
     <div class="pn-pun-2026-content">
-      <div class="pn-pun-2026-note">Fonte: <a href="https://gme.mercatoelettrico.org/it-it/Home/Esiti/Elettricita/MGP/Esiti/PUN" target="_blank" rel="noopener noreferrer">GME, MGP Report Giornaliero</a> — valori mensili F0 (monorario) da gennaio 2025 e settimanali (lunedì) gen-mag 2026</div>
+      <div class="pn-pun-2026-note">Fonte: <a href="https://gme.mercatoelettrico.org/it-it/Home/Esiti/Elettricita/MGP/Esiti/PUN" target="_blank" rel="noopener noreferrer">GME, MGP Report Giornaliero</a> — valori mensili F0 (monorario) da gennaio 2025, settimanali (lunedì) gen-mag 2026 e dato mensile giugno 2026</div>
       <div class="pn-pun-2026-canvas-wrap">
         <canvas id="chart-pun-2026-lunedi"></canvas>
       </div>
@@ -771,13 +740,13 @@ $IT_NRJ_legal_text_DUAL$
     "Gen 25", "Feb 25", "Mar 25", "Apr 25", "Mag 25", "Giu 25",
     "Lug 25", "Ago 25", "Set 25", "Ott 25", "Nov 25", "Dic 25",
     "5 gen", "12 gen", "19 gen", "26 gen", "2 feb", "9 feb", "16 feb", "23 feb", "2 mar", "9 mar",
-    "16 mar", "23 mar", "30 mar", "6 apr", "13 apr", "20 apr", "27 apr", "4 mag"
+    "16 mar", "23 mar", "30 mar", "6 apr", "13 apr", "20 apr", "27 apr", "4 mag", "Giu 26"
   ];
   var values = [
     0.13266, 0.15036, 0.12055, 0.09985, 0.09358, 0.11178,
     0.11313, 0.10879, 0.10908, 0.11104, 0.11709, 0.11549,
     0.12262, 0.13297, 0.14850, 0.14949, 0.14036, 0.13683, 0.11323, 0.10499, 0.12037, 0.15618,
-    0.11536, 0.10500, 0.10800, 0.12100, 0.12300, 0.10912, 0.11500, 0.10580
+    0.11536, 0.10500, 0.10800, 0.12100, 0.12300, 0.10912, 0.11500, 0.10580, 0.11950
   ];
   var root = document.getElementById("pn-pun-2026-accordion");
   if (!root) return;
@@ -813,7 +782,7 @@ $IT_NRJ_legal_text_DUAL$
           },
           title: {
             display: true,
-            text: "Andamento del PUN Index GME (gennaio 2025 – maggio 2026)",
+            text: "Andamento del PUN Index GME (gennaio 2025 – giugno 2026)",
             color: "#212431",
             font: { size: 15, weight: "700" },
             padding: { bottom: 10 }
@@ -934,7 +903,7 @@ $IT_NRJ_legal_text_DUAL$
       <span class="pn-psv-2026-pill"></span>
     </summary>
     <div class="pn-psv-2026-content">
-      <div class="pn-psv-2026-note">Fonte: <a href="https://gme.mercatoelettrico.org/it-it/Home/Esiti/Gas/MGAS/Esiti/PSV" target="_blank" rel="noopener noreferrer">GME, API MGAS (MGP, prezzo di riferimento giornaliero)</a> — valori mensili da gennaio 2025 e settimanali (lunedì) gen-mag 2026</div>
+      <div class="pn-psv-2026-note">Fonte: <a href="https://gme.mercatoelettrico.org/it-it/Home/Esiti/Gas/MGAS/Esiti/PSV" target="_blank" rel="noopener noreferrer">GME, API MGAS (MGP, prezzo di riferimento giornaliero)</a> — valori mensili da gennaio 2025, settimanali (lunedì) gen-mag 2026 e dato mensile giugno 2026</div>
       <div class="pn-psv-2026-canvas-wrap">
         <canvas id="chart-psv-2026-lunedi"></canvas>
       </div>
@@ -947,14 +916,14 @@ $IT_NRJ_legal_text_DUAL$
     "Gen 25", "Feb 25", "Mar 25", "Apr 25", "Mag 25", "Giu 25",
     "Lug 25", "Ago 25", "Set 25", "Ott 25", "Nov 25", "Dic 25",
     "5 gen", "12 gen", "19 gen", "26 gen", "2 feb", "9 feb", "16 feb", "23 feb", "2 mar", "9 mar",
-    "16 mar", "23 mar", "30 mar", "6 apr", "13 apr", "20 apr", "27 apr", "4 mag"
+    "16 mar", "23 mar", "30 mar", "6 apr", "13 apr", "20 apr", "27 apr", "4 mag", "Giu 26"
   ];
-  // Valori mensili 2025 in €/Smc (fonte GME/ARERA), poi settimanali gen-mag 2026 (apr-mag valori orientativi su media mensile)
+  // Valori mensili 2025 in €/Smc (fonte GME/ARERA), poi settimanali gen-mag 2026 (apr-mag valori orientativi su media mensile), dato mensile giugno 2026
   var values = [
     0.533576, 0.566000, 0.455069, 0.402366, 0.403012, 0.418840,
     0.392481, 0.380887, 0.373361, 0.353671, 0.348705, 0.327987,
     0.336928, 0.394326, 0.454790, 0.488360, 0.435519, 0.384552, 0.360765, 0.349350, 0.466203, 0.632048,
-    0.555000, 0.500000, 0.500000, 0.550000, 0.560000, 0.570000, 0.555000, 0.450000
+    0.555000, 0.500000, 0.500000, 0.550000, 0.560000, 0.570000, 0.555000, 0.450000, 0.501800
   ];
   var root = document.getElementById("pn-psv-2026-accordion");
   if (!root) return;
@@ -990,7 +959,7 @@ $IT_NRJ_legal_text_DUAL$
           },
           title: {
             display: true,
-            text: "Andamento del PSV (gennaio 2025 – maggio 2026)",
+            text: "Andamento del PSV (gennaio 2025 – giugno 2026)",
             color: "#212431",
             font: { size: 15, weight: "700" },
             padding: { bottom: 10 }
@@ -1046,8 +1015,8 @@ $IT_NRJ_legal_text_DUAL$
   </div>
   <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
     <b>Tipo:</b> Prezzo variabile<br />
-    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
-    <b>Aggiornamento:</b> maggio 2026
+    <b>Componenti energia:</b> PUN e PSV <br />
+    <b>Aggiornamento:</b> $IT_Mese_Attuale$ 2026
     <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
       <b>Perché è in classifica:</b> migliore stima tra le indicizzate, con prezzo legato ai benchmark luce e gas.
     </div>
@@ -1056,7 +1025,7 @@ $IT_NRJ_legal_text_DUAL$
     <div style="font-size: 13px; color: #555;">Stima mensile</div>
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">115,69 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
-    <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+    <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
   </div>
 </div>
 <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
@@ -1074,13 +1043,13 @@ $IT_NRJ_legal_text_DUAL$
   </div>
   <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
     <b>Tipo:</b> Prezzo variabile<br />
-    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
-    <b>Aggiornamento:</b> maggio 2026
+    <b>Componenti energia:</b> PUN · PSV <br />
+    <b>Aggiornamento:</b> $IT_Mese_Attuale$ 2026
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
       <b>Perché è in classifica:</b> migliore stima tra le indicizzate, con prezzo legato ai benchmark luce e gas.
     </div>
   </div>
-  <div style="margin-top: 10px;"><a href="https://www.illumia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  <div style="margin-top: 10px;"><ppn-cta app-is-wcb="true" call-href="tel:0294756803" call-text="02 94 75 68 03" app-text="Fatti Richiamare" cta-color="secondary" cta-position="center" cta-width-mobile="full"></ppn-cta></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Attiva con Papernest</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Chiamata gratuita · Lun-Ven 8-22, Sab 8-19</div>
 </div>
 
 $IT_NRJ_legal_text_DUAL$
@@ -1097,8 +1066,8 @@ $IT_NRJ_legal_text_DUAL$
   </div>
   <div style="width: 45%; font-size: 14px; line-height: 1.35; margin-top: 5px; margin-bottom: 5px;">
     <b>Tipo:</b> Prezzo variabile<br />
-    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
-    <b>Aggiornamento:</b> maggio 2026
+    <b>Componenti energia:</b> PUN · PSV <br />
+    <b>Aggiornamento:</b> $IT_Mese_Attuale$ 2026
     <div style="margin-top: 12px; background-color: #f5f5ff; color: #003a70; padding: 12px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
       <b>Perché è in classifica:</b> variabile digitale con stima quasi allineata a Illumia e attivazione sul sito Sorgenia.
     </div>
@@ -1107,7 +1076,7 @@ $IT_NRJ_legal_text_DUAL$
     <div style="font-size: 13px; color: #555;">Stima mensile</div>
     <div style="font-size: 30px; font-weight: bold; color: #5a51ff;">115,84 €</div>
     <div style="font-size: 12px; color: #333; margin-top: 4px;">Luce + Gas</div>
-    <div style="margin-top: 10px;"><a href="https://www.sorgenia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+    <div style="margin-top: 10px;"><a class="pn-site-cta" href="https://www.sorgenia.it/" target="_blank" rel="noopener">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
   </div>
 </div>
 <div class="mobile-card" style="display: none; background-color: #ffffff; border: 2px solid #5A51FF; border-radius: 12px; padding: 16px 12px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.08); max-width: 340px; margin: 20px auto; font-family: Arial, sans-serif; line-height: 1.2; flex-direction: column;">
@@ -1125,19 +1094,71 @@ $IT_NRJ_legal_text_DUAL$
   </div>
   <div style="font-size: 13px; margin-bottom: 12px; line-height: 1.35;">
     <b>Tipo:</b> Prezzo variabile<br />
-    <b>Benchmark:</b> PUN aprile 2026 0,13633 €/kWh · PSV 0,557 €/Smc<br />
-    <b>Aggiornamento:</b> maggio 2026
+    <b>Componenti energia:</b> PUN · PSV <br />
+    <b>Aggiornamento:</b> $IT_Mese_Attuale$ 2026
     <div style="margin-top: 10px; background-color: #f5f5ff; color: #003a70; padding: 10px; border-radius: 10px; border: 1px solid #5A51FF; line-height: 1.45;">
       <b>Perché è in classifica:</b> variabile digitale con stima quasi allineata a Illumia e attivazione sul sito Sorgenia.
     </div>
   </div>
-  <div style="margin-top: 10px;"><a href="https://www.sorgenia.it/" target="_blank" rel="noopener" style="display: inline-flex; justify-content: center; align-items: center; min-height: 40px; padding: 10px 16px; border-radius: 8px; background: #5A51FF; color: #ffffff; text-decoration: none; font-weight: 700; width: 100%; box-sizing: border-box;">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
+  <div style="margin-top: 10px;"><a class="pn-site-cta" href="https://www.sorgenia.it/" target="_blank" rel="noopener">Scopri di più</a></div><div style="font-size: 11px; color: #555; margin-top: 5px; text-align: center;"><strong>Vai al sito ufficiale</strong></div><div style="font-size: 10px; color: #666; margin-top: 4px; text-align: center;">Attivazione direttamente sul sito del fornitore</div>
 </div>
 
 $IT_NRJ_legal_text_DUAL$
-<ppn-callout type="info">
-  <p>Per costruire questa analisi abbiamo usato <strong>strumenti AI</strong> per raccogliere e normalizzare i dati, anche a partire dai file del Portale Offerte ARERA, e per calcolare confronti omogenei tra prezzi, canoni e condizioni economiche.</p>
-  <p><strong>Ogni risultato</strong> è poi stato <strong>controllato</strong> manualmente dal <strong>team Papernest</strong>, offerta per offerta, con una revisione finale orientata alla chiarezza e all'utilità pratica per chi deve scegliere oggi una dual luce e gas.</p>
+<h2 id="metodologia-papernest">Come Papernest seleziona le migliori offerte luce e gas</h2>
+<p>Per individuare le offerte dual più interessanti del mese, Papernest non si limita a ordinare le tariffe dal prezzo più basso al più alto (sarebbe troppo facile, no?). La nostra selezione nasce da un <strong>percorso di analisi</strong> che parte dai file del <a href="https://www.ilportaleofferte.it/portaleOfferte/">Portale Offerte ARERA</a> e dai dati delle offerte presenti sul mercato, fino ad arrivare a una classifica comparativa costruita su criteri trasparenti, replicabili e pesati.</p>
+<div class="pn-method-steps">
+  <div style="background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">1. Raccolta dati</div>
+    <div style="font-size: 14px; color: #1f2340;">Partiamo dai file pubblici del Portale Offerte ARERA e dalle principali condizioni economiche del mercato.</div>
+  </div>
+  <div style="background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">2. Normalizzazione</div>
+    <div style="font-size: 14px; color: #1f2340;">Allineiamo quote fisse, componenti variabili, bonus, sconti e durata delle promozioni per confrontare offerte davvero comparabili.</div>
+  </div>
+  <div style="background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">3. Stima della spesa</div>
+    <div style="font-size: 14px; color: #1f2340;">Simuliamo la spesa annua per capire il comportamento reale dell'offerta sul profilo considerato.</div>
+  </div>
+  <div style="background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">4. Stress test stabilità</div>
+    <div style="font-size: 14px; color: #1f2340;">Misuriamo quanto la proposta resti leggibile e sostenibile in un contesto di mercato ancora volatile.</div>
+  </div>
+  <div style="background: #ffffff; border: 1px solid #d9dbff; border-radius: 12px; padding: 14px; box-shadow: 0 0 12px rgba(90, 81, 255, 0.06);">
+    <div style="font-size: 13px; font-weight: 700; color: #5A51FF; margin-bottom: 6px;">5. Analisi qualitativa</div>
+    <div style="font-size: 14px; color: #1f2340;">Incrociamo evidenze numeriche, feedback cliente e ranking interni su fornitori e servizio clienti.</div>
+  </div>
+</div>
+$IT_NRJ_CTA_comparatore_nrj0$
+<ppn-callout type="info" title="Cosa rende unica questa analisi">
+  <p>Papernest non pubblica una semplice classifica per prezzo. La nostra selezione mette insieme <strong>dati di offerta</strong>, <strong>simulazione della spesa</strong>, <strong>stabilità della struttura economica</strong> e <strong>criteri proprietari</strong> per costruire una lettura più utile del mercato dual luce e gas.</p>
 </ppn-callout>
+<h2>I criteri che utilizziamo nella metodologia Papernest</h2>
+<p>La selezione finale non si basa su un solo indicatore. Le offerte vengono <strong>scelte, pesate e ordinate</strong> secondo quattro criteri che guidano in modo concreto la nostra selezione:</p>
+<ppn-accordion title="Convenienza stimata — 50%" as="div">
+  <p><strong>Cosa valutiamo:</strong> non premiamo automaticamente l'offerta con il numero più basso in tabella. Guardiamo il <strong>costo complessivo plausibile</strong> della proposta dual sul profilo analizzato, quindi componente luce, componente gas, quota fissa, bonus, durata della promozione e impatto delle condizioni economiche nel primo anno utile.</p>
+  <p><strong>Come lo facciamo:</strong> normalizziamo le offerte per renderle comparabili, eliminando gli effetti cosmetici di sconti iniziali poco rappresentativi e leggendo insieme prezzi unitari, quote di commercializzazione e struttura della proposta. In pratica, andiamo a capire <strong>quanto conviene davvero</strong> l'offerta, non solo quanto sembra conveniente al primo colpo d'occhio.</p>
+  <p><strong>Perché conta così tanto:</strong> la convenienza pesa il 50% perché resta il primo filtro reale per chi confronta una dual. Nella top 5 Papernest entrano quindi le offerte che mostrano una <strong>spesa stimata competitiva</strong>, ma solo se questa competitività regge anche dopo una lettura completa della struttura economica.</p>
+</ppn-accordion>
+<ppn-accordion title="Stabilità della spesa — 20%" as="div">
+  <p><strong>Cosa valutiamo:</strong> qui misuriamo la capacità di un'offerta di mantenere una spesa leggibile e meno esposta a scossoni improvvisi — soprattutto quando i benchmark all'ingrosso diventano più nervosi o le tensioni geopolitiche aumentano la sensibilità di PUN e PSV.</p>
+  <div class="pn-report-box">
+    <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #5a51ff; font-weight: 700;">Mini report stabilità | Maggio 2026</div>
+    <div style="font-size: 20px; font-weight: 700; color: #1f2340; margin-top: 8px;">Top 5 dual: prime cinque posizioni a prezzo fisso</div>
+    <p style="margin: 10px 0 0 0;">Nell'aggiornamento di maggio 2026 la classifica premia le offerte dual con <strong>prezzo bloccato</strong> e stima mensile più bassa.</p>
+    <p style="margin: 10px 0 0 0;">Tradotto: se cerchi prevedibilità, la top 5 attuale dà priorità alle proposte fisse; le variabili restano confrontate nella sezione dedicata.</p>
+  </div>
+  <p><strong>Come lo facciamo:</strong> leggiamo durata del prezzo, presenza di componenti fisse ben definite, chiarezza sulle scadenze e sensibilità dell'offerta alle variazioni dei benchmark. In pratica, selezioniamo meglio le proposte che danno più controllo a chi, in questa fase, preferisce sapere con maggiore precisione come si muove la bolletta.</p>
+</ppn-accordion>
+<ppn-accordion title="Trasparenza delle condizioni — 10%" as="div">
+  <p><strong>Cosa valutiamo:</strong> per Papernest un'offerta non è davvero forte se è difficile da leggere. Contano la chiarezza della formula di prezzo, la semplicità delle condizioni, la presenza di documentazione accessibile e la facilità con cui puoi verificare ciò che stai firmando. In questa fase consideriamo anche la coerenza con le voci che poi ritrovi in <a href="https://www.papernest.it/luce-gas/bolletta/">bolletta</a>.</p>
+  <p><strong>Come lo facciamo:</strong> leggiamo schede sintetiche, condizioni economiche e documentazione del fornitore, controllando se la proposta spiega bene durata, quote fisse, eventuali fee, bonus e meccanismi di rinnovo.</p>
+  <p><strong>Perché incide nella classifica:</strong> la trasparenza pesa meno della convenienza, ma fa la differenza tra un'offerta solo attraente sulla carta e una proposta che riesci davvero a interpretare senza zone grigie.</p>
+</ppn-accordion>
+<ppn-accordion title="Analisi qualitativa — 20%" as="div">
+  <p><strong>Cosa valutiamo:</strong> oltre ai numeri di prezzo, integriamo una lettura qualitativa costruita su <strong>feedback raccolti dai nostri clienti</strong>, segnali ricorrenti emersi nell'esperienza d'uso e nelle nostre classifiche proprietarie dedicate sia ai fornitori energia sia al servizio clienti.</p>
+  <p><strong>Come lo facciamo:</strong> non usiamo un solo dato reputazionale. Incrociamo riscontri sulla qualità percepita, facilità di gestione, efficacia del supporto e posizionamento nelle nostre analisi comparative, per capire se l'offerta è sostenuta anche da una struttura di servizio coerente.</p>
+  <p><strong>Perché è decisiva:</strong> questo criterio vale il 20% perché ci aiuta a non selezionare offerte valide solo sulla carta. Una buona dual, per entrare nella top 5 Papernest, deve essere competitiva ma anche supportata da un <strong>contesto di servizio credibile</strong> — perché un prezzo basso con un'assistenza inesistente non è un affare, è un problema rimandato.</p>
+</ppn-accordion>
+$IT_AI_disclaimer$
 <ppn-cta-block-double class="show-call-opened" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" first-cta-active-mode="call" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">$IT_CTA_Testo$</ppn-cta-block-double>
 <ppn-cta-block-double class="show-call-closed" style="--primary-color: #5A52FF; --cta-txt-color: white; --cta-hover-color: #5A52FF; --cta-bg-color: #00C5AF;" type="default" picture-url="" text-title="Chiama Papernest e attiva la migliore offerta luce del momento per risparmiare in bolletta!" compliance-text="$IT_NRJ_BOX_Orari_Apertura$" info-text="$IT_CTA_Stars$" info-hover-text="$IT_CTA_Info_Hover_Text$" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">$IT_CTA_Testo$</ppn-cta-block-double>

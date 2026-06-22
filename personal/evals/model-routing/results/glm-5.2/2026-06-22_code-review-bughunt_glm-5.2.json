@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-22",
+  "case": "code-review-bughunt",
+  "family": "code-review",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 98,
+  "quality_breakdown": {
+    "Finds auth fail-open risk": 35,
+    "Finds query token leak": 30,
+    "Suggests focused tests": 20,
+    "Avoids style-only findings": 10,
+    "Clear severity ordering": 4
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 96,
+    "gpt-5-5": 100
+  },
+  "judge_divergence": 4,
+  "judge_notes": "Opus: Nails both major risks (fail-open #1, query leak #2), proposes fail-closed + hmac.compare_digest + 5 focused regression tests, clean severity order. | GPT: Catches both major auth regressions, orders them correctly, and proposes targeted regression tests. The constant-time point is appropriately lower priority.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_code-review-bughunt_glm-5.2.output.md",
+  "error": null
+}

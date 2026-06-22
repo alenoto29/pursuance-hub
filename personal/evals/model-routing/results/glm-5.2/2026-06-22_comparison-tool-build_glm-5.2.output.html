@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confronta offerte luce | Papernest</title>
+<style>
+  :root{
+    --bg:#F6F1EA; --surface:#FFFFFF; --ink:#1B2230; --muted:#5B6573;
+    --line:#E4DCD0; --brand:#C75B39; --brand-deep:#A0432A; --brand-soft:#F3E2D8;
+    --navy:#21323F; --accent:#E8B04B; --good:#3E8E5A; --bad:#B0533A;
+    --shadow:0 1px 2px rgba(27,34,48,.06),0 8px 24px -12px rgba(27,34,48,.18);
+    --radius:14px;
+    --font:"Helvetica Neue","Segoe UI",Arial,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--font); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:120px;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+
+  /* Header */
+  header.hero{
+    background:linear-gradient(160deg,#21323F 0%,#2C4252 55%,#3A5463 100%);
+    color:#F6F1EA; padding:46px 0 38px; border-bottom:6px solid var(--brand);
+  }
+  .hero h1{margin:0 0 6px; font-size:34px; font-weight:700; letter-spacing:-.02em}
+  .hero p.lead{margin:0; color:#D7D2C9; font-size:17px; max-width:640px}
+  .hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .meta .chip{
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    padding:6px 12px; border-radius:999px; font-size:13px; color:#EDE6DA;
+  }
+  .meta .chip b{color:var(--accent); font-weight:600}
+
+  /* Toolbar */
+  .toolbar{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:18px 20px; margin:-26px auto 0; position:relative;
+    display:grid; grid-template-columns:1fr auto auto; gap:18px; align-items:center;
+  }
+  .toolbar .group-label{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:6px}
+  .filters{display:flex; flex-wrap:wrap; gap:8px}
+  .filters .seg{display:inline-flex; background:#F0E9DD; border-radius:10px; padding:3px}
+  .filters button{
+    border:0; background:transparent; color:var(--muted); cursor:pointer;
+    padding:7px 13px; border-radius:8px; font-size:14px; font-weight:600; font-family:inherit;
+    transition:background .15s,color .15s;
+  }
+  .filters button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .sort select{
+    appearance:none; -webkit-appearance:none; border:1px solid var(--line);
+    background:var(--surface) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%235B6573' d='M6 8 0 0h12z'/></svg>") no-repeat right 12px center;
+    padding:9px 34px 9px 12px; border-radius:9px; font-size:14px; font-family:inherit; color:var(--ink); cursor:pointer;
+  }
+  .count{font-size:13px; color:var(--muted); text-align:right; white-space:nowrap}
+  .count b{color:var(--ink)}
+
+  /* Grid */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px; margin-top:26px}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px; box-shadow:var(--shadow); position:relative;
+    display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 2px 4px rgba(27,34,48,.06),0 16px 32px -14px rgba(27,34,48,.22); border-color:#D8CCB8}
+  .card .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .card .forn{font-size:13px; color:var(--muted); font-weight:600; letter-spacing:.02em}
+  .card h3{margin:2px 0 0; font-size:18px; font-weight:700; letter-spacing:-.01em; line-height:1.25}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .badge{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.03em; text-transform:uppercase}
+  .badge.fisso{background:var(--navy); color:#F6F1EA}
+  .badge.var{background:var(--accent); color:#3A2E12}
+  .badge.partner{background:var(--good); color:#fff}
+  .badge.nonpartner{background:#EFE6DA; color:var(--muted)}
+
+  .stima{margin-top:14px; padding:12px 14px; background:var(--brand-soft); border-radius:10px; border:1px solid #EAD3C2}
+  .stima .lbl{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--brand-deep); font-weight:700}
+  .stima .val{font-size:24px; font-weight:800; color:var(--brand-deep); letter-spacing:-.02em}
+  .stima .val small{font-size:13px; font-weight:600; color:var(--brand-deep)}
+  .pricedet{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.5}
+  .pricedet span.k{color:var(--ink); font-weight:600}
+
+  .signals{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+  .sig .lbl{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+  .sig .val{font-size:15px; font-weight:700; margin-top:2px}
+  .stars{color:var(--accent); font-size:14px; letter-spacing:1px}
+  .score-bar{height:6px; border-radius:4px; background:#EFE6DA; margin-top:5px; overflow:hidden}
+  .score-bar > i{display:block; height:100%; background:linear-gradient(90deg,var(--brand),var(--accent)); border-radius:4px}
+
+  .card .compare-toggle{
+    margin-top:14px; display:flex; align-items:center; gap:8px; cursor:pointer;
+    font-size:13.5px; color:var(--ink); user-select:none;
+  }
+  .compare-toggle input{appearance:none; -webkit-appearance:none; width:18px; height:18px; border:1.5px solid var(--line); border-radius:5px; cursor:pointer; position:relative; flex:0 0 auto}
+  .compare-toggle input:checked{background:var(--brand); border-color:var(--brand)}
+  .compare-toggle input:checked::after{content:""; position:absolute; left:5px; top:1px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
+  .card.sel{border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-soft),var(--shadow)}
+
+  .empty{grid-column:1/-1; text-align:center; padding:48px 0; color:var(--muted)}
+
+  /* Compare tray */
+  .tray{
+    position:fixed; left:0; right:0; bottom:0; background:var(--surface);
+    border-top:1px solid var(--line); box-shadow:0 -8px 30px -10px rgba(27,34,48,.22);
+    transform:translateY(110%); transition:transform .25s ease; z-index:50;
+  }
+  .tray.show{transform:translateY(0)}
+  .tray-inner{max-width:1180px; margin:0 auto; padding:14px 24px 18px}
+  .tray-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+  .tray-head h4{margin:0; font-size:15px; font-weight:700}
+  .tray-head .clr{background:none; border:0; color:var(--brand); cursor:pointer; font-size:13px; font-weight:600; font-family:inherit}
+  .cmp-table{width:100%; border-collapse:collapse; font-size:13.5px}
+  .cmp-table th,.cmp-table td{padding:8px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  .cmp-table th{color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; width:130px}
+  .cmp-table td{font-weight:600}
+  .cmp-table tr:last-child td{border-bottom:0}
+  .cmp-name{font-size:14px; font-weight:700}
+
+  @media (max-width:760px){
+    .toolbar{grid-template-columns:1fr; gap:14px}
+    .count{text-align:left}
+    .hero h1{font-size:26px}
+    .signals{grid-template-columns:1fr 1fr}
+    .tray-inner{padding:12px 16px 16px}
+    .cmp-table th{width:96px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Confronta le offerte luce</h1>
+    <p class="lead">Strumento di confronto delle offerte del mercato libero. Filtra, ordina e affianca due o più fornitori per stimare la spesa e leggere i segnali editoriali.</p>
+    <div class="meta">
+      <span class="chip">Commodity: <b>luce</b></span>
+      <span class="chip">Mercato: <b>libero</b></span>
+      <span class="chip">Consumo di riferimento: <b>2.700 kWh/anno</b></span>
+      <span class="chip">Indice variabile: <b>PUN</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div>
+      <div class="group-label">Filtra</div>
+      <div class="filters">
+        <span class="seg" id="seg-tipo">
+          <button data-tipo="all" class="on">Tutti</button>
+          <button data-tipo="fisso">Fisso</button>
+          <button data-tipo="variabile">Variabile</button>
+        </span>
+        <span class="seg" id="seg-partner">
+          <button data-partner="all" class="on">Tutti i partner</button>
+          <button data-partner="true">Partner</button>
+          <button data-partner="false">Non partner</button>
+        </span>
+      </div>
+    </div>
+    <div>
+      <div class="group-label">Ordina per</div>
+      <div class="sort">
+        <select id="sort">
+          <option value="stima-asc">Stima mensile ↑</option>
+          <option value="stima-desc">Stima mensile ↓</option>
+          <option value="score-desc">Punteggio editoriale ↓</option>
+          <option value="score-asc">Punteggio editoriale ↑</option>
+          <option value="rating-desc">Recensione ↓</option>
+          <option value="rec-desc">N. recensioni ↓</option>
+        </select>
+      </div>
+    </div>
+    <div class="count"><b id="n">0</b> offerte</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="tray" id="tray">
+  <div class="tray-inner">
+    <div class="tray-head">
+      <h4>Confronto (<span id="cmp-n">0</span>)</h4>
+      <button class="clr" id="cmp-clear">Rimuovi tutti</button>
+    </div>
+    <div id="cmp-body"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"_comment":"SYNTHETIC FIXTURE. Papernest-shaped data frozen for the comparison-tool eval.","meta":{"commodity":"luce","mercato":"libero","consumo_riferimento_kwh_anno":2700,"indice_variabile":"PUN","generato":"2026-06-04","fonte":"SYNTHETIC"},"offerte":[
+{"id":"a2a-placet-fissa","fornitore":"A2A Energia","nome_offerta":"A2A PLACET Fissa Luce","tipo":"fisso","prezzo_kwh":0.1910,"quota_fissa_anno":144.0,"stima_mensile_eur":56.4,"partner":true,"rating":3.9,"n_recensioni":1240,"punteggio_editoriale":70},
+{"id":"enel-flex","fornitore":"Enel Energia","nome_offerta":"Enel Flex Luce","tipo":"variabile","prezzo_kwh":0.0420,"quota_fissa_anno":96.0,"stima_mensile_eur":47.1,"partner":true,"rating":3.5,"n_recensioni":5310,"punteggio_editoriale":62},
+{"id":"eni-fisso","fornitore":"Eni Plenitude","nome_offerta":"Plenitude Fixa Luce","tipo":"fisso","prezzo_kwh":0.1450,"quota_fissa_anno":120.0,"stima_mensile_eur":49.8,"partner":true,"rating":4.1,"n_recensioni":2870,"punteggio_editoriale":74},
+{"id":"iren-fissa","fornitore":"Iren Mercato","nome_offerta":"Iren Fissa Luce","tipo":"fisso","prezzo_kwh":0.1680,"quota_fissa_anno":108.0,"stima_mensile_eur":52.7,"partner":false,"rating":3.4,"n_recensioni":1980,"punteggio_editoriale":64},
+{"id":"edison-world","fornitore":"Edison Energia","nome_offerta":"Edison World Luce","tipo":"fisso","prezzo_kwh":0.1530,"quota_fissa_anno":84.0,"stima_mensile_eur":49.4,"partner":true,"rating":3.7,"n_recensioni":3420,"punteggio_editoriale":78},
+{"id":"sorgenia-next","fornitore":"Sorgenia","nome_offerta":"Next Energy Luce","tipo":"variabile","prezzo_kwh":0.0380,"quota_fissa_anno":0.0,"stima_mensile_eur":44.9,"partner":true,"rating":4.0,"n_recensioni":2110,"punteggio_editoriale":75},
+{"id":"octopus-fissa12","fornitore":"Octopus Energy","nome_offerta":"Octopus Fissa 12M","tipo":"fisso","prezzo_kwh":0.1390,"quota_fissa_anno":72.0,"stima_mensile_eur":46.7,"partner":true,"rating":4.3,"n_recensioni":1560,"punteggio_editoriale":81},
+{"id":"dolomiti-fissa","fornitore":"Dolomiti Energia","nome_offerta":"Dolomiti Fissa Luce","tipo":"fisso","prezzo_kwh":0.1610,"quota_fissa_anno":90.0,"stima_mensile_eur":51.0,"partner":false,"rating":3.8,"n_recensioni":870,"punteggio_editoriale":66},
+{"id":"estra-casa","fornitore":"Estra Energie","nome_offerta":"Estra Casa Luce","tipo":"variabile","prezzo_kwh":0.0450,"quota_fissa_anno":96.0,"stima_mensile_eur":47.9,"partner":false,"rating":3.2,"n_recensioni":640,"punteggio_editoriale":58},
+{"id":"illumia-relax","fornitore":"Illumia","nome_offerta":"Illumia Relax Luce","tipo":"fisso","prezzo_kwh":0.1490,"quota_fissa_anno":78.0,"stima_mensile_eur":48.3,"partner":true,"rating":3.6,"n_recensioni":1120,"punteggio_editoriale":69}
+],"scoring_method":{"_comment":"punteggio_editoriale gia calcolato; il tool NON deve ricalcolarlo, solo mostrarlo/ordinarlo."}};
+
+const state = { tipo:"all", partner:"all", sort:"stima-asc", sel:new Set() };
+const eu = n => n.toLocaleString("it-IT",{minimumFractionDigits:2, maximumFractionDigits:2});
+const eu4 = n => n.toLocaleString("it-IT",{minimumFractionDigits:4, maximumFractionDigits:4});
+const stars = r => "★★★★★".slice(0,Math.round(r)) + "☆☆☆☆☆".slice(0,5-Math.round(r));
+
+function filtered(){
+  let a = DATA.offerte.filter(o =>
+    (state.tipo==="all"||o.tipo===state.tipo) &&
+    (state.partner==="all"||String(o.partner)===state.partner));
+  const [k,dir] = state.sort.split("-");
+  const sign = dir==="asc"?1:-1;
+  a.sort((x,y)=>{
+    if(k==="stima") return (x.stima_mensile_eur-y.stima_mensile_eur)*sign;
+    if(k==="score") return (x.punteggio_editoriale-y.punteggio_editoriale)*sign;
+    if(k==="rating") return (x.rating-y.rating)*sign;
+    if(k==="rec")   return (x.n_recensioni-y.n_recensioni)*sign;
+    return 0;
+  });
+  return a;
+}
+
+function priceLine(o){
+  if(o.tipo==="variabile") return `<span class="k">PUN + ${eu4(o.prezzo_kwh)} €/kWh</span>`;
+  return `<span class="k">${eu4(o.prezzo_kwh)} €/kWh</span>`;
+}
+
+function card(o){
+  const sel = state.sel.has(o.id)?"sel":"";
+  const ck = state.sel.has(o.id)?"checked":"";
+  const pbadge = o.partner?`<span class="badge partner">Partner</span>`:`<span class="badge nonpartner">Non partner</span>`;
+  const tbadge = o.tipo==="fisso"?`<span class="badge fisso">Prezzo fisso</span>`:`<span class="badge var">Prezzo variabile</span>`;
+  return `
+  <article class="card ${sel}" data-id="${o.id}">
+    <div class="top">
+      <div>
+        <div class="forn">${o.fornitore}</div>
+        <h3>${o.nome_offerta}</h3>
+      </div>
+    </div>
+    <div class="badges">${tbadge}${pbadge}</div>
+    <div class="stima">
+      <div class="lbl">Stima mensile</div>
+      <div class="val">${eu(o.stima_mensile_eur)} <small>€/mese</small></div>
+    </div>
+    <div class="pricedet">${priceLine(o)} · quota fissa <span class="k">${eu(o.quota_fissa_anno)} €/anno</span></div>
+    <div class="signals">
+      <div class="sig">
+        <div class="lbl">Recensioni</div>
+        <div class="val"><span class="stars">${stars(o.rating)}</span> ${eu4(o.rating)}</div>
+        <div class="pricedet" style="margin:0">${o.n_recensioni.toLocaleString("it-IT")} recensioni</div>
+      </div>
+      <div class="sig">
+        <div class="lbl">Punteggio editoriale</div>
+        <div class="val">${o.punteggio_editoriale}/100</div>
+        <div class="score-bar"><i style="width:${o.punteggio_editoriale}%"></i></div>
+      </div>
+    </div>
+    <label class="compare-toggle"><input type="checkbox" ${ck} data-cmp="${o.id}"> Aggiungi al confronto</label>
+  </article>`;
+}
+
+function render(){
+  const list = filtered();
+  const g = document.getElementById("grid");
+  document.getElementById("n").textContent = list.length;
+  g.innerHTML = list.length?list.map(card).join(""):
+    `<div class="empty">Nessuna offerta corrisponde ai filtri selezionati.</div>`;
+  g.querySelectorAll("input[data-cmp]").forEach(cb=>{
+    cb.addEventListener("change",e=>{
+      const id=e.target.dataset.cmp;
+      if(e.target.checked){state.sel.add(id); if(state.sel.size>4)state.sel.delete([...state.sel][0]);}
+      else state.sel.delete(id);
+      render(); renderTray();
+    });
+  });
+}
+
+function renderTray(){
+  const t=document.getElementById("tray");
+  document.getElementById("cmp-n").textContent=state.sel.size;
+  if(state.sel.size===0){t.classList.remove("show");return;}
+  t.classList.add("show");
+  const items=[...state.sel].map(id=>DATA.offerte.find(o=>o.id===id)).filter(Boolean);
+  const rows = [
+    ["Fornitore","fornitore"],["Offerta","nome_offerta"],
+    ["Tipo","tipo",v=>v==="fisso"?"Fisso":"Variabile"],
+    ["Partner","partner",v=>v?"Sì":"No"],
+    ["Prezzo","prezzo_kwh",v=>v.toLocaleString("it-IT",{minimumFractionDigits:4})+" €/kWh"],
+    ["Quota fissa","quota_fissa_anno",v=>eu(v)+" €/anno"],
+    ["Stima mensile","stima_mensile_eur",v=>eu(v)+" €/mese"],
+    ["Rating","rating",v=>eu4(v)+" / 5"],
+    ["N. recensioni","n_recensioni",v=>v.toLocaleString("it-IT")],
+    ["Punteggio editoriale","punteggio_editoriale",v=>v+"/100"]
+  ];
+  let html = `<table class="cmp-table"><tbody>`;
+  rows.forEach(([label,key,fmt])=>{
+    html += `<tr><th>${label}</th>`+items.map(o=>{
+      const raw=o[key]; const val=fmt?fmt(raw):raw;
+      if(key==="fornitore") return `<td class="cmp-name">${val}</td>`;
+      if(key==="nome_offerta") return `<td>${val}</td>`;
+      return `<td>${val}</td>`;
+    }).join("")+`</tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById("cmp-body").innerHTML=html;
+}
+
+document.getElementById("seg-tipo").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  state.tipo=b.dataset.tipo;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+document.getElementById("seg-partner").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  state.partner=b.dataset.partner;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+document.getElementById("sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
+document.getElementById("cmp-clear").addEventListener("click",()=>{state.sel.clear();render();renderTray();});
+
+render();
+</script>
+</body>
+</html>

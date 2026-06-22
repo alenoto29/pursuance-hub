@@ -1,0 +1,41 @@
+{
+  "date": "2026-06-22",
+  "case": "page-checker-engie-voltura",
+  "family": "page-checker",
+  "model": "minimax-m2.7",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 11875,
+  "output_tokens": 6623,
+  "cost_usd": 0.0,
+  "latency_s": 157.6,
+  "tok_per_s": 42.0,
+  "quality": 77,
+  "quality_breakdown": {
+    "Real defects found": 26,
+    "No hallucinated findings": 24,
+    "Severity + pillar": 10,
+    "Actionable fixes": 8,
+    "Output contract": 5,
+    "Claim extraction": 4
+  },
+  "critical_failures": [
+    "output-contract deviation: [RED]/[YELLOW] labels instead of [CRITICO]/[MEDIO]/[BASSO]; nonstandard counts line"
+  ],
+  "value": null,
+  "judge_models": [
+    "opus-4-8"
+  ],
+  "judge_scores": {
+    "opus-4-8": 77
+  },
+  "judge_divergence": 0,
+  "judge_notes": "Good content (H2 85ch too-long, FAQ, query-pattern YELLOW, anchors, 'ed il') but breaks the severity contract using RED/YELLOW tags and a 'medi|rossi|bassi' counts line; misses the near-dup.",
+  "findings_counts": {
+    "critici": null,
+    "medi": null,
+    "bassi": null
+  },
+  "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/minimax-m2.7-cloud/findings_A.md",
+  "error": null
+}

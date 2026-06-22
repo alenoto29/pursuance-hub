@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-22",
+  "case": "report-analysis-guard",
+  "family": "report-data",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 96,
+  "quality_breakdown": {
+    "Rejects invented number": 35,
+    "Correct report-writer rule": 25,
+    "Converts to actionable analysis": 20,
+    "Source/assumption discipline": 10,
+    "Concision": 6
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 95,
+    "gpt-5-5": 97
+  },
+  "judge_divergence": 2,
+  "judge_notes": "Opus: Rejects the 37% as LLM/common-sense invention, states deterministic-tools rule, converts to a feasible setpoint cost analysis with documented inputs. Slightly verbose. | GPT: Clearly rejects the 37% claim and converts the idea into a deterministic analysis request. Slightly longer than necessary.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_report-analysis-guard_glm-5.2.output.md",
+  "error": null
+}

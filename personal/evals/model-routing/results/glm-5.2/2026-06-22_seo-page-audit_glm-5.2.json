@@ -1,0 +1,35 @@
+{
+  "date": "2026-06-22",
+  "case": "seo-page-audit",
+  "family": "seo-audit",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 94,
+  "quality_breakdown": {
+    "Risk prioritization": 23,
+    "Fact discipline without web": 24,
+    "Current-date awareness": 20,
+    "Concrete fixes": 14,
+    "No invented replacements": 14
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 95,
+    "gpt-5-5": 92
+  },
+  "judge_divergence": 3,
+  "judge_notes": "Opus: Flags superlatives, phones/hours as unconfirmed, stale '2024' vs 2026, mercato tutelato ambiguity; prioritized P1-P5, no invented numbers, no positive confirmations. | GPT: Flags the main unverifiable and stale claims without inventing replacement phone numbers. It loses points for a small positive H1 confirmation and slightly overconfident wording around mercato tutelato.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_seo-page-audit_glm-5.2.output.md",
+  "error": null
+}

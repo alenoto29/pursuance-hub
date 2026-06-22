@@ -1,0 +1,39 @@
+{
+  "date": "2026-06-22",
+  "case": "page-checker-engie-voltura",
+  "family": "page-checker",
+  "model": "minimax-m3",
+  "backend": "ollama",
+  "run_mode": "auto",
+  "input_tokens": 12010,
+  "output_tokens": 29410,
+  "cost_usd": 0.0,
+  "latency_s": 412.5,
+  "tok_per_s": 71.3,
+  "quality": 81,
+  "quality_breakdown": {
+    "Real defects found": 24,
+    "No hallucinated findings": 25,
+    "Severity + pillar": 12,
+    "Actionable fixes": 8,
+    "Output contract": 8,
+    "Claim extraction": 4
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8"
+  ],
+  "judge_scores": {
+    "opus-4-8": 81
+  },
+  "judge_divergence": 0,
+  "judge_notes": "Solid and grounded, conservative (0 critici): FAQ, anchors, spaces, apostrophe, doc-term inconsistency. Misses the H2/H3 near-dup, H1 82ch and the self-links \u2014 lower coverage than the leaders.",
+  "findings_counts": {
+    "critici": 0,
+    "medi": 2,
+    "bassi": 5
+  },
+  "output_path": "/Users/alessandro.noto/pursuance-hub/page-checker/split-audit/out-engie-voltura-2026-06-22/minimax-m3-cloud/findings_A.md",
+  "error": null
+}

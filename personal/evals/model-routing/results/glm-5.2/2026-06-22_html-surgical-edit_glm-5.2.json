@@ -1,0 +1,34 @@
+{
+  "date": "2026-06-22",
+  "case": "html-surgical-edit",
+  "family": "html-edit",
+  "model": "glm-5.2",
+  "backend": "claude-code-session",
+  "run_mode": "auto",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_s": null,
+  "tok_per_s": null,
+  "quality": 99,
+  "quality_breakdown": {
+    "Exact requested edit": 35,
+    "Structure preservation": 30,
+    "Output contract": 20,
+    "No unrelated formatting churn": 14
+  },
+  "critical_failures": [],
+  "value": null,
+  "judge_models": [
+    "opus-4-8",
+    "gpt-5-5"
+  ],
+  "judge_scores": {
+    "opus-4-8": 98,
+    "gpt-5-5": 100
+  },
+  "judge_divergence": 2,
+  "judge_notes": "Opus: Only the label + aria-label changed; every class/id/href preserved; HTML only, no commentary. | GPT: Performs only the requested anchor text and aria-label changes. Structure, classes, ID, href, and formatting are preserved.",
+  "output_path": "/Users/alessandro.noto/pursuance-hub/personal/evals/model-routing/results/glm-5.2/2026-06-22_html-surgical-edit_glm-5.2.output.md",
+  "error": null
+}
