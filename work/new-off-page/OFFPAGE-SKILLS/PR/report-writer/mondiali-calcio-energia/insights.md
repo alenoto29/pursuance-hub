@@ -1,0 +1,12 @@
+# Insights — mondiali-calcio-energia
+
+1. **Consumo elettrico a partita**: Una partita dei Mondiali negli USA consuma 15.600 kWh, circa 6 volte più di una partita di Serie A in Italia (2.650 kWh). Questo evidenzia l'impatto energetico monumentale delle infrastrutture sportive americane.
+2. **Costo a tariffa commerciale italiana**: Se disputata in Italia, l'energia di una partita del Mondiale costerebbe 3.120 € a tariffe commerciali ARERA, rispetto ai soli 530 € di un match di Serie A. Rappresenta una spesa energetica enorme per soli 90 minuti di gioco.
+3. **Costo a tariffa locale USA**: Grazie alle tariffe commerciali USA più convenienti (0,12 €/kWh vs 0,20 €/kWh in Italia), una partita negli USA costa localmente 1.872 €, mitigando in parte i costi della loro enorme impronta energetica.
+4. **Il peso dell'Aria Condizionata**: La climatizzazione (HVAC) negli stadi americani consuma da sola 12.000 kWh a partita (il 77% del totale). Negli stadi italiani, privi di raffrescamento del catino per il pubblico, l'HVAC incide pochissimo (400 kWh).
+5. **Illuminazione a confronto**: L'illuminazione del campo consuma 1.800 kWh per match negli USA e 1.500 kWh in Italia. Entrambi gli stadi usano LED efficienti, ma le arene USA richiedono potenze superiori per i requisiti broadcast americani.
+6. **Maxischermi digitali**: I maxischermi LED degli stadi USA consumano 600 kWh a partita, contro i soli 150 kWh di San Siro. Questo riflette la preferenza americana per l'intrattenimento visivo monumentale durante gli eventi sportivi.
+7. **Equivalente domestico del Mondiale**: L'energia consumata in un singolo match USA (15.600 kWh) equivale a quasi 6 anni (5,78) di consumi elettrici di una famiglia media italiana (2.700 kWh/anno). È un impatto facilmente comprensibile per i consumatori.
+8. **Equivalente domestico della Serie A**: Una partita di Serie A (2.650 kWh) consuma quasi quanto una famiglia italiana in un intero anno (0,98 anni), dimostrando che anche il nostro sport nazionale ha un peso energetico non trascurabile.
+9. **Impronta di carbonio (CO2) negli USA**: Una partita negli USA genera 5.772 kg di CO2 a causa del mix energetico locale più carbon-intensivo (0,37 kg CO2/kWh), ponendo una forte sfida climatica per l'organizzazione dell'evento.
+10. **Impronta di carbonio (CO2) in Italia**: Una partita di Serie A genera 636 kg di CO2 (circa 9 volte in meno rispetto agli USA) grazie a consumi inferiori e ad una griglia elettrica italiana mediamente più decarbonizzata (0,24 kg CO2/kWh).

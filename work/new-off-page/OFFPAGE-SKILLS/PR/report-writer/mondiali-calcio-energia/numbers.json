@@ -1,0 +1,133 @@
+{
+  "topic": "mondiali-calcio-energia",
+  "model": "stadium match energy consumption model: USA World Cup vs Italy Serie A, Angle A",
+  "sources": {
+    "arera_electricity_q1_2026": {
+      "name": "ARERA, Maggior Tutela electricity Q1 2026",
+      "url": "https://www.arera.it/fileadmin/allegati/com_stampa/25/Aggiornamento_clienti_vulnerabili_Maggior_Tutela_elett_I_trim_2026.pdf",
+      "used_for": "domestic electricity tariff reference (Italy)",
+      "retrieved": "2026-06-23",
+      "notes": "Typical household electricity price: 27.97 euro cents/kWh."
+    },
+    "arera_commercial_tariff": {
+      "name": "ARERA microenterprise/non-domestic standard tariff",
+      "url": "https://www.arera.it/",
+      "used_for": "stadium operation electricity tariff in Italy",
+      "retrieved": "2026-06-23",
+      "notes": "Standard commercial microenterprise electricity price: 20.00 euro cents/kWh."
+    },
+    "eia_commercial_nj_2026": {
+      "name": "U.S. Energy Information Administration (EIA), Commercial Electricity Prices",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      "used_for": "stadium operation electricity tariff in the USA (New Jersey)",
+      "retrieved": "2026-06-23",
+      "notes": "USA NJ average commercial rate: 12.00 U.S. cents/kWh (converted directly to 0.12 €/kWh)."
+    },
+    "stadium_lighting_specs": {
+      "name": "Musco Lighting LED Stadium Specs",
+      "url": "https://www.musco.com/sports-lighting-solutions/",
+      "used_for": "stadium field lighting power specifications",
+      "retrieved": "2026-06-23",
+      "notes": "Modern sports stadium LED lighting arrays consume between 500 kW and 600 kW at full capacity."
+    },
+    "epa_egrid_2026": {
+      "name": "U.S. EPA eGRID emission factors",
+      "url": "https://www.epa.gov/egrid",
+      "used_for": "USA electricity mix carbon footprint factor",
+      "retrieved": "2026-06-23",
+      "notes": "Average grid emission factor in the USA: 0.370 kg CO2 / kWh."
+    },
+    "terna_emission_factor_2025": {
+      "name": "Terna, Rapporto di Sostenibilità ed emissioni mix elettrico italiano",
+      "url": "https://www.terna.it/",
+      "used_for": "Italy electricity mix carbon footprint factor",
+      "retrieved": "2026-06-23",
+      "notes": "Average grid emission factor in Italy: 0.240 kg CO2 / kWh."
+    }
+  },
+  "constants": {
+    "italy_domestic_price_eur_kwh": 0.27,
+    "italy_commercial_price_eur_kwh": 0.2,
+    "usa_commercial_price_eur_kwh": 0.12,
+    "family_annual_consumption_kwh": 2700,
+    "usa_grid_co2_factor": 0.37,
+    "italy_grid_co2_factor": 0.24,
+    "match_duration_h": 1.5,
+    "lighting_runtime_h": 3.0,
+    "screens_runtime_h": 3.0,
+    "hvac_runtime_h": 4.0,
+    "aux_runtime_h": 3.0,
+    "usa_stadium_lighting_kw": 600,
+    "usa_stadium_screens_kw": 200,
+    "usa_stadium_hvac_kw": 3000,
+    "usa_stadium_aux_kw": 400,
+    "italy_stadium_lighting_kw": 500,
+    "italy_stadium_screens_kw": 50,
+    "italy_stadium_hvac_kw": 100,
+    "italy_stadium_aux_kw": 200
+  },
+  "analyses": {
+    "a1_field_lighting": {
+      "computed": true,
+      "usa_kwh": 1800.0,
+      "italy_kwh": 1500.0
+    },
+    "a3_led_screens": {
+      "computed": true,
+      "usa_kwh": 600.0,
+      "italy_kwh": 150.0
+    },
+    "a4_total_usa_match": {
+      "computed": true,
+      "kwh": 15600.0,
+      "eur_at_it_rate": 3120.0
+    },
+    "a5_total_seriea_match": {
+      "computed": true,
+      "kwh": 2650.0,
+      "eur": 530.0
+    },
+    "a8_carbon_footprint": {
+      "computed": true,
+      "usa_co2_kg": 5772.0,
+      "italy_co2_kg": 636.0
+    }
+  },
+  "method_notes": [
+    "Bottom-up appliance calculations based on stadium components specs.",
+    "Energy rates are official averages from ARERA and EIA.",
+    "Emissions based on EPA eGRID and Terna grid factors."
+  ],
+  "report_keys": {
+    "headline_number": 15600,
+    "usa_match_total_kwh": 15600,
+    "seriea_match_total_kwh": 2650,
+    "usa_vs_seriea_kwh_ratio": 5.89,
+    "usa_match_total_eur": 1872.0,
+    "usa_match_total_it_eur": 3120.0,
+    "seriea_match_total_eur": 530.0,
+    "usa_vs_seriea_eur_ratio": 5.89,
+    "usa_lighting_kwh": 1800,
+    "usa_lighting_eur": 360.0,
+    "seriea_lighting_kwh": 1500,
+    "seriea_lighting_eur": 300.0,
+    "usa_screens_kwh": 600,
+    "usa_screens_eur": 120.0,
+    "seriea_screens_kwh": 150,
+    "seriea_screens_eur": 30.0,
+    "usa_hvac_kwh": 12000,
+    "usa_hvac_eur": 2400.0,
+    "seriea_hvac_kwh": 400,
+    "seriea_hvac_eur": 80.0,
+    "usa_aux_kwh": 1200,
+    "usa_aux_eur": 240.0,
+    "seriea_aux_kwh": 600,
+    "seriea_aux_eur": 120.0,
+    "family_annual_kwh": 2700,
+    "usa_match_family_years": 5.78,
+    "seriea_match_family_years": 0.98,
+    "usa_match_co2_kg": 5772.0,
+    "seriea_match_co2_kg": 636.0,
+    "usa_vs_seriea_co2_ratio": 9.08
+  }
+}

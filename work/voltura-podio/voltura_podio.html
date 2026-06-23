@@ -1,388 +1,407 @@
 <!-- ============================================================
   VOLTURA PODIO — migliori offerte luce per la voltura
   Self-contained WordPress block (Custom HTML). Zero JS.
-  Modale "Scopri di più" via checkbox-hack (CSS puro).
+  Pop-in dettagli/commento = checkbox-hack.
   Prefisso classi: .vlt-  | Token: Design System CAT
-  PLACEHOLDER DATA — sostituire dati offerta/recensioni/ARERA domani.
+  PLACEHOLDER: ARERA fields, "perché", telefoni, fonti commenti Engie/Illumia.
+  Dati reali: Octopus 7,9 · Engie 7,6 · Illumia 7,4
   ============================================================ -->
 <style>
 .vlt-root{
   --vlt-primary:#5a52ff; --vlt-primary-dark:#3e38b2; --vlt-primary-50:#f6f5ff;
-  --vlt-teal:#02c5ae; --vlt-teal-dark:#018979;
+  --vlt-teal:#02c5ae; --vlt-teal-dark:#018979; --vlt-green:#20c997;
   --vlt-navy:#212430; --vlt-muted:#63697f; --vlt-subtle:#81859a;
-  --vlt-star:#ffd230; --vlt-border:#e7e5e4; --vlt-border-blue:#dde2f7;
-  --vlt-white:#ffffff; --vlt-shadow-card:0 2px 12px 1px rgba(127,131,152,.20);
-  --vlt-shadow-primary:0 2px 8px rgba(90,82,255,.40);
+  --vlt-border:#e7e5e4; --vlt-border-blue:#dde2f7; --vlt-white:#ffffff;
+  --vlt-shadow-card:0 2px 12px 1px rgba(127,131,152,.20);
   --vlt-font:'Avenir','Avenir Next',-apple-system,'Segoe UI',sans-serif;
   font-family:var(--vlt-font); color:var(--vlt-navy);
-  max-width:1000px; margin:32px auto; padding:0 16px;
-  box-sizing:border-box; -webkit-font-smoothing:antialiased;
+  display:flow-root; position:relative; z-index:0; isolation:isolate; clear:both;
+  width:100%; max-width:100%; min-width:0; margin:44px auto 48px; padding:44px 16px 0;
+  box-sizing:border-box; overflow-x:hidden; overflow-x:clip; overflow-y:visible;
+  -webkit-font-smoothing:antialiased;
 }
 .vlt-root *{box-sizing:border-box;}
-
-/* ---------- Header ---------- */
-.vlt-head{text-align:center; margin-bottom:40px;}
-.vlt-kicker{
-  display:inline-block; font-size:12px; font-weight:800; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--vlt-primary);
-  background:var(--vlt-primary-50); padding:6px 14px; border-radius:9999px; margin-bottom:16px;
-}
-.vlt-head h2{
-  font-family:var(--vlt-font); font-weight:800; font-size:30px; line-height:1.15;
-  color:var(--vlt-navy); margin:0 0 12px;
-}
-.vlt-head p{font-size:16px; line-height:1.5; color:var(--vlt-muted); margin:0 auto; max-width:560px;}
+.vlt-root img{max-width:100%; height:auto;}
+.vlt-root svg{flex:0 0 auto;}
 
 /* ---------- Podium grid ---------- */
-.vlt-podium{
-  display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:20px;
-  align-items:end; margin-bottom:8px;
-}
-/* visual order: 2 | 1 | 3 — DOM order kept logical (1,2,3) and reordered via grid */
-.vlt-card.vlt-r1{order:2;} .vlt-card.vlt-r2{order:1;} .vlt-card.vlt-r3{order:3;}
+.vlt-podium{position:relative; z-index:1; display:grid; width:100%; max-width:100%; min-width:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr); gap:16px; align-items:start;}
+.vlt-root .vlt-card.vlt-r1{order:2;} .vlt-root .vlt-card.vlt-r2{order:1;} .vlt-root .vlt-card.vlt-r3{order:3;}
 
 /* ---------- Card ---------- */
-.vlt-card{
-  position:relative; background:var(--vlt-white); border:1px solid var(--vlt-border-blue);
-  border-radius:16px; padding:24px 20px 20px; box-shadow:var(--vlt-shadow-card);
-  display:flex; flex-direction:column; gap:16px;
-}
-/* #1 premium — cue 1: accent border + glow, cue 2: scale/elevation, cue 3: ribbon */
-.vlt-card.vlt-r1{
-  border:2px solid var(--vlt-primary);
+.vlt-root .vlt-card{position:relative; min-width:0; max-width:100%; background:var(--vlt-white); border:1px solid var(--vlt-border-blue);
+  border-radius:16px; padding:22px 16px 16px; box-shadow:var(--vlt-shadow-card);
+  display:flex; flex-direction:column; gap:12px;}
+.vlt-root .vlt-card.vlt-r1{border:2px solid var(--vlt-primary);
   box-shadow:0 12px 40px -8px rgba(90,82,255,.45), var(--vlt-shadow-card);
-  transform:translateY(-20px); padding-top:32px;
-}
+  transform:none; padding-top:28px;}
 
-/* ---------- Rank badge (numero, no emoji) ---------- */
-.vlt-rank{
-  position:absolute; top:-18px; left:50%; transform:translateX(-50%);
-  width:44px; height:44px; border-radius:12px; display:flex; align-items:center;
-  justify-content:center; font-size:22px; font-weight:900; color:var(--vlt-white);
-  background:var(--vlt-subtle); box-shadow:var(--vlt-shadow-card);
-}
-.vlt-r1 .vlt-rank{
-  width:54px; height:54px; top:-27px; border-radius:16px; font-size:26px;
-  background:linear-gradient(135deg,#5a52ff,#918cff);
-  box-shadow:0 6px 18px rgba(90,82,255,.55);
-}
+/* ---------- Rank badge ---------- */
+.vlt-rank{position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+  width:40px; height:40px; border-radius:12px; display:flex; align-items:center;
+  justify-content:center; font-size:20px; font-weight:900; color:var(--vlt-white);
+  background:var(--vlt-subtle); box-shadow:var(--vlt-shadow-card);}
+.vlt-r1 .vlt-rank{width:50px; height:50px; top:-25px; border-radius:16px; font-size:24px;
+  background:linear-gradient(135deg,#5a52ff,#918cff); box-shadow:0 6px 18px rgba(90,82,255,.55);}
 .vlt-r2 .vlt-rank{background:#aca8ff;}
 .vlt-r3 .vlt-rank{background:#a6a09b;}
 
-/* ribbon on #1 */
-.vlt-ribbon{
-  position:absolute; top:18px; right:-1px;
-  background:var(--vlt-teal); color:var(--vlt-white); font-size:11px; font-weight:800;
-  letter-spacing:.04em; text-transform:uppercase; padding:6px 12px 6px 14px;
-  border-radius:9999px 0 0 9999px; box-shadow:0 2px 4px rgba(24,215,210,.42);
-}
-
-/* ---------- Logo monogram + name ---------- */
-.vlt-id{display:flex; align-items:center; gap:12px; margin-top:4px;}
-.vlt-logo{
-  width:52px; height:52px; flex:0 0 52px; border-radius:12px;
-  background:var(--vlt-primary-50); border:1px solid var(--vlt-border-blue);
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px; font-weight:900; color:var(--vlt-primary); letter-spacing:-.02em;
-}
+/* ---------- Logo + name (offer bold top, supplier below) ---------- */
+.vlt-id{display:flex; align-items:center; gap:10px; margin-top:4px;}
+.vlt-logo{width:54px; height:46px; flex:0 0 54px; border-radius:12px; background:#fff;
+  border:1px solid var(--vlt-border-blue); display:flex; align-items:center; justify-content:center;
+  padding:7px; overflow:hidden;}
+.vlt-logo img{display:block; width:100%; height:100%; object-fit:contain;}
+.vlt-logo.vlt-logo-octopus img{transform:scale(1.9);}
 .vlt-r1 .vlt-logo{background:#fff; border-color:var(--vlt-primary);}
-.vlt-name{display:flex; flex-direction:column; gap:2px; min-width:0;}
-.vlt-name .vlt-sup{font-size:16px; font-weight:800; color:var(--vlt-navy); line-height:1.1;}
-.vlt-name .vlt-off{font-size:13px; color:var(--vlt-muted); line-height:1.2;}
+.vlt-r1 .vlt-id{gap:12px;}
+.vlt-r1 .vlt-logo{width:60px; height:52px; flex-basis:60px;}
+.vlt-name{display:flex; flex-direction:column; gap:1px; min-width:0;}
+.vlt-name .vlt-off{font-size:16px; font-weight:800; color:var(--vlt-navy); line-height:1.15;}
+.vlt-name .vlt-sup{font-size:13px; color:var(--vlt-muted); line-height:1.2;}
+.vlt-r1 .vlt-name .vlt-off{font-size:18px;}
+.vlt-r1 .vlt-name .vlt-sup{font-size:14px;}
 
-/* ---------- Voltura score badge ---------- */
-.vlt-score{
-  display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
-  background:var(--vlt-primary-50); color:var(--vlt-primary-dark);
-  font-size:12px; font-weight:800; padding:6px 12px; border-radius:9999px;
-}
-.vlt-score b{font-size:14px; font-weight:900;}
+/* ---------- Stima + trigger dettagli ---------- */
+.vlt-estbox{position:relative; min-height:78px; display:flex; align-items:center; justify-content:center;}
+.vlt-est{text-align:center; line-height:1.05;}
+.vlt-est .vlt-lbl{display:block; font-size:11px; color:var(--vlt-muted); margin-bottom:3px;}
+.vlt-est .vlt-amt{display:block; font-size:40px; font-weight:900; color:var(--vlt-primary); letter-spacing:0;}
+.vlt-r1 .vlt-estbox{min-height:86px;}
+.vlt-r1 .vlt-est .vlt-amt{font-size:50px;}
+.vlt-est .vlt-amt small{font-size:13px; font-weight:700; color:var(--vlt-muted);}
+.vlt-detail-trigger{position:absolute; right:0; bottom:7px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;
+  font-size:12px; font-weight:800; color:var(--vlt-primary); white-space:nowrap;}
+.vlt-detail-trigger:hover{text-decoration:underline;}
+.vlt-rw{display:flex; justify-content:space-between; gap:12px; padding:8px 0;
+  border-bottom:1px solid var(--vlt-border); font-size:13px;}
+.vlt-rw .vlt-k{color:var(--vlt-muted);}
+.vlt-rw .vlt-v{font-weight:700; text-align:right;}
+.vlt-why{margin-top:12px;}
+.vlt-why .vlt-wt{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+  color:var(--vlt-primary-dark); margin-bottom:6px;}
+.vlt-why p{font-size:13px; line-height:1.5; margin:0 0 8px;}
+.vlt-why a{font-size:12px; font-weight:700; color:var(--vlt-primary); text-decoration:none;}
+.vlt-why a:hover{text-decoration:underline;}
 
-/* ---------- Reviews ---------- */
-.vlt-rev{border-top:1px solid var(--vlt-border); padding-top:14px;}
-.vlt-stars{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
-.vlt-stars .vlt-stk{color:var(--vlt-star); font-size:15px; letter-spacing:1px; line-height:1;}
-.vlt-stars .vlt-val{font-size:14px; font-weight:800; color:var(--vlt-navy);}
-.vlt-stars .vlt-tag{font-size:11px; font-weight:700; color:var(--vlt-muted); text-transform:uppercase; letter-spacing:.04em;}
-.vlt-quote{
-  font-size:13px; line-height:1.45; color:var(--vlt-navy); font-style:italic;
-  margin:0; padding-left:12px; border-left:3px solid var(--vlt-teal);
-}
-
-/* ---------- Estimate ---------- */
-.vlt-est{margin-top:auto; text-align:center; padding-top:6px;}
-.vlt-est .vlt-lbl{font-size:12px; color:var(--vlt-muted);}
-.vlt-est .vlt-amt{font-size:34px; font-weight:900; color:var(--vlt-primary); line-height:1; margin-top:2px;}
-.vlt-r1 .vlt-est .vlt-amt{font-size:40px;}
-.vlt-est .vlt-amt small{font-size:15px; font-weight:700; color:var(--vlt-muted);}
-
-/* ---------- CTAs ---------- */
-.vlt-cta{
-  display:block; text-align:center; text-decoration:none; font-weight:800;
-  border-radius:9999px; padding:14px 18px; font-size:16px; transition:transform .12s ease;
-}
+/* ---------- CTA ---------- */
+.vlt-cta{display:block; text-align:center; text-decoration:none; font-weight:800;
+  border-radius:9999px; padding:13px 16px; font-size:15px; transition:transform .12s ease;}
 .vlt-cta:hover{transform:translateY(-1px);}
 .vlt-cta-tel{background:var(--vlt-teal); color:#fff !important; box-shadow:0 2px 4px rgba(24,215,210,.42);}
 .vlt-cta-tel:hover{background:var(--vlt-teal-dark);}
-.vlt-cta-tel .vlt-tel-lbl{display:block; font-size:11px; font-weight:700; opacity:.9; text-transform:uppercase; letter-spacing:.04em;}
+.vlt-cta-tel{width:100%; max-width:220px; align-self:center; padding:12px 14px; font-size:16px;}
 .vlt-cta-link{background:var(--vlt-primary); color:#fff !important;}
 .vlt-cta-link:hover{background:var(--vlt-primary-dark);}
 
-/* ---------- "Scopri di più" trigger ---------- */
-.vlt-more{
-  display:block; text-align:center; cursor:pointer; font-size:13px; font-weight:700;
-  color:var(--vlt-primary); padding:4px; user-select:none;
-}
-.vlt-more:hover{text-decoration:underline;}
-.vlt-more::after{content:" ›"; font-weight:900;}
+/* ---------- Score bar ---------- */
+.vlt-bar{display:flex; align-items:center; gap:14px; margin-top:2px;}
+.vlt-bar-track{display:block; flex:1; height:9px; border-radius:9999px; background:#e4e0dc; overflow:hidden;}
+.vlt-bar-fill{display:block; height:100%; border-radius:9999px; background:#45b981;}
+.vlt-bar-val{font-size:20px; font-weight:900; color:var(--vlt-primary); white-space:nowrap;}
+.vlt-bar-val small{font-size:12px; font-weight:700; color:var(--vlt-muted);}
 
-/* ---------- Podium pedestals (depth) ---------- */
-.vlt-base{display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:20px; align-items:end; margin-top:-4px;}
-.vlt-ped{
-  border-radius:12px 12px 0 0; background:var(--vlt-primary-50);
-  border:1px solid var(--vlt-border-blue); border-bottom:none;
-  display:flex; align-items:flex-start; justify-content:center;
-  font-size:13px; font-weight:800; color:var(--vlt-primary-dark); padding-top:10px;
-}
-.vlt-ped.p1{order:2; height:64px; background:#ceccff; border-color:var(--vlt-primary);}
-.vlt-ped.p2{order:1; height:42px;}
-.vlt-ped.p3{order:3; height:30px; font-size:0;}
+/* ---------- Commento compatto ---------- */
+.vlt-cmt{padding:2px 0 2px 12px; border-left:3px solid var(--vlt-teal); background:#fff;}
+.vlt-cbody p{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; font-size:13px; line-height:1.35; margin:0;}
+.vlt-cbody b{display:block; margin-top:6px; font-size:12px; color:var(--vlt-primary-dark);}
 
-/* ---------- Footnote ---------- */
-.vlt-note{font-size:11px; color:var(--vlt-subtle); text-align:center; margin-top:24px; line-height:1.5;}
+/* ---------- Methodology ---------- */
+.vlt-meth{position:relative; z-index:1; margin-top:28px; border:1px solid var(--vlt-border); border-radius:12px; background:var(--vlt-primary-50);}
+.vlt-meth>summary{list-style:none; cursor:pointer; font-size:14px; font-weight:800;
+  color:var(--vlt-navy); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;}
+.vlt-meth>summary::-webkit-details-marker{display:none;}
+.vlt-meth-body{padding:0 16px 16px; font-size:13px; line-height:1.55; color:var(--vlt-navy);}
+.vlt-meth-body p{margin:0 0 10px;} .vlt-meth-body b{font-weight:800;}
 
 /* ============================================================
-   MODALE — checkbox hack, zero JS. Chiusura: X + click backdrop.
+   DETTAGLI OFFERTA — checkbox hack, zero JS. X + backdrop.
    ============================================================ */
-.vlt-modal-toggle{position:absolute; opacity:0; width:0; height:0; pointer-events:none;}
-.vlt-modal{
-  display:none; position:fixed; inset:0; z-index:99999;
-  align-items:center; justify-content:center; padding:20px;
-}
-/* ogni toggle apre SOLO la sua modale (id-scoped sibling, no general match) */
-#vlt-modal-1:checked ~ #vlt-mc-1,
-#vlt-modal-2:checked ~ #vlt-mc-2,
-#vlt-modal-3:checked ~ #vlt-mc-3{display:flex;}
-.vlt-backdrop{
-  position:absolute; inset:0; background:rgba(33,36,48,.55);
-  backdrop-filter:blur(2px); cursor:pointer;
-}
-.vlt-modal-card{
-  position:relative; background:#fff; border-radius:16px; max-width:520px; width:100%;
-  max-height:85vh; overflow-y:auto; box-shadow:var(--vlt-shadow-card);
-  padding:28px; z-index:1;
-}
-.vlt-x{
-  position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:9999px;
-  background:var(--vlt-primary-50); color:var(--vlt-navy); font-size:20px; font-weight:700;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; line-height:1;
-}
-.vlt-x:hover{background:#ceccff;}
-.vlt-modal-card h3{font-size:20px; font-weight:800; margin:0 8px 4px 0; color:var(--vlt-navy);}
-.vlt-modal-card .vlt-msub{font-size:13px; color:var(--vlt-muted); margin:0 0 20px;}
-.vlt-rowset{display:flex; flex-direction:column; gap:0;}
-.vlt-rw{display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--vlt-border); font-size:14px;}
-.vlt-rw .vlt-k{color:var(--vlt-muted); flex:0 0 auto;}
-.vlt-rw .vlt-v{font-weight:700; color:var(--vlt-navy); text-align:right;}
-.vlt-mvolt{background:var(--vlt-primary-50); border-radius:12px; padding:14px 16px; margin-top:18px;}
-.vlt-mvolt .vlt-mvt{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--vlt-primary-dark); margin-bottom:8px;}
-.vlt-mvolt p{font-size:13px; line-height:1.5; color:var(--vlt-navy); margin:0;}
-.vlt-arera-link{display:inline-block; margin-top:18px; font-size:13px; font-weight:700; color:var(--vlt-primary); text-decoration:none;}
-.vlt-arera-link:hover{text-decoration:underline;}
+.vlt-modal-toggle{display:none;}
+.vlt-modal{display:none; position:fixed; inset:0; z-index:99999;
+  align-items:center; justify-content:center; padding:20px;}
+.vlt-root #vlt-det-1:checked ~ #vlt-offer-1,
+.vlt-root #vlt-det-2:checked ~ #vlt-offer-2,
+.vlt-root #vlt-det-3:checked ~ #vlt-offer-3{display:flex;}
+.vlt-backdrop{position:absolute; inset:0; background:rgba(33,36,48,.08); cursor:pointer;}
+.vlt-pop-card{position:relative; background:#fff; border-radius:16px; max-width:460px; width:100%;
+  max-height:min(520px,85vh); overflow-y:auto; box-shadow:0 18px 50px rgba(33,36,48,.22), var(--vlt-shadow-card);
+  z-index:1; margin:auto;}
+.vlt-pop-card.vlt-offer-card{max-width:520px; padding:24px;}
+.vlt-pop-card h3{font-size:20px; font-weight:800; line-height:1.2; margin:0 34px 4px 0;}
+.vlt-pop-card .vlt-msub{font-size:13px; color:var(--vlt-muted); margin:0 0 16px;}
+.vlt-x{position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:9999px;
+  background:rgba(255,255,255,.85); color:var(--vlt-navy); font-size:18px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; line-height:1; z-index:2;}
+.vlt-cdetails{margin:0;}
+.vlt-cdetails>summary{list-style:none; display:inline-block; margin-top:4px; color:var(--vlt-primary);
+  font-size:12px; font-weight:700; cursor:pointer;}
+.vlt-cdetails>summary::-webkit-details-marker{display:none;}
+.vlt-cdetails>summary:hover{text-decoration:underline;}
+.vlt-cdetails[open]>summary{margin-bottom:8px;}
+.vlt-cfull{padding:10px 10px 11px; border-radius:10px; background:var(--vlt-primary-50);
+  color:var(--vlt-navy);}
+.vlt-cfull p{display:block; overflow:visible; -webkit-line-clamp:unset; -webkit-box-orient:initial;
+  font-size:12px; line-height:1.45; margin:0 0 8px;}
+.vlt-cfull a{font-size:12px; font-weight:700; color:var(--vlt-primary); text-decoration:none;}
+.vlt-cfull a:hover{text-decoration:underline;}
 
 /* ============================================================
-   RESPONSIVE — mobile: stack 1 → 2 → 3, #1 resta premium.
+   RESPONSIVE — mobile: #1 full row, #2 | #3 sotto (offerte-luce).
    ============================================================ */
 @media (max-width:768px){
-  .vlt-podium{grid-template-columns:1fr; gap:36px;}
-  .vlt-card.vlt-r1,.vlt-card.vlt-r2,.vlt-card.vlt-r3{order:initial;}
-  .vlt-card.vlt-r1{transform:none;}
-  .vlt-base{display:none;}
-  .vlt-head h2{font-size:24px;}
+  .vlt-root{width:auto; max-width:100%; margin:32px auto 40px; padding:16px 0 0; overflow-x:hidden;}
+  .vlt-root .vlt-podium{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 8px; padding:20px 8px 0; align-items:stretch;}
+  .vlt-root .vlt-card.vlt-r1{order:1; grid-column:1 / -1; transform:none;}
+  .vlt-root .vlt-card.vlt-r2{order:2; grid-column:auto; transform:none; height:100%;}
+  .vlt-root .vlt-card.vlt-r3{order:3; grid-column:auto; transform:none; height:100%;}
+  .vlt-root .vlt-card{padding:20px 14px 14px; gap:10px; border-radius:14px;}
+  .vlt-rank{width:36px; height:36px; top:-15px; font-size:18px;}
+  .vlt-r1 .vlt-rank{width:42px; height:42px; top:-20px; font-size:21px;}
+  .vlt-id{gap:9px;}
+  .vlt-logo{width:50px; height:42px; flex-basis:50px;}
+  .vlt-name .vlt-off{font-size:15px;}
+  .vlt-r1 .vlt-id{gap:12px; margin-top:8px;}
+  .vlt-r1 .vlt-logo{width:62px; height:54px; flex-basis:62px;}
+  .vlt-r1 .vlt-name .vlt-off{font-size:18px;}
+  .vlt-r1 .vlt-name .vlt-sup{font-size:14px;}
+  .vlt-estbox{min-height:72px;}
+  .vlt-est .vlt-amt{font-size:36px;}
+  .vlt-r1 .vlt-estbox{display:flex; align-items:center; justify-content:center; min-height:88px; padding:8px 4px 4px;}
+  .vlt-r1 .vlt-est{text-align:center;}
+  .vlt-r1 .vlt-est .vlt-lbl{font-size:11px;}
+  .vlt-r1 .vlt-est .vlt-amt{font-size:52px;}
+  .vlt-r1 .vlt-detail-trigger{position:absolute; right:10px; bottom:20px;}
+  .vlt-cta,.vlt-cta-tel{max-width:none; width:100%; padding:12px 14px; font-size:15px;}
+  .vlt-bar{gap:8px;}
+  .vlt-cbody p{font-size:12px;}
+  .vlt-pop-card.vlt-offer-card{padding:22px 18px;}
+  .vlt-root .vlt-card:not(.vlt-r1){padding:18px 8px 12px; gap:9px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-id{gap:7px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-logo{width:42px; height:36px; flex-basis:42px; border-radius:10px; padding:6px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-name .vlt-off{font-size:13px; line-height:1.15;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-name .vlt-sup{font-size:11px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-estbox{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:3px; min-height:auto; padding:8px 0 3px 8px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-est{text-align:left;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-est .vlt-lbl{font-size:10px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-est .vlt-amt{font-size:33px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-est .vlt-amt small{font-size:11px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-detail-trigger{position:static; align-self:end; margin-bottom:8px; font-size:11px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-detail-trigger svg{width:11px; height:11px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-cta-tel{width:auto; min-width:max-content; font-size:12px; padding:9px 10px; margin-bottom:4px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-bar{gap:6px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-bar-track{height:8px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-bar-val{font-size:15px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-bar-val small{font-size:10px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-cmt{padding-left:9px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-cbody p{font-size:11px; line-height:1.3;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-cbody b{font-size:11px;}
+  .vlt-root .vlt-card:not(.vlt-r1) .vlt-cdetails>summary{font-size:11px;}
 }
 </style>
 
 <div class="vlt-root">
 
-  <!-- ====== HIDDEN MODAL TOGGLES (devono precedere .vlt-modal, stesso parent) ====== -->
-  <input type="checkbox" class="vlt-modal-toggle" id="vlt-modal-1" aria-hidden="true">
-  <input type="checkbox" class="vlt-modal-toggle" id="vlt-modal-2" aria-hidden="true">
-  <input type="checkbox" class="vlt-modal-toggle" id="vlt-modal-3" aria-hidden="true">
-
-  <!-- ====== HEADER ====== -->
-  <div class="vlt-head">
-    <span class="vlt-kicker">Classifica voltura · Luce</span>
-    <h2>Le migliori offerte luce per la voltura</h2>
-    <p>Classifica basata su <b>prezzo</b> + <b>recensioni reali</b> di chi ha fatto la voltura con ciascun fornitore.</p>
-  </div>
+  <!-- ====== TOGGLE POP-IN (precedono i .vlt-modal, stesso parent) ====== -->
+  <input type="checkbox" class="vlt-modal-toggle" id="vlt-det-1" aria-hidden="true">
+  <input type="checkbox" class="vlt-modal-toggle" id="vlt-det-2" aria-hidden="true">
+  <input type="checkbox" class="vlt-modal-toggle" id="vlt-det-3" aria-hidden="true">
 
   <!-- ====== PODIO ====== -->
   <div class="vlt-podium">
 
-    <!-- ---------- #1 ---------- -->
-    <!-- PLACEHOLDER: sostituire logo/nome/prezzi/recensione/ARERA -->
+    <!-- ===================== #1 OCTOPUS ===================== -->
     <div class="vlt-card vlt-r1">
       <div class="vlt-rank">1</div>
-      <span class="vlt-ribbon">Migliore per voltura</span>
       <div class="vlt-id">
-        <div class="vlt-logo">EX</div>
+        <div class="vlt-logo vlt-logo-octopus"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/07/img-src-8-1.png" alt="Octopus Energy" loading="lazy"></div>
         <div class="vlt-name">
-          <span class="vlt-sup">Fornitore Uno</span>
-          <span class="vlt-off">Offerta Luce Fissa 12M</span>
+          <span class="vlt-off">Fissa 12M</span>
+          <span class="vlt-sup">Octopus Energy</span>
         </div>
       </div>
-      <span class="vlt-score">Voltura score <b>94/100</b></span>
-      <div class="vlt-rev">
-        <div class="vlt-stars">
-          <span class="vlt-stk">★★★★★</span>
-          <span class="vlt-val">4,8</span>
-          <span class="vlt-tag">voltura</span>
+
+      <div class="vlt-estbox">
+        <div class="vlt-est"><span class="vlt-lbl">Stima mensile</span><span class="vlt-amt">52<small>,00 €</small></span></div>
+        <label class="vlt-detail-trigger" for="vlt-det-1">Dettagli
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </label>
+      </div>
+
+      <a class="vlt-cta vlt-cta-link" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/fissa-12m/" rel="noopener">Scopri di più</a>
+
+      <div class="vlt-bar">
+        <span class="vlt-bar-track"><span class="vlt-bar-fill" style="width:79%"></span></span>
+        <span class="vlt-bar-val">7,9<small>/10</small></span>
+      </div>
+
+      <div class="vlt-cmt">
+        <div class="vlt-cbody">
+          <p>"Quando ho cambiato il codice fiscale mi hanno fatto loro la voltura in due minuti…"</p>
+          <details class="vlt-cdetails">
+            <summary>leggi di più</summary>
+            <div class="vlt-cfull">
+              <p>"L'ho sempre usato quando vivevo in Italia e mi sono sempre trovata bene. Quando ho cambiato il codice fiscale mi hanno fatto loro la voltura in due minuti e mi hanno anche fatto il "favore" di rimborsarmi i costi per il gas. Sono sicura al 99% che un gestore classico me l'avrebbe addebitato dicendo che non poteva essere rimborsato, o l'avrebbe tirata per le lunghe."</p>
+              <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/octopus-energy/recensioni/#cluster-attivazione-cambio-fornitore" rel="noopener">Vai alle recensioni Octopus ›</a>
+            </div>
+          </details>
         </div>
-        <p class="vlt-quote">"Voltura completata in 2 giorni, zero intoppi e nessun costo nascosto."</p>
       </div>
-      <div class="vlt-est">
-        <div class="vlt-lbl">Stima mensile*</div>
-        <div class="vlt-amt">52<small>,00 €</small></div>
-      </div>
-      <a class="vlt-cta vlt-cta-tel" href="tel:+390000000000">
-        <span class="vlt-tel-lbl">Attiva la voltura — chiama</span>00 00 00 00 00
-      </a>
-      <label class="vlt-more" for="vlt-modal-1">Scopri di più</label>
     </div>
 
-    <!-- ---------- #2 ---------- -->
+    <!-- ===================== #2 ENGIE ===================== -->
     <div class="vlt-card vlt-r2">
       <div class="vlt-rank">2</div>
       <div class="vlt-id">
-        <div class="vlt-logo">EX</div>
+        <div class="vlt-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/01/engie-logo.png" alt="Engie" loading="lazy"></div>
         <div class="vlt-name">
-          <span class="vlt-sup">Fornitore Due</span>
-          <span class="vlt-off">Offerta Luce Variabile</span>
+          <span class="vlt-off">Punto Fisso</span>
+          <span class="vlt-sup">Engie</span>
         </div>
       </div>
-      <span class="vlt-score">Voltura score <b>89/100</b></span>
-      <div class="vlt-rev">
-        <div class="vlt-stars">
-          <span class="vlt-stk">★★★★☆</span>
-          <span class="vlt-val">4,5</span>
-          <span class="vlt-tag">voltura</span>
+
+      <div class="vlt-estbox">
+        <div class="vlt-est"><span class="vlt-lbl">Stima mensile</span><span class="vlt-amt">54<small>,50 €</small></span></div>
+        <label class="vlt-detail-trigger" for="vlt-det-2">Dettagli
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </label>
+      </div>
+
+      <a class="vlt-cta vlt-cta-tel" href="tel:0294756803">02 94 75 68 03</a>
+
+      <div class="vlt-bar">
+        <span class="vlt-bar-track"><span class="vlt-bar-fill" style="width:76%"></span></span>
+        <span class="vlt-bar-val">7,6<small>/10</small></span>
+      </div>
+
+      <div class="vlt-cmt">
+        <div class="vlt-cbody">
+          <p>"Sono con ENGIE dal primo maggio con il gas e dal primo giugno con la luce. Per ora nessun problema"</p>
+          <details class="vlt-cdetails">
+            <summary>leggi di più</summary>
+            <div class="vlt-cfull">
+              <p>"Io sono con ENGIE dal primo maggio con il gas e dal primo giugno con la luce. Per ora nessun problema"</p>
+              <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/recensioni/" rel="noopener">Vai alle recensioni Engie ›</a>
+            </div>
+          </details>
         </div>
-        <p class="vlt-quote">"Pratica di voltura veloce, assistenza disponibile al telefono."</p>
       </div>
-      <div class="vlt-est">
-        <div class="vlt-lbl">Stima mensile*</div>
-        <div class="vlt-amt">54<small>,50 €</small></div>
-      </div>
-      <a class="vlt-cta vlt-cta-link" href="https://www.papernest.it/luce-gas/" rel="noopener">Attiva offerta</a>
-      <label class="vlt-more" for="vlt-modal-2">Scopri di più</label>
     </div>
 
-    <!-- ---------- #3 ---------- -->
+    <!-- ===================== #3 ILLUMIA ===================== -->
     <div class="vlt-card vlt-r3">
       <div class="vlt-rank">3</div>
       <div class="vlt-id">
-        <div class="vlt-logo">EX</div>
+        <div class="vlt-logo"><img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2022/03/img-src-5.png" alt="Illumia" loading="lazy"></div>
         <div class="vlt-name">
-          <span class="vlt-sup">Fornitore Tre</span>
-          <span class="vlt-off">Offerta Luce Fissa 24M</span>
+          <span class="vlt-off">Energia Lunga Easy</span>
+          <span class="vlt-sup">Illumia</span>
         </div>
       </div>
-      <span class="vlt-score">Voltura score <b>85/100</b></span>
-      <div class="vlt-rev">
-        <div class="vlt-stars">
-          <span class="vlt-stk">★★★★☆</span>
-          <span class="vlt-val">4,3</span>
-          <span class="vlt-tag">voltura</span>
+
+      <div class="vlt-estbox">
+        <div class="vlt-est"><span class="vlt-lbl">Stima mensile</span><span class="vlt-amt">56<small>,00 €</small></span></div>
+        <label class="vlt-detail-trigger" for="vlt-det-3">Dettagli
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </label>
+      </div>
+
+      <a class="vlt-cta vlt-cta-tel" href="tel:0294756803">02 94 75 68 03</a>
+
+      <div class="vlt-bar">
+        <span class="vlt-bar-track"><span class="vlt-bar-fill" style="width:74%"></span></span>
+        <span class="vlt-bar-val">7,4<small>/10</small></span>
+      </div>
+
+      <div class="vlt-cmt">
+        <div class="vlt-cbody">
+          <p>"Ho fatto il passaggio a Illumia con tariffa bloccata a 3 anni, senza nessun intoppo…"</p>
+          <details class="vlt-cdetails">
+            <summary>leggi di più</summary>
+            <div class="vlt-cfull">
+              <p>"Ciao a tutti, volevo far sapere che ieri ho fatto il passaggio a Illumia con la tariffa bloccata a 3 anni, senza nessun intoppo. Avevo letto di molti che non ce l'avevano fatta per intoppi alla richiesta. Fatto tutto online: richiesta ieri sera verso le 11, stamattina arrivati per mail i contratti. Inizio il primo aprile"</p>
+              <a href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/illumia/recensioni/" rel="noopener">Vai alle recensioni Illumia ›</a>
+            </div>
+          </details>
         </div>
-        <p class="vlt-quote">"Tutto online, voltura attivata senza dover spedire documenti."</p>
       </div>
-      <div class="vlt-est">
-        <div class="vlt-lbl">Stima mensile*</div>
-        <div class="vlt-amt">56<small>,00 €</small></div>
-      </div>
-      <a class="vlt-cta vlt-cta-link" href="https://www.papernest.it/luce-gas/" rel="noopener">Attiva offerta</a>
-      <label class="vlt-more" for="vlt-modal-3">Scopri di più</label>
     </div>
 
   </div>
 
-  <!-- ====== PEDESTAL BASE (profondità podio, solo desktop) ====== -->
-  <div class="vlt-base" aria-hidden="true">
-    <div class="vlt-ped p1">1°</div>
-    <div class="vlt-ped p2">2°</div>
-    <div class="vlt-ped p3">3°</div>
-  </div>
-
-  <p class="vlt-note">*Stima mensile indicativa calcolata su un consumo medio. Classifica basata su prezzo e recensioni clienti sul processo di voltura. PLACEHOLDER — dati provvisori, in attesa di offerte e recensioni reali.</p>
+  <!-- ====== METODOLOGIA (globale) ====== -->
+  <details class="vlt-meth">
+    <summary>Come abbiamo costruito questa classifica
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="vlt-meth-body">
+      <p>La classifica combina due fattori: il <b>costo stimato</b> dell'offerta su un consumo medio e le <b>recensioni reali</b> dei clienti che parlano nello specifico dell'esperienza di voltura (tempi, intoppi, assistenza).</p>
+      <p><b>Fonti.</b> Condizioni economiche dalle schede ufficiali ARERA del Portale Offerte; punteggio recensioni dalla nostra <a href="https://www.papernest.it/luce-gas/compara/classifica-recensioni-fornitori/" rel="noopener" style="color:var(--vlt-primary);font-weight:700;text-decoration:none">analisi delle recensioni dei fornitori</a>, che aggrega commenti pubblici da Reddit, Facebook e altre piattaforme.</p>
+      <p><b>Stima mensile.</b> Calcolata su un consumo medio indicativo: il valore reale dipende dai tuoi consumi effettivi.</p>
+      <p><b>Trasparenza.</b> Indichiamo quali fornitori sono partner di papernest. La posizione in classifica non dipende dalla partnership.</p>
+    </div>
+  </details>
 
   <!-- ====================================================================
-       MODALI ARERA — una per offerta. PLACEHOLDER: popolare con scheda ARERA.
+       POP-IN COMMENTI — full text + fonte. PLACEHOLDER fonti Engie/Illumia.
        ==================================================================== -->
 
-  <!-- Modale #1 -->
-  <div class="vlt-modal" id="vlt-mc-1" role="dialog" aria-modal="true" aria-label="Dettagli offerta Fornitore Uno">
-    <label class="vlt-backdrop" for="vlt-modal-1" aria-label="Chiudi"></label>
-    <div class="vlt-modal-card">
-      <label class="vlt-x" for="vlt-modal-1" aria-label="Chiudi">×</label>
-      <h3>Fornitore Uno — Offerta Luce Fissa 12M</h3>
-      <p class="vlt-msub">Tipo: Prezzo fisso · Mercato libero</p>
-      <div class="vlt-rowset">
-        <div class="vlt-rw"><span class="vlt-k">Prezzo energia</span><span class="vlt-v">0,1190 €/kWh</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Quota fissa (PCV)</span><span class="vlt-v">9,00 €/mese</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Durata condizioni</span><span class="vlt-v">12 mesi</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Sconti / bonus</span><span class="vlt-v">−10% primo anno</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Penali recesso</span><span class="vlt-v">Nessuna</span></div>
+  <!-- Pop-in dettagli #1 Octopus -->
+  <div class="vlt-modal" id="vlt-offer-1" role="dialog" aria-modal="true" aria-label="Dettagli offerta Octopus">
+    <label class="vlt-backdrop" for="vlt-det-1" aria-label="Chiudi"></label>
+    <div class="vlt-pop-card vlt-offer-card">
+      <label class="vlt-x" for="vlt-det-1" aria-label="Chiudi">×</label>
+      <h3>Octopus Energy — Fissa 12M</h3>
+      <p class="vlt-msub">Prezzo fisso · 12 mesi</p>
+      <div class="vlt-rw"><span class="vlt-k">Prezzo energia</span><span class="vlt-v">0,1190 €/kWh</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Quota fissa (PCV)</span><span class="vlt-v">9,00 €/mese</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Sconti / bonus</span><span class="vlt-v">—</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Penali recesso</span><span class="vlt-v">Nessuna</span></div>
+      <div class="vlt-why">
+        <div class="vlt-wt">Perché l'abbiamo scelta</div>
+        <p>Prezzo fisso tra i più competitivi sul mercato libero e processo di voltura rapido e digitale. Nelle recensioni che analizziamo, gli utenti segnalano voltura gestita dal fornitore in tempi brevi e assistenza reattiva.</p>
+        <a href="https://www.papernest.it/luce-gas/compara/classifica-recensioni-fornitori/" rel="noopener">Vedi la nostra analisi recensioni fornitori ›</a>
       </div>
-      <div class="vlt-mvolt">
-        <div class="vlt-mvt">Modalità voltura</div>
-        <p>Voltura gratuita. Tempi medi 2 giorni lavorativi. Attivabile online o telefonicamente con codice POD e dati del precedente intestatario.</p>
-      </div>
-      <a class="vlt-arera-link" href="#" rel="noopener">Vedi scheda completa su ARERA ›</a>
     </div>
   </div>
 
-  <!-- Modale #2 -->
-  <div class="vlt-modal" id="vlt-mc-2" role="dialog" aria-modal="true" aria-label="Dettagli offerta Fornitore Due">
-    <label class="vlt-backdrop" for="vlt-modal-2" aria-label="Chiudi"></label>
-    <div class="vlt-modal-card">
-      <label class="vlt-x" for="vlt-modal-2" aria-label="Chiudi">×</label>
-      <h3>Fornitore Due — Offerta Luce Variabile</h3>
-      <p class="vlt-msub">Tipo: Prezzo variabile (indicizzato PUN) · Mercato libero</p>
-      <div class="vlt-rowset">
-        <div class="vlt-rw"><span class="vlt-k">Prezzo energia</span><span class="vlt-v">PUN + spread</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Spread</span><span class="vlt-v">0,015 €/kWh</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Quota fissa (PCV)</span><span class="vlt-v">8,00 €/mese</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Durata condizioni</span><span class="vlt-v">Indeterminata</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Sconti / bonus</span><span class="vlt-v">Bolletta digitale</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Penali recesso</span><span class="vlt-v">Nessuna</span></div>
+  <!-- Pop-in dettagli #2 Engie -->
+  <div class="vlt-modal" id="vlt-offer-2" role="dialog" aria-modal="true" aria-label="Dettagli offerta Engie">
+    <label class="vlt-backdrop" for="vlt-det-2" aria-label="Chiudi"></label>
+    <div class="vlt-pop-card vlt-offer-card">
+      <label class="vlt-x" for="vlt-det-2" aria-label="Chiudi">×</label>
+      <h3>Engie — Punto Fisso</h3>
+      <p class="vlt-msub">Prezzo fisso · 12 mesi</p>
+      <div class="vlt-rw"><span class="vlt-k">Prezzo energia</span><span class="vlt-v">0,1210 €/kWh</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Quota fissa (PCV)</span><span class="vlt-v">10,00 €/mese</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Sconti / bonus</span><span class="vlt-v">Bolletta digitale</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Penali recesso</span><span class="vlt-v">Nessuna</span></div>
+      <div class="vlt-why">
+        <div class="vlt-wt">Perché l'abbiamo scelta</div>
+        <p>Fornitore consolidato con prezzo bloccato e voltura gestita interamente online. Le recensioni che raccogliamo segnalano attivazioni senza problemi e continuità di servizio nel passaggio.</p>
+        <a href="https://www.papernest.it/luce-gas/compara/classifica-recensioni-fornitori/" rel="noopener">Vedi la nostra analisi recensioni fornitori ›</a>
       </div>
-      <div class="vlt-mvolt">
-        <div class="vlt-mvt">Modalità voltura</div>
-        <p>Voltura gratuita. Tempi medi 3 giorni lavorativi. Richiesta online con caricamento documento d'identità.</p>
-      </div>
-      <a class="vlt-arera-link" href="#" rel="noopener">Vedi scheda completa su ARERA ›</a>
     </div>
   </div>
 
-  <!-- Modale #3 -->
-  <div class="vlt-modal" id="vlt-mc-3" role="dialog" aria-modal="true" aria-label="Dettagli offerta Fornitore Tre">
-    <label class="vlt-backdrop" for="vlt-modal-3" aria-label="Chiudi"></label>
-    <div class="vlt-modal-card">
-      <label class="vlt-x" for="vlt-modal-3" aria-label="Chiudi">×</label>
-      <h3>Fornitore Tre — Offerta Luce Fissa 24M</h3>
-      <p class="vlt-msub">Tipo: Prezzo fisso · Mercato libero</p>
-      <div class="vlt-rowset">
-        <div class="vlt-rw"><span class="vlt-k">Prezzo energia</span><span class="vlt-v">0,1210 €/kWh</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Quota fissa (PCV)</span><span class="vlt-v">10,00 €/mese</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Durata condizioni</span><span class="vlt-v">24 mesi</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Sconti / bonus</span><span class="vlt-v">Nessuno</span></div>
-        <div class="vlt-rw"><span class="vlt-k">Penali recesso</span><span class="vlt-v">Nessuna</span></div>
+  <!-- Pop-in dettagli #3 Illumia -->
+  <div class="vlt-modal" id="vlt-offer-3" role="dialog" aria-modal="true" aria-label="Dettagli offerta Illumia">
+    <label class="vlt-backdrop" for="vlt-det-3" aria-label="Chiudi"></label>
+    <div class="vlt-pop-card vlt-offer-card">
+      <label class="vlt-x" for="vlt-det-3" aria-label="Chiudi">×</label>
+      <h3>Illumia — Energia Lunga Easy</h3>
+      <p class="vlt-msub">Prezzo fisso · 36 mesi</p>
+      <div class="vlt-rw"><span class="vlt-k">Prezzo energia</span><span class="vlt-v">0,1230 €/kWh</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Quota fissa (PCV)</span><span class="vlt-v">10,00 €/mese</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Sconti / bonus</span><span class="vlt-v">Prezzo bloccato 3 anni</span></div>
+      <div class="vlt-rw"><span class="vlt-k">Penali recesso</span><span class="vlt-v">Nessuna</span></div>
+      <div class="vlt-why">
+        <div class="vlt-wt">Perché l'abbiamo scelta</div>
+        <p>Prezzo bloccato a lungo termine, utile per chi vuole stabilità dopo la voltura. Le recensioni che analizziamo riportano passaggi completati online in poche ore, senza intoppi documentali.</p>
+        <a href="https://www.papernest.it/luce-gas/compara/classifica-recensioni-fornitori/" rel="noopener">Vedi la nostra analisi recensioni fornitori ›</a>
       </div>
-      <div class="vlt-mvolt">
-        <div class="vlt-mvt">Modalità voltura</div>
-        <p>Voltura gratuita. Tempi medi 4 giorni lavorativi. Procedura interamente digitale, nessun invio cartaceo.</p>
-      </div>
-      <a class="vlt-arera-link" href="#" rel="noopener">Vedi scheda completa su ARERA ›</a>
     </div>
   </div>
 

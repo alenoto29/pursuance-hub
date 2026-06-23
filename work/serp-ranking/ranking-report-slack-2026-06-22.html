@@ -6,35 +6,41 @@
 <title>SERP Ranking — papernest.it · google.it</title>
 <style>
 :root{
-  --bg:#0e1116; --panel:#161b22; --panel-2:#1c2330; --line:#27303d;
-  --ink:#e6edf3; --dim:#8b98a9; --faint:#5b6675;
-  --green:#3fb950; --red:#f85149; --amber:#d29922; --blue:#58a6ff;
-  --brand:#ff5a3c; /* papernest */
-  --mono:"SFMono-Regular",ui-monospace,"Cascadia Code","Menlo",monospace;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  /* Papernest CAT design system — Figma 3t2bjqWp5FPMk7IcOknP88 */
+  --bg:#211430; --panel:#212430; --panel-2:#292d3f; --line:#383c4c;
+  --ink:#f4f5fa; --dim:#aab2bc; --faint:#81859a;
+  --green:#00bc7d; --red:#ff2056; --amber:#fd9a00; --yellow:#ffd230;
+  --brand:#5a52ff;        /* cat-primary-500  — papernest brand */
+  --brand-soft:#6c75f4;    /* primary-lighter  — footer/logo tint */
+  --teal:#02c5ae;          /* cat-secondary-500 */
+  --sans:"Avenir Next","Avenir",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* legacy aliases → papernest uses Avenir throughout; mono/serif retired */
+  --mono:var(--sans);
+  --serif:var(--sans);
+  --blue:var(--brand);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
   font-size:14px;line-height:1.5;
-  background-image:radial-gradient(circle at 15% -10%,rgba(88,166,255,.07),transparent 40%),
-    radial-gradient(circle at 100% 0%,rgba(255,90,60,.06),transparent 35%);}
+  background-image:radial-gradient(circle at 12% -10%,rgba(90,82,255,.12),transparent 42%),
+    radial-gradient(circle at 100% 0%,rgba(2,197,174,.07),transparent 38%);}
 .wrap{max-width:1160px;margin:0 auto;padding:40px 28px 80px}
 header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
 .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
-h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-family:var(--sans);font-weight:800;font-size:34px;line-height:1.08;margin:0;letter-spacing:-.018em}
 .sub{color:var(--dim);margin:10px 0 0;font-size:13px}
 .sub b{color:var(--ink);font-weight:600}
 
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 36px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:0 2px 12px 1px rgba(127,131,152,.18)}
 .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--blue))}
 .tile .lab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.tile .val{font-family:var(--serif);font-size:40px;line-height:1;margin:12px 0 4px}
+.tile .val{font-family:var(--sans);font-weight:800;font-size:38px;line-height:1;margin:12px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .tile .meta{font-size:11.5px;color:var(--dim)}
 
 section{margin:0 0 40px}
 .h2{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
-.h2 h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0}
+.h2 h2{font-family:var(--sans);font-weight:800;font-size:19px;margin:0;letter-spacing:-.01em}
 .h2 .note{font-size:11px;color:var(--faint);letter-spacing:.04em}
 
 .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
@@ -52,6 +58,21 @@ tr:last-child td{border-bottom:none}
 .ppn-url:hover{text-decoration:underline}
 .ppn-url.none{color:var(--faint)}
 .spark{display:block}
+/* rank-trend table: one column per run date + a highlighted "Now" column */
+.trend-table{width:100%;border-collapse:collapse}
+.trend-table th,.trend-table td{white-space:nowrap}
+.trend-table th.kw,.trend-table td.kw{text-align:left}
+.trend-table td.kw{min-width:260px;max-width:380px}
+.trend-table th.num,.trend-table td.num{text-align:right;font-variant-numeric:tabular-nums;padding-right:16px}
+.trend-table th.now,.trend-table td.now{border-left:1px solid var(--line);padding-left:16px}
+.trend-table td.now .rank{font-size:15px}
+.trend-table td.date .rank{font-size:13px;opacity:.92}
+.trend-table th.date{color:var(--faint);font-weight:500}
+.trend-table th.now{color:var(--brand)}
+.trend-table th.th-sort{cursor:pointer;user-select:none}
+.trend-table th.th-sort:hover{color:var(--ink)}
+.trend-table .ind{display:inline-block;margin-left:4px;font-size:10px;color:var(--brand)}
+.trend-table td.delta-cell .delta{font-size:13px;font-weight:600}
 
 .rank{font-variant-numeric:tabular-nums;font-weight:600}
 .r-p1{color:var(--green)}
@@ -60,13 +81,20 @@ tr:last-child td{border-bottom:none}
 .delta{font-variant-numeric:tabular-nums;font-size:12.5px}
 .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--faint)}
 
-.bar{height:8px;border-radius:4px;background:var(--blue);opacity:.85}
+.bar{height:8px;border-radius:4px;background:var(--teal);opacity:.85}
 .bar-track{background:var(--panel-2);border-radius:4px;overflow:hidden;height:8px;flex:1}
 .freq-row{display:grid;grid-template-columns:180px 1fr 38px;gap:12px;align-items:center;padding:6px 0}
 .freq-row .dom{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .freq-row .n{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
 
 .empty{color:var(--faint);font-style:italic;padding:14px 8px}
+
+.filters{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.filters input,.filters select{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:7px 10px;border-radius:7px;outline:none}
+.filters input{flex:1;min-width:160px}
+.filters input::placeholder{color:var(--faint)}
+.filters input:focus,.filters select:focus{border-color:var(--blue)}
+.filters .count{align-self:center;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
 
 /* drill-down modal */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:50px 20px;z-index:50;overflow:auto}
@@ -82,7 +110,7 @@ tr:last-child td{border-bottom:none}
 .serp-row .p{font-family:var(--serif);font-size:20px;color:var(--faint)}
 .serp-row .t{font-size:13.5px;color:var(--ink);margin-bottom:3px}
 .serp-row .u{font-size:11.5px;color:var(--dim);word-break:break-all}
-.serp-row.ppn{background:rgba(255,90,60,.09);border-radius:8px}
+.serp-row.ppn{background:rgba(90,82,255,.12);border-radius:8px}
 .serp-row.ppn .p{color:var(--brand)}
 .tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--brand);color:#fff;padding:2px 6px;border-radius:4px;margin-left:8px;vertical-align:middle}
 .hint{font-size:11px;color:var(--faint);margin-top:4px}
@@ -109,25 +137,21 @@ const PPN = u => !!u; // papernest_url presence
 function rankClass(r){ if(r==null) return 'r-nf'; if(r<=10) return 'r-p1'; return 'r-off'; }
 function rankText(r){ return r==null ? '—' : r; }
 
+function clusterOf(kw){
+  const k=kw.toLowerCase();
+  if(k.includes('numero verde')) return 'numero verde';
+  if(k.includes('business')) return 'business';
+  if(k.includes('recensioni')) return 'recensioni';
+  if(k.includes('voltura')) return 'voltura';
+  return 'compara';
+}
+
 function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
 
-function sparkline(positions){
-  // positions: array of {date, rank|null}. Lower rank = higher on chart.
-  const w=120,h=28,pad=3;
-  const pts=positions.filter(p=>p.rank!=null);
-  if(pts.length===0) return `<svg class="spark" width="${w}" height="${h}"><text x="0" y="18" fill="var(--faint)" font-size="11">not found</text></svg>`;
-  const max=Math.max(...positions.map(p=>p.rank==null?100:p.rank),11);
-  const x=i=>pad + i*( (w-2*pad)/Math.max(1,positions.length-1) );
-  const y=r=> r==null ? h-pad : pad + ( (r-1)/(max-1) )*(h-2*pad);
-  let d='',started=false;
-  positions.forEach((p,i)=>{ if(p.rank==null) return; const cmd=started?'L':'M'; d+=`${cmd}${x(i).toFixed(1)},${y(p.rank).toFixed(1)} `; started=true; });
-  const last=positions[positions.length-1];
-  const dotColor=last.rank==null?'var(--red)':last.rank<=10?'var(--green)':'var(--amber)';
-  const dots=positions.map((p,i)=> p.rank==null?'':`<circle cx="${x(i).toFixed(1)}" cy="${y(p.rank).toFixed(1)}" r="2" fill="var(--faint)"/>`).join('');
-  const lx=x(positions.length-1).toFixed(1), ly=y(last.rank).toFixed(1);
-  const lastDot = last.rank==null?'':`<circle cx="${lx}" cy="${ly}" r="3" fill="${dotColor}"/>`;
-  return `<svg class="spark" width="${w}" height="${h}">
-    <path d="${d}" fill="none" stroke="var(--blue)" stroke-width="1.5"/>${dots}${lastDot}</svg>`;
+// compact italian date for a run header: 2026-06-19 -> "19 giu"
+function shortDate(iso){
+  const m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+  const [,mm,dd]=iso.split('-'); return `${+dd} ${m[+mm-1]}`;
 }
 
 function render(){
@@ -197,27 +221,114 @@ function render(){
     <div class="tile" style="--accent:var(--amber)"><div class="lab">Off page 1</div><div class="val">${found.length-onP1}</div><div class="meta">ranked 11–100</div></div>
   </div>`));
 
-  const grid=el(`<div class="grid2"></div>`);
+  // rank trend — full width: Keyword | previous run | Now | Δ (Δ sortable)
+  const trendSec=el(`<section><div class="h2"><h2>Rank trend</h2><span class="note">click a keyword for its full SERP · lower is better · click Δ to sort by variation</span></div></section>`);
+  const CLUSTERS=['numero verde','business','recensioni','voltura','compara'];
+  const filters=el(`<div class="filters">
+    <input id="kw-search" type="text" placeholder="Cerca keyword…" autocomplete="off">
+    <select id="kw-cluster">
+      <option value="">Tutti i cluster</option>
+      ${CLUSTERS.map(c=>`<option value="${c}">${c}</option>`).join('')}
+    </select>
+    <span class="count" id="kw-count"></span>
+  </div>`);
+  const searchInput=filters.querySelector('#kw-search');
+  const clusterSel=filters.querySelector('#kw-cluster');
+  const countEl=filters.querySelector('#kw-count');
+  trendSec.appendChild(filters);
 
-  // rank trend (landing, left)
-  const trendSec=el(`<section><div class="h2"><h2>Rank trend</h2><span class="note">click a keyword for its full SERP · lower is better</span></div></section>`);
-  const tt=el(`<table><thead><tr><th>Keyword</th><th>Now</th><th style="width:130px">History</th></tr></thead><tbody></tbody></table>`);
+  // only the immediately previous run is shown (the one Δ is measured against);
+  // older runs are dropped from the table.
+  const prevRun = DATA.length>=2 ? DATA[DATA.length-2] : null;
+  const colspan = 3 + (prevRun?1:0);
+  const prevHead = prevRun ? `<th class="num date">${shortDate(prevRun.date)}</th>` : '';
+  const tt=el(`<table class="trend-table"><thead><tr>
+      <th class="kw">Keyword</th>${prevHead}
+      <th class="num now th-sort" id="sort-now">Now<br><span style="font-size:9px;font-weight:500;letter-spacing:.04em">${shortDate(latest.date)}</span><span class="ind" id="ind-now"></span></th>
+      <th class="num delta-h th-sort" id="sort-delta">Δ<span class="ind" id="ind-delta"></span></th>
+    </tr></thead><tbody></tbody></table>`);
   const tb=tt.querySelector('tbody');
-  trend.sort((a,b)=>{ const ra=a.current==null?999:a.current, rb=b.current==null?999:b.current; return ra-rb; })
-    .forEach(t=>{
-      const urlLine = t.url
-        ? `<a class="ppn-url" href="${t.url}" target="_blank" rel="noopener" title="${t.url}">${t.url.replace(/^https?:\/\/(www\.)?papernest\.it/,'')||'/'}</a>`
-        : `<span class="ppn-url none">— nessuna URL in top 100</span>`;
-      const row=el(`<tr class="kw-row"><td><div>${t.keyword}</div>${urlLine}</td><td><span class="rank ${rankClass(t.current)}">${rankText(t.current)}</span></td><td>${sparkline(t.positions)}</td></tr>`);
-      row.querySelector('a.ppn-url')?.addEventListener('click',e=>e.stopPropagation());
-      row.addEventListener('click',()=>openKeyword(t.keyword,latest));
-      tb.appendChild(row);
-    });
-  trendSec.appendChild(tt);
-  grid.appendChild(trendSec);
 
-  // right column: movers + competitors
-  const right=el(`<div></div>`);
+  function rankForDate(t, runDate){
+    const p = t.positions.find(x => x.date === runDate);
+    return p ? p.rank : null;
+  }
+  // Δ vs previous run. positive = improved (rank went down). 101 sentinel = off-page, like movers.
+  function deltaVal(t){
+    const prev = prevRun ? rankForDate(t, prevRun.date) : null;
+    const now = t.current;
+    const ra = prev==null?101:prev, rb = now==null?101:now;
+    return ra - rb;
+  }
+  function deltaCell(t){
+    const prev = prevRun ? rankForDate(t, prevRun.date) : null;
+    const now = t.current;
+    if(!prevRun) return `<td class="num delta-cell"><span class="delta flat">—</span></td>`;
+    if(prev==null && now==null) return `<td class="num delta-cell"><span class="delta flat">—</span></td>`;
+    if(prev==null && now!=null) return `<td class="num delta-cell"><span class="delta up">new</span></td>`;
+    if(prev!=null && now==null) return `<td class="num delta-cell"><span class="delta down">lost</span></td>`;
+    const d = prev - now;
+    if(d===0) return `<td class="num delta-cell"><span class="delta flat">=</span></td>`;
+    const cls = d>0?'up':'down', arrow = d>0?'▲':'▼';
+    return `<td class="num delta-cell"><span class="delta ${cls}">${arrow} ${Math.abs(d)}</span></td>`;
+  }
+
+  let sortState = 'now-asc';   // 'now-asc' | 'delta-desc' | 'delta-asc'
+  function sortedTrend(){
+    const arr=trend.slice();
+    if(sortState==='delta-desc')      arr.sort((a,b)=> deltaVal(b)-deltaVal(a));
+    else if(sortState==='delta-asc')  arr.sort((a,b)=> deltaVal(a)-deltaVal(b));
+    else                              arr.sort((a,b)=> (a.current==null?999:a.current)-(b.current==null?999:b.current));
+    return arr;
+  }
+  function setInd(){
+    const indNow=tt.querySelector('#ind-now'), indDelta=tt.querySelector('#ind-delta');
+    indNow.textContent = sortState==='now-asc' ? '▲' : '';
+    indDelta.textContent = sortState==='delta-desc' ? '▼' : sortState==='delta-asc' ? '▲' : '';
+  }
+  tt.querySelector('#sort-delta').addEventListener('click', ()=>{
+    sortState = sortState==='delta-desc' ? 'delta-asc' : 'delta-desc';
+    setInd(); applyFilters();
+  });
+  tt.querySelector('#sort-now').addEventListener('click', ()=>{
+    sortState = 'now-asc'; setInd(); applyFilters();
+  });
+
+  function buildRow(t){
+    const urlLine = t.url
+      ? `<a class="ppn-url" href="${t.url}" target="_blank" rel="noopener" title="${t.url}">${t.url.replace(/^https?:\/\/(www\.)?papernest\.it/,'')||'/'}</a>`
+      : `<span class="ppn-url none">— nessuna URL in top 100</span>`;
+    const prevCell = prevRun
+      ? (()=>{ const rk=rankForDate(t, prevRun.date); return `<td class="num date"><span class="rank ${rankClass(rk)}">${rankText(rk)}</span></td>`; })()
+      : '';
+    const row=el(`<tr class="kw-row"><td class="kw"><div>${t.keyword}</div>${urlLine}</td>${prevCell}<td class="num now"><span class="rank ${rankClass(t.current)}">${rankText(t.current)}</span></td>${deltaCell(t)}</tr>`);
+    row.querySelector('a.ppn-url')?.addEventListener('click',e=>e.stopPropagation());
+    row.addEventListener('click',()=>openKeyword(t.keyword,latest));
+    return row;
+  }
+  function applyFilters(){
+    const q=searchInput.value.trim().toLowerCase();
+    const cl=clusterSel.value;
+    const sorted=sortedTrend();
+    const rows=sorted.filter(t=>{
+      if(cl && clusterOf(t.keyword)!==cl) return false;
+      if(q && !t.keyword.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    tb.innerHTML='';
+    if(rows.length===0) tb.appendChild(el(`<tr><td colspan="${colspan}" class="empty">Nessuna keyword corrisponde.</td></tr>`));
+    else rows.forEach(t=>tb.appendChild(buildRow(t)));
+    countEl.textContent=`${rows.length}/${sorted.length}`;
+  }
+  searchInput.addEventListener('input',applyFilters);
+  clusterSel.addEventListener('change',applyFilters);
+  setInd();
+  applyFilters();
+  trendSec.appendChild(tt);
+  app.appendChild(trendSec);
+
+  // movers + competitors side by side, under the rank trend
+  const grid=el(`<div class="grid2"></div>`);
 
   const moversSec=el(`<section><div class="h2"><h2>Movers</h2><span class="note">${prev?'vs '+prev.date:'needs 2 runs'}</span></div></section>`);
   if(!prev){
@@ -234,7 +345,7 @@ function render(){
     });
     moversSec.appendChild(mt);
   }
-  right.appendChild(moversSec);
+  grid.appendChild(moversSec);
 
   const compSec=el(`<section><div class="h2"><h2>Competitors</h2><span class="note">domains by # keywords (latest)</span></div></section>`);
   if(freqList.length===0){
@@ -246,8 +357,7 @@ function render(){
       compSec.appendChild(r);
     });
   }
-  right.appendChild(compSec);
-  grid.appendChild(right);
+  grid.appendChild(compSec);
 
   app.appendChild(grid);
 }

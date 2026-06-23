@@ -24,7 +24,7 @@ KEYWORDS_FILE = os.path.join(HERE, "keywords.txt")
 ENV_FILE = os.path.join(HERE, "serper.env")
 RUNS_DIR = os.path.join(HERE, "data", "runs")
 DASHBOARD_DATA = os.path.join(HERE, "data", "dashboard_data.js")
-DASHBOARD_HTML = os.path.join(HERE, "dashboard.html")
+DASHBOARD_HTML = os.path.join(HERE, "dashboard_ranking.html")
 STANDALONE_HTML = os.path.join(HERE, "ranking-report-standalone.html")
 DATA_SCRIPT_TAG = '<script src="data/dashboard_data.js"></script>'
 
