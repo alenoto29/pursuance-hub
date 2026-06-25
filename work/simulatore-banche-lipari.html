@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulatore + Banche — Deep Dive & Ponte Lipari</title>
+<style>
+  :root{
+    --bg:#0b0d10; --card:#15181f; --card2:#1d212b; --line:#2a2f3a;
+    --txt:#e6e9ef; --mut:#9aa3b2; --accent:#ff5a5f; --lime:#c8f560; --green:#3ddc97;
+    --warn:#ffce54; --blue:#5b9dff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
+  h2{font-size:22px;margin:48px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+  h2 .k{color:var(--lime)}
+  h3{font-size:17px;margin:22px 0 8px}
+  .sub{color:var(--mut);font-size:14px;margin:0 0 4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  ul{margin:8px 0;padding-left:20px} li{margin:4px 0}
+  code{background:var(--card2);padding:1px 6px;border-radius:5px;font-size:13px;color:var(--blue)}
+  .flow{font-family:monospace;font-size:14px;color:var(--warn);text-align:center;margin:14px 0;line-height:2}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--card2);color:var(--mut);margin-right:6px}
+  .lime{color:var(--lime)} .green{color:var(--green)} .acc{color:var(--accent)} .warn{color:var(--warn)}
+  .big{border-left:4px solid var(--lime);background:var(--card2)}
+  .q{background:var(--card2);border-radius:10px;padding:14px 18px;margin:12px 0;border-left:3px solid var(--blue)}
+  .q .tag{font-size:11px;color:var(--lime);text-transform:uppercase;letter-spacing:.5px}
+  .lipari{background:linear-gradient(180deg,#15181f,#11141a)}
+  .foot{margin-top:50px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  .num{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:var(--lime);color:#000;font-weight:700;font-size:13px;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Simulatore <span class="lime">+</span> Banche — Deep Dive</h1>
+  <p class="sub">I tuoi 2 thread war room. Più ponte verso Lipari (Gulli) + domande da fare in aula. Confidential.</p>
+  <p class="sub"><span class="pill">simulatore = motore</span><span class="pill">banche/immobiliare = distribuzione</span><span class="pill">Lipari = lente strategica</span></p>
+
+  <!-- ============ SIMULATORE ============ -->
+  <h2><span class="k">1 ·</span> Il Simulatore = un agent harness, non un widget</h2>
+  <p>Il pezzo chiave: il simulatore che <b>firma contratto end-to-end</b> non è una pagina — è un <b>orchestratore</b>. Confronta offerte (reasoning), apre ticket in <code>/admin</code> (tool/azione), tiene lo stato della pratica (memoria). Esattamente l'anatomia "agent harness" del deck Gulli (Body → Tool Executor → Orchestrator). Tienilo a mente: ti serve per la fase OCR e per il ponte Lipari sotto.</p>
+
+  <h3>Fasi (ordine dato dal manager — rispettalo)</h3>
+  <table>
+    <tr><th></th><th>Fase</th><th>Cosa</th><th>Gate</th></tr>
+    <tr><td><span class="num">1</span></td><td><b>Firma digitale</b></td><td>Reverse-engineer <code>compara-energia.it/it/cambio</code> → replica flow → lead in <code>/admin</code> → esperto manda contratto. Niente call.</td><td>Funziona end-to-end</td></tr>
+    <tr><td><span class="num">2</span></td><td>OCR bolletta</td><td>Modello cinese gratis (open OCR). Estrae POD/fornitore/spesa → pre-compila il simulatore.</td><td><b>Solo dopo</b> fase 1</td></tr>
+    <tr><td><span class="num">3</span></td><td>Trust layer</td><td>Recensioni, X-vs-Y, comparatori. Conversione + EEAT.</td><td>Dopo OCR</td></tr>
+  </table>
+
+  <div class="card">
+    <h3>🎯 La sola domanda da fare a prodotto</h3>
+    <p>Il manager l'ha già scopata al minimo. Non chiedere "costruitemi il flow" — chiedi:</p>
+    <p class="flow">"Come / con quale endpoint si crea il lead nella dashboard ADMIN?"</p>
+    <p>Tutto il resto (UI, confronto, raccolta dati) lo replichi tu dal front-end di compara-energia. Lo step finale è l'<b>unica</b> dipendenza vera.</p>
+    <p class="warn"><b>Come trovarlo da solo:</b> apri <code>/it/cambio</code> in Chrome → DevTools → tab Network → completa il flow fake → guarda la chiamata POST dello step finale (URL + payload). Quella È la risposta. (Te lo dico perché provando a leggerla da fuori è una SPA JS: il codice non si vede senza il browser aperto.)</p>
+  </div>
+
+  <div class="card" style="border-color:var(--accent)">
+    <h3>⚠️ I 3 rischi che ti fermano (non sono codice)</h3>
+    <ul>
+      <li><b>Firma = compliance.</b> E-signature legale + consenso + GDPR. Il codice è facile, il via libera legale no. Chiedi presto chi possiede questo gate.</li>
+      <li><b>/admin proprietario.</b> Se è un CRM interno e non un webhook, la "domanda minima" può gonfiarsi. Verifica subito che ramo è.</li>
+      <li><b>OCR long-tail.</b> Decine di fornitori, layout diversi, foto storte. Sotto una certa success-rate diventa "call center mascherato". Definisci un target (es. ≥80% auto) prima di scalare.</li>
+    </ul>
+  </div>
+
+  <!-- ============ BANCHE ============ -->
+  <h2><span class="k">2 ·</span> Banche / Immobiliari = la superficie di distribuzione</h2>
+  <p>La tua idea (comparatore <i>"powered by papernest"</i> dentro l'area clienti banca) e il simulatore sono <b>lo stesso prodotto</b>: costruisci il motore una volta, lo embeddi N volte. Il simulatore <b>è</b> ciò che metti nel widget.</p>
+
+  <div class="grid3">
+    <div class="card"><h3 class="lime">Tier 1 — Pilota</h3><p>Widget co-branded (iframe/script), utente digita. Zero dati condivisi. Veloce, legale leggero.</p></div>
+    <div class="card"><h3 class="warn">Tier 2</h3><p>Pre-fill leggero (CAP, stima consumo). Serve accordo dati minimo. Dopo che converte.</p></div>
+    <div class="card"><h3 class="acc">Tier 3</h3><p>Banca legge spesa energia dai movimenti → "switcha". Alta compliance. Lungo termine.</p></div>
+  </div>
+
+  <div class="card big">
+    <h3>⚠️ NON partire dalla banca per il primo pilota</h3>
+    <p>Vendor onboarding banca = <b>6–12 mesi</b> (security, procurement, legale). Con deadline <i>next week</i> e goal Q3/Q4, non spedisce in tempo.</p>
+    <p>Stesso widget, primo pilota dove l'intent è più alto e il partner più veloce:</p>
+    <ul>
+      <li><b>Immobiliari / portali casa / relocation</b> — il <b>trasloco</b> è IL momento di switch energia. "Stai traslocando? Attiva luce e gas qui."</li>
+      <li><b>Condominio</b> — gruppo WhatsApp palazzo, viral, bypassa amministratore.</li>
+    </ul>
+    <p>Banca = <b>case-study/faro dopo</b>. Porta a Luisa la sequenza, non "partiamo dalla banca".</p>
+  </div>
+
+  <!-- ============ PONTE LIPARI ============ -->
+  <h2 class="lipari"><span class="k">3 ·</span> Ponte Lipari → papernest <span class="pill">il giusto, non di più</span></h2>
+  <p>Dai 2 deck Gulli (<i>Transformer Revolution</i> + <i>Agentic AI</i>). Non ti serve tutta la teoria — ti servono i 3 ganci che toccano il tuo lavoro <b>ora</b>:</p>
+
+  <div class="card lipari" style="border-color:var(--lime)">
+    <h3>🔑 Il gancio #1 (il più importante per te, SEO): Agent-legibility</h3>
+    <p>Slide Gulli "<b>Human Web vs Agentic Web</b>": <i>"Agents do not browse; they parse APIs and data structures. Brands must optimize for agent-legibility over human SEO."</i></p>
+    <p><b>Tradotto per papernest:</b> quando l'utente chiederà a ChatGPT/Perplexity/Gemini <i>"trovami la bolletta luce più conveniente e cambiala"</i>, l'agente non aprirà papernest.it — cercherà <b>dati strutturati / un'API</b> da interrogare. Chi è leggibile dall'agente vince; chi è solo bella pagina SEO sparisce.</p>
+    <p class="green"><b>Mossa che nessuno sta vedendo:</b> il simulatore non va costruito solo per umani. Se lo esponi come <b>dato strutturato / endpoint offerte</b> (in prospettiva un MCP server / "Agent Card" A2A — i protocolli del deck), papernest diventa <b>la fonte che gli agenti energetici interrogano</b>. È il tuo cappello SEO proiettato sull'agentic web. Il digital channel + agent-legibility = stessa build, doppio futuro.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card lipari">
+      <h3>🔧 Gancio #2 — L'OCR del manager = "tool-augmented / function calling"</h3>
+      <p>Il deck: gli agenti non calcolano, <b>chiamano un tool</b> (function calling → JSON → la tua app esegue → risultato torna). L'OCR bolletta è esattamente questo: un tool che trasforma una foto in <code>{POD, fornitore, spesa}</code>. Inquadralo così con prodotto: non "AI che legge", ma <b>tool deterministico + schema</b>. Più affidabile, più vendibile.</p>
+    </div>
+    <div class="card lipari">
+      <h3>🧠 Gancio #3 — Tu fai GIÀ quello che il deck predica</h3>
+      <p>Slide "Skills = SOP .md", "AGENTS.md", "agent harness", "pipeline / multi-agent". Il tuo repo <b>ha già</b> <code>SKILL.md</code> spec-driven, <code>AGENTS.md</code>, pipeline numerate, subagent, knowledge graph (graphify = "entity memory" del deck). In aula non parti da zero: hai un sistema reale da raccontare. Usalo.</p>
+    </div>
+  </div>
+
+  <p class="sub" style="margin-top:18px"><b>Cosa puoi iniziare a usare subito:</b> (a) progettare il simulatore con un output <b>anche machine-readable</b> (JSON offerte) → agent-legibility gratis; (b) l'OCR come tool con schema fisso, non "magia AI"; (c) il tuo graphify come layer "entity memory" per offerte/forecast. Il resto del deck (attention, Q/K/V, pretraining, RLHF) = cultura, non azione immediata.</p>
+
+  <!-- ============ DOMANDE GULLI ============ -->
+  <h2><span class="k">4 ·</span> Domande da fare a Gulli (interessanti <span class="lime">+</span> utili a papernest)</h2>
+
+  <div class="q"><span class="tag">Agent-legibility · la tua domanda forte</span>
+  <p>"Con la comparazione che si sposta sugli agenti (ChatGPT/Perplexity che cambiano fornitore per conto dell'utente), un verticale come la comparazione energia dovrebbe esporsi come <b>MCP server / Agent Card A2A</b> invece di ottimizzare pagine per la SEO umana? Qual è il percorso di migrazione per un brand che oggi vive di traffico organico?"</p></div>
+
+  <div class="q"><span class="tag">Economia / test-time compute</span>
+  <p>"Il paper Snell mostra che un modello piccolo + test-time compute batte uno 14× più grande. Per un team con budget ~0, conviene <b>routare a modello piccolo + più ragionamento</b> invece di pagare un frontier model? Come decidere per-task?" <span class="sub">(Hai già un eval harness model-routing — collega.)</span></p></div>
+
+  <div class="q"><span class="tag">OCR / tool-augmented</span>
+  <p>"Quale modello OCR open (cinese) consigli per estrazione strutturata da bollette, e come lo si wrappa <b>tool-augmented / neuro-symbolic</b> per gestire il long-tail di layout in modo affidabile?"</p></div>
+
+  <div class="q"><span class="tag">Memory / ABM</span>
+  <p>"Per un assistente cliente persistente (ABM sulla base consensata), <b>entity knowledge-graph vs vector vs Mem0/Zep</b> — cosa regge meglio per un team piccolo, senza costruire infra pesante?"</p></div>
+
+  <div class="q"><span class="tag">Quando un agente, quando una skill</span>
+  <p>"Il deck dice che il single-LLM ha un tetto e il valore passa ai <b>collettivi di agenti</b>. Ma per task di marketing-ops, quando vale la pena un multi-agent system vs una <code>SKILL.md</code> ben scritta? Dove sta il break-even dell'overhead?"</p></div>
+
+  <div class="foot">
+    Fonti: <code>papernest_Italy_ActionPlan_2026.csv</code> + messaggio manager + slide Lipari (Agentic AI · Transformer Revolution, Gulli). File: <code>work/simulatore-banche-lipari.html</code>. Vedi anche <code>work/war-room-action-plan-analysis.html</code>.
+  </div>
+
+</div>
+</body>
+</html>
