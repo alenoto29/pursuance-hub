@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecommendationOutput",
+  "type": "object",
+  "required": ["status", "bill_id", "primary_offer", "locked_offers", "analysis", "disclaimer"],
+  "properties": {
+    "status": { "type": "string", "enum": ["ready", "fallback_required"] },
+    "bill_id": { "type": "string" },
+    "primary_offer": { "type": ["object", "null"] },
+    "locked_offers": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "estimated_annual_saving_eur": { "type": ["number", "null"] },
+        "pain_points": { "type": "array", "items": { "type": "string" } },
+        "commercial_summary": { "type": "string" },
+        "fallback_reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "disclaimer": { "type": "string" }
+  }
+}

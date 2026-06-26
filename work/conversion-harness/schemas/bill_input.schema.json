@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BillInput",
+  "type": "object",
+  "required": ["bill_id", "service_type", "annual_spend_eur", "current_supplier", "extraction_confidence"],
+  "properties": {
+    "bill_id": { "type": "string" },
+    "service_type": { "type": "string", "enum": ["luce", "gas", "dual"] },
+    "current_supplier": { "type": "string" },
+    "annual_kwh": { "type": ["number", "null"], "minimum": 0 },
+    "annual_smc": { "type": ["number", "null"], "minimum": 0 },
+    "annual_spend_eur": { "type": "number", "minimum": 0 },
+    "billing_period_days": { "type": ["integer", "null"], "minimum": 1 },
+    "pod": { "type": ["string", "null"] },
+    "pdr": { "type": ["string", "null"] },
+    "power_kw": { "type": ["number", "null"], "minimum": 0 },
+    "market_type": { "type": ["string", "null"] },
+    "detected_pain_points": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "extraction_confidence": {
+      "type": "object",
+      "required": ["overall"],
+      "properties": {
+        "overall": { "type": "number", "minimum": 0, "maximum": 1 },
+        "annual_spend_eur": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "consumption": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "supplier": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}
