@@ -76,7 +76,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Chi lavora qui
 
-Alessandro, 24 anni, intern SEO & Digital Marketing @ Papernest (Barcellona, mercato italiano).
+Alessandro, 24 anni, SEO Specialist & Digital Marketing @ Papernest (Barcellona, mercato italiano; assunto a tempo indeterminato giugno 2026).
 Stack: VS Code + Claude Code (Max), HTML/CSS puro, WordPress (ppn-deal, ppn-cta, ppn-callout), Ahrefs, GSC.
 Lingua: italiano per comunicazione, inglese per codice e termini tecnici.
 
@@ -154,10 +154,11 @@ Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, 
 | spec_offerte_ready | `work/spec_offerte_ready/` | CLAUDE.md |
 | off-page | `work/off-page/` | CLAUDE.md |
 | design-system | `work/design-system/` (gate HTML/CSS) | CLAUDE.md |
+| ux-guidelines | `work/ux-guidelines/` | CLAUDE.md (pillar 3 design system: corpus UX comportamentale esterno, crawl+distill da lawsofux/uidesign.tips/uxgoodpatterns → `ux-principles.json` source of truth, `graph/` derivato graphify, export team-kit. Consumo advisory-only via gate `ppn-design-system` (Stage-0 goal → tag recall → Opus goal-match), MAI blocca. NON RAG/vector DB. OpenSpec `add-ux-guidelines-rag`) |
 | **new-off-page** | `work/new-off-page/` | — (gruppo off-page: contiene `outreach-publishers/`, `outreach-engine/`, e `OFFPAGE-SKILLS/` = repo skill team off-page con `WHALE/` + `PR/` [`PR/` annida `papers-references/` + `report-writer/`, oltre a `NUCLEARE/ CHAMPIONS/ CONDIZIONATORI/ FRA/ skills/{journalist-finder,report-outreach}/`]) |
 | outreach-publishers | `work/new-off-page/outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev — `backend/` Flask+SQLite API, `dashboard/` frontend, `skills/outreach-planner/`) | CLAUDE.md + `backend/README.md` |
 
-Nota: i husk top-level `work/outreach-publishers/` e `work/outreach-engine/` sono stati demoliti il 2026-06-09 (lo scrape `.tmp/dse/` vive ora nel canonical `work/new-off-page/outreach-publishers/.tmp/dse/`). Riferimenti ai path vecchi sopravvivono in ADR `2026-03-15_outreach-publishers-stack-*` e `skills-overview.html` (storici, non operativi). Il grafo graphify vive in `graphify-out/` root (l'ex cache `work/graphify-out/` è stata rimossa).
+Nota: i husk top-level `work/outreach-publishers/` e `work/outreach-engine/` sono stati demoliti il 2026-06-09 (lo scrape `.tmp/dse/` vive ora nel canonical `work/new-off-page/outreach-publishers/.tmp/dse/`). Riferimenti ai path vecchi sopravvivono in ADR `2026-03-15_outreach-publishers-stack-*` e `skills-overview.html` (storici, non operativi). Il grafo graphify canonical (backbone) vive in `graphify-out/` root. NB: `work/graphify-out/` esiste ancora ma è solo cache/artefatti derivati (`cache/` + `converted/`, rigenerabili) — non il grafo canonical, non committare come fonte.
 | outreach-engine | `work/new-off-page/outreach-engine/` | CLAUDE.md |
 | PR | `work/new-off-page/OFFPAGE-SKILLS/PR/` | CLAUDE.MD (engine outreach topic-driven: scopre giornalisti IT nuovi per topic report → CSV locked. Opus pianifica 1×/topic, Sonnet discovery via `skills/journalist-finder/`, Python scoring/QA. Pilot per topic: NUCLEARE, CHAMPIONS, CONDIZIONATORI; `FRA/` è diverso — articolo-report PDF "simulazione bollette" generato in-house via `build_report_pdf.py` (deliverable diretto per redazioni IT, NON journalist-discovery). Email tier A/B/C col R, MAI inventare. Skill `skills/report-outreach/` (route 13d ROUTING) = skill PRINCIPALE outreach per report: da `report.docx + topic + angle` → CSV ~25 giornalisti ~50/50 DB dashboard + discovery, scoring deterministico unificato 0-100, Hunter.io domain-search-first, DR via Ahrefs free, why_picked + writeback DB + mark-sent. OpenSpec `add-report-outreach-skill`. ADR `vault/decisions/2026-05-29_pr-outreach-engine-standalone-free.md`) |
 | WHALE | `work/new-off-page/OFFPAGE-SKILLS/WHALE/` | — (dashboard off-page IT: xlsx DB publishers + `tools/build_whale_dashboard_data.py`. `build_*.py` = generatori DOCX one-off per articoli specifici, richiedono `python-docx`. `build_ddl_nucleare_docx.py` = generatore DOCX articolo DDL Nucleare approvato Camera) |
@@ -178,6 +179,7 @@ Nota: i husk top-level `work/outreach-publishers/` e `work/outreach-engine/` son
 | entity | `work/entity/` | CLAUDE.md (step 2: pipeline v2 + viz drill-down, 418/419 fornitori, scripts `00_parse_export` → `03_viz`). Spec+plan in `docs/superpowers/specs/2026-05-15-*`. **Limit-guard**: avvisare prima di task pesanti — Alessandro su Pro (non Max) |
 | operating-system | `work/operating-system/` | CLAUDE.md (**privato — NON condividere con collega**). Digital acquisition cluster OS: rituale mattutino, night-run Ollama+DeepSeek in `night-runs/<date>/`, cluster status A2A→Eni→... Paper trail decisioni in `vault/YYYY-MM-DD_decision-<slug>.md` |
 | compara_podi | `work/compara_podi/` | — (8 subdir podi: `offerte-luce`, `offerte-gas`, `offerte-luce-gas`, `offerte-green`, `offerte-6kw`, `offerte-seconda-casa`, `offerte-luce-piu-convenienti-mercato-libero`, `offerte-gas-mercato-libero-convenienti` — naviga. `build_best_offers.py` genera `best_offers_<date>.html`: top 20 offerte × 8 bucket, riusa parser `work/costanti/lib` + snapshot `work/arera/`) |
+| voltura-podio | `work/voltura-podio/` | — (one-off: `voltura_podio.html`, podio offerte tema voltura. HTML self-contained → gate ppn-design-system) |
 | papernest-blocks | `work/papernest-blocks/` | CLAUDE.md |
 | components-library | `work/components-library/` | — (libreria componenti riusabili estratti da export WP papernest.it: pipeline `00_split_export` (input `work/nrj0export-09-06.csv` → `pages/<slug>.html`) → `01_scan_candidates` (`candidates_report.md`: shortcode `ppn-*` + pattern raw-HTML) → `02_extract_components` (selezione in `picks.json` → `components/<id>/`) → `03_preview` (`preview.html`: raw inline, ppn come code+link donor). Deterministico, exit 1 su slug collision) |
 | team-kit | `work/team-kit/` | CLAUDE.md |
@@ -286,6 +288,10 @@ python3 -m http.server                                      # serve dashboard.ht
 
 Test per-progetto → CLAUDE.md locale. Niente CI: i test girano in locale a discrezione di chi modifica.
 
+**Singolo test** (debug mirato): `python3 -m pytest path/to/test_file.py::test_name -v`. Senza `pytest` installato, gli harness custom (`run_tests.py`, `run_smoke.py`) girano per-file: `python3 work/skills/input-sanitizer/tests/run_tests.py`.
+
+**Lint/format**: nessun tool configurato nel repo (no ruff/flake8/black/pre-commit). Match lo stile del file adiacente; non introdurre linter senza richiesta esplicita.
+
 ## Convenzioni
 
 ### Git
@@ -310,6 +316,7 @@ Anti-disastro: mai modificare stesso file da 2 PC senza push intermedio. WIP > 1
 - Pipeline script → prefisso numerico per ordine (`00_demo.py` → `09_reflect.py`). Padding minimo 2 cifre.
 - Pipeline > 5 step o context-heavy → subagent freschi (Agent tool) per step singoli. Parent orchestra (output N → input N+1). Permette fan-out parallelo.
 - `config.yaml` per path/soglie/default (es. `work/costanti/config.yaml`). Non `.env` per variabili non segrete.
+- Singolo step standalone: `python3 NN_step.py` dalla dir del progetto (legge `.tmp/` step precedente). Se `.tmp/` manca → rieseguire da `00_*`. Orchestratore end-to-end di solito `run_all.py`.
 
 ### Rules → [`docs/RULES.md`](docs/RULES.md)
 Leggere quando task tocca: output pipeline/skill, file untrusted (XML/CSV/HTML/PDF/RTF), modifiche a CLAUDE.md, memoria persistente, pipeline > 5 step.

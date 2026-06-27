@@ -6,7 +6,7 @@
 
 ## Chi sono
 
-Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antropomorfismo e AI generativa nel marketing. Attualmente Intern SEO & Digital Marketing presso **Papernest** a Barcellona, sul mercato italiano (papernest.it). Il contratto di internship termina a giugno 2026, con proposta di assunzione a tempo indeterminato già ricevuta.
+Alessandro, 24 anni, laureato in Economics & Finance (La Sapienza). Tesi su antropomorfismo e AI generativa nel marketing. **SEO Specialist & Digital Marketing** presso **Papernest** a Barcellona, sul mercato italiano (papernest.it). Assunto a tempo indeterminato a giugno 2026 — l'internship iniziale si è chiuso con la conferma in azienda.
 
 ---
 
@@ -44,7 +44,7 @@ Mi è stato affiancato un **collega di pari livello** che sa "giocare" con AI ma
 - **Manager**: orientato ad accuratezza e qualità. Dopo discovery 40% utile, ha aperto autonomia totale. Review easy, "siamo attaccati al tavolo, ne parliamo". No formalità — pro: velocità. Contro: nessun paper trail naturale, devo crearlo io
 - **Collega affiancato**: pari livello, sa AI a livello di gioco, non di workflow strutturato. Mio ruolo: fornire spec analitiche eseguibili, non micromanage. Suo: implementare con margine decisionale su "come" (la pagina come va fatta), non su "cosa"
 - **CMO**: ha commissionato outreach-engine, ora il progetto è in pausa
-- Alessandro è il punto di riferimento tra gli intern per Claude Code e AI applicata. Colleghi vengono a chiedere come funziona
+- Alessandro è il punto di riferimento tra i colleghi per Claude Code e AI applicata. Vengono a chiedere come funziona
 
 ---
 
@@ -100,10 +100,10 @@ Mi è stato affiancato un **collega di pari livello** che sa "giocare" con AI ma
 - Costruire paper trail (decisioni, ipotesi, A/B documentati) — protezione + apprendimento
 - Estendere morning-coffee con segnali rilevanti per cluster + diff lavoro notte (agent + collega)
 
-### Breve termine (entro giugno 2026 — fine internship)
+### Breve termine (giugno 2026 — conferma a indeterminato)
 - Acquisire autonomia su backend/API + SQL operativo
 - Portfolio di automazioni e risultati misurabili in numeri (utile incrementale, conversion rate, pages shipped)
-- Arrivare al contratto indeterminato con leverage di metric provate
+- ✅ Contratto indeterminato raggiunto (giugno 2026) — passaggio a SEO Specialist
 - Punto di riferimento aziendale per AI applicata al marketing
 
 ### Medio termine (6-12 mesi)
