@@ -28,6 +28,13 @@ Thin orchestration wrapper — all forecasting logic lives in the numbered Pytho
 - **Origin ≠ today.** The origin is derived from the latest available PUN data, which
   can lag the calendar by a day or two. Read the actual origin from the run output /
   git status; never hardcode the date in the commit message.
+- **Daily automation exists (this task may already be done).** A launchd job
+  `com.pun-update` (installed via `scripts/install-launchd.sh`, one laptop only)
+  runs `scripts/daily_update.sh` at 13:30 — same rules as this skill, log in
+  `.tmp/daily_update.log`. Before running /pun-update manually, check
+  `git log data/forecasts/` — today's origin may already be committed. Manual
+  runs stay safe (idempotent same-day re-run). Never install the job on both
+  laptops.
 
 ## Runtime Rules
 1. Always run `.venv/bin/python run_all.py` from `work/pun-forecast/` — no flags.
