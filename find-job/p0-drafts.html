@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn P0 Drafts — Alessandro Noto</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2230;--border:#30363d;--text:#e6edf3;
+    --muted:#8b949e;--accent:#2f81f7;--green:#3fb950;--yellow:#d29922;--chip:#21262d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);font-size:14px;line-height:1.55}
+  header{background:var(--panel);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:0;z-index:5}
+  h1{font-size:18px;margin:0}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+  main{max-width:900px;margin:0 auto;padding:24px}
+  section{margin-bottom:34px}
+  h2{font-size:15px;border-bottom:1px solid var(--border);padding-bottom:7px;display:flex;align-items:center;gap:9px}
+  .p0{background:#3fb95022;color:var(--green);border:1px solid #3fb95055;border-radius:20px;font-size:10.5px;padding:2px 9px;font-weight:600}
+  .why{color:var(--muted);font-size:12.5px;margin:6px 0 14px}
+  .opt{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;position:relative}
+  .opt.rec{border-color:var(--green);box-shadow:0 0 0 1px #3fb95044}
+  .tag{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  .tag.r{color:var(--green)}
+  .htext{font-size:15px;font-weight:600;margin:5px 0;color:#fff}
+  .meta{color:var(--muted);font-size:11.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+  .chip{background:var(--chip);border:1px solid var(--border);border-radius:16px;padding:3px 11px;font-size:12px}
+  .chip.core{border-color:var(--accent);color:#cfe3ff}
+  .grp{margin-bottom:12px}
+  .grp .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+  .role{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+  .role h3{margin:0 0 2px;font-size:14.5px}
+  .role .rmeta{color:var(--muted);font-size:12px;margin-bottom:9px}
+  ul{margin:0;padding-left:18px}
+  li{margin-bottom:8px}
+  .ph{background:#d2992233;color:var(--yellow);border-radius:4px;padding:0 5px;font-weight:600;font-size:12.5px}
+  code{background:#0d1117;border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  button.copy{position:absolute;top:10px;right:10px;background:var(--chip);border:1px solid var(--border);color:var(--muted);
+    border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer}
+  button.copy:hover{color:#fff;border-color:var(--accent)}
+  .note{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;font-size:12.5px;color:#c9d1d9;margin-top:10px}
+  .warn{border-left-color:var(--yellow)}
+  .legend{font-size:12px;color:var(--muted);margin-bottom:18px}
+  .kbd{background:var(--chip);border:1px solid var(--border);border-radius:4px;padding:0 6px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>LinkedIn P0 Drafts</h1>
+  <div class="sub">Alessandro Noto · target: AI Automation Engineer (MarTech bridge) · per <code>positioning-lock.md</code> · 2026-07-01</div>
+</header>
+<main>
+  <div class="legend">
+    <span class="ph">yellow</span> = you fill the real number (never invented). Pick one headline, edit anything, tell me your choices.
+    Hover a block → <span class="kbd">Copy</span>.
+  </div>
+
+  <!-- ===================== HEADLINE ===================== -->
+  <section>
+    <h2>1. Headline <span class="p0">P0</span></h2>
+    <div class="why">#2 search-weighted field after your name. Currently: "SEO & Digital Marketing @ Papernest | Hands dirty in AI" — buries the AI angle, vague. Front-load the target + keywords; keep the marketing origin as the bridge.</div>
+
+    <div class="opt rec">
+      <button class="copy">Copy</button>
+      <div class="tag r">★ Recommended — AI-lead, keyword-dense</div>
+      <div class="htext">AI Automation Engineer · Building agentic AI systems that research, generate & ship | Marketing → AI</div>
+      <div class="meta">Hits: AI Automation Engineer, agentic AI, systems. "Marketing → AI" = the honest origin story, no "SEO" as identity.</div>
+    </div>
+
+    <div class="opt">
+      <button class="copy">Copy</button>
+      <div class="tag">B — engineer + MarTech bridge explicit</div>
+      <div class="htext">AI Engineer / MarTech · I build spec-driven multi-agent pipelines that automate real business work</div>
+      <div class="meta">Good if you want "MarTech" as an explicit recruiter keyword. Slightly denser.</div>
+    </div>
+
+    <div class="opt">
+      <button class="copy">Copy</button>
+      <div class="tag">C — punchier, capability-first</div>
+      <div class="htext">AI Automation Engineer | LLM agents, ML pipelines, production automation | ex-marketer who codes</div>
+      <div class="meta">Most keyword-stuffed (best for search), least "human". "ex-marketer who codes" reframes your path as an asset.</div>
+    </div>
+
+    <div class="opt">
+      <button class="copy">Copy</button>
+      <div class="tag">D — safer, growth-flavored fallback</div>
+      <div class="htext">AI Automation & Growth Engineer · Turning marketing/ops workflows into self-running AI systems</div>
+      <div class="meta">Keeps a growth/marketing recruiter in scope too. Use if pure-AI-eng feels a step too far right now.</div>
+    </div>
+
+    <div class="note">Drop "Hands dirty in AI" — casual, low search value. Every headline above front-loads your #1 target title as the first token.</div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section>
+    <h2>2. Skills <span class="p0">P0</span></h2>
+    <div class="why">Currently EMPTY = you're invisible to every recruiter search for AI/LLM/automation. This is the single biggest discoverability fix. LinkedIn allows up to 50; add these ~28 (AI-weighted first). Blue = pin these as your top 3-5 (LinkedIn lets you feature them).</div>
+
+    <div class="opt">
+      <button class="copy" data-plain="Artificial Intelligence (AI), Large Language Models (LLM), AI Agents, Prompt Engineering, LLM Orchestration, Retrieval-Augmented Generation (RAG), AI Automation, Agentic Workflows, Python, Data Pipelines, ETL, Machine Learning, Time Series Forecasting, Data Analysis, Web Scraping, API Integration, Workflow Automation, Process Automation, System Architecture, Spec-Driven Development, Prompt Optimization, Model Evaluation, Search Engine Optimization (SEO), Technical SEO, Marketing Technology (MarTech), Digital Marketing, HTML/CSS, Git">Copy all</button>
+      <div class="grp">
+        <div class="lbl">Core — pin as top skills (AI/automation)</div>
+        <div class="chips">
+          <span class="chip core">AI Agents</span><span class="chip core">Large Language Models (LLM)</span>
+          <span class="chip core">Prompt Engineering</span><span class="chip core">AI Automation</span>
+          <span class="chip core">Python</span>
+        </div>
+      </div>
+      <div class="grp">
+        <div class="lbl">AI / engineering</div>
+        <div class="chips">
+          <span class="chip">Artificial Intelligence (AI)</span><span class="chip">LLM Orchestration</span>
+          <span class="chip">Agentic Workflows</span><span class="chip">Retrieval-Augmented Generation (RAG)</span>
+          <span class="chip">Prompt Optimization</span><span class="chip">Model Evaluation</span>
+          <span class="chip">Spec-Driven Development</span><span class="chip">System Architecture</span>
+        </div>
+      </div>
+      <div class="grp">
+        <div class="lbl">Data / automation</div>
+        <div class="chips">
+          <span class="chip">Data Pipelines</span><span class="chip">ETL</span><span class="chip">Machine Learning</span>
+          <span class="chip">Time Series Forecasting</span><span class="chip">Data Analysis</span>
+          <span class="chip">Web Scraping</span><span class="chip">API Integration</span>
+          <span class="chip">Workflow Automation</span><span class="chip">Process Automation</span>
+        </div>
+      </div>
+      <div class="grp">
+        <div class="lbl">Marketing bridge / tools</div>
+        <div class="chips">
+          <span class="chip">Marketing Technology (MarTech)</span><span class="chip">Search Engine Optimization (SEO)</span>
+          <span class="chip">Technical SEO</span><span class="chip">Digital Marketing</span>
+          <span class="chip">HTML/CSS</span><span class="chip">Git</span>
+        </div>
+      </div>
+    </div>
+    <div class="note warn">Only add skills you can defend. Cut any you'd fail a follow-up on. "Copy all" gives the full comma list to paste one-by-one into LinkedIn's skill field.</div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section>
+    <h2>3. Experience bullets <span class="p0">P0</span></h2>
+    <div class="why">All roles are currently blank. papernest is where the AI story lives. Bullets lead with countable volume (fact), efficiency stays qualitative, no invented %. Fill every <span class="ph">[…]</span> with a real number or delete the bullet.</div>
+
+    <div class="role">
+      <button class="copy" style="position:static;float:right" data-plain="Built and shipped spec-driven AI automation systems: multi-step agent pipelines that research, generate, audit, and publish production-ready output with validation gates and self-correcting feedback loops.
+Designed a production machine-learning forecasting pipeline delivering weekly probabilistic price forecasts, backtested against a baseline before every release so regressions never ship.
+Built a deterministic multi-agent content pipeline that generated [N] pages/reports, keeping all critical numbers rule-based (never model-generated) with a confidence gate and human approval step.
+Automated recurring SEO and reporting workflows (rank tracking, page audits, data dashboards), cutting turnaround on repeat tasks from days to hours.
+Created an LLM evaluation harness to route tasks to the right model tier, making model choice evidence-based instead of guesswork.
+Analyzed [N]+ customer-support transcripts with an LLM pipeline to surface conversion pain-points, turning unstructured calls into an actionable dashboard.">Copy bullets</button>
+      <h3>SEO Specialist — papernest</h3>
+      <div class="rmeta">Full-time · Jun 2026–Present · Barcelona (covers your intern period too — put the AI-heavy bullets on the current role)</div>
+      <ul>
+        <li>Built and shipped <strong>spec-driven AI automation systems</strong>: multi-step agent pipelines that research, generate, audit, and publish production-ready output — with validation gates and self-correcting feedback loops.</li>
+        <li>Designed a <strong>production ML forecasting pipeline</strong> delivering weekly probabilistic price forecasts, backtested against a baseline before every release so regressions never ship.</li>
+        <li>Built a <strong>deterministic multi-agent content pipeline</strong> that generated <span class="ph">[N]</span> pages/reports, keeping all critical numbers rule-based (never model-generated), gated by confidence + human approval.</li>
+        <li>Automated recurring SEO & reporting workflows (rank tracking, page audits, data dashboards), cutting turnaround on repeat tasks <strong>from days to hours</strong>.</li>
+        <li>Built an <strong>LLM evaluation harness</strong> to route tasks to the right model tier — model choice evidence-based, not guesswork.</li>
+        <li>Analyzed <span class="ph">[N]</span>+ customer-support transcripts via an LLM pipeline to surface conversion pain-points, turning unstructured calls into an actionable dashboard.</li>
+      </ul>
+      <div class="note">Pick the 4-5 strongest. Fill the two <span class="ph">[N]</span> with real counts (offer/vertical pages you generated; transcripts processed — new-transcript = 1936 if that's the set). If you can't count it, cut the bullet.</div>
+    </div>
+
+    <div class="role">
+      <button class="copy" style="position:static;float:right" data-plain="Started as SEO intern: ran keyword research, on-page optimization, and content production for organic growth in the Italian market.
+Began automating repetitive SEO tasks with Python and LLM tooling — the foundation for the AI pipelines later run in the full-time role.">Copy bullets</button>
+      <h3>SEO Specialist Intern — papernest</h3>
+      <div class="rmeta">Internship · Dec 2025–Jun 2026 · Barcelona</div>
+      <ul>
+        <li>Ran keyword research, on-page optimization, and content production for organic growth in the Italian market.</li>
+        <li>Started automating repetitive SEO tasks with Python + LLM tooling — the foundation for the AI pipelines built in the full-time role.</li>
+      </ul>
+      <div class="note warn">Keep this light — it's the "before". The growth arc (intern doing SEO → FT building AI systems) is itself a strong signal. Don't duplicate the FT bullets here.</div>
+    </div>
+
+    <div class="role">
+      <h3>Addetto alla sicurezza — ATS Group</h3>
+      <div class="rmeta">Oct 2021–Jul 2025 · Roma — <strong>staying bare, no description</strong> (your call from grill-me)</div>
+    </div>
+  </section>
+
+  <div class="note">Next after you pick: About rewrite (P1) + generic-capability Projects block. Deferred decisions: keep/trim the "AI is powerful and dangerous" line; banner value-prop.</div>
+</main>
+
+<script>
+document.querySelectorAll('button.copy').forEach(b=>{
+  b.onclick=()=>{
+    let txt=b.dataset.plain;
+    if(!txt){
+      // headline block: grab .htext
+      const h=b.parentElement.querySelector('.htext');
+      txt=h?h.innerText:'';
+    }
+    navigator.clipboard.writeText(txt);
+    const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1100);
+  };
+});
+</script>
+</body>
+</html>

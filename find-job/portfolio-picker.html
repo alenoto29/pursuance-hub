@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Picker — GitHub public repo candidates</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+    --accent:#2f81f7; --green:#3fb950; --yellow:#d29922; --red:#f85149; --chip:#21262d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+  header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border);
+    padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  h1{font-size:17px;margin:0;font-weight:600}
+  .sub{color:var(--muted);font-size:12px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}
+  select,input[type=text]{background:var(--bg);color:var(--text);border:1px solid var(--border);
+    border-radius:6px;padding:6px 10px;font-size:13px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 20px;color:var(--muted);font-size:12px;
+    border-bottom:1px solid var(--border);background:#0d1117}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .g{background:var(--green)}.y{background:var(--yellow)}.r{background:var(--red)}
+  main{padding:20px;max-width:1500px;margin:0 auto}
+  h2.sec{font-size:15px;border-bottom:1px solid var(--border);padding-bottom:6px;margin:26px 0 14px;
+    display:flex;align-items:center;gap:10px}
+  .count{color:var(--muted);font-size:12px;font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:13px 14px;
+    display:flex;flex-direction:column;gap:8px;transition:border-color .12s,box-shadow .12s;position:relative}
+  .card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .card-top{display:flex;align-items:flex-start;gap:9px}
+  .card input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+  .name{font-weight:600;font-size:14px}
+  .path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);
+    word-break:break-all}
+  .desc{font-size:12.5px;color:#c9d1d9}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .chip{background:var(--chip);border:1px solid var(--border);border-radius:20px;padding:2px 9px;
+    font-size:10.5px;color:var(--muted)}
+  .neu{font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
+  .neu.g{color:var(--green)}.neu.y{color:var(--yellow)}.neu.r{color:var(--red)}
+  .note{font-size:11.5px;color:var(--muted);font-style:italic}
+  /* selection tray */
+  #tray{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--accent);
+    padding:10px 20px;display:flex;gap:14px;align-items:center;z-index:30;font-size:13px}
+  #tray b{color:var(--accent)}
+  #trayList{flex:1;color:var(--muted);font-size:12px;overflow-x:auto;white-space:nowrap}
+  button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:7px 14px;font-size:13px;
+    cursor:pointer;font-weight:600}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+  main{padding-bottom:70px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Portfolio Picker</h1>
+    <div class="sub">Select projects & skills for the public GitHub repo. Neutrality = effort to strip Papernest and make it generic.</div>
+  </div>
+  <div class="controls">
+    <input type="text" id="search" placeholder="search…">
+    <select id="fNeu">
+      <option value="">All neutrality</option>
+      <option value="g">🟢 Easy</option>
+      <option value="y">🟡 Medium</option>
+      <option value="r">🔴 Hard</option>
+    </select>
+    <select id="fCat">
+      <option value="">All categories</option>
+    </select>
+    <button class="ghost" id="clearSel">Clear</button>
+  </div>
+</header>
+<div class="legend">
+  <span><span class="dot g"></span><b>Easy</b> — generic engineering, ~no Papernest refs</span>
+  <span><span class="dot y"></span><b>Medium</b> — SEO/energy domain, swappable to another domain</span>
+  <span><span class="dot r"></span><b>Hard</b> — deeply Papernest-branded (design system, offers, real contact DBs)</span>
+</div>
+<main id="main"></main>
+
+<div id="tray">
+  <b><span id="selCount">0</span> selected</b>
+  <div id="trayList">nothing selected yet</div>
+  <button id="copyBtn">Copy list</button>
+</div>
+
+<script>
+const N = {g:"Easy",y:"Medium",r:"Hard"};
+
+const PROJECTS = [
+ // ---- ML / data / engineering (most portfolio-worthy, neutral-friendly) ----
+ {n:"pun-forecast",p:"work/pun-forecast",c:"ML / forecasting",neu:"g",
+  d:"Weekly energy price (PUN) probabilistic forecaster. LightGBM quantile + conformal (CQR), walk-forward backtest over 52 origins, honest gate vs seasonal-naive, immutable committed forecast archive p10/p50/p90.",
+  t:["Python","LightGBM","time-series","backtest","61 tests"],
+  note:"Strong. 'PUN' → any commodity/demand series. Cleanest ML story you have."},
+ {n:"conversion-harness",p:"work/conversion-harness",c:"Data engineering",neu:"g",
+  d:"Deterministic funnel harness: bill→OCR→analysis→offer→lead. Core engine on normalized JSON/CSV (never LLM numbers), swappable adapters (OCR/LLM/email), confidence gate ≥0.90 with fallback.",
+  t:["Python","JSON-schema","adapters","ADR","tests"],
+  note:"Great architecture showcase (ports/adapters, determinism). Rename bill→'document'."},
+ {n:"model-routing evals",p:"personal/evals/model-routing",c:"LLM / evals",neu:"g",
+  d:"Work-shaped eval harness routing tasks to opus/sonnet/haiku tiers. RUNBOOK, task families, cases, results — evidence-based model selection, not generic benchmarks.",
+  t:["Python","LLM-eval","harness"],
+  note:"Very hireable topic (LLM ops). Fully neutral already."},
+ {n:"entity graph",p:"work/entity",c:"Data / graph viz",neu:"y",
+  d:"Entity resolution + knowledge-graph pipeline over 418 suppliers, drill-down pyvis viz. Staged scripts 00_parse→03_viz.",
+  t:["Python","graph","pyvis","viz"],
+  note:"Domain = energy suppliers; swap dataset → generic entity-graph demo."},
+ {n:"new-transcript",p:"work/new-transcript",c:"NLP / pipeline",neu:"y",
+  d:"Pain-point mining over 1936 call-center transcripts (convert vs no_convert), staged pipeline 00→05 → HTML dashboard. Overnight local-LLM batch.",
+  t:["Python","NLP","LLM","dashboard"],
+  note:"Neutral if transcripts genericized; nice 'LLM over messy text at scale' story."},
+ {n:"transcript",p:"work/transcript",c:"NLP / multi-agent",neu:"y",
+  d:"Multi-agent pipeline over ~200 call-center calls → IVR pattern extraction.",
+  t:["Python","multi-agent","NLP"],
+  note:"Overlaps new-transcript; pick one."},
+ {n:"sentiment_insta",p:"work/sentiment_insta",c:"NLP / agent",neu:"y",
+  d:"Health-insurance sentiment analysis agent: scraper→preprocessor→sentiment→reporter skill chain.",
+  t:["Python","sentiment","skill-chain"],
+  note:"Domain-swappable sentiment pipeline."},
+ {n:"sentiment-energia",p:"work/sentiment-energia",c:"NLP",neu:"y",
+  d:"Energy-market sentiment analysis over reviews/text.",
+  t:["Python","sentiment"],
+  note:"Similar to above; likely fold into one 'sentiment pipeline' demo."},
+ {n:"recensioni-sentiment",p:"work/recensioni-sentiment",c:"NLP",neu:"y",
+  d:"Review sentiment analysis with SPEC.",
+  t:["Python","sentiment","spec"],
+  note:"Third sentiment variant — dedupe before publishing."},
+ {n:"serp-ranking",p:"work/serp-ranking",c:"SEO tool",neu:"y",
+  d:"Weekly Google rank tracker: Serper.dev → top-20 + true site rank, immutable daily snapshot, self-contained dashboard.html.",
+  t:["Python","API","dashboard","SEO"],
+  note:"Clean small tool. Neutral = 'rank tracker for any domain/keywords'."},
+ {n:"distributori-tool",p:"work/distributori-tool",c:"Widget / data",neu:"y",
+  d:"Static widget: find electricity/gas distributor by municipality/ZIP from ARERA xlsx. Builders for Gutenberg block + Apps Script variant. No runtime external calls.",
+  t:["Python","JS","static-widget","xlsx"],
+  note:"Nice self-contained widget; swap dataset → generic 'lookup by location'."},
+ {n:"lead-gen",p:"work/lead-gen",c:"Automation",neu:"y",
+  d:"B2B lead generation engine (SPEC + setup guide).",
+  t:["Python","automation"],
+  note:"Neutral-ish; check for hardcoded targets."},
+ {n:"landing-risparmio",p:"work/landing-risparmio",c:"Frontend",neu:"r",
+  d:"'Check-up Bollette' landing: quiz + visual tools + supplier comparison. Own design-tokens.",
+  t:["HTML","CSS","JS","design-tokens"],
+  note:"Frontend craft is showable but very Papernest-branded."},
+ // ---- Personal / learning ----
+ {n:"lipari-complex26",p:"study/lipari-complex26",c:"Education / frontend",neu:"g",
+  d:"Interactive pre-course on ML: gated HTML with quizzes, progress via localStorage.",
+  t:["HTML","JS","edu"],
+  note:"Fully neutral, shows frontend + pedagogy. Good public piece."},
+ {n:"june-sprint short-book",p:"personal/june-sprint",c:"Content / frontend",neu:"g",
+  d:"Self-contained HTML short book (~7 chapters) built from transcripts + essays.",
+  t:["HTML","content"],
+  note:"Personal; publishable if content is yours."},
+ // ---- Papernest-core (hard) ----
+ {n:"design-system",p:"work/design-system",c:"Design system",neu:"r",
+  d:"Papernest HTML/CSS design system + gate. ppn-* components.",
+  t:["HTML","CSS","design-system"],
+  note:"Deeply branded. Could inspire a *generic* design-system demo, not publish as-is."},
+ {n:"offer-page-generator / spec_offerte_ready",p:"work/spec_offerte_ready",c:"Content gen",neu:"r",
+  d:"Mandatory pipeline generating Papernest offer pages, differentiation report.",
+  t:["Python","LLM","pipeline"],
+  note:"Branded content gen; architecture reusable, content not."},
+ {n:"off-page / outreach suite",p:"work/new-off-page",c:"Outreach",neu:"r",
+  d:"Journalist/publisher discovery + outreach engine, live Fly.io dashboard, real contact DBs.",
+  t:["Flask","SQLite","LLM","scraping"],
+  note:"Real personal data (journalists/emails) → do NOT publish. Pattern only."},
+ {n:"pag-verticali-offerte",p:"work/pag-verticali-offerte",c:"Content gen",neu:"r",
+  d:"Vertical + supplier page generators with dedup/differentiation skills.",
+  t:["Python","LLM","content"],
+  note:"Branded."},
+ {n:"x or Y",p:"work/x or Y",c:"Content gen",neu:"r",
+  d:"Supplier-vs-supplier comparison page builder + prepub audit + review carousel.",
+  t:["Python","HTML","content"],
+  note:"Branded comparison content."},
+];
+
+const SKILLS = [
+ // Reusable / generic — good public candidates
+ {n:"skill-builder",p:"personal/skills/skill-builder",c:"Meta / dev",neu:"g",
+  d:"Spec for building executable 'skills' (fixed markdown anatomy: Intent→Gotchas→Rules→Test→Workflow→Output→QA). Meta-tooling for agent workflows.",
+  t:["agent","spec","meta"],
+  note:"Fully neutral. Great 'how I structure agent work' artifact."},
+ {n:"prompt-optimizer",p:"personal/skills/prompt-optimizer",c:"LLM / prompt",neu:"g",
+  d:"Takes a long/ambiguous prompt → optimized structured prompt.",
+  t:["LLM","prompt-eng"],
+  note:"Neutral, hireable-adjacent."},
+ {n:"problem-solver",p:"personal/skills/problem-solver",c:"Meta / reasoning",neu:"g",
+  d:"Decompose a problem / structured debugging skill.",
+  t:["reasoning","debug"],
+  note:"Neutral."},
+ {n:"grill-me",p:"personal/skills/grill-me",c:"Meta / interview",neu:"g",
+  d:"1-question-per-turn interview to stress-test a plan + recommendation per question. Pure interview, writes no docs.",
+  t:["agent","planning"],
+  note:"Neutral, distinctive technique."},
+ {n:"grill-with-docs",p:"~/.claude/skills/grill-with-docs",c:"Meta / interview",neu:"g",
+  d:"Grilling session that stress-tests a plan against domain model + writes CONTEXT.md / ADRs inline.",
+  t:["agent","docs","ADR"],
+  note:"Neutral (global skill, not in repo). Shows spec-driven rigor."},
+ {n:"ui-ux-pro-max",p:"personal/skills/ui-ux-pro-max",c:"UI/UX reference",neu:"g",
+  d:"Python BM25 CLI over 161 palettes, 57 font pairs, 99 UX guidelines. Reference engine for design decisions.",
+  t:["Python","BM25","UX"],
+  note:"Neutral & genuinely useful as a standalone tool."},
+ {n:"openspec",p:"personal/skills/openspec",c:"Spec-driven dev",neu:"g",
+  d:"Wrapper over @fission-ai/openspec CLI: propose→apply→archive spec-driven change flow.",
+  t:["spec","CLI","workflow"],
+  note:"Neutral; shows spec-driven discipline."},
+ {n:"exercise-reviewer",p:"study/python/skills/exercise-reviewer",c:"Education",neu:"g",
+  d:"Reviews Python exercises WITHOUT writing code for the learner — Socratic tutor skill.",
+  t:["Python","teaching"],
+  note:"Neutral, nice pedagogy signal."},
+ {n:"morning-coffee (+ 6 digests)",p:"personal/skills/morning-coffee",c:"Automation / content",neu:"y",
+  d:"Daily briefing generator, 6 digests (ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest, energy-press) → HTML headless rassegna.",
+  t:["LLM","content","automation"],
+  note:"Mostly neutral; drop energy/seo digests or genericize sources."},
+ {n:"secretary",p:"personal/skills/secretary",c:"Automation",neu:"y",
+  d:"Project status / log / 'secretary' skill.",
+  t:["agent","status"],
+  note:"Neutral if not tied to repo internals."},
+ {n:"jarvis / radio / coffee",p:"personal/skills/{jarvis,radio,coffee}",c:"Automation / launcher",neu:"y",
+  d:"Morning launcher: dashboard + Chrome tabs + radio + terminal + briefing. Path-resolving shell scripts + startup.json.",
+  t:["bash","launcher","macOS"],
+  note:"Fun neutral automation; strip personal URLs."},
+ {n:"content-dedup-cluster-kit",p:"work/team-kit/skills/content-dedup-cluster-kit",c:"NLP / content",neu:"y",
+  d:"Router auto-detecting path → dedup/similarity sub-skills, proofreader + LanguageTool gate, n-gram cross-page check.",
+  t:["Python","NLP","dedup"],
+  note:"Domain-agnostic dedup engine; genericize."},
+ {n:"italian-proofreader",p:"work/team-kit/skills/italian-proofreader",c:"NLP / language",neu:"y",
+  d:"Italian proofreading skill (LanguageTool-backed).",
+  t:["NLP","language"],
+  note:"Neutral tech; keep or generalize to any language."},
+ {n:"input-sanitizer",p:"work/skills/input-sanitizer",c:"Security / pipeline",neu:"g",
+  d:"Sanitizes untrusted pipeline input (XML/CSV/HTML/PDF/RTF); 8-sample test suite (7 malicious + 1 clean).",
+  t:["Python","security","tests"],
+  note:"Neutral & signals security awareness. Good public piece."},
+ {n:"contract-checks",p:"work/skills/contract-checks",c:"CI / validation",neu:"g",
+  d:"Cross-project data-contract validators + pre-commit gate (FAIL=1/WARN=0), versioned git hook.",
+  t:["Python","CI","git-hook"],
+  note:"Neutral pattern; shows engineering hygiene."},
+ // Papernest-specific skills (hard)
+ {n:"ppn-design-system",p:"personal/skills/ppn-design-system",c:"Design gate",neu:"r",
+  d:"Mandatory gate for any Papernest HTML/CSS output.",t:["design","gate"],note:"Branded gate."},
+ {n:"internal-linking",p:"work/skills/internal-linking",c:"SEO",neu:"r",
+  d:"In-process API for Papernest.it internal links (no LLM/net).",t:["Python","SEO"],note:"Tied to papernest.it URL DB."},
+ {n:"arera-comparator",p:"work/skills/arera-comparator",c:"Energy data",neu:"r",
+  d:"Compares ARERA regulatory energy snapshots.",t:["Python","energy"],note:"Italian energy-regulator specific."},
+ {n:"seo-audit bundle",p:"work/skills/seo-audit",c:"SEO",neu:"y",
+  d:"Multi-skill SEO audit: page/data/serp analyzers + gap-finder.",t:["Python","SEO"],
+  note:"Genericizable SEO auditor; medium effort."},
+ {n:"outreach-planner / journalist-finder / report-outreach",p:"work/new-off-page/OFFPAGE-SKILLS",c:"Outreach",neu:"r",
+  d:"Journalist discovery + scoring + Hunter.io/Ahrefs + DB writeback outreach suite.",
+  t:["Python","LLM","scraping"],
+  note:"Uses real contacts — pattern only, don't publish data."},
+ {n:"papernest-italian-final-check",p:"work/skills/papernest-italian-final-check",c:"Language gate",neu:"y",
+  d:"Italian pre-publish proofreading gate (language only, never data/prices/markup).",
+  t:["NLP","language"],note:"Genericize name → 'italian-final-check'."},
+];
+
+// ---- render ----
+const cats = new Set();
+[...PROJECTS,...SKILLS].forEach(x=>cats.add(x.c));
+const fCat=document.getElementById('fCat');
+[...cats].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;fCat.appendChild(o);});
+
+const sel = new Set(JSON.parse(localStorage.getItem('portfolioSel')||'[]'));
+
+function card(x,kind){
+  const id=kind+':'+x.n;
+  const checked=sel.has(id)?'checked':'';
+  return `<div class="card ${checked?'sel':''}" data-neu="${x.neu}" data-cat="${x.c}" data-txt="${(x.n+' '+x.d+' '+x.t.join(' ')).toLowerCase()}" data-id="${id}">
+    <div class="card-top">
+      <input type="checkbox" ${checked} data-id="${id}">
+      <div>
+        <div class="name">${x.n}</div>
+        <div class="path">${x.p}</div>
+      </div>
+    </div>
+    <div class="desc">${x.d}</div>
+    <div class="chips">${x.t.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+    <div class="neu ${x.neu}"><span class="dot ${x.neu}"></span>${N[x.neu]} to neutralize</div>
+    <div class="note">${x.note}</div>
+  </div>`;
+}
+
+function section(title,arr,kind){
+  return `<h2 class="sec">${title} <span class="count">${arr.length}</span></h2>
+    <div class="grid">${arr.map(x=>card(x,kind)).join('')}</div>`;
+}
+
+document.getElementById('main').innerHTML =
+  section('📦 Projects',PROJECTS,'project') +
+  section('🛠️ Skills',SKILLS,'skill');
+
+function updTray(){
+  document.getElementById('selCount').textContent=sel.size;
+  const list=[...sel].map(s=>s.split(':')[1]).join(' · ');
+  document.getElementById('trayList').textContent=sel.size?list:'nothing selected yet';
+  localStorage.setItem('portfolioSel',JSON.stringify([...sel]));
+}
+updTray();
+
+document.getElementById('main').addEventListener('change',e=>{
+  if(e.target.type!=='checkbox')return;
+  const id=e.target.dataset.id;
+  const cardEl=e.target.closest('.card');
+  if(e.target.checked){sel.add(id);cardEl.classList.add('sel');}
+  else{sel.delete(id);cardEl.classList.remove('sel');}
+  updTray();
+});
+
+function applyFilters(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const fn=document.getElementById('fNeu').value;
+  const fc=fCat.value;
+  document.querySelectorAll('.card').forEach(c=>{
+    const ok=(!q||c.dataset.txt.includes(q))&&(!fn||c.dataset.neu===fn)&&(!fc||c.dataset.cat===fc);
+    c.style.display=ok?'':'none';
+  });
+}
+['search','fNeu'].forEach(id=>document.getElementById(id).addEventListener('input',applyFilters));
+fCat.addEventListener('change',applyFilters);
+
+document.getElementById('clearSel').onclick=()=>{
+  sel.clear();document.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);updTray();
+};
+document.getElementById('copyBtn').onclick=()=>{
+  const txt=[...sel].join('\n');
+  navigator.clipboard.writeText(txt);
+  document.getElementById('copyBtn').textContent='Copied!';
+  setTimeout(()=>document.getElementById('copyBtn').textContent='Copy list',1200);
+};
+</script>
+</body>
+</html>

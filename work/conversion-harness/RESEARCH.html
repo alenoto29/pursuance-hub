@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversion Harness — Research &amp; Build Brief</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212b; --ink:#e8eaed; --muted:#9aa4b2;
+    --line:#2a2f3a; --core:#2563eb; --core-soft:#1e2a4a; --adapter:#7c5cff;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --accent:#38bdf8; --green:#34d399;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 90px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600;font-family:var(--mono)}
+  .b-ok{background:rgba(34,197,94,.14);color:var(--ok);border:1px solid rgba(34,197,94,.35)}
+  .b-a{background:rgba(56,189,248,.12);color:var(--accent);border:1px solid rgba(56,189,248,.3)}
+  .b-b{background:rgba(124,92,255,.14);color:#b9a6ff;border:1px solid rgba(124,92,255,.4)}
+  h2{font-size:19px;margin:42px 0 14px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:26px}
+  h2.first{border-top:none;padding-top:0}
+  h2 .num{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--ink)}
+  h3 .tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:5px;margin-right:8px;vertical-align:middle}
+  .t-a{background:rgba(56,189,248,.15);color:var(--accent)}
+  .t-b{background:rgba(124,92,255,.18);color:#b9a6ff}
+  p{margin:8px 0}
+  .lede{font-size:15.5px;color:#d4d8de}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:780px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card.accent{border-left:3px solid var(--accent)}
+  .card.adapter{border-left:3px solid var(--adapter)}
+  .card.high{border-left:3px solid var(--bad)}
+  code,.mono{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+  .card code{color:var(--accent)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{margin:5px 0}
+  .src{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  td.num,th.num{text-align:right;font-family:var(--mono)}
+  .big{color:var(--green);font-weight:700}
+  .bad{color:#fca5a5;font-weight:700}
+  .kpi{font-family:var(--mono);font-weight:700;color:var(--green)}
+
+  .callout{background:var(--core-soft);border:1px solid rgba(37,99,235,.4);border-radius:10px;padding:13px 16px;margin:12px 0;font-size:14px}
+  .callout b{color:#93b4ff}
+  .warnbox{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:13px 16px;margin:12px 0;font-size:14px}
+
+  /* flow / loop diagram */
+  .flowrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 13px;text-align:center;min-width:120px;font-size:12.5px}
+  .step b{font-size:13px}
+  .step .d{color:var(--muted);font-size:10.5px;font-family:var(--mono);margin-top:2px}
+  .ar{color:var(--muted);font-size:18px}
+  .step.t{border-color:var(--adapter);background:rgba(124,92,255,.08)}
+  .step.s{border-color:var(--green);background:rgba(52,211,153,.08)}
+
+  ol.road{counter-reset:r;list-style:none;padding-left:0}
+  ol.road>li{position:relative;padding:12px 14px 12px 50px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:9px 0}
+  ol.road>li::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:12px;width:24px;height:24px;background:var(--core);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700}
+  ol.road .g{color:var(--muted);font-size:12px;font-family:var(--mono);margin-top:3px}
+
+  footer{margin-top:50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--mono)}
+  a{color:var(--accent);text-decoration:none}
+  .pill{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Conversion Harness — Research &amp; Build Brief</h1>
+    <div class="sub">10 paper harvested (logica papers-references) → metodi <b>feasible</b> per costruire. Due thread: <b>A</b> migliorare l'harness · <b>B</b> "modello papernest" piccolo locale (Lipari).</div>
+    <div class="meta">
+      <span class="badge b-ok">2026-06-27</span>
+      <span class="badge b-a">Thread A · harness</span>
+      <span class="badge b-b">Thread B · modello Lipari</span>
+      <span class="badge b-ok">numeri da fonte, non inventati</span>
+    </div>
+  </header>
+
+  <!-- ============ TL;DR ============ -->
+  <h2 class="first"><span class="num">00</span> TL;DR — i 5 colpi che contano</h2>
+  <div class="grid g2">
+    <div class="card high">
+      <h3 style="margin-top:0">① Text-first è l'anello debole</h3>
+      <p>Su fatture/bollette il vision nativo batte il testo (Docling) di <span class="big">+11→+40pp</span>. Alfanumerici (IBAN→<b>POD/PDR</b>) i peggiori. Il fallback dev'essere un <b>VLM vero</b>.</p>
+    </div>
+    <div class="card accent">
+      <h3 style="margin-top:0">② Confidence honest = cross-validation</h3>
+      <p>Path testo: check aritmetici gratis. Path LLM: self-consistency + conformal. Risolve il gate 0.90 finto.</p>
+    </div>
+    <div class="card adapter">
+      <h3 style="margin-top:0">③ Modello papernest piccolo è fattibile</h3>
+      <p>SmolVLM gira in <span class="kpi">&lt;1–5 GB VRAM</span> su laptop. Distillato batte il teacher sul dominio <span class="big">89,1% vs 76,1%</span>.</p>
+    </div>
+    <div class="card accent">
+      <h3 style="margin-top:0">④ Ranking = uplift, non "chi converte"</h3>
+      <p>Ottimizza <b>chi viene mosso</b> dall'offerta. Energy retail = caso-scuola uplift. Lega a TR&gt;10%.</p>
+    </div>
+    <div class="card adapter" style="grid-column:1/-1">
+      <h3 style="margin-top:0">⑤ "Exponential" = data flywheel + hybrid router</h3>
+      <p>Ogni bolletta etichettata → modello migliore → meno fallback → più lead → più bolletta. Router cheap-testo / costoso-VLM → costo <b>sub-lineare</b> col volume.</p>
+    </div>
+  </div>
+
+  <!-- ============ THREAD A ============ -->
+  <h2><span class="num">A</span> Migliorare l'harness</h2>
+
+  <h3><span class="tag t-a">A1</span> Estrazione: text-first vs vision <span class="pill">decisione ADR da rivedere</span></h3>
+  <p class="lede">Benchmark diretto su invoice processing. Il vision nativo stacca la conversione-testo, soprattutto su scansioni.</p>
+  <div class="card accent" style="padding:6px 10px">
+    <table>
+      <thead><tr><th>Dataset</th><th class="num">Vision nativo</th><th class="num">Testo (Docling)</th><th class="num">Gap</th></tr></thead>
+      <tbody>
+        <tr><td>Scontrini scansionati</td><td class="num">87,46%</td><td class="num">47,00%</td><td class="num bad">−40,5pp</td></tr>
+        <tr><td>Fatture clean (digital-born)</td><td class="num">96,50%</td><td class="num">85,14%</td><td class="num bad">−11,4pp</td></tr>
+        <tr><td>Fatture scansionate</td><td class="num">92,71%</td><td class="num">63,94%</td><td class="num bad">−28,8pp</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src">fonte: arXiv:2509.04469 — Vision vs Text-Based Parsing for Invoice Processing (2025)</div>
+  <div class="warnbox">
+    <b>2 fatti chiave per noi:</b>
+    <ul style="margin-top:6px">
+      <li><b>IBAN = campo peggiore</b> per tutti i modelli (0↔O, U confusi). Mappa diretto su <code>supply_code_pod</code> / <code>supply_code_pdr</code> / codice cliente: anche un PDF pulito può dare un POD sbagliato <b>in silenzio</b>.</li>
+      <li><b>gemma-3-4b crolla a 45,69%</b> su fatture clean → esiste una <b>soglia di capacità</b> per il vision. Sotto un certo size il VLM non estrae (vincola quanto piccoli andiamo nel Thread B).</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <b>Implicazione build:</b> le nostre bollette E.ON/Plenitude text-extractable → text-first OK (caso clean, gap ~11pp recuperabile con regex+validazione). Foto/scansioni → text-first perde 28–40pp: il fallback NON può essere "OCR + stesso parser", dev'essere <b>VLM</b>. Il gate tratta POD/PDR come <b>alto-rischio sempre</b> (check formato: POD = <code>IT</code>+14 char, PDR = 14 cifre).
+  </div>
+  <div class="grid g2">
+    <div class="card"><b>A1.1 — Router a 2 stadi</b><br><span class="src">feasible · MVP</span><p style="font-size:13.5px"><code>pdftotext</code> → se testo &gt; soglia E cross-check passano → path testo; altrimenti → VLM. Misura % per ramo sulle fixture reali.</p></div>
+    <div class="card"><b>A1.2 — Validatore codici</b><br><span class="src">feasible · MVP</span><p style="font-size:13.5px">Regex POD/PDR + lunghezza + formato. Marca <code>low_confidence</code> indipendente dall'overall.</p></div>
+  </div>
+
+  <h3><span class="tag t-a">A2</span> Confidence honest <span class="pill">tensione #2</span></h3>
+  <p class="lede">Il gate 0.90 è OCR-shaped (probabilistico), ma il path testo è binario trovato/non-trovato. Due meccanismi, uno per path.</p>
+  <div class="grid g2">
+    <div class="card accent">
+      <h3 style="margin-top:0">Path testo — deterministico, gratis</h3>
+      <p style="font-size:13.5px">Confidence = <b>cross-validation aritmetica</b>, auditabile:</p>
+      <ul style="font-size:13px">
+        <li><code>commodity + rete + oneri + imposte ≈ totale</code> (entro X%)</li>
+        <li><code>period_kwh / giorni × 365 ≈ annual_kwh</code></li>
+        <li>range-sanity per campo (es. kWh domestico 1.000–6.000)</li>
+        <li>trovato + in range → high; trovato + fuori range → flag</li>
+      </ul>
+    </div>
+    <div class="card adapter">
+      <h3 style="margin-top:0">Path LLM/VLM — self-consistency + conformal</h3>
+      <p style="font-size:13.5px">Campiona N estrazioni → agreement per-campo = confidence. <b>Conformal prediction</b> calibra la soglia 0,90 con copertura garantita.</p>
+      <p style="font-size:13px;color:var(--muted)">Riusiamo il know-how <b>CQR</b> già in <code>pun-forecast</code>.</p>
+    </div>
+  </div>
+  <div class="src">fonti: arXiv:2510.20460 (eval uncertainty), arXiv:2509.18658 (conformal), CoCoA (likelihood+agreement)</div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div>
+      <h3><span class="tag t-a">A3</span> Savings &amp; ranking <span class="pill">tensione #1 · HIGH</span></h3>
+      <div class="card high">
+        <p style="font-size:13.5px">Il risparmio va calcolato sul <b>consumo reale dell'utente</b>, non su un costo-scenario fisso del catalogo. Fix: catalogo tiene <b>prezzi unitari</b>, costo partner = <code>kwh×prezzo + fixed_fee</code>.</p>
+        <div class="src">fonte: arXiv:1905.07145 — Stay or Switch (online plan selection)</div>
+      </div>
+    </div>
+    <div>
+      <h3><span class="tag t-a">A4</span> Conversione: uplift <span class="pill">post-MVP</span></h3>
+      <div class="card accent">
+        <p style="font-size:13.5px">Non ottimizzare "chi converte" ma <b>chi viene mosso</b> dall'offerta/copy. Quale ordinamento / pain-point genera lo switch incrementale. A/B + LightGBM uplift (già in repo).</p>
+        <div class="src">fonti: arXiv:2502.15697, arXiv:2306.13759, CMR 2025. Energy retail = caso-scuola uplift.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ THREAD B ============ -->
+  <h2><span class="num">B</span> "Modello papernest" piccolo locale — progetto Lipari</h2>
+  <p class="lede">Tesi: un <b>VLM piccolo specializzato</b> che fa l'intero core estrazione bolletta IT in locale — gratis a runtime, veloce, on-device, privacy. Non un LLM generalista: un modello-strumento <b>distillato</b> sul dominio.</p>
+
+  <h3><span class="tag t-b">B1</span> Quanto piccolo si può andare</h3>
+  <div class="card adapter" style="padding:6px 10px">
+    <table>
+      <thead><tr><th>Modello</th><th class="num">Params</th><th class="num">VRAM inference</th><th class="num">DocVQA</th><th class="num">OCRBench</th></tr></thead>
+      <tbody>
+        <tr><td>SmolVLM-256M</td><td class="num">93M+135M</td><td class="num big">&lt; 1 GB</td><td class="num">—</td><td class="num">52,6%</td></tr>
+        <tr><td>SmolVLM-500M</td><td class="num">93M+360M</td><td class="num">1,2 GB</td><td class="num">70,5%</td><td class="num">—</td></tr>
+        <tr><td><b>SmolVLM-2.2B</b> <span class="pill">sweet spot</span></td><td class="num">400M+1,7B</td><td class="num kpi">4,9 GB</td><td class="num big">80,0%</td><td class="num">72,9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src">fonte: arXiv:2504.05299 — SmolVLM. + <b>SmolDocling 256M</b> (DocTags) = doc→struttura end-to-end.</div>
+  <div class="warnbox" style="font-size:13.5px"><b>Floor sensato = 2–3B</b> (SmolVLM-2.2B o Qwen2.5-VL-3B). NON 256M per estrazione critica: ricorda A1 (gemma-4b crolla a 45%). Gira su laptop / Colab free.</div>
+
+  <h3><span class="tag t-b">B2</span> Come costruirlo: distillazione (la ricetta)</h3>
+  <div class="flowrow">
+    <div class="step t"><b>Teacher grande</b><div class="d">Opus/Sonnet + VLM<br>etichetta bolletta IT</div></div>
+    <span class="ar">→</span>
+    <div class="step"><b>Synthetic Q/A</b><div class="d">N doc → coppie<br>+ difficulty</div></div>
+    <span class="ar">→</span>
+    <div class="step"><b>Filtra difficili</b><div class="d">top-K hardest</div></div>
+    <span class="ar">→</span>
+    <div class="step s"><b>Student QLoRA</b><div class="d">SmolVLM-2.2B /<br>Qwen2.5-VL-3B</div></div>
+    <span class="ar">→</span>
+    <div class="step s"><b>Eval held-out</b><div class="d">accuracy/campo<br>vs teacher</div></div>
+  </div>
+  <div class="callout">
+    <b>Risultato chiave del paper:</b> lo student piccolo <b>batte il teacher grande</b> sul dominio — <span class="big">89,1% vs 76,1%</span> (synthetic), <span class="big">93,5% vs 88,7%</span> (criteri reali). <b>La specializzazione &gt; size grezzo.</b> Costo inference distillato: <span class="kpi">5–30× più economico, 4× più veloce</span>.
+  </div>
+  <div class="src">fonti: npj Digital Medicine 2025 (PMC12065832) — teacher Llama-70B → student 1B/3B/8B via QLoRA, 10k doc → 634k coppie · TensorZero 2025 (costo)</div>
+  <div class="card adapter">
+    <b>Traduzione papernest:</b>
+    <ul style="font-size:13.5px">
+      <li><b>Teacher</b> = Opus/Sonnet (+ VLM grande) etichetta bolletta IT reali/sintetiche → schema <code>bill_input.json</code>.</li>
+      <li><b>Student</b> = SmolVLM-2.2B / Qwen2.5-VL-3B fine-tuned QLoRA su bolletta IT.</li>
+      <li><b>Output</b> = modello on-device, €0 a runtime, PDF non esce dal backend, veloce. <b>= il "modello papernest".</b></li>
+    </ul>
+  </div>
+
+  <h3><span class="tag t-b">B3</span> Roadmap build — Lipari</h3>
+  <ol class="road">
+    <li><b>Dataset</b> — raccogli bolletta IT luce/gas (reali anonimizzate + sintetiche). Teacher etichetta → <code>bill_input.json</code> per ognuna.<div class="g">goal: ≥ N esempi/campo, split train/held-out</div></li>
+    <li><b>Baseline zero-shot</b> — misura SmolVLM-2.2B e Qwen2.5-VL-3B <i>senza</i> fine-tune sul nostro held-out.<div class="g">goal: accuracy/campo di partenza (sapere da dove parti)</div></li>
+    <li><b>Fine-tune QLoRA</b> — student sul dataset etichettato. Filtra esempi difficili.<div class="g">goal: gira su 1 GPU consumer / Colab</div></li>
+    <li><b>Eval onesto</b> — accuracy/campo student vs teacher su held-out reale. Confidence A2.<div class="g">goal: student ≥ teacher sui campi core (come il paper)</div></li>
+    <li><b>Deploy locale</b> — <code>bolletta.pdf → bill_input.json</code> in locale, zero API.<div class="g">goal: deliverable tangibile + report accuracy</div></li>
+  </ol>
+  <div class="callout" style="font-size:13.5px">
+    <b>Perché è un buon progetto Lipari:</b> scope finito (bolletta IT), pipeline ML vera (label→distill→eval), gira su un laptop, tocca tutto lo stack complex (VLM, QLoRA, dataset sintetico, calibrazione confidence, eval held-out). Stessa filosofia <b>honest-backtest</b> di <code>pun-forecast</code>.
+  </div>
+
+  <h3><span class="tag t-b">B4</span> "Exponential" — i loop che compongono</h3>
+  <div class="grid g3">
+    <div class="card"><b>Data flywheel</b><p style="font-size:13px">bolletta in prod (con consenso) → nuovo training → modello migliore → confidence sale → meno fallback → più lead → più bolletta.</p></div>
+    <div class="card"><b>Hybrid router</b><p style="font-size:13px">~70% PDF clean sul path cheap testo, ~30% hard sul VLM → costo cresce <b>sub-lineare</b> col volume.</p></div>
+    <div class="card"><b>Distill-down ricorrente</b><p style="font-size:13px">rilancia distillazione quando il teacher migliora → student segue a costo ~0 runtime.</p></div>
+  </div>
+
+  <!-- ============ PAPERS ============ -->
+  <h2><span class="num">C</span> Paper harvested</h2>
+  <div class="card" style="padding:6px 10px">
+    <table>
+      <thead><tr><th>ID</th><th>Titolo</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">arXiv:2509.04469</td><td>Vision vs Text-Based Parsing for Invoice Processing</td><td>A1 — text-first vs VLM, numeri</td></tr>
+        <tr><td class="mono">arXiv:2510.15727</td><td>Invoice Information Extraction: Methods &amp; Eval</td><td>A1 — metodi estrazione</td></tr>
+        <tr><td class="mono">arXiv:2504.05299</td><td>SmolVLM: small efficient multimodal</td><td>B1 — size/VRAM/scores</td></tr>
+        <tr><td class="mono">PMC12065832</td><td>Synthetic data distillation for extraction (npj Dig Med 2025)</td><td>B2 — ricetta distillazione</td></tr>
+        <tr><td class="mono">arXiv:2510.20460</td><td>Systematic Eval of Uncertainty Estimation in LLMs</td><td>A2 — confidence</td></tr>
+        <tr><td class="mono">arXiv:2509.18658</td><td>Uncertainty via Conformal Prediction</td><td>A2 — calibrazione soglia</td></tr>
+        <tr><td class="mono">arXiv:2502.15697</td><td>Robust Uplift Modeling for Real-time Marketing</td><td>A4 — conversione</td></tr>
+        <tr><td class="mono">arXiv:1905.07145</td><td>Stay or Switch: Online Energy Plan Selection</td><td>A3 — savings/switching</td></tr>
+        <tr><td class="mono">arXiv:2411.09944</td><td>SlimLM: on-device document assistance</td><td>B — on-device baseline</td></tr>
+        <tr><td class="mono">TensorZero 2025</td><td>Distillation w/ Programmatic Data Curation</td><td>B2 — costo 5–30×</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warnbox" style="font-size:13px;margin-top:14px">Numeri presi da abstract/tabelle via web fetch. Prima di citarli in materiale esterno, ri-verificare sul PDF sorgente (alcuni preprint).</div>
+
+  <footer>
+    work/conversion-harness · brief sorgente: references/methods-papers-brief.md · vedi anche STATUS.html (stato + architettura)<br>
+    core deterministico · numeri auditabili · modello papernest = student distillato, non LLM generalista
+  </footer>
+
+</div>
+</body>
+</html>
