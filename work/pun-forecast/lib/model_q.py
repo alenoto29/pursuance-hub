@@ -77,6 +77,45 @@ class QuantileModel:
         return out.fillna(0.0)
 
 
+class PerHorizonModel:
+    """Seven independent QuantileModels, one per horizon (experiment
+    add-pun-per-horizon-models). Same fit/predict contract as QuantileModel;
+    X must contain a 'horizon' column. Unseen horizons at predict time fall
+    back to the nearest trained one."""
+
+    def __init__(self, params=None, force_fallback=False):
+        self._params = params
+        self._force_fallback = force_fallback
+        self.models = {}
+        self.name = None
+
+    def fit(self, X, y, sample_weight=None):
+        hz = X["horizon"].to_numpy()
+        sw = None if sample_weight is None else np.asarray(sample_weight)
+        for h in np.unique(hz):
+            mask = hz == h
+            m = QuantileModel(params=self._params, force_fallback=self._force_fallback)
+            m.fit(X[mask], y[mask],
+                  sample_weight=None if sw is None else sw[mask])
+            self.models[int(h)] = m
+        self.name = next(iter(self.models.values())).name + "-per-horizon"
+        return self
+
+    @property
+    def use_lgbm(self):
+        return next(iter(self.models.values())).use_lgbm if self.models else HAS_LGBM
+
+    def predict(self, X):
+        hz = X["horizon"].to_numpy()
+        out = pd.DataFrame(np.nan, index=X.index, columns=list(QCOLS))
+        for h in np.unique(hz):
+            mask = hz == h
+            m = self.models.get(int(h)) or self.models[
+                min(self.models, key=lambda k: abs(k - int(h)))]
+            out.loc[mask, list(QCOLS)] = m.predict(X[mask]).to_numpy()
+        return out
+
+
 def anti_cross(raw):
     """Sort each row so p10 <= p50 <= p90 always holds (design D3)."""
     return np.sort(np.asarray(raw, dtype=float), axis=1)

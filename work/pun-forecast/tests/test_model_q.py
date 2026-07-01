@@ -4,7 +4,7 @@ import pytest
 
 from lib.model_q import (HAS_LGBM, QUANTILES, QuantileModel, anti_cross,
                          daily_triplets, conformal_offsets, apply_offsets,
-                         coverage_by_horizon)
+                         coverage_by_horizon, PerHorizonModel, QCOLS)
 
 FAST = {"n_estimators": 10, "num_leaves": 7, "min_child_samples": 5}
 
@@ -94,3 +94,56 @@ def test_conformal_offsets_differ_per_horizon_and_fix_coverage():
     cov = coverage_by_horizon(cal)
     assert (cov["coverage"] >= 0.70).all()  # band no longer absurdly narrow
     assert ((cal["p10"] <= cal["p50"]) & (cal["p50"] <= cal["p90"])).all()
+
+
+def _toy(n_per_h=200, horizons=(1, 2, 3)):
+    """y depends only on horizon: a pooled model with one leaf per horizon
+    can fit it, but the per-horizon router must dispatch rows correctly."""
+    rng = np.random.default_rng(7)
+    frames = []
+    for h in horizons:
+        frames.append(pd.DataFrame({
+            "horizon": h,
+            "hour": rng.integers(0, 24, n_per_h),
+            "month": rng.integers(1, 13, n_per_h),
+            "y": 100.0 * h + rng.normal(0, 0.1, n_per_h),
+        }))
+    df = pd.concat(frames, ignore_index=True).sample(frac=1, random_state=7)
+    return df.reset_index(drop=True)
+
+
+def test_per_horizon_routes_and_shapes():
+    df = _toy()
+    cols = ["horizon", "hour", "month"]
+    m = PerHorizonModel(params={"n_estimators": 20, "min_child_samples": 5})
+    m.fit(df[cols], df["y"])
+    assert sorted(m.models) == [1, 2, 3]
+
+    pred = m.predict(df[cols])
+    assert list(pred.columns) == list(QCOLS)
+    assert (pred.index == df.index).all()
+    # anti-crossing
+    assert (pred["p10"] <= pred["p50"]).all() and (pred["p50"] <= pred["p90"]).all()
+    # each row's p50 lands near its horizon's constant level
+    for h in (1, 2, 3):
+        got = pred.loc[df["horizon"] == h, "p50"]
+        assert np.allclose(got, 100.0 * h, atol=5.0), f"horizon {h} mis-routed"
+
+
+def test_per_horizon_unseen_horizon_falls_back_to_nearest():
+    df = _toy(horizons=(1, 2))
+    cols = ["horizon", "hour", "month"]
+    m = PerHorizonModel(params={"n_estimators": 20, "min_child_samples": 5})
+    m.fit(df[cols], df["y"])
+    x7 = pd.DataFrame({"horizon": [7], "hour": [12], "month": [6]})
+    pred = m.predict(x7)  # nearest trained horizon = 2
+    assert np.isfinite(pred.iloc[0]["p50"])
+
+
+def test_per_horizon_sample_weight_positional():
+    df = _toy(horizons=(1, 2))
+    cols = ["horizon", "hour", "month"]
+    w = np.ones(len(df))
+    m = PerHorizonModel(params={"n_estimators": 20, "min_child_samples": 5})
+    m.fit(df[cols], df["y"], sample_weight=w)  # must not raise on slicing
+    assert sorted(m.models) == [1, 2]

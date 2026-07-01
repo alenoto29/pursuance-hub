@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from lib.matrix import FEATURE_COLS
-from lib.model_q import QuantileModel
+from lib.model_q import QuantileModel, PerHorizonModel
 
 DEFAULT_GATE = {1: 0.15, 2: 0.15, 3: 0.10, 4: 0.10, 5: 0.05, 6: 0.05, 7: 0.05}
 ROLLING_DAYS = 3 * 365
@@ -55,7 +55,7 @@ def recency_weights(target_date, origin, half_life_days):
 
 def run_walk_forward(matrix, origins=None, train_window="expanding",
                      params=None, force_fallback=False, feature_cols=None,
-                     recency_half_life_days=None):
+                     recency_half_life_days=None, per_horizon=False):
     """Returns (hourly_preds, daily_preds) DataFrames with origin, horizon,
     triplets and realized y. Retrains the quantile model at every origin.
     feature_cols defaults to FEATURE_COLS (product set); the ENTSO-E
@@ -71,7 +71,8 @@ def run_walk_forward(matrix, origins=None, train_window="expanding",
         test = matrix[matrix["origin_date"] == origin].dropna(subset=["y"])
         if train.empty or test.empty:
             continue
-        model = QuantileModel(params=params, force_fallback=force_fallback)
+        cls = PerHorizonModel if per_horizon else QuantileModel
+        model = cls(params=params, force_fallback=force_fallback)
         weights = recency_weights(train["target_date"], origin, recency_half_life_days)
         model.fit(train[feature_cols], train["y"], sample_weight=weights)
         preds = model.predict(test[feature_cols])
