@@ -31,7 +31,8 @@ main() {
 
   cd "$REPO" || { notify "pun-update: repo missing"; exit 1; }
   if ! git pull --rebase --autostash origin main >>"$LOG" 2>&1; then
-    log "git pull failed — run skipped"
+    git rebase --abort >>"$LOG" 2>&1 || true
+    log "git pull failed — run skipped (rebase aborted, repo restored)"
     notify "pun-update: git pull failed — run skipped"
     exit 1
   fi
@@ -87,8 +88,13 @@ main() {
     notify "pun-update: commit failed — see log"
     exit 1
   fi
-  if ! git pull --rebase --autostash origin main >>"$LOG" 2>&1 \
-     || ! git push origin main >>"$LOG" 2>&1; then
+  if ! git pull --rebase --autostash origin main >>"$LOG" 2>&1; then
+    git rebase --abort >>"$LOG" 2>&1 || true
+    log "post-commit pull failed (rebase aborted, commit kept locally)"
+    notify "pun-update: pull failed — commit local only"
+    exit 1
+  fi
+  if ! git push origin main >>"$LOG" 2>&1; then
     log "push failed (commit kept locally)"
     notify "pun-update: push failed — commit local only"
     exit 1
