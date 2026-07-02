@@ -48,6 +48,13 @@ KINDS = {
                       "domain_param": "in_Domain", "ahead_days": 2},
 }
 
+# A44 day-ahead prices for coupled neighbor zones (add-pun-neighbor-prices).
+# SDAC coupling: published together with the Italian price -> any delivery
+# day <= origin is in the origin's information set.
+PRICE_ZONES = {"fr": "10YFR-RTE------C", "ch": "10YCH-SWISSGRIDZ",
+               "at": "10YAT-APG------L"}
+PRICE_AHEAD_DAYS = 2
+
 # psrType -> renewables feature column (B18 offshore absent for IT but kept
 # in the wind sum for safety should it ever appear)
 PSR_COL = {"B16": "entsoe_solar_da", "B18": "entsoe_wind_da", "B19": "entsoe_wind_da"}
@@ -71,15 +78,9 @@ def _localname(tag):
     return tag.rsplit("}", 1)[-1]
 
 
-def parse_gl_xml(xml_bytes):
-    """GL_MarketDocument -> row dicts; Acknowledgement -> [] (no data, no error).
-
-    Hourly/sub-hourly rows: {"ts_utc": iso, "value": MW, "business_type": bt,
-                             "psr_type": psr-or-None (A69 splits by TimeSeries)}.
-    P1D rows (week-ahead):  {"date": local YYYY-MM-DD, "value": MW,
-                             "business_type": "A60"(min)|"A61"(max)}.
-    Positions are explicit (curveType A03 may omit points).
-    """
+def _parse_market_xml(xml_bytes, value_tag):
+    """Shared TimeSeries/Period/Point walk; the point value lives in
+    <value_tag> (GL: quantity, Publication: price.amount)."""
     root = ET.fromstring(xml_bytes)
     if _localname(root.tag) == "Acknowledgement_MarketDocument":
         return []
@@ -117,7 +118,7 @@ def parse_gl_xml(xml_bytes):
                     ln = _localname(el.tag)
                     if ln == "position":
                         pos = int(el.text)
-                    elif ln == "quantity":
+                    elif ln == value_tag:
                         qty = float(el.text)
                 if pos is None or qty is None:
                     continue
@@ -133,6 +134,25 @@ def parse_gl_xml(xml_bytes):
                                  "value": qty, "business_type": bt,
                                  "psr_type": psr})
     return rows
+
+
+def parse_gl_xml(xml_bytes):
+    """GL_MarketDocument -> row dicts; Acknowledgement -> [] (no data, no error).
+
+    Hourly/sub-hourly rows: {"ts_utc": iso, "value": MW, "business_type": bt,
+                             "psr_type": psr-or-None (A69 splits by TimeSeries)}.
+    P1D rows (week-ahead):  {"date": local YYYY-MM-DD, "value": MW,
+                             "business_type": "A60"(min)|"A61"(max)}.
+    Positions are explicit (curveType A03 may omit points).
+    """
+    return _parse_market_xml(xml_bytes, "quantity")
+
+
+def parse_publication_xml(xml_bytes):
+    """Publication_MarketDocument (A44 day-ahead prices) -> hourly/sub-hourly
+    rows {"ts_utc", "value", ...}; Acknowledgement -> []. Same walk as
+    parse_gl_xml but the point value lives in <price.amount>."""
+    return _parse_market_xml(xml_bytes, "price.amount")
 
 
 def _fetch_chunk(token, kind, start, end, fetch=requests.get):
@@ -191,6 +211,57 @@ def fetch_year_cached(kind, year, cache_dir, token, today=None, fetch=requests.g
     return path
 
 
+def _fetch_price_chunk(token, eic, start, end, fetch=requests.get):
+    """One A44 call (throttle + single retry on 429/5xx) -> parsed rows."""
+    params = {"securityToken": token, "documentType": "A44",
+              "in_Domain": eic, "out_Domain": eic,
+              "periodStart": start.strftime("%Y%m%d%H%M"),
+              "periodEnd": end.strftime("%Y%m%d%H%M")}
+    time.sleep(THROTTLE_S)
+    r = fetch(BASE_URL, params=params, timeout=120)
+    if r.status_code == 429 or r.status_code >= 500:
+        time.sleep(RETRY_WAIT_S)
+        r = fetch(BASE_URL, params=params, timeout=120)
+    r.raise_for_status()
+    return parse_publication_xml(r.content)
+
+
+def fetch_price_year_cached(zone, year, cache_dir, token, today=None,
+                            fetch=requests.get):
+    """Cache one JSON per (zone, year), same layout/naming discipline as
+    fetch_year_cached (immutable past years, self-describing partial current
+    year, quarterly chunks). kind name: price_<zone>."""
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    today = today or dt.date.today()
+    kind = f"price_{zone}"
+    eic = PRICE_ZONES[zone]
+    if year < today.year:
+        path = cache_dir / f"{kind}_{year}.json"
+        if path.exists():
+            return path
+        end = dt.datetime(year + 1, 1, 1)
+    else:
+        end_d = today + dt.timedelta(days=PRICE_AHEAD_DAYS)
+        path = cache_dir / f"{kind}_{year}.upto-{end_d.strftime('%Y%m%d')}.json"
+        if path.exists():
+            return path
+        end = dt.datetime(end_d.year, end_d.month, end_d.day)
+    rows = []
+    chunk_start = dt.datetime(year, 1, 1)
+    while chunk_start < end:
+        chunk_end = min(chunk_start + dt.timedelta(days=92), end)
+        rows.extend(_fetch_price_chunk(token, eic, chunk_start, chunk_end, fetch=fetch))
+        chunk_start = chunk_end
+    if year >= today.year:
+        for old in cache_dir.glob(f"{kind}_{year}.upto-*.json"):
+            old.unlink()
+    path.write_text(json.dumps({
+        "fetched_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "kind": kind, "year": year, "rows": rows}))
+    return path
+
+
 def _cached_rows(cache_dir, kind):
     rows = []
     for path in sorted(Path(cache_dir).glob(f"{kind}_*.json")):
@@ -210,6 +281,25 @@ def load_da_hourly(cache_dir):
                       index=pd.to_datetime([r["ts_utc"] for r in rows], utc=True))
         s = s.groupby(level=0).mean()
         parts[col] = s.groupby(s.index.floor("h")).mean()
+    if not parts:
+        return pd.DataFrame()
+    out = pd.DataFrame(parts).sort_index()
+    out.index.name = "ts_utc"
+    return out
+
+
+def load_price_hourly(cache_dir):
+    """Cached A44 rows -> DataFrame indexed hourly ts_utc with one
+    price_<zone> column per zone found (PT15M aggregated to hourly mean)."""
+    parts = {}
+    for zone in PRICE_ZONES:
+        rows = [r for r in _cached_rows(cache_dir, f"price_{zone}") if "ts_utc" in r]
+        if not rows:
+            continue
+        s = pd.Series([r["value"] for r in rows],
+                      index=pd.to_datetime([r["ts_utc"] for r in rows], utc=True))
+        s = s.groupby(level=0).mean()
+        parts[f"price_{zone}"] = s.groupby(s.index.floor("h")).mean()
     if not parts:
         return pd.DataFrame()
     out = pd.DataFrame(parts).sort_index()

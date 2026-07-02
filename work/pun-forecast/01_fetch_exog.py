@@ -79,6 +79,15 @@ def main():
                     failures.append(f"entsoe {kind} {year}: {e}")
                     print(f"WARN: ENTSO-E fetch failed for {kind} {year} ({e}) — NaN downstream")
         print(f"OK: ENTSO-E cache in {entsoe_dir}")
+        from lib.fetch_entsoe import PRICE_ZONES, fetch_price_year_cached
+        for zone in PRICE_ZONES:
+            for year in range(start_year, dt.date.today().year + 1):
+                try:
+                    fetch_price_year_cached(zone, year, entsoe_dir, token)
+                except Exception as e:
+                    failures.append(f"entsoe price_{zone} {year}: {e}")
+                    print(f"WARN: ENTSO-E price fetch failed for {zone} {year} ({e}) — NaN downstream")
+        print(f"OK: neighbor price cache in {entsoe_dir}")
 
     if failures:
         print(f"DONE with {len(failures)} warnings (degraded sources, run continues).")

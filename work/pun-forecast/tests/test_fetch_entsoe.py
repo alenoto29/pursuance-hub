@@ -240,3 +240,83 @@ def test_load_res_hourly_night_solar_zero_not_nan(tmp_path):
     night = df.loc[pd.Timestamp("2026-06-01T22:00:00Z")]
     assert night["entsoe_solar_da"] == 0.0
     assert night["entsoe_wind_da"] == 500.0
+
+
+# --- A44 neighbor day-ahead prices (add-pun-neighbor-prices) ---
+
+PUB_NS = 'xmlns="urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3"'
+
+PRICE_XML = f"""<?xml version="1.0" encoding="utf-8"?>
+<Publication_MarketDocument {PUB_NS}>
+  <TimeSeries>
+    <businessType>A62</businessType>
+    <Period>
+      <timeInterval><start>2024-03-09T23:00Z</start><end>2024-03-10T01:00Z</end></timeInterval>
+      <resolution>PT60M</resolution>
+      <Point><position>1</position><price.amount>68.42</price.amount></Point>
+      <Point><position>2</position><price.amount>61.07</price.amount></Point>
+    </Period>
+  </TimeSeries>
+</Publication_MarketDocument>""".encode()
+
+PRICE_15M_XML = f"""<?xml version="1.0" encoding="utf-8"?>
+<Publication_MarketDocument {PUB_NS}>
+  <TimeSeries>
+    <businessType>A62</businessType>
+    <Period>
+      <timeInterval><start>2026-05-26T22:00Z</start><end>2026-05-26T23:00Z</end></timeInterval>
+      <resolution>PT15M</resolution>
+      <Point><position>1</position><price.amount>10.0</price.amount></Point>
+      <Point><position>2</position><price.amount>20.0</price.amount></Point>
+      <Point><position>3</position><price.amount>30.0</price.amount></Point>
+      <Point><position>4</position><price.amount>40.0</price.amount></Point>
+    </Period>
+  </TimeSeries>
+</Publication_MarketDocument>""".encode()
+
+
+def test_parse_publication_prices_hourly():
+    from lib.fetch_entsoe import parse_publication_xml
+    rows = parse_publication_xml(PRICE_XML)
+    assert [(r["ts_utc"], r["value"]) for r in rows] == [
+        ("2024-03-09T23:00:00Z", 68.42), ("2024-03-10T00:00:00Z", 61.07)]
+
+
+def test_parse_publication_ack_is_empty():
+    from lib.fetch_entsoe import parse_publication_xml
+    assert parse_publication_xml(ACK_XML) == []
+
+
+def test_load_price_hourly_aggregates_15m(tmp_path):
+    from lib.fetch_entsoe import parse_publication_xml, load_price_hourly
+    rows = parse_publication_xml(PRICE_15M_XML)
+    (tmp_path / "price_fr_2026.json").write_text(json.dumps(
+        {"fetched_utc": "x", "kind": "price_fr", "year": 2026, "rows": rows}))
+    df = load_price_hourly(tmp_path)
+    assert list(df.columns) == ["price_fr"]
+    assert df["price_fr"].iloc[0] == 25.0  # mean of the 4 quarter values
+
+
+def test_fetch_price_year_cached_writes_and_reuses(tmp_path):
+    from lib.fetch_entsoe import fetch_price_year_cached
+    calls = []
+
+    class FakeResp:
+        status_code = 200
+        content = PRICE_XML
+        def raise_for_status(self): pass
+
+    def fake_fetch(url, params=None, timeout=None):
+        calls.append(params)
+        assert params["documentType"] == "A44"
+        assert params["in_Domain"] == params["out_Domain"] == "10YFR-RTE------C"
+        return FakeResp()
+
+    p = fetch_price_year_cached("fr", 2023, tmp_path, "tok",
+                                today=dt.date(2026, 7, 1), fetch=fake_fetch)
+    assert p.name == "price_fr_2023.json"
+    assert len(calls) >= 4  # quarterly chunks
+    n = len(calls)
+    p2 = fetch_price_year_cached("fr", 2023, tmp_path, "tok",
+                                 today=dt.date(2026, 7, 1), fetch=fake_fetch)
+    assert p2 == p and len(calls) == n  # cache hit, no new calls

@@ -48,6 +48,13 @@ HOLIDAY_EXT_COLS = ["is_bridge", "days_to_holiday", "days_from_holiday",
                     "is_august_weeks"]
 HOLIDAY_DIST_CLIP = 3
 
+# Neighbor day-ahead prices (add-pun-neighbor-prices): SDAC-coupled zones,
+# any delivery day <= origin is known at origin. Kept OUT of FEATURE_COLS —
+# training use behind v2.entsoe_price_features after the MAE comparison.
+NEIGHBOR_ZONES = ("fr", "ch", "at")
+NEIGHBOR_PRICE_COLS = ([f"price_{z}_lag1d" for z in NEIGHBOR_ZONES]
+                       + [f"price_{z}_dmean_lag1" for z in NEIGHBOR_ZONES])
+
 FEATURE_MIN_LAG_DAYS = {
     **{c: 0 for c in CALENDAR_COLS},          # deterministic
     **{f"pun_lag_{k}d": k for k in PUN_LAGS},
@@ -58,6 +65,7 @@ FEATURE_MIN_LAG_DAYS = {
     **{c: 0 for c in ENTSOE_COLS},            # availability enforced per-row (h==1 / Friday rule)
     **{c: 0 for c in ENTSOE_RES_COLS},        # day-ahead only: h==1, NaN otherwise
     **{c: 0 for c in HOLIDAY_EXT_COLS},       # deterministic
+    **{c: 1 for c in NEIGHBOR_PRICE_COLS},
 }
 
 
@@ -140,8 +148,26 @@ def _entsoe_features(f, ts_index, h, entsoe_da, entsoe_wa, entsoe_res=None):
             f[col] = np.nan
 
 
+def _neighbor_price_features(f, ts_index, h, neighbor_prices):
+    """price_<z>_lag1d: same hour of day origin-1 (target_ts - (h+1)*24h,
+    mirrors pun_lag_1d). price_<z>_dmean_lag1: daily mean of origin-1
+    (mirrors pun_dmean_lag1). Zones missing from the cache stay NaN."""
+    for z in NEIGHBOR_ZONES:
+        col = f"price_{z}"
+        if neighbor_prices is None or col not in getattr(neighbor_prices, "columns", []):
+            f[f"{col}_lag1d"] = np.nan
+            f[f"{col}_dmean_lag1"] = np.nan
+            continue
+        s = neighbor_prices[col]
+        f[f"{col}_lag1d"] = s.reindex(ts_index - pd.Timedelta(hours=24 * (h + 1))).to_numpy()
+        loc_dates = pd.to_datetime([t.date() for t in s.index.tz_convert(ROME)])
+        dmean = s.groupby(loc_dates).mean()
+        f[f"{col}_dmean_lag1"] = dmean.reindex(f["origin_date"] - pd.Timedelta(days=1)).to_numpy()
+
+
 def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter,
-                       entsoe_da=None, entsoe_wa=None, entsoe_res=None):
+                       entsoe_da=None, entsoe_wa=None, entsoe_res=None,
+                       neighbor_prices=None):
     """Features for all target hours in ts_index at horizon h. No y column."""
     loc = ts_index.tz_convert(ROME)
     f = pd.DataFrame({"ts_utc": ts_index})
@@ -173,6 +199,7 @@ def _frame_for_horizon(ts_index, h, s, daily, droll7, gas_s, hol, meteo_getter,
     for col in METEO_COLS:
         f[col] = meteo[col].to_numpy() if (meteo is not None and col in meteo) else np.nan
     _entsoe_features(f, ts_index, h, entsoe_da, entsoe_wa, entsoe_res=entsoe_res)
+    _neighbor_price_features(f, ts_index, h, neighbor_prices)
     return f
 
 
@@ -205,7 +232,8 @@ def _production_meteo_getter(meteo_forecast):
 
 
 def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZONS,
-                          entsoe_da=None, entsoe_wa=None, entsoe_res=None):
+                          entsoe_da=None, entsoe_wa=None, entsoe_res=None,
+                          neighbor_prices=None):
     """canon[ts_utc, pun] (+ exog) -> matrix with origin_date, ts_utc, y, FEATURE_COLS.
 
     Rows with NaN features are retained (LightGBM handles them); rows without
@@ -219,14 +247,15 @@ def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZON
     for h in horizons:
         f = _frame_for_horizon(s.index, h, s, daily, droll7, gas_s, hol, getter,
                                entsoe_da=entsoe_da, entsoe_wa=entsoe_wa,
-                               entsoe_res=entsoe_res)
+                               entsoe_res=entsoe_res, neighbor_prices=neighbor_prices)
         f["y"] = s.to_numpy()
         frames.append(f)
     return pd.concat(frames, ignore_index=True)
 
 
 def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HORIZONS,
-                        entsoe_da=None, entsoe_wa=None, entsoe_res=None):
+                        entsoe_da=None, entsoe_wa=None, entsoe_res=None,
+                        neighbor_prices=None):
     """Feature matrix for a live origin: targets = all local hours of
     origin+1 .. origin+7 (DST-aware row counts). No y column."""
     s, daily, droll7 = _pun_context(canon)
@@ -242,5 +271,6 @@ def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HOR
         ts = pd.date_range(start, end - pd.Timedelta(hours=1), freq="h", tz="UTC")
         frames.append(_frame_for_horizon(ts, h, s, daily, droll7, gas_s, hol, getter,
                                          entsoe_da=entsoe_da, entsoe_wa=entsoe_wa,
-                                         entsoe_res=entsoe_res))
+                                         entsoe_res=entsoe_res,
+                                         neighbor_prices=neighbor_prices))
     return pd.concat(frames, ignore_index=True)

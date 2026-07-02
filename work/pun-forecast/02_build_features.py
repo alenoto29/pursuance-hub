@@ -16,7 +16,8 @@ import pandas as pd
 
 from lib.matrix import build_training_matrix
 from lib.fetch_meteo import load_training_meteo
-from lib.fetch_entsoe import load_da_hourly, load_wa_daily, load_res_hourly
+from lib.fetch_entsoe import (load_da_hourly, load_wa_daily, load_res_hourly,
+                              load_price_hourly)
 
 HERE = Path(__file__).parent
 
@@ -53,9 +54,16 @@ def main():
     if entsoe_res is None:
         print("WARN: no A69 cache — entsoe_solar_da/entsoe_wind_da will be NaN")
 
+    neighbor_prices = load_price_hourly(entsoe_dir) if entsoe_dir.exists() else None
+    if neighbor_prices is not None and neighbor_prices.empty:
+        neighbor_prices = None
+    if neighbor_prices is None:
+        print("WARN: no A44 price cache — price_* columns will be NaN")
+
     matrix = build_training_matrix(canon, gas_df=gas, meteo_train=meteo,
                                    entsoe_da=entsoe_da, entsoe_wa=entsoe_wa,
-                                   entsoe_res=entsoe_res)
+                                   entsoe_res=entsoe_res,
+                                   neighbor_prices=neighbor_prices)
     out = HERE / cfg["paths"]["matrix"]
     out.parent.mkdir(parents=True, exist_ok=True)
     matrix.to_csv(out, index=False)
