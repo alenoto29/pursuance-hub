@@ -24,3 +24,22 @@ The PUN is coupled with neighboring bidding zones via SDAC (single day-ahead cou
 - Data: new cache files `data/raw/entsoe/price_<zone>_<year>.json` (gitignored like the rest of `data/raw/`); `.tmp/matrix.csv` rebuilt with 6 new columns.
 - Archive: committed forecasts under `data/forecasts/` immutable; no archive write from the comparison run.
 - Budget: one-time A44 backfill ~60 API calls (3 zones × 5 years × quarterly chunks, 1s throttle); comparison run compute only.
+
+## Verdict (2026-07-02)
+
+**REJECT — not adopted.** Walk-forward comparison (52 origins, `work/pun-forecast/.tmp/backtest_neighbor_comparison.json`): `adopt=false`. The `neighbor_prices` arm (baseline 34 features + 6 price features `price_{fr,ch,at}_{lag1d,dmean_lag1}`) has mean per-horizon daily MAE delta **+2.50%** vs baseline — worse, even though the gate PASSes all 7 horizons:
+
+| Horizon | MAE delta vs baseline |
+|---|---|
+| D+1 | +8.28% |
+| D+2 | +7.29% |
+| D+3 | +0.29% |
+| D+4 | -2.30% |
+| D+5 | -0.95% |
+| D+6 | +5.98% |
+| D+7 | -1.08% |
+| **Mean** | **+2.50%** |
+
+Interpretation: FR/CH/AT day-ahead prices are highly collinear with the existing PUN lag features (SDAC coupling means neighbor prices move with `pun_lag_1d`/`pun_dmean_lag1`) — the arm adds variance without new signal, worst at short horizons (D+1/D+2/D+6).
+
+Decision: NOT adopted. Fetch/parse/matrix code stays (tested, features NaN-gated behind `v2.entsoe_price_features` which is never set, defaulting false); `config.yaml` gets no flag; `03_train_forecast.py` untouched.

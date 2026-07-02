@@ -19,14 +19,14 @@
 ## 4. Comparison run + verdict
 
 - [x] 4.1 `scratch/compare_neighbor_prices.py`: baseline vs `neighbor_prices` arm, verdict JSON `.tmp/backtest_neighbor_comparison.json` (script created; run deferred until Experiment B's verdict)
-- [ ] 4.2 Run the comparison; inspect verdict (mean delta + per-horizon + gate)
+- [x] 4.2 Run the comparison; inspect verdict (mean delta + per-horizon + gate) — see proposal.md § Verdict
 
 ## 5. Adopt or reject
 
-- [ ] 5.1 If adopt: `config.yaml v2.entsoe_price_features: true` with inline adoption comment; wire `03_train_forecast.py` (flag, feature cols, live-origin `load_price_hourly`, `model_info`); `run_all.py` once → gate PASS end-to-end
-- [ ] 5.2 If reject: code stays (tested, NaN-gated behind the flag defaulting false); record verdict numbers
+- [x] 5.1 If adopt: N/A — `adopt=False`, mean delta +2.50% (worse); `config.yaml` untouched, `03_train_forecast.py` untouched
+- [x] 5.2 If reject: code stays (tested, NaN-gated behind `v2.entsoe_price_features` which is never set, defaulting false); verdict numbers recorded in proposal.md § Verdict
 
 ## 6. Commit + archive
 
 - [x] 6.1 Commit the setup (fetch/parse/loader + matrix features + wiring + tests + comparison script + OpenSpec change)
-- [ ] 6.2 Archive the change via `opsx:archive` after the verdict
+- [x] 6.2 Archive the change via `opsx:archive` after the verdict
