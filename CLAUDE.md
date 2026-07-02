@@ -160,7 +160,7 @@ Solo i progetti ad alto traffico / gate-critical sono inline qui (path frequenti
 | new-off-page | `work/new-off-page/` | gruppo off-page: `outreach-publishers/` (**LIVE** https://papernest-outreach.fly.dev, Flask+SQLite) + `outreach-engine/` + `OFFPAGE-SKILLS/` (WHALE + PR). Dettaglio sub-progetti → PROJECTS.md |
 | arera | `work/arera/` | CLAUDE.md — snapshot ARERA `YYYY-MM-DD`, fonte dati condivisa (costanti/compara_podi leggono qui) |
 | costanti | `work/costanti/` | CLAUDE.md — parser deterministici `lib/`, riusati da compara_podi/best_offers |
-| pun-forecast | `work/pun-forecast/` | pipeline PUN v2 settimanale, refresh daily via `/pun-update`. `run_all.py` + `tests/`. Dettaglio → PROJECTS.md |
+| pun-forecast | `work/pun-forecast/` | pipeline PUN v2 settimanale, refresh daily AUTOMATICO via launchd (/pun-update per run manuali). `run_all.py` + `tests/`. Dettaglio → PROJECTS.md |
 | serp-ranking | `work/serp-ranking/` | CLAUDE.md — rank tracker google.it settimanale, `/ranking-report`. `run.py` + Serper.dev |
 | fix-revamp-acq | `work/fix-revamp-acq/` | CLAUDE.md + skill obbligatoria `skills/fix-revamp-page-updater/SKILL.md` |
 | fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` |
