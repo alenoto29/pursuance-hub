@@ -21,3 +21,18 @@ The current `v2.lightgbm` hyperparameters (`n_estimators: 300, learning_rate: 0.
 - Data: none (no matrix rebuild — comparison run reads the already-rebuilt `.tmp/matrix.csv`).
 - Archive: committed forecasts under `data/forecasts/` immutable; no archive rewrite from the comparison run.
 - Budget: compute only (7 walk-forward runs x 52 origins x 3 quantile fits, ~30-90 min total).
+
+## Verdict (2026-07-02)
+
+**REJECT — not adopted.** Walk-forward comparison (52 origins, `work/pun-forecast/.tmp/backtest_tuning_comparison.json`): `adopt=false`, `best_arm=null`. All 6 candidate arms had a WORSE mean per-horizon daily MAE than the current baseline (`n_estimators: 300, learning_rate: 0.05, num_leaves: 63, min_child_samples: 40`), even though every arm passed the publication gate on all 7 horizons:
+
+| Arm | Mean MAE delta vs baseline | Gate |
+|---|---|---|
+| deep_slow | +1.47% | PASS |
+| leaves_127 | +1.87% | PASS |
+| leaves_31 | +1.01% | PASS |
+| feat_frac | +0.54% | PASS |
+| deep_ff | +1.02% | PASS |
+| reg_l2 | +3.03% | PASS |
+
+Decision: current hyperparameters stay; `config.yaml` untouched. The baseline is already optimal among the tested candidates (best candidate `feat_frac` still +0.54% worse).
