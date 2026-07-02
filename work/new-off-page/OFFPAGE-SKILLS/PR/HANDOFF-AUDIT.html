@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handoff Audit — Off-Page Report Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f0e6;
+  --paper-dark:#ece5d5;
+  --ink:#1c1813;
+  --ink-soft:#4a4238;
+  --ink-faint:#8a7f6e;
+  --red:#c2320f;
+  --red-dark:#8f2408;
+  --green:#2e6b4f;
+  --mustard:#b8860b;
+  --line:#d8cfba;
+  --mono:'IBM Plex Mono',monospace;
+  --serif:'Fraunces',serif;
+  --body:'Newsreader',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.55;
+  background-image:
+    radial-gradient(ellipse at 15% 5%, rgba(184,134,11,.06), transparent 50%),
+    radial-gradient(ellipse at 90% 90%, rgba(194,50,15,.05), transparent 45%),
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(28,24,19,.012) 3px, rgba(28,24,19,.012) 4px);
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
+
+/* ============ MASTHEAD ============ */
+header{
+  border-bottom:3px double var(--ink);
+  padding:48px 0 28px;
+  position:relative;
+}
+.kicker{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--red);
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:7px 0;
+  margin-bottom:34px;
+}
+h1{
+  font-family:var(--serif);
+  font-weight:850;
+  font-size:clamp(44px,7vw,84px);
+  line-height:.98;
+  letter-spacing:-.02em;
+}
+h1 em{font-style:italic;font-weight:400;color:var(--red)}
+.subtitle{
+  margin-top:20px;
+  font-size:20px;
+  font-style:italic;
+  color:var(--ink-soft);
+  max-width:640px;
+}
+.stamp{
+  position:absolute;
+  right:0;
+  top:70px;
+  transform:rotate(7deg);
+  border:3px solid var(--red);
+  color:var(--red);
+  font-family:var(--mono);
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  padding:10px 16px;
+  border-radius:4px;
+  opacity:.85;
+  text-align:center;
+  line-height:1.5;
+  box-shadow:0 0 0 2px var(--paper), 0 0 0 3px rgba(194,50,15,.25);
+}
+.meta-row{
+  display:flex;
+  gap:36px;
+  margin-top:30px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--ink-faint);
+  flex-wrap:wrap;
+}
+.meta-row b{color:var(--ink);font-weight:600}
+
+/* ============ TOC ============ */
+nav{
+  display:flex;
+  gap:0;
+  border-bottom:1px solid var(--ink);
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.06em;
+  overflow-x:auto;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  padding:13px 18px;
+  border-right:1px solid var(--line);
+  white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+nav a:first-child{padding-left:0;}
+nav a:hover{background:var(--ink);color:var(--paper)}
+nav a .n{color:var(--red);font-weight:600;margin-right:6px}
+
+/* ============ SECTIONS ============ */
+section{padding:64px 0 24px}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  gap:22px;
+  margin-bottom:34px;
+}
+.sec-num{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:74px;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1.6px var(--red);
+}
+h2{
+  font-family:var(--serif);
+  font-weight:750;
+  font-size:clamp(28px,3.6vw,40px);
+  letter-spacing:-.01em;
+}
+h2 .tag{
+  display:inline-block;
+  vertical-align:middle;
+  margin-left:14px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:3px;
+}
+.lede{font-size:19px;max-width:720px;color:var(--ink-soft);margin-bottom:28px}
+.lede b{color:var(--ink)}
+p+p{margin-top:14px}
+code{
+  font-family:var(--mono);
+  font-size:.82em;
+  background:var(--paper-dark);
+  padding:2px 6px;
+  border-radius:3px;
+  border:1px solid var(--line);
+  word-break:break-all;
+}
+
+/* ============ PIPELINE MAP ============ */
+.pipeline{
+  display:grid;
+  grid-template-columns:1fr 46px 1fr 46px 1fr;
+  align-items:stretch;
+  margin:36px 0 10px;
+}
+.stage{
+  border:2px solid var(--ink);
+  background:#fbf8f0;
+  padding:22px 20px 18px;
+  position:relative;
+  box-shadow:6px 6px 0 rgba(28,24,19,.12);
+}
+.stage .roman{
+  position:absolute;
+  top:-16px;
+  left:16px;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.15em;
+  padding:4px 10px;
+}
+.stage h3{
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:700;
+  margin:6px 0 4px;
+}
+.stage .path{
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--ink-faint);
+  display:block;
+  margin-bottom:12px;
+  word-break:break-all;
+}
+.stage p{font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+.stage ul{margin:10px 0 0;padding-left:16px;font-size:13.5px;color:var(--ink-soft)}
+.stage li{margin-bottom:4px}
+.arrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:4px;
+}
+.arrow .glyph{font-size:24px;color:var(--red)}
+.arrow .artifact{
+  font-family:var(--mono);
+  font-size:9.5px;
+  color:var(--red-dark);
+  writing-mode:vertical-rl;
+  letter-spacing:.06em;
+}
+.gates-strip{
+  margin-top:26px;
+  border:1px dashed var(--mustard);
+  background:rgba(184,134,11,.06);
+  padding:14px 20px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--ink-soft);
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.gates-strip .g{
+  background:var(--mustard);
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-weight:600;
+  font-size:11px;
+}
+
+/* ============ EVIDENCE / STRENGTHS ============ */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.card{
+  border:1px solid var(--line);
+  background:#fbf8f0;
+  padding:20px 22px;
+  border-top:3px solid var(--green);
+}
+.card h4{
+  font-family:var(--serif);
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.card p{font-size:15px;color:var(--ink-soft)}
+.proof{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--green);
+  display:block;
+  margin-top:10px;
+  border-top:1px dotted var(--line);
+  padding-top:8px;
+}
+
+/* ============ CRITICISM TABLE ============ */
+.crit{
+  border:2px solid var(--ink);
+  margin-top:18px;
+  background:#fbf8f0;
+}
+.crit-row{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  border-bottom:1px solid var(--line);
+}
+.crit-row:last-child{border-bottom:none}
+.crit-sev{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:20px 14px;
+  border-right:1px solid var(--line);
+  display:flex;
+  align-items:flex-start;
+}
+.sev-alta{color:var(--red)}
+.sev-media{color:var(--mustard)}
+.crit-body{padding:18px 24px 20px}
+.crit-body h4{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:6px}
+.crit-body p{font-size:15px;color:var(--ink-soft)}
+.evidence{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  line-height:1.8;
+  color:var(--ink-soft);
+  background:var(--paper-dark);
+  border-left:3px solid var(--red);
+  padding:10px 14px;
+}
+.evidence b{color:var(--red-dark);font-weight:600}
+
+/* ============ VERDICT ============ */
+.verdict{
+  margin:46px 0 10px;
+  border:3px double var(--red);
+  background:linear-gradient(rgba(194,50,15,.045),rgba(194,50,15,.045)),#fbf8f0;
+  padding:42px 46px;
+  position:relative;
+}
+.verdict .stamp-inline{
+  position:absolute;
+  top:-18px;
+  left:38px;
+  background:var(--red);
+  color:#fff;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:7px 16px;
+}
+.verdict h3{
+  font-family:var(--serif);
+  font-size:clamp(26px,3.4vw,36px);
+  font-weight:800;
+  line-height:1.15;
+  margin-bottom:16px;
+}
+.verdict h3 em{color:var(--red);font-style:italic}
+.verdict p{font-size:17px;max-width:820px}
+.verdict .so-what{
+  margin-top:18px;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--red-dark);
+  border-top:1px solid rgba(194,50,15,.3);
+  padding-top:14px;
+}
+
+/* ============ STRATEGY ============ */
+.phase{
+  display:grid;
+  grid-template-columns:88px 1fr 170px;
+  gap:0;
+  border:1px solid var(--ink);
+  border-bottom:none;
+  background:#fbf8f0;
+}
+.phase:last-of-type{border-bottom:1px solid var(--ink)}
+.phase .ph-letter{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:40px;
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-right:1px solid var(--line);
+  background:rgba(46,107,79,.05);
+}
+.phase .ph-body{padding:18px 24px}
+.phase .ph-body h4{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:5px}
+.phase .ph-body p{font-size:14.5px;color:var(--ink-soft)}
+.phase .ph-body .files{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--ink-faint);
+  margin-top:8px;
+  line-height:1.7;
+}
+.phase .ph-effort{
+  border-left:1px solid var(--line);
+  padding:18px 16px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--ink-soft);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  justify-content:center;
+}
+.phase .ph-effort b{color:var(--ink);font-size:13px}
+
+/* ============ CHECKLIST ============ */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.check-col{border:1px solid var(--line);background:#fbf8f0}
+.check-col header{border:none;padding:0}
+.check-col .col-head{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:12px 18px;
+  border-bottom:1px solid var(--line);
+}
+.check-col.yes .col-head{background:rgba(46,107,79,.09);color:var(--green)}
+.check-col.no .col-head{background:rgba(194,50,15,.08);color:var(--red)}
+.check-col ul{list-style:none;padding:14px 18px}
+.check-col li{
+  font-size:14.5px;
+  padding:7px 0 7px 26px;
+  position:relative;
+  border-bottom:1px dotted var(--line);
+  color:var(--ink-soft);
+}
+.check-col li:last-child{border-bottom:none}
+.check-col.yes li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
+.check-col.no li::before{content:"✕";position:absolute;left:2px;color:var(--red);font-weight:700}
+.check-col li code{font-size:.78em}
+
+/* ============ FOOTER ============ */
+footer{
+  margin-top:80px;
+  border-top:3px double var(--ink);
+  padding:26px 0 60px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--ink-faint);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+/* ============ ANIMS ============ */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+header .kicker,header h1,header .subtitle,header .meta-row,.stamp{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
+header h1{animation-delay:.08s}
+header .subtitle{animation-delay:.16s}
+header .meta-row{animation-delay:.24s}
+.stamp{animation-delay:.35s}
+
+@media (max-width:860px){
+  .pipeline{grid-template-columns:1fr}
+  .arrow{flex-direction:row;padding:10px 0}
+  .arrow .glyph{transform:rotate(90deg)}
+  .arrow .artifact{writing-mode:horizontal-tb}
+  .grid-2,.check-grid{grid-template-columns:1fr}
+  .phase{grid-template-columns:60px 1fr}
+  .phase .ph-effort{grid-column:1/-1;border-left:none;border-top:1px solid var(--line);flex-direction:row}
+  .crit-row{grid-template-columns:1fr}
+  .crit-sev{border-right:none;border-bottom:1px dotted var(--line);padding:12px 14px 8px}
+  .stamp{position:static;display:inline-block;margin-top:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span>Dossier interno · off-page team</span><span>papernest IT</span></div>
+  <h1>Handoff Audit<br><em>Report Pipeline</em></h1>
+  <p class="subtitle">Analisi pre-deploy dei tre componenti — report-consultant, report-writer, report-outreach — prima della consegna su GitHub al team off-page.</p>
+  <div class="stamp">Non pronto<br>per il clone</div>
+  <div class="meta-row">
+    <span>Data <b>2026-07-01</b></span>
+    <span>Scope <b>OFFPAGE-SKILLS/PR/</b></span>
+    <span>Autore uscente <b>Alessandro</b></span>
+    <span>Test deterministici <b>82 + 18 pass</b></span>
+  </div>
+</header>
+
+<nav>
+  <a href="#mappa"><span class="n">01</span>Mappa pipeline</a>
+  <a href="#forza"><span class="n">02</span>Cosa funziona</a>
+  <a href="#critiche"><span class="n">03</span>Criticità</a>
+  <a href="#verdetto"><span class="n">04</span>Verdetto</a>
+  <a href="#strategia"><span class="n">05</span>Strategia</a>
+  <a href="#checklist"><span class="n">06</span>Checklist deploy</a>
+</nav>
+
+<!-- ================= 01 MAPPA ================= -->
+<section id="mappa">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <h2>La pipeline in una pagina</h2>
+  </div>
+  <p class="lede">Tre motori in sequenza: il <b>consultant</b> decide cosa vale la pena calcolare, il <b>writer</b> lo trasforma in report con numeri solo da tool Python, l'<b>outreach</b> lo porta a ~25 giornalisti giusti. Il filo rosso: <b>mai un numero o un'email inventati da un LLM</b>.</p>
+
+  <div class="pipeline">
+    <div class="stage">
+      <span class="roman">I · CONSULTANT</span>
+      <h3>report-consultant</h3>
+      <span class="path">papers-references/ · Opus</span>
+      <p>Topic energia → harvest paper free-API (OpenAlex, S2) → <b>2 angoli distinti + 10 analisi feasible</b>, ogni analisi = feed open reale × metodo paper-grade.</p>
+      <ul>
+        <li>Input: <code>intent.md</code> (da grill-off)</li>
+        <li>7 QA gates, zero risultati asseriti</li>
+        <li>Harvest: stdlib puro, zero deps</li>
+      </ul>
+    </div>
+    <div class="arrow"><span class="glyph">→</span><span class="artifact">brief.md + pick</span></div>
+    <div class="stage">
+      <span class="roman">II · WRITER</span>
+      <h3>report-writer</h3>
+      <span class="path">report-writer/ · 5 skill attive + 3 gate umani</span>
+      <p>Brief → analyzer scan/deepen (xlsx parametrico + <code>numbers.json</code>) → brief con <code>{placeholder}</code> → writer ∥ grapher → compose → <b>report-final.docx</b>.</p>
+      <ul>
+        <li>Iron rule: numeri SOLO da tool Python</li>
+        <li><code>validate_briefs.py</code> + reconciliation gate</li>
+        <li>Loop guard: max 3 iterazioni fix</li>
+      </ul>
+    </div>
+    <div class="arrow"><span class="glyph">→</span><span class="artifact">report-final.docx</span></div>
+    <div class="stage">
+      <span class="roman">III · OUTREACH</span>
+      <h3>report-outreach</h3>
+      <span class="path">skills/report-outreach/ · Sonnet + 9 tool</span>
+      <p>Report + topic + angle + report_type → <b>CSV ~25 giornalisti</b>: ~50% DB dashboard + ~50% discovery, scoring 0-100 unificato, email Hunter.io a tier, DR gate TOP/MID.</p>
+      <ul>
+        <li>82 test deterministici, no rete</li>
+        <li>why_picked tracciabile per ogni riga</li>
+        <li>Loop chiuso: push DB + mark-sent</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gates-strip">
+    <span class="g">GATE 0</span> pick insight
+    <span class="g">GRILL-ME</span> focus ≥96%
+    <span class="g">GATE 1</span> giudice analisi
+    <span class="g">GATE 2</span> review draft
+    <span class="g">GATE PLAN</span> outreach
+    <span class="g">GATE CSV</span> pre-invio
+    <span style="margin-left:auto">6 punti di giudizio umano — oggi tutti calibrati su una persona sola.</span>
+  </div>
+</section>
+
+<!-- ================= 02 FORZA ================= -->
+<section id="forza">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <h2>Cosa funziona <span class="tag" style="background:rgba(46,107,79,.12);color:var(--green)">verificato su file</span></h2>
+  </div>
+  <p class="lede">La parte macchina è solida e <b>provata</b>. Questo non è un prototipo: è un sistema con contratti, test e almeno un run completo end-to-end.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Determinismo reale, non dichiarato</h4>
+      <p>Scoring, selezione, email, DR, CSV, QA: tutto Python puro. Stesso input → stesso CSV byte-identical (cache Hunter inclusa). L'LLM produce solo <code>plan</code> e <code>candidates.json</code>.</p>
+      <span class="proof">✓ 82 test report-outreach + 18 journalist-finder, tutti offline</span>
+    </div>
+    <div class="card">
+      <h4>Contratto numeri end-to-end</h4>
+      <p>Ogni numero nel report risale a <code>numbers.json[report_keys]</code>: i brief usano <code>{placeholder}</code>, <code>validate_briefs.py</code> blocca chiavi orfane, la riconciliazione in compose fa STOP esplicito.</p>
+      <span class="proof">✓ writer_log + grapher_log + reconciliation_log.json</span>
+    </div>
+    <div class="card">
+      <h4>End-to-end dimostrato</h4>
+      <p>La pipeline nuova ha chiuso il ciclo almeno una volta: <code>ventilatore-vs-ac/report-final.docx</code> (2026-06-09) con reconciliation log e zero placeholder irrisolti. Non è teoria.</p>
+      <span class="proof">✓ 9 topic dir con artefatti reali + eval outreach su 6 report × 2 scenari</span>
+    </div>
+    <div class="card">
+      <h4>Gotchas come memoria di guerra</h4>
+      <p>Le lezioni dei piloti (NUCLEARE, CONCERTI) sono codificate: 429 mai in cache, dedup nome+dominio, hint pattern &gt; Hunter, coarse tags nel topic_expansion. Il team eredita gli errori già pagati.</p>
+      <span class="proof">✓ 18 gotchas in report-outreach/SKILL.md, ognuna con data e pilota</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 CRITICHE ================= -->
+<section id="critiche">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <h2>Criticità <span class="tag" style="background:rgba(194,50,15,.1);color:var(--red)">in ordine di gravità</span></h2>
+  </div>
+  <p class="lede">Nessuna criticità è nel codice. Sono tutte nel <b>confine tra il sistema e chi lo usa</b> — esattamente il confine che l'handoff attraversa.</p>
+
+  <div class="crit">
+    <div class="crit-row">
+      <div class="crit-sev sev-alta">■ Bloccante</div>
+      <div class="crit-body">
+        <h4>Accoppiamento alla persona e alla macchina di Alessandro</h4>
+        <p>Il sistema è cucito su un operatore specifico: skill globali installate a mano fuori repo, secrets nella root del suo hub, identità personale hardcodata, servizi esterni intestati a lui. Un clone GitHub delle 3 cartelle <b>non parte</b>.</p>
+        <div class="evidence">
+          <b>~/.claude/skills/grill-me/</b> — step 3b obbligatorio, vive fuori repo, install manuale per laptop<br>
+          <b>hunter.env</b> — cercato nella root del repo hub (<code>_repo_root()/hunter.env</code>), nessun .env.example<br>
+          <b>ACCESS_TOKEN</b> — richiesto da 3 tool, provisioning mai documentato (chi lo genera? dove?)<br>
+          <b>notoalessandro01@gmail.com</b> — hardcodato in fetch_papers.py e apis.md (polite pool OpenAlex)<br>
+          <b>"Usare quando Alessandro scrive…"</b> — i trigger delle skill nominano lui, non un ruolo
+        </div>
+      </div>
+    </div>
+
+    <div class="crit-row">
+      <div class="crit-sev sev-alta">■ Bloccante</div>
+      <div class="crit-body">
+        <h4>Dipendenze fuori dal perimetro di deploy</h4>
+        <p>Le 3 cartelle citano continuamente file che vivono altrove nell'hub: se il deploy è "solo la pipeline", questi riferimenti diventano link morti e la pipeline perde pezzi funzionali (non solo doc).</p>
+        <div class="evidence">
+          <b>Funzionali:</b> <code>../../data/dr_lookup.json</code> (cache DR condivisa) · <code>work/arera/&lt;date&gt;/</code> + <code>work/costanti/</code> (snapshot dati) · <code>team-kit/italian-proofreader</code> (gate linguistico finale) · DB dashboard live su Fly.io<br>
+          <b>Documentali:</b> CONTEXT.md (glossario) · vault/decisions/ (4+ ADR con le decisioni D1-D12) · openspec/changes/
+        </div>
+      </div>
+    </div>
+
+    <div class="crit-row">
+      <div class="crit-sev sev-alta">■ Bloccante</div>
+      <div class="crit-body">
+        <h4>I 6 gate umani non hanno criteri scritti</h4>
+        <p>Ogni gate dice <em>chi</em> approva ("Alessandro picka", "Alessandro approva il plan") ma mai <em>cosa rende approvabile</em> l'artefatto. Il giudizio editoriale — la parte di maggior valore — se ne va con te. Il team erediterà i cancelli senza le chiavi.</p>
+        <div class="evidence">
+          Gate 0: quali dei 10 insight? · Gate plan outreach: cosa rende un hook valido? · Gate CSV: quando un why_picked è debole? — <b>zero checklist, zero esempi negativi</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="crit-row">
+      <div class="crit-sev sev-media">■ Alta</div>
+      <div class="crit-body">
+        <h4>Doc drift: le spec si contraddicono già</h4>
+        <p>Chi legge oggi non sa a quale versione credere. Per un team nuovo, doc contraddittorie sono peggio di doc assenti: seguiranno quella sbagliata con fiducia.</p>
+        <div class="evidence">
+          <b>papers-references/SKILL.md</b> dice ancora "stage-3 report writer (NON ancora built)" — è built dal 2026-06-05 e ha già prodotto report finali<br>
+          <b>Trigger stantio:</b> SKILL.md dice input = topic, CLAUDE.md dice input = intent.md (redesign 06-05)<br>
+          <b>00c_harvest.py</b> + deps crawl4ai/playwright esistono ma il Workflow in SKILL.md non li menziona<br>
+          <b>3 skill superseded</b> (report-deep/visual/final-draft) ancora nel tree accanto alle 5 attive
+        </div>
+      </div>
+    </div>
+
+    <div class="crit-row">
+      <div class="crit-sev sev-media">■ Alta</div>
+      <div class="crit-body">
+        <h4>Nessun entry point unico per la macro-pipeline</h4>
+        <p>Esistono 3 CLAUDE.md + 2 SKILL.md, ognuno autorevole sul suo pezzo. Ma il flusso completo consultant → writer → outreach — con chi produce cosa per chi — non è scritto da nessuna parte: vive nella tua testa. È il primo file che il team cercherà e non troverà.</p>
+      </div>
+    </div>
+
+    <div class="crit-row">
+      <div class="crit-sev sev-media">■ Media</div>
+      <div class="crit-body">
+        <h4>Igiene repo: run personali e path assoluti committati</h4>
+        <p>9 topic dir in report-writer e 9 run dir in outreach mischiano infrastruttura e output di lavoro. I run_log committati contengono path assoluti <code>/Users/alessandro.noto/…</code> e riferimenti a transcript della tua macchina. Rumore che il team scambierà per parti del sistema.</p>
+      </div>
+    </div>
+
+    <div class="crit-row">
+      <div class="crit-sev sev-media">■ Media</div>
+      <div class="crit-body">
+        <h4>Servizi esterni fragili e non intestati al team</h4>
+        <p>Hunter.io piano Free (50 search/mese) — account di chi? Dashboard Fly.io — chi paga e chi rigenera il token? Endpoint Ahrefs free — nessun fallback documentato. Il giorno che uno di questi muore, il team non sa da dove ripartire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 VERDETTO ================= -->
+<section id="verdetto">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <h2>La criticità più grande</h2>
+  </div>
+
+  <div class="verdict">
+    <span class="stamp-inline">Verdetto</span>
+    <h3>È un <em>sistema personale</em>, non ancora un prodotto da team.</h3>
+    <p>La pipeline funziona — lo dimostrano i test e il run end-to-end. Ma il suo <b>strato di orchestrazione e di giudizio vive fuori dal codice</b>: nelle skill globali della tua macchina, nei secrets della tua root, nei gate che portano il tuo nome, negli ADR del tuo hub, nel tuo gusto editoriale mai messo per iscritto. Il codice è consegnabile; il sistema no.</p>
+    <p class="so-what">Conseguenza pratica: pubblicata così su GitHub, la pipeline supera i 100 test e fallisce al primo run del team — su un file .env mancante, un trigger che nomina te, o un gate che nessuno sa come giudicare.</p>
+  </div>
+</section>
+
+<!-- ================= 05 STRATEGIA ================= -->
+<section id="strategia">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <h2>Strategia di consegna <span class="tag" style="background:rgba(46,107,79,.12);color:var(--green)">Extract &amp; Golden Run</span></h2>
+  </div>
+  <p class="lede">Non riscrivere nulla: il codice va bene. La strategia è <b>estrarre, de-personalizzare, e far girare la pipeline a un membro del team prima che tu esca</b>. Sei fasi, in quest'ordine.</p>
+
+  <div class="phase">
+    <div class="ph-letter">A</div>
+    <div class="ph-body">
+      <h4>Estrai il repo e vendorizza le dipendenze</h4>
+      <p>Nuovo repo <code>offpage-report-pipeline</code>: le 3 cartelle + una <code>shared/</code> con tutto ciò che oggi vive fuori perimetro. Copia dentro grill-me, dr_lookup.json, i riferimenti dell'italian-proofreader, e gli estratti rilevanti di CONTEXT.md e dei 4 ADR (le decisioni D1-D12 sono parte del sistema, non storia).</p>
+      <div class="files">shared/skills/grill-me/ · shared/data/dr_lookup.json · docs/DECISIONS.md (digest ADR) · docs/GLOSSARIO.md</div>
+    </div>
+    <div class="ph-effort"><b>~½ giorno</b><span>sblocca tutto il resto</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-letter">B</div>
+    <div class="ph-body">
+      <h4>De-personalizza: da "Alessandro" a "operator"</h4>
+      <p>Un <code>config.yaml</code> di repo per mailto, api_base, budget Hunter. Trigger e gate riscritti su ruolo, non su nome. È la fase con più valore: <b>scrivi i criteri dei 6 gate come checklist</b> — cosa rende un plan approvabile, un insight da scegliere, un why_picked debole — con 1 esempio positivo e 1 negativo presi dai run reali che hai già.</p>
+      <div class="files">docs/GATES.md (6 checklist) · config.yaml · s/Alessandro/operator/ in SKILL.md e CLAUDE.md</div>
+    </div>
+    <div class="ph-effort"><b>~2 giorni</b><span>il tuo giudizio, per iscritto</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-letter">C</div>
+    <div class="ph-body">
+      <h4>Secrets e provisioning</h4>
+      <p><code>.env.example</code> con HUNTER_API, ACCESS_TOKEN, MAILTO + un <code>PROVISIONING.md</code> che risponde alle domande che il team farà il giorno 1: chi possiede l'account Hunter (trasferirlo a email di team), come si rigenera il token dashboard, chi paga Fly.io, cosa fare se Ahrefs free sparisce.</p>
+      <div class="files">.env.example · docs/PROVISIONING.md · migrazione account Hunter → team</div>
+    </div>
+    <div class="ph-effort"><b>~½ giorno</b><span>+ passaggi account</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-letter">D</div>
+    <div class="ph-body">
+      <h4>Pota e allinea le spec</h4>
+      <p>Elimina le 3 skill superseded. Fix del drift: papers-references/SKILL.md aggiornato a input=intent.md e "stage-3 built", 00c_harvest nel Workflow. Sposta i run storici in <code>examples/</code> tenendone <b>uno solo completo come golden run</b> (ventilatore-vs-ac: da intent.md a report-final.docx a CSV outreach) — è la documentazione migliore che hai. Pulisci i run_log dai path assoluti.</p>
+      <div class="files">rm skills/report-{deep,visual,final}-draft · examples/golden-run/ · fix 2 SKILL.md</div>
+    </div>
+    <div class="ph-effort"><b>~½ giorno</b><span>meno rumore = meno errori</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-letter">E</div>
+    <div class="ph-body">
+      <h4>Preflight + CI</h4>
+      <p>Uno script <code>preflight.py</code> che verifica in 10 secondi: deps installate, .env presente, dashboard raggiungibile, grill-me installata. GitHub Action che gira i 100 test deterministici (già offline per design — costo zero). Il README root apre con il diagramma macro-pipeline: l'entry point unico che oggi manca.</p>
+      <div class="files">preflight.py · .github/workflows/tests.yml · README.md con mappa I→II→III</div>
+    </div>
+    <div class="ph-effort"><b>~½ giorno</b><span>i test esistono già</span></div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-letter">F</div>
+    <div class="ph-body">
+      <h4>Golden run supervisionato — il vero acceptance test</h4>
+      <p>Prima della tua uscita: <b>un membro del team esegue un report intero, tu guardi senza toccare la tastiera</b>. Ogni domanda che ti fa è un buco nella doc: la risposta va nel repo, non in chat. La consegna è finita quando il run passa senza che tu apra bocca.</p>
+      <div class="files">1 ciclo report reale · ogni domanda → patch a docs/</div>
+    </div>
+    <div class="ph-effort"><b>1 ciclo report</b><span>criterio di uscita</span></div>
+  </div>
+</section>
+
+<!-- ================= 06 CHECKLIST ================= -->
+<section id="checklist">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <h2>Checklist deploy GitHub</h2>
+  </div>
+
+  <div class="check-grid">
+    <div class="check-col yes">
+      <div class="col-head">Entra nel repo</div>
+      <ul>
+        <li>Le 3 cartelle: papers-references, report-writer, report-outreach</li>
+        <li>journalist-finder (dipendenza discovery di outreach)</li>
+        <li><code>shared/</code>: grill-me vendorizzata, dr_lookup.json, digest ADR + glossario</li>
+        <li>1 golden run completo in <code>examples/</code></li>
+        <li>README con mappa macro-pipeline + docs/GATES.md + PROVISIONING.md</li>
+        <li><code>.env.example</code>, config.yaml, preflight.py, CI workflow</li>
+        <li>Tutti i test (100, offline) + eval golden</li>
+      </ul>
+    </div>
+    <div class="check-col no">
+      <div class="col-head">Resta fuori</div>
+      <ul>
+        <li><code>hunter.env</code> e qualsiasi chiave reale (gitignore + scan pre-push)</li>
+        <li>Le 3 skill superseded di report-writer</li>
+        <li>8 topic dir storiche e run eval A/C/D/H/S (o epurate in examples/)</li>
+        <li>run_log con path assoluti <code>/Users/alessandro.noto/…</code></li>
+        <li>Riferimenti a CONTEXT.md, vault/, openspec/ dell'hub (sostituiti dai digest)</li>
+        <li>Trigger nominali ("quando Alessandro scrive…")</li>
+        <li><code>.crawl_cache/</code>, <code>__pycache__/</code>, <code>.tmp/</code>, <code>.DS_Store</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>HANDOFF-AUDIT.html · generato 2026-07-01 · analisi statica, nessuna pipeline eseguita</span>
+  <span>fonti: CLAUDE.md ×3 · SKILL.md ×2 · 12 tool Python · run log committati</span>
+</footer>
+
+</div>
+</body>
+</html>
