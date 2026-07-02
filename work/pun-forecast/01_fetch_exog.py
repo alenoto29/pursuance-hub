@@ -17,7 +17,7 @@ from pathlib import Path
 from lib.gme_fetch import fetch_history
 from lib.fetch_gas import gas_daily_from_zips
 from lib.fetch_meteo import CITIES, fetch_previous_runs_year, fetch_production_forecast
-from lib.fetch_entsoe import KINDS as ENTSOE_KINDS, fetch_year_cached, load_token
+from lib.fetch_entsoe import KINDS as ENTSOE_KINDS, fetch_year_cached, load_token, scrub_token
 
 HERE = Path(__file__).parent
 
@@ -76,8 +76,8 @@ def main():
                 try:
                     fetch_year_cached(kind, year, entsoe_dir, token)
                 except Exception as e:
-                    failures.append(f"entsoe {kind} {year}: {e}")
-                    print(f"WARN: ENTSO-E fetch failed for {kind} {year} ({e}) — NaN downstream")
+                    failures.append(f"entsoe {kind} {year}: {scrub_token(e)}")
+                    print(f"WARN: ENTSO-E fetch failed for {kind} {year} ({scrub_token(e)}) — NaN downstream")
         print(f"OK: ENTSO-E cache in {entsoe_dir}")
         from lib.fetch_entsoe import PRICE_ZONES, fetch_price_year_cached
         for zone in PRICE_ZONES:
@@ -85,8 +85,8 @@ def main():
                 try:
                     fetch_price_year_cached(zone, year, entsoe_dir, token)
                 except Exception as e:
-                    failures.append(f"entsoe price_{zone} {year}: {e}")
-                    print(f"WARN: ENTSO-E price fetch failed for {zone} {year} ({e}) — NaN downstream")
+                    failures.append(f"entsoe price_{zone} {year}: {scrub_token(e)}")
+                    print(f"WARN: ENTSO-E price fetch failed for {zone} {year} ({scrub_token(e)}) — NaN downstream")
         print(f"OK: neighbor price cache in {entsoe_dir}")
 
     if failures:

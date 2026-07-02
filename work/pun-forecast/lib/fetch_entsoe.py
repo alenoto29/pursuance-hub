@@ -21,6 +21,7 @@ All ENTSO-E API code lives here. Token from docs/superpowers/entsoe.env
 """
 import datetime as dt
 import json
+import re
 import time
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -72,6 +73,12 @@ def load_token(env_path):
             value = line.split("=", 1)[1].strip().strip('"').strip("'")
             return value or None
     return None
+
+
+def scrub_token(e):
+    """Exception text safe for logs: ENTSO-E HTTPError messages embed the
+    request URL, which carries securityToken=<secret>."""
+    return re.sub(r"securityToken=[^&\s]+", "securityToken=***", str(e))
 
 
 def _localname(tag):
