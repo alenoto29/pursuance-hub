@@ -24,6 +24,19 @@ Leggere in ordine:
 3. `schemas/bill_input.schema.json`
 4. `schemas/recommendation_output.schema.json`
 
+## Landing (landing/)
+
+Deliverable frontend: `landing/switch-funnel.html` = HTML unico da incollare in blocco Gutenberg su papernest.it. Entry point: `landing/README.md` (build, deploy, vincoli completi). Change OpenSpec: `openspec/changes/add-switch-funnel-landing/`.
+
+Vincolo critico: **MAI il carattere `$` in `switch-funnel.html`** (né JS, né CSS, né commenti) — il sistema costanti WP interpreta `$...$` come placeholder e corrompe il JS in produzione. Check: `grep -c '\$' landing/switch-funnel.html` deve dare 0.
+
+Refresh catalogo offerte:
+
+```bash
+python3 scripts/normalize_ops_offers.py   # CSV Ops → fixtures/offer_catalog.from_ops.csv
+python3 landing/build_catalog.py          # inietta catalogo tra marker SWF_CATALOG_* (idempotente)
+```
+
 ## Comandi
 
 ```bash

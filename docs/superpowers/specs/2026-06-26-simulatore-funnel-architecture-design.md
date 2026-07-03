@@ -1,9 +1,9 @@
-# Simulatore Funnel — Architecture Design (DRAFT)
+# Simulatore Funnel — Architecture Design (LOCKED)
 
-- **Date:** 2026-06-26
-- **Status:** 🟡 DRAFT — awaiting 2 decisions from Alessandro (see § Open Decisions). Do NOT implement.
+- **Date:** 2026-06-26 · locked 2026-07-02
+- **Status:** 🟢 LOCKED — open decisions resolved via grill-me 2026-07-02 (see § Decision log 2026-07-02). Implementation via OpenSpec change `add-switch-funnel-landing`.
 - **Method:** superpowers:brainstorming + opsx:explore + grill-me
-- **Related:** `work/war-room-action-plan-analysis.html` (Thread 🅰), memory `acquisition-brainstorm-202606`, `work/landing-risparmio/`, `work/high-energy-funnel/`, `work/compara_podi/`, `work/costanti/`
+- **Related:** `work/war-room-action-plan-analysis.html` (Thread 🅰), memory `acquisition-brainstorm-202606`, `work/conversion-harness/` (home implementazione), `work/landing-risparmio/`, `work/high-energy-funnel/`, `work/compara_podi/`, `work/costanti/`
 
 ## Problem
 
@@ -65,12 +65,31 @@ The minimal v1 = reuse the `cta-simulatore` front-end and **replace its `tel:` C
 - **Blind spot (war-room §4):** the leak is the funnel *bottom* (conversion), not the top. Building intake/OCR/dashboard polishes the top while the number-mover (contract close) waits — priority inversion. Same trap flagged in the Bill Intelligence grill (R7).
 - **No baseline metric** in the plan: no starting conversion rate / CAC / cost-per-contract. Without it, success is unprovable in September.
 
-## Open Decisions (block locking this design)
+## Open Decisions — RESOLVED 2026-07-02
 
-1. **⛔ Scope — A or B?** A = simulatore (ship next week, reuse 80%, new work = contract-close). B = unified "carica bolletta" infra (elegant, misses deadline, front-loads existing/deferred parts). **Recommendation: A.**
-2. **⛔ `/admin` dependency — known or unknown?** Is lead creation a webhook (≈1wk) or a proprietary CRM black box (≈2mo)? Resolve via Chrome DevTools → Network on `compara-energia.it/it/cambio` final step, or by asking product directly. This single fact sizes the project.
+1. **Scope → A (simulatore).** Confermato da Alessandro via grill-me: v1 = landing funnel end-to-end su Gutenberg, struttura UI completa.
+2. **`/admin` dependency → deferred con stub.** V1 non invia dati (submit stub). Lo spike `/it/cambio` (Network tab sulla landing paid — chiede gli stessi campi step 1-3) resta il primo task di fase 2 e dimensiona l'endpoint lead.
 
-## Next step after decisions
+## Decision log 2026-07-02 (grill-me)
 
-- If A + spike approved → run the `/it/cambio` network spike, then lock design + open OpenSpec proposal.
-- If B → re-scope; justify missing the next-week deadline before proceeding.
+| # | Decisione | Lock |
+|---|---|---|
+| 1 | V1 = struttura UI completa, **submit stub**. Endpoint reale = fase 2 (spike `/it/cambio`) | ✅ |
+| 2 | Bivio OCR/manuale presente nella UI; path OCR = dropzone **stub** che degrada al manuale. Zero engine v1 | ✅ |
+| 3 | Offerte = catalogo harness **baked-in**: `normalize_ops_offers.py` → `offer_catalog.from_ops.csv` (B2C) → bundle JS inline. Ranking client-side deterministico sui consumi reali | ✅ |
+| 4 | Home = **`work/conversion-harness/landing/`**. Output = HTML unico per blocco Gutenberg (pattern `codice_testo.html`), prefisso classi nuovo (no collisioni `.ckq-`) | ✅ |
+| 5 | UX = **ibrido tap+form**: scelte one-tap auto-advance, campi digitati raggruppati (consumi 1 schermata; dati sensibili nei 3 step numerati intestatario → IBAN → documenti), progress bar persistente | ✅ |
+| 6 | Codice fiscale: v1 = **validazione checksum** client-side (~30 righe JS); calcolatore completo (tabella ~8k comuni catastali) = fase 2 | ✅ |
+| 7 | CTA sticky sempre visibile: **tel: reale + callback stub** (mini-form nome+telefono, stesso stub lead) | ✅ |
+
+**Funnel v1:** hero+bivio → consumi (tap: tipo/casa/persone/uso; form: spesa+regione+fornitore) → offerte (ranking client-side) → step 1 intestatario → step 2 IBAN → step 3 documenti+CF → submit stub. Sticky call/callback su tutto.
+
+**Vincoli hard:** gate ppn-design-system obbligatorio; vincoli WP landing-risparmio (JS `setTimeout`+try/catch, no handler inline, zero plugin, prefissi classi, radio gate in wrapper); `ui-ux-pro-max` + `work/ux-guidelines/ux-principles.json` come reference UX senza sovrascrivere token papernest.
+
+**GDPR flag (fase 2):** IBAN + documenti MAI verso Google Apps Script / Sheet. Endpoint lead serio con basi legali, o niente submit.
+
+**Assunzione residua:** step 1 include anche nome/cognome intestatario + indirizzo fornitura (i due toggle da soli non identificano). Da confermare sui campi esatti della landing paid.
+
+## Next step
+
+OpenSpec change `add-switch-funnel-landing` in `work/conversion-harness/` → implementazione v1. Fase 2 apre con lo spike `/it/cambio`.

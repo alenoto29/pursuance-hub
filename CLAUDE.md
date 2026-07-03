@@ -92,6 +92,7 @@ vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ =
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
 pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
+find-job/       → job-hunt personale (LinkedIn positioning + draft). Entry point `positioning-lock.md` (locked via grill-me 2026-07-01): i draft DEVONO rispettarlo — no metriche inventate, no numeri papernest specifici
 ```
 
 Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = audit tool pagine papernest.it (readability + heading + internal-link), autocontenuto dal 2026-06: script in `page-checker/Script pyton/` (`compute_gulpease.py` indice Gulpease target 55-70, `preprocess_link_pool.py` genera `references/link_pool.json` da CSV — eseguire prima di audit link, `score_headings.py`), regole audit in `page-checker/references/` (internal-linking, spam-detection, pattern italiani), output audit in `page-checker/scratch/` (HTML/MD/JSON throwaway, non committare; qui vive `extract_article_audit.py`). Subdir: `split-audit/` = audit a 2 stadi (pillar text-only su Ollama → `claims.json` → fact-check Opus/Sonnet, vedi README locale); `benchmark/` = prompt set benchmark open model (Kimi/GLM/MiniMax, README + REPORT_CONTRACT.md); `input/`, `URL-da-check/`, `Altro/` = input/draft. Copia portabile in `work/team-kit/page-checker/`. Root `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` + `hunter.env` (root) = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
@@ -164,6 +165,7 @@ Solo i progetti ad alto traffico / gate-critical sono inline qui (path frequenti
 | serp-ranking | `work/serp-ranking/` | CLAUDE.md — rank tracker google.it settimanale, `/ranking-report`. `run.py` + Serper.dev |
 | fix-revamp-acq | `work/fix-revamp-acq/` | CLAUDE.md + skill obbligatoria `skills/fix-revamp-page-updater/SKILL.md` |
 | fornitori-vert | `work/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` |
+| conversion-harness | `work/conversion-harness/` | CLAUDE.md — harness funnel bolletta → offerta consigliata → lead Ops, motore deterministico su JSON/CSV normalizzati ("i numeri non li decide un LLM"); test `python3 tests/test_harness.py`. Subdir `landing/` = bundle Gutenberg `switch-funnel.html` (vincolo: zero `$` nel file — vedi `landing/README.md`) |
 
 Nota husk demoliti 2026-06-09: top-level `work/outreach-publishers/` e `work/outreach-engine/` rimossi (scrape ora in `work/new-off-page/outreach-publishers/.tmp/dse/`). Path vecchi sopravvivono solo in ADR storici + `skills-overview.html`. Grafo graphify canonical (backbone) in `graphify-out/` root; NB: `work/graphify-out/` esiste ancora ma è solo cache/artefatti derivati (`cache/` + `converted/`, rigenerabili) — non il grafo canonical, non committare come fonte.
 
@@ -171,7 +173,7 @@ Nota husk demoliti 2026-06-09: top-level `work/outreach-publishers/` e `work/out
 
 ## Setup
 
-Python 3.9+ (macchina corrente 3.14.3, Flask/scraping compatibili). macOS richiede `--break-system-packages` per `pip install` globale (PEP 668) — preferire venv.
+Python 3.9+ (macchine correnti 3.14.x, Flask/scraping compatibili). macOS richiede `--break-system-packages` per `pip install` globale (PEP 668) — preferire venv.
 
 ```bash
 python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"   # solo se script li usa
@@ -223,7 +225,7 @@ python3 work/skills/contract-checks/check_page_registry.py  # page_registry.md
 python3 work/skills/contract-checks/check_routing.py        # ROUTING.md
 ```
 
-**Gate pre-commit (portante)**: `run_all.py` esce `1` su FAIL (commit bloccato) / `0` su WARN (passa con avviso). Enforcement via hook versionato `.githooks/pre-commit` — attivare 1 volta per laptop: `git config core.hooksPath .githooks`. Bypass d'emergenza: `git commit --no-verify`. Semantica FAIL/WARN → `CONTEXT.md` § "Contract check". Vedi `.githooks/README.md`.
+**Gate pre-commit (portante)**: `run_all.py` esce `1` su FAIL (commit bloccato) / `0` su WARN (passa con avviso). Enforcement via hook versionato `.githooks/pre-commit` — attivare 1 volta per laptop: `git config core.hooksPath .githooks` (verifica: `git config core.hooksPath` deve stampare `.githooks`; se punta a `.git/hooks` il gate è disattivo). Bypass d'emergenza: `git commit --no-verify`. Semantica FAIL/WARN → `CONTEXT.md` § "Contract check". Vedi `.githooks/README.md`.
 
 **Regression test** dopo modifiche al codice relativo:
 
