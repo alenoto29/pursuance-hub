@@ -24,6 +24,23 @@ Before implementing:
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
 
+**Task triage (reflex, non un tool da invocare).** Inizio di ogni task non banale: scorri gli assi, dichiara ad Alessandro quali scattano + quali stage farai, lui pone veto. Task piccolo = nessun asse scatta = procedi diretto (niente cerimonia). Serve a non perdere pezzi da idea → merge senza appesantire i task piccoli.
+
+| Asse | Scatta se | Stage che richiede |
+|---|---|---|
+| Unfamiliarità | area codebase / dominio nuovo | blindspot pass, `graphify query`, reference-by-source |
+| Ambiguità | "lo riconosco quando lo vedo" | prototipo varianti, `/opsx:explore`, interview 1-Q/volta |
+| Reversibilità | difficile da annullare | ADR (`vault/decisions/`), grill-with-docs, plan |
+| Orizzonte | > 5 step / lungo | openspec, subagent freschi, `.tmp/` |
+| Blast radius | tocca off-page/spec/ROUTING | contract-checks `run_all.py` |
+| Comprensione | "tra 3 settimane non ricordo perché" | **quiz** ↓ |
+| Deviazione | pivot mid-task probabile | **impl-notes** ↓ |
+
+Tre stage nuovi (gli altri esistono già altrove nel repo):
+- **blindspot pass**: prima di operare in area/dominio nuovo, Claude mappa gli unknown unknowns rilevanti (storia, pattern esistenti, potholes, cosa Alessandro non sa di non sapere) e li spiega — serve a promptare meglio, non a produrre output.
+- **impl-notes**: su task lungo, tieni `implementation-notes.md` throwaway; ogni deviazione dal piano → logga sotto "Deviations" (motivo + opzione conservativa scelta), prosegui. ≠ Gotcha (quello è post-hoc su fallimento *ricorrente*; questo è il log della sessione corrente).
+- **quiz**: fine change non banale, pre-commit → report breve (HTML/MD throwaway, non committare) di cosa/perché è cambiato + quiz per Alessandro. Scopo = trasferire a lui la comprensione del diff (è SEO, non senior eng; 2 laptop + gap settimane = codice "suo" che non sa spiegare). Non è un gate automatico — è per lui.
+
 ## 2. Simplicity First
 
 **Minimum code that solves the problem. Nothing speculative.**
