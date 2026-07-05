@@ -17,13 +17,12 @@
   --swf-error:#ff2056;--swf-error-50:#fff1f2;
   --swf-teal:#02c5ae;--swf-teal-50:#f2fcfb;
   --swf-shadow-card:0 2px 12px 1px rgba(127,131,152,.20);
-  --swf-shadow-md:0 4px 6px rgba(0,0,0,.10),0 2px 4px rgba(0,0,0,.06);
   --swf-ring-focus:0 0 0 2px rgba(90,82,255,.25);
   --swf-ring-error:0 0 0 2px rgba(220,38,38,.25);
   font-family:'Avenir','Avenir Next',Inter,system-ui,-apple-system,sans-serif;
   color:var(--swf-navy);
   max-width:640px;margin:0 auto;
-  padding:0 16px 120px; /* spazio per la barra sticky: mai sopra i controlli */
+  padding:0 16px 40px;
   box-sizing:border-box;
 }
 .swf-root *,.swf-root *:before,.swf-root *:after{box-sizing:border-box}
@@ -123,7 +122,11 @@
 .swf-profile-chip .swf-pc-lab{font-size:12px;color:var(--swf-muted)}
 .swf-offers{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .swf-offer{background:#fff;border:2px solid var(--swf-stone-200);border-radius:8px;box-shadow:var(--swf-shadow-card);padding:16px}
-.swf-offer-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.swf-offer-top{display:flex;align-items:center;gap:12px}
+.swf-offer-logo{width:40px;height:40px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+img.swf-offer-logo{object-fit:contain;background:#fff;border:1px solid var(--swf-stone-200);padding:4px}
+.swf-offer-head{display:flex;flex-direction:column;gap:2px}
 .swf-offer-supplier{font-size:16px;font-weight:800}
 .swf-offer-name{font-size:14px;color:var(--swf-muted)}
 .swf-tag{display:inline-block;font-size:12px;font-weight:500;border-radius:6px;padding:4px 8px}
@@ -137,6 +140,18 @@
 .swf-saving{display:inline-block;margin:8px 0;padding:4px 12px;border-radius:6px;background:var(--swf-success-50);
   color:var(--swf-success-700);font-size:14px;font-weight:800}
 .swf-saving-neutral{background:var(--swf-stone-100);color:var(--swf-muted);font-weight:500}
+.swf-offer-comp{font-size:12px;line-height:16.4px;color:var(--swf-muted);margin:4px 0 8px}
+.swf-more{margin:4px 0 0}
+.swf-more summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;
+  font-size:14px;font-weight:500;color:var(--swf-primary)}
+.swf-more summary::-webkit-details-marker{display:none}
+.swf-more summary::after{content:'▾';font-size:12px;transition:transform .15s}
+.swf-more[open] summary::after{transform:rotate(180deg)}
+.swf-more-body{margin-top:8px;padding:12px;background:var(--swf-stone-50);border-radius:8px;font-size:14px;line-height:19.1px}
+.swf-more-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.swf-more-row span:first-child{color:var(--swf-muted);flex-shrink:0}
+.swf-more-row span:last-child{font-weight:500;text-align:right}
+.swf-more-link{display:inline-block;margin-top:8px;color:var(--swf-primary);font-weight:500}
 .swf-offer .swf-btn{margin-top:8px}
 .swf-disclaimer{margin-top:16px;padding:12px 16px;background:var(--swf-stone-50);border-radius:8px;
   font-size:12px;line-height:16.4px;color:var(--swf-subtle)}
@@ -152,37 +167,11 @@
 .swf-done-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;
   border-radius:9999px;background:var(--swf-success-50);color:var(--swf-success);margin-bottom:16px}
 
-/* ---------- CTA sticky ---------- */
-.swf-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;
-  border-top:1px solid var(--swf-stone-200);box-shadow:0 -2px 12px 1px rgba(127,131,152,.20);padding:8px 16px}
-.swf-sticky-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.swf-sticky-txt{font-size:12px;line-height:16.4px;color:var(--swf-muted);flex:1;min-width:0}
-.swf-sticky-txt strong{display:block;font-size:14px;color:var(--swf-navy)}
-.swf-sticky-call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:9999px;
-  background:var(--swf-primary);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
-.swf-sticky-call:hover{background:var(--swf-primary-700);color:#fff}
-.swf-sticky-cb{min-height:44px;padding:8px 12px;border-radius:9999px;border:2px solid var(--swf-primary);
-  background:#fff;color:var(--swf-primary);font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
-.swf-sticky-cb:hover{background:var(--swf-primary-50)}
-.swf-cb-panel{display:none;position:fixed;right:16px;bottom:76px;z-index:9991;width:calc(100% - 32px);max-width:360px;
-  background:#fff;border:1px solid var(--swf-stone-200);border-radius:8px;box-shadow:var(--swf-shadow-md);padding:16px}
-.swf-cb-panel.swf-on{display:block}
-.swf-cb-panel .swf-h2{font-size:16px}
-.swf-cb-ok{display:none;padding:12px;border-left:4px solid var(--swf-success);background:var(--swf-success-50);
-  border-radius:6px;font-size:14px;color:var(--swf-success-700)}
-.swf-cb-ok.swf-on{display:block}
-
 /* ---------- responsive ---------- */
-@media (min-width:768px){
-  .swf-sticky{left:auto;right:24px;bottom:24px;border:1px solid var(--swf-stone-200);border-radius:8px;max-width:420px}
-  .swf-cb-panel{right:24px;bottom:110px}
-  .swf-root{padding-bottom:40px}
-}
 @media (max-width:420px){
   .swf-h1{font-size:28px;line-height:32px}
   .swf-paths{flex-direction:column}
   .swf-row2{flex-direction:column;gap:0}
-  .swf-sticky-txt{display:none}
 }
 </style>
 
@@ -194,7 +183,7 @@
 
 <!-- ============ HERO + bivio ============ -->
 <div class="swf-screen swf-on" id="swf-s-hero">
-  <h1 class="swf-h1">Paghi troppo per luce e gas? Scoprilo e cambia in 5 minuti</h1>
+  <div class="swf-h1" role="heading" aria-level="2">Paghi troppo per luce e gas? Scoprilo e cambia in 5 minuti</div>
   <p class="swf-sub">Analizziamo i tuoi consumi, ti proponiamo un'offerta adattata al tuo profilo e prepariamo il cambio con te. Gratis e senza interruzioni di fornitura.</p>
   <div class="swf-paths">
     <button type="button" class="swf-path" id="swf-path-ocr">
@@ -213,7 +202,7 @@
 
 <!-- ============ OCR stub ============ -->
 <div class="swf-screen" id="swf-s-ocr">
-  <h2 class="swf-h2">Carica la tua bolletta</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Carica la tua bolletta</div>
   <p class="swf-sub">PDF o foto di una bolletta recente (luce o gas).</p>
   <label class="swf-drop" id="swf-drop">
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
@@ -235,7 +224,7 @@
 
 <!-- ============ consumi: tipo ============ -->
 <div class="swf-screen" id="swf-s-tipo">
-  <h2 class="swf-h2">Cosa vuoi confrontare?</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Cosa vuoi confrontare?</div>
   <p class="swf-sub">Tocca un'opzione per continuare.</p>
   <div class="swf-choices">
     <div class="swf-choice"><input type="radio" name="swf-tipo" id="swf-tipo-luce" value="luce"><label for="swf-tipo-luce"><svg class="swf-ci" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Solo luce</label></div>
@@ -250,7 +239,7 @@
 
 <!-- ============ consumi: casa ============ -->
 <div class="swf-screen" id="swf-s-casa">
-  <h2 class="swf-h2">Dove vivi?</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Dove vivi?</div>
   <p class="swf-sub">Ci serve per stimare i consumi tipici.</p>
   <div class="swf-choices">
     <div class="swf-choice"><input type="radio" name="swf-casa" id="swf-casa-app" value="app"><label for="swf-casa-app"><svg class="swf-ci" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Appartamento</label></div>
@@ -264,7 +253,7 @@
 
 <!-- ============ consumi: persone ============ -->
 <div class="swf-screen" id="swf-s-persone">
-  <h2 class="swf-h2">Quante persone vivono in casa?</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Quante persone vivono in casa?</div>
   <p class="swf-sub">Più persone, più consumi: la stima si adatta.</p>
   <div class="swf-choices">
     <div class="swf-choice"><input type="radio" name="swf-persone" id="swf-pers-1" value="1"><label for="swf-pers-1">1 persona</label></div>
@@ -280,7 +269,7 @@
 
 <!-- ============ consumi: uso ============ -->
 <div class="swf-screen" id="swf-s-uso">
-  <h2 class="swf-h2">Come usate l'energia in casa?</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Come usate l'energia in casa?</div>
   <p class="swf-sub">Scegli la descrizione più vicina alle vostre abitudini.</p>
   <div class="swf-choices">
     <div class="swf-choice"><input type="radio" name="swf-uso" id="swf-uso-base" value="base"><label for="swf-uso-base">Uso essenziale<span class="swf-choice-hint">luci, frigo, lavatrice</span></label></div>
@@ -295,7 +284,7 @@
 
 <!-- ============ consumi: spesa/regione/fornitore ============ -->
 <div class="swf-screen" id="swf-s-spesa">
-  <h2 class="swf-h2">Ultima domanda sui consumi</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Ultima domanda sui consumi</div>
   <p class="swf-sub">Così confrontiamo le offerte con quello che spendi oggi.</p>
   <div class="swf-field" id="swf-f-spesa">
     <label class="swf-label" for="swf-spesa">Quanto spendi in media al mese? (€)</label>
@@ -336,7 +325,7 @@
 <div class="swf-screen" id="swf-s-calc">
   <div class="swf-calc">
     <div class="swf-spinner" aria-hidden="true"></div>
-    <h2 class="swf-h2">Stiamo preparando il tuo confronto</h2>
+    <div class="swf-h2" role="heading" aria-level="3">Stiamo preparando il tuo confronto</div>
     <div class="swf-calc-steps">
       <div class="swf-calc-step" id="swf-calc-1">Analisi del tuo profilo di consumo</div>
       <div class="swf-calc-step" id="swf-calc-2">Confronto con le offerte dei partner</div>
@@ -347,7 +336,7 @@
 
 <!-- ============ offerte ============ -->
 <div class="swf-screen" id="swf-s-offerte">
-  <h2 class="swf-h2">Il tuo profilo e le offerte adattate</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Il tuo profilo e le offerte adattate</div>
   <div class="swf-profile" id="swf-profile"></div>
   <p class="swf-note" id="swf-compliance"></p>
   <div class="swf-offers" id="swf-offers"></div>
@@ -360,7 +349,7 @@
 
 <!-- ============ dati 1: intestatario ============ -->
 <div class="swf-screen" id="swf-s-d1">
-  <h2 class="swf-h2">1 di 3 — L'intestatario del contratto</h2>
+  <div class="swf-h2" role="heading" aria-level="3">1 di 3 — L'intestatario del contratto</div>
   <p class="swf-sub">I dati di chi firmerà il nuovo contratto.</p>
   <div class="swf-row2">
     <div class="swf-field" id="swf-f-nome">
@@ -405,7 +394,7 @@
 
 <!-- ============ dati 2: conto corrente ============ -->
 <div class="swf-screen" id="swf-s-d2">
-  <h2 class="swf-h2">2 di 3 — Addebito diretto sul conto</h2>
+  <div class="swf-h2" role="heading" aria-level="3">2 di 3 — Addebito diretto sul conto</div>
   <p class="swf-sub">L'addebito diretto (SDD) evita dimenticanze: nessun costo extra.</p>
   <div class="swf-field" id="swf-f-stesso">
     <span class="swf-label">Il conto corrente è intestato all'intestatario della bolletta?</span>
@@ -434,7 +423,7 @@
 
 <!-- ============ dati 3: documenti ============ -->
 <div class="swf-screen" id="swf-s-d3">
-  <h2 class="swf-h2">3 di 3 — Documento e codice fiscale</h2>
+  <div class="swf-h2" role="heading" aria-level="3">3 di 3 — Documento e codice fiscale</div>
   <p class="swf-sub">Servono per intestare correttamente il contratto.</p>
   <div class="swf-field" id="swf-f-doctipo">
     <span class="swf-label">Documento dell'intestatario</span>
@@ -479,7 +468,7 @@
 
 <!-- ============ riepilogo ============ -->
 <div class="swf-screen" id="swf-s-rec">
-  <h2 class="swf-h2">Controlla e conferma</h2>
+  <div class="swf-h2" role="heading" aria-level="3">Controlla e conferma</div>
   <p class="swf-sub">Un ultimo sguardo prima di inviare la richiesta.</p>
   <div class="swf-recap"><dl id="swf-recap-list"></dl></div>
   <p class="swf-note" style="margin-bottom:16px">Inviando la richiesta non attivi ancora nulla: un esperto papernest la verifica con te prima di qualsiasi cambio. Gratis e senza impegno.</p>
@@ -496,39 +485,10 @@
     <span class="swf-done-icon">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
     </span>
-    <h2 class="swf-h2">Richiesta pronta!</h2>
+    <div class="swf-h2" role="heading" aria-level="3">Richiesta pronta!</div>
     <p class="swf-sub">Un esperto papernest prenderà in carico la tua richiesta e ti contatterà per confermare ogni dettaglio prima dell'attivazione. Nessun costo, nessuna interruzione di fornitura.</p>
     <p class="swf-note">Vuoi accelerare? Chiamaci subito: <a href="tel:0294756803">02 9475 6803</a></p>
   </div>
-</div>
-
-<!-- ============ CTA sticky ============ -->
-<div class="swf-sticky" id="swf-sticky">
-  <div class="swf-sticky-inner">
-    <div class="swf-sticky-txt"><strong>Preferisci farlo al telefono?</strong>Gratis, in 5 minuti ti seguiamo noi.</div>
-    <a class="swf-sticky-call" href="tel:0294756803">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      02 9475 6803
-    </a>
-    <button type="button" class="swf-sticky-cb" id="swf-cb-open">Ti richiamiamo</button>
-  </div>
-</div>
-<div class="swf-cb-panel" id="swf-cb-panel">
-  <h3 class="swf-h2">Ti richiamiamo noi</h3>
-  <div id="swf-cb-form">
-    <div class="swf-field" id="swf-f-cbnome">
-      <label class="swf-label" for="swf-cbnome">Nome</label>
-      <input class="swf-input" type="text" id="swf-cbnome" autocomplete="name">
-      <div class="swf-msg">Inserisci il tuo nome</div>
-    </div>
-    <div class="swf-field" id="swf-f-cbtel">
-      <label class="swf-label" for="swf-cbtel">Numero di telefono</label>
-      <input class="swf-input" type="tel" id="swf-cbtel" inputmode="tel" autocomplete="tel" placeholder="Es. 333 1234567">
-      <div class="swf-msg">Inserisci un numero di telefono valido</div>
-    </div>
-    <button type="button" class="swf-btn" id="swf-cb-send">Richiamatemi gratis</button>
-  </div>
-  <div class="swf-cb-ok" id="swf-cb-ok">Perfetto! Ti richiameremo al più presto al numero indicato.</div>
 </div>
 
 <script>
@@ -582,7 +542,8 @@ setTimeout(function () {
       } else {
         prog.classList.remove('swf-on');
       }
-      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      /* scroll solo verso l'alto (inizio funnel sopra la viewport): mai spingere la pagina in giù */
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     qsa('[data-swf-back]').forEach(function (btn) {
@@ -656,14 +617,14 @@ setTimeout(function () {
     function runCalcTransition() {
       ['swf-calc-1', 'swf-calc-2', 'swf-calc-3'].forEach(function (id) { byId(id).classList.remove('swf-done'); });
       show('calc');
-      setTimeout(function () { byId('swf-calc-1').classList.add('swf-done'); }, 500);
-      setTimeout(function () { byId('swf-calc-2').classList.add('swf-done'); }, 1100);
-      setTimeout(function () { byId('swf-calc-3').classList.add('swf-done'); }, 1600);
+      setTimeout(function () { byId('swf-calc-1').classList.add('swf-done'); }, 1000);
+      setTimeout(function () { byId('swf-calc-2').classList.add('swf-done'); }, 2300);
+      setTimeout(function () { byId('swf-calc-3').classList.add('swf-done'); }, 3600);
       setTimeout(function () {
         if (current !== 'calc') return;
         show('offerte');
         backStack.pop(); /* rimuove 'calc' dallo stack: back dalle offerte torna al form spesa */
-      }, 2100);
+      }, 4400);
     }
 
     /* ---------- stima consumi (deterministica) ---------- */
@@ -700,7 +661,11 @@ setTimeout(function () {
       if (S.tipo === 'luce' || S.tipo === 'gas') {
         var cons = S.tipo === 'luce' ? S.kwh : S.smc;
         singles.filter(function (o) { return o.type === S.tipo; }).forEach(function (o) {
-          results.push({ supplier: o.supplier, name: o.name, pricing: o.pricing, partner: o.partner, url: o.url, cost: annualCost(o.unit, cons, o.fee) });
+          results.push({
+            supplier: o.supplier, name: o.name, pricing: o.pricing, partner: o.partner, url: o.url,
+            unitLuce: S.tipo === 'luce' ? o.unit : null, unitGas: S.tipo === 'gas' ? o.unit : null,
+            fee: o.fee, cost: annualCost(o.unit, cons, o.fee)
+          });
         });
       } else {
         /* dual: per fornitore, migliore luce + migliore gas; quota fissa dal bundle se la coppia esiste */
@@ -723,6 +688,7 @@ setTimeout(function () {
             supplier: sup, name: L.name + ' + ' + G.name,
             pricing: (L.pricing === 'fisso' && G.pricing === 'fisso') ? 'fisso' : 'variabile',
             partner: L.partner && G.partner, url: L.url,
+            unitLuce: L.unit, unitGas: G.unit, fee: fee,
             cost: S.kwh * L.unit + S.smc * G.unit + fee * 12
           });
         });
@@ -732,6 +698,23 @@ setTimeout(function () {
     }
 
     /* ---------- render offerte ---------- */
+    /* logo fornitore: URL immagine dalla media library WP; senza URL fallback monogramma colorato */
+    var SUPPLIER_LOGOS = {}; /* es. 'Iren': 'https://www.papernest.it/wp-content/uploads/iren.png' */
+    var SUPPLIER_COLORS = { 'Engie': '#00b0f0', 'Iren': '#008c45', 'Magis': '#c8102e' };
+    function logoHtml(sup) {
+      var url = SUPPLIER_LOGOS[sup];
+      if (url) return '<img class="swf-offer-logo" src="' + esc(url) + '" alt="Logo ' + esc(sup) + '">';
+      var col = SUPPLIER_COLORS[sup] || '#5a52ff';
+      return '<span class="swf-offer-logo" style="background:' + col + '" aria-hidden="true">' + esc(sup.slice(0, 2).toUpperCase()) + '</span>';
+    }
+    /* componenti prezzo mostrate in card + dettaglio */
+    function compParts(o) {
+      var parts = [];
+      if (o.unitLuce !== null) parts.push(['Luce', eur(o.unitLuce, 4) + '/kWh']);
+      if (o.unitGas !== null) parts.push(['Gas', eur(o.unitGas, 4) + '/Smc']);
+      parts.push(['CCV', eur(o.fee, 2) + '/mese']);
+      return parts;
+    }
     function renderOffers() {
       var profile = byId('swf-profile');
       var chips = [];
@@ -756,18 +739,36 @@ setTimeout(function () {
         var savingHtml = delta > 0
           ? '<span class="swf-saving">Risparmi fino a ' + eur(delta) + '/anno</span>'
           : '<span class="swf-saving swf-saving-neutral">In linea con la tua spesa attuale</span>';
+        var comp = compParts(o);
+        var compLine = comp.map(function (p) { return p[0] + ': ' + p[1]; }).join(' · ');
+        var moreRows = comp.map(function (p) {
+          var lab = p[0] === 'CCV' ? 'CCV (quota fissa)' : 'Prezzo ' + p[0].toLowerCase();
+          return '<div class="swf-more-row"><span>' + esc(lab) + '</span><span>' + esc(p[1]) + '</span></div>';
+        }).join('');
         return '<div class="swf-offer">' +
-          '<div class="swf-offer-top">' +
-            '<span class="swf-offer-supplier">' + esc(o.supplier) + '</span>' +
-            '<span class="swf-offer-name">' + esc(o.name) + '</span>' +
+          '<div class="swf-offer-top">' + logoHtml(o.supplier) +
+            '<div class="swf-offer-head">' +
+              '<span class="swf-offer-supplier">' + esc(o.supplier) + '</span>' +
+              '<span class="swf-offer-name">' + esc(o.name) + '</span>' +
+            '</div>' +
           '</div>' +
-          '<div style="margin-top:4px">' +
+          '<div style="margin-top:8px">' +
             '<span class="swf-tag ' + (o.pricing === 'fisso' ? 'swf-tag-fisso' : 'swf-tag-var') + '">' + (o.pricing === 'fisso' ? 'Prezzo fisso' : 'Prezzo indicizzato') + '</span> ' +
             (o.partner ? '<span class="swf-tag swf-tag-partner">Partner papernest</span>' : '') +
           '</div>' +
           '<div class="swf-offer-price"><span class="swf-op-month">' + eur(o.cost / 12, 0) + '</span><span class="swf-op-unit">/mese stimati</span></div>' +
           '<div class="swf-offer-year">' + eur(o.cost) + ' stimati all\'anno</div>' +
+          '<div class="swf-offer-comp">' + compLine + '</div>' +
           savingHtml +
+          '<details class="swf-more"><summary>Scopri di più</summary>' +
+            '<div class="swf-more-body">' +
+              moreRows +
+              '<div class="swf-more-row"><span>Tipo di prezzo</span><span>' + (o.pricing === 'fisso' ? 'Fisso' : 'Indicizzato') + '</span></div>' +
+              '<div class="swf-more-row"><span>Modalità di pagamento</span><span>Solo addebito diretto SDD</span></div>' +
+              '<p class="swf-note" style="margin:8px 0 0">CCV = corrispettivo di commercializzazione e vendita, quota fissa mensile. Prezzi aggiornati al ' + esc(snapshot) + '.</p>' +
+              '<a class="swf-more-link" href="https://www.ilportaleofferte.it/" target="_blank" rel="noopener">Verifica le condizioni sul Portale Offerte ARERA</a>' +
+            '</div>' +
+          '</details>' +
           '<button type="button" class="swf-btn" data-swf-pick="' + i + '">Scegli questa offerta</button>' +
         '</div>';
       }).join('');
@@ -904,27 +905,6 @@ setTimeout(function () {
       show('fine');
     });
 
-    /* ---------- callback sticky (stub) ---------- */
-    byId('swf-cb-open').addEventListener('click', function () {
-      byId('swf-cb-panel').classList.toggle('swf-on');
-    });
-    byId('swf-cb-send').addEventListener('click', function () {
-      var ok = true;
-      ok = setErr('swf-f-cbnome', !byId('swf-cbnome').value.trim()) && ok;
-      var tel = byId('swf-cbtel').value.replace(/[\s\-.]/g, '');
-      var telMatch = tel.match(/^(\+39)?0?\d{8,11}/);
-      ok = setErr('swf-f-cbtel', !(telMatch && telMatch[0].length === tel.length)) && ok;
-      if (!ok) return;
-      /* V1 STUB: nessun invio. Fase 2: endpoint callback. */
-      byId('swf-cb-form').style.display = 'none';
-      byId('swf-cb-ok').classList.add('swf-on');
-      setTimeout(function () {
-        byId('swf-cb-panel').classList.remove('swf-on');
-        byId('swf-cb-form').style.display = '';
-        byId('swf-cb-ok').classList.remove('swf-on');
-        byId('swf-cbnome').value = ''; byId('swf-cbtel').value = '';
-      }, 2500);
-    });
   } catch (e) { /* mai rompere la pagina WP ospite */ }
 }, 300);
 </script>

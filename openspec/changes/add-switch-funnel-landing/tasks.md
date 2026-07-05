@@ -54,3 +54,11 @@
 
 - [x] 8.1 Purge carattere `$` dall'intero bundle (templating costanti WP inghiotte coppie `$...$`): helper `$`/`$$` → `byId`/`qsa`, regex senza anchor di coda, guard in build_catalog.py, vincolo in README + design.md D8 + spec funnel-shell
 - [x] 8.2 Schermata transizione "stiamo calcolando" (~2s, 3 step progressivi) tra form consumi e offerte; back dalle offerte salta la transizione (design.md D9)
+
+## 9. Fix UX produzione round 2 (2026-07-03)
+
+- [x] 9.1 Scroll: `scrollIntoView` a ogni cambio schermata spingeva la pagina in giù → scroll solo se l'inizio del funnel è sopra la viewport (mai verso il basso)
+- [x] 9.2 Heading `<h1>/<h2>` → `<div role="heading">`: i tag h2 del funnel finivano nel TOC sidebar di WP
+- [x] 9.3 Transizione "stiamo calcolando" allungata: 2.1s → 4.4s (step a 1000/2300/3600ms)
+- [x] 9.4 Card offerte: logo fornitore (monogramma fallback + mappa `SUPPLIER_LOGOS` per URL reali), componenti prezzo visibili (luce €/kWh, gas €/Smc, CCV €/mese), `<details>` "Scopri di più" con dettaglio componenti, tipo prezzo, modalità pagamento "Solo addebito diretto SDD", link Portale Offerte ARERA
+- [x] 9.5 Rimossa CTA sticky telefono + pannello callback (supersede §6; da riprogettare più avanti)

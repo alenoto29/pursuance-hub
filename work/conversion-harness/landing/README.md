@@ -15,7 +15,9 @@ landing/
 
 ## V1 = struttura UI con submit stub
 
-Nessun dato lascia la pagina: lead finale, callback e upload bolletta sono stub (zero richieste di rete).
+Nessun dato lascia la pagina: lead finale e upload bolletta sono stub (zero richieste di rete).
+CTA sticky telefono + callback rimosse il 2026-07-03 (da riprogettare più avanti).
+Logo fornitori: monogramma colorato di fallback; per i loghi reali popolare `SUPPLIER_LOGOS` nel JS con URL dalla media library WP.
 L'endpoint reale arriva in fase 2 (spike `/it/cambio`). **IBAN/documenti MAI verso Google Apps Script/Sheet.**
 
 ## Build (refresh prezzi)
