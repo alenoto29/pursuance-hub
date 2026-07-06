@@ -1,7 +1,7 @@
 ## Routing decision (prima di scrivere qualsiasi contenuto del report)
 
 ### Progetto + skill
-- **Progetto:** `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
+- **Progetto:** `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
 - **Azione obbligatoria prima di operare:** leggere il `CLAUDE.md` locale del progetto (entry point). Non produrre output prima di averlo letto.
 - **Skill/stage:** il trigger è `report-draft` → route a **`report-deep-draft`** (stage 3 della pipeline report-writer), NON a `report-consultant` (quello è lo stage brief consultant a monte, che produce il Brief + analisi feasible; qui si parte già da brief/pick).
 
@@ -12,7 +12,7 @@
 Prima di produrre il deep draft servono gli artefatti di input. Verificare la presenza di:
 - **Brief consultant** per il topic `condizionatori` con angolo `costi estate famiglie` (da `papers-references`/`report-consultant`).
 - **Pick delle analisi** — qui `analyses: gradi, classe energetica, paradosso casa grande`. Confermare che siano tra le analisi feasible del brief e che abbiano input deterministici definiti.
-- **Dati/fonti** per ciascuna analisi: setpoint/classe energetica → modello termico + COP/EER; prezzi energia → PUN da `work/pun-forecast` o fonte ARERA; consumi riferimento. Senza questi, l'analisi non si numerizza.
+- **Dati/fonti** per ciascuna analisi: setpoint/classe energetica → modello termico + COP/EER; prezzi energia → PUN da `work/seo/pun-forecast` o fonte ARERA; consumi riferimento. Senza questi, l'analisi non si numerizza.
 
 ### Piano minimo con verifica
 1. Leggere `CLAUDE.md` locale di `report-writer`.

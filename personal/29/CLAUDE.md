@@ -4,11 +4,11 @@ Workspace contenuti SEO per papernest.it. HTML/CSS puro per WordPress.
 
 ## Design System (gate obbligatorio)
 
-**Prima di scrivere qualsiasi HTML/CSS**: leggere `work/design-system/CLAUDE.md` (entry point Design System CAT).
+**Prima di scrivere qualsiasi HTML/CSS**: leggere `work/seo/design-system/CLAUDE.md` (entry point Design System CAT).
 
 Reference rapido:
-- `work/design-system/design_tokens.css` — CSS variables pronte all'uso
-- `work/design-system/DESIGN_SYSTEM_SPEC.md` — spec completa (82KB Figma export)
+- `work/seo/design-system/design_tokens.css` — CSS variables pronte all'uso
+- `work/seo/design-system/DESIGN_SYSTEM_SPEC.md` — spec completa (82KB Figma export)
 - Skill gate: `personal/skills/ppn-design-system/SKILL.md`
 
 Colori core: primary `#5a52ff`, navy `#212430`, teal `#02c5ae`, success `#00bc7d`, error `#ff2056`.
@@ -28,10 +28,10 @@ Font: Avenir (heading/body), Inter (system), Exo (display). Radius base: 8px.
 
 ## Progetti collegati
 
-- `work/landing-risparmio/` — landing page con tool interattivi
-- `work/audit/` — audit pagine esistenti
-- `work/x or Y/` — confronti fornitori
-- `work/spec_offerte_ready/` — generazione schede offerta
+- `work/seo/landing-risparmio/` — landing page con tool interattivi
+- `work/seo/audit/` — audit pagine esistenti
+- `work/seo/x or Y/` — confronti fornitori
+- `work/seo/spec_offerte_ready/` — generazione schede offerta
 
 ## Convenzioni
 

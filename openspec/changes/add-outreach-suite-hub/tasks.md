@@ -14,7 +14,7 @@
 
 ## 3. Skill 1 outreach-hub
 
-- [x] 3.1 Skill `outreach-hub` creata in `work/new-off-page/outreach-engine/skills/` (struttura fissa Intent/Gotchas/Runtime Rules/Workflow/Output/QA)
+- [x] 3.1 Skill `outreach-hub` creata in `work/seo/new-off-page/outreach-engine/skills/` (struttura fissa Intent/Gotchas/Runtime Rules/Workflow/Output/QA)
 - [x] 3.2 Daily-enrich: itera su `PR/<TOPIC>/`, delega a journalist-finder, confluisce nel DB dashboard (documentato in Workflow)
 - [x] 3.3 Trigger `espandi il database di PR` manuale, no cron (documentato in Gotchas + Runtime Rules)
 - [x] 3.4 Test Prompt happy-path + stress (idempotenza, topic nuovo→skill 3, principi-only) nella SKILL

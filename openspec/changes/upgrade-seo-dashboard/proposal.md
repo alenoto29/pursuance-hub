@@ -2,7 +2,7 @@
 
 ## Why
 
-The SEO team dashboard (`work/seo-dashboard/`) shows GSC, Screaming Frog and internal-linking data in isolated tabs: no per-URL cross-referencing, no content data, and it only runs from a cloned repo behind `serve.sh` — teammates cannot open it. A fresh WordPress export of papernest.it (`work/nrj0export-09-06.csv`, 4770 pages) makes a content inventory and per-URL joins possible, and the team needs a portable build they can open without repo or server.
+The SEO team dashboard (`work/seo/seo-dashboard/`) shows GSC, Screaming Frog and internal-linking data in isolated tabs: no per-URL cross-referencing, no content data, and it only runs from a cloned repo behind `serve.sh` — teammates cannot open it. A fresh WordPress export of papernest.it (`work/seo/nrj0export-09-06.csv`, 4770 pages) makes a content inventory and per-URL joins possible, and the team needs a portable build they can open without repo or server.
 
 ## What Changes
 
@@ -11,7 +11,7 @@ The SEO team dashboard (`work/seo-dashboard/`) shows GSC, Screaming Frog and int
 - New **page profile**: click any URL anywhere → unified per-page view (content + GSC + SF + linking). Cross-links between tabs.
 - Redesigned **Overview**: clickable KPIs that deep-link into pre-filtered tabs, plus automatic alerts (e.g. high-traffic pages with thin content).
 - New **global search (cmd+K)**: command palette searching across all datasets.
-- **Restyle** with papernest brand (tokens from `work/design-system/`), dark+light, fluid transitions — structure (tabs) preserved.
+- **Restyle** with papernest brand (tokens from `work/seo/design-system/`), dark+light, fluid transitions — structure (tabs) preserved.
 - New **portable builds**: `build_bundle.py` generates (a) a self-contained zip that works on `file://` (data as `.js` files, iframe tabs copied in) and (b) a single-file HTML that drops iframe-dependent tabs (Knowledge Graph, Transcript).
 - Existing SF/GSC data and ingest scripts stay as-is; `serve.sh` remains the dev path.
 
@@ -30,10 +30,10 @@ The SEO team dashboard (`work/seo-dashboard/`) shows GSC, Screaming Frog and int
 
 ## Impact
 
-- `work/seo-dashboard/ingest/` — new `ingest_content.py`, new join/index step; existing ingest scripts untouched
-- `work/seo-dashboard/data/` — new `content.json`, `pages-index.json` (join), possibly split files for lazy load
-- `work/seo-dashboard/index.html`, `assets/app.js`, `assets/style.css` — page profile, cmd+K, overview, restyle
-- New `work/seo-dashboard/build_bundle.py` + `dist/` (gitignored)
-- Reads `work/design-system/` tokens (gate: read its CLAUDE.md before HTML/CSS work)
+- `work/seo/seo-dashboard/ingest/` — new `ingest_content.py`, new join/index step; existing ingest scripts untouched
+- `work/seo/seo-dashboard/data/` — new `content.json`, `pages-index.json` (join), possibly split files for lazy load
+- `work/seo/seo-dashboard/index.html`, `assets/app.js`, `assets/style.css` — page profile, cmd+K, overview, restyle
+- New `work/seo/seo-dashboard/build_bundle.py` + `dist/` (gitignored)
+- Reads `work/seo/design-system/` tokens (gate: read its CLAUDE.md before HTML/CSS work)
 - Reuses Gulpease logic from `page-checker/Script pyton/compute_gulpease.py` (copy, not import — page-checker stays untouched)
 - No backend, no new Python deps beyond stdlib + what ingest already uses

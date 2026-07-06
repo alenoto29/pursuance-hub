@@ -1,0 +1,89 @@
+<svg viewBox="0 0 1360 880" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#5A52FF"/>
+    </marker>
+    <marker id="arrowGrey" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#63697F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1360" height="880" fill="#FFFFFF"/>
+  <text x="680" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#000000">Google Ads x iOS</text>
+
+  <!-- Apple / SKAdNetwork box -->
+  <rect x="20" y="540" width="190" height="80" rx="4" fill="#F1F1F4" stroke="#63697F" stroke-width="2"/>
+  <text x="115" y="575" text-anchor="middle" font-size="14" font-weight="700" fill="#000000">Apple</text>
+  <text x="115" y="592" text-anchor="middle" font-size="11" fill="#63697F">(SKAdNetwork)</text>
+
+  <!-- Boxes -->
+  <rect x="20" y="330" width="180" height="100" rx="4" fill="#EEEDFF" stroke="#5A52FF" stroke-width="2"/>
+  <text x="110" y="372" text-anchor="middle" font-size="15" font-weight="700" fill="#000000">Publisher App</text>
+  <text x="110" y="390" text-anchor="middle" font-size="11" fill="#63697F">(Google Search,</text>
+  <text x="110" y="403" text-anchor="middle" font-size="11" fill="#63697F">YouTube, or other)</text>
+
+  <rect x="240" y="330" width="170" height="100" rx="4" fill="#EEEDFF" stroke="#5A52FF" stroke-width="2"/>
+  <text x="325" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="#000000">Google Ads</text>
+
+  <rect x="450" y="330" width="170" height="100" rx="4" fill="#EEEDFF" stroke="#5A52FF" stroke-width="2"/>
+  <text x="535" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="#000000">App Store</text>
+  <text x="535" y="450" text-anchor="middle" font-size="11" fill="#000000">3: no referrer mechanism</text>
+
+  <rect x="660" y="270" width="260" height="200" rx="4" fill="#FFFFFF" stroke="#63697F" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="790" y="293" text-anchor="middle" font-size="14" font-weight="700" fill="#63697F">App</text>
+  <rect x="680" y="310" width="220" height="70" rx="4" fill="#EEEDFF" stroke="#5A52FF" stroke-width="2"/>
+  <text x="790" y="351" text-anchor="middle" font-size="14" font-weight="700" fill="#000000">AppsFlyer SDK</text>
+  <text x="790" y="415" text-anchor="middle" font-size="11" fill="#000000">+ Firebase / Google ODM SDK</text>
+  <text x="790" y="430" text-anchor="middle" font-size="11" fill="#000000">(IDFV, de-identified signals)</text>
+
+  <rect x="960" y="330" width="160" height="100" rx="4" fill="#EEEDFF" stroke="#5A52FF" stroke-width="2"/>
+  <text x="1040" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="#000000">AppsFlyer</text>
+
+  <rect x="1160" y="330" width="140" height="100" rx="4" fill="#EEEDFF" stroke="#5A52FF" stroke-width="2"/>
+  <text x="1230" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="#000000">PPN DB</text>
+
+  <!-- Arrow 1: Publisher App -> Google Ads -->
+  <line x1="202" y1="380" x2="238" y2="380" stroke="#5A52FF" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="220" y="310" text-anchor="middle" font-size="11" fill="#000000">1: click report (HTTP)</text>
+  <text x="220" y="325" text-anchor="middle" font-size="11" fill="#000000">IDFA (if consented) to gclid</text>
+
+  <!-- Arrow 2: Google Ads -> App Store -->
+  <line x1="412" y1="380" x2="448" y2="380" stroke="#5A52FF" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="430" y="310" text-anchor="middle" font-size="11" fill="#000000">2: redirect</text>
+  <text x="430" y="325" text-anchor="middle" font-size="11" fill="#000000">(no referrer)</text>
+
+  <!-- Arrow "3-4": App Store -> App (nothing transferred) -->
+  <line x1="622" y1="380" x2="678" y2="380" stroke="#63697F" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrowGrey)"/>
+  <text x="650" y="310" text-anchor="middle" font-size="10" fill="#63697F">4: nothing</text>
+  <text x="650" y="325" text-anchor="middle" font-size="10" fill="#63697F">transferred</text>
+
+  <!-- Arrow 4b: SDK -> AppsFlyer -->
+  <line x1="902" y1="345" x2="958" y2="345" stroke="#5A52FF" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="930" y="335" text-anchor="middle" font-size="9" fill="#000000">4: SDK to AF</text>
+
+  <!-- Arrow 6: SDK -> AppsFlyer (setCustomerUserId) -->
+  <line x1="902" y1="405" x2="958" y2="405" stroke="#5A52FF" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="930" y="450" text-anchor="middle" font-size="9" fill="#000000">6: setCustomerUserId</text>
+
+  <!-- Arrow 7: PPN DB -> AppsFlyer -->
+  <line x1="1158" y1="380" x2="1122" y2="380" stroke="#5A52FF" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="1140" y="360" text-anchor="middle" font-size="11" fill="#000000">7: S2S</text>
+  <text x="1140" y="375" text-anchor="middle" font-size="11" fill="#000000">Events API</text>
+
+  <!-- Arrow 5b: Apple -> Google Ads (SKAdNetwork, direct) -->
+  <path d="M 208,565 C 260,510 290,470 318,432" fill="none" stroke="#63697F" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrowGrey)"/>
+  <text x="215" y="480" text-anchor="middle" font-size="10" fill="#63697F">5: SKAdNetwork postback</text>
+  <text x="215" y="494" text-anchor="middle" font-size="10" fill="#63697F">(direct, 24-72h,</text>
+  <text x="215" y="508" text-anchor="middle" font-size="10" fill="#63697F">no device ID)</text>
+
+  <!-- Arc 5: AppsFlyer <-> Google Ads (attribution) -->
+  <path d="M 1040,328 C 1040,95 325,95 325,328" fill="none" stroke="#5A52FF" stroke-width="2" marker-end="url(#arrow2)" marker-start="url(#arrow2)"/>
+  <text x="682" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">5: Link ID - IDFA (dual consent)</text>
+  <text x="682" y="136" text-anchor="middle" font-size="12" fill="#000000">or ODM/ICM (Firebase/IDFV) to claim</text>
+
+  <!-- Arc 8: AppsFlyer -> Google Ads (postback) -->
+  <path d="M 1040,432 C 1040,720 325,720 325,432" fill="none" stroke="#5A52FF" stroke-width="2" stroke-dasharray="8,5" marker-end="url(#arrow2)"/>
+  <text x="682" y="600" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">8: Link ID (MMP) - postback</text>
+  <text x="682" y="616" text-anchor="middle" font-size="12" fill="#000000">IDFA / gbraid / odm_info</text>
+
+</svg>

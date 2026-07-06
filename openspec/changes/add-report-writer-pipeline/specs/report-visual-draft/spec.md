@@ -34,7 +34,7 @@ CSV/JSON sidecar in `<TOPIC>/charts/`.
 
 ### Requirement: Italian proofreader gate
 Il contenuto testuale del draft 2 SHALL passare il gate `italian-proofreader`
-(`work/team-kit/skills/italian-proofreader/`): registro "tu", accenti, no doppi spazi,
+(`work/seo/team-kit/skills/italian-proofreader/`): registro "tu", accenti, no doppi spazi,
 grammatica. Il draft 2 NON SHALL essere consegnato se il gate fallisce senza fix.
 
 #### Scenario: Gate proofreader eseguito

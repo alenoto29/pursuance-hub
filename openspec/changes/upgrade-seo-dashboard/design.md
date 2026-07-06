@@ -4,11 +4,11 @@
 
 Current dashboard: vanilla JS SPA (`index.html` 68 lines, `assets/app.js` 318 lines, `assets/style.css` 135 lines), zero deps, hash routing (`#gsc?p=28d&d=pages`), lazy `fetch()` per tab, virtualized tables, gzip dev server (`serve.py`). Data pre-digested by `ingest/*.py` into `data/*.json` + split `data/gsc/<period>_<dim>.json`. Two tabs are iframes to other repo artifacts (Knowledge Graph, Transcript).
 
-New input: `work/nrj0export-09-06.csv` — WP export, 4770 rows, columns `Title, wysiwyg-intro, Content, Permalink` (Content = raw HTML body).
+New input: `work/seo/nrj0export-09-06.csv` — WP export, 4770 rows, columns `Title, wysiwyg-intro, Content, Permalink` (Content = raw HTML body).
 
 Constraints:
 - No backend, no JS frameworks, no new heavy deps (keep vanilla pattern).
-- Papernest brand: tokens from `work/design-system/design_tokens.css` (gate: read `work/design-system/CLAUDE.md` before HTML/CSS work).
+- Papernest brand: tokens from `work/seo/design-system/design_tokens.css` (gate: read `work/seo/design-system/CLAUDE.md` before HTML/CSS work).
 - Portable builds must work on `file://`, where `fetch()` of local JSON is blocked by CORS.
 
 ## Goals / Non-Goals

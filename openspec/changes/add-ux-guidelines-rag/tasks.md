@@ -1,6 +1,6 @@
 ## 1. Scaffold project
 
-- [x] 1.1 Create `work/ux-guidelines/` with `crawl_distill/`, `graph/`, and `CLAUDE.md` (entry point, note growth.design deferred)
+- [x] 1.1 Create `work/seo/ux-guidelines/` with `crawl_distill/`, `graph/`, and `CLAUDE.md` (entry point, note growth.design deferred)
 - [x] 1.2 Add `requirements.txt` (`crawl4ai>=0.4`, playwright, `graphifyy`); document venv setup
 - [x] 1.3 Draft `component-vocab.md` controlled tag list, seeded from FIGMA (24) + components-library (21) → human approval gate
 
@@ -22,12 +22,12 @@
 
 ## 5. Wire consume into ppn-design-system
 
-- [x] 5.1 Edit `work/team-kit/skills/ppn-design-system/SKILL.md`: add advisory-surface step (Stage-0 goal → Stage-1 tag recall → Stage-2 Opus goal-match w/ per-rule why-line)
+- [x] 5.1 Edit `work/seo/team-kit/skills/ppn-design-system/SKILL.md`: add advisory-surface step (Stage-0 goal → Stage-1 tag recall → Stage-2 Opus goal-match w/ per-rule why-line)
 - [x] 5.2 Advisory-only contract: surfaces + rationale, never blocks; corpus-absent → skip gracefully
 - [x] 5.3 Worked example in SKILL.md: pricing-table, goal="push mid-tier" → surfaces Anchoring + Hick + Von Restorff with why-lines
 
 ## 6. Portability + close
 
-- [x] 6.1 `04_export.py`: copy built `ux-principles.json` + graph into `work/team-kit/skills/ppn-design-system/data/`
+- [x] 6.1 `04_export.py`: copy built `ux-principles.json` + graph into `work/seo/team-kit/skills/ppn-design-system/data/`
 - [x] 6.2 Add `.crawl_cache/`/`.distill_cache/`/`.tmp/`/`.venv/` to gitignore (all present); corpus+graph committed once built
 - [x] 6.3 v1 acceptance check — DONE 2026-06-18: 7/7 criteria PASS (142 pages, 172 rules 0-incomplete, 30 tags, graph 172n/446e/10c, worked example fires on real corpus, team-kit self-contained, growth.design deferred)

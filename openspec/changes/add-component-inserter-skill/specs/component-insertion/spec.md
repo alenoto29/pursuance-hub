@@ -63,7 +63,7 @@ Every skill response SHALL end with a review checklist (after a `---` delimiter,
 - **THEN** response structure is: [HTML output] → `---` → `## Review` → checklist bullets
 
 ### Requirement: Automatic trigger via CLAUDE.md keywords
-The skill MUST be invoked before any response when the colleague's message contains any component `display_name` from the library OR any of the trigger phrases: "mettimi", "inserisci componente", "aggiungi componente", "inserisci [nome componente]". This enforcement lives in `work/components-library/CLAUDE.md` so that a cloned repo requires zero additional setup.
+The skill MUST be invoked before any response when the colleague's message contains any component `display_name` from the library OR any of the trigger phrases: "mettimi", "inserisci componente", "aggiungi componente", "inserisci [nome componente]". This enforcement lives in `work/seo/components-library/CLAUDE.md` so that a cloned repo requires zero additional setup.
 
 #### Scenario: Keyword trigger fires
 - **WHEN** a colleague working in the cloned repo writes "mettimi Tabella comparativa stilizzata sotto H2 'Confronto tariffe'"

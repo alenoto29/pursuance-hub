@@ -28,7 +28,7 @@ To be populated after 3-5 real uses. Candidati iniziali:
 
 ## Runtime Rules
 
-1. **Leggere SEMPRE** `work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` prima di scrivere qualsiasi CSS
+1. **Leggere SEMPRE** `work/seo/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md` prima di scrivere qualsiasi CSS
 2. **Colori**: usare SOLO i token documentati nella spec. I colori core sono in `design-system/design_tokens.css`
 3. **Font**: `Avenir` (heading/body), `Inter` (system/UI), `Exo` (display). No altri font senza approvazione
 4. **Spacing**: seguire la scala gap (4, 8, 12, 16, 20, 24, 32, 40, 48, 64px). No valori arbitrari
@@ -60,8 +60,8 @@ Nessun input specifico richiesto — la skill è un **gate automatico** che si a
 
 Il file di riferimento principale è:
 ```
-work/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md   # spec completa (colori, font, spacing, componenti)
-work/landing-risparmio/design-system/design_tokens.css        # CSS variables pronte all'uso
+work/seo/landing-risparmio/design-system/DESIGN_SYSTEM_SPEC.md   # spec completa (colori, font, spacing, componenti)
+work/seo/landing-risparmio/design-system/design_tokens.css        # CSS variables pronte all'uso
 ```
 
 ## Workflow

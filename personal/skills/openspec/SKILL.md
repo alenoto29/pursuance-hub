@@ -28,8 +28,8 @@ Gestire change spec-driven con la CLI `@fission-ai/openspec` (installata globale
 8. High-reasoning model raccomandato (Opus) per propose/apply.
 
 ## Test Prompt
-"Inizializza openspec in work/lead-gen e proponi una change per aggiungere export CSV"
-→ atteso: `openspec init` in `work/lead-gen/`, poi guida a `/opsx:propose` o creazione manuale `openspec/changes/add-csv-export/`.
+"Inizializza openspec in work/seo/lead-gen e proponi una change per aggiungere export CSV"
+→ atteso: `openspec init` in `work/seo/lead-gen/`, poi guida a `/opsx:propose` o creazione manuale `openspec/changes/add-csv-export/`.
 
 ## Input
 - Progetto target (path) + idea della feature/change.

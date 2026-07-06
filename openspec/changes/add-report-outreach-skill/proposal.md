@@ -6,7 +6,7 @@ Ogni report off-page (output di report-writer) richiede oggi una selezione manua
 
 ## What Changes
 
-- Nuova skill `report-outreach` in `work/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/` (stesso repo skill del journalist-finder, che riusa per la discovery).
+- Nuova skill `report-outreach` in `work/seo/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/` (stesso repo skill del journalist-finder, che riusa per la discovery).
 - Nuovo script deterministico di parametrizzazione + scoring unificato che valuta sia contatti dashboard sia candidati nuovi sulla stessa scala 0-100, con pesi versionati in config (non hardcoded): topic correlation, authority, recency articoli, e per i contatti dashboard anche storia outreach (`contact_count`, `last_contacted`, `response_status`).
 - Quota mix 50/50 dashboard/nuovi come default soft: se un candidato outreached (dashboard) ha score più alto di un nuovo, vince lo score — la quota è un target, non un vincolo rigido.
 - Nuova integrazione Hunter.io API (email finder + verifier + domain pattern fallback) — prima integrazione Hunter nel repo, chiave in `hunter.env` root (gitignored).
@@ -27,7 +27,7 @@ Ogni report off-page (output di report-writer) richiede oggi una selezione manua
 
 ## Impact
 
-- Nuova dir skill in `work/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/` (SKILL.md + `tools/*.py` + `config/weights.json` + tests).
+- Nuova dir skill in `work/seo/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/` (SKILL.md + `tools/*.py` + `config/weights.json` + tests).
 - Dipendenze esterne: Hunter.io API (piano Free verificato: 50 searches/mese — budget gate), endpoint pubblico Ahrefs DR gratuito (no key, verificato live), dashboard API live `https://papernest-outreach.fly.dev`.
 - Riuso: `skills/journalist-finder/` (discovery Sonnet), `dr_lookup.json` (fallback DR), `email_tiers.md` (semantica tier), DB dashboard (campi `contact_count`, `last_contacted`, `response_status`, `expertise_tags`, `articles_count_6m`).
 - Secret: `hunter.env` root + eventuale `ahrefs.env` (gitignored via `*.env`).

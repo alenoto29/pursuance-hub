@@ -2,7 +2,7 @@
 
 ## 1. Branch & setup
 
-- [x] 1.1 Create branch `feature/pun-v2` from `main`; verify v1 suite green first (`python3 -m pytest tests/` in `work/pun-forecast/`, 16 tests)
+- [x] 1.1 Create branch `feature/pun-v2` from `main`; verify v1 suite green first (`python3 -m pytest tests/` in `work/seo/pun-forecast/`, 16 tests)
 - [x] 1.2 Add `lightgbm` + `holidays` to `requirements.txt`, install in project `.venv`; if LightGBM install fails, record fallback activation (design D1/D5) before proceeding
 - [x] 1.3 Add scoped gitignore negation for `data/forecasts/` (keep `data/raw/` ignored); verify with `git status` after touching a dummy file (spec forecast-archive)
 
@@ -55,7 +55,7 @@
 
 - [x] 8.1 Renumber scripts to final layout (00_fetch_pun / 01_fetch_exog / 02_build_features / 03_train_forecast / 04_export) in ONE commit at end of branch; update `run_all.py`
 - [x] 8.2 Reshape `config.yaml`: horizons 1-7, gate thresholds, train_window flag, calibration target, cities/variables, paths (incl. `data/forecasts/`), ENTSO-E commented placeholder
-- [x] 8.3 Update `work/pun-forecast` docs pointer + root CLAUDE.md project-table row for the v2 pipeline shape (after merge)
+- [x] 8.3 Update `work/seo/pun-forecast` docs pointer + root CLAUDE.md project-table row for the v2 pipeline shape (after merge)
 
 ## 9. v1 test migration (explicit, one-by-one)
 

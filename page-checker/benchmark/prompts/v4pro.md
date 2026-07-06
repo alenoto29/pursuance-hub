@@ -29,7 +29,7 @@ https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/nume
 
 Important controls:
 - Do not use caveman compression in this run.
-- Do not read existing reports under page-checker/scratch, work/team-kit/skills/page-checker/reports/test, or benchmark/runs from other models.
+- Do not read existing reports under page-checker/scratch, work/seo/team-kit/skills/page-checker/reports/test, or benchmark/runs from other models.
 - Use official/primary sources first for fact-checking. If no qualified source confirms a claim, mark it unconfirmed.
 - Use scripts where available:
   - /Users/alessandro.noto/pursuance-hub/page-checker/Script pyton/score_headings.py
@@ -84,7 +84,7 @@ https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/nume
 Important controls:
 - Use caveman ultra compression for assistant prose and report style where compatible with accuracy.
 - Keep full technical accuracy. Do not omit required findings/evidence/fixes just to be terse.
-- Do not read existing reports under page-checker/scratch, work/team-kit/skills/page-checker/reports/test, or benchmark/runs from other models.
+- Do not read existing reports under page-checker/scratch, work/seo/team-kit/skills/page-checker/reports/test, or benchmark/runs from other models.
 - You may read page-checker/benchmark/runs/v4pro/normal_report.md and normal_metrics.jsonl to build the final combined report.
 - Use official/primary sources first for fact-checking. If no qualified source confirms a claim, mark it unconfirmed.
 - Use scripts where available:

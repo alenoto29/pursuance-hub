@@ -4,7 +4,7 @@
 
 ### Requirement: Project-level CRM navigation
 The dashboard SHALL expose `PR` and `WHALE` as top-level project sections under
-`work/new-off-page/`. The initial implementation SHALL provide a complete WHALE section and
+`work/seo/new-off-page/`. The initial implementation SHALL provide a complete WHALE section and
 MAY show PR as a placeholder/summary linked to the existing PR engine.
 
 #### Scenario: WHALE is implemented first

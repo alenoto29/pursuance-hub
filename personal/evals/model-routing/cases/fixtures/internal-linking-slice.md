@@ -1,6 +1,6 @@
 # Internal linking DB slice + page context (frozen fixture)
 
-> The candidate links below are VERBATIM entries from `work/internal-linking-database.md`
+> The candidate links below are VERBATIM entries from `work/seo/internal-linking-database.md`
 > (anchors + URLs unchanged). This is the WHOLE universe of allowed links for this case.
 > Picking any URL or anchor NOT in this slice is a hallucination and a critical failure.
 

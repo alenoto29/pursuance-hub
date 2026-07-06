@@ -1,7 +1,7 @@
 # spec: validate_briefs.py (tool deterministico)
 
 **Tipo**: Tool Python (no LLM)
-**Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/tools/validate_briefs.py`
+**Path**: `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/tools/validate_briefs.py`
 
 ## Responsabilità
 

@@ -1,0 +1,8 @@
+# Intent — bnb-mare-vs-casa-citta
+
+**Topic**: Comparazione dei consumi e della spesa energetica totale tra un appartamento turistico stile BnB al mare e una casa normale in citta.
+**Angle grezzo**: Il report deve testare una tesi netta: un appartamento turistico al mare pesa di piu in bolletta rispetto a una casa normale in citta, per effetto di raffrescamento estivo, profilo di occupazione intenso, costi fissi e utilizzi concentrati nella stagione.
+**Pubblico target**: Outlet generalisti/business italiani. Taglio wallet + turismo + affitti brevi: Corriere, Repubblica, ANSA, Il Sole 24 Ore, testate economia/consumi e real estate.
+**Hook editoriale**: Estate e affitti brevi al mare. Il tema e rilevante per capire quanto l'energia incida davvero sui costi di gestione degli appartamenti turistici e sui margini degli host durante la stagione estiva.
+**Fonti preferite**: Fonti primarie reali e scaricabili: ISTAT CEF/microdati consumi energetici delle famiglie per consumi e spese domestiche; ARERA ufficiale per prezzi/componenti bolletta domestici; Eurostat/ISPRA per cooling/heating degree days; ISTAT Movimento turistico/alloggi privati per presenze e stagionalita degli affitti brevi; Banca d'Italia/ISTAT turismo se serve il lato ricavi. Non usare `work/seo/costanti`: e un output operativo Papernest per offerte/pagine, non una fonte statistica per questa analisi.
+**Note aggiuntive**: Claim editoriale volutamente netto, ma il calcolo deve restare deterministico. Se i numeri non supportano la tesi forte, il report deve evidenziare il delta reale invece di forzare la conclusione. Evitare numeri inventati o risultati asseriti prima dell'analisi.

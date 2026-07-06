@@ -15,4 +15,4 @@ Eseguire con Bash:
 ~/pursuance-hub/jarvis/coffee --force  # rigenera comunque
 ```
 
-Genera `jarvis/rassegna/<data>.html` e lo apre. Richiede `claude` CLI. Sicurezza: gira con tool whitelist (no Bash, no bypass). Dettagli in `work/operating-system/CLAUDE.md § Dashboard` e `personal/skills/morning-coffee/SKILL.md § Modalità HTML headless`.
+Genera `jarvis/rassegna/<data>.html` e lo apre. Richiede `claude` CLI. Sicurezza: gira con tool whitelist (no Bash, no bypass). Dettagli in `work/seo/operating-system/CLAUDE.md § Dashboard` e `personal/skills/morning-coffee/SKILL.md § Modalità HTML headless`.

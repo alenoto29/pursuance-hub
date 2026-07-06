@@ -1,7 +1,7 @@
 # spec: compose-and-review
 
 **Tipo**: Skill (2 passi)
-**Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/compose-and-review/SKILL.md`
+**Path**: `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/compose-and-review/SKILL.md`
 **Model tier**: opus-xhigh
 **Trigger**: `/compose-and-review topic:<TOPIC> [--finalize]`
 
@@ -17,7 +17,7 @@
 - Legge `feedback/draft_final.md` (STOP se manca)
 - Applica feedback verbatim
 - Rimuove scaffolding/appendice → `has_appendix == False`
-- Gate italian-proofreader (`work/team-kit/skills/italian-proofreader/`)
+- Gate italian-proofreader (`work/seo/team-kit/skills/italian-proofreader/`)
 - Output: `<TOPIC>/report-final.docx`
 
 ## Contratto output

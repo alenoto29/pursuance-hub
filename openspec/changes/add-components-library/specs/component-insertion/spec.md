@@ -18,7 +18,7 @@ Inserting a component into a target page SHALL preserve the component's markup a
 - **THEN** the inserted component's id is renamed (e.g. `faq-2`) and any internal references to it updated
 
 ### Requirement: (Deferred) Claude Code skill with QA gates
-A skill in `work/skills/` MAY implement the insertion contract for Claude Code use (Alessandro only), taking `<component-id>, <target page Content>, <position>`, reading `components/<id>/`, and refusing to output until QA gates pass: (1) style collision — carried styles vs target page classes, namespacing on conflict; (2) duplicate anchor ids; (3) component markup in output is byte-identical to `code.html` modulo allowed changes; (4) output HTML is well-formed. The skill SHALL respond in caveman:ultra style and be registered in `personal/skills/ROUTING.md`. This is a deferred superset of the portable copy-prompt (the canonical surface) — built only if the prompt proves insufficient.
+A skill in `work/seo/skills/` MAY implement the insertion contract for Claude Code use (Alessandro only), taking `<component-id>, <target page Content>, <position>`, reading `components/<id>/`, and refusing to output until QA gates pass: (1) style collision — carried styles vs target page classes, namespacing on conflict; (2) duplicate anchor ids; (3) component markup in output is byte-identical to `code.html` modulo allowed changes; (4) output HTML is well-formed. The skill SHALL respond in caveman:ultra style and be registered in `personal/skills/ROUTING.md`. This is a deferred superset of the portable copy-prompt (the canonical surface) — built only if the prompt proves insufficient.
 
 #### Scenario: Style collision detected
 - **WHEN** carried style `.box { … }` conflicts with an existing `.box` rule in the target page

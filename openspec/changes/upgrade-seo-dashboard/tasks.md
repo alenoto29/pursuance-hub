@@ -19,7 +19,7 @@
 
 ## 3. Fase restyle — brand papernest
 
-- [x] 3.1 Read `work/design-system/CLAUDE.md` (gate) + `design_tokens.css`; map tokens into `assets/style.css` custom properties
+- [x] 3.1 Read `work/seo/design-system/CLAUDE.md` (gate) + `design_tokens.css`; map tokens into `assets/style.css` custom properties
 - [x] 3.2 Restyle all components (tabs, tiles, tables, chips, alerts, palette, profile) on papernest palette + Avenir fallback; use frontend-design skill for the pass → verify: no hardcoded colors left, visual check on every tab
 - [x] 3.3 Dark + light themes: `prefers-color-scheme` default, manual toggle persisted in `localStorage` → verify: override survives reload
 - [x] 3.4 Fluid transitions: tab fade/slide ≤200ms, skeleton loaders, row height as CSS variable read by JS → verify: 1000+ row table still scrolls smooth, no layout jump

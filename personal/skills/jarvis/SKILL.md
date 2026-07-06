@@ -17,4 +17,4 @@ Eseguire con Bash, dalla root del repo:
 ~/pursuance-hub/jarvis/jarvis
 ```
 
-Riportare l'output dello script. Non reimplementare la logica qui: la fonte è lo script. Config in `jarvis/startup.json`. Dettagli in `work/operating-system/CLAUDE.md § Dashboard`.
+Riportare l'output dello script. Non reimplementare la logica qui: la fonte è lo script. Config in `jarvis/startup.json`. Dettagli in `work/seo/operating-system/CLAUDE.md § Dashboard`.

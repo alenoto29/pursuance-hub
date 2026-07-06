@@ -2,9 +2,9 @@
 
 ## Why
 
-`work/new-off-page/` sta diventando il nuovo workspace operativo off-page con due progetti
+`work/seo/new-off-page/` sta diventando il nuovo workspace operativo off-page con due progetti
 paralleli: **PR** e **WHALE**. Oggi esiste gia' una dashboard outreach in
-`work/new-off-page/outreach-publishers/`, ma e' centrata sul DB giornalisti/publisher e
+`work/seo/new-off-page/outreach-publishers/`, ma e' centrata sul DB giornalisti/publisher e
 sul workflow outreach-planner. Non esiste ancora una vista CRM per monitorare il progetto
 WHALE come insieme di campagne, report prodotti, destinatari, invii, risposte, placement,
 metriche e storico.
@@ -29,7 +29,7 @@ Vincoli emersi dal grilling (2026-05-29):
 
 ## What Changes
 
-- Nuova capability OpenSpec `offpage-dashboard` per una dashboard CRM di `work/new-off-page/`.
+- Nuova capability OpenSpec `offpage-dashboard` per una dashboard CRM di `work/seo/new-off-page/`.
 - Dashboard divisa a livello di prodotto in due sezioni principali:
   - `PR` placeholder/entry point, con rinvio alla PR engine esistente.
   - `WHALE` sezione implementata in questa change.
@@ -63,14 +63,14 @@ Vincoli emersi dal grilling (2026-05-29):
 
 - Affected specs: `offpage-dashboard` (nuova capability).
 - Affected code planned:
-  - nuovo workspace dashboard sotto `work/new-off-page/` o `work/new-off-page/OFFPAGE-SKILLS/WHALE/`
+  - nuovo workspace dashboard sotto `work/seo/new-off-page/` o `work/seo/new-off-page/OFFPAGE-SKILLS/WHALE/`
     dopo decisione tecnica;
-  - eventuali parser/importer CSV in `work/new-off-page/OFFPAGE-SKILLS/WHALE/tools/`;
+  - eventuali parser/importer CSV in `work/seo/new-off-page/OFFPAGE-SKILLS/WHALE/tools/`;
   - eventuale data store locale SQLite per WHALE;
   - UI dashboard nuova o estensione controllata della dashboard esistente.
 - Read-only references:
-  - `work/new-off-page/outreach-publishers/` per pattern dashboard/API e dati storici;
-  - `work/new-off-page/OFFPAGE-SKILLS/PR/` per separazione di progetto e naming;
+  - `work/seo/new-off-page/outreach-publishers/` per pattern dashboard/API e dati storici;
+  - `work/seo/new-off-page/OFFPAGE-SKILLS/PR/` per separazione di progetto e naming;
   - Twenty docs/repo come benchmark CRM.
 - NON affected in questa proposal:
   - deploy live `papernest-outreach.fly.dev`;
@@ -80,7 +80,7 @@ Vincoli emersi dal grilling (2026-05-29):
 
 ## Open Questions
 
-- Quali CSV WHALE saranno la fonte iniziale canonica? La cartella `work/new-off-page/OFFPAGE-SKILLS/WHALE/`
+- Quali CSV WHALE saranno la fonte iniziale canonica? La cartella `work/seo/new-off-page/OFFPAGE-SKILLS/WHALE/`
   oggi e' vuota, quindi la fase 1 deve includere raccolta campioni reali.
 - I placement/backlink saranno inseriti manualmente o importati da Ahrefs/GSC in una fase
   successiva?

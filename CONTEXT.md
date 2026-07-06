@@ -27,7 +27,7 @@ Prezzo indicizzato a PUN (energia) o PSV (gas) + spread fisso + componenti CCV/P
 _Avoid_: indicizzato, variabile (senza qualificatore), mercato.
 
 **Costanti**:
-Snapshot bisettimanale prezzi ARERA in formato CSV per WordPress. Output skill `costanti-updater` consumando snapshot in `work/arera/<date>/` (formato canonical `YYYY-MM-DD`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline).
+Snapshot bisettimanale prezzi ARERA in formato CSV per WordPress. Output skill `costanti-updater` consumando snapshot in `work/seo/arera/<date>/` (formato canonical `YYYY-MM-DD`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline).
 _Avoid_: prezzi, tariffe, snapshot (è il sorgente, non l'output).
 
 **Mercato libero / Mercato tutelato**:
@@ -64,7 +64,7 @@ Top 3 Fornitori curati a mano dentro una Pagina verticale, con logo + nome + pre
 _Avoid_: cluster (è altro concetto), card cluster, top 3, ranking, classifica.
 
 **Tipo di pagina** (canonical 2026-05-29):
-Classificazione di una pagina per template + intento di ricerca, ortogonale al Cluster. Un Cluster contiene N Tipi; un Tipo attraversa N Cluster. È la chiave che determina quale pattern schema.org si applica alla pagina. I valori sono i nomi-pagina già nel glossario (Scheda offerta, Pagina offerte fornitore, Pagina verticale, Pagina x-or-y, Pagina compara) più i Tipi non-offerta (brand hub fornitore, recensioni, how-to/operazione, concetto informativo, blog/news, corporate) — tassonomia completa in `work/entity/`.
+Classificazione di una pagina per template + intento di ricerca, ortogonale al Cluster. Un Cluster contiene N Tipi; un Tipo attraversa N Cluster. È la chiave che determina quale pattern schema.org si applica alla pagina. I valori sono i nomi-pagina già nel glossario (Scheda offerta, Pagina offerte fornitore, Pagina verticale, Pagina x-or-y, Pagina compara) più i Tipi non-offerta (brand hub fornitore, recensioni, how-to/operazione, concetto informativo, blog/news, corporate) — tassonomia completa in `work/seo/entity/`.
 _Avoid_: Cluster (è blocco di pagine per path), categoria, template (è solo la metà tecnica, manca l'intento), archetype, page type (italiano è canonical).
 
 **Cluster**:
@@ -106,25 +106,25 @@ _Avoid_: link building (ambiguo), backlinking.
 
 **Outreach**:
 Atto pratico di pitchare a giornalisti/publisher. Tre skill peer coprono i tipi di outreach (vedi **Suite outreach**), NON confondere:
-- **outreach-planner** (`work/new-off-page/outreach-publishers/`, dashboard Fly.io): opera sul DB esistente (2817 giornalisti già raccolti) → seleziona batch + email pitch. Parte da contatti noti.
-- **journalist-finder / PR engine** (`work/new-off-page/OFFPAGE-SKILLS/PR/`, standalone): parte da un Topic → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic.
+- **outreach-planner** (`work/seo/new-off-page/outreach-publishers/`, dashboard Fly.io): opera sul DB esistente (2817 giornalisti già raccolti) → seleziona batch + email pitch. Parte da contatti noti.
+- **journalist-finder / PR engine** (`work/seo/new-off-page/OFFPAGE-SKILLS/PR/`, standalone): parte da un Topic → SCOPRE giornalisti nuovi via web (discovery agentica) → trova email → popola CSV per topic.
 - **outreach principles + daily-enrich** (skill 1, hub): documenta come si fa outreach + ri-lancia la discovery sui topic già fatti per arricchire il DB dashboard. Trigger frase `espandi il database di PR`.
 _Avoid_: PR (è il progetto/engine specifico, non sinonimo di outreach), contatto (troppo generico).
 
 **Suite outreach (3 skill)**:
-Tassonomia decisa 2026-06-01: tre skill peer registrate in `personal/skills/ROUTING.md` (righe 13, 13a, 13b) coprono tutto l'outreach. (1) **outreach-hub** principi + daily-enrich (`work/new-off-page/outreach-engine/skills/`), (2) **outreach-planner** = batch+pitch da DB noto, (3) **journalist-finder** = discovery topic-driven. **Output unificato**: sia (1) che (3) confluiscono nel DB dashboard LIVE (Fly.io SQLite) via `POST /api/journalists/enrich` con dedup pre-insert (match email O nome+cognome) + **skip** se presente, marcatura `enrichment_source='journalist-finder'` (zero migrazione: riusa `created_at`); la CSV per-topic resta artefatto intermedio. Tab dashboard "Auto-aggiunti". Whale è separata (genera DOCX, non fa contatti). ADR: `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`.
+Tassonomia decisa 2026-06-01: tre skill peer registrate in `personal/skills/ROUTING.md` (righe 13, 13a, 13b) coprono tutto l'outreach. (1) **outreach-hub** principi + daily-enrich (`work/seo/new-off-page/outreach-engine/skills/`), (2) **outreach-planner** = batch+pitch da DB noto, (3) **journalist-finder** = discovery topic-driven. **Output unificato**: sia (1) che (3) confluiscono nel DB dashboard LIVE (Fly.io SQLite) via `POST /api/journalists/enrich` con dedup pre-insert (match email O nome+cognome) + **skip** se presente, marcatura `enrichment_source='journalist-finder'` (zero migrazione: riusa `created_at`); la CSV per-topic resta artefatto intermedio. Tab dashboard "Auto-aggiunti". Whale è separata (genera DOCX, non fa contatti). ADR: `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md`.
 _Avoid_: chiamarle "main + sub-skill" (sono peer); confondere la suite con la skill Whale.
 
 **report-journalist-finder**:
-Skill standalone (`work/team-kit/skills/report-journalist-finder/`) per il team off-page, **cross-market** (IT/ES/FR). Input = un Report + topic + angolo → genera query, scopre giornalisti in-target via WebSearch, ne scrapa l'email **solo se reale** (tier A dal DOM, mai pattern). Output = CSV (no push dashboard). **NON fa parte della Suite outreach**: input diverso (report, non topic grezzo), output solo CSV, target cross-market, solo email reali. ADR: `vault/decisions/2026-06-08_report-journalist-finder-real-emails-only.md`.
+Skill standalone (`work/seo/team-kit/skills/report-journalist-finder/`) per il team off-page, **cross-market** (IT/ES/FR). Input = un Report + topic + angolo → genera query, scopre giornalisti in-target via WebSearch, ne scrapa l'email **solo se reale** (tier A dal DOM, mai pattern). Output = CSV (no push dashboard). **NON fa parte della Suite outreach**: input diverso (report, non topic grezzo), output solo CSV, target cross-market, solo email reali. ADR: `vault/decisions/2026-06-08_report-journalist-finder-real-emails-only.md`.
 _Avoid_: confonderla con **journalist-finder** (skill della Suite, solo IT, topic-driven, include tier B, push dashboard) — sono strumenti distinti.
 
 **PR (progetto)**:
-Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
+Progetto `work/seo/new-off-page/OFFPAGE-SKILLS/PR/`. Pipeline outreach topic-driven: dato il Topic di un report (es. Nucleare), scopre giornalisti IT in target, ne trova l'email, popola la CSV locked in `<TOPIC>/INPUT/`. Distinto da outreach-planner (vedi **Outreach**). Output organizzato per cartella-topic (`NUCLEARE/`, ...).
 _Avoid_: PR come sinonimo generico di Off-page o Outreach.
 
 **WHALE (progetto)**:
-Progetto `work/new-off-page/OFFPAGE-SKILLS/WHALE/` per monitorare il workflow Whale/off-page come CRM: campagne, report prodotti, destinatari, invii, placement/backlink, metriche e storico import. Distinto dalla skill Whale, che genera il DOCX.
+Progetto `work/seo/new-off-page/OFFPAGE-SKILLS/WHALE/` per monitorare il workflow Whale/off-page come CRM: campagne, report prodotti, destinatari, invii, placement/backlink, metriche e storico import. Distinto dalla skill Whale, che genera il DOCX.
 _Avoid_: usare WHALE project e Whale skill come se fossero lo stesso oggetto.
 
 **Giornalista in target / Target score**:
@@ -152,7 +152,7 @@ Output della skill `report-consultant` (`papers-references/<TOPIC>/brief.md`): 2
 _Avoid_: report (è il deliverable finale), analisi (è una riga del brief), paper digest (è il checkpoint harvest), confondere `brief.md` del consultant con `brief_write/graph/layout.md` (artefatti distinti prodotti da `grill-off structure`).
 
 **report-writer (progetto)**:
-Progetto `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`. HUB dell'intera pipeline report off-page (ADR `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`): 6 skill + tool deterministico + 2 gate umani. Flusso: `grill-off intent` → `papers-references` (advisor, sibling) → `grill-off structure` → `validate_briefs.py` → `writer` → `grapher` → `compose-and-review`. I numeri vengono esclusivamente da **tool Python deterministici** (`compute.py`, `build_xlsx.py`), MAI da ragionamento LLM. SSOT numeri = `report_keys` in `numbers.json`; i brief usano `{placeholder}` risolti a runtime. Skill: `skills/grill-off/`, `skills/analyzer/`, `skills/writer/`, `skills/grapher/`, `skills/compose-and-review/`.
+Progetto `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`. HUB dell'intera pipeline report off-page (ADR `vault/decisions/2026-06-05_report-writer-pipeline-redesign.md`): 6 skill + tool deterministico + 2 gate umani. Flusso: `grill-off intent` → `papers-references` (advisor, sibling) → `grill-off structure` → `validate_briefs.py` → `writer` → `grapher` → `compose-and-review`. I numeri vengono esclusivamente da **tool Python deterministici** (`compute.py`, `build_xlsx.py`), MAI da ragionamento LLM. SSOT numeri = `report_keys` in `numbers.json`; i brief usano `{placeholder}` risolti a runtime. Skill: `skills/grill-off/`, `skills/analyzer/`, `skills/writer/`, `skills/grapher/`, `skills/compose-and-review/`.
 _Avoid_: report-consultant (è l'advisor sibling, non parte delle 6 skill), "3 draft" (pipeline pre-ADR 2026-06-05), confondere con la skill/progetto whale.
 
 **Modello AC (deliverable xlsx)**:
@@ -176,15 +176,15 @@ Dizionario PIATTO in `<TOPIC>/numbers.json` contenente tutti i valori numerici c
 _Avoid_: nesting (è un dict piatto), valori LLM, usare report_keys come sinonimo di "tutti i dati in numbers.json" (la struttura computazionale — constants, combos, ecc. — è separata).
 
 **Internal linking database**:
-File `work/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.
-_Avoid_: link pool (è altro file, `work/spec_offerte_ready/references/link_pool.md`, scope diverso).
+File `work/seo/internal-linking-database.md` (787 pagine, agg. 2026-05-26) — fonte autorevole anchor + URL papernest.it per link interni in qualsiasi contenuto generato. Output di `entity/scripts/08_regen_linking_db.py`.
+_Avoid_: link pool (è altro file, `work/seo/spec_offerte_ready/references/link_pool.md`, scope diverso).
 
 **Lexicon**:
 File markdown (`lexicon-common.md`, `lexicon-xy.md`, `lexicon-pvo.md`) dentro `content-dedup-cluster-kit` con sinonimi tematici energia per diversificare testo duplicato. Pattern strati = `common` (sinonimi base condivisi) + delta specializzato per sub-skill. Consumato da `lexicon_suggester.py` quando dedup rileva N-grammi ripetuti.
 _Avoid_: dictionary, glossario (è CONTEXT.md), thesaurus.
 
 **Openers**:
-File markdown (`openers-common.md`, `openers-xy.md`, `openers-pvo.md`) con aperture H2 alternative per evitare pattern templated. Bootstrap iniziale da `work/team-kit/skills/page-checker/references/italian-exemplars.md`.
+File markdown (`openers-common.md`, `openers-xy.md`, `openers-pvo.md`) con aperture H2 alternative per evitare pattern templated. Bootstrap iniziale da `work/seo/team-kit/skills/page-checker/references/italian-exemplars.md`.
 _Avoid_: H2 templates, intro patterns.
 
 **Page Checker text-only**:
@@ -240,7 +240,7 @@ Schema fissato dell'output di una skill consumato da skill downstream. Obbligato
 _Avoid_: interface, schema (generico).
 
 **Contract check — FAIL vs WARN** (canonical 2026-06-04):
-Esito di un check in `work/skills/contract-checks/`. **FAIL** = contratto rotto, bloccante: `run_all.py` esce `1`, il commit è negato (gate pre-commit `.githooks/`). **WARN** = avviso advisory non bloccante: esce `0`, il commit passa con nota (es. cannibalization H2 duplicate). Un gate che non può uscire ≠0 e fermare la pipeline non è un gate — è un commento.
+Esito di un check in `work/seo/skills/contract-checks/`. **FAIL** = contratto rotto, bloccante: `run_all.py` esce `1`, il commit è negato (gate pre-commit `.githooks/`). **WARN** = avviso advisory non bloccante: esce `0`, il commit passa con nota (es. cannibalization H2 duplicate). Un gate che non può uscire ≠0 e fermare la pipeline non è un gate — è un commento.
 _Avoid_: usare "fail" per warning, trattare WARN come bloccante.
 
 **Vault**:

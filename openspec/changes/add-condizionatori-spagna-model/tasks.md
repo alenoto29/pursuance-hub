@@ -1,6 +1,6 @@
 ## 1. Scaffold
 
-- [x] 1.1 Create `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/condizionatori-spagna/` with `.tmp/feeds/`
+- [x] 1.1 Create `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/condizionatori-spagna/` with `.tmp/feeds/`
 - [x] 1.2 Verify `openpyxl` available; confirm `tools/compute.py` exposes `envelope_conductance`, `solar_internal_gains`, `cooling_load`, `marginal_degree_cost`, `efficiency_savings`
 
 ## 2. Source real ES anchors → `.tmp/feeds/anchors.json`

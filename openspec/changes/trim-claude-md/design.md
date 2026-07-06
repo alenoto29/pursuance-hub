@@ -13,7 +13,7 @@ Root `CLAUDE.md` = 340 lines, loaded every session. Explored 2026-07-05. Verdict
 
 - **Order = safest-first**, stop when an invariant is at risk:
   1. §2 Simplicity First + §3 Surgical Changes — pure prose compression, zero routing loss.
-  2. Re-measure. If not enough, §Progetti table → high-traffic rows + pointer to `work/PROJECTS.md`.
+  2. Re-measure. If not enough, §Progetti table → high-traffic rows + pointer to `work/seo/PROJECTS.md`.
   3. Re-measure. If still not enough, drop §Setup gotchas already covered by `docs/RULES.md` / local CLAUDE.md.
 - **Guardrail = the spec invariant list**, checked by grep before and after (6 routing pointers, 5 gates, triage table, session-start steps).
 - **Target ≤ 260, not 200** — 200 would force cutting live routing; 260 is the floor that keeps every invariant.

@@ -4,7 +4,7 @@ Papernest off-page needs a Spanish-market companion to the Italian `consumo-cond
 
 ## What Changes
 
-- New per-topic working dir `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/condizionatori-spagna/`.
+- New per-topic working dir `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/condizionatori-spagna/`.
 - New deterministic driver `compute_run.py` (ES anchors + 6 combos × 5 analyses) **reusing** the existing country-agnostic engine in `report-writer/tools/compute.py` (`envelope_conductance`, `solar_internal_gains`, `cooling_load`, `marginal_degree_cost`, `efficiency_savings`).
 - New compute function for **analysis #4 (AC operating mode)** — fan-only and fan-speed from real unit nameplate; dehumidifier only if a citable OCU/IDAE measurement exists, else flagged (never estimated).
 - New `build_xlsx.py` producing a **multi-tab GSheet-importable `.xlsx`** (one tab per analysis), quality-matched to `consumo-condizionatori/FoglioDiCalcolo_Raffrescamento2026_Papernest.xlsx`.

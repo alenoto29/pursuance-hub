@@ -56,7 +56,7 @@ Single HTML file loads `data/runs/*.json` client-side (fetch over a local server
 
 ## Migration Plan
 
-Net-new project, nothing to migrate. Rollback = delete `work/serp-ranking/` + the ROUTING.md entry. Snapshots are additive and immutable; no destructive operations.
+Net-new project, nothing to migrate. Rollback = delete `work/seo/serp-ranking/` + the ROUTING.md entry. Snapshots are additive and immutable; no destructive operations.
 
 ## Open Questions
 

@@ -5,14 +5,14 @@
 Il repo contiene gia' un sistema outreach-publishers maturo:
 
 ```
-work/new-off-page/outreach-publishers/
+work/seo/new-off-page/outreach-publishers/
   backend/      Flask + SQLite REST API, auth token, import/export CSV, audit log
   dashboard/    SPA vanilla JS con Home, Database, Publishers, Entita', Knowledge Graph, Storico
   tools/        normalize/enrich/build graph
 ```
 
 Il nuovo obiettivo non e' sostituire immediatamente quel sistema, ma costruire una dashboard
-CRM per il workspace `work/new-off-page/`, con split alto livello `PR` / `WHALE`.
+CRM per il workspace `work/seo/new-off-page/`, con split alto livello `PR` / `WHALE`.
 L'MVP deve essere completo per WHALE e lasciare PR come sezione navigabile ma non rifatta.
 
 ## Twenty reference
@@ -47,7 +47,7 @@ Decisione raccomandata per la proposal:
 ### Layering
 
 ```
-work/new-off-page/
+work/seo/new-off-page/
   dashboard/ or WHALE/dashboard/        # UI CRM, route PR/WHALE
   WHALE/
     data/

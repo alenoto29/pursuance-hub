@@ -22,5 +22,5 @@ REPO SOURCE-OF-TRUTH for the global grill-me skill.
 The Skill tool loads from ~/.claude/skills/grill-me/SKILL.md (machine-specific, outside repo).
 Install once per laptop:  cp personal/skills/grill-me/SKILL.md ~/.claude/skills/grill-me/SKILL.md
 Base = verbatim Matt Pocock (mattpocock/skills/skills/productivity/grill-me) + report focus mode.
-Used as step 3b of the report-writer pipeline (work/new-off-page/.../PR/report-writer/CLAUDE.md).
+Used as step 3b of the report-writer pipeline (work/seo/new-off-page/.../PR/report-writer/CLAUDE.md).
 -->

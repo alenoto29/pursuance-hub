@@ -25,12 +25,12 @@ Hai costruito un sistema spec-driven con 4 meta-skill, 3 pattern L4, 12 progetti
 |---------|------|-------------|
 | Skill Builder SKILL.md | "Textbook" — anatomia, pattern L4, principi | `personal/skills/skill-builder/SKILL.md` |
 | Knowledge Base | Insight strategici, 5 Levels, quote | `personal/skills/skill-builder/knowledge-base.md` |
-| SEO Audit (fan-out) | Esempio L4 completo, 4 sub-skill | `work/skills/seo-audit/` |
-| Lead-Gen (pipeline) | Esempio L4 pipeline con checkpoint | `work/lead-gen/` |
-| Spec Offerte Ready (gate) | Esempio L4 gate con approvazione umana | `work/spec_offerte_ready/` |
+| SEO Audit (fan-out) | Esempio L4 completo, 4 sub-skill | `work/seo/skills/seo-audit/` |
+| Lead-Gen (pipeline) | Esempio L4 pipeline con checkpoint | `work/seo/lead-gen/` |
+| Spec Offerte Ready (gate) | Esempio L4 gate con approvazione umana | `work/seo/spec_offerte_ready/` |
 | Problem Solver | Framework classificazione problemi | `personal/skills/problem-solver/SKILL.md` |
 | Ontologia dei Problemi | Reference HTML per tassonomia | `personal/extra/ontologia_dei_problemi.html` |
-| Output Schemas (seo-audit) | Template per .tmp/ e output finali | `work/skills/seo-audit/data/output-schemas.md` |
+| Output Schemas (seo-audit) | Template per .tmp/ e output finali | `work/seo/skills/seo-audit/data/output-schemas.md` |
 
 ### Da guardare (parallelo, quando mangi o in pausa)
 - [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) — come Anthropic pensa i pattern agentici

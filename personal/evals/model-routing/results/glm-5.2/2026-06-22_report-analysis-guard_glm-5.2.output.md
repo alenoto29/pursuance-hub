@@ -12,7 +12,7 @@ Trasformare l'idea in una **analysis request feasible** che calcoli l'impatto co
   - Carico termico estivo per m² / classe energetica (fonte: dato tecnico citato, es. Enea/Atlante).
   - COP/EER del condizionatore per classe (fonte dichiarata, es. etichetta energetica).
   - kWh addizionali per ΔT setpoint (26→24°C): ricavato dal modello termico, non stimato a occhio.
-  - Prezzo energia: PUN (storico/stimato) da `work/pun-forecast` / fonte ARERA — mai inventato.
+  - Prezzo energia: PUN (storico/stimato) da `work/seo/pun-forecast` / fonte ARERA — mai inventato.
   - Consumo riferimento famiglie (es. 2.700 kWh/anno, ma il valore usato deve essere esplicito).
 - **Output:** variazione % spesa cooling calcolata = (kWh_24 − kWh_26) × prezzo / spesa base. La % esce dal calcolo, non viene assunta.
 - **Disciplina fonti:** ogni assunzione (COP, carico, ΔT, prezzo) documentata in una nota method; niente numeri senza fonte o senza calcolo di supporto.

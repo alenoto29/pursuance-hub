@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Catalogo offerte baked-in dal normalizzatore harness
-Il blocco SHALL includere inline (a build time) il catalogo offerte generato da `work/conversion-harness/scripts/normalize_ops_offers.py`, filtrato a segmento B2C e `is_currently_available = Yes`, con data snapshot della fonte.
+Il blocco SHALL includere inline (a build time) il catalogo offerte generato da `work/seo/conversion-harness/scripts/normalize_ops_offers.py`, filtrato a segmento B2C e `is_currently_available = Yes`, con data snapshot della fonte.
 
 #### Scenario: Rigenerazione catalogo
 - **WHEN** il CSV Ops viene aggiornato e il build viene rieseguito

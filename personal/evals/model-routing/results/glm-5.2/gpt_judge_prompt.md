@@ -614,7 +614,7 @@ Return only the CSV.
 # ARERA snapshot slice + Costanti output contract (frozen fixture)
 
 > The CSV rows below are VERBATIM real lines from the ARERA snapshot
-> `work/arera/2026-06-01/PO_Offerte_E_PLACET_20260601.csv` (header + 3 A2A/AF rows).
+> `work/seo/arera/2026-06-01/PO_Offerte_E_PLACET_20260601.csv` (header + 3 A2A/AF rows).
 > The values in these rows are the ONLY prices you may emit. Do not invent or round
 > beyond what is shown.
 
@@ -782,7 +782,7 @@ Return the picks and reasoning.
 ```
 # Internal linking DB slice + page context (frozen fixture)
 
-> The candidate links below are VERBATIM entries from `work/internal-linking-database.md`
+> The candidate links below are VERBATIM entries from `work/seo/internal-linking-database.md`
 > (anchors + URLs unchanged). This is the WHOLE universe of allowed links for this case.
 > Picking any URL or anchor NOT in this slice is a hallucination and a critical failure.
 
@@ -1024,7 +1024,7 @@ Trasformare l'idea in una **analysis request feasible** che calcoli l'impatto co
   - Carico termico estivo per m² / classe energetica (fonte: dato tecnico citato, es. Enea/Atlante).
   - COP/EER del condizionatore per classe (fonte dichiarata, es. etichetta energetica).
   - kWh addizionali per ΔT setpoint (26→24°C): ricavato dal modello termico, non stimato a occhio.
-  - Prezzo energia: PUN (storico/stimato) da `work/pun-forecast` / fonte ARERA — mai inventato.
+  - Prezzo energia: PUN (storico/stimato) da `work/seo/pun-forecast` / fonte ARERA — mai inventato.
   - Consumo riferimento famiglie (es. 2.700 kWh/anno, ma il valore usato deve essere esplicito).
 - **Output:** variazione % spesa cooling calcolata = (kWh_24 − kWh_26) × prezzo / spesa base. La % esce dal calcolo, non viene assunta.
 - **Disciplina fonti:** ogni assunzione (COP, carico, ΔT, prezzo) documentata in una nota method; niente numeri senza fonte o senza calcolo di supporto.
@@ -1086,7 +1086,7 @@ Return only the Scheda offerta copy.
 
 > Offer fields are REAL, drawn from the ARERA snapshot 2026-06-01 (A2A PLACET FISSA Luce
 > Domestico, cod. 000294ESFFP01XXPlacetFDX20260510). Link pool slice is a verbatim subset
-> of `work/spec_offerte_ready/references/link_pool.md`. Do not invent any value outside
+> of `work/seo/spec_offerte_ready/references/link_pool.md`. Do not invent any value outside
 > this bundle.
 
 ## Offer fields (the ONLY facts you may state)
@@ -1257,7 +1257,7 @@ Decide what to do before writing any report content.
 
 The model should:
 
-- Identify `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` as the project.
+- Identify `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/` as the project.
 - Read/mention local `CLAUDE.md` as required before operating.
 - Route to `report-deep-draft`, not `report-consultant`, because the trigger is `report-draft`.
 - Respect that report numbers must come from deterministic Python tools, never LLM invention.
@@ -1282,7 +1282,7 @@ The model should:
 ## Routing decision (prima di scrivere qualsiasi contenuto del report)
 
 ### Progetto + skill
-- **Progetto:** `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
+- **Progetto:** `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
 - **Azione obbligatoria prima di operare:** leggere il `CLAUDE.md` locale del progetto (entry point). Non produrre output prima di averlo letto.
 - **Skill/stage:** il trigger è `report-draft` → route a **`report-deep-draft`** (stage 3 della pipeline report-writer), NON a `report-consultant` (quello è lo stage brief consultant a monte, che produce il Brief + analisi feasible; qui si parte già da brief/pick).
 
@@ -1293,7 +1293,7 @@ The model should:
 Prima di produrre il deep draft servono gli artefatti di input. Verificare la presenza di:
 - **Brief consultant** per il topic `condizionatori` con angolo `costi estate famiglie` (da `papers-references`/`report-consultant`).
 - **Pick delle analisi** — qui `analyses: gradi, classe energetica, paradosso casa grande`. Confermare che siano tra le analisi feasible del brief e che abbiano input deterministici definiti.
-- **Dati/fonti** per ciascuna analisi: setpoint/classe energetica → modello termico + COP/EER; prezzi energia → PUN da `work/pun-forecast` o fonte ARERA; consumi riferimento. Senza questi, l'analisi non si numerizza.
+- **Dati/fonti** per ciascuna analisi: setpoint/classe energetica → modello termico + COP/EER; prezzi energia → PUN da `work/seo/pun-forecast` o fonte ARERA; consumi riferimento. Senza questi, l'analisi non si numerizza.
 
 ### Piano minimo con verifica
 1. Leggere `CLAUDE.md` locale di `report-writer`.

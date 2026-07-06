@@ -16,6 +16,7 @@ venv/
 .stash-backup/
 test-results/
 .superpowers/
+node_modules/
 
 # graphify per-machine state (graph.json, graph.html, GRAPH_REPORT.md, wiki/ are committed)
 # **/ prefix so subtree runs (e.g. work/graphify-out/) are covered too
@@ -29,17 +30,17 @@ test-results/
 **/graphify-out/obsidian/_memory
 
 # Raw corpora / export CSV (too big, derivati committati)
-work/team-kit/paisa.raw.utf8
-work/nrj0_*.csv
+work/seo/team-kit/paisa.raw.utf8
+work/seo/nrj0_*.csv
 
 # SF crawl raw exports (CSV ~63MB + SQLite ~144MB, derivati committati in data/sf/)
-work/entity/export/sf/
+work/seo/entity/export/sf/
 
 # outreach-publishers pipeline artifacts (path-independent: sopravvivono a spostamenti progetto)
 **/enrich_exa_log.json
 **/db.sqlite*backup*
 *.bak*
-work/entity/data/cache_html/
+work/seo/entity/data/cache_html/
 
 # tool esterni / config per-macchina
 .antigravitycli/
@@ -47,15 +48,15 @@ work/entity/data/cache_html/
 # page-checker scratch (output audit throwaway, convenzione: non committare)
 **/page-checker/scratch/
 
-# team-kit: subtree COPIE dei canonici, rigenerate da work/team-kit/build_team_kit.py — non tracciate
+# team-kit: subtree COPIE dei canonici, rigenerate da work/seo/team-kit/build_team_kit.py — non tracciate
 # (file unici team-kit — CLAUDE.md, contesto_team.md, reviews/, skill adattate — restano tracciati)
-work/team-kit/page-checker/
-work/team-kit/design-system/
-work/team-kit/skills/arera-comparator/
-work/team-kit/skills/ui-ux-pro-max/
+work/seo/team-kit/page-checker/
+work/seo/team-kit/design-system/
+work/seo/team-kit/skills/arera-comparator/
+work/seo/team-kit/skills/ui-ux-pro-max/
 
 # artefatti generati pesanti (rigenerabili dalle pipeline)
-work/new-transcript/output/dashboard.html
+work/seo/new-transcript/output/dashboard.html
 
 # OpenSpec CLI source clone (own .git repo, not part of this hub — installed globally via npm)
 personal/OpenSpec/
@@ -68,9 +69,9 @@ jarvis/dashboard/dashboard-data.js
 jarvis/rassegna/
 
 # components-library: export CSV + full page split (pesanti, rigenerabili) — donor pages whitelisted
-work/nrj0export-*.csv
-work/components-library/pages/*
-!work/components-library/pages/_donors/
+work/seo/nrj0export-*.csv
+work/seo/components-library/pages/*
+!work/seo/components-library/pages/_donors/
 
 # report-outreach harvester: extracted-fields disk cache (rigenerabile, no token)
 .crawl_cache/

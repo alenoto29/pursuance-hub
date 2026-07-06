@@ -1,11 +1,11 @@
 ## Why
 
-Colleagues need to insert reusable components (from `work/components-library/`) into papernest.it pages without knowing HTML or component internals — either during page creation (from a brief) or into existing pages. No standardized, safe mechanism exists today: text gets invented, styles get dropped, and markup drifts from the donor.
+Colleagues need to insert reusable components (from `work/seo/components-library/`) into papernest.it pages without knowing HTML or component internals — either during page creation (from a brief) or into existing pages. No standardized, safe mechanism exists today: text gets invented, styles get dropped, and markup drifts from the donor.
 
 ## What Changes
 
-- New skill at `work/components-library/skills/component-inserter/SKILL.md`
-- New CLAUDE.md at `work/components-library/CLAUDE.md` with keyword triggers (zero setup for cloned repo)
+- New skill at `work/seo/components-library/skills/component-inserter/SKILL.md`
+- New CLAUDE.md at `work/seo/components-library/CLAUDE.md` with keyword triggers (zero setup for cloned repo)
 - Colleagues can request any component by `display_name` in natural Italian; skill resolves to the correct `components/<id>/`
 - Two insertion scenarios enforced by skill:
   - **Scenario A** — page does not exist yet: component adapted from section brief, returned standalone
@@ -26,8 +26,8 @@ _(none — no existing spec-level requirements change)_
 
 ## Impact
 
-- **New files**: `work/components-library/skills/component-inserter/SKILL.md`, `work/components-library/CLAUDE.md`
-- **Read-only dependencies**: `work/components-library/components/<id>/code.html`, `meta.json` (all 21 components)
-- **Reuses**: insertion rules already in `work/components-library/scripts/build_library.py::build_prompt()`
+- **New files**: `work/seo/components-library/skills/component-inserter/SKILL.md`, `work/seo/components-library/CLAUDE.md`
+- **Read-only dependencies**: `work/seo/components-library/components/<id>/code.html`, `meta.json` (all 21 components)
+- **Reuses**: insertion rules already in `work/seo/components-library/scripts/build_library.py::build_prompt()`
 - **No code changes** to existing scripts or library pipeline
 - **Root CLAUDE.md**: no change needed — trigger lives in project-local CLAUDE.md

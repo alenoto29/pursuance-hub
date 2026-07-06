@@ -12,7 +12,7 @@
 
 ## 3. Dedup project + setup detail
 
-- [ ] 3.1 Shrink §Progetti inline table to high-traffic rows + pointer to `work/PROJECTS.md`
+- [ ] 3.1 Shrink §Progetti inline table to high-traffic rows + pointer to `work/seo/PROJECTS.md`
 - [ ] 3.2 Remove §Setup gotchas already covered by `docs/RULES.md` / local project CLAUDE.md
 - [ ] 3.3 Re-measure `wc -l`
 

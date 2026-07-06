@@ -4,7 +4,7 @@ L'outreach di Papernest oggi è frammentato in engine scollegati: `outreach-plan
 
 ## What Changes
 
-- **Nuova skill 1 "outreach-hub"** (`work/new-off-page/outreach-engine/skills/`): documenta principi e processo di outreach + engine di **daily-enrich** che ri-lancia la discovery sui topic già fatti e arricchisce il DB dashboard. Trigger frase: `espandi il database di PR` (solo manuale, niente cron).
+- **Nuova skill 1 "outreach-hub"** (`work/seo/new-off-page/outreach-engine/skills/`): documenta principi e processo di outreach + engine di **daily-enrich** che ri-lancia la discovery sui topic già fatti e arricchisce il DB dashboard. Trigger frase: `espandi il database di PR` (solo manuale, niente cron).
 - **journalist-finder (skill 3) — output esteso**: oltre alla CSV per-topic, i candidati confluiscono nel DB dashboard LIVE. **BREAKING** rispetto al contratto attuale (oggi scrive solo CSV, non legge/scrive il DB dashboard).
 - **outreach-publishers backend — nuova logica di import**: endpoint/funzione di upsert con **dedup pre-insert** (match per email E nome+cognome contro i 2817 esistenti, skip se presente, idempotente) + colonne `auto_added` e `data_added` sulla tabella giornalisti.
 - **outreach-publishers dashboard — nuovo tab** che lista i contatti auto-aggiunti con la sola `data_added` (niente stato outreach).
@@ -23,7 +23,7 @@ L'outreach di Papernest oggi è frammentato in engine scollegati: `outreach-plan
 
 ## Impact
 
-- **Codice**: `work/new-off-page/outreach-engine/skills/` (skill 1 nuova); `work/new-off-page/outreach-publishers/backend/` (upsert + dedup + migrazione schema: colonne `auto_added`/`data_added`); `work/new-off-page/outreach-publishers/dashboard/` (nuovo tab); `work/new-off-page/OFFPAGE-SKILLS/PR/skills/journalist-finder/` (step extra: push a dashboard oltre CSV).
+- **Codice**: `work/seo/new-off-page/outreach-engine/skills/` (skill 1 nuova); `work/seo/new-off-page/outreach-publishers/backend/` (upsert + dedup + migrazione schema: colonne `auto_added`/`data_added`); `work/seo/new-off-page/outreach-publishers/dashboard/` (nuovo tab); `work/seo/new-off-page/OFFPAGE-SKILLS/PR/skills/journalist-finder/` (step extra: push a dashboard oltre CSV).
 - **Dati / infra**: scritture dirette sul DB SQLite LIVE su Fly.io. Migrazione schema additiva (nuove colonne nullable). Dedup garantisce idempotenza.
 - **Routing/docs**: `personal/skills/ROUTING.md` (3 voci), `CONTEXT.md` (già aggiornato), ADR `vault/decisions/2026-06-01_outreach-suite-unified-dashboard-db.md` (già scritto).
 - **Test**: i 18 test di journalist-finder restano (skill in-place); nuovi test per dedup/idempotenza dell'upsert.

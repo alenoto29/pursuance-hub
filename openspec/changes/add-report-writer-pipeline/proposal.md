@@ -43,7 +43,7 @@ La pipeline report off-page esiste ma è sottile: papers-references produce il B
 
 ## Impact
 
-- Affected: tutto `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
+- Affected: tutto `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/`.
 - Read-only deps: `papers-references/<TOPIC>/brief.md` (via `intent.md` ora), snapshot ARERA, team-kit/italian-proofreader.
 - CONTEXT.md: aggiornare **dopo** che la pipeline è built (`Report (off-page)`, `report-writer (progetto)`, `Brief consultant`, nuovi termini brief).
 - OpenSpec change `add-condizionatori-spagna-model`: `condizionatori-spagna/` diventa reference implementation di `analyzer` — nessuna modifica al codice, solo riposizionamento.

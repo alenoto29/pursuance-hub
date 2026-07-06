@@ -1,13 +1,13 @@
 ## Why
 
-The root `CLAUDE.md` loads on every session — ~340 lines are a recurring token tax on every task, and a long file dilutes signal (both model and human skim past length). Most of the file earns its length as a routing index (pointers to `work/PROJECTS.md`, `personal/skills/ROUTING.md`, `docs/RULES.md`, `CONTEXT.md`, `vault/decisions/`). But ~70 lines of generic agent-guideline prose (§2 Simplicity First, §3 Surgical Changes) plus some inline project/setup detail duplicate what already-linked files say. Trim the padding, keep every routing pointer and hard gate, so the file reads as a tight contract instead of a wall.
+The root `CLAUDE.md` loads on every session — ~340 lines are a recurring token tax on every task, and a long file dilutes signal (both model and human skim past length). Most of the file earns its length as a routing index (pointers to `work/seo/PROJECTS.md`, `personal/skills/ROUTING.md`, `docs/RULES.md`, `CONTEXT.md`, `vault/decisions/`). But ~70 lines of generic agent-guideline prose (§2 Simplicity First, §3 Surgical Changes) plus some inline project/setup detail duplicate what already-linked files say. Trim the padding, keep every routing pointer and hard gate, so the file reads as a tight contract instead of a wall.
 
 Decided 2026-07-05: a hard "keep under 200" is rejected as arbitrary — the metric is "does each line prevent-a-mistake or route-correctly", not line count. 200 would force cutting live routing; ~260 is the realistic floor that keeps every invariant.
 
 ## What Changes
 
 - Compress generic guideline prose (§2 Simplicity First, §3 Surgical Changes) — same rules, fewer lines.
-- Shrink the §Progetti inline table to the high-traffic rows + a pointer to `work/PROJECTS.md` (removes duplication with the full registry).
+- Shrink the §Progetti inline table to the high-traffic rows + a pointer to `work/seo/PROJECTS.md` (removes duplication with the full registry).
 - Deduplicate §Setup gotchas already fully covered by `docs/RULES.md` / local project CLAUDE.md.
 - Net target: ~340 → **≤ 260 lines**, without dropping any routing pointer, hard gate, or the task-triage reflex just added to §1.
 - Every cut is either **compression** (same instruction, tighter) or **delegation** (content already lives in a linked file) — never deletion of a live instruction with no home.

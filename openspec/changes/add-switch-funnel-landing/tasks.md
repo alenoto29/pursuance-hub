@@ -2,10 +2,10 @@
 
 ## 1. Setup e dati
 
-- [x] 1.1 Creare `work/conversion-harness/landing/` con README (scopo, come si builda, come si deploya in Gutenberg)
+- [x] 1.1 Creare `work/seo/conversion-harness/landing/` con README (scopo, come si builda, come si deploya in Gutenberg)
 - [x] 1.2 Rigenerare `offer_catalog.from_ops.csv` con `normalize_ops_offers.py` dal CSV Ops corrente e verificare i test del normalizzatore
 - [x] 1.3 Script build `landing/build_catalog.py`: filtra B2C + `is_currently_available=Yes`, emette JSON compatto con data snapshot da iniettare nel bundle inline
-- [x] 1.4 Leggere gate ppn-design-system (`work/design-system/CLAUDE.md`) + token `design_tokens.css`; consultare `ui-ux-pro-max` e `work/ux-guidelines/ux-principles.json` per pattern conversione (reference only, token papernest intoccabili)
+- [x] 1.4 Leggere gate ppn-design-system (`work/seo/design-system/CLAUDE.md`) + token `design_tokens.css`; consultare `ui-ux-pro-max` e `work/seo/ux-guidelines/ux-principles.json` per pattern conversione (reference only, token papernest intoccabili)
 
 ## 2. Shell del funnel
 

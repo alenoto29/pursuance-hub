@@ -1,7 +1,7 @@
 # spec: grill-off
 
 **Tipo**: Skill (param stage)
-**Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/grill-off/SKILL.md`
+**Path**: `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/grill-off/SKILL.md`
 **Model tier**: opus-xhigh
 **Trigger**: `/grill-off stage:intent|structure|issue`
 

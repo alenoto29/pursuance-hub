@@ -56,7 +56,7 @@ The pipeline SHALL regenerate a knowledge graph from the corpus via graphify, an
 - **AND** rule-to-rule `related` links are traversable in the graph
 
 ### Requirement: Portable export
-The pipeline SHALL copy the built corpus and graph into `work/team-kit/skills/ppn-design-system/data/` so the shared skill is self-contained.
+The pipeline SHALL copy the built corpus and graph into `work/seo/team-kit/skills/ppn-design-system/data/` so the shared skill is self-contained.
 
 #### Scenario: Export after build
 - **WHEN** the corpus and graph are built

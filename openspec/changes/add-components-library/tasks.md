@@ -2,7 +2,7 @@
 
 ## 1. Pipeline foundation
 
-- [x] 1.1 Create `work/components-library/` scaffold + `.gitignore` rules (CSV export, full `pages/`; donor whitelist mechanism)
+- [x] 1.1 Create `work/seo/components-library/` scaffold + `.gitignore` rules (CSV export, full `pages/`; donor whitelist mechanism)
 - [x] 1.2 Write `00_split_export.py` (CSV `Content` column → `pages/<slug>.html`, collision-safe, deterministic) and run on `nrj0export-09-06.csv` — 1017 files
 - [x] 1.3 Write `01_scan_candidates.py` (ppn-* + raw-HTML pattern scan, ranked report) and run — `candidates_report.md` produced
 
@@ -24,7 +24,7 @@
 
 ## 4. (Deferred) Claude Code insertion skill — optional superset for Alessandro
 
-- [ ] 4.1 Build skill via skill-builder in `work/skills/component-inserter/` (SKILL.md anatomy; caveman:ultra) — only if the portable prompt proves insufficient
+- [ ] 4.1 Build skill via skill-builder in `work/seo/skills/component-inserter/` (SKILL.md anatomy; caveman:ultra) — only if the portable prompt proves insufficient
 - [ ] 4.2 QA gate helpers (style collision + namespacing, duplicate anchors, byte-identity check, well-formedness) as deterministic scripts
 - [ ] 4.3 Register route in `personal/skills/ROUTING.md`
 

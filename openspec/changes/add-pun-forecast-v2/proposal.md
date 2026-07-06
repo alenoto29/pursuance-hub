@@ -2,7 +2,7 @@
 
 ## Why
 
-pun-forecast v1 forecasts daily PUN 30 days ahead with weak honesty guarantees: no exogenous drivers, a single point forecast, and a backtest that does not reflect how the product is actually consumed. The grill of 2026-06-10 (ADR `vault/decisions/2026-06-10_pun-v2-weekly-product-honest-backtest.md`) locked a different product: a **weekly forecast D+1..D+7, daily with calibrated p10–p90 band**, published only if it beats seasonal-naive on every horizon, with a committed append-only forecast archive as track record. The data spike (2026-06-10, `work/pun-forecast/docs/superpowers/2026-06-10-pun-v2-data-spike.md`) verified all fetches programmatically — GME MGP hourly, GME MGP-GAS, Open-Meteo Previous Runs — removing the main build risk. v2 is now buildable.
+pun-forecast v1 forecasts daily PUN 30 days ahead with weak honesty guarantees: no exogenous drivers, a single point forecast, and a backtest that does not reflect how the product is actually consumed. The grill of 2026-06-10 (ADR `vault/decisions/2026-06-10_pun-v2-weekly-product-honest-backtest.md`) locked a different product: a **weekly forecast D+1..D+7, daily with calibrated p10–p90 band**, published only if it beats seasonal-naive on every horizon, with a committed append-only forecast archive as track record. The data spike (2026-06-10, `work/seo/pun-forecast/docs/superpowers/2026-06-10-pun-v2-data-spike.md`) verified all fetches programmatically — GME MGP hourly, GME MGP-GAS, Open-Meteo Previous Runs — removing the main build risk. v2 is now buildable.
 
 ## What Changes
 
@@ -35,7 +35,7 @@ Out of scope: public landing page, Monday textual report (Alessandro writes it),
 
 ## Impact
 
-- **Code**: `work/pun-forecast/` — all pipeline scripts renumbered, `lib/` extended (new gas parser, meteo fetcher, UTC canonicalization, quantile model, conformal calibration), `config.yaml` reshaped, `dashboard.html` rewritten for the weekly product. `model_b.py` removed at cutover.
+- **Code**: `work/seo/pun-forecast/` — all pipeline scripts renumbered, `lib/` extended (new gas parser, meteo fetcher, UTC canonicalization, quantile model, conformal calibration), `config.yaml` reshaped, `dashboard.html` rewritten for the weekly product. `model_b.py` removed at cutover.
 - **Tests**: 16 v1 tests migrated explicitly; new tests for DST (2024-03-31 = 23 rows, 2024-10-27 = 25), UTC continuity, gas parser, information-set lags, calibration coverage, archive schema, gate logic.
 - **Dependencies**: + `lightgbm`, `holidays` (project `.venv`, zero budget — all sources free/no key; ENTSO-E token pending, unused in v2).
 - **Data/Git**: new committed path `data/forecasts/` (gitignore exception); `data/raw/zips/` + `data/raw/meteo/` stay gitignored.

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Routing pointers preserved
-The trimmed CLAUDE.md SHALL retain a working pointer to each authoritative index: `work/PROJECTS.md`, `work/PROJECTS_INACTIVE.md`, `personal/skills/ROUTING.md`, `docs/RULES.md`, `CONTEXT.md`, and `vault/decisions/`.
+The trimmed CLAUDE.md SHALL retain a working pointer to each authoritative index: `work/seo/PROJECTS.md`, `work/seo/PROJECTS_INACTIVE.md`, `personal/skills/ROUTING.md`, `docs/RULES.md`, `CONTEXT.md`, and `vault/decisions/`.
 
 #### Scenario: A pointer would be removed
 - **WHEN** the trimmed CLAUDE.md is diffed against the pre-trim baseline

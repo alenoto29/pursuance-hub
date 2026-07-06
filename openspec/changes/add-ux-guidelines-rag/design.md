@@ -32,7 +32,7 @@ Visual conformance for papernest.it components is already gated by `ppn-design-s
 
 **D7 — Bounded crawl.** Seed + 1-hop, same-domain, per-site page cap, everything dropped is logged. Bump to 2 hops only if v1 harvest log shows misses.
 
-**D8 — Portability via export step.** Pipeline lives in `work/ux-guidelines/` (heavy, yours). Built corpus + graph are copied into `work/team-kit/skills/ppn-design-system/data/` so the mirrored skill carries its own data.
+**D8 — Portability via export step.** Pipeline lives in `work/seo/ux-guidelines/` (heavy, yours). Built corpus + graph are copied into `work/seo/team-kit/skills/ppn-design-system/data/` so the mirrored skill carries its own data.
 
 ## Risks / Trade-offs
 

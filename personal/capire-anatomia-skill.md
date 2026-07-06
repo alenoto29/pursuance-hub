@@ -1,6 +1,6 @@
 # Anatomia di una skill — capire ogni sezione, con esempi veri
 
-> **Per me.** Questo file serve a capire in profondità *cosa* va in ogni sezione di una `SKILL.md` e *perché*. Non è teoria astratta — uso una skill reale del mio repo, `work/skills/arera-comparator/SKILL.md`, come esempio filo rosso per ogni sezione. Così vedo come la teoria si traduce in pratica nel mio stesso lavoro.
+> **Per me.** Questo file serve a capire in profondità *cosa* va in ogni sezione di una `SKILL.md` e *perché*. Non è teoria astratta — uso una skill reale del mio repo, `work/seo/skills/arera-comparator/SKILL.md`, come esempio filo rosso per ogni sezione. Così vedo come la teoria si traduce in pratica nel mio stesso lavoro.
 >
 > **Metodo di lettura.** Per ogni sezione trovi: cosa è, perché esiste, esempio dal mio repo, errore tipico che devo evitare, una domanda di auto-verifica.
 

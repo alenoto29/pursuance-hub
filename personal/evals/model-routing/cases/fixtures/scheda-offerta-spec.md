@@ -2,7 +2,7 @@
 
 > Offer fields are REAL, drawn from the ARERA snapshot 2026-06-01 (A2A PLACET FISSA Luce
 > Domestico, cod. 000294ESFFP01XXPlacetFDX20260510). Link pool slice is a verbatim subset
-> of `work/spec_offerte_ready/references/link_pool.md`. Do not invent any value outside
+> of `work/seo/spec_offerte_ready/references/link_pool.md`. Do not invent any value outside
 > this bundle.
 
 ## Offer fields (the ONLY facts you may state)

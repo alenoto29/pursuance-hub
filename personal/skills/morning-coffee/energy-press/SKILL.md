@@ -22,13 +22,13 @@ Da popolare dopo 3-5 usi reali.
 - **Comunicati spacciati per news**: PR aziendali fornitori non sono notizie → segnalare la fonte, distinguere fatto da marketing
 - **Macro senza impatto**: prezzo gas TTF a livello europeo non cambia il lavoro SEO → tradurre sempre in "cosa significa per papernest/cluster"
 - **Date vecchie**: news di settimane fa in cima a Google → solo ultimi 1-3 giorni (max 7 se topic caldo)
-- **Competitor sbagliati**: focus sui fornitori dei cluster attivi (A2A, Eni, Sorgenia, Edison, Enel + quelli in `work/operating-system/CLAUDE.md`)
+- **Competitor sbagliati**: focus sui fornitori dei cluster attivi (A2A, Eni, Sorgenia, Edison, Enel + quelli in `work/seo/operating-system/CLAUDE.md`)
 - **ARERA rumore**: delibere continue, molte tecniche → tenere solo ciò che tocca prezzi tutelati/mercato libero/bonus retail
 
 ## Runtime Rules
 1. **Finestra temporale**: ultimi 1-3 giorni (max 7 se topic rilevante secco). Ogni voce con data esplicita
 2. **Fonti prioritarie**: QualEnergia, Staffetta Quotidiana, ARERA (arera.it/comunicati), Il Sole 24 Ore energia, siti ufficiali fornitori, Trovaprezzi/SosTariffe per offerte
-3. **Cluster-aware**: leggere i cluster attivi da `work/operating-system/CLAUDE.md` e privilegiare news su quei fornitori
+3. **Cluster-aware**: leggere i cluster attivi da `work/seo/operating-system/CLAUDE.md` e privilegiare news su quei fornitori
 4. **Filtro azionabilità**: ogni voce passa il test "questo cambia qualcosa nel lavoro SEO/off-page/offerte di Alessandro?"
 5. **Mai inventare numeri/prezzi**: citare solo cifre con fonte. Se non c'è fonte, non includere la cifra
 6. **Output**: ~350 parole, max 400
@@ -36,7 +36,7 @@ Da popolare dopo 3-5 usi reali.
 ## Workflow
 
 ### 1. Context cluster
-Leggere la tabella "Cluster status" in `work/operating-system/CLAUDE.md` → lista fornitori prioritari del momento.
+Leggere la tabella "Cluster status" in `work/seo/operating-system/CLAUDE.md` → lista fornitori prioritari del momento.
 
 ### 2. Ricerca (WebSearch parallele)
 - `mercato energia luce gas Italia news` (ultimi 3 giorni)

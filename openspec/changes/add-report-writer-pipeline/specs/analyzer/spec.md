@@ -1,7 +1,7 @@
 # spec: analyzer
 
 **Tipo**: Skill (authoring per-topic)
-**Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/analyzer/SKILL.md`
+**Path**: `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/analyzer/SKILL.md`
 **Model tier**: opus-xhigh
 **Trigger**: `/analyzer scan topic:<TOPIC>` · `/analyzer deepen topic:<TOPIC>` · `/analyzer fix:<fix_analysis_brief.md>`
 

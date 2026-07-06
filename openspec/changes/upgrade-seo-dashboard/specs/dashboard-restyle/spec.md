@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Papernest brand tokens
-The dashboard stylesheet SHALL be rebuilt on CSS custom properties sourced from `work/design-system/design_tokens.css` (palette, typography scale, spacing), with Avenir + system fallback. The agent SHALL read `work/design-system/CLAUDE.md` before writing HTML/CSS (project gate).
+The dashboard stylesheet SHALL be rebuilt on CSS custom properties sourced from `work/seo/design-system/design_tokens.css` (palette, typography scale, spacing), with Avenir + system fallback. The agent SHALL read `work/seo/design-system/CLAUDE.md` before writing HTML/CSS (project gate).
 
 #### Scenario: Tokens drive components
 - **WHEN** the restyle ships

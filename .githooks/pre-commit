@@ -5,7 +5,7 @@
 #
 # Attivazione (1 volta per laptop): git config core.hooksPath .githooks
 
-python3 work/skills/contract-checks/run_all.py
+python3 work/seo/skills/contract-checks/run_all.py
 status=$?
 
 if [ "$status" -ne 0 ]; then

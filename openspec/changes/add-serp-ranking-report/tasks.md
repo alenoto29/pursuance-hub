@@ -1,9 +1,9 @@
 ## 1. Project scaffold
 
-- [x] 1.1 Create `work/serp-ranking/` with `data/runs/` directory
+- [x] 1.1 Create `work/seo/serp-ranking/` with `data/runs/` directory
 - [x] 1.2 Add `keywords.txt` with a few seed keywords (one per line, `#` comments allowed)
 - [x] 1.3 Add `serper.env.example` (placeholder key) and confirm `serper.env` is gitignored by the existing `*.env` rule
-- [x] 1.4 Write `work/serp-ranking/CLAUDE.md` (entry point: what it is, how to run, Serper key setup, cost note, deferred items)
+- [x] 1.4 Write `work/seo/serp-ranking/CLAUDE.md` (entry point: what it is, how to run, Serper key setup, cost note, deferred items)
 
 ## 2. Serper client + rank logic
 

@@ -6,7 +6,7 @@ Il mercato IT converte solo tramite call center (war-room §4: transformation ra
 
 ## What Changes
 
-- Nuova landing funnel come **HTML unico per blocco Gutenberg** (pattern `codice_testo.html`: zero plugin, JS in `setTimeout`+try/catch, no handler inline), in `work/conversion-harness/landing/`
+- Nuova landing funnel come **HTML unico per blocco Gutenberg** (pattern `codice_testo.html`: zero plugin, JS in `setTimeout`+try/catch, no handler inline), in `work/seo/conversion-harness/landing/`
 - Funnel a schermate: hero + bivio (OCR stub / manuale) → consumi (tap one-step auto-advance + form) → offerte ranked → step dati 1-2-3 (intestatario → IBAN → documenti+CF) → submit stub
 - Catalogo offerte B2C **baked-in a build time** da `scripts/normalize_ops_offers.py` (fonte CSV ONR) → bundle JS inline; ranking client-side deterministico sui consumi reali dello user
 - Validazione codice fiscale checksum client-side (calcolatore completo = fase 2)
@@ -30,8 +30,8 @@ _(nessuna — `openspec/specs/` non contiene capability esistenti toccate da que
 
 ## Impact
 
-- **Nuovo codice**: `work/conversion-harness/landing/` (HTML unico + eventuale build script per iniettare il catalogo)
-- **Riuso**: `work/conversion-harness/scripts/normalize_ops_offers.py` + `fixtures/offer_catalog.from_ops.csv`; pattern UI/vincoli da `work/landing-risparmio/cta-simulatore.html` (prefisso classi NUOVO, no `.ckq-`)
-- **Dipendenze dati**: `work/landing-risparmio/Italy O&R __ Ops offers overview - Energy.csv` (fonte Ops, refresh manuale)
-- **Design**: gate ppn-design-system; reference UX `ui-ux-pro-max` + `work/ux-guidelines/ux-principles.json`
+- **Nuovo codice**: `work/seo/conversion-harness/landing/` (HTML unico + eventuale build script per iniettare il catalogo)
+- **Riuso**: `work/seo/conversion-harness/scripts/normalize_ops_offers.py` + `fixtures/offer_catalog.from_ops.csv`; pattern UI/vincoli da `work/seo/landing-risparmio/cta-simulatore.html` (prefisso classi NUOVO, no `.ckq-`)
+- **Dipendenze dati**: `work/seo/landing-risparmio/Italy O&R __ Ops offers overview - Energy.csv` (fonte Ops, refresh manuale)
+- **Design**: gate ppn-design-system; reference UX `ui-ux-pro-max` + `work/seo/ux-guidelines/ux-principles.json`
 - **Fuori scope v1**: OCR engine, endpoint lead `/admin`, e-sign, calcolatore CF completo, invio callback — tutti fase 2 (apre con spike `/it/cambio`)

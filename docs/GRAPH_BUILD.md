@@ -9,13 +9,13 @@ Quando Alessandro dice **"crea il grafo"** / "build the graph" / simile (riferit
 - `personal/` (intera — skills, docs, 29/, come-funziona-il-mio-sistema.md)
 - Tutti i `**/CLAUDE.md`, `**/SKILL.md`, `**/SPEC.md`, `**/README.md`, `**/PIANO.md` nested
 - `personal/skills/ROUTING.md`
-- `work/skills/` (skill condivise, contract-checks, input-sanitizer, seo-audit, ecc.)
+- `work/seo/skills/` (skill condivise, contract-checks, input-sanitizer, seo-audit, ecc.)
 
 **Exclude:**
-- `work/transcript/` (dati grezzi)
+- `work/seo/transcript/` (dati grezzi)
 - `graphify-out/` (output, non input)
 - `.tmp/`, `__pycache__/`, `.claude/`, `.obsidian/`
-- Dati operativi: CSV, XML, PDF generati, output pipeline in `work/*/output/` e simili
+- Dati operativi: CSV, XML, PDF generati, output pipeline in `work/seo/*/output/` e simili
 
 **Steps:**
 
@@ -34,4 +34,4 @@ Quando Alessandro dice **"crea il grafo"** / "build the graph" / simile (riferit
    ```
    File per-macchina (`.graphify_python`, `cache/`, `cost.json`, `manifest.json`) sono in `.gitignore` — non verranno aggiunti.
 
-**Estendere lo scope dopo**: se serve anche il contenuto di un progetto specifico, lanciare successivamente `/graphify work/<progetto> --update --wiki` per fare un merge incrementale senza ricostruire da zero.
+**Estendere lo scope dopo**: se serve anche il contenuto di un progetto specifico, lanciare successivamente `/graphify work/seo/<progetto> --update --wiki` per fare un merge incrementale senza ricostruire da zero.

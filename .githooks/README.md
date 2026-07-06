@@ -14,7 +14,7 @@ Da quel momento Git usa gli hook qui dentro invece di `.git/hooks/`.
 ## Hook attivi
 
 ### `pre-commit` — contract-check gate
-Lancia `work/skills/contract-checks/run_all.py` prima di ogni commit.
+Lancia `work/seo/skills/contract-checks/run_all.py` prima di ogni commit.
 - **FAIL** (exit 1) → commit **bloccato** (contratto rotto: ROUTING ref mancante, data.json assente/corrotto, ecc.)
 - **WARN** (exit 0) → commit passa con avviso (es. cannibalization H2 duplicate)
 

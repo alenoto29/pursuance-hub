@@ -2,11 +2,11 @@
 """Aggrega le fonti del sistema in un singolo dashboard-data.json per la UI.
 
 Fonti (tutte locali, nessuna API live):
-  - Cluster status + Metric  -> work/operating-system/CLAUDE.md (parse tabelle MD)
-  - SEO KPI + delta          -> work/seo-dashboard/data/gsc/28d_queries.json
-  - Progetti WIP             -> work/*/CLAUDE.md (escludendo PROJECTS_INACTIVE.md)
+  - Cluster status + Metric  -> work/seo/operating-system/CLAUDE.md (parse tabelle MD)
+  - SEO KPI + delta          -> work/seo/seo-dashboard/data/gsc/28d_queries.json
+  - Progetti WIP             -> work/seo/*/CLAUDE.md (escludendo PROJECTS_INACTIVE.md)
   - Git stats                -> git log
-  - Night-run ultimo         -> work/operating-system/night-runs/<date>/
+  - Night-run ultimo         -> work/seo/operating-system/night-runs/<date>/
   - Pending decisions        -> vault/*decision*.md con check-back < oggi+7
   - Todo                     -> jarvis/dashboard/todo.md
 
@@ -146,8 +146,8 @@ def seo() -> dict:
 
 def inactive_projects() -> set[str]:
     md = read(WORK / "PROJECTS_INACTIVE.md")
-    # match nomi tipo `work/foo/` o backtick `foo`
-    found = set(re.findall(r"work/([A-Za-z0-9_\- ]+?)/", md))
+    # match nomi tipo `work/seo/foo/` o backtick `foo`
+    found = set(re.findall(r"work/seo/([A-Za-z0-9_\- ]+?)/", md))
     return {x.strip() for x in found}
 
 

@@ -8,8 +8,8 @@ The SEO team rebuilds the same page components (accordions, CTA buttons, tables,
 
 > **Refined in a second grill-me session (2026-06-16).** Five decisions changed from the original draft — see the "vs original draft" notes below.
 
-- New project `work/components-library/` with a deterministic pipeline:
-  - `00_split_export.py` — splits the WP CSV export (`work/nrj0export-09-06.csv`, 1017 non-empty pages) into per-page editor-source HTML files (`pages/<slug>.html`). The `Content` column is the editor source and the single source of truth for Gutenberg format. CSV + full split gitignored; only donor pages committed.
+- New project `work/seo/components-library/` with a deterministic pipeline:
+  - `00_split_export.py` — splits the WP CSV export (`work/seo/nrj0export-09-06.csv`, 1017 non-empty pages) into per-page editor-source HTML files (`pages/<slug>.html`). The `Content` column is the editor source and the single source of truth for Gutenberg format. CSV + full split gitignored; only donor pages committed.
   - `01_scan_candidates.py` — scans pages for reusable component candidates (raw-HTML blocks with inline styles + `ppn-*` shortcode patterns) and reports frequency.
   - `02_extract_components.py` — extracts each chosen component to `components/<id>/` (`code.html` + `meta.json`) with **style-dependency detection** (classes resolved against the donor page's `<style>` blocks and carried along) and now also records `display_name` (Italian, colleague-facing) and `cluster` in `meta.json`.
   - `build_library.py` — generates **one self-contained `library.html`** from `components/`: **two-pane layout — clusters on the left, component variants of the selected cluster on the right**. Each variant card shows photo + Italian `display_name` + donor-page link + code + a "Copia prompt" button. Photos inlined as base64 so the file is a single portable artifact. Generated, never hand-edited.
@@ -35,8 +35,8 @@ The SEO team rebuilds the same page components (accordions, CTA buttons, tables,
 
 ## Impact
 
-- New directory `work/components-library/` (scripts, `pages/` partial, `components/`, `photo_components/`, `library.html`).
+- New directory `work/seo/components-library/` (scripts, `pages/` partial, `components/`, `photo_components/`, `library.html`).
 - `.gitignore` additions: CSV export + full `pages/` split (donor pages whitelisted).
 - No hosting infra for v1 (local file). Fly.io deferred.
-- Optional new skill in `work/skills/` (deferred) + ROUTING.md entry if built.
-- No changes to existing projects; reuses nothing destructively. Design-system gate (`work/design-system/CLAUDE.md`) still applies to any NEW component authored later — this change only catalogs existing ones.
+- Optional new skill in `work/seo/skills/` (deferred) + ROUTING.md entry if built.
+- No changes to existing projects; reuses nothing destructively. Design-system gate (`work/seo/design-system/CLAUDE.md`) still applies to any NEW component authored later — this change only catalogs existing ones.

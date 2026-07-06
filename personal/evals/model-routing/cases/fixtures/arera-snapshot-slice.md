@@ -1,7 +1,7 @@
 # ARERA snapshot slice + Costanti output contract (frozen fixture)
 
 > The CSV rows below are VERBATIM real lines from the ARERA snapshot
-> `work/arera/2026-06-01/PO_Offerte_E_PLACET_20260601.csv` (header + 3 A2A/AF rows).
+> `work/seo/arera/2026-06-01/PO_Offerte_E_PLACET_20260601.csv` (header + 3 A2A/AF rows).
 > The values in these rows are the ONLY prices you may emit. Do not invent or round
 > beyond what is shown.
 

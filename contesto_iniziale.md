@@ -176,7 +176,7 @@ Mi è stato affiancato un **collega di pari livello** che sa "giocare" con AI ma
 - Questo file viene aggiornato periodicamente. Diario di bordo della collaborazione
 - Obiettivo: vantaggio competitivo reale via AI + SEO + automazione + ownership di business misurabile
 - Subscription: 2x Claude Pro — nessun vincolo pratico, possiamo iterare quanto serve
-- Operating system per gestione cluster + collega: `work/operating-system/` (in costruzione, vedi struttura proposta maggio 2026)
+- Operating system per gestione cluster + collega: `work/seo/operating-system/` (in costruzione, vedi struttura proposta maggio 2026)
 
 ---
 

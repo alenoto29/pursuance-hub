@@ -1,6 +1,6 @@
 ## Context
 
-`work/components-library/` holds 21 components, each a `components/<id>/` dir with `code.html` (donor markup, byte-identical) and `meta.json` (display_name, cluster, carried_styles, donor_url). The library pipeline is deterministic and read-only from the skill's perspective.
+`work/seo/components-library/` holds 21 components, each a `components/<id>/` dir with `code.html` (donor markup, byte-identical) and `meta.json` (display_name, cluster, carried_styles, donor_url). The library pipeline is deterministic and read-only from the skill's perspective.
 
 Colleagues clone the repo and use it via Antigravity (Claude Code-compatible environment). They are non-technical: they know page topics and H2s, not component IDs or HTML. The insertion must be zero-setup — no installs, no env vars, no extra config after `git clone`.
 
@@ -25,15 +25,15 @@ Colleagues clone the repo and use it via Antigravity (Claude Code-compatible env
 
 ## Decisions
 
-### D1 — Skill location: `work/components-library/skills/component-inserter/SKILL.md`
+### D1 — Skill location: `work/seo/components-library/skills/component-inserter/SKILL.md`
 
-Nested inside the project rather than `work/skills/` because the skill is tightly coupled to `components/` and `meta.json` paths. Colleagues working in this directory get the skill in context automatically. Pattern mirrors how project-specific skills work elsewhere (e.g. `work/new-off-page/outreach-publishers/skills/outreach-planner/`).
+Nested inside the project rather than `work/seo/skills/` because the skill is tightly coupled to `components/` and `meta.json` paths. Colleagues working in this directory get the skill in context automatically. Pattern mirrors how project-specific skills work elsewhere (e.g. `work/seo/new-off-page/outreach-publishers/skills/outreach-planner/`).
 
-_Alternatives_: `work/skills/component-inserter/` (standard work-skills location) — rejected because it decouples the skill from its data, making path references more fragile.
+_Alternatives_: `work/seo/skills/component-inserter/` (standard work-skills location) — rejected because it decouples the skill from its data, making path references more fragile.
 
 ### D2 — Trigger mechanism: CLAUDE.md keywords only (no install)
 
-A local `work/components-library/CLAUDE.md` declares: "when a message contains any `display_name` from the library OR words like 'mettimi', 'inserisci componente', 'aggiungi componente' → invoke `skills/component-inserter/SKILL.md` before responding."
+A local `work/seo/components-library/CLAUDE.md` declares: "when a message contains any `display_name` from the library OR words like 'mettimi', 'inserisci componente', 'aggiungi componente' → invoke `skills/component-inserter/SKILL.md` before responding."
 
 The keyword list is generated from all `meta.json` files at write time (hardcoded in CLAUDE.md, updated when new components are added).
 

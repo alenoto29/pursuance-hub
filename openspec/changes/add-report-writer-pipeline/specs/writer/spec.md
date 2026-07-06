@@ -1,7 +1,7 @@
 # spec: writer
 
 **Tipo**: Skill
-**Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/writer/SKILL.md`
+**Path**: `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/writer/SKILL.md`
 **Model tier**: opus-xhigh
 **Trigger**: `/writer topic:<TOPIC>`
 **Prerequisito**: `validate_briefs.py` su `brief_write.md` exit 0

@@ -1,7 +1,7 @@
 # spec: grapher
 
 **Tipo**: Skill
-**Path**: `work/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/grapher/SKILL.md`
+**Path**: `work/seo/new-off-page/OFFPAGE-SKILLS/PR/report-writer/skills/grapher/SKILL.md`
 **Model tier**: sonnet (chart spec = strutturale, non editoriale)
 **Trigger**: `/grapher topic:<TOPIC>`
 **Prerequisito**: `validate_briefs.py` su `brief_graph.md` exit 0

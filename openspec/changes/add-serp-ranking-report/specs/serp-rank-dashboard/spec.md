@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Self-contained HTML history dashboard
-The system SHALL provide a single self-contained HTML dashboard that loads all snapshots in `work/serp-ranking/data/runs/*.json` and renders rank history without a backend. It is an internal tool and SHALL NOT be subject to the papernest.it design-system gate.
+The system SHALL provide a single self-contained HTML dashboard that loads all snapshots in `work/seo/serp-ranking/data/runs/*.json` and renders rank history without a backend. It is an internal tool and SHALL NOT be subject to the papernest.it design-system gate.
 
 #### Scenario: Loading history
 - **WHEN** the dashboard opens with one or more snapshot files present

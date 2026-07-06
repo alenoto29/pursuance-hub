@@ -2,7 +2,7 @@
 
 ## Context
 
-v1 (`work/pun-forecast/`) is a working daily pipeline: `00_fetch_pun` → `01_build_features` → `02_train_forecast` (Prophet + sklearn GBR) → `03_export` → `dashboard.html`, 16 tests green on `main`. The product definition changed (ADR 2026-06-10): weekly D+1..D+7 daily forecast with calibrated p10–p90 band, publication gated on beating seasonal-naive, committed forecast archive. The data spike (note 2026-06-10) verified all sources programmatically; its facts (endpoints, headers, formats, gotchas, gaps) are authoritative and not re-derived here.
+v1 (`work/seo/pun-forecast/`) is a working daily pipeline: `00_fetch_pun` → `01_build_features` → `02_train_forecast` (Prophet + sklearn GBR) → `03_export` → `dashboard.html`, 16 tests green on `main`. The product definition changed (ADR 2026-06-10): weekly D+1..D+7 daily forecast with calibrated p10–p90 band, publication gated on beating seasonal-naive, committed forecast archive. The data spike (note 2026-06-10) verified all sources programmatically; its facts (endpoints, headers, formats, gotchas, gaps) are authoritative and not re-derived here.
 
 Hard decisions live in the ADR and CONTEXT.md § "Lingua — PUN forecast" and are **not re-opened**: product shape, gate, explicit information set, committed archive, source tiers. Implementation decisions locked in the grill (LightGBM quantile single model, direct horizon strategy, conformal calibration, walk-forward shape, raw→UTC→local schema, migration plan) are restated below as constraints with their rationale; alternatives for those are recorded as "considered and rejected at grill", not re-litigated.
 
@@ -65,7 +65,7 @@ Wind/radiation per-lead data starts 2024-01-25; temperature from 2022 with one g
   "model": {
     "name": "lightgbm-quantile",
     "lightgbm_version": "4.x.x",
-    "code_version": "<git short sha of work/pun-forecast at run time>",
+    "code_version": "<git short sha of work/seo/pun-forecast at run time>",
     "config_hash": "<sha256 of config.yaml, first 12 hex>",
     "train_window": "expanding",
     "train_rows": 0

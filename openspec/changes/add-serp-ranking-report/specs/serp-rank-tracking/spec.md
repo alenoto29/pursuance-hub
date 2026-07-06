@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Keyword list input
-The system SHALL read the keywords to track from `work/serp-ranking/keywords.txt`, one keyword per line, freely editable. Blank lines and lines beginning with `#` SHALL be ignored.
+The system SHALL read the keywords to track from `work/seo/serp-ranking/keywords.txt`, one keyword per line, freely editable. Blank lines and lines beginning with `#` SHALL be ignored.
 
 #### Scenario: Reading the keyword list
 - **WHEN** `run.py` starts
@@ -12,7 +12,7 @@ The system SHALL read the keywords to track from `work/serp-ranking/keywords.txt
 - **THEN** `run.py` exits with a non-zero status and a clear message, writing no snapshot
 
 ### Requirement: Real google.it SERP query via Serper.dev
-The system SHALL query each keyword against the real google.it SERP using the Serper.dev API with `gl=it` and `hl=it` hardcoded, reading the API key from gitignored `work/serp-ranking/serper.env`.
+The system SHALL query each keyword against the real google.it SERP using the Serper.dev API with `gl=it` and `hl=it` hardcoded, reading the API key from gitignored `work/seo/serp-ranking/serper.env`.
 
 #### Scenario: Successful query
 - **WHEN** a keyword is queried and Serper returns organic results
@@ -46,7 +46,7 @@ The system SHALL detect papernest's position by matching any subdomain or path o
 - **THEN** it is recorded as an ordinary competitor in the results list and is NOT treated as papernest
 
 ### Requirement: Immutable dated snapshots
-The system SHALL write one JSON snapshot per run to `work/serp-ranking/data/runs/<today>.json` and SHALL treat committed snapshots as immutable.
+The system SHALL write one JSON snapshot per run to `work/seo/serp-ranking/data/runs/<today>.json` and SHALL treat committed snapshots as immutable.
 
 #### Scenario: Snapshot schema
 - **WHEN** a run completes

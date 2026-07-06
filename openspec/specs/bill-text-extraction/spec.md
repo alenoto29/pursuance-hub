@@ -1,7 +1,7 @@
 # bill-text-extraction Specification
 
 ## Purpose
-Estrazione client-side del text-layer da PDF bolletta nel bundle Gutenberg switch-funnel (`work/conversion-harness/landing/`): gate di qualità con degrado al percorso manuale, mapping dei soli campi confermati dall'inventory verso il prefill del wizard consumi. Il PDF non lascia mai il browser.
+Estrazione client-side del text-layer da PDF bolletta nel bundle Gutenberg switch-funnel (`work/seo/conversion-harness/landing/`): gate di qualità con degrado al percorso manuale, mapping dei soli campi confermati dall'inventory verso il prefill del wizard consumi. Il PDF non lascia mai il browser.
 ## Requirements
 ### Requirement: Estrazione text-layer client-side
 Il bundle Gutenberg SHALL estrarre il testo da PDF bolletta con text-layer interamente nel browser, in vanilla JS senza librerie esterne, senza alcuna richiesta di rete: il file selezionato non SHALL mai lasciare il browser. L'estrattore MUST supportare stream FlateDecode (via `DecompressionStream` nativo), operatori testo Tj/TJ/'/" e mapping ToUnicode per font CID/Type0.

@@ -4,11 +4,11 @@
 
 Il funnel di acquisizione IT oggi si chiude solo via call center. Il design architetturale è lockato in `docs/superpowers/specs/2026-06-26-simulatore-funnel-architecture-design.md` (decision log grill-me 2026-07-02). Asset riusabili:
 
-- `work/conversion-harness/` — motore deterministico bolletta→ranking→lead, con `scripts/normalize_ops_offers.py` che normalizza il CSV Ops (`Italy O&R __ Ops offers overview - Energy.csv`) in `offer_catalog.from_ops.csv` (B2C, partner flag, prezzi effettivi, assunzioni PUN/PSV). Testato.
-- `work/landing-risparmio/cta-simulatore.html` — quiz 5 step self-contained per WP: pattern radio-gate CSS, auto-advance, fallback bundle, vincoli WP validati in produzione.
-- `work/landing-risparmio/design-system/` — token CSS papernest + gate ppn-design-system.
+- `work/seo/conversion-harness/` — motore deterministico bolletta→ranking→lead, con `scripts/normalize_ops_offers.py` che normalizza il CSV Ops (`Italy O&R __ Ops offers overview - Energy.csv`) in `offer_catalog.from_ops.csv` (B2C, partner flag, prezzi effettivi, assunzioni PUN/PSV). Testato.
+- `work/seo/landing-risparmio/cta-simulatore.html` — quiz 5 step self-contained per WP: pattern radio-gate CSS, auto-advance, fallback bundle, vincoli WP validati in produzione.
+- `work/seo/landing-risparmio/design-system/` — token CSS papernest + gate ppn-design-system.
 
-Vincoli WP papernest (non negoziabili, da `work/landing-risparmio/CLAUDE.md`): zero plugin installabili, JS wrappato in `setTimeout(fn,300)`+try/catch, nessun handler inline, radio gate dentro wrapper `<div>`, selettore `~` solo tra sibling diretti.
+Vincoli WP papernest (non negoziabili, da `work/seo/landing-risparmio/CLAUDE.md`): zero plugin installabili, JS wrappato in `setTimeout(fn,300)`+try/catch, nessun handler inline, radio gate dentro wrapper `<div>`, selettore `~` solo tra sibling diretti.
 
 ## Goals / Non-Goals
 
@@ -27,7 +27,7 @@ Vincoli WP papernest (non negoziabili, da `work/landing-risparmio/CLAUDE.md`): z
 
 ## Decisions
 
-### D1 — Home: `work/conversion-harness/landing/`
+### D1 — Home: `work/seo/conversion-harness/landing/`
 Il funnel È il canale dichiarato del harness ("landing embeddabile su papernest.it"); dati, schemi e ranking vivono già lì. Alternativa scartata: estendere `landing-risparmio` (pagina live diversa, rischio regressioni e collisione classi `.ckq-`).
 
 ### D2 — Deliverable: HTML unico, prefisso classi nuovo (`swf-`)
