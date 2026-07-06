@@ -240,8 +240,15 @@ img.swf-offer-logo{object-fit:contain;background:#fff;border:1px solid var(--swf
     <label class="swf-label" for="swf-bill-cons">Consumo annuo (<span id="swf-bill-unit">kWh</span>)</label>
     <input class="swf-input" type="number" id="swf-bill-cons" inputmode="numeric" min="1" max="99999" placeholder="Es. 2300">
     <div class="swf-msg">Se il consumo non è corretto, lascialo vuoto: lo stimeremo con qualche domanda</div>
+    <div class="swf-note" id="swf-bill-fasce" style="display:none;margin-top:4px"></div>
   </div>
-  <button type="button" class="swf-btn" id="swf-bill-confirm">Conferma e continua</button>
+  <div class="swf-field" id="swf-f-bill-spesa">
+    <label class="swf-label" for="swf-bill-spesa">Spesa media mensile (€) — facoltativa</label>
+    <input class="swf-input" type="number" id="swf-bill-spesa" inputmode="decimal" min="1" max="2000" placeholder="Es. 80">
+    <div class="swf-msg">Se la indichi, deve essere tra 1 e 2000 €</div>
+    <div class="swf-note" style="margin-top:4px">Serve solo per mostrarti quanto risparmi rispetto a oggi</div>
+  </div>
+  <button type="button" class="swf-btn" id="swf-bill-confirm">Conferma e vedi le offerte</button>
   <button type="button" class="swf-back" data-swf-back>
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
     Indietro
@@ -308,7 +315,7 @@ img.swf-offer-logo{object-fit:contain;background:#fff;border:1px solid var(--swf
   </button>
 </div>
 
-<!-- ============ consumi: spesa/regione/fornitore ============ -->
+<!-- ============ consumi: spesa/fornitore (solo percorso manuale) ============ -->
 <div class="swf-screen" id="swf-s-spesa">
   <div class="swf-h2" role="heading" aria-level="3">Ultima domanda sui consumi</div>
   <p class="swf-sub">Così confrontiamo le offerte con quello che spendi oggi.</p>
@@ -316,18 +323,6 @@ img.swf-offer-logo{object-fit:contain;background:#fff;border:1px solid var(--swf
     <label class="swf-label" for="swf-spesa">Quanto spendi in media al mese? (€)</label>
     <input class="swf-input" type="number" id="swf-spesa" inputmode="decimal" min="1" max="2000" placeholder="Es. 120">
     <div class="swf-msg">Inserisci una spesa mensile tra 1 e 2000 €</div>
-  </div>
-  <div class="swf-field" id="swf-f-regione">
-    <label class="swf-label" for="swf-regione">In che regione vivi?</label>
-    <select class="swf-select" id="swf-regione">
-      <option value="">Seleziona la regione</option>
-      <option>Abruzzo</option><option>Basilicata</option><option>Calabria</option><option>Campania</option>
-      <option>Emilia-Romagna</option><option>Friuli-Venezia Giulia</option><option>Lazio</option><option>Liguria</option>
-      <option>Lombardia</option><option>Marche</option><option>Molise</option><option>Piemonte</option>
-      <option>Puglia</option><option>Sardegna</option><option>Sicilia</option><option>Toscana</option>
-      <option>Trentino-Alto Adige</option><option>Umbria</option><option>Valle d'Aosta</option><option>Veneto</option>
-    </select>
-    <div class="swf-msg">Seleziona la tua regione</div>
   </div>
   <div class="swf-field" id="swf-f-fornitore">
     <label class="swf-label" for="swf-fornitore">Chi è il tuo fornitore attuale?</label>
@@ -519,7 +514,7 @@ img.swf-offer-logo{object-fit:contain;background:#fff;border:1px solid var(--swf
 
 <script>
 /*SWF_CATALOG_START*/
-window.SWF_CATALOG = {"snapshot":"2026-07-02","offers":[{"id":"engie-vedo-chiaro-smile-gas-gas","supplier":"Engie","name":"Vedo Chiaro Smile Gas","type":"gas","pricing":"variabile","unit":0.4468,"fee":11.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"engie-vedo-chiaro-smile-luce-luce","supplier":"Engie","name":"Vedo Chiaro Smile Luce","type":"luce","pricing":"variabile","unit":0.1294,"fee":11.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"iren-iren-10x3-gas-variabile-gas","supplier":"Iren","name":"Iren 10x3 Gas Variabile","type":"gas","pricing":"variabile","unit":0.6068,"fee":13.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-quick-web-gas-top-gas","supplier":"Iren","name":"Iren Quick Web Gas Top","type":"gas","pricing":"fisso","unit":0.69,"fee":12.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-revolution-spese-protette-gas-prezzo-fisso-gas","supplier":"Iren","name":"Iren Revolution Spese Protette Gas Prezzo Fisso","type":"gas","pricing":"fisso","unit":0.82,"fee":13.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-10x2-luce-servizi-variabile-luce","supplier":"Iren","name":"Iren 10x2 Luce Servizi Variabile","type":"luce","pricing":"variabile","unit":0.1343,"fee":6.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-10x3-luce-verde-variabile-luce","supplier":"Iren","name":"Iren 10x3 Luce Verde Variabile","type":"luce","pricing":"variabile","unit":0.1476,"fee":13.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-quick-luce-web-top-luce","supplier":"Iren","name":"Iren Quick Luce Web Top","type":"luce","pricing":"fisso","unit":0.1658,"fee":12.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-revolution-salute-prezzo-fisso-luce","supplier":"Iren","name":"Iren Revolution Salute Prezzo Fisso","type":"luce","pricing":"fisso","unit":0.1815,"fee":13.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"magis-mia-smeraldo-gas-gas","supplier":"Magis","name":"Mia Smeraldo Gas","type":"gas","pricing":"variabile","unit":0.5368,"fee":13.25,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"magis-scudo-casa-smeraldo-luce","supplier":"Magis","name":"Scudo Casa Smeraldo","type":"luce","pricing":"variabile","unit":0.1529,"fee":13.25,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"engie-dual-best-b2c","supplier":"Engie","name":"Vedo Chiaro Smile Luce + Vedo Chiaro Smile Gas","type":"dual","pricing":"variabile","unit":null,"fee":23.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"iren-dual-best-b2c","supplier":"Iren","name":"Iren 10x2 Luce Servizi Variabile + Iren 10x3 Gas Variabile","type":"dual","pricing":"variabile","unit":null,"fee":19.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"magis-dual-best-b2c","supplier":"Magis","name":"Scudo Casa Smeraldo + Mia Smeraldo Gas","type":"dual","pricing":"variabile","unit":null,"fee":26.5,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"}]};
+window.SWF_CATALOG = {"snapshot":"2026-07-06","offers":[{"id":"engie-punto-fisso-gas-gas","supplier":"Engie","name":"Punto Fisso Gas","type":"gas","pricing":"fisso","unit":0.4645,"fee":7.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"engie-vedo-chiaro-smile-gas-gas","supplier":"Engie","name":"Vedo Chiaro Smile Gas","type":"gas","pricing":"variabile","unit":0.4468,"fee":11.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"engie-gas-fisso-12-mesi-gas","supplier":"Engie","name":"Gas Fisso 12 mesi","type":"gas","pricing":"fisso","unit":0.57,"fee":13.25,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"engie-punto-fisso-luce-luce","supplier":"Engie","name":"Punto Fisso Luce","type":"luce","pricing":"fisso","unit":0.1186,"fee":6.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"engie-resti-risparmi-luce-luce","supplier":"Engie","name":"Resti&Risparmi Luce","type":"luce","pricing":"fisso","unit":0.123,"fee":12.42,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"engie-vedo-chiaro-smile-luce-luce","supplier":"Engie","name":"Vedo Chiaro Smile Luce","type":"luce","pricing":"variabile","unit":0.1294,"fee":11.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"illumia-gas-flex-gas","supplier":"Illumia","name":"Gas Flex","type":"gas","pricing":"variabile","unit":0.4268,"fee":7.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"illumia-energia-lunga-gas-easy-gas","supplier":"Illumia","name":"Energia Lunga Gas Easy","type":"gas","pricing":"fisso","unit":0.52,"fee":12.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"illumia-luce-flex-luce","supplier":"Illumia","name":"Luce Flex","type":"luce","pricing":"variabile","unit":0.1144,"fee":7.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"illumia-energia-lunga-luce-easy-luce","supplier":"Illumia","name":"Energia Lunga Luce Easy","type":"luce","pricing":"fisso","unit":0.118,"fee":12.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"iren-iren-10x3-gas-variabile-gas","supplier":"Iren","name":"Iren 10x3 Gas Variabile","type":"gas","pricing":"variabile","unit":0.6068,"fee":13.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-quick-web-gas-top-gas","supplier":"Iren","name":"Iren Quick Web Gas Top","type":"gas","pricing":"fisso","unit":0.47,"fee":12.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-revolution-spese-protette-gas-prezzo-fisso-gas","supplier":"Iren","name":"Iren Revolution Spese Protette Gas Prezzo Fisso","type":"gas","pricing":"fisso","unit":0.565,"fee":13.5,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-quick-luce-web-top-luce","supplier":"Iren","name":"Iren Quick Luce Web Top","type":"luce","pricing":"fisso","unit":0.114,"fee":12.25,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-stay-tech-luce-prezzo-fisso-bundle-e-bike-smart-tv-luce","supplier":"Iren","name":"Iren Stay Tech Luce Prezzo Fisso (bundle e-bike - Smart TV)","type":"luce","pricing":"fisso","unit":0.1304,"fee":13.25,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-10x3-luce-verde-variabile-luce","supplier":"Iren","name":"Iren 10x3 Luce Verde Variabile","type":"luce","pricing":"variabile","unit":0.1476,"fee":13.25,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"iren-iren-revolution-salute-prezzo-fisso-luce","supplier":"Iren","name":"Iren Revolution Salute Prezzo Fisso","type":"luce","pricing":"fisso","unit":0.1565,"fee":13.75,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"magis-mia-gas-fix-plus-gas","supplier":"Magis","name":"Mia Gas Fix Plus","type":"gas","pricing":"fisso","unit":0.513,"fee":12.5,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"magis-mia-gas-plus-gas","supplier":"Magis","name":"Mia Gas Plus","type":"gas","pricing":"variabile","unit":0.5368,"fee":13.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"magis-mia-luce-fix-plus-luce","supplier":"Magis","name":"Mia Luce Fix Plus","type":"luce","pricing":"fisso","unit":0.138,"fee":12.5,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"magis-mia-luce-plus-luce","supplier":"Magis","name":"Mia Luce Plus","type":"luce","pricing":"variabile","unit":0.1474,"fee":13.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"engie-dual-best-b2c","supplier":"Engie","name":"Punto Fisso Luce + Punto Fisso Gas","type":"dual","pricing":"fisso","unit":null,"fee":13.0,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/"},{"id":"illumia-dual-best-b2c","supplier":"Illumia","name":"Luce Flex + Gas Flex","type":"dual","pricing":"variabile","unit":null,"fee":14.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"},{"id":"iren-dual-best-b2c","supplier":"Iren","name":"Iren Quick Luce Web Top + Iren Quick Web Gas Top","type":"dual","pricing":"fisso","unit":null,"fee":24.25,"partner":true,"url":"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/"},{"id":"magis-dual-best-b2c","supplier":"Magis","name":"Mia Luce Fix Plus + Mia Gas Fix Plus","type":"dual","pricing":"fisso","unit":null,"fee":25.0,"partner":true,"url":"https://www.papernest.it/luce-gas/compara/"}]};
 /*SWF_CATALOG_END*/
 </script>
 
@@ -1369,15 +1364,116 @@ window.SWF_CATALOG = {"snapshot":"2026-07-02","offers":[{"id":"engie-vedo-chiaro
     return null;
   }
 
-  function detectMonthlySpend(text, supplier) {
-    /* decisione 3.2: solo semantica certa = spesa annua Iren (Iva compresa) / 12 */
-    if (supplier !== 'Iren') { return null; }
-    if (!/Spesa annua sostenuta/i.test(text)) { return null; }
-    var m = text.match(/Spesa dal [0-9/]+ al [0-9/]+ ([0-9.,]+)/);
-    if (!m) { return null; }
-    var annual = parseItalianNumber(m[1]);
-    if (annual === null || annual <= 0) { return null; }
-    return Math.round(annual / 12 * 100) / 100;
+  /* ---------- spesa mensile (estensione decisione 3.2, 2026-07-06) ----------
+     Tre rotte per-supplier, tutte deterministiche, sempre editabili dallo user:
+     - Iren: "Spesa annua sostenuta (Iva compresa)" / 12 (rotta originale 3.2)
+     - E.ON: blocco storico "PERIODO DI RIFERIMENTO SPESA ANNUA" (finestra lunga,
+       multi-stagione: la stagionalita si media da sola) / mesi del periodo dichiarato
+     - Plenitude: "Totale bolletta" del periodo fatturato, riportato ad annuo con
+       pesi stagionali fissi per il gas (bolletta invernale non annualizzata naive) */
+
+  var DAY_MS = 86400000;
+  var MESI_IT = { gennaio: 0, febbraio: 1, marzo: 2, aprile: 3, maggio: 4, giugno: 5,
+                  luglio: 6, agosto: 7, settembre: 8, ottobre: 9, novembre: 10, dicembre: 11 };
+  /* peso % del mese sul consumo gas annuo di un cliente residenziale tipo con
+     riscaldamento autonomo (profilo nazionale, elaborazione su profili di prelievo
+     standard tipo ARERA/SNAM). Somma = 100. Vedi references/bill-fixtures-inventory.md */
+  var GAS_MONTH_WEIGHTS = [17, 14, 11, 7, 4, 3, 2, 2, 3, 7, 13, 17];
+
+  function spendSane(monthly) { return monthly !== null && monthly >= 5 && monthly <= 1000; }
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function daysBetween(a, b) { return Math.round((b - a) / DAY_MS) + 1; }
+
+  /* frazione della spesa gas annua coperta dal periodo [start, end] (UTC) */
+  function gasSeasonFraction(start, end) {
+    var frac = 0;
+    var cur = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
+    while (cur <= end) {
+      var y = cur.getUTCFullYear(), mo = cur.getUTCMonth();
+      var monthEnd = new Date(Date.UTC(y, mo + 1, 0));
+      var from = start > cur ? start : cur;
+      var to = end < monthEnd ? end : monthEnd;
+      var dim = monthEnd.getUTCDate();
+      frac += (daysBetween(from, to) / dim) * (GAS_MONTH_WEIGHTS[mo] / 100);
+      cur = new Date(Date.UTC(y, mo + 1, 1));
+    }
+    return frac;
+  }
+
+  function detectMonthlySpend(text, supplier, serviceType) {
+    var m, monthly;
+    if (supplier === 'Iren') {
+      /* semantica certa: spesa annua dichiarata (Iva compresa) / 12 */
+      if (!/Spesa annua sostenuta/i.test(text)) { return null; }
+      m = text.match(/Spesa dal [0-9/]+ al [0-9/]+ ([0-9.,]+)/);
+      if (!m) { return null; }
+      var annual = parseItalianNumber(m[1]);
+      if (annual === null || annual <= 0) { return null; }
+      monthly = round2(annual / 12);
+      return spendSane(monthly) ? monthly : null;
+    }
+    if (supplier === 'E.ON') {
+      /* storico spesa su finestra lunga: importo / mesi effettivi del periodo */
+      m = text.match(/PERIODO DI RIFERIMENTO SPESA ANNUA\s*([0-9]{1,2}) ([a-zà]+) ([0-9]{4}) - ([0-9]{1,2}) ([a-zà]+) ([0-9]{4})\s*([0-9.,]+) ?€/i);
+      if (!m) { return null; }
+      var m1 = MESI_IT[m[2].toLowerCase()], m2 = MESI_IT[m[5].toLowerCase()];
+      if (m1 === undefined || m2 === undefined) { return null; }
+      var from = new Date(Date.UTC(parseInt(m[3], 10), m1, parseInt(m[1], 10)));
+      var to = new Date(Date.UTC(parseInt(m[6], 10), m2, parseInt(m[4], 10)));
+      var months = Math.round(daysBetween(from, to) / 30.44);
+      if (months < 10 || months > 26) { return null; } /* finestra corta = non media le stagioni */
+      var amount = parseItalianNumber(m[7]);
+      if (amount === null || amount <= 0) { return null; }
+      monthly = round2(amount / months);
+      return spendSane(monthly) ? monthly : null;
+    }
+    if (supplier === 'Plenitude') {
+      /* totale della singola bolletta -> annuo via pesi stagionali (gas) o pro-rata giorni (luce) */
+      m = text.match(/Periodo di fatturazione:\s*dal ([0-9]{2})\/([0-9]{2})\/([0-9]{4}) al ([0-9]{2})\/([0-9]{2})\/([0-9]{4})/i);
+      if (!m) { return null; }
+      var pStart = new Date(Date.UTC(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10)));
+      var pEnd = new Date(Date.UTC(parseInt(m[6], 10), parseInt(m[5], 10) - 1, parseInt(m[4], 10)));
+      var days = daysBetween(pStart, pEnd);
+      if (days < 20 || days > 100) { return null; } /* fuori dal range mono/bimestrale plausibile */
+      var tm = text.match(/Totale bolletta\s*([0-9.,]+) ?€/i);
+      if (!tm) { return null; }
+      var total = parseItalianNumber(tm[1]);
+      if (total === null || total <= 0) { return null; }
+      var annualized;
+      if (serviceType === 'gas') {
+        var frac = gasSeasonFraction(pStart, pEnd);
+        if (frac <= 0) { return null; }
+        annualized = total / frac;
+      } else {
+        annualized = total / days * 365;
+      }
+      monthly = round2(annualized / 12);
+      return spendSane(monthly) ? monthly : null;
+    }
+    return null;
+  }
+
+  /* ---------- fasce orarie F1/F2/F3 (solo luce; informativo, il ranking resta monorario) ---------- */
+
+  function detectFasce(text) {
+    /* E.ON: "F1: 741,203 kWh - F2: 702,660 kWh - F3: 823,804 kWh" */
+    var m = text.match(/F1: ?([0-9.,]+) kWh - F2: ?([0-9.,]+) kWh - F3: ?([0-9.,]+) kWh/);
+    if (m) {
+      var f1 = parseItalianNumber(m[1]), f2 = parseItalianNumber(m[2]), f3 = parseItalianNumber(m[3]);
+      if (f1 !== null && f2 !== null && f3 !== null) { return { f1: f1, f2: f2, f3: f3 }; }
+    }
+    /* Iren: righe "in fascia F1 1.082(25%)" */
+    var re = /in fascia F([123]) ([0-9.,]+)\(/g;
+    var found = {}, fm;
+    while ((fm = re.exec(text)) !== null) {
+      var v = parseItalianNumber(fm[2]);
+      if (v !== null && found['f' + fm[1]] === undefined) { found['f' + fm[1]] = v; }
+    }
+    if (found.f1 !== undefined && found.f2 !== undefined && found.f3 !== undefined) {
+      return { f1: found.f1, f2: found.f2, f3: found.f3 };
+    }
+    return null;
   }
 
   /* Entry point per la landing: upload -> campi prefill oppure degrado a manuale.
@@ -1392,15 +1488,17 @@ window.SWF_CATALOG = {"snapshot":"2026-07-02","offers":[{"id":"engie-vedo-chiaro
       }
       var supplier = detectSupplier(text);
       var consumption = detectAnnualConsumption(text);
+      var serviceType = detectServiceType(text);
       return {
         ok: true,
         reason: '',
         fields: {
-          service_type: detectServiceType(text),
+          service_type: serviceType,
           supplier: supplier,
           annual_consumption: consumption ? consumption.value : null,
           consumption_unit: consumption ? consumption.unit : null,
-          monthly_spend: detectMonthlySpend(text, supplier)
+          monthly_spend: detectMonthlySpend(text, supplier, serviceType),
+          fasce: detectFasce(text)
         }
       };
     });
@@ -1422,12 +1520,12 @@ setTimeout(function () {
     /* ---------- stato ---------- */
     var S = {
       tipo: null, casa: null, persone: null, uso: null,
-      spesa: null, regione: null, fornitore: null,
-      kwh: 0, smc: 0, spesaAnnua: 0,
+      spesa: null, fornitore: null,
+      kwh: 0, smc: 0, spesaAnnua: null, /* null = spesa non indicata: niente badge risparmio */
       offerta: null,
       d1: {}, d2: {}, d3: {},
       /* dati letti dalla bolletta e confermati dallo user (null = non disponibili) */
-      billKwh: null, billSmc: null
+      billKwh: null, billSmc: null, fasce: null
     };
 
     /* ---------- navigazione ---------- */
@@ -1505,6 +1603,15 @@ setTimeout(function () {
           byId('swf-bill-tipo').value = billFields.service_type || '';
           byId('swf-bill-unit').textContent = billFields.consumption_unit || (billFields.service_type === 'gas' ? 'Smc' : 'kWh');
           byId('swf-bill-cons').value = billFields.annual_consumption !== null ? Math.round(billFields.annual_consumption) : '';
+          byId('swf-bill-spesa').value = billFields.monthly_spend !== null ? Math.round(billFields.monthly_spend) : '';
+          var fasceNote = byId('swf-bill-fasce');
+          if (billFields.fasce) {
+            fasceNote.textContent = 'Fasce lette dalla bolletta — F1: ' + Math.round(billFields.fasce.f1) +
+              ' · F2: ' + Math.round(billFields.fasce.f2) + ' · F3: ' + Math.round(billFields.fasce.f3) + ' kWh';
+            fasceNote.style.display = '';
+          } else {
+            fasceNote.style.display = 'none';
+          }
           show('bill');
         })
         .catch(function () { ocrFeedback(); });
@@ -1525,10 +1632,15 @@ setTimeout(function () {
     });
     byId('swf-ocr-to-manual').addEventListener('click', function () { clearBill(); show('tipo'); });
 
-    /* ---------- conferma dati bolletta (sempre editabili, mai auto-advance) ---------- */
+    /* ---------- conferma dati bolletta (sempre editabili, mai auto-advance) ----------
+       Consumo valido -> DIRETTO alle offerte: il form spesa del percorso manuale si salta,
+       fornitore e fasce arrivano dall'estrazione, la spesa (facoltativa) da questa schermata. */
     byId('swf-bill-confirm').addEventListener('click', function () {
       var tipo = byId('swf-bill-tipo').value;
       if (!setErr('swf-f-bill-tipo', !tipo)) return;
+      var spesaRaw = byId('swf-bill-spesa').value;
+      var spesa = spesaRaw === '' ? null : parseFloat(spesaRaw);
+      if (!setErr('swf-f-bill-spesa', spesa !== null && !(spesa >= 1 && spesa <= 2000))) return;
       var cons = parseFloat(byId('swf-bill-cons').value);
       var consOk = cons >= 1 && cons <= 99999;
       S.tipo = tipo;
@@ -1540,18 +1652,29 @@ setTimeout(function () {
         var unit = billFields && billFields.consumption_unit;
         if (unit === 'Smc') { S.billSmc = cons; } else { S.billKwh = cons; }
       }
+      S.spesa = spesa;
+      S.fasce = billFields && billFields.fasce ? billFields.fasce : null;
+      var supOpt = billFields && billFields.supplier ? (SUPPLIER_TO_OPTION[billFields.supplier] || billFields.supplier) : null;
+      if (supOpt) S.fornitore = supOpt;
       prefillSpesaForm();
       if (consOk && (tipo === 'luce' || tipo === 'gas')) {
-        show('spesa'); /* consumo reale: le domande di stima non servono */
+        /* consumo reale: niente domande di stima, niente form spesa */
+        estimate();
+        renderOffers();
+        runCalcTransition();
       } else {
         show('casa'); /* dual o consumo mancante: si stima con le domande */
       }
     });
+    /* prefill del form spesa del percorso manuale: usato solo se da bolletta si
+       finisce nella stima (dual/consumo mancante) e si arriva comunque a quel form */
     function prefillSpesaForm() {
       if (!billFields) return;
       var supOpt = billFields.supplier && SUPPLIER_TO_OPTION[billFields.supplier];
       if (supOpt && !byId('swf-fornitore').value) byId('swf-fornitore').value = supOpt;
-      if (billFields.monthly_spend !== null && !byId('swf-spesa').value) {
+      var spesaVal = byId('swf-bill-spesa').value;
+      if (spesaVal && !byId('swf-spesa').value) byId('swf-spesa').value = spesaVal;
+      else if (billFields.monthly_spend !== null && !byId('swf-spesa').value) {
         byId('swf-spesa').value = Math.round(billFields.monthly_spend);
       }
     }
@@ -1575,11 +1698,9 @@ setTimeout(function () {
       var spesa = parseFloat(byId('swf-spesa').value);
       var ok = true;
       ok = setErr('swf-f-spesa', !(spesa >= 1 && spesa <= 2000)) && ok;
-      ok = setErr('swf-f-regione', !byId('swf-regione').value) && ok;
       ok = setErr('swf-f-fornitore', !byId('swf-fornitore').value) && ok;
       if (!ok) return;
       S.spesa = spesa;
-      S.regione = byId('swf-regione').value;
       S.fornitore = byId('swf-fornitore').value;
       estimate();
       renderOffers();
@@ -1612,7 +1733,7 @@ setTimeout(function () {
       /* il consumo letto dalla bolletta (confermato dallo user) vince sulla stima */
       S.kwh = (S.tipo !== 'gas') ? (S.billKwh !== null ? S.billKwh : KWH_CASA[S.casa] + KWH_PERS[S.persone] + KWH_USO[S.uso]) : 0;
       S.smc = (S.tipo !== 'luce') ? (S.billSmc !== null ? S.billSmc : SMC_CASA[S.casa] + SMC_PERS[S.persone] + SMC_USO[S.uso]) : 0;
-      S.spesaAnnua = S.spesa * 12;
+      S.spesaAnnua = S.spesa !== null && S.spesa > 0 ? S.spesa * 12 : null; /* null = niente confronto col presente */
     }
 
     /* ---------- formattazione ---------- */
@@ -1694,7 +1815,8 @@ setTimeout(function () {
       var chips = [];
       if (S.kwh) chips.push({ v: S.kwh.toLocaleString('it-IT') + ' kWh', l: S.billKwh !== null ? 'consumo luce da bolletta / anno' : 'consumo luce stimato / anno' });
       if (S.smc) chips.push({ v: S.smc.toLocaleString('it-IT') + ' Smc', l: S.billSmc !== null ? 'consumo gas da bolletta / anno' : 'consumo gas stimato / anno' });
-      chips.push({ v: eur(S.spesaAnnua), l: 'la tua spesa attuale / anno' });
+      if (S.fasce) chips.push({ v: Math.round(S.fasce.f1).toLocaleString('it-IT') + ' / ' + Math.round(S.fasce.f2).toLocaleString('it-IT') + ' / ' + Math.round(S.fasce.f3).toLocaleString('it-IT'), l: 'ripartizione fasce F1 / F2 / F3 (kWh)' });
+      if (S.spesaAnnua !== null) chips.push({ v: eur(S.spesaAnnua), l: 'la tua spesa attuale / anno' });
       profile.innerHTML = chips.map(function (c) {
         return '<div class="swf-profile-chip"><div class="swf-pc-val">' + esc(c.v) + '</div><div class="swf-pc-lab">' + esc(c.l) + '</div></div>';
       }).join('');
@@ -1709,10 +1831,13 @@ setTimeout(function () {
         return;
       }
       box.innerHTML = ranked.map(function (o, i) {
-        var delta = S.spesaAnnua - o.cost;
-        var savingHtml = delta > 0
-          ? '<span class="swf-saving">Risparmi fino a ' + eur(delta) + '/anno</span>'
-          : '<span class="swf-saving swf-saving-neutral">In linea con la tua spesa attuale</span>';
+        var savingHtml = '';
+        if (S.spesaAnnua !== null) {
+          var delta = S.spesaAnnua - o.cost;
+          savingHtml = delta > 0
+            ? '<span class="swf-saving">Risparmi fino a ' + eur(delta) + '/anno</span>'
+            : '<span class="swf-saving swf-saving-neutral">In linea con la tua spesa attuale</span>';
+        }
         var comp = compParts(o);
         var compLine = comp.map(function (p) { return p[0] + ': ' + p[1]; }).join(' · ');
         var moreRows = comp.map(function (p) {

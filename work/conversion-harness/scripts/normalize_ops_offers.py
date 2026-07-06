@@ -222,7 +222,9 @@ def normalize_ops_offers(source_path, include_dual=True):
             continue
         if row["The offer is currently available"].strip().lower() != "yes":
             continue
-        if "only in bundle" in row["Offer name"].strip().lower():
+        if "(only" in row["Offer name"].strip().lower():
+            # nota vincolo Ops nel nome ("only in bundle", "only for pertinenze", ...):
+            # offerta non proponibile al profilo casa generico del funnel
             continue
         normalized.append(normalize_row(row, source_row))
 

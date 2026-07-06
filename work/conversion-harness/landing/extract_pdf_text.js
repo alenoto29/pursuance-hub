@@ -842,15 +842,116 @@
     return null;
   }
 
-  function detectMonthlySpend(text, supplier) {
-    /* decisione 3.2: solo semantica certa = spesa annua Iren (Iva compresa) / 12 */
-    if (supplier !== 'Iren') { return null; }
-    if (!/Spesa annua sostenuta/i.test(text)) { return null; }
-    var m = text.match(/Spesa dal [0-9/]+ al [0-9/]+ ([0-9.,]+)/);
-    if (!m) { return null; }
-    var annual = parseItalianNumber(m[1]);
-    if (annual === null || annual <= 0) { return null; }
-    return Math.round(annual / 12 * 100) / 100;
+  /* ---------- spesa mensile (estensione decisione 3.2, 2026-07-06) ----------
+     Tre rotte per-supplier, tutte deterministiche, sempre editabili dallo user:
+     - Iren: "Spesa annua sostenuta (Iva compresa)" / 12 (rotta originale 3.2)
+     - E.ON: blocco storico "PERIODO DI RIFERIMENTO SPESA ANNUA" (finestra lunga,
+       multi-stagione: la stagionalita si media da sola) / mesi del periodo dichiarato
+     - Plenitude: "Totale bolletta" del periodo fatturato, riportato ad annuo con
+       pesi stagionali fissi per il gas (bolletta invernale non annualizzata naive) */
+
+  var DAY_MS = 86400000;
+  var MESI_IT = { gennaio: 0, febbraio: 1, marzo: 2, aprile: 3, maggio: 4, giugno: 5,
+                  luglio: 6, agosto: 7, settembre: 8, ottobre: 9, novembre: 10, dicembre: 11 };
+  /* peso % del mese sul consumo gas annuo di un cliente residenziale tipo con
+     riscaldamento autonomo (profilo nazionale, elaborazione su profili di prelievo
+     standard tipo ARERA/SNAM). Somma = 100. Vedi references/bill-fixtures-inventory.md */
+  var GAS_MONTH_WEIGHTS = [17, 14, 11, 7, 4, 3, 2, 2, 3, 7, 13, 17];
+
+  function spendSane(monthly) { return monthly !== null && monthly >= 5 && monthly <= 1000; }
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function daysBetween(a, b) { return Math.round((b - a) / DAY_MS) + 1; }
+
+  /* frazione della spesa gas annua coperta dal periodo [start, end] (UTC) */
+  function gasSeasonFraction(start, end) {
+    var frac = 0;
+    var cur = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
+    while (cur <= end) {
+      var y = cur.getUTCFullYear(), mo = cur.getUTCMonth();
+      var monthEnd = new Date(Date.UTC(y, mo + 1, 0));
+      var from = start > cur ? start : cur;
+      var to = end < monthEnd ? end : monthEnd;
+      var dim = monthEnd.getUTCDate();
+      frac += (daysBetween(from, to) / dim) * (GAS_MONTH_WEIGHTS[mo] / 100);
+      cur = new Date(Date.UTC(y, mo + 1, 1));
+    }
+    return frac;
+  }
+
+  function detectMonthlySpend(text, supplier, serviceType) {
+    var m, monthly;
+    if (supplier === 'Iren') {
+      /* semantica certa: spesa annua dichiarata (Iva compresa) / 12 */
+      if (!/Spesa annua sostenuta/i.test(text)) { return null; }
+      m = text.match(/Spesa dal [0-9/]+ al [0-9/]+ ([0-9.,]+)/);
+      if (!m) { return null; }
+      var annual = parseItalianNumber(m[1]);
+      if (annual === null || annual <= 0) { return null; }
+      monthly = round2(annual / 12);
+      return spendSane(monthly) ? monthly : null;
+    }
+    if (supplier === 'E.ON') {
+      /* storico spesa su finestra lunga: importo / mesi effettivi del periodo */
+      m = text.match(/PERIODO DI RIFERIMENTO SPESA ANNUA\s*([0-9]{1,2}) ([a-zà]+) ([0-9]{4}) - ([0-9]{1,2}) ([a-zà]+) ([0-9]{4})\s*([0-9.,]+) ?€/i);
+      if (!m) { return null; }
+      var m1 = MESI_IT[m[2].toLowerCase()], m2 = MESI_IT[m[5].toLowerCase()];
+      if (m1 === undefined || m2 === undefined) { return null; }
+      var from = new Date(Date.UTC(parseInt(m[3], 10), m1, parseInt(m[1], 10)));
+      var to = new Date(Date.UTC(parseInt(m[6], 10), m2, parseInt(m[4], 10)));
+      var months = Math.round(daysBetween(from, to) / 30.44);
+      if (months < 10 || months > 26) { return null; } /* finestra corta = non media le stagioni */
+      var amount = parseItalianNumber(m[7]);
+      if (amount === null || amount <= 0) { return null; }
+      monthly = round2(amount / months);
+      return spendSane(monthly) ? monthly : null;
+    }
+    if (supplier === 'Plenitude') {
+      /* totale della singola bolletta -> annuo via pesi stagionali (gas) o pro-rata giorni (luce) */
+      m = text.match(/Periodo di fatturazione:\s*dal ([0-9]{2})\/([0-9]{2})\/([0-9]{4}) al ([0-9]{2})\/([0-9]{2})\/([0-9]{4})/i);
+      if (!m) { return null; }
+      var pStart = new Date(Date.UTC(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10)));
+      var pEnd = new Date(Date.UTC(parseInt(m[6], 10), parseInt(m[5], 10) - 1, parseInt(m[4], 10)));
+      var days = daysBetween(pStart, pEnd);
+      if (days < 20 || days > 100) { return null; } /* fuori dal range mono/bimestrale plausibile */
+      var tm = text.match(/Totale bolletta\s*([0-9.,]+) ?€/i);
+      if (!tm) { return null; }
+      var total = parseItalianNumber(tm[1]);
+      if (total === null || total <= 0) { return null; }
+      var annualized;
+      if (serviceType === 'gas') {
+        var frac = gasSeasonFraction(pStart, pEnd);
+        if (frac <= 0) { return null; }
+        annualized = total / frac;
+      } else {
+        annualized = total / days * 365;
+      }
+      monthly = round2(annualized / 12);
+      return spendSane(monthly) ? monthly : null;
+    }
+    return null;
+  }
+
+  /* ---------- fasce orarie F1/F2/F3 (solo luce; informativo, il ranking resta monorario) ---------- */
+
+  function detectFasce(text) {
+    /* E.ON: "F1: 741,203 kWh - F2: 702,660 kWh - F3: 823,804 kWh" */
+    var m = text.match(/F1: ?([0-9.,]+) kWh - F2: ?([0-9.,]+) kWh - F3: ?([0-9.,]+) kWh/);
+    if (m) {
+      var f1 = parseItalianNumber(m[1]), f2 = parseItalianNumber(m[2]), f3 = parseItalianNumber(m[3]);
+      if (f1 !== null && f2 !== null && f3 !== null) { return { f1: f1, f2: f2, f3: f3 }; }
+    }
+    /* Iren: righe "in fascia F1 1.082(25%)" */
+    var re = /in fascia F([123]) ([0-9.,]+)\(/g;
+    var found = {}, fm;
+    while ((fm = re.exec(text)) !== null) {
+      var v = parseItalianNumber(fm[2]);
+      if (v !== null && found['f' + fm[1]] === undefined) { found['f' + fm[1]] = v; }
+    }
+    if (found.f1 !== undefined && found.f2 !== undefined && found.f3 !== undefined) {
+      return { f1: found.f1, f2: found.f2, f3: found.f3 };
+    }
+    return null;
   }
 
   /* Entry point per la landing: upload -> campi prefill oppure degrado a manuale.
@@ -865,15 +966,17 @@
       }
       var supplier = detectSupplier(text);
       var consumption = detectAnnualConsumption(text);
+      var serviceType = detectServiceType(text);
       return {
         ok: true,
         reason: '',
         fields: {
-          service_type: detectServiceType(text),
+          service_type: serviceType,
           supplier: supplier,
           annual_consumption: consumption ? consumption.value : null,
           consumption_unit: consumption ? consumption.unit : null,
-          monthly_spend: detectMonthlySpend(text, supplier)
+          monthly_spend: detectMonthlySpend(text, supplier, serviceType),
+          fasce: detectFasce(text)
         }
       };
     });

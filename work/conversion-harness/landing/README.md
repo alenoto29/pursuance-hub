@@ -38,11 +38,16 @@ Logo fornitori: monogramma colorato di fallback; per i loghi reali popolare `SUP
    + max 15MB + feature-detect `DecompressionStream`. Gate fallito (foto, scansione, browser
    vecchio) → messaggio onesto + wizard manuale, nessun vicolo cieco.
 3. Gate passato → schermata conferma `#swf-s-bill` ("Ecco cosa abbiamo letto"): tipo fornitura +
-   consumo annuo editabili. Conferma → salta le domande di stima e va alle offerte con il consumo
-   reale; il form spesa arriva già precompilato con fornitore (e spesa mensile, solo Iren).
-4. Campi prefillati (decisione task 3.2, `references/bill-fixtures-inventory.md`): tipo fornitura,
-   consumo annuo, fornitore attuale; spesa SOLO Iren (annua/12). Campo senza match = vuoto,
-   mai stimato. OCR fuori scope (fallback = wizard manuale).
+   consumo annuo + spesa mensile (facoltativa) editabili, fasce F1/F2/F3 in nota se lette.
+   Conferma → DIRETTO a calc/offerte: niente domande di stima, niente form spesa (il form
+   spesa/fornitore resta solo per il percorso manuale). Fornitore e fasce arrivano
+   dall'estrazione; senza spesa le offerte escono senza chip "spesa attuale" e senza badge
+   risparmio. Consumo mancante o dual → fallback alle domande di stima.
+4. Campi prefillati (decisione 3.2 + estensione, `references/bill-fixtures-inventory.md`): tipo
+   fornitura, consumo annuo, fornitore attuale, fasce (E.ON/Iren luce), spesa mensile con rotte
+   per-supplier (Iren annua/12; E.ON storico spesa annua / mesi periodo; Plenitude totale bolletta
+   riportato ad annuo con pesi stagionali gas). Campo senza match = vuoto, mai stimato. OCR fuori
+   scope (fallback = wizard manuale).
 
 ## Build
 
@@ -77,7 +82,8 @@ Richiede fixture locali NON committate: PDF in `.tmp/raw-bills/` + ground truth 
 `.tmp/extracted-text/` (generata con `pdftotext -layout <pdf> .tmp/extracted-text/<slug>.txt`).
 Fixture assenti → exit 2 con messaggio chiaro (niente falsi verdi). Copre coverage testo vs
 pdftotext + valori attesi per campo (Iren 4314 kWh, E.ON 2267,67 kWh / 246,2 Smc, Plenitude
-585 Smc) + caso negativo (PDF immagine respinto dal gate).
+585 Smc; spesa 87,46 / 80,95 / 42,42 / 73,68 €/mese; fasce E.ON e Iren) + caso negativo
+(PDF immagine respinto dal gate).
 
 Peso bundle: ~98,6KB totali, di cui ~35KB estrattore.
 

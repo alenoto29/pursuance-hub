@@ -14,18 +14,25 @@ const gtDir = join(here, '..', '.tmp', 'extracted-text');
 
 /* soglia coverage token per fixture testuale; il fac-simile immagine DEVE fallire.
    expectedFields: valori attesi da analyzeBill (inventory + decisione 3.2) */
+/* monthly_spend attesi (estensione 3.2 del 2026-07-06):
+   - Iren: spesa annua 1.049,53 / 12 = 87,46
+   - E.ON luce: storico 1.052,39 € su 01/02/2025-28/02/2026 (393gg → 13 mesi) = 80,95
+   - E.ON gas: storico 721,09 € su 01/10/2024-28/02/2026 (516gg → 17 mesi) = 42,42
+   - Plenitude gas: totale 300,60 € su dic+gen (peso stagionale 34%) → 884,12/anno → 73,68 */
 const FIXTURES = [
   { file: 'iren-bolletta-fac-simile.pdf', slug: 'iren-bolletta-fac-simile', minCoverage: 0.70,
-    expectedFields: { service_type: 'luce', supplier: 'Iren', annual_consumption: 4314, consumption_unit: 'kWh', monthly_spend: 87.46 } },
+    expectedFields: { service_type: 'luce', supplier: 'Iren', annual_consumption: 4314, consumption_unit: 'kWh', monthly_spend: 87.46,
+      fasce: { f1: 1082, f2: 1550, f3: 1682 } } },
   { file: '11089752.pdf', slug: '11089752', minCoverage: 0.70,
-    expectedFields: { service_type: 'luce', supplier: 'E.ON', annual_consumption: 2267.67, consumption_unit: 'kWh', monthly_spend: null } },
+    expectedFields: { service_type: 'luce', supplier: 'E.ON', annual_consumption: 2267.67, consumption_unit: 'kWh', monthly_spend: 80.95,
+      fasce: { f1: 741.203, f2: 702.66, f3: 823.804 } } },
   { file: '30841311.pdf', slug: '30841311', minCoverage: 0.70,
-    expectedFields: { service_type: 'gas', supplier: 'E.ON', annual_consumption: 246.2, consumption_unit: 'Smc', monthly_spend: null } },
+    expectedFields: { service_type: 'gas', supplier: 'E.ON', annual_consumption: 246.2, consumption_unit: 'Smc', monthly_spend: 42.42, fasce: null } },
   { file: '20939925_calle-comelli.pdf', slug: '20939925_calle-comelli', minCoverage: 0.70,
-    expectedFields: { service_type: 'gas', supplier: 'Plenitude', annual_consumption: 585, consumption_unit: 'Smc', monthly_spend: null } },
+    expectedFields: { service_type: 'gas', supplier: 'Plenitude', annual_consumption: 585, consumption_unit: 'Smc', monthly_spend: 73.68, fasce: null } },
   /* Edison: fac-simile guida, Type0 senza ToUnicode → coverage parziale; nessun pattern consumo attivo (inventory) */
   { file: 'edison_bolletta.PDF', slug: 'edison_bolletta', minCoverage: 0.50,
-    expectedFields: { supplier: 'Edison', annual_consumption: null, monthly_spend: null } },
+    expectedFields: { supplier: 'Edison', annual_consumption: null, monthly_spend: null, fasce: null } },
   { file: 'bolletta-luce-fac-simile.pdf', slug: 'bolletta-luce-fac-simile', expectFail: true },
 ];
 
@@ -97,7 +104,8 @@ for (const fx of FIXTURES) {
       const diffs = [];
       for (const [k, want] of Object.entries(fx.expectedFields)) {
         const got = analysis.fields[k];
-        if (got !== want) diffs.push(`${k}: atteso ${JSON.stringify(want)}, avuto ${JSON.stringify(got)}`);
+        /* confronto deep per oggetti (fasce), stretto per il resto */
+        if (JSON.stringify(got) !== JSON.stringify(want)) diffs.push(`${k}: atteso ${JSON.stringify(want)}, avuto ${JSON.stringify(got)}`);
       }
       if (diffs.length) { console.log('   campi: FAIL ' + diffs.join(' | ')); pass = false; }
       else console.log('   campi: PASS ' + JSON.stringify(analysis.fields));

@@ -65,6 +65,38 @@ prefillare solo dove la semantica è certa.
 fornitore attuale. Spesa: SOLO semantica certa → solo Iren (spesa annua Iva compresa / 12);
 E.ON/Plenitude campo vuoto, lo user digita. Niente parsing date del periodo.
 
+**Estensione 3.2 (Alessandro, 2026-07-06, stessa giornata)**: spesa prefillata anche E.ON e
+Plenitude, con rotte per-supplier deterministiche (campo sempre editabile e facoltativo):
+
+| Supplier | Rotta | Evidenza fixture | Valore atteso |
+|---|---|---|---|
+| Iren | spesa annua dichiarata / 12 | `Spesa dal ... 1.049,53` | 87,46 €/mese |
+| E.ON (luce+gas) | blocco `PERIODO DI RIFERIMENTO SPESA ANNUA <date range> <importo> €` → importo / mesi effettivi del periodo (round(giorni/30,44)). Finestra lunga = stagionalità mediata da sola. Gate: 10-26 mesi | luce: 1.052,39 € su 393gg (13 mesi); gas: 721,09 € su 516gg (17 mesi) | 80,95 / 42,42 €/mese |
+| Plenitude | `Totale bolletta <importo> €` + `Periodo di fatturazione: dal DD/MM/YYYY al DD/MM/YYYY` → annuo via pesi stagionali gas (sotto) o pro-rata giorni (luce), poi /12. Gate: 20-100 giorni | gas: 300,60 € su dic+gen (peso 34%) → 884 €/anno | 73,68 €/mese |
+
+Sanity gate comune: mensile risultante in [5, 1000] €, altrimenti null (campo vuoto, mai inventato).
+
+**Pesi stagionali gas** (quota % del mese sulla spesa gas annua, cliente residenziale tipo con
+riscaldamento autonomo, profilo nazionale — approssimazione dei profili di prelievo standard
+ARERA/SNAM; ignora la zona climatica, accettato perché il campo resta editabile):
+
+```
+gen 17 · feb 14 · mar 11 · apr 7 · mag 4 · giu 3 · lug 2 · ago 2 · set 3 · ott 7 · nov 13 · dic 17   (somma 100)
+```
+
+Motivo (bolletta Plenitude fixture): annualizzare naive 300,60 € / 2 mesi × 12 = 1.804 €/anno per
+un cliente da 585 Smc (~700-800 € reali) → badge risparmio assurdo. Coi pesi: 884 €/anno.
+
+### Fasce F1/F2/F3 (estensione 2026-07-06) — solo luce, informativo
+
+Estratte e mostrate (conferma bolletta + chip profilo offerte); il ranking resta monorario
+(catalogo senza offerte multi-fascia). Ritornate solo se tutte e tre presenti.
+
+| Supplier | Evidenza | Pattern (senza dollar) |
+|---|---|---|
+| E.ON luce | `F1: 741,203 kWh - F2: 702,660 kWh - F3: 823,804 kWh` | `F1: ?([0-9.,]+) kWh - F2: ?([0-9.,]+) kWh - F3: ?([0-9.,]+) kWh` |
+| Iren luce | righe `in fascia F1 1.082(25%)` (F1/F2/F3) | `in fascia F([123]) ([0-9.,]+)\(` |
+
 ### POD/PDR — presente ma FUORI SCOPE prefill
 
 Il wizard non chiede POD/PDR. Label presenti su tutte le fixture testuali; utile in futuro per
