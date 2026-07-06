@@ -57,27 +57,37 @@ Set utile:
 
 ## Prossimi Step Domani
 
-1. Creare `scripts/extract_bill_text.py`.
+> **Aggiornamento 2026-07-06** (change OpenSpec `add-bill-text-extraction`): step 1, 2, 4, 5
+> assorbiti dalla change — l'estrazione è stata implementata client-side in JS
+> (`landing/extract_pdf_text.js`, inline nel bundle Gutenberg) invece che come script Python;
+> l'inventory è in `references/bill-fixtures-inventory.md`; i parser E.ON/Plenitude/Iren vivono
+> nel mapping dell'estrattore. Restano aperti: step 3 (schema `bill_input`) e step 6 (OCR).
+
+1. ~~Creare `scripts/extract_bill_text.py`~~ **ASSORBITO 2026-07-06**: estrazione fatta
+   client-side in `landing/extract_pdf_text.js` (text-layer nel browser, gate `needs_manual`
+   al posto di `needs_ocr`). Ground truth `pdftotext` comunque generata in
+   `.tmp/extracted-text/` per l'harness.
    - Input: PDF.
    - Output: testo normalizzato in `.tmp/extracted-text/<slug>.txt`.
    - Regola: se testo estratto sotto soglia, marcare `needs_ocr`.
 
-2. Creare inventory automatica fixture bollette.
-   - File target: `references/bill-fixtures-inventory.md`.
-   - Per ogni PDF: supplier, luce/gas, pagine, text-extractable, campi visibili.
+2. ~~Creare inventory automatica fixture bollette~~ **ASSORBITO 2026-07-06**: inventory
+   compilata in `references/bill-fixtures-inventory.md` (supplier, luce/gas, text-extractable,
+   coverage, campi + pattern per fixture, decisione prefill 3.2).
 
 3. Aggiornare `schemas/bill_input.schema.json`.
    - Allinearlo a `references/bill-comparable-fields.md`.
    - Separare campi core, analysis fields, ops fields.
    - Aggiungere `field_confidence`.
 
-4. Scrivere primo parser text-first per E.ON luce.
-   - Target: `11089752.pdf`.
-   - Estrarre almeno: supplier, service_type, market_type, bill_total, period, annual_kwh, period_kwh, offer_name, POD se disponibile.
+4. ~~Scrivere primo parser text-first per E.ON luce~~ **ASSORBITO 2026-07-06**: mapping
+   nell'estrattore JS estrae supplier, tipo fornitura, consumo annuo (spesa solo Iren) — il
+   sottoinsieme che il wizard landing chiede. Campi estesi (POD, period, offer_name, ...)
+   restano per la fase harness core (vedi step 3).
 
-5. Generalizzare parser su E.ON gas e Plenitude gas.
-   - Non fare provider-specific hardcoding oltre pattern dichiarati.
-   - Se pattern diverge, registrare in reference prima di ampliare codice.
+5. ~~Generalizzare parser su E.ON gas e Plenitude gas~~ **ASSORBITO 2026-07-06**: pattern
+   E.ON gas + Plenitude gas confermati nell'inventory e implementati nel mapping. Regola
+   rispettata: solo pattern dichiarati in reference, niente hardcoding oltre.
 
 6. Solo dopo scegliere OCR.
    - Candidato forte: PaddleOCR PP-OCRv6 medium det + rec.
