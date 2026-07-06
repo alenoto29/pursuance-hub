@@ -21,19 +21,19 @@ class NormalizeOpsOffersTest(unittest.TestCase):
         # attese allineate al CSV Ops "Last update 2026/07/03" (21 singole + 4 dual)
         rows = normalize_ops_offers.normalize_ops_offers(self.source)
 
-        self.assertEqual(len(rows), 25)
+        self.assertEqual(len(rows), 24)
         self.assertTrue(all(row["market_segment"] == "B2C" for row in rows))
         self.assertTrue(all(row["is_currently_available"] == "Yes" for row in rows))
         self.assertEqual(sum(row["service_type"] == "dual" for row in rows), 4)
-        # note vincolo Ops nel nome ("only in bundle", "only for pertinenze", ...) = escluse
-        self.assertFalse(any("(only" in row["offer_name"].lower() for row in rows))
+        # note vincolo Ops nel nome ("only in bundle", "only for pertinenze", "bundle e-bike") = escluse
+        self.assertFalse(any("(only" in row["offer_name"].lower() or "(bundle" in row["offer_name"].lower() for row in rows))
 
     def test_variable_offer_uses_pun_assumption(self):
         rows = normalize_ops_offers.normalize_ops_offers(self.source, include_dual=False)
         offer = next(row for row in rows if row["offer_id"] == "iren-iren-10x3-luce-verde-variabile-luce")
 
         # unit raw "PUN + 0,0332€": virgola decimale + simbolo euro gestiti dal parser
-        expected = ((0.1144 + 0.0332) * 2600) + (13.25 * 12)
+        expected = ((0.1195 + 0.0332) * 2600) + (13.25 * 12)
         self.assertEqual(float(offer["estimated_annual_cost_eur"]), round(expected, 2))
         self.assertEqual(offer["pricing_type"], "variabile")
 

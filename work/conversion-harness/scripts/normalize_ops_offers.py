@@ -11,8 +11,9 @@ DEFAULT_SOURCE = (
 )
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "fixtures" / "offer_catalog.from_ops.csv"
 
-PUN_EUR_KWH = 0.1144
-PSV_EUR_SMC = 0.3768
+# allineati alle pagine compara/best_offers (aggiornamento 2026-07-06)
+PUN_EUR_KWH = 0.1195
+PSV_EUR_SMC = 0.5018
 ANNUAL_KWH = 2600
 ANNUAL_SMC = 1400
 
@@ -222,9 +223,9 @@ def normalize_ops_offers(source_path, include_dual=True):
             continue
         if row["The offer is currently available"].strip().lower() != "yes":
             continue
-        if "(only" in row["Offer name"].strip().lower():
-            # nota vincolo Ops nel nome ("only in bundle", "only for pertinenze", ...):
-            # offerta non proponibile al profilo casa generico del funnel
+        if "(only" in row["Offer name"].strip().lower() or "(bundle" in row["Offer name"].strip().lower():
+            # nota vincolo Ops nel nome ("only in bundle", "only for pertinenze",
+            # "bundle e-bike", ...): offerta non proponibile al profilo casa generico
             continue
         normalized.append(normalize_row(row, source_row))
 
