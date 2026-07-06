@@ -3,15 +3,19 @@
 ## ADDED Requirements
 
 ### Requirement: Bivio di ingresso OCR/manuale
-La prima schermata dopo l'hero SHALL offrire due percorsi: "Analizza la bolletta" (upload) e "Inserisci i consumi" (manuale). Il percorso upload è uno stub che degrada con grazia al percorso manuale.
+La prima schermata dopo l'hero SHALL offrire due percorsi: "Analizza la bolletta" (upload) e "Inserisci i consumi" (manuale).
+
+<!-- Riconciliato 2026-07-06 (archive di add-bill-text-extraction): il percorso upload NON è più
+     stub — l'estrazione text-layer client-side è specificata dalla capability `bill-text-extraction`
+     (openspec/specs/bill-text-extraction/spec.md). Qui resta solo il bivio. -->
 
 #### Scenario: Scelta percorso manuale
 - **WHEN** lo user sceglie "Inserisci i consumi"
 - **THEN** il funnel entra nella sequenza di raccolta consumi manuale
 
-#### Scenario: Percorso upload (stub)
+#### Scenario: Percorso upload
 - **WHEN** lo user seleziona o trascina un file nella dropzone
-- **THEN** nessun file viene caricato o inviato in rete e il funnel comunica che l'analisi automatica arriverà a breve, instradando lo user al percorso manuale senza vicolo cieco
+- **THEN** nessun byte del file viene inviato in rete e il funnel procede secondo la capability `bill-text-extraction` (estrazione client-side con gate qualità; fallimento → percorso manuale senza vicolo cieco)
 
 ### Requirement: Raccolta scelte one-tap con auto-advance
 Le domande a scelta discreta (tipo fornitura luce/gas/entrambe, tipo casa, numero persone, uso energia) SHALL essere una per schermata; il tap su un'opzione registra la risposta e avanza automaticamente senza bottone di conferma.
