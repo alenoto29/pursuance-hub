@@ -37,17 +37,20 @@ Logo fornitori: monogramma colorato di fallback; per i loghi reali popolare `SUP
 2. Gate qualità: min 400 caratteri di testo + almeno una label àncora (POD/PDR/kWh/Smc/consumo)
    + max 15MB + feature-detect `DecompressionStream`. Gate fallito (foto, scansione, browser
    vecchio) → messaggio onesto + wizard manuale, nessun vicolo cieco.
-3. Gate passato → schermata conferma `#swf-s-bill` ("Ecco cosa abbiamo letto"): tipo fornitura +
-   consumo annuo + spesa mensile (facoltativa) editabili, fasce F1/F2/F3 in nota se lette.
-   Conferma → DIRETTO a calc/offerte: niente domande di stima, niente form spesa (il form
-   spesa/fornitore resta solo per il percorso manuale). Fornitore e fasce arrivano
-   dall'estrazione; senza spesa le offerte escono senza chip "spesa attuale" e senza badge
-   risparmio. Consumo mancante o dual → fallback alle domande di stima.
-4. Campi prefillati (decisione 3.2 + estensione, `references/bill-fixtures-inventory.md`): tipo
-   fornitura, consumo annuo, fornitore attuale, fasce (E.ON/Iren luce), spesa mensile con rotte
-   per-supplier (Iren annua/12; E.ON storico spesa annua / mesi periodo; Plenitude totale bolletta
-   riportato ad annuo con pesi stagionali gas). Campo senza match = vuoto, mai stimato. OCR fuori
-   scope (fallback = wizard manuale).
+3. Gate passato → schermata `#swf-s-bill` ("Ecco la tua bolletta"): **box read-only** con tutti i
+   dati letti (fornitore, fornitura, consumo, fasce F1/F2/F3, prezzo energia e quota fissa in
+   bolletta, spesa media mensile) — tono di certezza, niente campi aperti. Matita "Modifica i
+   dati" in fondo al box → apre i campi editabili (tipo/consumo/spesa). Se manca un dato portante
+   (tipo o consumo) i campi sono aperti da subito. Conferma → DIRETTO a calc/offerte: niente
+   domande di stima, niente form spesa (quel form resta solo per il percorso manuale). Senza
+   spesa le offerte escono senza chip "spesa attuale" e senza badge risparmio. Consumo mancante
+   o dual → fallback alle domande di stima.
+4. Campi estratti (decisione 3.2 + estensioni, `references/bill-fixtures-inventory.md`): tipo
+   fornitura, consumo annuo, fornitore attuale, fasce (E.ON/Iren luce), prezzi attuali quota
+   consumi + quota fissa (E.ON/Plenitude; informativi, MAI nel badge risparmio — perimetro
+   diverso), spesa mensile con rotte per-supplier (Iren annua/12; E.ON storico spesa annua / mesi
+   periodo; Plenitude totale bolletta riportato ad annuo con pesi stagionali gas). Campo senza
+   match = assente dal box, mai stimato. OCR fuori scope (fallback = wizard manuale).
 
 ## Build
 

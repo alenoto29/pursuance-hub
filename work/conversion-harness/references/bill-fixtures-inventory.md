@@ -87,6 +87,20 @@ gen 17 · feb 14 · mar 11 · apr 7 · mag 4 · giu 3 · lug 2 · ago 2 · set 3
 Motivo (bolletta Plenitude fixture): annualizzare naive 300,60 € / 2 mesi × 12 = 1.804 €/anno per
 un cliente da 585 Smc (~700-800 € reali) → badge risparmio assurdo. Coi pesi: 884 €/anno.
 
+### Prezzi attuali in bolletta (estensione 2026-07-06) — informativi, MAI nel badge risparmio
+
+Quota consumi (€/kWh|Smc) e quota fissa (€/mese) "tutto incluso" (vendita + rete + oneri) così
+come dichiarate dalla bolletta. Mostrate nel box dati della schermata conferma. NON entrano nel
+calcolo risparmio: perimetro diverso dalle offerte (che espongono solo materia energia + CCV) —
+confrontarle gonfierebbe il risparmio. Gate sanità: unit [0,03-3], fissa [1-80] €/mese.
+
+| Supplier | Evidenza | Valori fixture |
+|---|---|---|
+| E.ON luce | `Spesa totale quota consumi 148,57 kWh x 0,239409 €/kWh` + `Spesa totale quota fissa 1 mese x 20,420000 €/mese` | 0,239409 / 20,42 |
+| E.ON gas | idem, unità Smc | 0,887226 / 14,20 |
+| Plenitude | scontrino energia, valore su righe successive: `QUOTA PER CONSUMI 296 Smc\n215,44 €\n0,727838\n€/Smc`; `QUOTA FISSA 2 mesi\n31,75 €\n15,875000\n€/mese` | 0,727838 / 15,875 |
+| Iren | fac-simile senza scontrino prezzi | null / null |
+
 ### Fasce F1/F2/F3 (estensione 2026-07-06) — solo luce, informativo
 
 Estratte e mostrate (conferma bolletta + chip profilo offerte); il ranking resta monorario

@@ -22,17 +22,20 @@ const gtDir = join(here, '..', '.tmp', 'extracted-text');
 const FIXTURES = [
   { file: 'iren-bolletta-fac-simile.pdf', slug: 'iren-bolletta-fac-simile', minCoverage: 0.70,
     expectedFields: { service_type: 'luce', supplier: 'Iren', annual_consumption: 4314, consumption_unit: 'kWh', monthly_spend: 87.46,
-      fasce: { f1: 1082, f2: 1550, f3: 1682 } } },
+      fasce: { f1: 1082, f2: 1550, f3: 1682 }, current_unit_price: null, current_fixed_fee: null } },
   { file: '11089752.pdf', slug: '11089752', minCoverage: 0.70,
     expectedFields: { service_type: 'luce', supplier: 'E.ON', annual_consumption: 2267.67, consumption_unit: 'kWh', monthly_spend: 80.95,
-      fasce: { f1: 741.203, f2: 702.66, f3: 823.804 } } },
+      fasce: { f1: 741.203, f2: 702.66, f3: 823.804 }, current_unit_price: 0.239409, current_fixed_fee: 20.42 } },
   { file: '30841311.pdf', slug: '30841311', minCoverage: 0.70,
-    expectedFields: { service_type: 'gas', supplier: 'E.ON', annual_consumption: 246.2, consumption_unit: 'Smc', monthly_spend: 42.42, fasce: null } },
+    expectedFields: { service_type: 'gas', supplier: 'E.ON', annual_consumption: 246.2, consumption_unit: 'Smc', monthly_spend: 42.42, fasce: null,
+      current_unit_price: 0.887226, current_fixed_fee: 14.2 } },
   { file: '20939925_calle-comelli.pdf', slug: '20939925_calle-comelli', minCoverage: 0.70,
-    expectedFields: { service_type: 'gas', supplier: 'Plenitude', annual_consumption: 585, consumption_unit: 'Smc', monthly_spend: 73.68, fasce: null } },
+    expectedFields: { service_type: 'gas', supplier: 'Plenitude', annual_consumption: 585, consumption_unit: 'Smc', monthly_spend: 73.68, fasce: null,
+      current_unit_price: 0.727838, current_fixed_fee: 15.875 } },
   /* Edison: fac-simile guida, Type0 senza ToUnicode → coverage parziale; nessun pattern consumo attivo (inventory) */
   { file: 'edison_bolletta.PDF', slug: 'edison_bolletta', minCoverage: 0.50,
-    expectedFields: { supplier: 'Edison', annual_consumption: null, monthly_spend: null, fasce: null } },
+    expectedFields: { supplier: 'Edison', annual_consumption: null, monthly_spend: null, fasce: null,
+      current_unit_price: null, current_fixed_fee: null } },
   { file: 'bolletta-luce-fac-simile.pdf', slug: 'bolletta-luce-fac-simile', expectFail: true },
 ];
 

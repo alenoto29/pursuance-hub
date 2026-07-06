@@ -932,6 +932,39 @@
     return null;
   }
 
+  /* ---------- prezzi attuali: quota consumi (€/kWh|Smc) + quota fissa (€/mese) ----------
+     Valori "tutto incluso" cosi come la bolletta li dichiara (vendita + rete + oneri).
+     Informativi: NON entrano nel badge risparmio (perimetro diverso dalle offerte,
+     che mostrano solo materia energia + CCV). */
+
+  function priceSane(unit, fixed) {
+    if (unit !== null && (unit < 0.03 || unit > 3)) { return false; }
+    if (fixed !== null && (fixed < 1 || fixed > 80)) { return false; }
+    return true;
+  }
+
+  function detectCurrentPrices(text, supplier) {
+    var unit = null, fixed = null, m;
+    if (supplier === 'E.ON') {
+      /* "Spesa totale quota consumi 148,57 kWh x 0,239409 €/kWh 35,57 €" */
+      m = text.match(/Spesa totale quota consumi [0-9.,]+ (?:kWh|Smc) x ([0-9.,]+) €\/(?:kWh|Smc)/i);
+      if (m) { unit = parseItalianNumber(m[1]); }
+      /* "Spesa totale quota fissa 1 mese x 20,420000 €/mese 20,42 €" */
+      m = text.match(/Spesa totale quota fissa [0-9.,]+ mese x ([0-9.,]+) €\/mese/i);
+      if (m) { fixed = parseItalianNumber(m[1]); }
+    } else if (supplier === 'Plenitude') {
+      /* scontrino energia, valori su righe successive:
+         "QUOTA PER CONSUMI 296 Smc\n215,44 €\n0,727838\n€/Smc" */
+      m = text.match(/QUOTA PER CONSUMI [0-9.,]+ (?:kWh|Smc)\s*\n[0-9.,]+ €\s*\n([0-9.,]+)\s*\n€\/(?:kWh|Smc)/i);
+      if (m) { unit = parseItalianNumber(m[1]); }
+      /* "QUOTA FISSA 2 mesi\n31,75 €\n15,875000\n€/mese" */
+      m = text.match(/QUOTA FISSA [0-9.,]+ mes[ei]\s*\n[0-9.,]+ €\s*\n([0-9.,]+)\s*\n€\/mese/i);
+      if (m) { fixed = parseItalianNumber(m[1]); }
+    }
+    if (!priceSane(unit, fixed)) { return { unit: null, fixed: null }; }
+    return { unit: unit, fixed: fixed };
+  }
+
   /* ---------- fasce orarie F1/F2/F3 (solo luce; informativo, il ranking resta monorario) ---------- */
 
   function detectFasce(text) {
@@ -967,6 +1000,7 @@
       var supplier = detectSupplier(text);
       var consumption = detectAnnualConsumption(text);
       var serviceType = detectServiceType(text);
+      var prices = detectCurrentPrices(text, supplier);
       return {
         ok: true,
         reason: '',
@@ -976,7 +1010,9 @@
           annual_consumption: consumption ? consumption.value : null,
           consumption_unit: consumption ? consumption.unit : null,
           monthly_spend: detectMonthlySpend(text, supplier, serviceType),
-          fasce: detectFasce(text)
+          fasce: detectFasce(text),
+          current_unit_price: prices.unit,
+          current_fixed_fee: prices.fixed
         }
       };
     });
