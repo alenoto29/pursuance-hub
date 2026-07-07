@@ -307,8 +307,12 @@ def parse_or_methodology(path: Path) -> dict:
     # 13 imposte (esenzione primi 150 kWh/mese residenti, poi per kWh eccedente),
     # 15 iva 10% su (materia+trasporto+oneri+imposte-sconti).
     trasporto_fixed_fee = val(9)          # €/mese, fisso
-    trasporto_power_charge = val(10)      # €/mese al kW standard (3kW) -> €/mese/kW
-    trasporto_power_charge_per_kw = trasporto_power_charge / 3.0
+    # Power Capacity Charge (riga 10) = quota potenza ARERA t2 calcolata sulla
+    # potenza del contatore di RIFERIMENTO O&R (riga 2 = 80 kW), NON su 3 kW.
+    # Va normalizzata sulla potenza di riferimento per ottenere il €/kW/mese,
+    # poi il comparatore la ri-moltiplica per potenza_standard_kw (3 kW residenziale).
+    trasporto_power_charge = val(10)      # €/mese totale sulla potenza di riferimento (ref_kw)
+    trasporto_power_charge_per_kw = trasporto_power_charge / ref_kw
     trasporto_energy_fee_per_kwh = val(11) / ref_kwh_month
     oneri_sistema_luce_per_kwh = val(12) / ref_kwh_month
     imposte_luce_per_kwh_eccedente = 0.0227  # da Notes riga 13, dichiarato esplicito
