@@ -23,10 +23,10 @@
 
 ## 3. Bundle Gutenberg — struttura e intake
 
-- [ ] 3.1 Scaffold `comparator.html`: token CAT come custom properties, prefisso `.cmp-`, pattern schermate switch-funnel, dataset placeholder
-- [ ] 3.2 `build_bundle.py`: iniezione dataset in `<script id="cmp-data" type="application/json">` + guardie (zero `$` — quindi in JS NIENTE template literal `${}` —, max 500KB, JSON parsabile, exit 1 su violazione); dopo OGNI task successivo rieseguire `grep -c '\$' comparator.html` → deve stampare 0
-- [ ] 3.3 Schermata intake: CAP (validazione 5 cifre), toggle luce/gas, consumo diretto o stima da size+persone (coefficienti nel dataset), navigazione a schermate senza rete
-- [ ] 3.4 Gate ppn-design-system sulla UI intake
+- [x] 3.1 Scaffold `comparator.html`: token CAT come custom properties, prefisso `.cmp-`, pattern schermate switch-funnel, dataset placeholder
+- [x] 3.2 `build_bundle.py`: iniezione dataset in `<script id="cmp-data" type="application/json">` + guardie (zero `$` — quindi in JS NIENTE template literal `${}` —, max 500KB, JSON parsabile, exit 1 su violazione); dopo OGNI task successivo rieseguire `grep -c '\$' comparator.html` → deve stampare 0
+- [x] 3.3 Schermata intake: CAP (validazione 5 cifre), toggle luce/gas, consumo diretto o stima da size+persone (coefficienti nel dataset), navigazione a schermate senza rete
+- [x] 3.4 Gate ppn-design-system sulla UI intake
 
 ## 4. Schermata risultati
 
