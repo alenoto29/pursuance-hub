@@ -53,8 +53,8 @@
 
 ## 7. QA e cutover
 
-- [ ] 7.1 Verifica compliance wording su tutto il bundle ("adattata al tuo profilo", mai "migliore") + testo metodologia aggiornato (sort partner-first dichiarato)
-- [ ] 7.2 italian-proofreader sull'intero copy del bundle
+- [x] 7.1 Verifica compliance wording su tutto il bundle ("adattata al tuo profilo", mai "migliore") + testo metodologia aggiornato (sort partner-first dichiarato)
+- [x] 7.2 italian-proofreader sull'intero copy del bundle
 - [ ] 7.3 Smoke test su pagina WP di prova: blocco Gutenberg incollato, tutti i flussi (intake → filtri → dettagli → confronto → Further → form) su desktop e mobile
 - [ ] 7.4 Ok Legal (Alice Lesage) su partner-first + disclosure — bloccante publish
 - [ ] 7.5 Cutover pagina live + aggiornamento SPEC.md/CLAUDE.md progetto (architettura Gutenberg, pipeline, stato legacy codice_testo.html)
