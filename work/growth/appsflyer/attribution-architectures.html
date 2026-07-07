@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attribuzione install → canale: le 5 architetture possibili</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --red: #B42318;
+    --red-soft: #FBE2E2;
+    --yellow: #A16207;
+    --yellow-soft: #FDF3D7;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--paper); color: var(--body);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--purple); z-index: 100; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+    background: rgba(247,245,240,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 4px;
+    padding: 10px 24px; overflow-x: auto; white-space: nowrap;
+  }
+  nav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 15px; margin-right: 16px; flex-shrink: 0; }
+  nav .brand span { color: var(--purple); }
+  nav a {
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
+    text-decoration: none; padding: 5px 10px; border-radius: 99px; transition: all .15s;
+  }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero {
+    padding: 150px 0 60px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent), var(--paper);
+  }
+  .hero .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); color: var(--ink); line-height: 1.15; margin-bottom: 18px; }
+  .hero p.lead { font-size: 19px; max-width: 640px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+  h2 .num { font-family: var(--mono); font-size: 14px; color: var(--purple); display: block; margin-bottom: 6px; letter-spacing: .12em; }
+  h3 { font-size: 16px; color: var(--ink); margin: 26px 0 8px; }
+  p { margin-bottom: 14px; }
+  p.sub { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; max-width: 640px; }
+  strong { color: var(--ink); }
+  em { font-style: italic; }
+  code { font-family: var(--mono); font-size: 14px; background: var(--paper-deep); padding: 1px 6px; border-radius: 5px; color: var(--purple-deep); }
+
+  /* ---- legend badges ---- */
+  .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-det  { background: var(--green-soft);  color: var(--green); }
+  .b-prob { background: var(--yellow-soft); color: var(--yellow); }
+  .b-agg  { background: var(--purple-soft); color: var(--purple-deep); }
+  .b-self { background: var(--orange-soft); color: var(--orange); }
+  .b-none { background: var(--red-soft);    color: var(--red); }
+
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 24px 0; }
+  .legend .item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .legend .item .badge { margin-bottom: 6px; }
+  .legend .item b { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+
+  /* ---- wall cards ---- */
+  .walls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0; }
+  .wall { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; }
+  .wall b { display: block; color: var(--ink); margin-bottom: 4px; }
+
+  /* ---- architecture cards ---- */
+  .arch {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 30px 32px; margin: 30px 0;
+    box-shadow: 0 1px 3px rgba(26,23,33,.04);
+  }
+  .arch.reco { border: 2px solid var(--purple); box-shadow: 0 4px 18px rgba(90,82,255,.10); }
+  .arch-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  .arch-letter {
+    font-family: var(--serif); font-weight: 700; font-size: 26px; color: #fff;
+    background: var(--purple); width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: center;
+  }
+  .arch h2 { margin-bottom: 0; font-size: 24px; }
+  .arch .idea { font-size: 16.5px; color: var(--body); margin: 10px 0 4px; }
+  .arch .idea b { color: var(--ink); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .chip { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: var(--paper); }
+  .chip.who { background: var(--purple-soft); color: var(--purple-deep); border-color: transparent; }
+  .chip.eff-low  { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .chip.eff-mid  { background: var(--yellow-soft); color: var(--yellow); border-color: transparent; }
+  .chip.eff-high { background: var(--red-soft); color: var(--red); border-color: transparent; }
+
+  /* ---- flow diagram ---- */
+  .flow { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin: 18px 0 6px; }
+  .fbox {
+    border: 1.5px solid var(--line); background: var(--paper); border-radius: 10px;
+    padding: 8px 13px; font-size: 13px; line-height: 1.35; color: var(--ink);
+    display: flex; flex-direction: column; justify-content: center; max-width: 190px;
+  }
+  .fbox small { color: var(--muted); font-size: 11.5px; }
+  .fbox.hi { border-color: var(--purple); background: var(--purple-soft); }
+  .fbox.good { border-color: var(--green); background: var(--green-soft); }
+  .fbox.warn { border-color: var(--orange); background: var(--orange-soft); }
+  .farr { display: flex; align-items: center; padding: 0 8px; color: var(--muted); font-size: 16px; }
+  .flow-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+
+  /* ---- per-segment mini table ---- */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--paper-deep); vertical-align: top; }
+  td:first-child { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+
+  .pro-con { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 4px; }
+  @media (max-width: 640px) { .pro-con { grid-template-columns: 1fr; } }
+  .pro, .con { border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .pro { background: var(--green-soft); }
+  .con { background: var(--red-soft); }
+  .pro b, .con b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+  .pro b { color: var(--green); }
+  .con b { color: var(--red); }
+  .pro ul, .con ul { margin-left: 18px; }
+  .pro li, .con li { margin-bottom: 4px; }
+
+  .pick { background: var(--purple-soft); border-radius: 12px; padding: 13px 16px; font-size: 14.5px; margin-top: 14px; }
+  .pick b { color: var(--purple-deep); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+  /* ---- comparison matrix ---- */
+  .matrix-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .matrix { min-width: 720px; margin: 0; }
+  .matrix th, .matrix td { text-align: center; }
+  .matrix th:first-child, .matrix td:first-child { text-align: left; position: sticky; left: 0; background: #fff; }
+  .matrix td { padding: 10px 8px; }
+
+  .callout { border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 24px 0; font-size: 15px; }
+  .callout b { color: var(--orange); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout.purple b { color: var(--purple-deep); }
+  .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.green b { color: var(--green); }
+
+  footer { padding: 40px 0 60px; font-size: 13.5px; color: var(--muted); }
+  footer code { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">papernest <span>× attribuzione</span></span>
+  <a href="#problema">Il problema</a>
+  <a href="#legenda">Legenda</a>
+  <a href="#arch-a">A · Stock</a>
+  <a href="#arch-b">B · Determinismo max</a>
+  <a href="#arch-c">C · Web-first</a>
+  <a href="#arch-d">D · Statistica</a>
+  <a href="#arch-e">E · Ibrida</a>
+  <a href="#confronto">Confronto</a>
+  <a href="#verdetto">Verdetto</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Install → Canale · 5 architetture a confronto</div>
+    <h1>Non esiste <em>una</em> architettura di attribuzione.<br>Ne esistono cinque. Eccole tutte.</h1>
+    <p class="lead">Stesso obiettivo — <strong>etichettare ogni install col canale da cui arriva</strong> — raggiunto in cinque modi diversi, dal più pigro al più completo. Per ognuna: come funziona, cosa vede, cosa non vedrà mai, quanto costa. Alla fine: la matrice di confronto e la raccomandazione.</p>
+  </div>
+</header>
+
+<!-- ============ IL PROBLEMA ============ -->
+<section id="problema">
+  <div class="wrap">
+    <h2><span class="num">00</span>Prima di tutto: perché non si può etichettare tutto</h2>
+    <p class="sub">30 secondi di fisica del problema. Tutto il resto del documento discende da questi tre muri.</p>
+
+    <div class="walls">
+      <div class="wall">
+        <b>Muro 1 — iOS non passa il bigliettino</b>
+        Su Android lo store consegna all'app un "referrer" col canale dentro. Su iOS <strong>questo meccanismo non esiste proprio</strong>. E il device ID (IDFA) richiede doppio consenso ATT — in due app diverse. La maggioranza delle install iOS paid è quindi anonima <em>by design</em>.
+      </div>
+      <div class="wall">
+        <b>Muro 2 — SKAN conta, non etichetta</b>
+        Il paracadute di Apple (SKAdNetwork) dice "<em>82 install da campagna X questa settimana</em>", in ritardo di 1-3 giorni. Ti dà <strong>conteggi per campagna, mai la singola install</strong>. Non è configurazione sbagliata: è il design di Apple.
+      </div>
+      <div class="wall">
+        <b>Muro 3 — Alcuni canali non hanno click</b>
+        Passaparola, TV, podcast: non esiste nessun click da tracciare, con nessuna tecnologia. E i canali nostri (sito, email, QR) <strong>senza OneLink sono invisibili</strong>: finiscono nel mucchio "Organic".
+      </div>
+    </div>
+
+    <div class="callout purple">
+      <b>Quindi "tracciare tutto" significa:</b> etichetta per-install dove la fisica lo permette, conteggi per-canale dove no, e bucket "Organic" ridotto al minimo <em>vero</em>. Le 5 architetture si differenziano per come si avvicinano a questo tetto.
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEGENDA ============ -->
+<section id="legenda">
+  <div class="wrap">
+    <h2><span class="num">01</span>Legenda: i 5 tipi di etichetta</h2>
+    <p class="sub">Ogni install, in ogni architettura, finisce in uno di questi stati. Tutte le tabelle sotto usano questi colori.</p>
+
+    <div class="legend">
+      <div class="item"><span class="badge b-det">DET</span><b>Deterministica per-install</b>Il click è stato osservato direttamente. Sappiamo canale, campagna, a volte keyword. Verità, non stima.</div>
+      <div class="item"><span class="badge b-prob">PROB</span><b>Probabilistica per-install</b>Un modello (di AppsFlyer o del network) assegna la singola install a un canale. Buona, ma è una stima.</div>
+      <div class="item"><span class="badge b-agg">AGG</span><b>Solo conteggi aggregati</b>Sappiamo <em>quante</em> install ha portato la campagna (SKAN), mai <em>quali</em>. Niente etichetta sulla singola install.</div>
+      <div class="item"><span class="badge b-self">SELF</span><b>Auto-dichiarata</b>L'utente ce lo dice lui (survey "come ci hai conosciuto?"). Campione parziale, memoria imperfetta, ma vede l'invisibile.</div>
+      <div class="item"><span class="badge b-none">BUIO</span><b>Invisibile</b>L'install finisce nel bucket Organic senza che sia davvero organica. Il nemico da ridurre.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCH A ============ -->
+<section id="arch-a">
+  <div class="wrap">
+    <div class="arch">
+      <div class="arch-head">
+        <div class="arch-letter">A</div>
+        <h2>Stock AppsFlyer — "accendo e leggo la dashboard"</h2>
+      </div>
+      <p class="idea"><b>Idea:</b> SDK installato, integrazioni partner accese (Google Link ID, Meta, Apple Search Ads), e basta. Ci si fida di quello che AppsFlyer mostra di default. È quello che succede se non si decide niente.</p>
+      <div class="chips">
+        <span class="chip eff-low">SFORZO: BASSO</span>
+        <span class="chip who">CHI: quasi solo config</span>
+      </div>
+
+      <div class="flow-label">Flusso</div>
+      <div class="flow">
+        <div class="fbox">Utente clicca ad<br><small>Google / Meta</small></div>
+        <div class="farr">→</div>
+        <div class="fbox">Store</div>
+        <div class="farr">→</div>
+        <div class="fbox hi">App + SDK<br><small>af_id creato</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">AppsFlyer<br><small>chiede ai network "è tuo?"</small></div>
+        <div class="farr">→</div>
+        <div class="fbox">Dashboard</div>
+      </div>
+      <p style="font-size:14px; color:var(--muted); margin-top:6px;">Sito, email, SMS, QR: <strong>nessun percorso</strong> → tutto dritto nel bucket Organic.</p>
+
+      <table>
+        <tr><th>Segmento</th><th>Etichetta</th><th>Nota</th></tr>
+        <tr><td>Google/Meta · Android</td><td><span class="badge b-det">DET</span></td><td>referrer + GAID: funziona subito, quasi al 100%</td></tr>
+        <tr><td>Google/Meta · iOS</td><td><span class="badge b-agg">AGG</span></td><td>senza prompt ATT mostrato, il deterministico è ~0. Solo conteggi SKAN</td></tr>
+        <tr><td>Apple Search Ads</td><td><span class="badge b-det">DET</span></td><td>token AdServices, se l'integrazione è accesa</td></tr>
+        <tr><td>Sito / email / SMS / QR</td><td><span class="badge b-none">BUIO</span></td><td>senza OneLink si confonde con l'organico</td></tr>
+        <tr><td>Passaparola / TV / podcast</td><td><span class="badge b-none">BUIO</span></td><td>nessun sensore</td></tr>
+      </table>
+
+      <div class="pro-con">
+        <div class="pro"><b>Pro</b><ul><li>Si attiva in giorni, quasi zero engineering</li><li>Android paid già eccellente</li><li>Base obbligatoria per tutte le altre architetture</li></ul></div>
+        <div class="con"><b>Contro</b><ul><li>Bucket Organic gonfiato e bugiardo (dentro c'è owned + iOS perso)</li><li>iOS paid quasi cieco</li><li>Dà l'illusione di "avere l'attribuzione" — è il rischio peggiore</li></ul></div>
+      </div>
+
+      <div class="pick"><b>Scegliela se</b>Serve partire domani e c'è solo Android paid attivo. Ma è un punto di partenza, non un'architettura di arrivo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCH B ============ -->
+<section id="arch-b">
+  <div class="wrap">
+    <div class="arch reco">
+      <div class="arch-head">
+        <div class="arch-letter">B</div>
+        <h2>Determinismo massimo — "spremi ogni click osservabile"</h2>
+      </div>
+      <p class="idea"><b>Idea:</b> restare AppsFlyer-centrici, ma accendere <em>tutte</em> le leve che trasformano install anonime in install etichettate: prompt ATT mostrato bene, consent flag DMA, OneLink su ogni canale owned, Apple Search Ads come canale iOS privilegiato.</p>
+      <div class="chips">
+        <span class="chip eff-mid">SFORZO: MEDIO</span>
+        <span class="chip who">CHI: NOI + APP-ENG (prompt ATT, CMP)</span>
+      </div>
+
+      <div class="flow-label">Flusso — tre binari che convergono</div>
+      <div class="flow">
+        <div class="fbox">Paid Android<br><small>referrer + GAID</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">DET</div>
+        <div class="farr" style="padding:0 18px;"></div>
+        <div class="fbox">Owned + QR<br><small>OneLink</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">DET Android<br><small>PROB iOS</small></div>
+      </div>
+      <div class="flow">
+        <div class="fbox">Paid iOS<br><small>con ATT o consent Google</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">DET / PROB</div>
+        <div class="farr" style="padding:0 18px;"></div>
+        <div class="fbox">Paid iOS<br><small>senza consenso</small></div>
+        <div class="farr">→</div>
+        <div class="fbox warn">SKAN: solo conteggi</div>
+      </div>
+      <div class="flow">
+        <div class="fbox">Apple Search Ads<br><small>token AdServices, no ATT</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">DET</div>
+        <div class="farr">→</div>
+        <div class="fbox hi">AppsFlyer = arbitro unico<br><small>deduplica tutti i claim</small></div>
+      </div>
+
+      <h3>Le 4 leve che la distinguono dalla A</h3>
+      <table>
+        <tr><th>Leva</th><th>Effetto</th></tr>
+        <tr><td>Prompt ATT + priming</td><td>ogni punto % di opt-in = install iOS che passano da AGG a DET. La leva iOS più diretta che possediamo</td></tr>
+        <tr><td>Consent flag DMA (via AppsFlyer)</td><td>sblocca i claim first-party di Google: l'utente è loggato su Search/YouTube → claim per-install anche senza IDFA. In EEA è <em>questa</em> la via (ODM è spento per legge)</td></tr>
+        <tr><td>OneLink ovunque (sito, email, SMS, QR)</td><td>il determinismo più economico sul mercato: toglie tutto l'owned dal bucket Organic</td></tr>
+        <tr><td>Apple Search Ads</td><td>unico paid iOS con attribuzione per-install nativa. Se serve iOS <em>misurabile</em>, è qui</td></tr>
+      </table>
+
+      <table>
+        <tr><th>Segmento</th><th>Etichetta</th><th>Nota</th></tr>
+        <tr><td>Google/Meta · Android</td><td><span class="badge b-det">DET</span></td><td>come A</td></tr>
+        <tr><td>Google/Meta · iOS</td><td><span class="badge b-det">DET</span> + <span class="badge b-prob">PROB</span> + <span class="badge b-agg">AGG</span></td><td>DET = quota col consenso (misurala: % install con IDFA); il resto conteggi SKAN</td></tr>
+        <tr><td>Apple Search Ads</td><td><span class="badge b-det">DET</span></td><td>il canale iOS "privilegiato"</td></tr>
+        <tr><td>Sito / email / SMS / QR</td><td><span class="badge b-det">DET</span> / <span class="badge b-prob">PROB</span></td><td>DET Android, PROB iOS (modello AppsFlyer)</td></tr>
+        <tr><td>Passaparola / TV / podcast</td><td><span class="badge b-none">BUIO</span></td><td>ancora nessun sensore — serve la D</td></tr>
+      </table>
+
+      <div class="pro-con">
+        <div class="pro"><b>Pro</b><ul><li>Massimo per-install ottenibile restando dentro AppsFlyer</li><li>Organic si sgonfia e diventa credibile</li><li>Ogni leva è indipendente: si accendono una alla volta</li></ul></div>
+        <div class="con"><b>Contro</b><ul><li>Richiede il team app per ATT prompt e CMP (non lo controlliamo noi)</li><li>iOS paid resta parzialmente AGG: il muro 2 non si abbatte</li><li>Passaparola ancora invisibile</li></ul></div>
+      </div>
+
+      <div class="pick"><b>Scegliela se</b>Vuoi il massimo risultato per unità di sforzo, subito. È la candidata naturale come <strong>prima architettura vera</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCH C ============ -->
+<section id="arch-c">
+  <div class="wrap">
+    <div class="arch">
+      <div class="arch-head">
+        <div class="arch-letter">C</div>
+        <h2>Web-first — "attribuisci prima dello store, non dopo"</h2>
+      </div>
+      <p class="idea"><b>Idea:</b> l'install è il <em>peggior</em> punto per misurare su iOS (è l'unico momento che Apple controlla). Allora sposti l'attribuzione <strong>prima</strong>: il traffico passa da una landing web dove UTM/gclid funzionano perfettamente e dove catturi l'email. Il canale viene timbrato sul profilo (<code>ppn_id</code>) nel CRM. Quando poi l'utente installa e fa login, l'install <strong>eredita il canale dal CRM</strong>. ATT diventa irrilevante.</p>
+      <div class="chips">
+        <span class="chip eff-high">SFORZO: MEDIO-ALTO</span>
+        <span class="chip who">CHI: NOI (landing, UTM) + APP-ENG (login join) + CRM</span>
+      </div>
+
+      <div class="flow-label">Flusso</div>
+      <div class="flow">
+        <div class="fbox">Ad / link / QR</div>
+        <div class="farr">→</div>
+        <div class="fbox hi">Landing web<br><small>UTM + gclid + "continua con email"</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">CRM timbra canale<br><small>su ppn_id</small></div>
+        <div class="farr">→</div>
+        <div class="fbox">Store → install</div>
+        <div class="farr">→</div>
+        <div class="fbox good">Login: install<br>eredita il canale</div>
+      </div>
+
+      <table>
+        <tr><th>Segmento</th><th>Etichetta</th><th>Nota</th></tr>
+        <tr><td>Tutto ciò che passa dal web</td><td><span class="badge b-det">DET</span></td><td>per-install via persona, iOS incluso. Il muro 1 aggirato del tutto</td></tr>
+        <tr><td>App Campaign Google (ACi)</td><td><span class="badge b-none">—</span></td><td><strong>non copribile</strong>: vanno dritte allo store per design, il web non lo vedono mai</td></tr>
+        <tr><td>Apple Search Ads</td><td><span class="badge b-none">—</span></td><td>idem: nasce e muore nello store</td></tr>
+        <tr><td>Passaparola / TV</td><td><span class="badge b-none">BUIO</span></td><td>nessun click, nessuna landing</td></tr>
+      </table>
+
+      <div class="pro-con">
+        <div class="pro"><b>Pro</b><ul><li>Attribuzione iOS deterministica senza chiedere niente ad Apple</li><li>Riusa la forza già esistente: sito, SEO, funnel web papernest</li><li>Ogni email catturata è un'install tolta per sempre dal bucket ignoto</li></ul></div>
+        <div class="con"><b>Contro</b><ul><li>Aggiunge attrito al funnel (landing in più = conversion rate giù)</li><li>Le campagne store-direct (ACi, ASA) restano fuori per costruzione</li><li>Richiede disciplina UTM + lavoro CRM: il timbro canale va costruito</li></ul></div>
+      </div>
+
+      <div class="pick"><b>Scegliela se</b>… non da sola. È una <strong>tattica</strong>, non un'architettura completa: perfetta per owned, email, QR e paid web-based; muta sulle campagne store-direct. Va montata sopra la B, non al posto della B.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCH D ============ -->
+<section id="arch-d">
+  <div class="wrap">
+    <div class="arch">
+      <div class="arch-head">
+        <div class="arch-letter">D</div>
+        <h2>Correzione statistica — "accetta i buchi, poi correggili"</h2>
+      </div>
+      <p class="idea"><b>Idea:</b> smetti di inseguire l'etichetta perfetta per ogni install. Tieni le etichette che hai (da A o B), aggiungi una <strong>survey alla registrazione</strong> ("come ci hai conosciuto?", mandata come evento SDK → si aggancia ad <code>af_id</code>), e una volta a settimana <strong>riallochi statisticamente il bucket ignoto</strong> usando le proporzioni della survey + i totali SKAN come vincoli. Output: numeri per canale <em>completi</em>, sempre con forchetta.</p>
+      <div class="chips">
+        <span class="chip eff-low">SFORZO: BASSO (tech) + disciplina settimanale</span>
+        <span class="chip who">CHI: NOI (survey wiring + foglio di riallocazione)</span>
+      </div>
+
+      <div class="flow-label">Flusso</div>
+      <div class="flow">
+        <div class="fbox">Etichette esistenti<br><small>DET / PROB / AGG da A o B</small></div>
+        <div class="farr">+</div>
+        <div class="fbox warn">Survey<br><small>"come ci hai conosciuto?"</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">Riallocazione settimanale<br><small>bucket ignoto ripartito<br>secondo le proporzioni survey</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">Numeri per canale<br><small>completi, con forchetta</small></div>
+      </div>
+
+      <table>
+        <tr><th>Segmento</th><th>Etichetta</th><th>Nota</th></tr>
+        <tr><td>Tutto il già-etichettato</td><td><span class="badge b-det">DET</span> / <span class="badge b-prob">PROB</span></td><td>invariato: la D non tocca ciò che funziona</td></tr>
+        <tr><td>Chi risponde alla survey</td><td><span class="badge b-self">SELF</span></td><td>etichetta per-install anche dove la tecnologia è cieca</td></tr>
+        <tr><td>Bucket ignoto residuo</td><td><span class="badge b-prob">PROB</span> <em>(a livello canale)</em></td><td>ripartito statisticamente: copertura 100% sui <em>conteggi</em>, non sulla singola install</td></tr>
+        <tr><td>Passaparola / TV / podcast</td><td><span class="badge b-self">SELF</span></td><td><strong>l'unica architettura che li vede.</strong> Nessuna tecnologia può, la domanda diretta sì</td></tr>
+      </table>
+
+      <div class="pro-con">
+        <div class="pro"><b>Pro</b><ul><li>Unica che copre il 100% dei conteggi per canale, invisibili inclusi</li><li>Tech quasi nulla: una domanda nel signup + un foglio settimanale</li><li>Corregge il bucket Organic iOS gonfiato (il suo lavoro migliore)</li></ul></div>
+        <div class="con"><b>Contro</b><ul><li>Non produce etichette per-install vere per il bucket ignoto: stime</li><li>La survey ha bias (memoria, chi risponde) — campione da tenere d'occhio</li><li>Da sola non riduce il buio: lo <em>stima</em> soltanto. Serve la B sotto</li></ul></div>
+      </div>
+
+      <div class="pick"><b>Scegliela se</b>Vuoi numeri per canale completi e onesti da presentare, e accetti che una parte sia stima dichiarata. Complemento naturale della B, non alternativa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCH E ============ -->
+<section id="arch-e">
+  <div class="wrap">
+    <div class="arch">
+      <div class="arch-head">
+        <div class="arch-letter">E</div>
+        <h2>Ibrida completa — B + C(tattica) + D, con tier dichiarati</h2>
+      </div>
+      <p class="idea"><b>Idea:</b> lo stato finale. Determinismo ovunque costi poco (B), attribuzione via persona dove il funnel passa già dal web (C), correzione statistica sopra tutto (D). Ogni numero esposto porta <strong>il suo tier di confidenza</strong>: T1 = click osservato, T2 = modellato dal network, T3 = stimato da noi. Mai un numero secco senza tier e senza forchetta.</p>
+      <div class="chips">
+        <span class="chip eff-high">SFORZO: ALTO (ma incrementale: B → +D → +C)</span>
+        <span class="chip who">CHI: tutti, ma in fasi</span>
+      </div>
+
+      <div class="flow-label">Flusso — i tre strati impilati</div>
+      <div class="flow">
+        <div class="fbox good">Strato 1 · click osservati<br><small>B: referrer, IDFA, token ASA, OneLink</small></div>
+        <div class="farr">↓</div>
+        <div class="fbox hi">Strato 2 · persona<br><small>C: canale timbrato sul ppn_id dal web</small></div>
+        <div class="farr">↓</div>
+        <div class="fbox warn">Strato 3 · statistica<br><small>D: survey + SKAN riallocano il residuo</small></div>
+        <div class="farr">→</div>
+        <div class="fbox">Dashboard unica<br><small>ogni numero con tier + forchetta</small></div>
+      </div>
+
+      <p style="margin-top:14px;">Regola di precedenza per ogni install: <strong>se esiste un click osservato vince quello; sennò il timbro persona dal CRM; sennò la stima statistica.</strong> Ogni install ha sempre un'etichetta — cambia solo quanto ci fidiamo, ed è scritto accanto.</p>
+
+      <div class="pro-con">
+        <div class="pro"><b>Pro</b><ul><li>Il massimo fisicamente possibile: nessun segmento resta senza numero</li><li>Onesta per costruzione: il tier smaschera da solo i numeri deboli</li><li>Si costruisce a strati: ogni pezzo vale anche da solo</li></ul></div>
+        <div class="con"><b>Contro</b><ul><li>Nessuno dei tre strati si salta: è un percorso, non uno switch</li><li>Richiede governance: tassonomia canali identica ovunque (survey = dashboard = CRM)</li></ul></div>
+      </div>
+
+      <div class="pick"><b>Scegliela se</b>È la destinazione. Non si "sceglie": ci si arriva, partendo dalla B.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFRONTO ============ -->
+<section id="confronto">
+  <div class="wrap">
+    <h2><span class="num">02</span>La matrice di confronto</h2>
+    <p class="sub">Cosa ottiene ogni segmento di traffico, architettura per architettura.</p>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <tr>
+          <th>Segmento</th><th>A · Stock</th><th>B · Det. max</th><th>C · Web-first</th><th>D · Statistica</th><th>E · Ibrida</th>
+        </tr>
+        <tr>
+          <td>Google/Meta Android</td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-det">DET</span></td>
+        </tr>
+        <tr>
+          <td>Google/Meta iOS</td>
+          <td><span class="badge b-agg">AGG</span></td>
+          <td><span class="badge b-det">DET</span>~25% + <span class="badge b-agg">AGG</span></td>
+          <td><span class="badge b-agg">AGG</span> (store-direct fuori)</td>
+          <td><span class="badge b-agg">AGG</span> + <span class="badge b-self">SELF</span></td>
+          <td><span class="badge b-det">DET</span>+<span class="badge b-agg">AGG</span>+<span class="badge b-self">SELF</span></td>
+        </tr>
+        <tr>
+          <td>Apple Search Ads</td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-none">—</span></td>
+          <td><span class="badge b-det">DET</span></td>
+          <td><span class="badge b-det">DET</span></td>
+        </tr>
+        <tr>
+          <td>Sito / email / SMS / QR</td>
+          <td><span class="badge b-none">BUIO</span></td>
+          <td><span class="badge b-det">DET</span>/<span class="badge b-prob">PROB</span></td>
+          <td><span class="badge b-det">DET</span> (persona)</td>
+          <td><span class="badge b-self">SELF</span> parziale</td>
+          <td><span class="badge b-det">DET</span></td>
+        </tr>
+        <tr>
+          <td>Passaparola / TV / podcast</td>
+          <td><span class="badge b-none">BUIO</span></td>
+          <td><span class="badge b-none">BUIO</span></td>
+          <td><span class="badge b-none">BUIO</span></td>
+          <td><span class="badge b-self">SELF</span></td>
+          <td><span class="badge b-self">SELF</span></td>
+        </tr>
+        <tr>
+          <td>Copertura conteggi per canale</td>
+          <td>parziale</td>
+          <td>alta</td>
+          <td>parziale</td>
+          <td><strong>100%</strong> (con forchette)</td>
+          <td><strong>100%</strong> (con tier)</td>
+        </tr>
+        <tr>
+          <td>Sforzo</td>
+          <td><span class="badge b-det">basso</span></td>
+          <td><span class="badge b-prob">medio</span></td>
+          <td><span class="badge b-self">medio-alto</span></td>
+          <td><span class="badge b-det">basso</span></td>
+          <td><span class="badge b-none">alto</span></td>
+        </tr>
+        <tr>
+          <td>Dipendenza dal team app</td>
+          <td>minima</td>
+          <td>media (ATT, CMP)</td>
+          <td>media (login join)</td>
+          <td>minima (1 domanda nel signup)</td>
+          <td>tutte le precedenti</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Nota che scioglie metà della confusione:</b> A, B, C, D <strong>non sono alternative in competizione</strong>. A è il pavimento, B lo potenzia, C e D sono moduli che si montano sopra. L'unica vera scelta è <em>l'ordine di costruzione</em> — non "quale".
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERDETTO ============ -->
+<section id="verdetto">
+  <div class="wrap">
+    <h2><span class="num">03</span>Verdetto e ordine di costruzione</h2>
+
+    <div class="flow" style="margin: 22px 0;">
+      <div class="fbox good"><b>1. B subito</b><br><small>è config + 4 leve, non filosofia. Prerequisito: audit Fase 0 (SDK attivo? prompt ATT mostrato? integrazioni accese?)</small></div>
+      <div class="farr">→</div>
+      <div class="fbox warn"><b>2. +D appena possibile</b><br><small>una domanda nel signup costa niente e da sola vede quello che nessuna tecnologia vedrà mai</small></div>
+      <div class="farr">→</div>
+      <div class="fbox hi"><b>3. +C dove ha senso</b><br><small>solo sui canali che già passano dal web: owned, QR, email. Mai forzarla sulle campagne store-direct</small></div>
+      <div class="farr">→</div>
+      <div class="fbox"><b>= E</b><br><small>lo stato finale, raggiunto a strati</small></div>
+    </div>
+
+    <div class="callout green">
+      <b>Il senso in una riga:</b> non esiste l'architettura che etichetta tutto — esiste la <em>pila</em> che etichetta il possibile (B), timbra via persona dove il funnel lo consente (C), e stima onestamente il resto (D). Ogni numero con la sua etichetta di fiducia. Fine della confusione.
+    </div>
+
+    <h3>Da verificare prima di costruire (dichiarato, non nascosto)</h3>
+    <p style="font-size:15px;">① Stato reale dell'app: SDK AppsFlyer attivo? prompt ATT mostrato? CMP con flag DMA? — senza audit, ogni architettura è teoria. ② Quota reale install iOS con IDFA (il "~25%" è teoria francese, il numero vero è nei nostri dati). ③ Modalità SSOT di AppsFlyer per non contare doppio SKAN vs deterministico. ④ AdAttributionKit (successore SKAN, iOS 17.4+) per gli schemi nuovi.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    File correlati: <code>measurement-architecture-v2.md</code> (architettura completa, include valore/budget) · <code>measurement-architecture.html</code> (v1, 4 layer) · <code>attribution-explainer.html</code> (meccanica per canale) · <code>Appsflyer_docs/appsflyer-attribution-research-notes.md</code> (gap tecnici).<br>
+    Generato 2026-07-07 · scope: solo attribuzione install → canale (lavoro 1). Valore e budget: v2.md.
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>

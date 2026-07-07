@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il film di una install — deep dive per ogni canale</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --red: #B42318;
+    --red-soft: #FBE2E2;
+    --yellow: #A16207;
+    --yellow-soft: #FDF3D7;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--paper); color: var(--body); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--purple); z-index: 100; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 90; background: rgba(247,245,240,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; padding: 10px 24px; overflow-x: auto; white-space: nowrap; }
+  nav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 15px; margin-right: 16px; flex-shrink: 0; }
+  nav .brand span { color: var(--purple); }
+  nav a { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 99px; transition: all .15s; }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero { padding: 150px 0 60px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent), var(--paper); }
+  .hero .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); color: var(--ink); line-height: 1.15; margin-bottom: 18px; }
+  .hero p.lead { font-size: 19px; max-width: 700px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+  h2 .num { font-family: var(--mono); font-size: 14px; color: var(--purple); display: block; margin-bottom: 6px; letter-spacing: .12em; }
+  h3 { font-size: 16px; color: var(--ink); margin: 26px 0 8px; }
+  p { margin-bottom: 14px; }
+  p.sub { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; max-width: 680px; }
+  strong { color: var(--ink); }
+  code { font-family: var(--mono); font-size: 14px; background: var(--paper-deep); padding: 1px 6px; border-radius: 5px; color: var(--purple-deep); }
+
+  .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-t1 { background: var(--green-soft); color: var(--green); }
+  .b-t2 { background: var(--yellow-soft); color: var(--yellow); }
+  .b-t3 { background: var(--orange-soft); color: var(--orange); }
+  .b-agg { background: var(--purple-soft); color: var(--purple-deep); }
+  .b-verify { background: var(--red-soft); color: var(--red); }
+  .b-none { background: var(--red-soft); color: var(--red); }
+
+  /* film steps */
+  .film { counter-reset: step; margin: 20px 0; }
+  .frame { display: flex; gap: 16px; padding: 15px 0; border-bottom: 1px dashed var(--line); }
+  .frame:last-child { border-bottom: none; }
+  .frame::before { counter-increment: step; content: counter(step); flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--purple-soft); color: var(--purple-deep); font-family: var(--mono); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .frame .txt { font-size: 15px; }
+  .frame .txt b { color: var(--ink); }
+  .frame .txt .where { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-left: 8px; }
+  .frame .txt .data { display: block; font-family: var(--mono); font-size: 12px; color: var(--purple-deep); background: var(--purple-soft); border-radius: 8px; padding: 6px 12px; margin-top: 8px; }
+
+  /* channel card */
+  .chan-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px; margin: 26px 0; box-shadow: 0 1px 3px rgba(26,23,33,.04); }
+  .chan-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; flex-wrap: wrap; }
+  .chan-head h2 { font-size: 23px; margin-bottom: 0; }
+  .chan-head .os { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 12px; border-radius: 99px; background: var(--paper-deep); color: var(--ink); }
+  .outcome { margin: 16px 0 6px; padding: 12px 16px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 14.5px; }
+  .outcome b { color: var(--ink); }
+
+  .breaks { margin: 14px 0 0; }
+  .breaks .bk { display: flex; gap: 10px; font-size: 14px; padding: 7px 0; border-bottom: 1px dashed var(--paper-deep); }
+  .breaks .bk:last-child { border-bottom: none; }
+  .breaks .bk .w { flex-shrink: 0; color: var(--red); font-weight: 700; }
+  .breaks .bk b { color: var(--ink); }
+
+  /* ladder for iOS */
+  .ladder { margin: 18px 0; }
+  .rung { display: flex; gap: 14px; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; background: #fff; font-size: 14.5px; align-items: flex-start; }
+  .rung .tag { flex-shrink: 0; width: 88px; text-align: center; font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 5px 6px; border-radius: 8px; margin-top: 2px; }
+  .rung.r1 { border-color: var(--green); } .rung.r1 .tag { background: var(--green-soft); color: var(--green); }
+  .rung.r2 { border-color: var(--yellow); } .rung.r2 .tag { background: var(--yellow-soft); color: var(--yellow); }
+  .rung.r3 { border-color: var(--purple); } .rung.r3 .tag { background: var(--purple-soft); color: var(--purple-deep); }
+  .rung b { color: var(--ink); }
+  .ladder-q { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 4px 0 8px; text-align: center; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--paper-deep); vertical-align: top; }
+  td:first-child { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+
+  .callout { border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 24px 0; font-size: 15px; }
+  .callout b { color: var(--orange); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout.purple b { color: var(--purple-deep); }
+  .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.green b { color: var(--green); }
+
+  footer { padding: 40px 0 60px; font-size: 13.5px; color: var(--muted); }
+  footer code { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">papernest <span>× install film</span></span>
+  <a href="#tronco">Il tronco comune</a>
+  <a href="#gads-android">Google · Android</a>
+  <a href="#gads-ios">Google · iOS</a>
+  <a href="#meta">Meta</a>
+  <a href="#asa">Apple Ads</a>
+  <a href="#onelink">OneLink</a>
+  <a href="#qr">QR venditori</a>
+  <a href="#persona">Via persona</a>
+  <a href="#organic">Organico</a>
+  <a href="#passaparola">Passaparola</a>
+  <a href="#riassunto">Riassunto</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Deep dive · Una install alla volta · Come dovrebbe essere (leve accese)</div>
+    <h1>Il film di una singola install,<br>canale per canale.</h1>
+    <p class="lead">Per ogni canale: cosa succede — passo per passo, dato per dato — da quando la persona vede l'annuncio a quando l'install entra in dashboard con canale, tier e aggancio al CRM. Scenario <strong>a regime</strong>: SDK dentro, leve attive, evento proxy scelto. Ogni film dice anche <strong>cosa può rompersi</strong> e cosa succede quando si rompe.</p>
+  </div>
+</header>
+
+<!-- ===================== TRONCO COMUNE ===================== -->
+<section id="tronco">
+  <div class="wrap">
+    <h2><span class="num">00</span>Il tronco comune — identico per OGNI install, qualunque canale</h2>
+    <p class="sub">Prima dei film: quattro targhette da conoscere e cinque momenti che accadono sempre. I canali si differenziano solo per <em>come</em> il click attraversa il muro dello store — tutto il resto è uguale.</p>
+
+    <h3>Le quattro targhette</h3>
+    <table>
+      <tr><th>Targhetta</th><th>Chi la crea</th><th>Cosa identifica</th></tr>
+      <tr><td><code>af_id</code></td><td>SDK AppsFlyer, al primo avvio</td><td>QUELLA install su QUEL device. Esiste sempre, anche se l'attribuzione fallisce</td></tr>
+      <tr><td>device ID (<code>GAID</code>/<code>IDFA</code>)</td><td>il sistema operativo</td><td>il telefono, per la pubblicità. Android: libero. iOS: solo con consenso ATT, app per app</td></tr>
+      <tr><td>click ID (<code>gclid</code> ecc.)</td><td>il network, a ogni click</td><td>lo scontrino del click. Sempre generato, ma è il <strong>fallback</strong> — il device ID è il segnale primario</td></tr>
+      <tr><td><code>ppn_id</code></td><td>il nostro CRM</td><td>la persona. Si aggancia all'af_id <strong>al login</strong>, non all'install (all'install l'utente è anonimo)</td></tr>
+    </table>
+
+    <h3>I cinque momenti universali</h3>
+    <div class="film">
+      <div class="frame"><div class="txt"><b>Primo avvio: nasce l'af_id.</b><span class="where">nostra app → server AppsFlyer</span>
+        L'SDK si sveglia, crea la targhetta, raccoglie quello che riesce a leggere in locale (device ID se permesso, referrer se esiste) e spedisce tutto ai server AppsFlyer. Prima vera chiamata di rete del flusso. Da qui il "quante install" è certo al 100%, sempre.
+        <span class="data">→ AppsFlyer riceve: { af_id, device_id?, referrer?, metadati device }</span></div></div>
+      <div class="frame"><div class="txt"><b>L'interrogatorio parallelo.</b><span class="where">server AppsFlyer ⇄ tutte le fonti</span>
+        Il <em>server</em> di AppsFlyer (mai l'SDK) chiede in parallelo a tutte le fonti connesse: "questa install è tua?". Google consulta il suo log click, Meta il suo, i OneLink il registro interno di AppsFlyer. Chi ha il click migliore e più recente dentro la lookback window vince. Nessuno rivendica → <strong>Organic</strong>.</div></div>
+      <div class="frame"><div class="txt"><b>Etichetta + tier.</b><span class="where">dashboard</span>
+        L'install entra in dashboard con UN canale solo (l'arbitro deduplica: le somme tornano) e il suo tier di fiducia T1/T2/T3. Da qui ogni analisi usa questo dato.</div></div>
+      <div class="frame"><div class="txt"><b>Login: la spina identità.</b><span class="where">app → AppsFlyer + backend</span>
+        <code>setCustomerUserId(ppn_id)</code> aggancia install ↔ persona. Il backend calcola <code>is_new_customer</code> (data creazione account). Identico su ogni OS e ogni canale, <strong>indipendente dall'esito dell'attribuzione</strong>.
+        <span class="data">→ af_id ↔ ppn_id ↔ (poi) contratto + margine</span></div></div>
+      <div class="frame"><div class="txt"><b>Evento proxy + postback.</b><span class="where">backend → AppsFlyer → network</span>
+        Quando l'utente compie l'evento proxy (es. bolletta caricata, entro 24-48h), il backend lo manda via S2S. AppsFlyer lo rimanda al network d'origine (postback) — <strong>solo se <code>is_new_customer=true</code></strong> — e lo codifica nel conversion value SKAN su iOS. È la palla che fa imparare i cannoni sul bersaglio giusto.</div></div>
+    </div>
+
+    <div class="callout purple">
+      <b>Il muro, e le tre strategie per scavalcarlo:</b> tra click e install c'è lo store — nessun URL, cookie o sessione sopravvive al passaggio. Si scavalca in tre modi: <strong>① il bigliettino</strong> (referrer: lo store trasporta un parametro — solo Android), <strong>② il riconoscimento facciale</strong> (device ID visto da entrambi i lati del muro), <strong>③ l'indovino</strong> (matching probabilistico su IP, timing, modello device). Ogni film sotto è una combinazione diversa di queste tre.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GOOGLE ADS ANDROID ===================== -->
+<section id="gads-android">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Google Ads</h2><span class="os">ANDROID</span><span class="badge b-t1">ESITO: T1 — certezza totale</span></div>
+      <p class="sub" style="margin-bottom:6px;">Il modello di riferimento: l'unico caso dove funzionano <em>entrambe</em> le strategie forti (bigliettino + faccia). Impara questo film e hai il 70% di tutto.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il click.</b><span class="where">app publisher → Google</span>
+          Maria vede un annuncio papernest dentro YouTube. L'app publisher legge il <strong>GAID in locale</strong> da Play Services — su Android nessun consenso richiesto — e lo manda a Google col click. Google genera il <strong>gclid</strong> e scrive nel suo log la riga che è il tesoro di tutto il flusso.
+          <span class="data">log Google: { gclid, GAID, campagna, ad group, keyword, timestamp }</span></div></div>
+        <div class="frame"><div class="txt"><b>Il redirect col bigliettino.</b><span class="where">Google → Play Store</span>
+          Google reindirizza al Play Store aggiungendo all'URL un <strong>referrer criptato</strong> che contiene il gclid. È il bigliettino che attraverserà il muro.</div></div>
+        <div class="frame"><div class="txt"><b>Lo store fa il postino.</b><span class="where">Play Store</span>
+          Il Play Store salva il referrer in locale, legato al package della nostra app. Non lo legge, non lo elabora: lo custodisce fino al primo avvio. Maria magari installa e apre l'app solo la sera — non importa, il bigliettino aspetta.</div></div>
+        <div class="frame"><div class="txt"><b>Primo avvio: l'SDK raccoglie tutto.</b><span class="where">nostra app → AppsFlyer</span>
+          L'SDK legge <strong>in locale</strong> il GAID (Play Services) e il referrer (Install Referrer API) — zero chiamate di rete per queste letture, zero scambi con terzi. Crea l'af_id e spedisce il pacchetto.
+          <span class="data">→ AppsFlyer: { af_id, GAID, referrer(gclid) }</span></div></div>
+        <div class="frame"><div class="txt"><b>L'interrogatorio via Link ID.</b><span class="where">server AppsFlyer ⇄ Google</span>
+          AppsFlyer interroga Google sul canale privato <strong>Link ID</strong> (riservato agli MMP certificati, non è l'API pubblica). Manda il <strong>GAID come segnale primario</strong> — il gclid è solo fallback se il GAID manca. Google confronta col suo log: match → <strong>claim completo</strong>.
+          <span class="data">claim Google: { campagna, ad group, keyword }</span></div></div>
+        <div class="frame"><div class="txt"><b>Etichetta.</b><span class="where">dashboard</span>
+          Nessun altro ha un click più recente → install attribuita a Google Ads, <span class="badge b-t1">T1</span>, granularità fino alla keyword.</div></div>
+        <div class="frame"><div class="txt"><b>Spina + proxy + postback.</b><span class="where">tronco comune</span>
+          Maria si registra (af_id ↔ ppn_id, <code>is_new_customer=true</code>), carica la bolletta il giorno dopo → S2S → AppsFlyer postbacka l'evento proxy a Google <strong>via Link ID</strong> (match su GAID, gclid fallback). La campagna impara: "questa keyword porta gente che carica bollette", non solo "gente che installa".</div></div>
+      </div>
+
+      <div class="breaks">
+        <div class="bk"><span class="w">✕</span><div><b>GAID assente</b> (utente ha resettato/limitato l'ad ID) → si scala sul gclid dal referrer: attribuzione regge comunque, il postback pure (fallback dichiarato).</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Click fuori lookback window</b> (Maria clicca oggi, installa tra 40 giorni) → nessun claim → finisce Organic. Fisiologico, non un bug.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Play Store Ads?</b> Non è un caso a parte: placement delle stesse App Campaign. Film identico.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GOOGLE ADS IOS ===================== -->
+<section id="gads-ios">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Google Ads</h2><span class="os">iOS</span><span class="badge b-t1">T1 minoranza</span> <span class="badge b-t2">T2 il resto</span></div>
+      <p class="sub" style="margin-bottom:6px;">Stesso canale, altro pianeta. Due rotture strutturali: <strong>l'App Store non ha referrer</strong> (il bigliettino non esiste proprio) e <strong>l'IDFA richiede doppio consenso ATT</strong> — nell'app publisher E nella nostra, due popup diversi in due app diverse. Il film diventa una scala di fallback.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il click.</b><span class="where">app publisher → Google</span>
+          Luca vede l'annuncio su YouTube iOS. L'app publisher può riportare l'IDFA <strong>solo se ha il proprio consenso ATT</strong>. Google logga comunque il click (gclid sempre generato) — con o senza IDFA dentro.
+          <span class="data">log Google: { gclid, IDFA?, account Google loggato, campagna, timestamp }</span></div></div>
+        <div class="frame"><div class="txt"><b>Il muro, senza bigliettino.</b><span class="where">App Store</span>
+          Redirect all'App Store. <strong>Niente attraversa</strong>: nessun referrer, nessun parametro, niente. Il viaggio del dato si interrompe qui — differenza strutturale, non feature mancante.</div></div>
+        <div class="frame"><div class="txt"><b>Primo avvio: af_id + il nostro popup ATT.</b><span class="where">nostra app</span>
+          L'SDK crea l'af_id (sempre). L'app mostra la schermata di priming e poi il popup ATT: se Luca dice "Consenti", l'SDK legge l'IDFA. In parallelo il banner consensi raccoglie i flag privacy DMA e AppsFlyer li inoltra.
+          <span class="data">→ AppsFlyer: { af_id, IDFA?, consent_flags }</span></div></div>
+        <div class="frame"><div class="txt"><b>L'interrogatorio — su una scala, non un binario.</b><span class="where">server AppsFlyer ⇄ Google</span>
+          Da qui l'esito dipende da quale gradino regge (vedi scala sotto). AppsFlyer prova dal più alto.</div></div>
+      </div>
+
+      <div class="ladder-q">La scala di fallback — si scende finché un gradino regge</div>
+      <div class="ladder">
+        <div class="rung r1"><span class="tag">GRADINO 1<br>T1</span><div><b>Doppio ATT ✓ (publisher E noi).</b> AppsFlyer manda l'IDFA a Google via Link ID, Google trova il click con lo stesso IDFA → claim deterministico completo. È la minoranza: media settore ~35% di opt-in per app, il tasso <em>congiunto</em> è il numero da misurare nei nostri dati (Fase 0.5) — se il popup non viene mostrato, questo gradino vale <strong>zero</strong>, non 25%.</div></div>
+        <div class="rung r2"><span class="tag">GRADINO 2<br>T2</span><div><b>Niente IDFA, ma consent DMA ✓ + utente loggato Google.</b> Chi clicca su Search/YouTube è quasi sempre loggato col suo account: Google non ha bisogno del device ID per riconoscere <em>il suo stesso utente</em>. Ma in Europa può usare quel match solo se riceve i flag di consenso insieme all'install — è il consent plumbing della Leva 2. Claim first-party, per-install ma modellato. <span class="badge b-verify">DA VERIFICARE</span> quanto recupera davvero. Nota: l'altro fallback di Google (ODM, il modello on-device) è <strong>spento in EEA per legge</strong> — per noi non esiste.</div></div>
+        <div class="rung r3"><span class="tag">GRADINO 3<br>T2 AGG</span><div><b>Nessuno dei due: resta il binario Apple (SKAN/AdAttributionKit).</b> Binario <em>completamente separato</em>: è Apple a decidere l'attribuzione, in aggregato, e a mandare il postback direttamente a Google — 24-72h di ritardo, niente device ID, soglie di privacy che censurano i numeri piccoli. AppsFlyer ingerisce i report SKAN e li mostra come conteggi per campagna: sappiamo <em>quante</em> install ha portato la campagna X, mai <em>quali</em>. Dedup col binario tradizionale via modalità SSOT <span class="badge b-verify">DA VERIFICARE</span>.</div></div>
+      </div>
+
+      <div class="film">
+        <div class="frame" style="counter-reset: step 4;"><div class="txt"><b>Il conversion value: il valore viaggia anche in aggregato.</b><span class="where">nostra app → Apple → Google</span>
+          Nei primi ~2 giorni l'app aggiorna il conversion value SKAN (schema configurato in AppsFlyer, disegnato per AdAttributionKit): dentro ci codifichiamo <strong>l'evento proxy</strong>. Così anche il gradino 3 — cieco sul singolo utente — dice a Google "questa campagna porta gente che carica bollette", e l'algoritmo impara comunque sul bersaglio giusto.</div></div>
+        <div class="frame"><div class="txt"><b>Spina identica.</b><span class="where">tronco comune</span>
+          Qualunque gradino abbia retto (anche nessuno): af_id esiste, login aggancia ppn_id, S2S manda il proxy, <code>is_new_customer</code> filtra. <strong>Il valore si misura sempre; è solo il "da dove" che degrada</strong> — con onestà dichiarata dal tier.</div></div>
+      </div>
+
+      <div class="breaks">
+        <div class="bk"><span class="w">✕</span><div><b>Popup ATT mai mostrato</b> → gradino 1 = 0%. La leva più diretta è mostrarlo, preparato bene (schermata di priming prima).</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Campagna piccola</b> → SKAN censura sotto soglia di anonimato: il conversion value arriva vuoto. I conteggi restano, il valore no.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Doppio conteggio SKAN + Link ID</b> per la stessa install (gradino 1 e 3 attivi insieme) → è il lavoro della modalità SSOT; finché non verificata, dashboard tratta SKAN come testimone separato.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== META ===================== -->
+<section id="meta">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Meta Ads</h2><span class="os">ANDROID + iOS</span><span class="badge b-t1">T1 Android</span> <span class="badge b-t2">T2 iOS</span></div>
+      <p class="sub" style="margin-bottom:6px;">Stessa famiglia di Google (SRN: tiene il suo log e risponde ai claim), con una differenza che cambia la strategia: <strong>Meta è people-based</strong> — su Facebook/Instagram l'utente è SEMPRE loggato. Meta non ha bisogno del device ID per sapere chi ha visto l'annuncio: sa <em>chi è</em>.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il click.</b><span class="where">app FB/IG → Meta</span>
+          Sara vede l'annuncio su Instagram. Meta logga il click <strong>direttamente sull'account</strong> di Sara — più il device ID dove leggibile (Android sì; iOS solo con ATT). Il click ID proprietario di Meta esiste ma il nome esatto è <span class="badge b-verify">DA VERIFICARE</span> (gap #1 research notes).
+          <span class="data">log Meta: { account Sara, click, device_id?, campagna, adset }</span></div></div>
+        <div class="frame"><div class="txt"><b>Il muro.</b><span class="where">store</span>
+          <strong>Android:</strong> Meta ha un proprio meccanismo di install referrer attraverso il Play Store (contenuto criptato, decodifica lato AppsFlyer con app secret) → il bigliettino passa. <strong>iOS:</strong> come sempre, nulla passa.</div></div>
+        <div class="frame"><div class="txt"><b>Primo avvio + interrogatorio.</b><span class="where">SDK → AppsFlyer ⇄ Meta</span>
+          Android: referrer + GAID → claim deterministico <span class="badge b-t1">T1</span>. iOS: scala di fallback come Google — ATT ✓ → T1; altrimenti <strong>AEM</strong> (Aggregated Event Measurement, la controparte Meta di ODM) + SKAN → <span class="badge b-t2">T2</span>. Dettagli AEM <span class="badge b-verify">DA VERIFICARE</span>.</div></div>
+        <div class="frame"><div class="txt"><b>La leva vera: advanced matching.</b><span class="where">backend → AppsFlyer → Meta</span>
+          Qui Meta si differenzia: siccome è people-based, il segnale più potente che possiamo dargli non è il device ID — è <strong>l'identità hashata</strong>. Email e telefono di Sara (che abbiamo via ppn_id) viaggiano hashati col postback dell'evento proxy: Meta li incrocia coi suoi account e chiude il cerchio anche dove il click-matching era cieco. Più match = algoritmo impara meglio = CPA giù.</div></div>
+        <div class="frame"><div class="txt"><b>L'esclusione: l'audience anti-riconquista.</b><span class="where">CRM → Meta</span>
+          Sync dell'audience CRM "clienti esistenti" verso Meta come <strong>lista di esclusione</strong> delle campagne UA. Senza questa, l'algoritmo people-based di Meta è il più bravo di tutti a "riconquistare" la nostra base clienti: CAC splendido, valore zero. La feature Audiences è prima di tutto uno strumento di esclusione, non di targeting.</div></div>
+      </div>
+
+      <div class="breaks">
+        <div class="bk"><span class="w">✕</span><div><b>App secret non configurato</b> → il referrer Meta su Android non si decodifica → si degrada al claim via log Meta. Da mettere in checklist Fase 1.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Advanced matching senza consenso</b> → i flag privacy valgono anche qui: l'identità hashata viaggia solo col consenso raccolto dal CMP.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPLE SEARCH ADS ===================== -->
+<section id="asa">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Apple Search Ads</h2><span class="os">iOS</span><span class="badge b-t1">ESITO: T1 — senza chiedere ATT</span></div>
+      <p class="sub" style="margin-bottom:6px;">Il reframe contro-intuitivo: <strong>il canale paid iOS dove il tracking funziona meglio di tutti</strong>. Perché? Non c'è nessun muro da scavalcare: click e install avvengono <em>dentro la stessa casa</em> — l'App Store. Apple gioca in casa e consegna l'attribuzione lei stessa.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il click, dentro lo store.</b><span class="where">App Store → Apple</span>
+          Giulia cerca "bolletta luce" nell'App Store e tocca l'annuncio papernest. Apple registra tap e campagna nel proprio sistema first-party. Nessun network terzo, nessun redirect, nessun click ID che viaggia: tutto resta in casa Apple.</div></div>
+        <div class="frame"><div class="txt"><b>Install — nessun muro.</b><span class="where">App Store</span>
+          Giulia installa direttamente. Il "muro dello store" qui non esiste come problema: lo store È il punto di partenza.</div></div>
+        <div class="frame"><div class="txt"><b>Primo avvio: il token.</b><span class="where">nostra app → Apple → AppsFlyer</span>
+          L'SDK AppsFlyer chiama il framework <strong>AdServices</strong> di Apple, che consegna all'app un <strong>attribution token</strong>. L'SDK lo gira ad AppsFlyer, che lo scambia coi server Apple e riceve i dati di attribuzione. <strong>Niente ATT richiesto</strong> per l'attribuzione standard: è un canale first-party di Apple, non "tracking cross-app".
+          <span class="data">→ token AdServices → { campagna, ad group } a livello install</span></div></div>
+        <div class="frame"><div class="txt"><b>Etichetta.</b><span class="where">dashboard</span>
+          Install attribuita ad Apple Search Ads <span class="badge b-t1">T1</span>, granularità campagna. Curiosità che confonde se non la sai: queste install <strong>non compaiono nella dashboard SKAN</strong> — Apple non fa SKAN a se stessa. Non è un buco: è l'altro binario.</div></div>
+        <div class="frame"><div class="txt"><b>Spina + proxy.</b><span class="where">tronco comune</span>
+          Identico: login, is_new_customer, S2S, proxy. L'implicazione strategica: <strong>se serve crescita iOS misurabile per certezza, questo è il canale dove spingere</strong> — l'unico paid iOS con attribuzione per-install nativa.</div></div>
+      </div>
+
+      <div class="breaks">
+        <div class="bk"><span class="w">✕</span><div><b>Integrazione non accesa</b> in AppsFlyer → il token non viene riscattato → install finisce Organic. Config da checklist Fase 1, sforzo basso.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Meccanica fine del token</b> (finestre, granularità keyword, re-download) → gap #2 delle research notes, ricerca dedicata <span class="badge b-verify">DA VERIFICARE</span>.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ONELINK ===================== -->
+<section id="onelink">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Canali nostri — OneLink</h2><span class="os">SITO · EMAIL · SMS · QR</span><span class="badge b-t1">T1 Android</span> <span class="badge b-t2">T2 iOS</span></div>
+      <p class="sub" style="margin-bottom:6px;">Il paradosso da sanare: i canali che controlliamo al 100% sono quelli che oggi vediamo peggio (senza strumentazione finiscono tutti nel mucchio Organic). Con OneLink, <strong>il registro dei click lo tiene AppsFlyer in prima persona</strong> — niente SRN, niente Link ID, nessun intermediario. Il determinismo più economico del piano.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il click su un link nostro.</b><span class="where">sito/email/SMS → AppsFlyer</span>
+          Paolo legge la newsletter e tocca "Scarica l'app". Il link è un <strong>OneLink</strong>: prima di reindirizzare allo store, passa dai server AppsFlyer che <strong>loggano il click direttamente</strong> — con canale, campagna e parametri che abbiamo scritto noi nel link. Sul sito, lo Smart Banner fa lo stesso automaticamente.
+          <span class="data">log AppsFlyer: { click, canale=email, campagna, timestamp, IP, user-agent }</span></div></div>
+        <div class="frame"><div class="txt"><b>Il muro — due strade.</b><span class="where">store</span>
+          <strong>Android:</strong> OneLink infila i suoi parametri nel referrer del Play Store → il bigliettino passa, deterministico. <strong>iOS:</strong> nulla passa (come sempre); resta l'indovino.</div></div>
+        <div class="frame"><div class="txt"><b>Primo avvio + match.</b><span class="where">SDK → AppsFlyer</span>
+          <strong>Android:</strong> referrer letto in locale → match certo → <span class="badge b-t1">T1</span>. <strong>iOS:</strong> AppsFlyer confronta l'install col click loggato pochi minuti prima usando il <strong>proprio modello probabilistico</strong> (IP, modello device, timing — finestra corta): <span class="badge b-t2">T2</span>. Meccanica esatta e conformità policy Apple = zona grigia nota del settore <span class="badge b-verify">DA VERIFICARE</span> — ma con la CTA identity-first (film "Via persona") diventa fallback, non meccanismo portante.</div></div>
+        <div class="frame"><div class="txt"><b>Etichetta.</b><span class="where">dashboard</span>
+          Il traffico owned <strong>esce dal bucket Organic</strong> — e l'organico residuo torna credibile. Doppio guadagno con un solo lavoro.</div></div>
+        <div class="frame"><div class="txt"><b>Deep link (bonus).</b><span class="where">app</span>
+          Lo stesso OneLink può portare Paolo <em>dentro</em> la schermata giusta dell'app dopo l'install (deferred deep linking) — stessa infrastruttura, esperienza migliore, conversion rate su.</div></div>
+      </div>
+
+      <div class="breaks">
+        <div class="bk"><span class="w">✕</span><div><b>Un canale owned senza OneLink</b> → invisibile, torna nel mucchio Organic. La regola è binaria: OGNI link verso lo store è un OneLink, nessuna eccezione.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Parametri incoerenti</b> (oggi "newsletter", domani "email-nl") → i numeri non si sommano più. Tassonomia canali congelata prima del primo dato (Regola 2).</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QR VENDITORI ===================== -->
+<section id="qr">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Referral offline venditori</h2><span class="os">QR / SHORT LINK</span><span class="badge b-t1">T1</span> + <span class="badge b-t2">T2 persona</span></div>
+      <p class="sub" style="margin-bottom:6px;">Il "scarica l'app" detto a voce diventa un canale misurato — fino al singolo venditore. Ed è l'unico canale <strong>coperto due volte</strong>, da due meccanismi indipendenti.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Copertura 1 — il QR personale.</b><span class="where">venditore → cliente</span>
+          Ogni venditore (o team) ha il SUO QR / short link: dentro c'è un OneLink con <code>sub-parametro = id venditore</code>. Il cliente scansiona → da qui il film è identico a OneLink (T1 Android, T2 iOS), ma con granularità per singolo venditore. Lo scan da fotocamera vs in-app: differenze tecniche <span class="badge b-verify">DA VERIFICARE</span> (probabilmente nessuna).</div></div>
+        <div class="frame"><div class="txt"><b>Copertura 2 — il timbro nel gestionale.</b><span class="where">venditore → CRM</span>
+          Se il venditore crea il profilo cliente nel gestionale (come spesso fa), canale E venditore vengono timbrati sul <code>ppn_id</code> <strong>ancora prima che l'install esista</strong>. Quando il cliente installa e fa login — anche giorni dopo, anche senza aver scansionato niente — l'install eredita il canale dal profilo (meccanismo "via persona", film successivo).</div></div>
+        <div class="frame"><div class="txt"><b>Precedenza.</b><span class="where">dashboard</span>
+          Se entrambe le coperture parlano: vince il click (Regola 1, T1 &gt; T2). Se il QR non è stato scansionato: regge il timbro. Il canale offline — normalmente il più cieco di tutti — qui è il più ridondante.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIA PERSONA ===================== -->
+<section id="persona">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>L'attribuzione via persona</h2><span class="os">WEB → APP</span><span class="badge b-t2">ESITO: T2 — anche su iPhone, senza chiedere nulla ad Apple</span></div>
+      <p class="sub" style="margin-bottom:6px;">Il principio: l'install è il <em>peggior</em> punto per misurare su iOS — è l'unico momento che Apple controlla del tutto. Allora si misura <strong>prima</strong>: sul web, dove ATT non esiste e UTM/gclid funzionano perfettamente. Il canale viaggia dentro la persona, non dentro il click.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il touch sul web.</b><span class="where">ad/email/QR → landing</span>
+          Anna clicca un annuncio (o un link SEO, o una email) e atterra su una pagina del nostro sito. Qui il tracking è pieno: UTM, gclid, referrer web — tutto leggibile, iPhone incluso.
+          <span class="data">sessione web: { canale, campagna, gclid?, timestamp }</span></div></div>
+        <div class="frame"><div class="txt"><b>La cattura identità.</b><span class="where">landing → CRM</span>
+          Il funnel, dove ha senso, passa da <strong>"continua con la tua email"</strong> prima dell'handoff allo store. Anna la lascia: nasce (o si ritrova) il suo <code>ppn_id</code>, e il CRM scrive il <strong>campo "canale di primo contatto"</strong> — si scrive una volta, non si sovrascrive mai.
+          <span class="data">CRM: ppn_id { canale_primo_contatto: "google_ads_search", data }</span></div></div>
+        <div class="frame"><div class="txt"><b>Lo store, il muro — irrilevante.</b><span class="where">App Store</span>
+          Anna installa. Magari subito dal link, magari tre giorni dopo cercando "papernest" nello store. Il muro fa il suo lavoro: nessun click sopravvive. <strong>Non ci interessa</strong>: il canale non sta viaggiando di lì.</div></div>
+        <div class="frame"><div class="txt"><b>Login: l'eredità.</b><span class="where">app → AppsFlyer + CRM</span>
+          Al primo accesso, <code>setCustomerUserId(ppn_id)</code> aggancia l'install ad Anna. Il click-tier non aveva claim (sarebbe finita Organic) — ma il profilo SÌ: <strong>l'install eredita il canale dal CRM</strong>. <span class="badge b-t2">T2 persona</span>, anche su iPhone, senza ATT, senza indovini.</div></div>
+        <div class="frame"><div class="txt"><b>Il guadagno permanente.</b><span class="where">sistema</span>
+          Ogni email catturata sul web è un'install tolta <strong>per sempre</strong> dal bucket ignoto — e il web (SEO forte di papernest) diventa non solo un canale, ma la <strong>superficie di cattura identità</strong> di tutto il sistema.</div></div>
+      </div>
+
+      <div class="breaks">
+        <div class="bk"><span class="w">✕</span><div><b>Regola 4 — finestre diverse:</b> il timbro è FIRST touch (magari vecchio di mesi), il click è LAST click. Anna vede Meta a gennaio (nessun match), a marzo cerca su Google, lascia l'email ("SEO"), installa: dashboard dice SEO, verità è Meta-assisted. Non fatale — ma il mix va dichiarato quando si confrontano CAC.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Attrito:</b> ogni step in più prima dello store costa conversion rate. La CTA identity-first si usa dove ha senso, non ovunque.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Campagne store-direct</b> (App Campaign, Apple Search Ads) non passano MAI dal web: questo film non le copre per costruzione — ma sono già coperte dai loro film (T1).</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ORGANICO ===================== -->
+<section id="organic">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Organico store</h2><span class="os">PLAY / APP STORE</span><span class="badge b-agg">ESITO: residuale — contato al 100%</span></div>
+      <p class="sub" style="margin-bottom:6px;">Il film più corto — e il più frainteso. "Organic" non è un canale: è <strong>ciò che resta quando nessuno rivendica</strong>. La sua credibilità dipende interamente da quanto gli altri film gli hanno tolto il traffico travestito.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Nessun click, da nessuna parte.</b><span class="where">store</span>
+          Marco sente nominare papernest, apre lo store, cerca, installa. Nessun click è mai avvenuto fuori dallo store: <strong>non c'è nulla da catturare, nemmeno in teoria</strong>.</div></div>
+        <div class="frame"><div class="txt"><b>Primo avvio: tutto normale.</b><span class="where">SDK → AppsFlyer</span>
+          af_id creato, interrogatorio parallelo, nessun claim entro lookback → <strong>Organic</strong>. Piattaforma (iOS/Android) comunque nota: metadato base dell'SDK, indipendente dall'attribuzione.</div></div>
+        <div class="frame"><div class="txt"><b>Spina piena.</b><span class="where">tronco comune</span>
+          Login, ppn_id, is_new_customer, S2S, valore: <strong>tutto funziona identico</strong>. Attribuzione e identità sono binari indipendenti — un'install Organic vale quanto una attribuita, nel registro contabile.</div></div>
+        <div class="frame"><div class="txt"><b>La correzione (solo iOS).</b><span class="where">rituale T3</span>
+          Su iPhone il mucchio Organic è <strong>gonfiato</strong> dal paid non riconosciuto (i gradini falliti del film Google iOS). La ripartizione statistica T3 — proporzioni survey vincolate ai totali SKAN — raddrizza esattamente questo numero: chi guarda solo la dashboard tecnica sovrastima l'organico e sottostima il paid iOS.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PASSAPAROLA ===================== -->
+<section id="passaparola">
+  <div class="wrap">
+    <div class="chan-card">
+      <div class="chan-head"><h2>Passaparola · TV · podcast · stampa</h2><span class="os">NESSUN CLICK</span><span class="badge b-t3">ESITO: T3 — solo stima, dichiarata</span></div>
+      <p class="sub" style="margin-bottom:6px;">L'ultimo film non ha tecnologia protagonista: nessun click esiste, con nessuno strumento al mondo. "Me l'ha detto mio cugino" non lascia log. L'unico sensore è antico: <strong>chiederlo</strong>.</p>
+
+      <div class="film">
+        <div class="frame"><div class="txt"><b>Il touch invisibile.</b><span class="where">mondo reale</span>
+          Chiara sente papernest da un'amica (o in un podcast, o in TV). Nessun sistema registra nulla. Giorni dopo: store, ricerca, install → per il click-tier è indistinguibile dall'Organic puro di Marco.</div></div>
+        <div class="frame"><div class="txt"><b>La domanda.</b><span class="where">registrazione in app</span>
+          Alla registrazione, una domanda: <strong>"Come ci hai conosciuto?"</strong> — 6-8 opzioni fisse (stessa tassonomia canali della dashboard, Regola 2), ordine casuale per non pilotare, sempre attiva. Chiara tocca "Un amico/parente".
+          <span class="data">evento SDK → AppsFlyer: { af_id, survey_source: "passaparola" }</span></div></div>
+        <div class="frame"><div class="txt"><b>L'auto-taratura (il dettaglio elegante).</b><span class="where">analisi</span>
+          La risposta viaggia agganciata all'af_id → per gli utenti che HANNO un'etichetta tecnica (T1), risposta e etichetta si confrontano. Questo confronto misura da solo quanto la survey è affidabile (memoria, bias di risposta) — ed è il fattore di correzione per la post-stratificazione.</div></div>
+        <div class="frame"><div class="txt"><b>Il rituale di ripartizione.</b><span class="where">mensile</span>
+          A cadenza mensile (settimanale solo se il campione regge): il blocco di install senza etichetta viene ripartito secondo le proporzioni survey corrette, vincolate ai totali SKAN. Output: numeri per canale <strong>completi</strong>, con forchetta calcolata — mai inventata. La matematica va prototipata su dati finti prima del primo report vero.</div></div>
+        <div class="frame"><div class="txt"><b>Un giorno, il rinforzo.</b><span class="where">layer causale</span>
+          Se mai spenderemo in TV/radio con spesa variabile, il MMM potrà stimarne l'effetto dalle variazioni. Fino ad allora: la survey è l'unico testimone, e va bene così — irrisolvibile per costruzione, dichiarato per costruzione.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RIASSUNTO ===================== -->
+<section id="riassunto">
+  <div class="wrap">
+    <h2><span class="num">10</span>Tutti i film in una tabella</h2>
+    <p class="sub">La stessa storia, compressa: per ogni canale, la strategia che attraversa il muro e l'esito.</p>
+
+    <table>
+      <tr><th>Canale</th><th>Strategia sul muro</th><th>Chi tiene il log del click</th><th>Esito</th></tr>
+      <tr><td>Google Ads · Android</td><td>bigliettino (referrer) + faccia (GAID)</td><td>Google, interrogato via Link ID</td><td><span class="badge b-t1">T1</span> fino alla keyword</td></tr>
+      <tr><td>Google Ads · iOS</td><td>scala: faccia (doppio ATT) → identità loggata (consent) → aggregato Apple</td><td>Google / Apple (SKAN)</td><td><span class="badge b-t1">T1</span> minoranza + <span class="badge b-t2">T2</span></td></tr>
+      <tr><td>Meta Ads</td><td>come Google + identità hashata (people-based)</td><td>Meta</td><td><span class="badge b-t1">T1</span> Android / <span class="badge b-t2">T2</span> iOS</td></tr>
+      <tr><td>Apple Search Ads</td><td>nessun muro: tutto in casa Apple (token AdServices)</td><td>Apple, first-party</td><td><span class="badge b-t1">T1</span> senza ATT</td></tr>
+      <tr><td>Owned (sito/email/SMS/QR)</td><td>bigliettino Android / indovino iOS — click loggato da noi</td><td><strong>AppsFlyer stesso</strong> (OneLink)</td><td><span class="badge b-t1">T1</span> Android / <span class="badge b-t2">T2</span> iOS</td></tr>
+      <tr><td>Venditori offline</td><td>QR-OneLink + timbro persona nel gestionale</td><td>AppsFlyer + CRM</td><td><span class="badge b-t1">T1</span> + <span class="badge b-t2">T2</span> (doppia copertura)</td></tr>
+      <tr><td>Web → app (via persona)</td><td>il canale viaggia nella persona, non nel click</td><td>il nostro CRM</td><td><span class="badge b-t2">T2</span> anche su iPhone</td></tr>
+      <tr><td>Organico store</td><td>nessun click esiste</td><td>nessuno</td><td>residuale, contato 100%</td></tr>
+      <tr><td>Passaparola / TV / podcast</td><td>nessun click esiste — si chiede</td><td>la survey</td><td><span class="badge b-t3">T3</span> con forchetta</td></tr>
+    </table>
+
+    <div class="callout green">
+      <b>La frase da portare via:</b> il "quante" è sempre certo (af_id, 100%). Il "da dove" attraversa il muro con tre strategie — bigliettino, faccia, indovino — più due scorciatoie che il muro non lo toccano proprio: <strong>restare in casa</strong> (Apple Search Ads, OneLink) e <strong>far viaggiare il canale nella persona</strong> (web → CRM → login). E dove nessuna strategia arriva, si chiede — e si dichiara la forchetta.
+    </div>
+
+    <div class="callout purple">
+      <b>Cosa NON è ancora vero oggi:</b> questi film descrivono il sistema <em>a leve accese</em>. Oggi (pre Fase 0) lo stato reale di SDK, prompt ATT, CMP e integrazione ASA non è verificato — finché l'audit non c'è, questo documento è il bersaglio, non la fotografia. Roadmap in <code>canonical-architecture.html</code>.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Approfondimento del documento canonical: <code>canonical-architecture.html</code> (il disegno che comanda).<br>
+    Meccanica sorgente: <code>attribution-explainer.html</code> (manuale) · <code>Appsflyer_docs/appsflyer-attribution-research-notes.md</code> (gap tecnici + fonti) · <code>arch-b-deep-dive.html</code> (le 4 leve).<br>
+    Generato 2026-07-07 · film per canale a leve accese · tassonomia T1/T2/T3.
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>

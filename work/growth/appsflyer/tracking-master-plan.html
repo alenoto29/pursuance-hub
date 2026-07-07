@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracking: il piano completo — ogni install ha un canale</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --red: #B42318;
+    --red-soft: #FBE2E2;
+    --yellow: #A16207;
+    --yellow-soft: #FDF3D7;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--paper); color: var(--body); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--purple); z-index: 100; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 90; background: rgba(247,245,240,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; padding: 10px 24px; overflow-x: auto; white-space: nowrap; }
+  nav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 15px; margin-right: 16px; flex-shrink: 0; }
+  nav .brand span { color: var(--purple); }
+  nav a { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 99px; transition: all .15s; }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero { padding: 150px 0 60px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent), var(--paper); }
+  .hero .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); color: var(--ink); line-height: 1.15; margin-bottom: 18px; }
+  .hero p.lead { font-size: 19px; max-width: 680px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+  h2 .num { font-family: var(--mono); font-size: 14px; color: var(--purple); display: block; margin-bottom: 6px; letter-spacing: .12em; }
+  h3 { font-size: 16px; color: var(--ink); margin: 26px 0 8px; }
+  p { margin-bottom: 14px; }
+  p.sub { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; max-width: 660px; }
+  strong { color: var(--ink); }
+  code { font-family: var(--mono); font-size: 14px; background: var(--paper-deep); padding: 1px 6px; border-radius: 5px; color: var(--purple-deep); }
+
+  .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-det  { background: var(--green-soft);  color: var(--green); }
+  .b-prob { background: var(--yellow-soft); color: var(--yellow); }
+  .b-agg  { background: var(--purple-soft); color: var(--purple-deep); }
+  .b-self { background: var(--orange-soft); color: var(--orange); }
+
+  /* ===== master stack schema ===== */
+  .stack { margin: 28px 0; }
+  .stratum { border-radius: 16px; padding: 20px 24px; margin-bottom: 0; border: 2px solid var(--line); background: #fff; display: flex; gap: 18px; align-items: flex-start; }
+  .stratum .tag { flex-shrink: 0; width: 92px; text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 6px 8px; border-radius: 10px; margin-top: 2px; }
+  .stratum h3 { margin: 0 0 4px; font-size: 17px; }
+  .stratum p { margin: 0; font-size: 14.5px; }
+  .stratum.s1 { border-color: var(--green); }
+  .stratum.s1 .tag { background: var(--green-soft); color: var(--green); }
+  .stratum.s2 { border-color: var(--purple); }
+  .stratum.s2 .tag { background: var(--purple-soft); color: var(--purple-deep); }
+  .stratum.s3 { border-color: var(--orange); }
+  .stratum.s3 .tag { background: var(--orange-soft); color: var(--orange); }
+  .stack-arrow { text-align: center; color: var(--muted); font-size: 15px; padding: 6px 0; }
+  .stack-arrow small { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .final-bar { background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 24px; text-align: center; font-size: 15px; }
+  .final-bar b { display: block; font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+  .final-bar small { opacity: .8; }
+
+  /* ===== flows ===== */
+  .flow { display: flex; align-items: stretch; flex-wrap: wrap; margin: 16px 0 6px; }
+  .fbox { border: 1.5px solid var(--line); background: var(--paper); border-radius: 10px; padding: 8px 13px; font-size: 13px; line-height: 1.35; color: var(--ink); display: flex; flex-direction: column; justify-content: center; max-width: 210px; }
+  .fbox small { color: var(--muted); font-size: 11.5px; }
+  .fbox.hi { border-color: var(--purple); background: var(--purple-soft); }
+  .fbox.good { border-color: var(--green); background: var(--green-soft); }
+  .fbox.warn { border-color: var(--orange); background: var(--orange-soft); }
+  .farr { display: flex; align-items: center; padding: 0 8px; color: var(--muted); font-size: 16px; }
+
+  /* ===== module cards ===== */
+  .module { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px; margin: 26px 0; box-shadow: 0 1px 3px rgba(26,23,33,.04); }
+  .module-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .module-letter { font-family: var(--serif); font-weight: 700; font-size: 22px; color: #fff; width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .module-letter.c { background: var(--purple); }
+  .module-letter.d { background: var(--orange); }
+  .module h2 { font-size: 22px; margin-bottom: 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .chip { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: var(--paper); }
+  .chip.who { background: var(--purple-soft); color: var(--purple-deep); border-color: transparent; }
+  .chip.eff-low { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .chip.eff-mid { background: var(--yellow-soft); color: var(--yellow); border-color: transparent; }
+
+  .build-list { margin: 14px 0; }
+  .build-item { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  .build-item:last-child { border-bottom: none; }
+  .build-item .n { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--paper-deep); color: var(--ink); font-family: var(--mono); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .build-item b { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--paper-deep); vertical-align: top; }
+  td:first-child { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+  .num-cell { font-family: var(--mono); font-size: 13px; }
+
+  .rule-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0; }
+  .rule { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--purple); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; }
+  .rule b { display: block; color: var(--ink); margin-bottom: 5px; }
+  .rule .rn { font-family: var(--mono); font-size: 11px; color: var(--purple); letter-spacing: .1em; display: block; margin-bottom: 6px; }
+
+  /* ===== roadmap ===== */
+  .road { margin: 24px 0; }
+  .phase { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+  .phase:last-child { border-bottom: none; }
+  .phase .ph { flex-shrink: 0; width: 74px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--purple-deep); background: var(--purple-soft); border-radius: 10px; height: fit-content; padding: 6px 0; text-align: center; margin-top: 2px; }
+  .phase .txt { font-size: 15px; }
+  .phase .txt b { color: var(--ink); display: block; }
+  .phase .txt .chips { margin: 6px 0 0; }
+
+  .callout { border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 24px 0; font-size: 15px; }
+  .callout b { color: var(--orange); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout.purple b { color: var(--purple-deep); }
+  .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.green b { color: var(--green); }
+
+  .payoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 22px 0; }
+  .pay { background: var(--green-soft); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; }
+  .pay b { display: block; color: var(--green); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+
+  footer { padding: 40px 0 60px; font-size: 13.5px; color: var(--muted); }
+  footer code { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">papernest <span>× tracking</span></span>
+  <a href="#stack">Il sistema completo</a>
+  <a href="#canali">I canali richiesti</a>
+  <a href="#mod-c">Modulo C · Persona</a>
+  <a href="#mod-d">Modulo D · Survey</a>
+  <a href="#regole">Come si collega tutto</a>
+  <a href="#dashboard">La dashboard</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#payoff">Cosa otteniamo</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Tracking install → canale · Il piano completo</div>
+    <h1>Ogni download dell'app avrà un canale.<br>E ogni numero dirà quanto fidarsi.</h1>
+    <p class="lead"><strong>Il problema:</strong> oggi non sappiamo con precisione da dove arrivano le persone che installano l'app — e senza saperlo, ogni decisione su canali e budget è al buio. <strong>Il piano:</strong> tre strati che si completano a vicenda. Il primo (già descritto nel documento tecnico) traccia ogni click osservabile. Questo documento mostra gli altri due — e come l'insieme diventa un sistema unico.</p>
+  </div>
+</header>
+
+<!-- ===================== IL SISTEMA COMPLETO ===================== -->
+<section id="stack">
+  <div class="wrap">
+    <h2><span class="num">01</span>Il sistema completo, in una figura</h2>
+    <p class="sub">Tre strati. Ogni install parte dall'alto: se lo strato 1 la etichetta, finito. Sennò scende allo strato 2. Sennò la copre lo strato 3. <strong>Nessuna install resta senza risposta</strong> — cambia solo il livello di fiducia, sempre dichiarato.</p>
+
+    <div class="stack">
+      <div class="stratum s1">
+        <div class="tag">STRATO 1<br>CLICK</div>
+        <div>
+          <h3>Il click osservato — la certezza <span class="badge b-det">già progettato</span></h3>
+          <p>Android, Apple Search Ads, i nostri link (OneLink), iPhone con consenso: il click esiste ed è registrato. Etichetta certa, install per install. È l'Architettura B del documento tecnico: copre la maggioranza del traffico.</p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>se il click non c'è…</small></div>
+      <div class="stratum s2">
+        <div class="tag">STRATO 2<br>PERSONA</div>
+        <div>
+          <h3>Il timbro sulla persona — Modulo C <span class="badge b-agg">da costruire</span></h3>
+          <p>Se l'utente è passato prima dal nostro sito, il canale l'abbiamo già registrato lì (dove il tracking web funziona perfettamente) e l'abbiamo scritto sul suo profilo cliente. Quando poi installa l'app e accede, <strong>l'install eredita il canale dal profilo</strong>. Aggira i limiti dell'iPhone senza chiedere nulla ad Apple.</p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>se nemmeno la persona è nota…</small></div>
+      <div class="stratum s3">
+        <div class="tag">STRATO 3<br>STIMA</div>
+        <div>
+          <h3>La correzione statistica — Modulo D <span class="badge b-self">da costruire</span></h3>
+          <p>Per il residuo (iPhone senza consenso, passaparola, TV): una domanda diretta all'utente alla registrazione + i totali per campagna di Apple. Una volta a settimana il blocco "ignoto" viene ripartito statisticamente. Risultato: numeri completi per canale, con forchetta dichiarata.</p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓</div>
+      <div class="final-bar">
+        <b>Una sola dashboard, un solo numero condiviso per canale</b>
+        Ogni cifra porta con sé il livello di fiducia (certo / stimato bene / statistico) e una forchetta.<br>
+        <small>Fine delle tre dashboard in disaccordo dove ognuno sceglie il numero che gli conviene.</small>
+      </div>
+    </div>
+
+    <div class="callout purple">
+      <b>Il principio dietro il disegno:</b> su iPhone il momento dell'install è l'unico che Apple controlla del tutto. Quindi misuriamo <em>prima</em> (sul web, strato 2), <em>al click</em> dove si può (strato 1), o <em>dall'alto</em> in forma aggregata (strato 3). La porta è cieca — il resto della casa no.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== I CANALI RICHIESTI ===================== -->
+<section id="canali">
+  <div class="wrap">
+    <h2><span class="num">02</span>La lista canali, coperta punto per punto</h2>
+    <p class="sub">Gli otto canali da tracciare, e dove ognuno viene preso in carico dal sistema. Nessuno resta scoperto.</p>
+
+    <table>
+      <tr><th>Canale richiesto</th><th>Chi lo copre</th><th>Come</th></tr>
+      <tr><td>Google Ads (+ conversion upload)</td><td><span class="badge b-det">Strato 1</span></td><td>Android certo; iPhone misto (consenso + conteggi + stima). Il conversion upload è la <strong>stessa integrazione in direzione inversa</strong>: AppsFlyer rimanda le conversioni a Google — incluso nel setup, non un progetto a parte</td></tr>
+      <tr><td>Meta Ads (+ conversion upload)</td><td><span class="badge b-det">Strato 1</span></td><td>identico a Google: stessa struttura, stesso postback per il conversion upload</td></tr>
+      <tr><td>SEO organica (web-to-app)</td><td><span class="badge b-det">Strato 1</span> + <span class="badge b-agg">Strato 2</span></td><td>smart banner e link OneLink sul sito; e per chi lascia l'email sul sito, il canale è timbrato sul profilo</td></tr>
+      <tr><td>Apple Ads</td><td><span class="badge b-det">Strato 1</span></td><td>token nativo di Apple al primo avvio — il canale iPhone dove il tracking funziona meglio di tutti</td></tr>
+      <tr><td>Play Store Ads</td><td><span class="badge b-det">Strato 1</span></td><td>non è un canale a parte: è un placement delle stesse campagne Google Ads. Coperto automaticamente, zero lavoro extra</td></tr>
+      <tr><td>Organico Play Store (Android)</td><td>residuale</td><td>contato al 100% per definizione; diventa credibile perché gli altri strati gli tolgono il traffico "travestito"</td></tr>
+      <tr><td>Organico App Store (iOS)</td><td>residuale + <span class="badge b-self">Strato 3</span></td><td>come sopra, ma su iPhone il mucchio è gonfiato dal paid non riconosciuto: la correzione statistica lo raddrizza</td></tr>
+      <tr><td>Referral offline dei venditori</td><td><span class="badge b-det">Strato 1</span> + <span class="badge b-agg">Strato 2</span></td><td>QR / short link personale per venditore o team (misura fino al singolo venditore); se il venditore crea il profilo cliente nel gestionale, il canale è timbrato ancora prima dell'install</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== MODULO C ===================== -->
+<section id="mod-c">
+  <div class="wrap">
+    <div class="module">
+      <div class="module-head"><div class="module-letter c">C</div><h2>Modulo C — l'attribuzione via persona</h2></div>
+      <p style="font-size:16px;"><b>Idea in una frase:</b> il tracking sul web funziona benissimo (lì i limiti dell'iPhone non esistono). Quindi registriamo il canale <strong>quando l'utente è ancora sul nostro sito</strong>, lo scriviamo sul suo profilo cliente, e l'app lo ritrova al primo accesso.</p>
+      <div class="chips"><span class="chip who">CHI: marketing + CRM + un aggancio del team app</span><span class="chip eff-mid">SFORZO: MEDIO</span></div>
+
+      <div class="flow">
+        <div class="fbox">Annuncio · email · QR</div>
+        <div class="farr">→</div>
+        <div class="fbox hi">Pagina sul nostro sito<br><small>canale letto dai parametri del link — certezza</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">"Continua con la tua email"<br><small>nasce il profilo cliente,<br>col canale timbrato sopra</small></div>
+        <div class="farr">→</div>
+        <div class="fbox">Store → install</div>
+        <div class="farr">→</div>
+        <div class="fbox good">Primo accesso in app:<br>l'install eredita il canale</div>
+      </div>
+
+      <h3>Cosa va costruito, in concreto</h3>
+      <div class="build-list">
+        <div class="build-item"><div class="n">1</div><div><b>Disciplina sui link.</b> Ogni campagna, email, SMS e QR usa parametri di tracciamento standard e coerenti (stessa nomenclatura canali di tutto il sistema). Costo quasi zero, solo rigore.</div></div>
+        <div class="build-item"><div class="n">2</div><div><b>Il timbro sul profilo.</b> Un campo "canale di primo contatto" sul profilo cliente nel CRM, scritto alla creazione del profilo dal sito. Si scrive una volta, non si sovrascrive mai.</div></div>
+        <div class="build-item"><div class="n">3</div><div><b>Il passaggio identità sul funnel.</b> Dove ha senso, il percorso verso lo store passa da "continua con la tua email": ogni email catturata è un'install tolta per sempre dal mucchio ignoto.</div></div>
+        <div class="build-item"><div class="n">4</div><div><b>L'aggancio in app.</b> Al primo accesso, il sistema collega l'ID dell'installazione all'ID cliente (aggancio tecnico standard, già previsto dall'SDK). Se lo strato 1 non aveva un click, il canale arriva dal profilo.</div></div>
+        <div class="build-item"><div class="n">5</div><div><b>Il canale venditori.</b> Quando il venditore crea il profilo cliente nel gestionale, il canale (e il venditore stesso) viene timbrato lì: l'install che arriva dopo lo eredita. In coppia col QR personale dello strato 1, il referral offline è coperto due volte.</div></div>
+      </div>
+
+      <h3>Dove funziona — e dove no (onestà)</h3>
+      <table>
+        <tr><th>Traffico</th><th>Copertura</th></tr>
+        <tr><td>Sito, email, SMS, QR, campagne che atterrano sul web</td><td><span class="badge b-det">Certezza via persona</span> — anche su iPhone</td></tr>
+        <tr><td>Campagne che vanno dritte allo store (App Campaign, Apple Search Ads)</td><td>Non coperte da questo modulo — ma sono già coperte dallo strato 1</td></tr>
+      </table>
+      <p style="font-size:14.5px; color:var(--muted);">Nota: il modulo C non sostituisce nulla — recupera esattamente il pezzo che gli altri non vedono: <strong>gli utenti iPhone che passano dai nostri canali</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODULO D ===================== -->
+<section id="mod-d">
+  <div class="wrap">
+    <div class="module">
+      <div class="module-head"><div class="module-letter d">D</div><h2>Modulo D — la correzione statistica</h2></div>
+      <p style="font-size:16px;"><b>Idea in una frase:</b> per ciò che nessuna tecnologia può vedere (il passaparola, la TV, l'iPhone senza consenso) c'è un sensore antico e sottovalutato: <strong>chiederlo all'utente</strong>. Una sola domanda alla registrazione, e un rituale settimanale che trasforma le risposte in numeri completi.</p>
+      <div class="chips"><span class="chip who">CHI: noi — una domanda nel signup + un processo settimanale</span><span class="chip eff-low">SFORZO: BASSO</span></div>
+
+      <div class="flow">
+        <div class="fbox warn">"Come ci hai conosciuto?"<br><small>alla registrazione, 1 tocco,<br>opzioni = stessi nomi canali della dashboard</small></div>
+        <div class="farr">+</div>
+        <div class="fbox">Totali per campagna<br><small>che Apple già ci manda (SKAN)</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">Rituale settimanale<br><small>il blocco "ignoto" viene ripartito<br>secondo le proporzioni delle risposte</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">Numeri completi per canale<br><small>sempre con forchetta</small></div>
+      </div>
+
+      <h3>Cosa va costruito, in concreto</h3>
+      <div class="build-list">
+        <div class="build-item"><div class="n">1</div><div><b>La domanda.</b> Un passaggio nel flusso di registrazione: "Come ci hai conosciuto?" con 6-8 opzioni fisse (pubblicità Google, social, App Store, un amico, TV/podcast, sito papernest, altro). Ordine casuale per non falsare le risposte. Sempre attiva.</div></div>
+        <div class="build-item"><div class="n">2</div><div><b>L'aggancio al dato.</b> La risposta viaggia come evento verso AppsFlyer, agganciata all'installazione: così ogni risposta è confrontabile con l'etichetta tecnica (quando c'è) — e questo confronto misura da solo quanto la survey è affidabile.</div></div>
+        <div class="build-item"><div class="n">3</div><div><b>Il rituale settimanale.</b> Ogni settimana: si prende il blocco di install senza etichetta, lo si ripartisce secondo le proporzioni delle risposte, vincolate ai totali per campagna di Apple. Output: una tabella per canale con valore centrale e forchetta. Mezz'ora a settimana, non un progetto.</div></div>
+      </div>
+
+      <div class="callout">
+        <b>Perché vale oro:</b> è l'unico strato che vede i canali senza click — il passaparola in primis. E corregge la distorsione più insidiosa: il mucchio "organico" su iPhone, gonfiato da install paid che nessuno è riuscito a rivendicare. Chiunque guardi solo la dashboard tecnica sovrastima l'organico e sottostima il paid iPhone — questo modulo raddrizza esattamente quel numero.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LE REGOLE ===================== -->
+<section id="regole">
+  <div class="wrap">
+    <h2><span class="num">03</span>Come tutto si tiene insieme — tre regole</h2>
+    <p class="sub">I tre strati diventano un sistema solo se valgono queste regole, sempre, per tutti.</p>
+
+    <div class="rule-cards">
+      <div class="rule">
+        <span class="rn">REGOLA 1 · PRECEDENZA</span>
+        <b>Il click batte la persona, la persona batte la stima.</b>
+        Per ogni install vale la fonte più affidabile disponibile: click osservato → timbro sul profilo → ripartizione statistica. Mai il contrario, mai doppi conteggi: ogni install ha un canale solo.
+      </div>
+      <div class="rule">
+        <span class="rn">REGOLA 2 · UNA LINGUA SOLA</span>
+        <b>Stessi nomi di canale ovunque.</b>
+        La survey, i parametri dei link, il CRM e la dashboard usano la stessa identica lista di canali. Se i nomi divergono, i tre strati smettono di potersi sommare. È la regola più banale e quella che cade per prima senza disciplina.
+      </div>
+      <div class="rule">
+        <span class="rn">REGOLA 3 · FIDUCIA DICHIARATA</span>
+        <b>Mai un numero senza etichetta di fiducia e forchetta.</b>
+        Ogni cifra dice come è nata: certa, stimata bene, o statistica. Un numero secco senza fonte è una bugia vestita da precisione — ed è vietato per costruzione.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LA DASHBOARD ===================== -->
+<section id="dashboard">
+  <div class="wrap">
+    <h2><span class="num">04</span>Il prodotto finale: la tabella settimanale</h2>
+    <p class="sub">Così appare il risultato di tutto il sistema — una riga per canale, una volta a settimana. <em>Numeri puramente illustrativi, servono a mostrare il formato.</em></p>
+
+    <table>
+      <tr><th>Canale</th><th>Certo <span class="badge b-det">strato 1-2</span></th><th>Conteggi <span class="badge b-agg">Apple</span></th><th>Stima <span class="badge b-self">strato 3</span></th><th>Totale settimana</th></tr>
+      <tr><td>Google Ads · Android</td><td class="num-cell">1.240</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell"><strong>1.240</strong> (certo)</td></tr>
+      <tr><td>Google Ads · iPhone</td><td class="num-cell">210</td><td class="num-cell">480</td><td class="num-cell">+60</td><td class="num-cell"><strong>700–790</strong></td></tr>
+      <tr><td>Meta Ads (totale)</td><td class="num-cell">380</td><td class="num-cell">150</td><td class="num-cell">+40</td><td class="num-cell"><strong>540–600</strong></td></tr>
+      <tr><td>Apple Search Ads</td><td class="num-cell">175</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell"><strong>175</strong> (certo)</td></tr>
+      <tr><td>Sito / email / QR</td><td class="num-cell">620</td><td class="num-cell">—</td><td class="num-cell">+35</td><td class="num-cell"><strong>620–655</strong></td></tr>
+      <tr><td>Passaparola / altro</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">~220</td><td class="num-cell"><strong>180–260</strong> (stima)</td></tr>
+      <tr><td>Organico vero</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">residuo</td><td class="num-cell"><strong>410–470</strong></td></tr>
+    </table>
+
+    <div class="callout green">
+      <b>Cosa cambia rispetto a oggi:</b> oggi questi numeri o non esistono, o esistono in tre versioni in disaccordo (ogni piattaforma pubblicitaria si attribuisce più di quanto le spetti). Con il sistema a tre strati esiste <strong>una versione sola, condivisa, con la fiducia scritta accanto</strong> — e le somme tornano col totale reale delle install, che conosciamo già oggi con esattezza.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap">
+  <div class="wrap">
+    <h2><span class="num">05</span>Roadmap — l'ordine giusto di costruzione</h2>
+    <p class="sub">Ogni fase produce valore da sola: non serve arrivare in fondo per vedere risultati. L'ordine minimizza le dipendenze dal team di sviluppo.</p>
+
+    <div class="road">
+      <div class="phase">
+        <div class="ph">FASE 0</div>
+        <div class="txt"><b>Partire bene (la fase più urgente)</b>
+        Lo strumento è scelto (AppsFlyer, gratis fino a 12.000 conversioni nei primi 12 mesi, poi $0,07/conversione) ma con ogni probabilità non è ancora dentro l'app. E l'attribuzione <strong>non è retroattiva</strong>: ogni settimana senza SDK è una settimana di install che non sapremo mai da dove sono arrivate. Quindi: verifica stato SDK · <strong>una sola release ben fatta</strong> (SDK + popup consensi + permesso tracking + aggancio ID cliente insieme, perché i rilasci app sono lenti) · lista ufficiale dei nomi canale congelata prima del primo dato · stima volumi per sapere quando scatta il costo.
+        <div class="chips"><span class="chip who">noi + team app</span></div></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 1</div>
+        <div class="txt"><b>Strato 1 — le quattro leve del determinismo</b>
+        OneLink sui canali nostri (subito, solo marketing) · integrazione Apple Search Ads · popup ATT ben preparato · flag di consenso. Dettaglio completo nel documento tecnico dedicato.
+        <div class="chips"><span class="chip who">noi + team app per popup e consensi</span></div></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 2</div>
+        <div class="txt"><b>Strato 3 — la survey (Modulo D)</b>
+        Prima dello strato 2 perché costa pochissimo e vede subito l'invisibile: una domanda nel flusso di registrazione + il rituale settimanale di ripartizione.
+        <div class="chips"><span class="chip who">noi + una schermata dal team app</span></div></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 3</div>
+        <div class="txt"><b>Strato 2 — il timbro sulla persona (Modulo C)</b>
+        Disciplina sui link, campo canale nel CRM, percorsi "continua con email" dove ha senso, aggancio al primo accesso.
+        <div class="chips"><span class="chip who">noi + CRM + team app</span></div></div>
+      </div>
+      <div class="phase">
+        <div class="ph">SEMPRE</div>
+        <div class="txt"><b>La tabella settimanale</b>
+        Dal momento in cui esistono i primi dati (già dopo la Fase 1), la tabella esce ogni settimana e migliora man mano che gli strati si aggiungono.
+        <div class="chips"><span class="chip who">noi</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAYOFF ===================== -->
+<section id="payoff">
+  <div class="wrap">
+    <h2><span class="num">06</span>Cosa sapremo rispondere, che oggi non sappiamo</h2>
+
+    <div class="payoff">
+      <div class="pay"><b>Per canale</b>"Quante install ha portato ogni canale questa settimana?" — con un numero solo, condiviso, e la fiducia scritta accanto.</div>
+      <div class="pay"><b>Sull'organico</b>"Quanto del nostro 'organico' è organico davvero?" — oggi il mucchio contiene di tutto; il sistema lo pulisce e lo dimensiona.</div>
+      <div class="pay"><b>Sull'invisibile</b>"Quanto porta il passaparola?" — l'unica risposta possibile al mondo passa dalla domanda diretta, e l'avremo in casa.</div>
+      <div class="pay"><b>Sui canali nostri</b>"Il sito, le email, i QR portano install?" — oggi invisibili al 100%; dopo la Fase 1, misurati.</div>
+    </div>
+
+    <div class="callout purple">
+      <b>E il passo successivo naturale:</b> una volta che ogni install ha un canale, la stessa spina dorsale (installazione → profilo cliente → contratto) permette di passare da "quante install" a "quanto <em>valore</em> per canale". L'infrastruttura è già pronta anche per quello: il conversion upload verso Google e Meta usa la stessa integrazione, in direzione inversa. Ma è il capitolo dopo — questo piano chiude il primo: il tracking.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Documento 2 di 2 · Il piano completo del tracking — come i tre strati si collegano.<br>
+    Documento tecnico di accompagnamento: <code>arch-b-deep-dive.html</code> (lo strato 1 in profondità).<br>
+    Retroterra: <code>attribution-architectures.html</code> (le 5 architetture valutate) · <code>measurement-architecture-v2.md</code>.
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>

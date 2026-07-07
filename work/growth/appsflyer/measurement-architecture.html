@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measurement Architecture — Oltre il tracking</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --red: #B42318;
+    --red-soft: #FBE2E2;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--paper); color: var(--body);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--purple); z-index: 100; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+    background: rgba(247,245,240,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 4px;
+    padding: 10px 24px; overflow-x: auto; white-space: nowrap;
+  }
+  nav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 15px; margin-right: 16px; flex-shrink: 0; }
+  nav .brand span { color: var(--purple); }
+  nav a {
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
+    text-decoration: none; padding: 5px 10px; border-radius: 99px; transition: all .15s;
+  }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+  .wrap-wide { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero {
+    padding: 150px 0 70px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent), var(--paper);
+  }
+  .hero .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: clamp(38px, 6vw, 58px); line-height: 1.08; letter-spacing: -.015em;
+    margin-bottom: 26px; max-width: 800px;
+  }
+  .hero h1 em { font-style: italic; color: var(--purple); }
+  .hero .lede { font-size: 20px; line-height: 1.6; max-width: 660px; }
+  .hero .meta { margin-top: 34px; display: flex; gap: 26px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .hero .meta b { color: var(--ink); }
+
+  section.chapter { padding: 76px 0 30px; }
+  .ch-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 10px; }
+  .ch-num { font-family: var(--serif); font-style: italic; font-size: 60px; color: var(--purple); opacity: .32; line-height: 1; flex-shrink: 0; }
+  .ch-head h2 { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: clamp(27px, 4vw, 36px); letter-spacing: -.01em; line-height: 1.15; }
+  .ch-sub { font-size: 18px; color: var(--muted); margin-bottom: 34px; max-width: 660px; }
+
+  h3 { font-family: var(--serif); color: var(--ink); font-size: 22px; margin: 44px 0 14px; }
+  p { margin-bottom: 16px; max-width: 720px; }
+  p strong, li strong { color: var(--ink); }
+  ul, ol { margin: 0 0 18px 24px; max-width: 700px; }
+  li { margin-bottom: 8px; }
+  code { font-family: var(--mono); font-size: .85em; background: var(--paper-deep); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--ink); }
+  a.inline { color: var(--purple-deep); text-decoration: underline; text-decoration-color: #CDC9FF; text-underline-offset: 3px; }
+
+  .box { border-radius: 10px; padding: 20px 24px; margin: 26px 0; max-width: 720px; border: 1px solid; font-size: 16px; }
+  .box .box-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; display: block; margin-bottom: 8px; font-weight: 600; }
+  .box p:last-child { margin-bottom: 0; }
+  .box-idea { background: var(--purple-soft); border-color: #CDC9FF; }
+  .box-idea .box-tag { color: var(--purple-deep); }
+  .box-warn { background: var(--orange-soft); border-color: #F5C9A8; }
+  .box-warn .box-tag { color: var(--orange); }
+  .box-ok { background: var(--green-soft); border-color: #B7DCC8; }
+  .box-ok .box-tag { color: var(--green); }
+  .box-danger { background: var(--red-soft); border-color: #EBB4B4; }
+  .box-danger .box-tag { color: var(--red); }
+
+  blockquote.pitch {
+    font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.55;
+    color: var(--ink); border-left: 4px solid var(--purple);
+    padding: 8px 0 8px 26px; margin: 32px 0; max-width: 680px;
+  }
+  blockquote.pitch cite { display: block; font-family: var(--mono); font-style: normal; font-size: 11.5px; color: var(--muted); margin-top: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* buy table */
+  .buy { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 30px 0; background: #fff; max-width: 820px; }
+  .buy-row { display: grid; grid-template-columns: 220px 1fr; gap: 18px; padding: 16px 22px; border-top: 1px solid var(--line); align-items: start; }
+  .buy-row:first-child { border-top: none; }
+  .buy-row.head { background: var(--paper-deep); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 12px 22px; }
+  .buy-row .what { font-weight: 700; color: var(--ink); font-size: 15px; }
+  .buy-row .why { font-size: 14.5px; line-height: 1.55; }
+
+  /* decision cards */
+  .verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 30px 0; max-width: 820px; }
+  .verdict { border-radius: 12px; padding: 20px 22px; border: 1px solid var(--line); background: #fff; }
+  .verdict .v-tag { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; display: inline-block; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; }
+  .verdict.go .v-tag { background: var(--green-soft); color: var(--green); }
+  .verdict.no .v-tag { background: var(--red-soft); color: var(--red); }
+  .verdict.ask .v-tag { background: var(--orange-soft); color: var(--orange); }
+  .verdict p { font-size: 14.5px; margin: 0; }
+  .verdict b { color: var(--ink); display: block; margin-bottom: 6px; font-size: 15px; }
+
+  /* paper cards */
+  .paper-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 26px 28px; margin: 22px 0; max-width: 820px;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .paper-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,23,33,.07); }
+  .paper-card .pc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-card h3 { margin: 0; font-size: 21px; }
+  .paper-card .pc-num { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--purple); letter-spacing: .1em; }
+  .paper-card p { font-size: 15.5px; }
+  .paper-card .refs { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); }
+  .paper-card .refs .r {
+    font-family: var(--mono); font-size: 12.5px; color: var(--body);
+    display: block; margin-bottom: 7px; padding-left: 18px; position: relative; line-height: 1.5;
+  }
+  .paper-card .refs .r::before { content: "▸"; position: absolute; left: 0; color: var(--purple); }
+  .paper-card .refs .r i { color: var(--muted); font-style: normal; }
+  .paper-card .verdict-line {
+    margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 14px;
+    background: var(--paper-deep); border: 1px solid var(--line);
+  }
+  .paper-card .verdict-line b { color: var(--ink); }
+  .paper-card .verdict-line.good { background: var(--green-soft); border-color: #B7DCC8; }
+  .paper-card .verdict-line.meh { background: var(--orange-soft); border-color: #F5C9A8; }
+
+  /* formalization data list */
+  .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 26px 0; max-width: 820px; }
+  .datum { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .datum .d-tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  .datum.known .d-tag { color: var(--green); }
+  .datum.partial .d-tag { color: var(--orange); }
+  .datum.latent .d-tag { color: var(--red); }
+  .datum p { font-size: 13.5px; line-height: 1.5; margin: 0; }
+  .datum b { color: var(--ink); display: block; font-size: 14.5px; margin-bottom: 4px; }
+
+  /* diagram */
+  figure.diagram { margin: 36px 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 26px 20px 16px; overflow-x: auto; }
+  figure.diagram svg { display: block; min-width: 700px; width: 100%; height: auto; }
+  figure.diagram figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 14px 6px 4px; border-top: 1px dashed var(--line); margin-top: 14px; }
+
+  /* roadmap */
+  .phases { margin: 34px 0; max-width: 820px; }
+  .phase { display: grid; grid-template-columns: 130px 1fr; gap: 22px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .phase:last-child { border-bottom: 1px solid var(--line); }
+  .phase .ph-when { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--purple); letter-spacing: .06em; padding-top: 4px; }
+  .phase .ph-when small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+  .phase h4 { font-family: var(--sans); font-size: 16.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .phase p { font-size: 15px; margin-bottom: 6px; }
+  .phase ul { margin-top: 4px; }
+  .phase li { font-size: 14.5px; }
+
+  footer { margin-top: 70px; border-top: 1px solid var(--line); background: var(--paper-deep); padding: 44px 0 60px; font-size: 14px; color: var(--muted); }
+  footer h4 { font-family: var(--sans); color: var(--ink); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  footer li { font-family: var(--mono); font-size: 13px; margin-bottom: 6px; }
+  footer a { color: var(--purple-deep); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 720px) {
+    .buy-row, .phase { grid-template-columns: 1fr; gap: 8px; }
+  }
+  text { font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; }
+  .svg-mono { font-family: "SF Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">AppsFlyer <span>/ Measurement</span></span>
+  <a href="#business-case">Business case</a>
+  <a href="#formalizzazione">Il problema</a>
+  <a href="#teorema">Identificabilità</a>
+  <a href="#papers">Le architetture</a>
+  <a href="#architettura">La proposta</a>
+  <a href="#roadmap">Roadmap</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Papernest · Growth · Measurement Strategy</div>
+    <h1>Oltre il tracking: <em>misurare</em> quello che non si può tracciare</h1>
+    <p class="lede">Il tracking user-level completo è impossibile per design. Questo documento risponde alle due domande che ne seguono: <strong>vale comunque la pena implementare AppsFlyer?</strong> E <strong>quale architettura di misurazione</strong> — con fondamenta nella letteratura scientifica — costruire sopra?</p>
+    <div class="meta">
+      <span>Lettura <b>~15 min</b></span>
+      <span>Companion di <b>attribution-explainer.html</b></span>
+      <span>Tipo <b>business case + literature review + proposta</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<section class="chapter" id="business-case">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">01</span><h2>Il business case: perché AppsFlyer sì, ma con l'argomento giusto</h2></div>
+    <p class="ch-sub reveal">L'argomento "così tracciamo tutto" è indifendibile — chi lo promette mente. Il caso vero sta altrove.</p>
+
+    <h3 class="reveal">Lo scenario senza MMP (la baseline da cui si parte)</h3>
+    <p class="reveal">Senza un arbitro, ogni network si auto-attribuisce. Google dice "100 install nostri", Meta dice "80 nostri", install veri totali: 120. <strong>Le somme superano il totale e nessuno fa da giudice</strong> — è il comportamento di default delle SRN: lo stesso install viene rivendicato da chiunque abbia loggato un click negli ultimi 30 giorni. Il budget si alloca su numeri strutturalmente gonfiati, ognuno chiuso nel proprio silo.</p>
+    <p class="reveal">L'alternativa low-cost onesta esiste e va nominata prima che la tiri fuori qualcun altro: <strong>Firebase (gratis) per Google + SDK nativi per ogni canale</strong>. I suoi limiti: zero deduplica tra network, vista solo per-silo, N SDK dentro l'app, e Firebase Dynamic Links è stato <strong>dismesso da Google (agosto 2025)</strong> — per il deep linking dei canali owned serve comunque un tool dedicato.</p>
+
+    <h3 class="reveal">Cosa compri davvero</h3>
+    <div class="buy reveal">
+      <div class="buy-row head"><span>Cosa</span><span>Perché vale soldi</span></div>
+      <div class="buy-row">
+        <div class="what">Arbitro / deduplica</div>
+        <div class="why">Unica fonte di verità install-per-canale. Senza, le decisioni di budget si basano su doppi conteggi sistematici.</div>
+      </div>
+      <div class="buy-row">
+        <div class="what">Postback ai network</div>
+        <div class="why">Le App Campaign di Google e Meta sono automatiche: ottimizzano sui segnali di conversione che ricevono. Segnali migliori → CPA più basso. Il canale certificato per mandarli è l'MMP (Link ID). <strong>Questo è ROI diretto, non reporting.</strong></div>
+      </div>
+      <div class="buy-row">
+        <div class="what">LTV per canale</div>
+        <div class="why">af_id ↔ ppn_id ↔ CRM: colleghi ogni install al valore cliente. Il budget si decide su LTV, non su volume install. Per papernest — dove il business sono i contratti, non i download — <strong>è IL punto</strong>.</div>
+      </div>
+      <div class="buy-row">
+        <div class="what">SKAN gestito</div>
+        <div class="why">Schema conversion value, decodifica postback, dashboard. Farlo a mano per ogni network è un lavoro a tempo pieno.</div>
+      </div>
+      <div class="buy-row">
+        <div class="what">OneLink</div>
+        <div class="why">Deep linking per i canali owned (sito, email, SMS, QR). L'alternativa di Google è deprecata; quella che resta si paga comunque.</div>
+      </div>
+      <div class="buy-row">
+        <div class="what">Input puliti per il futuro</div>
+        <div class="why">Tutto lo stack del capitolo 5 (MMM, esperimenti) mangia dati install-per-canale. Garbage in, garbage out: l'MMP è il layer dati su cui il resto si costruisce.</div>
+      </div>
+    </div>
+
+    <h3 class="reveal">Il criterio decisionale</h3>
+    <div class="verdicts">
+      <div class="verdict go reveal">
+        <span class="v-tag">Giustificato</span>
+        <p><b>Spend mobile paid multi-canale significativo</b>Ordine ≥10–20k€/mese su 2+ network: l'MMP si ripaga di sola deduplica + ottimizzazione postback.</p>
+      </div>
+      <div class="verdict no reveal">
+        <span class="v-tag">Overkill</span>
+        <p><b>Spend piccolo o monocanale Google</b>Firebase gratis basta. AppsFlyer aggiunge costo senza decisioni nuove da prendere.</p>
+      </div>
+      <div class="verdict ask reveal">
+        <span class="v-tag">Domanda a monte</span>
+        <p><b>App marginale nel funnel</b>Se il business vero sono i lead web, la prima domanda non è "quale tool" ma "quanto contiamo di spingere l'app".</p>
+      </div>
+    </div>
+
+    <blockquote class="pitch reveal">
+      «AppsFlyer non ci fa tracciare tutti — nessuno può, Apple lo impedisce per design. Ci dà tre cose: numeri deduplicati per decidere il budget, segnali di conversione che fanno costare meno le campagne, e il collegamento install → cliente → valore. Il tracking perfetto non esiste; questa è l'infrastruttura minima per misurare quello che è misurabile.»
+      <cite>L'elevator pitch, se te lo chiedono in riunione</cite>
+    </blockquote>
+
+    <div class="box box-warn reveal">
+      <span class="box-tag">Da chiarire internamente prima di difendere il caso</span>
+      <p>1) Quanto spendiamo oggi in mobile paid, su quali canali? &nbsp;2) L'app è canale di acquisizione o servizio post-vendita? (cambia il peso del LTV tracking) &nbsp;3) Chi consuma questi dati e per quale decisione? Se nessuno alloca budget mobile, il tool non ha un cliente interno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="formalizzazione">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">02</span><h2>Il problema, formalizzato come in un paper</h2></div>
+    <p class="ch-sub reveal">Prima di scegliere un'architettura, scrivi cosa hai e cosa manca. La sorpresa: hai più di quanto pensi.</p>
+
+    <div class="data-grid">
+      <div class="datum known reveal">
+        <span class="d-tag">Noto · 100%</span>
+        <b>N totale install/giorno</b>
+        <p>L'af_id esiste sempre, per ogni installazione, a prescindere dall'attribuzione.</p>
+      </div>
+      <div class="datum known reveal">
+        <span class="d-tag">Noto · 100%</span>
+        <b>Comportamento post-install</b>
+        <p>Eventi, velocità di conversione, LTV — via af_id ↔ ppn_id, per tutti gli utenti loggati.</p>
+      </div>
+      <div class="datum known reveal">
+        <span class="d-tag">Noto · 100%</span>
+        <b>Spend / click / impression</b>
+        <p>Per canale, per giorno, dalle console dei network. Variabile esogena che controlli tu.</p>
+      </div>
+      <div class="datum partial reveal">
+        <span class="d-tag">Parziale · etichettato</span>
+        <b>Install con canale certo</b>
+        <p>Android referrer/GAID, iOS con doppio ATT, OneLink Android. Campione grande ma <strong>non casuale</strong>: chi accetta ATT è diverso da chi rifiuta.</p>
+      </div>
+      <div class="datum partial reveal">
+        <span class="d-tag">Parziale · aggregato</span>
+        <b>SKAN + self-reported</b>
+        <p>SKAN: conteggi campaign-level, ritardati, censurati da soglie di anonimato. Network: numeri gonfiati per costruzione.</p>
+      </div>
+      <div class="datum latent reveal">
+        <span class="d-tag">Incognita</span>
+        <b>Mix canali del bucket non attribuito</b>
+        <p>La variabile latente. Obiettivo di tutta l'architettura: stimarla con barre d'errore oneste.</p>
+      </div>
+    </div>
+
+    <p class="reveal">In machine learning questo problema ha un nome esatto: <strong>Learning from Label Proportions</strong> (LLP) — osservi le proporzioni aggregate delle etichette (i conteggi SKAN per campagna), mai l'etichetta del singolo — combinato con <strong>data fusion</strong> di viste parziali che si sovrappongono. SKAN <em>è</em> letteralmente un problema LLP.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="teorema">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">03</span><h2>Il vincolo che nessuna architettura aggira</h2></div>
+    <p class="ch-sub reveal">Perché "un transformer abbastanza potente" non risolve il problema — e cosa serve davvero.</p>
+
+    <p class="reveal">L'intuizione "modello potente ricostruisce il segnale mancante da segnali parziali" fallisce qui per una ragione precisa: il segnale mancante <strong>non è degradato — è deliberatamente distrutto o mai emesso</strong>. ODM di Google è già un modello ML on-device; il claim che produce è comunque solo campaign-level con timestamp arrotondato a 15 minuti. Non perché il modello sia scarso: perché Apple e la legge impediscono che i dati identificabili lascino il telefono. Nessuna attention recupera informazione che non esiste nel dataset. Non è signal processing — è teoria dell'informazione: input censurato alla fonte.</p>
+
+    <div class="box box-idea reveal">
+      <span class="box-tag">Il "teorema" dell'identificabilità</span>
+      <p>La miscela di canali nel bucket non attribuito <strong>non è identificabile da sola</strong>. Qualunque modello — transformer incluso — deve iniettare almeno una di queste tre fonti d'informazione esterne:</p>
+      <p><strong>1. Un campione etichettato casuale</strong> → la survey "come ci hai conosciuto?"<br>
+      <strong>2. Variazione esogena</strong> → esperimenti, o variazioni di spend nel tempo/nello spazio<br>
+      <strong>3. Un'assunzione di separabilità comportamentale</strong> → utenti da canali diversi si comportano diversamente (la più fragile delle tre)</p>
+    </div>
+
+    <div class="box box-danger reveal">
+      <span class="box-tag">Test anti-fumo</span>
+      <p>Chiunque venda "AI che ricostruisce l'attribuzione persa" senza dichiarare quale delle tre fonti inietta, sta vendendo fumo. L'informazione distrutta on-device non si ricostruisce: si <strong>sostituisce con inferenza + esperimenti</strong>. Usalo come filtro per i vendor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="papers">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">04</span><h2>Il menù delle architetture, dalla letteratura</h2></div>
+    <p class="ch-sub reveal">Cinque famiglie di metodi, ognuna con i paper fondativi, i tool open source, e un verdetto per il nostro caso.</p>
+
+    <div class="paper-card reveal">
+      <div class="pc-head"><h3>Media Mix Modeling bayesiano</h3><span class="pc-num">A1 · LA REGINA POST-ATT</span></div>
+      <p>Regressione bayesiana: install aggregati in funzione dello spend per canale, con due trasformazioni che catturano la fisica della pubblicità — <strong>adstock</strong> (l'effetto di un annuncio si trascina nei giorni successivi) e <strong>saturazione</strong> (rendimenti decrescenti, curva di Hill). Non traccia nessuno: modella l'aggregato. La variante <strong>geo-hierarchical</strong> usa la variazione tra regioni per rompere la collinearità tra canali — l'Italia ne ha 20, sfruttabili.</p>
+      <div class="refs">
+        <span class="r">Jin, Wang, Sun, Chan, Koehler (Google, 2017) — <i>Bayesian Methods for Media Mix Modeling with Carryover and Shape Effects</i></span>
+        <span class="r">Chan &amp; Perry (Google, 2017) — <i>Challenges and Opportunities in Media Mix Modeling</i></span>
+        <span class="r">Sun et al. (Google) — <i>Geo-level Bayesian Hierarchical Media Mix Modeling</i></span>
+        <span class="r">Tool open source: <a class="inline" href="https://github.com/google/meridian">Meridian</a> (Google) · <a class="inline" href="https://github.com/facebookexperimental/Robyn">Robyn</a> (Meta) · <a class="inline" href="https://github.com/pymc-labs/pymc-marketing">PyMC-Marketing</a></span>
+      </div>
+      <div class="verdict-line good"><b>Verdetto:</b> lo standard dell'industria post-ATT. Unico costo vero: serve storico (idealmente 1,5–2 anni weekly; il geo-level accorcia). Si pianta oggi, si raccoglie tra 12 mesi.</div>
+    </div>
+
+    <div class="paper-card reveal">
+      <div class="pc-head"><h3>Esperimenti geografici di incrementalità</h3><span class="pc-num">A2 · L'ANCORA CAUSALE</span></div>
+      <p>Il problema di MMM: correlazione ≠ causa. Fix: esperimenti. Spegni (o accendi) un canale in N province, un <strong>synthetic control</strong> costruisce il controfattuale "cosa sarebbe successo senza", il delta = install incrementali veri del canale. Nessun tracking individuale, misura diretta dell'effetto causale. È il metodo con cui i big calibrano i loro MMM.</p>
+      <div class="refs">
+        <span class="r">Vaver &amp; Koehler (Google, 2011) — <i>Measuring Ad Effectiveness Using Geo Experiments</i></span>
+        <span class="r">Chen et al. (Google) — <i>Trimmed Match</i>, design robusto per esperimenti geo appaiati</span>
+        <span class="r">Abadie, Diamond, Hainmueller (2010) — <i>Synthetic Control Methods</i> (JASA, il paper California-tabacco)</span>
+        <span class="r">Ben-Michael, Feller, Rothstein (2021) — <i>The Augmented Synthetic Control Method</i> (JASA)</span>
+        <span class="r">Johnson, Lewis, Nubbemeyer (2017) — <i>Ghost Ads: Improving the Economics of Measuring Online Ad Effectiveness</i></span>
+        <span class="r">Tool open source: <a class="inline" href="https://github.com/facebookincubator/GeoLift">GeoLift</a> (Meta, basato su Augmented Synthetic Control)</span>
+      </div>
+      <div class="verdict-line good"><b>Verdetto:</b> la fonte di verità causale. Costo = l'esperimento stesso (settimane di spend alterato in alcune geo). Da fare un canale alla volta, quando lo spend lo giustifica.</div>
+    </div>
+
+    <div class="paper-card reveal">
+      <div class="pc-head"><h3>Survey "come ci hai conosciuto?" (HDYHAU)</h3><span class="pc-num">A3 · IDENTIFICABILITÀ A COSTO ZERO</span></div>
+      <p>Sembra banale, statisticamente è oro: una domanda al signup è una <strong>misura diretta della variabile latente su un campione quasi-casuale</strong> — esattamente l'iniezione n.1 del teorema. Il bias di risposta (chi risponde, cosa ricorda) si corregge con la post-stratificazione classica della letteratura survey. È anche l'unico metodo che vede i canali <em>invisibili a tutto il resto</em>: passaparola, TV, podcast.</p>
+      <div class="refs">
+        <span class="r">Little (1993) — <i>Post-Stratification: A Modeler's Perspective</i> (JASA); letteratura raking/calibration weighting</span>
+      </div>
+      <div class="verdict-line good"><b>Verdetto:</b> costo ~zero, valore sproporzionato. Una domanda opzionale post-signup. Da fare subito, indipendentemente da tutto il resto.</div>
+    </div>
+
+    <div class="paper-card reveal">
+      <div class="pc-head"><h3>Classificatore comportamentale post-install</h3><span class="pc-num">A4 · LA "TRANSFORMER IDEA", VERSIONE CHE REGGE</span></div>
+      <p>Utenti arrivati da canali diversi si comportano diversamente dopo l'install (orari, velocità di conversione, feature usate). Architettura: alleni un modello sequenziale sugli utenti <strong>deterministici</strong> (etichette note) e predici la <em>distribuzione</em> dei canali sul bucket non attribuito. Due correzioni obbligatorie dalla letteratura, senza le quali l'output è spazzatura: <strong>label shift</strong> (le proporzioni di canale nel train ≠ target) e <strong>covariate shift</strong> (chi accetta ATT non è un utente medio → importance weighting).</p>
+      <div class="refs">
+        <span class="r">Saerens, Latinne, Decaestecker (2002) — <i>Adjusting the Outputs of a Classifier to New a Priori Class Probabilities</i> (Neural Computation, l'EM prior adjustment)</span>
+        <span class="r">Lipton, Wang, Smola (2018) — <i>Detecting and Correcting for Label Shift with Black Box Predictors</i> (ICML)</span>
+        <span class="r">Letteratura covariate shift / importance weighting (Shimodaira 2000 e successivi)</span>
+      </div>
+      <div class="verdict-line meh"><b>Verdetto:</b> quarta vista interessante, mai fondamenta. Output onesto = stima calibrata della distribuzione, mai verità user-level. Progetto interno carino quando il resto è in piedi.</div>
+    </div>
+
+    <div class="paper-card reveal">
+      <div class="pc-head"><h3>SKAN come canale d'informazione da ottimizzare</h3><span class="pc-num">A5 · SPREMERE L'ESISTENTE</span></div>
+      <p>I conversion value di SKAN (6 bit fine + coarse in SKAN 4) sono un <strong>budget d'informazione sotto vincolo di privacy</strong> — un problema di quantizzazione in stile rate-distortion: quali segnali dei primi giorni comprimi in quei bit per massimizzare il valore predittivo? La risposta della letteratura: <strong>pLTV</strong> — predici il lifetime value dai segnali del giorno 0–1 e codifica la predizione, non i singoli eventi. E il framework ML generale per imparare da conteggi aggregati (che è ciò che SKAN restituisce) è LLP.</p>
+      <div class="refs">
+        <span class="r">Quadrianto, Smola, Caetano, Le (2009) — <i>Estimating Labels from Label Proportions</i> (JMLR)</span>
+        <span class="r">Yu et al. (2013) — <i>∝-SVM for Learning with Label Proportions</i> (ICML)</span>
+        <span class="r">Chamberlain et al. (ASOS, KDD 2017) — <i>Customer Lifetime Value Prediction Using Embeddings</i></span>
+      </div>
+      <div class="verdict-line meh"><b>Verdetto:</b> non aggiunge dati nuovi, massimizza quelli obbligati. Rilevante quando lo spend iOS cresce; la config conversion value va comunque fatta bene fin dall'inizio (risorsa unica per app).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="architettura">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">05</span><h2>L'architettura proposta</h2></div>
+    <p class="ch-sub reveal">Quattro layer: raccogli deterministico dove puoi, riconcilia le viste, ancora con esperimenti, modella per allocare. AppsFlyer è il layer 0-1, non la soluzione intera.</p>
+
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architettura di misurazione a quattro layer">
+        <defs>
+          <marker id="marr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5A52FF"/>
+          </marker>
+          <marker id="marrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#0E7C4A"/>
+          </marker>
+        </defs>
+
+        <!-- LAYER 0 -->
+        <text x="30" y="40" font-size="12" font-weight="700" fill="#63697F" letter-spacing="2" class="svg-mono">LAYER 0 · RACCOLTA — RESTRINGI IL BUCKET IGNOTO</text>
+        <rect x="30" y="55" width="245" height="80" rx="10" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="152" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1721">SDK AppsFlyer</text>
+        <text x="152" y="108" text-anchor="middle" font-size="11" fill="#63697F">af_id per ogni install · setCustomerUserId</text>
+
+        <rect x="300" y="55" width="245" height="80" rx="10" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="422" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1721">OneLink ovunque</text>
+        <text x="422" y="108" text-anchor="middle" font-size="11" fill="#63697F">sito, email, SMS, QR — owned deterministico</text>
+
+        <rect x="570" y="55" width="245" height="80" rx="10" fill="#E3F2EA" stroke="#0E7C4A" stroke-width="1.5"/>
+        <text x="692" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1721">Survey HDYHAU</text>
+        <text x="692" y="108" text-anchor="middle" font-size="11" fill="#63697F">1 domanda al signup — campione casuale</text>
+
+        <rect x="840" y="55" width="230" height="80" rx="10" fill="#FFFFFF" stroke="#63697F" stroke-width="1.2"/>
+        <text x="955" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1721">Console network</text>
+        <text x="955" y="108" text-anchor="middle" font-size="11" fill="#63697F">spend · click · SKAN · self-reported</text>
+
+        <!-- arrows to layer 1 -->
+        <line x1="152" y1="135" x2="152" y2="185" stroke="#5A52FF" stroke-width="2" marker-end="url(#marr)"/>
+        <line x1="422" y1="135" x2="422" y2="185" stroke="#5A52FF" stroke-width="2" marker-end="url(#marr)"/>
+        <line x1="692" y1="135" x2="692" y2="185" stroke="#0E7C4A" stroke-width="2" marker-end="url(#marrG)"/>
+        <line x1="955" y1="135" x2="955" y2="185" stroke="#5A52FF" stroke-width="2" marker-end="url(#marr)"/>
+
+        <!-- LAYER 1 -->
+        <text x="30" y="178" font-size="12" font-weight="700" fill="#63697F" letter-spacing="2" class="svg-mono">LAYER 1 · SPINA DORSALE DATI</text>
+        <rect x="30" y="190" width="1040" height="90" rx="12" fill="#5A52FF"/>
+        <text x="550" y="228" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">AppsFlyer (MMP unico, tutti i canali) + data warehouse</text>
+        <text x="550" y="252" text-anchor="middle" font-size="12" fill="#DDDBFF">dedup e arbitraggio claim · postback → ottimizzazione campagne · af_id ↔ ppn_id ↔ LTV · ingest SKAN · export raw data</text>
+
+        <line x1="550" y1="280" x2="550" y2="330" stroke="#5A52FF" stroke-width="2" marker-end="url(#marr)"/>
+
+        <!-- LAYER 2 -->
+        <text x="30" y="323" font-size="12" font-weight="700" fill="#63697F" letter-spacing="2" class="svg-mono">LAYER 2 · RICONCILIAZIONE — UN NUMERO CONDIVISO</text>
+        <rect x="30" y="335" width="1040" height="100" rx="12" fill="#FFFFFF" stroke="#63697F" stroke-width="1.3"/>
+        <text x="550" y="370" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">Dashboard di triangolazione (weekly)</text>
+        <text x="550" y="393" text-anchor="middle" font-size="12" fill="#63697F">deterministico (AppsFlyer) + aggregato (SKAN) + self-reported (console) + survey → stima per canale CON barre d'errore</text>
+        <text x="550" y="415" text-anchor="middle" font-size="11.5" fill="#EA580C" class="svg-mono">regola: mai un numero solo — sempre range + fonte</text>
+
+        <line x1="300" y1="435" x2="300" y2="485" stroke="#5A52FF" stroke-width="2" marker-end="url(#marr)"/>
+        <line x1="800" y1="435" x2="800" y2="485" stroke="#5A52FF" stroke-width="2" marker-end="url(#marr)"/>
+
+        <!-- LAYER 3 -->
+        <text x="30" y="478" font-size="12" font-weight="700" fill="#63697F" letter-spacing="2" class="svg-mono">LAYER 3 · CAUSALE + MODELLO — DOVE SI DECIDE IL BUDGET</text>
+        <rect x="30" y="490" width="500" height="110" rx="12" fill="#E3F2EA" stroke="#0E7C4A" stroke-width="1.5"/>
+        <text x="280" y="525" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">GeoLift — esperimenti geo</text>
+        <text x="280" y="548" text-anchor="middle" font-size="12" fill="#63697F">1 canale/trimestre · synthetic control</text>
+        <text x="280" y="568" text-anchor="middle" font-size="12" fill="#0E7C4A" font-weight="700">→ verità causale, calibra il modello</text>
+
+        <rect x="570" y="490" width="500" height="110" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="820" y="525" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">MMM bayesiano</text>
+        <text x="820" y="548" text-anchor="middle" font-size="12" fill="#63697F">PyMC-Marketing / Meridian · geo-hierarchical (20 regioni)</text>
+        <text x="820" y="568" text-anchor="middle" font-size="12" fill="#3B34C4" font-weight="700">→ allocazione budget cross-canale</text>
+
+        <line x1="530" y1="545" x2="568" y2="545" stroke="#0E7C4A" stroke-width="2" marker-end="url(#marrG)"/>
+
+        <!-- optional ML -->
+        <rect x="300" y="640" width="500" height="60" rx="12" fill="#FDEBDD" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="550" y="665" text-anchor="middle" font-size="13" font-weight="700" fill="#EA580C">(opzionale) classificatore comportamentale — quarta vista</text>
+        <text x="550" y="685" text-anchor="middle" font-size="11" fill="#63697F">label shift + covariate shift correction · mai fondamenta, solo confronto</text>
+        <line x1="550" y1="600" x2="550" y2="638" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#marr)"/>
+      </svg>
+      <figcaption>L'architettura completa: AppsFlyer è layer 0–1 (raccolta + spina dorsale). La misura vera emerge dai layer 2–3: riconciliazione, esperimenti, modello.</figcaption>
+    </figure>
+
+    <div class="box box-idea reveal">
+      <span class="box-tag">Il principio di design</span>
+      <p><strong>Deterministico dove si può, aggregato dove sei obbligato, modellato dove non c'è nulla.</strong> Ogni layer copre i buchi del precedente: OneLink e survey restringono l'ignoto, la dashboard rende visibile il disaccordo tra fonti, gli esperimenti ancorano la causalità, il modello alloca. Nessun componente da solo basta; insieme convergono.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="roadmap">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">06</span><h2>Roadmap: in che ordine costruire</h2></div>
+    <p class="ch-sub reveal">Dal costo-zero al trimestre-plus. Ogni fase produce valore da sola — non serve completare tutto per iniziare a decidere meglio.</p>
+
+    <div class="phases">
+      <div class="phase reveal">
+        <div class="ph-when">FASE 1<small>settimane</small></div>
+        <div>
+          <h4>Restringi l'ignoto + misura diretta</h4>
+          <ul>
+            <li><strong>OneLink su tutto l'owned</strong>: sito (Smart Banner), email, SMS, QR. Deterministico su Android, gratis in termini di segnale.</li>
+            <li><strong>Survey HDYHAU al signup</strong>: una domanda opzionale. Identificabilità a costo zero + vede i canali invisibili (passaparola, TV).</li>
+            <li><strong>Conversion value SKAN configurati bene</strong>: risorsa unica per app, va fatta pensando al pLTV fin da subito.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="ph-when">FASE 2<small>1–2 mesi</small></div>
+        <div>
+          <h4>Dashboard di triangolazione</h4>
+          <p>Riconciliazione settimanale: deterministico + SKAN + self-reported + survey, per canale, <strong>con barre d'errore</strong>. Aggancia il gap #5 delle research notes (riconciliazione SKAN ↔ dashboard AppsFlyer). Output: un numero condiviso che tutta l'azienda usa, al posto di tre numeri in disaccordo.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="ph-when">FASE 3<small>trimestrale</small></div>
+        <div>
+          <h4>Primo esperimento GeoLift</h4>
+          <p>Un canale alla volta, partendo dal più costoso. Settimane di spend alterato in province selezionate, synthetic control per il controfattuale. Ogni esperimento = un punto di calibrazione causale che il modello della fase 4 userà come prior.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="ph-when">FASE 4<small>6–12 mesi</small></div>
+        <div>
+          <h4>MMM bayesiano</h4>
+          <p>Quando c'è storico sufficiente (accelerabile col geo-level: 20 regioni × settimane > 1 serie nazionale × anni). PyMC-Marketing per iniziare, Meridian se serve scala. Calibrato sui GeoLift della fase 3. Output: curve di saturazione per canale → allocazione budget ottimale.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="ph-when">EXTRA<small>quando avanza tempo</small></div>
+        <div>
+          <h4>Classificatore comportamentale</h4>
+          <p>La "transformer idea" fatta bene: modello sui deterministici, correzioni label/covariate shift, output = quarta vista sulla dashboard. Progetto interno interessante, mai bloccante.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-ok reveal">
+      <span class="box-tag">La sintesi in una riga</span>
+      <p>AppsFlyer si giustifica come <strong>infrastruttura dati</strong> (dedup + postback + LTV), non come "tracking completo". La misura vera è uno stack: <strong>statistica bayesiana anni '10 + esperimenti anni '50</strong>, non un transformer. E le fasi 1–2 costano quasi zero.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h4>Documenti collegati — work/growth/appsflyer/</h4>
+    <ul>
+      <li><a href="attribution-explainer.html">attribution-explainer.html</a> — come funziona il tracking AppsFlyer, canale per canale (il companion tecnico di questo doc)</li>
+      <li><b>Appsflyer_docs/appsflyer-attribution-by-channel.docx</b> — deliverable principale della ricerca attribution</li>
+      <li><b>Appsflyer_docs/appsflyer-attribution-research-notes.md</b> — note tecniche + gap aperti + fonti</li>
+      <li><b>measurement-architecture.html</b> — questo documento</li>
+    </ul>
+    <p style="margin-top:20px; font-family: var(--mono); font-size: 12px;">Business case + literature review + architettura proposta · luglio 2026 · Papernest Growth</p>
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
