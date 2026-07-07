@@ -13,11 +13,11 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]          # pursuance-hub/
-sys.path.insert(0, str(ROOT / "work" / "costanti"))
+ROOT = Path(__file__).resolve().parents[3]          # pursuance-hub/
+sys.path.insert(0, str(ROOT / "work" / "seo" / "costanti"))
 from lib.arera_parsers import load_snapshot          # noqa: E402
 
-SNAPSHOT = ROOT / "work" / "arera" / "2026-06-01"
+SNAPSHOT = ROOT / "work" / "seo" / "arera" / "2026-06-01"
 
 # --- assunzioni (wholesale GME, maggio 2026) -------------------------------
 PUN = 0.10717   # EUR/kWh  (F1 maggio 2026, GME)

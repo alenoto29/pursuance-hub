@@ -5,8 +5,8 @@ e proporre ranking delle altre pagine compara."""
 from __future__ import annotations
 import sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "work" / "costanti"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "work" / "seo" / "costanti"))
 from lib.arera_parsers import load_snapshot  # noqa
 
 PUN, PSV = 0.1195, 0.5018
@@ -55,7 +55,7 @@ def quota(o):
 
 
 def build():
-    offs = [o for o in load_snapshot(str(ROOT / "work/seo/arera/2026-06-01"))
+    offs = [o for o in load_snapshot(str(ROOT / "work" / "seo" / "arera" / "2026-06-01"))
             if o.get("tipo_cliente") == "domestico"]
     out = {}
     for seg, luce in [("LML", True), ("EP", True), ("GML", False), ("GP", False)]:
