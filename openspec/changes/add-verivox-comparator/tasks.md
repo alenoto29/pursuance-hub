@@ -46,10 +46,10 @@
 
 ## 6. Confronto e Further
 
-- [ ] 6.1 Checkbox confronto + barra sticky + limite 3 con messaggio
-- [ ] 6.2 Tabella confronto side-by-side (valori coerenti con card/breakdown, rimozione colonna, Avanti per offerta)
-- [ ] 6.3 Schermata Further: riepilogo completo offerta + ritorno alla lista senza perdere stato
-- [ ] 6.4 CTA telefono + CTA form lead: porting segmento anagrafica-in-poi dallo switch-funnel, submit stub, offerta+intake allegati allo stato lead
+- [x] 6.1 Checkbox confronto + barra sticky + limite 3 con messaggio
+- [x] 6.2 Tabella confronto side-by-side (valori coerenti con card/breakdown, rimozione colonna, Avanti per offerta)
+- [x] 6.3 Schermata Further: riepilogo completo offerta + ritorno alla lista senza perdere stato
+- [x] 6.4 CTA telefono + CTA form lead: porting segmento anagrafica-in-poi dallo switch-funnel, submit stub, offerta+intake allegati allo stato lead
 
 ## 7. QA e cutover
 
