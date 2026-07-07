@@ -4,14 +4,14 @@
 
 ## 0. Setup
 
-- [ ] 0.1 Leggere `implementation-guide.md` + `design.md` + le 6 spec; confermare accesso ai 4 file sorgente (comando: aprire ciascun path della mappa file in guida — quelli con spazi vanno quotati)
+- [x] 0.1 Leggere `implementation-guide.md` + `design.md` + le 6 spec; confermare accesso ai 4 file sorgente (comando: aprire ciascun path della mappa file in guida — quelli con spazi vanno quotati)
 
 ## 1. Raccolta dati curati (one-shot)
 
-- [ ] 1.1 Raccogliere rating medio + n° recensioni + voti per cluster dalle pagine `papernest.it/.../{slug}/recensioni/` per i ~15-20 fornitori → `curated/ratings.json` (con collected_at + URL sorgente per fornitore)
-- [ ] 1.2 Compilare `curated/providers.json` (sede, anno, dimensioni, sito — solo campi con fonte)
-- [ ] 1.3 Estrarre punteggi radar dalle 11 pagine xoy esistenti + derivare i mancanti dai dati (brand awareness O&R, conteggio offerte ARERA, rating, classifica-recensioni) → `curated/radar_scores.json` con campo source per valore
-- [ ] 1.4 Definire lista fornitori inclusi (intersezione ARERA ∩ recensioni) e mapping slug/logo
+- [x] 1.1 Raccogliere rating medio + n° recensioni + voti per cluster dalle pagine `papernest.it/.../{slug}/recensioni/` per i ~15-20 fornitori → `curated/ratings.json` (con collected_at + URL sorgente per fornitore)
+- [x] 1.2 Compilare `curated/providers.json` (sede, anno, dimensioni, sito — solo campi con fonte)
+- [x] 1.3 Estrarre punteggi radar dalle 11 pagine xoy esistenti + derivare i mancanti dai dati (brand awareness O&R, conteggio offerte ARERA, rating, classifica-recensioni) → `curated/radar_scores.json` con campo source per valore
+- [x] 1.4 Definire lista fornitori inclusi (intersezione ARERA ∩ recensioni) e mapping slug/logo
 
 ## 2. Pipeline dati
 

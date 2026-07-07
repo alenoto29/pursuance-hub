@@ -1,0 +1,27 @@
+{
+  "_comment": "Task 1.2 add-verivox-comparator: sede/anno fondazione solo per i 4 partner (massima visibilita' in UI, sort partner-first). Per gli altri fornitori il campo 'sito' viene popolato a build-time da ARERA URL_SITO_VENDITORE (deterministico, non curato qui). Nessun dato senza fonte.",
+  "collected_at": "2026-07-07",
+  "providers": {
+    "iren": {
+      "sede": "Reggio nell'Emilia",
+      "fondazione": "2010",
+      "sito": "https://www.gruppoiren.it",
+      "source": "https://it.wikipedia.org/wiki/Iren"
+    },
+    "engie": {
+      "sede": "Parigi, Francia (sede globale del gruppo Engie; non trovata una sede legale italiana distinta)",
+      "fondazione": "2008",
+      "sito": "https://www.engie.com",
+      "source": "https://it.wikipedia.org/wiki/Engie"
+    },
+    "illumia": {
+      "sede": "Bologna",
+      "fondazione": "2006",
+      "sito": "https://www.illumia.it",
+      "source": "https://it.wikipedia.org/wiki/Illumia"
+    }
+  },
+  "_omitted": {
+    "magis-energia": "Nessuna pagina Wikipedia trovata; nessun'altra fonte verificata per sede/anno. Sito verra' popolato da ARERA URL_SITO_VENDITORE a build-time."
+  }
+}
