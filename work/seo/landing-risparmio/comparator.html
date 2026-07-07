@@ -123,20 +123,98 @@
 .cmp-btn-secondary{background:#fff;color:var(--cmp-primary);border:2px solid var(--cmp-primary)}
 .cmp-btn-secondary:hover{background:var(--cmp-primary-50)}
 .cmp-btn-row{display:flex;gap:12px;margin-top:24px}
+.cmp-btn-sm{min-height:40px;padding:8px 20px;font-size:14px;width:auto;flex:0 0 auto}
 
-/* ---------- risultato stima (placeholder results per group 3) ---------- */
-.cmp-result-stub{background:#fff;border:1px solid var(--cmp-border-card);border-radius:var(--cmp-radius-card);
-  box-shadow:var(--cmp-shadow-card);padding:24px;margin-top:16px}
-.cmp-result-stub h2{font-size:20px;font-weight:800;margin:0 0 12px}
-.cmp-stat{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--cmp-stone-200)}
-.cmp-stat-v{font-size:22px;font-weight:800;color:var(--cmp-primary)}
-.cmp-stat-d{font-size:13px;color:var(--cmp-muted)}
+/* ---------- benchmark box ---------- */
+.cmp-bench{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px solid var(--cmp-border-card);border-radius:var(--cmp-radius-card);
+  box-shadow:var(--cmp-shadow-card);padding:16px 20px;margin:0 0 24px;flex-wrap:wrap}
+.cmp-bench-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cmp-bench-label{font-size:12px;color:var(--cmp-muted);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.cmp-bench-name{font-size:15px;font-weight:600;color:var(--cmp-navy)}
+.cmp-bench-cost{font-size:14px;color:var(--cmp-text2)}
+.cmp-bench-cost strong{font-weight:800;color:var(--cmp-navy)}
+.cmp-bench-edit{min-height:40px;padding:8px 18px;border:2px solid var(--cmp-primary);border-radius:var(--cmp-radius-pill);
+  background:#fff;color:var(--cmp-primary);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.cmp-bench-edit:hover{background:var(--cmp-primary-50)}
+
+/* ---------- layout risultati ---------- */
+.cmp-results-layout{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+.cmp-filters{position:sticky;top:12px;background:#fff;border:1px solid var(--cmp-stone-200);
+  border-radius:var(--cmp-radius-card);padding:16px;box-shadow:var(--cmp-shadow-card)}
+.cmp-filters-toggle{display:none;width:100%;justify-content:space-between;align-items:center;
+  background:none;border:0;font-family:inherit;font-size:15px;font-weight:700;color:var(--cmp-navy);cursor:pointer;padding:4px 0}
+.cmp-filters-toggle .cmp-uarr::before{content:'▾';color:var(--cmp-primary)}
+.cmp-filter-group{padding:12px 0;border-bottom:1px solid var(--cmp-stone-200)}
+.cmp-filter-group:last-child{border-bottom:0}
+.cmp-filter-title{display:block;font-size:13px;font-weight:700;color:var(--cmp-navy);margin-bottom:8px}
+.cmp-filter-opt{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;color:var(--cmp-text2);cursor:pointer}
+.cmp-filter-opt input{width:18px;height:18px;accent-color:var(--cmp-primary);cursor:pointer}
+/* segmented control (vista) */
+.cmp-seg{display:flex;gap:0;border:1px solid var(--cmp-stone-200);border-radius:var(--cmp-radius-input);overflow:hidden}
+.cmp-seg label{flex:1;position:relative}
+.cmp-seg input{position:absolute;opacity:0;pointer-events:none}
+.cmp-seg span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px;
+  font-size:13px;font-weight:600;color:var(--cmp-text2);cursor:pointer;transition:background .15s,color .15s}
+.cmp-seg input:checked+span{background:var(--cmp-primary);color:#fff}
+
+/* ---------- results main ---------- */
+.cmp-results-count{font-size:14px;color:var(--cmp-muted);margin:0 0 12px;font-weight:500}
+.cmp-cardlist{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- card offerta ---------- */
+.cmp-card{background:#fff;border:1px solid var(--cmp-border-card);border-radius:var(--cmp-radius-card);
+  box-shadow:var(--cmp-shadow-card);padding:20px;display:flex;flex-direction:column;gap:16px}
+.cmp-card.cmp-partner{border-color:var(--cmp-primary);box-shadow:var(--cmp-shadow-primary)}
+.cmp-card-head{display:flex;align-items:flex-start;gap:12px}
+.cmp-mono{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:20px;font-weight:800;flex-shrink:0}
+.cmp-card-titles{flex:1;min-width:0}
+.cmp-card-prov{font-size:15px;font-weight:800;color:var(--cmp-navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmp-card-offer{font-size:13px;color:var(--cmp-muted);margin-top:2px}
+.cmp-badge-partner{display:inline-block;font-size:11px;font-weight:700;color:var(--cmp-primary-700);
+  background:var(--cmp-primary-50);border:1px solid var(--cmp-primary-200);border-radius:var(--cmp-radius-pill);padding:2px 10px}
+.cmp-badge-np{display:inline-block;font-size:11px;font-weight:600;color:var(--cmp-stone-500);
+  background:var(--cmp-stone-100);border-radius:var(--cmp-radius-pill);padding:2px 10px}
+.cmp-card-rating{font-size:13px;color:var(--cmp-navy);font-weight:600;white-space:nowrap;text-align:right;flex-shrink:0}
+.cmp-stars{color:var(--cmp-yellow);letter-spacing:-1px}
+.cmp-card-rating .cmp-rating-count{color:var(--cmp-muted);font-weight:400}
+.cmp-card-price{display:flex;align-items:baseline;gap:8px}
+.cmp-card-price-v{font-size:28px;font-weight:800;color:var(--cmp-navy)}
+.cmp-card-price-u{font-size:14px;color:var(--cmp-muted);font-weight:500}
+.cmp-card-price-label{font-size:12px;color:var(--cmp-subtle);margin-top:2px}
+.cmp-card-breakdown{color:var(--cmp-primary);font-weight:600;text-decoration:none;cursor:pointer}
+.cmp-card-breakdown:hover{text-decoration:underline}
+.cmp-card-save{display:inline-block;font-size:13px;font-weight:700;color:var(--cmp-success);
+  background:var(--cmp-teal-50);border:1px solid var(--cmp-teal);border-radius:6px;padding:4px 10px;margin-top:6px}
+.cmp-card-save.cmp-none{display:none}
+.cmp-card-specs{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--cmp-text2)}
+.cmp-card-specs span{display:inline-flex;align-items:center;gap:4px}
+.cmp-card-specs .cmp-spec-k{color:var(--cmp-subtle);font-weight:500}
+.cmp-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--cmp-stone-200)}
+.cmp-card-compare{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--cmp-text2);cursor:pointer;font-weight:500;margin-right:auto}
+.cmp-card-compare input{width:18px;height:18px;accent-color:var(--cmp-primary);cursor:pointer}
+
+/* ---------- modal ---------- */
+.cmp-modal{position:fixed;inset:0;background:rgba(31,35,64,.55);display:flex;align-items:center;justify-content:center;
+  padding:16px;z-index:1000}
+.cmp-modal[hidden]{display:none}
+.cmp-modal-card{background:#fff;border-radius:var(--cmp-radius-card);box-shadow:var(--cmp-shadow-card);
+  padding:24px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
 
 /* ---------- mobile ---------- */
 @media (max-width:768px){
   .cmp-root{padding:0 12px 32px}
   .cmp-h1{font-size:26px;line-height:32px}
   .cmp-choices.cmp-row{flex-direction:column}
+  #cmp-uso-more:checked~.cmp-uso-panel{grid-template-columns:1fr}
+  .cmp-results-layout{grid-template-columns:1fr;gap:16px}
+  .cmp-filters{position:static}
+  .cmp-filters-toggle{display:flex}
+  .cmp-filters-body{display:none}
+  .cmp-filters.cmp-open .cmp-filters-body{display:block}
+  .cmp-filters.cmp-open .cmp-uarr::before{content:'▴'!important}
+}
   #cmp-uso-more:checked~.cmp-uso-panel{grid-template-columns:1fr}
 }
 </style>
@@ -239,18 +317,83 @@
   <p class="cmp-note" style="margin-top:12px">Il CAP è raccolto solo a scopo anagrafico e non influenza i risultati. Le offerte sono adattate al tuo profilo di consumo.</p>
 </section>
 
-<!-- ============ SCHERMATA RISULTATI (stub — group 4) ============ -->
+<!-- ============ SCHERMATA RISULTATI ============ -->
 <section class="cmp-screen" id="cmp-s-results">
   <button class="cmp-back" type="button" data-cmp-back="intake">← Modifica dati</button>
   <h1 class="cmp-h1">Offerte adattate al tuo profilo</h1>
-  <div class="cmp-result-stub" id="cmp-results-stub">
-    <h2>Riepilogo profilo</h2>
-    <div class="cmp-stat"><span class="cmp-stat-v" id="cmp-rs-commodity">—</span><span class="cmp-stat-d">Commodity</span></div>
-    <div class="cmp-stat"><span class="cmp-stat-v" id="cmp-rs-consumo">—</span><span class="cmp-stat-d">Consumo annuo</span></div>
-    <div class="cmp-stat"><span class="cmp-stat-v" id="cmp-rs-cap">—</span><span class="cmp-stat-d">CAP</span></div>
+  <p class="cmp-sub" id="cmp-results-sub">—</p>
+
+  <div class="cmp-bench">
+    <div class="cmp-bench-info">
+      <span class="cmp-bench-label">Tariffa di confronto</span>
+      <span class="cmp-bench-name" id="cmp-bench-name">Tariffa di riferimento (stima papernest)</span>
+      <span class="cmp-bench-cost" id="cmp-bench-cost">—</span>
+    </div>
+    <button class="cmp-bench-edit" id="cmp-bench-edit" type="button">Modifica</button>
   </div>
-  <p class="cmp-note" style="margin-top:16px">Schermata risultati — implementata nel gruppo 4.</p>
+
+  <div class="cmp-results-layout">
+    <aside class="cmp-filters">
+      <button class="cmp-filters-toggle" id="cmp-filters-toggle" type="button"><span>Filtri</span><span class="cmp-uarr"></span></button>
+      <div class="cmp-filters-body" id="cmp-filters-body">
+        <div class="cmp-filter-group">
+          <span class="cmp-filter-title">Tipo prezzo</span>
+          <label class="cmp-filter-opt"><input type="checkbox" name="cmp-f-tipo" value="fisso" checked> Fisso</label>
+          <label class="cmp-filter-opt"><input type="checkbox" name="cmp-f-tipo" value="variabile" checked> Variabile</label>
+        </div>
+        <div class="cmp-filter-group">
+          <span class="cmp-filter-title">Fasce</span>
+          <label class="cmp-filter-opt"><input type="checkbox" name="cmp-f-fasce" value="monoraria" checked> Monoraria</label>
+          <label class="cmp-filter-opt"><input type="checkbox" name="cmp-f-fasce" value="bioraria" checked> Bioraria</label>
+          <label class="cmp-filter-opt"><input type="checkbox" name="cmp-f-fasce" value="multioraria" checked> Multioraria</label>
+        </div>
+        <div class="cmp-filter-group">
+          <label class="cmp-filter-opt"><input type="checkbox" id="cmp-f-verde"> Solo energia verde</label>
+        </div>
+        <div class="cmp-filter-group">
+          <span class="cmp-filter-title">Vista prezzo</span>
+          <div class="cmp-seg">
+            <label><input type="radio" name="cmp-vista" value="mensile" checked><span>Mensile</span></label>
+            <label><input type="radio" name="cmp-vista" value="annuale"><span>Annuale</span></label>
+          </div>
+        </div>
+        <div class="cmp-filter-group">
+          <span class="cmp-filter-title">Ordina per</span>
+          <select class="cmp-select" id="cmp-sort">
+            <option value="default">Consigliato</option>
+            <option value="prezzo">Prezzo crescente</option>
+            <option value="rating">Rating fornitore</option>
+            <option value="nome">Nome fornitore</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <div class="cmp-results-main">
+      <div class="cmp-results-count" id="cmp-results-count">—</div>
+      <div class="cmp-cardlist" id="cmp-cardlist"></div>
+    </div>
+  </div>
 </section>
+
+<div class="cmp-modal" id="cmp-bench-modal" hidden>
+  <div class="cmp-modal-card">
+    <h2 class="cmp-h2">Modifica tariffa di confronto</h2>
+    <p class="cmp-note" style="margin:0 0 16px">Scegli un fornitore e un'offerta dal comparatore come termine di paragone.</p>
+    <div class="cmp-field">
+      <label class="cmp-label" for="cmp-bench-prov">Fornitore</label>
+      <select class="cmp-select" id="cmp-bench-prov"></select>
+    </div>
+    <div class="cmp-field">
+      <label class="cmp-label" for="cmp-bench-off">Offerta</label>
+      <select class="cmp-select" id="cmp-bench-off"></select>
+    </div>
+    <div class="cmp-btn-row">
+      <button class="cmp-btn cmp-btn-secondary" id="cmp-bench-cancel" type="button">Annulla</button>
+      <button class="cmp-btn" id="cmp-bench-confirm" type="button">Conferma</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ SCHERMATA FURTHER (stub — group 6) ============ -->
 <section class="cmp-screen" id="cmp-s-further">
@@ -414,13 +557,269 @@ setTimeout(function () {
       CMP_STATE.consumo = consumo;
       CMP_STATE.consumoStima = stima;
 
-      /* popola stub risultati */
-      byId('cmp-rs-commodity').textContent = commodity === 'gas' ? 'Gas' : 'Luce';
-      byId('cmp-rs-consumo').textContent = consumo.toLocaleString('it') + ' ' + unitLabel(commodity) + (stima ? ' (stima)' : '');
-      byId('cmp-rs-cap').textContent = cap;
-
+      /* avvia risultati */
+      initResults();
       show('results');
     });
+
+    /* ============================================================
+       SCHERMATA RISULTATI (group 4)
+       Formula stima = calcEstimate di cta-simulatore.html:
+         pu = unit_price (+ PUN/PSV se variabile); annuale = pu*consumo + ccv*12; mensile = annuale/12
+         Arrotonda solo in display; ranking/sort su valore non arrotondato.
+       Risparmio = benchmark.annuale − offer.annuale (stesso consumo); negativo → "—" (mai positivo finto).
+       Sort default = partner-first (partner prima, poi per stima crescente; dentro partner per stima crescente).
+       Sort esplicito = boost partner OFF.
+    ============================================================ */
+    var PROV_BY_SLUG = {};
+    (DATA.providers || []).forEach(function (p) { PROV_BY_SLUG[p.slug] = p; });
+    var PUN = (DATA.config && DATA.config.pun) || 0;
+    var PSV = (DATA.config && DATA.config.psv) || 0;
+    var ALL_OFFERS = DATA.offers || [];
+
+    function providerOf(offer) { return PROV_BY_SLUG[offer.provider_slug] || { slug: offer.provider_slug, name: offer.provider_slug, partner: false }; }
+
+    function effectiveUnit(offer) {
+      if (offer.pricing_type === 'variabile') return (offer.commodity === 'gas' ? PSV : PUN) + (offer.spread || 0);
+      return offer.unit_price || 0;
+    }
+    function offerAnnuale(offer, consumo) {
+      return effectiveUnit(offer) * consumo + (offer.ccv_month || 0) * 12;
+    }
+    function offerMensile(offer, consumo) { return offerAnnuale(offer, consumo) / 12; }
+
+    function fmtEur(n) { return n.toLocaleString('it', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtInt(n) { return Math.round(n).toLocaleString('it'); }
+    /* prezzo unitario/spread: fino a 5 decimali, trim zeri (es. 0.10494, 0.0332, 0.139).
+       Nessun anchor regex (vincolo zero dollar nel bundle): trim manuale da destra. */
+    function fmtUnit(n) {
+      var s = (n || 0).toFixed(5);
+      while (s.length > 1 && s.charAt(s.length - 1) === '0') s = s.slice(0, -1);
+      if (s.length > 1 && s.charAt(s.length - 1) === '.') s = s.slice(0, -1);
+      return s.replace('.', ',');
+    }
+
+    /* ---------- benchmark ---------- */
+    function benchDefault() {
+      var b = (DATA.config && DATA.config.benchmark) || { luce: {}, gas: {} };
+      var c = b[CMP_STATE.commodity] || {};
+      return { kind: 'riferimento', name: 'Tariffa di riferimento (stima papernest)', unit: c.unit, fixed_month: c.fixed_month };
+    }
+    function benchAnnuale(bench, consumo) {
+      if (bench.kind === 'offer') return offerAnnuale(bench.offer, consumo);
+      return (bench.unit || 0) * consumo + (bench.fixed_month || 0) * 12;
+    }
+    function benchMensile(bench, consumo) { return benchAnnuale(bench, consumo) / 12; }
+
+    function renderBenchmark() {
+      var b = CMP_STATE.benchmark;
+      byId('cmp-bench-name').textContent = b.name;
+      var mens = benchMensile(b, CMP_STATE.consumo);
+      byId('cmp-bench-cost').innerHTML = 'Costo stimato: <strong>' + fmtEur(mens) + ' €/mese</strong>';
+    }
+
+    /* ---------- filtri ---------- */
+    function checkedVals(name) {
+      return Array.prototype.map.call(qsa('input[name="' + name + '"]:checked'), function (c) { return c.value; });
+    }
+    function activeFilters() {
+      return {
+        tipo: checkedVals('cmp-f-tipo'),
+        fasce: checkedVals('cmp-f-fasce'),
+        verde: byId('cmp-f-verde').checked,
+        vista: radioVal('cmp-vista'),
+        sort: byId('cmp-sort').value
+      };
+    }
+    function filteredOffers() {
+      var f = activeFilters();
+      var out = ALL_OFFERS.filter(function (o) {
+        if (o.commodity !== CMP_STATE.commodity) return false;
+        if (f.tipo.length && f.tipo.indexOf(o.pricing_type) < 0) return false;
+        if (f.fasce.length && o.fasce && f.fasce.indexOf(o.fasce) < 0) return false;
+        if (f.verde && !o.green) return false;
+        return true;
+      });
+      return out;
+    }
+    function sortOffers(list) {
+      var f = activeFilters();
+      var consumo = CMP_STATE.consumo;
+      var ranked = list.map(function (o) { return { o: o, m: offerMensile(o, consumo) }; });
+      if (f.sort === 'prezzo') {
+        ranked.sort(function (a, b) { return a.m - b.m; });
+      } else if (f.sort === 'rating') {
+        ranked.sort(function (a, b) { return (providerOf(b.o).rating ? providerOf(b.o).rating.value : 0) - (providerOf(a.o).rating ? providerOf(a.o).rating.value : 0); });
+      } else if (f.sort === 'nome') {
+        ranked.sort(function (a, b) { return providerOf(a.o).name.localeCompare(providerOf(b.o).name, 'it'); });
+      } else {
+        /* default: partner-first, stima crescente dentro ogni gruppo */
+        ranked.sort(function (a, b) {
+          var pa = providerOf(a.o).partner ? 0 : 1;
+          var pb = providerOf(b.o).partner ? 0 : 1;
+          if (pa !== pb) return pa - pb;
+          return a.m - b.m;
+        });
+      }
+      return ranked.map(function (r) { return r.o; });
+    }
+
+    /* ---------- card rendering ---------- */
+    function escapeAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+    function escapeText(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    function priceLabel(offer) {
+      if (offer.pricing_type === 'variabile') {
+        var idx = offer.commodity === 'gas' ? 'PSV' : 'PUN';
+        return idx + ' + ' + fmtUnit(offer.spread || 0) + ' €/' + (offer.commodity === 'gas' ? 'Smc' : 'kWh');
+      }
+      return fmtUnit(offer.unit_price || 0) + ' €/' + (offer.commodity === 'gas' ? 'Smc' : 'kWh');
+    }
+    function ratingHtml(prov) {
+      if (!prov.rating || prov.rating.value == null) return '';
+      var v = prov.rating.value;
+      var full = Math.floor(v);
+      var stars = '';
+      for (var i = 0; i < 5; i++) { stars += i < full ? '★' : '☆'; }
+      return '<span class="cmp-stars">' + stars + '</span> ' + fmtEur(v).replace(',', '.') +
+        ' <span class="cmp-rating-count">(' + (prov.rating.count || 0) + ' recensioni)</span>';
+    }
+    function renderCard(offer) {
+      var prov = providerOf(offer);
+      var consumo = CMP_STATE.consumo;
+      var vista = radioVal('cmp-vista');
+      var mens = offerMensile(offer, consumo);
+      var ann = mens * 12;
+      var prezzoVista = vista === 'annuale' ? ann : mens;
+      var prezzoU = vista === 'annuale' ? '€/anno' : '€/mese';
+      var saveAnn = benchAnnuale(CMP_STATE.benchmark, consumo) - ann;
+      var saveVista = vista === 'annuale' ? saveAnn : saveAnn / 12;
+      var saveU = vista === 'annuale' ? '€/anno' : '€/mese';
+      var saveHtml = saveAnn > 0
+        ? '<span class="cmp-card-save">Risparmio ~' + fmtEur(saveVista) + ' ' + saveU + ' vs riferimento</span>'
+        : '<span class="cmp-card-save cmp-none"></span>';
+      var badge = prov.partner
+        ? '<span class="cmp-badge-partner">In evidenza — partner di papernest</span>'
+        : '<span class="cmp-badge-np">Non partner</span>';
+      var mono = escapeText((prov.name || '').charAt(0).toUpperCase() || '?');
+      var bg = prov.brand_color || '#5a52ff';
+      var greenHtml = offer.green ? '<span><span class="cmp-spec-k">Energia:</span> verde</span>' : '';
+      var checked = CMP_STATE.confronto.indexOf(offer.id) >= 0 ? ' checked' : '';
+      var h = '';
+      h += '<div class="cmp-card' + (prov.partner ? ' cmp-partner' : '') + '" data-offer-id="' + escapeAttr(offer.id) + '">';
+      h += '<div class="cmp-card-head">';
+      h += '<div class="cmp-mono" style="background:' + escapeAttr(bg) + '">' + mono + '</div>';
+      h += '<div class="cmp-card-titles"><div class="cmp-card-prov">' + escapeText(prov.name) + ' ' + badge + '</div>';
+      h += '<div class="cmp-card-offer">' + escapeText(offer.name) + '</div></div>';
+      h += '<div class="cmp-card-rating">' + ratingHtml(prov) + '</div>';
+      h += '</div>';
+      h += '<div>';
+      h += '<div class="cmp-card-price"><span class="cmp-card-price-v">' + fmtEur(prezzoVista) + '</span><span class="cmp-card-price-u">' + prezzoU + '</span></div>';
+      h += '<div class="cmp-card-price-label">quota energia · <a class="cmp-card-breakdown" data-cmp-details="' + escapeAttr(offer.id) + '">vedi stima completa</a></div>';
+      h += saveHtml;
+      h += '</div>';
+      h += '<div class="cmp-card-specs">';
+      h += '<span><span class="cmp-spec-k">Prezzo:</span> ' + priceLabel(offer) + '</span>';
+      h += '<span><span class="cmp-spec-k">Quota fissa:</span> ' + fmtEur(offer.ccv_month || 0) + ' €/mese</span>';
+      if (offer.fasce) h += '<span><span class="cmp-spec-k">Fasce:</span> ' + escapeText(offer.fasce) + '</span>';
+      h += greenHtml;
+      h += '</div>';
+      h += '<div class="cmp-card-actions">';
+      h += '<label class="cmp-card-compare"><input type="checkbox" data-cmp-compare="' + escapeAttr(offer.id) + '"' + checked + '><span>Confronta</span></label>';
+      h += '<button class="cmp-btn cmp-btn-secondary cmp-btn-sm" data-cmp-details="' + escapeAttr(offer.id) + '" type="button">Dettagli</button>';
+      h += '<button class="cmp-btn cmp-btn-sm" data-cmp-avanti="' + escapeAttr(offer.id) + '" type="button">Avanti</button>';
+      h += '</div>';
+      h += '</div>';
+      return h;
+    }
+
+    function renderResults() {
+      var list = sortOffers(filteredOffers());
+      var container = byId('cmp-cardlist');
+      if (!list.length) {
+        container.innerHTML = '<p class="cmp-note" style="padding:16px">Nessuna offerta corrisponde ai filtri selezionati.</p>';
+      } else {
+        container.innerHTML = list.map(renderCard).join('');
+      }
+      var n = list.length;
+      byId('cmp-results-count').textContent = n + (n === 1 ? ' offerta' : ' offerte') + ' adattata' + (n === 1 ? '' : 'e') + ' al tuo profilo';
+      renderBenchmark();
+    }
+
+    /* ---------- benchmark popup ---------- */
+    function openBenchModal() {
+      var provSel = byId('cmp-bench-prov');
+      var offSel = byId('cmp-bench-off');
+      var offByProv = {};
+      ALL_OFFERS.forEach(function (o) { if (o.commodity === CMP_STATE.commodity) { (offByProv[o.provider_slug] = offByProv[o.provider_slug] || []).push(o); } });
+      var slugs = Object.keys(offByProv).sort(function (a, b) { return providerOf({ provider_slug: a }).name.localeCompare(providerOf({ provider_slug: b }).name, 'it'); });
+      provSel.innerHTML = slugs.map(function (s) { return '<option value="' + escapeAttr(s) + '">' + escapeText(providerOf({ provider_slug: s }).name) + '</option>'; }).join('');
+      function fillOffers() {
+        var slug = provSel.value;
+        offSel.innerHTML = (offByProv[slug] || []).map(function (o) { return '<option value="' + escapeAttr(o.id) + '">' + escapeText(o.name) + '</option>'; }).join('');
+      }
+      fillOffers();
+      provSel.onchange = fillOffers;
+      byId('cmp-bench-modal').hidden = false;
+    }
+    byId('cmp-bench-edit').addEventListener('click', openBenchModal);
+    byId('cmp-bench-cancel').addEventListener('click', function () { byId('cmp-bench-modal').hidden = true; });
+    byId('cmp-bench-confirm').addEventListener('click', function () {
+      var slug = byId('cmp-bench-prov').value;
+      var oid = byId('cmp-bench-off').value;
+      var offer = ALL_OFFERS.filter(function (o) { return o.id === oid; })[0];
+      if (offer) {
+        CMP_STATE.benchmark = { kind: 'offer', offer: offer, name: providerOf(offer).name + ' — ' + offer.name };
+        renderResults();
+      }
+      byId('cmp-bench-modal').hidden = true;
+    });
+
+    /* ---------- filtri wire ---------- */
+    qsa('input[name="cmp-f-tipo"],input[name="cmp-f-fasce"],#cmp-f-verde,input[name="cmp-vista"],#cmp-sort').forEach(function (el) {
+      el.addEventListener('change', renderResults);
+    });
+    byId('cmp-filters-toggle').addEventListener('click', function () {
+      byId('cmp-filters').classList.toggle('cmp-open');
+    });
+
+    /* ---------- card actions (delegated) ---------- */
+    byId('cmp-cardlist').addEventListener('click', function (e) {
+      var t = e.target;
+      var det = t.getAttribute && t.getAttribute('data-cmp-details');
+      var av = t.getAttribute && t.getAttribute('data-cmp-avanti');
+      if (det) { e.preventDefault(); openDetails(det); return; }
+      if (av) { CMP_STATE.offertaAttiva = av; show('further'); return; }
+    });
+    byId('cmp-cardlist').addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.getAttribute && t.getAttribute('data-cmp-compare') != null) {
+        var id = t.getAttribute('data-cmp-compare');
+        var idx = CMP_STATE.confronto.indexOf(id);
+        if (t.checked && idx < 0) CMP_STATE.confronto.push(id);
+        if (!t.checked && idx >= 0) CMP_STATE.confronto.splice(idx, 1);
+      }
+    });
+
+    /* ---------- details (group 5 — stub per ora) ---------- */
+    function openDetails(offerId) {
+      var offer = ALL_OFFERS.filter(function (o) { return o.id === offerId; })[0];
+      if (!offer) return;
+      /* group 5: tab dettagli. Per ora alert breve con dati chiave. */
+      var prov = providerOf(offer);
+      window.alert('Dettagli offerta — gruppo 5\n\n' + prov.name + ' — ' + offer.name +
+        '\nPrezzo: ' + priceLabel(offer) +
+        '\nQuota fissa: ' + fmtEur(offer.ccv_month || 0) + ' €/mese' +
+        '\nStima mensile: ' + fmtEur(offerMensile(offer, CMP_STATE.consumo)) + ' €');
+    }
+
+    /* ---------- init risultati ---------- */
+    function initResults() {
+      var sub = (CMP_STATE.commodity === 'gas' ? 'Gas' : 'Luce') + ' · ' + fmtInt(CMP_STATE.consumo) + ' ' + unitLabel(CMP_STATE.commodity) + (CMP_STATE.consumoStima ? ' (stima)' : '') + ' · CAP ' + CMP_STATE.cap;
+      byId('cmp-results-sub').textContent = sub;
+      if (!CMP_STATE.benchmark) CMP_STATE.benchmark = benchDefault();
+      renderResults();
+    }
   } catch (e) {
     if (window.console && console.warn) console.warn('[comparator]', e);
   }

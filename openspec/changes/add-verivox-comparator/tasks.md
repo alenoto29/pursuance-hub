@@ -30,11 +30,11 @@
 
 ## 4. Schermata risultati
 
-- [ ] 4.1 Benchmark box: default tariffa riferimento ARERA sul consumo dichiarato + popup modifica (dropdown fornitore → offerta) + ricalcolo risparmi client-side
-- [ ] 4.2 Sidebar filtri: fisso/variabile, fasce, verde, vista mensile/annuale, sort — client-side con conteggio risultati; collasso mobile
-- [ ] 4.3 Card offerta: layout completo (logo/monogramma, rating, prezzi, stima quota energia etichettata, risparmio, badge, checkbox, Dettagli, Avanti)
-- [ ] 4.4 Ordinamento default partner-first con label "In evidenza — partner di papernest"; sort espliciti senza boost
-- [ ] 4.5 Gate ppn-design-system sulla schermata risultati
+- [x] 4.1 Benchmark box: default tariffa riferimento ARERA sul consumo dichiarato + popup modifica (dropdown fornitore → offerta) + ricalcolo risparmi client-side
+- [x] 4.2 Sidebar filtri: fisso/variabile, fasce, verde, vista mensile/annuale, sort — client-side con conteggio risultati; collasso mobile
+- [x] 4.3 Card offerta: layout completo (logo/monogramma, rating, prezzi, stima quota energia etichettata, risparmio, badge, checkbox, Dettagli, Avanti)
+- [x] 4.4 Ordinamento default partner-first con label "In evidenza — partner di paparnest"; sort espliciti senza boost
+- [x] 4.5 Gate ppn-design-system sulla schermata risultati
 
 ## 5. Tab dettagli
 
