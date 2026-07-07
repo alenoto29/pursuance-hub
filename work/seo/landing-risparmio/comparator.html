@@ -202,6 +202,72 @@
 .cmp-modal-card{background:#fff;border-radius:var(--cmp-radius-card);box-shadow:var(--cmp-shadow-card);
   padding:24px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
 
+/* ---------- dettagli panel (group 5) ---------- */
+.cmp-details{margin-top:12px;border:1px solid var(--cmp-border-card);border-radius:var(--cmp-radius-card);
+  background:#fff;overflow:hidden}
+.cmp-tabs{display:flex;gap:0;border-bottom:1px solid var(--cmp-stone-200);overflow-x:auto}
+.cmp-tab{flex:0 0 auto;padding:12px 16px;background:none;border:0;font-family:inherit;font-size:14px;
+  font-weight:600;color:var(--cmp-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.cmp-tab.cmp-on{color:var(--cmp-primary);border-bottom-color:var(--cmp-primary)}
+.cmp-tabpane{display:none;padding:20px}
+.cmp-tabpane.cmp-on{display:block}
+.cmp-bd-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;
+  border-bottom:1px solid var(--cmp-stone-100);font-size:14px}
+.cmp-bd-row:last-child{border-bottom:0}
+.cmp-bd-k{color:var(--cmp-muted)}
+.cmp-bd-v{font-weight:600;color:var(--cmp-navy)}
+.cmp-bd-sub{color:var(--cmp-subtle);font-size:12px;font-weight:400;margin-left:auto;padding-right:8px}
+.cmp-bd-tot{padding:12px 0 4px;border-top:2px solid var(--cmp-primary-200);margin-top:8px}
+.cmp-bd-tot .cmp-bd-v{font-size:18px;font-weight:800;color:var(--cmp-primary)}
+.cmp-bd-note{font-size:12px;line-height:16.4px;color:var(--cmp-subtle);margin-top:12px;padding-top:12px;border-top:1px solid var(--cmp-stone-100)}
+.cmp-bd-note a{color:var(--cmp-primary)}
+.cmp-empty{font-size:13px;color:var(--cmp-muted);padding:8px 0}
+.cmp-cond-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.cmp-cond{font-size:13px;line-height:18px;color:var(--cmp-text2);padding:12px;background:var(--cmp-stone-50);
+  border-radius:8px;border:1px solid var(--cmp-stone-200)}
+.cmp-cond .cmp-cond-k{display:block;font-size:12px;color:var(--cmp-subtle);font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.cmp-codes{font-size:12px;color:var(--cmp-subtle);margin-top:8px;padding-top:8px;border-top:1px solid var(--cmp-stone-100)}
+.cmp-offer-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;
+  color:var(--cmp-primary);text-decoration:none}
+.cmp-offer-link:hover{text-decoration:underline}
+/* recensioni */
+.cmp-rating-box{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cmp-rating-big{font-size:32px;font-weight:800;color:var(--cmp-navy)}
+.cmp-rating-big small{font-size:16px;color:var(--cmp-muted);font-weight:600}
+.cmp-rating-link{font-size:13px;color:var(--cmp-primary);text-decoration:none;font-weight:600}
+.cmp-rating-link:hover{text-decoration:underline}
+.cmp-clusters{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.cmp-cluster{display:flex;align-items:center;gap:12px;font-size:13px}
+.cmp-cluster-k{width:200px;flex-shrink:0;color:var(--cmp-text2);font-weight:500}
+.cmp-cluster-bar{flex:1;height:8px;background:var(--cmp-stone-100);border-radius:9999px;overflow:hidden;max-width:220px}
+.cmp-cluster-fill{height:100%;background:var(--cmp-primary);border-radius:9999px}
+.cmp-cluster-v{width:36px;text-align:right;font-weight:700;color:var(--cmp-navy)}
+.cmp-comments{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.cmp-comment{padding:12px 14px;background:var(--cmp-stone-50);border:1px solid var(--cmp-stone-200);border-radius:8px}
+.cmp-comment-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--cmp-muted)}
+.cmp-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--cmp-radius-pill);
+  font-size:11px;font-weight:700;color:#fff}
+.cmp-badge-r{background:#ff4500}        /* reddit */
+.cmp-badge-x{background:#000}           /* x */
+.cmp-badge-y{background:#ff0000}         /* youtube */
+.cmp-badge-f{background:#1877f2}        /* facebook */
+.cmp-badge-fp{background:#1877f2}       /* facebook_page */
+.cmp-comment-text{font-size:13px;line-height:18px;color:var(--cmp-text2);font-style:italic}
+.cmp-comment-src{display:inline-block;margin-top:6px;font-size:12px;color:var(--cmp-primary);text-decoration:none;font-weight:600}
+.cmp-comment-src:hover{text-decoration:underline}
+.cmp-disclaimer{font-size:12px;line-height:16.4px;color:var(--cmp-subtle);margin-top:16px;padding:10px 12px;
+  background:var(--cmp-primary-50);border-radius:8px;border:1px solid var(--cmp-primary-200)}
+/* scheda fornitore */
+.cmp-prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cmp-prov-facts{font-size:14px;line-height:22px}
+.cmp-prov-facts .cmp-bd-row{padding:6px 0}
+.cmp-radar-sel{margin:0 0 12px}
+.cmp-radar-wrap{position:relative}
+.cmp-radar-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+.cmp-radar-leg span{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--cmp-navy)}
+.cmp-radar-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cmp-radar-src{font-size:11px;color:var(--cmp-subtle);margin-top:8px}
+
 /* ---------- mobile ---------- */
 @media (max-width:768px){
   .cmp-root{padding:0 12px 32px}
@@ -678,10 +744,8 @@ setTimeout(function () {
     function ratingHtml(prov) {
       if (!prov.rating || prov.rating.value == null) return '';
       var v = prov.rating.value;
-      var full = Math.floor(v);
-      var stars = '';
-      for (var i = 0; i < 5; i++) { stars += i < full ? '★' : '☆'; }
-      return '<span class="cmp-stars">' + stars + '</span> ' + fmtEur(v).replace(',', '.') +
+      var scale = prov.rating.scale || 10;
+      return '<span class="cmp-stars">★</span> ' + fmtEur(v) + '/' + scale +
         ' <span class="cmp-rating-count">(' + (prov.rating.count || 0) + ' recensioni)</span>';
     }
     function renderCard(offer) {
@@ -801,16 +865,298 @@ setTimeout(function () {
       }
     });
 
-    /* ---------- details (group 5 — stub per ora) ---------- */
+    /* ---------- details (group 5: 4 tab renderizzati da JS) ---------- */
     function openDetails(offerId) {
       var offer = ALL_OFFERS.filter(function (o) { return o.id === offerId; })[0];
       if (!offer) return;
-      /* group 5: tab dettagli. Per ora alert breve con dati chiave. */
+      var card = byId('cmp-cardlist').querySelector('.cmp-card[data-offer-id="' + offerId + '"]');
+      if (!card) return;
+      var panel = card.querySelector('.cmp-details');
+      if (panel) {
+        /* toggle: chiudi se gia' aperto */
+        if (panel.dataset.open === '1') { panel.style.display = 'none'; panel.dataset.open = '0'; return; }
+        panel.style.display = 'block'; panel.dataset.open = '1'; return;
+      }
+      panel = document.createElement('div');
+      panel.className = 'cmp-details';
+      panel.dataset.open = '1';
+      panel.innerHTML = detailsHtml(offer);
+      card.appendChild(panel);
+      wireDetails(panel, offer);
+    }
+
+    var RADAR_AXES = [
+      { key: 'notorieta', label: 'NOTORIETÀ BRAND' },
+      { key: 'servizio_clienti', label: 'SERVIZIO CLIENTI' },
+      { key: 'prof_luce', label: 'PROFONDITÀ OFFERTE LUCE' },
+      { key: 'prof_gas', label: 'PROFONDITÀ OFFERTE GAS' },
+      { key: 'ranking', label: 'RANKING FORNITORE' }
+    ];
+
+    function detailsHtml(offer) {
+      var tabs = ['Prezzo', 'Condizioni', 'Recensioni', 'Fornitore'];
+      var h = '<div class="cmp-tabs">';
+      tabs.forEach(function (t, i) {
+        h += '<button class="cmp-tab' + (i === 0 ? ' cmp-on' : '') + '" data-cmp-tab="' + t + '" type="button">' + t + '</button>';
+      });
+      h += '</div>';
+      tabs.forEach(function (t) {
+        h += '<div class="cmp-tabpane' + (t === 'Prezzo' ? ' cmp-on' : '') + '" data-cmp-pane="' + t + '"></div>';
+      });
+      return h;
+    }
+
+    function wireDetails(panel, offer) {
       var prov = providerOf(offer);
-      window.alert('Dettagli offerta — gruppo 5\n\n' + prov.name + ' — ' + offer.name +
-        '\nPrezzo: ' + priceLabel(offer) +
-        '\nQuota fissa: ' + fmtEur(offer.ccv_month || 0) + ' €/mese' +
-        '\nStima mensile: ' + fmtEur(offerMensile(offer, CMP_STATE.consumo)) + ' €');
+      renderTabPrezzo(panel, offer);
+      renderTabCondizioni(panel, offer);
+      renderTabRecensioni(panel, prov);
+      renderTabFornitore(panel, prov);
+      panel.querySelectorAll('.cmp-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          panel.querySelectorAll('.cmp-tab').forEach(function (b) { b.classList.remove('cmp-on'); });
+          btn.classList.add('cmp-on');
+          var name = btn.getAttribute('data-cmp-tab');
+          panel.querySelectorAll('.cmp-tabpane').forEach(function (p) {
+            p.classList.toggle('cmp-on', p.getAttribute('data-cmp-pane') === name);
+          });
+        });
+      });
+    }
+
+    /* ---------- Tab Prezzo: breakdown bolletta ---------- */
+    function renderTabPrezzo(panel, offer) {
+      var pane = panel.querySelector('[data-cmp-pane="Prezzo"]');
+      var consumo = CMP_STATE.consumo;
+      var consumoMese = consumo / 12;
+      var mens = offerMensile(offer, consumo);
+      var ann = mens * 12;
+      var reg = DATA.config.regulated[offer.commodity];
+      var rows = '';
+      function row(k, v, sub) {
+        return '<div class="cmp-bd-row"><span class="cmp-bd-k">' + k + '</span>' +
+          (sub ? '<span class="cmp-bd-sub">' + sub + '</span>' : '') +
+          '<span class="cmp-bd-v">' + v + '</span></div>';
+      }
+      /* quota energia (coerente al centesimo con la card) */
+      rows += row('Quota energia (' + (offer.commodity === 'gas' ? 'Smc' : 'kWh') + ' × ' + priceLabel(offer) + ')',
+        fmtEur(mens) + ' €/mese', 'materia + CCV');
+      rows += row('Quota energia annua', fmtEur(ann) + ' €/anno');
+      var subtotaleMese = mens, impostaMese = 0, ivaMese = 0, trasportoMese = 0, oneriMese = 0, acciseMese = 0;
+      if (offer.commodity === 'luce') {
+        trasportoMese = reg.trasporto_fixed_fee_month + reg.trasporto_power_charge_per_kw_month * reg.potenza_standard_kw + reg.trasporto_energy_fee_per_kwh * consumoMese;
+        oneriMese = reg.oneri_sistema_per_kwh * consumoMese;
+        var ecc = Math.max(0, consumoMese - reg.imposte_esenzione_kwh_month);
+        impostaMese = ecc * reg.imposte_per_kwh_eccedente;
+        rows += row('Trasporto e gestione contatore', fmtEur(trasportoMese) + ' €/mese', 't1 + t2×3kW + t3×consumo');
+        rows += row('Oneri di sistema (ASOS+ARIM)', fmtEur(oneriMese) + ' €/mese');
+        rows += row('Imposte (esenzione 150 kWh/mese)', fmtEur(impostaMese) + ' €/mese', 'eccedente × ' + fmtUnit(reg.imposte_per_kwh_eccedente));
+        subtotaleMese = mens + trasportoMese + oneriMese + impostaMese;
+        ivaMese = subtotaleMese * reg.iva_pct;
+        rows += row('Subtotale pre-IVA', fmtEur(subtotaleMese) + ' €/mese');
+        rows += row('IVA 10%', fmtEur(ivaMese) + ' €/mese');
+      } else {
+        trasportoMese = reg.fixed_fee_month + reg.distribution_fee_per_smc * consumoMese;
+        oneriMese = reg.oneri_sistema_per_smc * consumoMese;
+        /* accise a scaglioni annui */
+        var scag = reg.imposte_scaglioni_annui;
+        var acciseAnn = 0, prev = 0, scagDesc = '';
+        for (var i = 0; i < scag.length; i++) {
+          var fino = scag[i].fino_smc_anno == null ? Infinity : scag[i].fino_smc_anno;
+          var amt = Math.min(consumo, fino) - prev;
+          if (amt > 0) { acciseAnn += amt * scag[i].eur_smc; }
+          prev = fino;
+          if (consumo <= fino) break;
+        }
+        acciseMese = acciseAnn / 12;
+        rows += row('Trasporto e gestione contatore', fmtEur(trasportoMese) + ' €/mese', 'fissa + distribuzione');
+        rows += row('Oneri di sistema', fmtEur(oneriMese) + ' €/mese');
+        rows += row('Accise (scaglioni annui)', fmtEur(acciseMese) + ' €/mese', 'scaglioni 120/480/1560 Smc');
+        subtotaleMese = mens + trasportoMese + oneriMese + acciseMese;
+        /* IVA gas: 10% su consumo fino 480 Smc/anno, 22% oltre e su quote fisse + accise */
+        var varRate = effectiveUnit(offer) + reg.distribution_fee_per_smc + reg.oneri_sistema_per_smc;
+        var varUnder = Math.min(consumo, 480) * varRate / 12;
+        var varOver = Math.max(0, consumo - 480) * varRate / 12;
+        var fixedMese = offer.ccv_month + reg.fixed_fee_month;
+        ivaMese = varUnder * reg.iva_pct_consumo_fino_480smc_anno + (varOver + fixedMese + acciseMese) * reg.iva_pct_oltre_o_fissi;
+        rows += row('Subtotale pre-IVA', fmtEur(subtotaleMese) + ' €/mese');
+        rows += row('IVA (10% fino 480 Smc/anno, 22% oltre)', fmtEur(ivaMese) + ' €/mese');
+      }
+      var totaleMese = subtotaleMese + ivaMese;
+      rows += '<div class="cmp-bd-row cmp-bd-tot"><span class="cmp-bd-k">Bolletta stimata (mese)</span><span class="cmp-bd-v">' + fmtEur(totaleMese) + ' €/mese</span></div>';
+      rows += '<div class="cmp-bd-row cmp-bd-tot"><span class="cmp-bd-k">Bolletta stimata (anno)</span><span class="cmp-bd-v">' + fmtEur(totaleMese * 12) + ' €/anno</span></div>';
+      var note = 'Stima bolletta completa sui componenti regolari (metodologia O&R, snapshot ARERA ' + (DATA.config.snapshot_date || '') + '). ' +
+        (offer.commodity === 'luce' ? 'Trasporto include perdite di rete (metodologia O&R). Potenza standard 3 kW residenti.' : 'IVA gas: 10% sui consumi fino a 480 Smc/anno, 22% oltre e sulle quote fisse. Valore indicativo.') +
+        ' Fonti: ARERA Portale Offerte, GME, Snam.';
+      rows += '<p class="cmp-bd-note">' + note + '</p>';
+      pane.innerHTML = rows;
+    }
+
+    /* ---------- Tab Condizioni ---------- */
+    function renderTabCondizioni(panel, offer) {
+      var pane = panel.querySelector('[data-cmp-pane="Condizioni"]');
+      var t = offer.terms || {};
+      var h = '';
+      if (!Object.keys(t).length) {
+        pane.innerHTML = '<p class="cmp-empty">Condizioni contrattuali non disponibili dall\'export ARERA per questa offerta (offerta partner Ops, non pubblicata sul Portale Offerte).</p>';
+        return;
+      }
+      if (t.durata_indeterminata) {
+        h += '<div class="cmp-bd-row"><span class="cmp-bd-k">Durata</span><span class="cmp-bd-v">A tempo indeterminato</span></div>';
+      } else if (t.durata) {
+        h += '<div class="cmp-bd-row"><span class="cmp-bd-k">Durata</span><span class="cmp-bd-v">' + escapeText(t.durata) + ' mesi</span></div>';
+      }
+      if (t.garanzia_prezzo) {
+        h += '<div class="cmp-cond"><span class="cmp-cond-k">Garanzia di prezzo</span>' + escapeText(t.garanzia_prezzo) + '</div>';
+      }
+      if (t.condizioni && t.condizioni.length) {
+        h += '<div class="cmp-cond"><span class="cmp-cond-k">Condizioni generali</span>' + t.condizioni.map(escapeText).join(' ') + '</div>';
+      }
+      if (t.attivazione && t.attivazione.length) {
+        h += '<div class="cmp-codes">Codici ARERA — attivazione: ' + t.attivazione.join(', ') + (t.pagamento && t.pagamento.length ? ' · pagamento: ' + t.pagamento.join(', ') : '') + ' (non tradotti in questa versione)</div>';
+      } else if (t.pagamento && t.pagamento.length) {
+        h += '<div class="cmp-codes">Codici ARERA — pagamento: ' + t.pagamento.join(', ') + ' (non tradotti in questa versione)</div>';
+      }
+      if (t.url_offerta) {
+        var url = t.url_offerta.indexOf('http') === 0 ? t.url_offerta : 'https://' + t.url_offerta;
+        h += '<a class="cmp-offer-link" href="' + escapeAttr(url) + '" target="_blank" rel="noopener">Scheda offerta sul sito del venditore →</a>';
+      }
+      pane.innerHTML = h || '<p class="cmp-empty">Nessuna condizione contrattuale dichiarata nell\'export ARERA.</p>';
+    }
+
+    /* ---------- Tab Recensioni ---------- */
+    var PLAT_BADGE = { reddit: { cls: 'cmp-badge-r', label: 'r/' }, x: { cls: 'cmp-badge-x', label: '𝕏' }, youtube: { cls: 'cmp-badge-y', label: '▶' }, facebook: { cls: 'cmp-badge-f', label: 'f' }, facebook_page: { cls: 'cmp-badge-fp', label: 'f' } };
+    function renderTabRecensioni(panel, prov) {
+      var pane = panel.querySelector('[data-cmp-pane="Recensioni"]');
+      var r = prov.rating;
+      var h = '';
+      if (!r) {
+        h += '<p class="cmp-empty">Nessun rating aggregato pubblicato per ' + escapeText(prov.name) + '.</p>';
+      } else {
+        h += '<div class="cmp-rating-box">';
+        h += '<span class="cmp-rating-big">' + fmtEur(r.value) + '<small>/' + (r.scale || 10) + '</small></span>';
+        h += '<a class="cmp-rating-link" href="' + escapeAttr(r.source_url) + '" target="_blank" rel="noopener">' + (r.count || 0) + ' recensioni su papernest →</a>';
+        h += '</div>';
+        if (r.clusters && r.clusters.length) {
+          h += '<div class="cmp-clusters">';
+          r.clusters.forEach(function (c) {
+            var pct = (c.value / (r.scale || 10)) * 100;
+            h += '<div class="cmp-cluster"><span class="cmp-cluster-k">' + escapeText(c.label) + '</span>' +
+              '<span class="cmp-cluster-bar"><span class="cmp-cluster-fill" style="width:' + pct.toFixed(1) + '%"></span></span>' +
+              '<span class="cmp-cluster-v">' + fmtEur(c.value) + '</span></div>';
+          });
+          h += '</div>';
+        }
+      }
+      var comments = prov.comments || [];
+      if (comments.length) {
+        h += '<div class="cmp-comments">';
+        comments.forEach(function (c) {
+          var b = PLAT_BADGE[c.platform] || { cls: 'cmp-badge-r', label: c.platform };
+          h += '<div class="cmp-comment">';
+          h += '<div class="cmp-comment-meta"><span class="cmp-badge ' + b.cls + '">' + escapeText(b.label) + '</span>' +
+            '<span>' + escapeText(c.author || '—') + '</span></div>';
+          h += '<div class="cmp-comment-text">“' + escapeText(c.text) + '”</div>';
+          h += '<a class="cmp-comment-src" href="' + escapeAttr(c.source_url) + '" target="_blank" rel="noopener">apri la fonte →</a>';
+          h += '</div>';
+        });
+        h += '</div>';
+        h += '<p class="cmp-disclaimer">Commenti provenienti da fonti pubbliche (Reddit, X, YouTube, Facebook). Non sono verificati da papernest e non rappresentano un giudizio editoriale.</p>';
+      } else if (r) {
+        h += '<p class="cmp-empty">Nessun commento sociale disponibile.</p>';
+      }
+      pane.innerHTML = h;
+    }
+
+    /* ---------- Tab Fornitore: scheda + radar ---------- */
+    function renderTabFornitore(panel, prov) {
+      var pane = panel.querySelector('[data-cmp-pane="Fornitore"]');
+      var facts = prov.facts || {};
+      var fh = '';
+      if (facts.sede) fh += '<div class="cmp-bd-row"><span class="cmp-bd-k">Sede</span><span class="cmp-bd-v">' + escapeText(facts.sede) + '</span></div>';
+      if (facts.fondazione) fh += '<div class="cmp-bd-row"><span class="cmp-bd-k">Anno fondazione</span><span class="cmp-bd-v">' + escapeText(facts.fondazione) + '</span></div>';
+      if (facts.sito) {
+        var surl = facts.sito.indexOf('http') === 0 ? facts.sito : 'https://' + facts.sito;
+        fh += '<a class="cmp-offer-link" href="' + escapeAttr(surl) + '" target="_blank" rel="noopener">Sito ufficiale →</a>';
+      }
+      if (!fh) fh = '<p class="cmp-empty">Nessun dato provider disponibile.</p>';
+
+      var others = DATA.providers.filter(function (p) { return p.slug !== prov.slug && p.radar; });
+      var sel = '<div class="cmp-radar-sel"><label class="cmp-label" for="cmp-radar-sel-' + prov.slug + '">Confronta con</label>' +
+        '<select class="cmp-select" id="cmp-radar-sel-' + prov.slug + '">' +
+        others.map(function (p) { return '<option value="' + escapeAttr(p.slug) + '">' + escapeText(p.name) + '</option>'; }).join('') +
+        '</select></div>';
+
+      var h = '<div class="cmp-prov-grid"><div>' + fh + '</div><div>' + sel + '<div class="cmp-radar-wrap" id="cmp-radar-' + prov.slug + '"></div></div></div>';
+      pane.innerHTML = h;
+      drawRadar(prov, null, prov.slug);
+      var selEl = pane.querySelector('#cmp-radar-sel-' + prov.slug);
+      if (selEl) {
+        selEl.addEventListener('change', function () {
+          var other = PROV_BY_SLUG[selEl.value];
+          drawRadar(prov, other, prov.slug);
+        });
+      }
+    }
+
+    /* radar ppn-radar-compare data-driven (geometria copiata da x or Y/a2a-o-hera/TESTO.html) */
+    var RADAR_R = 160, RADAR_CX = 200, RADAR_CY = 200;
+    var RADAR_ANGLES = [-90, -18, 54, 126, 198].map(function (d) { return d * Math.PI / 180; });
+    function radarPoint(value, i) {
+      var r = (value / 100) * RADAR_R;
+      return [RADAR_CX + r * Math.cos(RADAR_ANGLES[i]), RADAR_CY + r * Math.sin(RADAR_ANGLES[i])];
+    }
+    function radarPoly(values) {
+      return values.map(function (v, i) { var p = radarPoint(v, i); return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' ');
+    }
+    function drawRadar(primary, secondary, slug) {
+      var wrap = byId('cmp-radar-' + slug);
+      if (!wrap) return;
+      var pv = RADAR_AXES.map(function (a) { return (primary.radar && primary.radar[a.key] != null) ? primary.radar[a.key] : 0; });
+      var sv = secondary ? RADAR_AXES.map(function (a) { return (secondary.radar && secondary.radar[a.key] != null) ? secondary.radar[a.key] : 0; }) : null;
+      var primColor = primary.brand_color || '#5a52ff';
+      var secColor = '#02c5ae';
+      var h = '<svg viewBox="-60 -30 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radar ' + escapeAttr(primary.name) + '">';
+      /* griglia (20/40/60/80/100) */
+      h += '<g fill="none" stroke="#000" stroke-linejoin="round">';
+      [20, 40, 60, 80, 100].forEach(function (lvl) {
+        var sw = (lvl / 100) * 1.8 + 0.7;
+        var op = (lvl / 100) * 0.5 + 0.18;
+        h += '<polygon points="' + radarPoly(RADAR_AXES.map(function () { return lvl; })) + '" stroke-width="' + sw.toFixed(1) + '" opacity="' + op.toFixed(2) + '"/>';
+      });
+      h += '</g>';
+      /* assi */
+      h += '<g stroke="#000" stroke-width="1.2" opacity=".30">';
+      RADAR_AXES.forEach(function (a, i) { var p = radarPoint(100, i); h += '<line x1="' + RADAR_CX + '" y1="' + RADAR_CY + '" x2="' + p[0].toFixed(2) + '" y2="' + p[1].toFixed(2) + '"/>'; });
+      h += '</g>';
+      /* poligono secondario (sotto) */
+      if (sv) {
+        h += '<polygon points="' + radarPoly(sv) + '" fill="' + secColor + '" fill-opacity=".12" stroke="' + secColor + '" stroke-width="2.4" stroke-linejoin="round"/>';
+      }
+      /* poligono primario */
+      h += '<polygon points="' + radarPoly(pv) + '" fill="' + primColor + '" fill-opacity=".18" stroke="' + primColor + '" stroke-width="2.8" stroke-linejoin="round"/>';
+      /* vertici primario */
+      h += '<g fill="' + primColor + '">';
+      pv.forEach(function (v, i) { var p = radarPoint(v, i); h += '<circle cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="4.8"/>'; });
+      h += '</g>';
+      /* score numeri primario */
+      h += '<g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="' + primColor + '">';
+      pv.forEach(function (v, i) { var p = radarPoint(v, i); var anchor = i === 0 ? 'middle' : (i === 1 || i === 2) ? 'start' : 'end'; var dx = i === 0 ? 0 : (i === 1 || i === 2) ? 8 : -8; var dy = i === 0 ? -10 : 4; h += '<text x="' + (p[0] + dx).toFixed(2) + '" y="' + (p[1] + dy).toFixed(2) + '" text-anchor="' + anchor + '">' + Math.round(v) + '</text>'; });
+      h += '</g>';
+      /* etichette assi (posizioni fisse da xoy) */
+      h += '<g font-family="Inter,sans-serif" fill="#212431" font-weight="700" font-size="12">';
+      h += '<text x="200" y="0" text-anchor="middle">NOTORIETÀ BRAND</text>';
+      h += '<text x="376" y="149">SERVIZIO</text><text x="376" y="164">CLIENTI</text>';
+      h += '<text x="304" y="348">PROF. OFFERTE</text><text x="304" y="363">LUCE</text>';
+      h += '<text x="96" y="348" text-anchor="end">PROF. OFFERTE</text><text x="96" y="363" text-anchor="end">GAS</text>';
+      h += '<text x="24" y="149" text-anchor="end">RANKING</text><text x="24" y="164" text-anchor="end">FORNITORE</text>';
+      h += '</g>';
+      h += '</svg>';
+      var leg = '<div class="cmp-radar-leg"><span><i style="background:' + primColor + '"></i>' + escapeText(primary.name) + '</span>';
+      if (secondary) leg += '<span><i style="background:' + secColor + '"></i>' + escapeText(secondary.name) + '</span>';
+      leg += '</div>';
+      var src = (primary.radar && primary.radar.source) ? '<div class="cmp-radar-src">Punteggi ' + (primary.radar.source === 'xoy' ? 'estratti da pagine papernest' : 'derivati (metodologia proprietaria)') + '</div>' : '';
+      wrap.innerHTML = h + leg + src;
     }
 
     /* ---------- init risultati ---------- */

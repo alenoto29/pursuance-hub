@@ -38,11 +38,11 @@
 
 ## 5. Tab dettagli
 
-- [ ] 5.1 Pannello espandibile 4 tab renderizzato da JS dal dataset (lazy, non HTML statico per card)
-- [ ] 5.2 Tab Prezzo: breakdown riga per riga (quota energia coerente al centesimo con card + componenti regolate parametrizzate sul consumo + totale) + nota fonti/data snapshot
-- [ ] 5.3 Tab Condizioni: campi ARERA presenti, omissione campi mancanti, link offerta venditore
-- [ ] 5.4 Tab Recensioni: rating + cluster con link pagina /recensioni/, commenti con badge piattaforma + link fonte, disclaimer non verificati
-- [ ] 5.5 Tab Fornitore: scheda provider + radar `ppn-radar-compare` data-driven con dropdown secondo fornitore
+- [x] 5.1 Pannello espandibile 4 tab renderizzato da JS dal dataset (lazy, non HTML statico per card)
+- [x] 5.2 Tab Prezzo: breakdown riga per riga (quota energia coerente al centesimo con card + componenti regolate parametrizzate sul consumo + totale) + nota fonti/data snapshot
+- [x] 5.3 Tab Condizioni: campi ARERA presenti, omissione campi mancanti, link offerta venditore
+- [x] 5.4 Tab Recensioni: rating + cluster con link pagina /recensioni/, commenti con badge piattaforma + link fonte, disclaimer non verificati
+- [x] 5.5 Tab Fornitore: scheda provider + radar `ppn-radar-compare` data-driven con dropdown secondo fornitore
 
 ## 6. Confronto e Further
 
