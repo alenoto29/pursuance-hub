@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architettura B — Determinismo massimo, in profondità</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --red: #B42318;
+    --red-soft: #FBE2E2;
+    --yellow: #A16207;
+    --yellow-soft: #FDF3D7;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--paper); color: var(--body); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--purple); z-index: 100; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 90; background: rgba(247,245,240,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; padding: 10px 24px; overflow-x: auto; white-space: nowrap; }
+  nav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 15px; margin-right: 16px; flex-shrink: 0; }
+  nav .brand span { color: var(--purple); }
+  nav a { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 99px; transition: all .15s; }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+  .wrap-wide { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero { padding: 150px 0 60px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent), var(--paper); }
+  .hero .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); color: var(--ink); line-height: 1.15; margin-bottom: 18px; }
+  .hero p.lead { font-size: 19px; max-width: 660px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+  h2 .num { font-family: var(--mono); font-size: 14px; color: var(--purple); display: block; margin-bottom: 6px; letter-spacing: .12em; }
+  h3 { font-size: 16px; color: var(--ink); margin: 26px 0 8px; }
+  p { margin-bottom: 14px; }
+  p.sub { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; max-width: 660px; }
+  strong { color: var(--ink); }
+  code { font-family: var(--mono); font-size: 14px; background: var(--paper-deep); padding: 1px 6px; border-radius: 5px; color: var(--purple-deep); }
+
+  .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-det  { background: var(--green-soft);  color: var(--green); }
+  .b-prob { background: var(--yellow-soft); color: var(--yellow); }
+  .b-agg  { background: var(--purple-soft); color: var(--purple-deep); }
+  .b-none { background: var(--red-soft);    color: var(--red); }
+
+  /* ===================== THE SCHEMA ===================== */
+  .schema { margin: 30px 0; }
+  .stage-label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; display: flex; align-items: center; gap: 10px; }
+  .stage-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .lanes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .lanes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .lanes { grid-template-columns: 1fr; } }
+  .lane { display: flex; flex-direction: column; gap: 0; }
+  .lbox { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 13px; font-size: 13px; line-height: 1.4; color: var(--ink); }
+  .lbox small { color: var(--muted); font-size: 11.5px; display: block; margin-top: 3px; }
+  .lbox.src { border-top: 4px solid var(--purple); font-weight: 600; }
+  .lbox.mech { background: var(--paper); }
+  .lbox.out-det  { border-color: var(--green);  background: var(--green-soft); }
+  .lbox.out-prob { border-color: var(--yellow); background: var(--yellow-soft); }
+  .lbox.out-agg  { border-color: var(--purple); background: var(--purple-soft); }
+  .lbox.out-none { border-color: var(--red);    background: var(--red-soft); }
+  .lconn { display: flex; justify-content: center; color: var(--muted); font-size: 15px; padding: 3px 0; }
+  .ios-split { display: flex; flex-direction: column; gap: 6px; }
+  .ios-split .mini { border-radius: 9px; padding: 7px 10px; font-size: 12px; line-height: 1.35; border: 1.3px solid var(--line); background: #fff; }
+  .ios-split .mini b { display: block; font-size: 11.5px; color: var(--ink); }
+  .ios-split .mini.m-det  { border-color: var(--green);  background: var(--green-soft); }
+  .ios-split .mini.m-prob { border-color: var(--yellow); background: var(--yellow-soft); }
+  .ios-split .mini.m-agg  { border-color: var(--purple); background: var(--purple-soft); }
+
+  .arbiter { margin-top: 14px; background: var(--purple); color: #fff; border-radius: 14px; padding: 18px 22px; text-align: center; font-size: 15px; }
+  .arbiter b { display: block; font-family: var(--serif); font-size: 19px; margin-bottom: 4px; }
+  .arbiter small { opacity: .85; font-size: 13px; }
+  .down { text-align: center; color: var(--muted); font-size: 18px; padding: 6px 0; }
+  .output-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) { .output-row { grid-template-columns: 1fr; } }
+  .obox { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.45; border: 1.5px solid var(--line); background: #fff; }
+  .obox b { display: block; color: var(--ink); margin-bottom: 3px; }
+  .obox.o-det { border-color: var(--green); }
+  .obox.o-agg { border-color: var(--purple); }
+
+  /* ===================== FILM ===================== */
+  .film { counter-reset: step; margin: 20px 0; }
+  .frame { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .frame:last-child { border-bottom: none; }
+  .frame::before { counter-increment: step; content: counter(step); flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--purple-soft); color: var(--purple-deep); font-family: var(--mono); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .frame .txt { font-size: 15px; }
+  .frame .txt b { color: var(--ink); }
+
+  /* ===================== LEVERS ===================== */
+  .lever { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px; margin: 26px 0; box-shadow: 0 1px 3px rgba(26,23,33,.04); }
+  .lever-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .lever-num { font-family: var(--serif); font-weight: 700; font-size: 22px; color: #fff; background: var(--purple); width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .lever h2 { font-size: 22px; margin-bottom: 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .chip { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: var(--paper); }
+  .chip.who { background: var(--purple-soft); color: var(--purple-deep); border-color: transparent; }
+  .chip.eff-low  { background: var(--green-soft); color: var(--green); border-color: transparent; }
+  .chip.eff-mid  { background: var(--yellow-soft); color: var(--yellow); border-color: transparent; }
+  .flow { display: flex; align-items: stretch; flex-wrap: wrap; margin: 14px 0 4px; }
+  .fbox { border: 1.5px solid var(--line); background: var(--paper); border-radius: 10px; padding: 8px 13px; font-size: 13px; line-height: 1.35; color: var(--ink); display: flex; flex-direction: column; justify-content: center; max-width: 200px; }
+  .fbox small { color: var(--muted); font-size: 11.5px; }
+  .fbox.hi { border-color: var(--purple); background: var(--purple-soft); }
+  .fbox.good { border-color: var(--green); background: var(--green-soft); }
+  .farr { display: flex; align-items: center; padding: 0 8px; color: var(--muted); font-size: 16px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--paper-deep); vertical-align: top; }
+  td:first-child { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+
+  .callout { border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 24px 0; font-size: 15px; }
+  .callout b { color: var(--orange); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout.purple b { color: var(--purple-deep); }
+  .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.green b { color: var(--green); }
+
+  footer { padding: 40px 0 60px; font-size: 13.5px; color: var(--muted); }
+  footer code { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">papernest <span>× tracking</span></span>
+  <a href="#schema">Lo schema</a>
+  <a href="#film">Il film di un'install</a>
+  <a href="#leva1">Leva 1 · ATT</a>
+  <a href="#leva2">Leva 2 · Consenso</a>
+  <a href="#leva3">Leva 3 · OneLink</a>
+  <a href="#leva4">Leva 4 · Apple Ads</a>
+  <a href="#limiti">Limiti · Prima di agire</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Architettura B · Deep dive</div>
+    <h1>Tracking delle install:<br>l'architettura del determinismo massimo</h1>
+    <p class="lead"><strong>Obiettivo: sapere da quale canale arriva ogni download dell'app.</strong> Questa architettura spreme ogni click osservabile con gli strumenti che esistono oggi, dentro un solo sistema (AppsFlyer). Un solo schema da capire, quattro leve da attivare.</p>
+    <p style="margin-top:16px; font-size:14px; color:var(--muted); max-width:660px;"><span class="badge b-det">DECISO</span>&nbsp; MMP unico: <strong>AppsFlyer</strong> — un'integrazione sola per tutti i canali, deduplica inclusa, e lo stesso canale rimanda le conversioni a Google/Meta (conversion upload: una integrazione, due direzioni). Piano: gratis fino a 12.000 conversioni nei primi 12 mesi, poi $0,07/conversione.</p>
+  </div>
+</header>
+
+<!-- ===================== LO SCHEMA ===================== -->
+<section id="schema">
+  <div class="wrap-wide">
+    <div class="wrap" style="padding:0;">
+      <h2><span class="num">01</span>Lo schema — tutto il sistema in una figura</h2>
+      <p class="sub">Si legge dall'alto verso il basso: 5 tipi di traffico entrano, ognuno passa dal suo meccanismo di tracciamento, ogni install esce con un'etichetta. Verde = certezza. Giallo = stima buona. Viola = solo conteggi. Rosso = invisibile.</p>
+    </div>
+
+    <div class="schema">
+      <div class="stage-label">Da dove arriva il traffico</div>
+      <div class="lanes">
+        <div class="lane"><div class="lbox src">Google / Meta<br>su Android</div></div>
+        <div class="lane"><div class="lbox src">Google / Meta<br>su iPhone</div></div>
+        <div class="lane"><div class="lbox src">Apple Search Ads<br><small>ricerca nell'App Store</small></div></div>
+        <div class="lane"><div class="lbox src">Canali nostri<br><small>sito · email · SMS · QR · venditori offline</small></div></div>
+        <div class="lane"><div class="lbox src">Ricerca diretta<br>nello store</div></div>
+      </div>
+
+      <div class="lanes">
+        <div class="lane"><div class="lconn">↓</div></div>
+        <div class="lane"><div class="lconn">↓</div></div>
+        <div class="lane"><div class="lconn">↓</div></div>
+        <div class="lane"><div class="lconn">↓</div></div>
+        <div class="lane"><div class="lconn">↓</div></div>
+      </div>
+
+      <div class="stage-label">Come viene tracciato il click</div>
+      <div class="lanes">
+        <div class="lane">
+          <div class="lbox mech">Lo store Android passa un <strong>"bigliettino"</strong> (referrer) con il canale dentro<small>automatico, nessun consenso richiesto</small></div>
+          <div class="lconn">↓</div>
+          <div class="lbox out-det"><span class="badge b-det">DET</span> Certezza<small>canale, campagna, keyword</small></div>
+        </div>
+        <div class="lane">
+          <div class="ios-split">
+            <div class="mini m-det"><b>Utente accetta il tracking (ATT)</b>match sul device ID → certezza <span class="badge b-det">DET</span></div>
+            <div class="mini m-prob"><b>Utente loggato Google + consenso privacy</b>Google riconosce il suo stesso utente → stima buona <span class="badge b-prob">PROB</span></div>
+            <div class="mini m-agg"><b>Nessuno dei due</b>Apple manda solo totali per campagna (SKAN) → conteggi <span class="badge b-agg">AGG</span></div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lbox mech">Apple consegna all'app un <strong>token di attribuzione</strong> al primo avvio<small>sistema nativo Apple, non serve ATT</small></div>
+          <div class="lconn">↓</div>
+          <div class="lbox out-det"><span class="badge b-det">DET</span> Certezza<small>a livello campagna</small></div>
+        </div>
+        <div class="lane">
+          <div class="lbox mech">Ogni link/QR/codice venditore è un <strong>OneLink</strong>: il click lo registriamo noi, direttamente<small>nessun intermediario</small></div>
+          <div class="lconn">↓</div>
+          <div class="lbox out-det"><span class="badge b-det">DET</span> Android<br><span class="badge b-prob">PROB</span> iPhone<small>stima del modello AppsFlyer</small></div>
+        </div>
+        <div class="lane">
+          <div class="lbox mech">Nessun click è mai avvenuto: <strong>non c'è nulla da tracciare</strong><small>per definizione</small></div>
+          <div class="lconn">↓</div>
+          <div class="lbox out-agg">Organico<small>categoria residuale — corretta, non un buco</small></div>
+        </div>
+      </div>
+
+      <div class="down">↓ &nbsp; ↓ &nbsp; ↓ &nbsp; ↓ &nbsp; ↓</div>
+
+      <div class="arbiter">
+        <b>AppsFlyer — l'arbitro unico</b>
+        Raccoglie tutti i claim ("questa install è mia!" dicono Google, Meta, i nostri link…),<br>
+        li confronta e assegna <strong>ogni install a un solo canale</strong>. Le somme tornano, per costruzione.
+        <br><small>Senza arbitro: Google e Meta rivendicano le stesse install e i totali superano la realtà.</small>
+      </div>
+
+      <div class="down">↓</div>
+
+      <div class="output-row">
+        <div class="obox o-det"><b>Install etichettate una per una</b>Android quasi tutte · iPhone: Apple Ads, chi consente, chi arriva dai nostri link</div>
+        <div class="obox o-agg"><b>Conteggi per campagna (SKAN)</b>la parte iPhone senza consenso: sappiamo <em>quante</em>, non <em>quali</em>. Ritardo 1-3 giorni</div>
+        <div class="obox"><b>Organico vero</b>finalmente credibile: dentro non c'è più il traffico dei nostri canali travestito</div>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding:0;">
+      <div class="callout purple">
+        <b>La frase da ricordare:</b> su Android e Apple Search Ads vediamo <em>tutto</em>. Sui nostri canali vediamo <em>quasi tutto</em>. Su iPhone paid vediamo <em>una parte per certezza e il resto per conteggi</em> — e le quattro leve qui sotto servono ad allargare la parte certa.
+        <br><br><b>Due note sulla lista canali:</b> Play Store Ads non è un canale a parte — è un placement delle stesse campagne Google Ads, già coperto dalla prima corsia. E i referral offline dei venditori viaggiano nella corsia "canali nostri": QR o short link personale per venditore/team (dettaglio nella Leva 3).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IL FILM ===================== -->
+<section id="film">
+  <div class="wrap">
+    <h2><span class="num">02</span>Il film di una singola install (60 secondi)</h2>
+    <p class="sub">Per fissare l'intuizione: cosa succede, in ordine, quando una persona clicca una pubblicità e installa l'app.</p>
+
+    <div class="film">
+      <div class="frame"><div class="txt"><b>Click.</b> L'utente tocca l'annuncio. Il network (Google/Meta) annota nel proprio registro: "click sulla campagna X, da questo dispositivo".</div></div>
+      <div class="frame"><div class="txt"><b>Store.</b> L'utente atterra sullo store e installa. Su Android lo store trattiene il "bigliettino" col canale; su iPhone non esiste nessun bigliettino — il viaggio si interrompe qui.</div></div>
+      <div class="frame"><div class="txt"><b>Primo avvio.</b> Il pezzetto di codice AppsFlyer dentro l'app si sveglia, crea la targhetta dell'installazione (<code>af_id</code>) e manda tutto ai server AppsFlyer. Questo avviene <strong>sempre, per il 100% delle install</strong> — il "quante" lo sappiamo comunque, è il "da dove" che si gioca nei passi successivi.</div></div>
+      <div class="frame"><div class="txt"><b>L'interrogatorio.</b> Il server AppsFlyer chiede in parallelo a tutte le fonti collegate: "questa install è tua?". Google controlla il suo registro, Meta il suo, i nostri OneLink il loro. Chi ha il click migliore e più recente vince. Nessuno rivendica? → Organico.</div></div>
+      <div class="frame"><div class="txt"><b>Etichetta.</b> L'install entra in dashboard con un canale e un livello di fiducia. Fine. Da qui in poi ogni analisi usa questo dato.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LEVA 1 ===================== -->
+<section id="leva1">
+  <div class="wrap">
+    <h2><span class="num">03</span>Le quattro leve — cosa attiviamo, una per una</h2>
+    <p class="sub">Lo schema sopra funziona al massimo solo se queste quattro leve sono accese. Sono indipendenti: si attivano una alla volta, ognuna porta valore da sola.</p>
+
+    <div class="lever">
+      <div class="lever-head"><div class="lever-num">1</div><h2>Il permesso di tracking su iPhone (ATT)</h2></div>
+      <div class="chips"><span class="chip who">CHI: team app</span><span class="chip eff-mid">SFORZO: MEDIO</span><span class="chip">IMPATTO: la leva iPhone più diretta</span></div>
+      <p>Su iPhone, il tracciamento certo richiede che l'utente tocchi "Consenti" su un popup di sistema (App Tracking Transparency). <strong>Se il popup non viene mai mostrato, la quota di install iPhone tracciabili con certezza è zero</strong> — non bassa: zero.</p>
+      <div class="flow">
+        <div class="fbox">Schermata nostra<br><small>"ecco perché te lo chiediamo"</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">Popup Apple<br><small>Consenti / Non consentire</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">Ogni "Consenti" =<br>un'install che passa<br>da conteggio a certezza</div>
+      </div>
+      <p style="margin-top:12px;">Due decisioni contano: <strong>mostrarlo</strong> (oggi da verificare) e <strong>prepararlo bene</strong> — una schermata nostra prima del popup, che spiega il beneficio, alza sensibilmente la quota di sì. Media di settore ~35%; il nostro numero vero lo leggeremo direttamente nei dati dopo l'attivazione.</p>
+    </div>
+
+    <div class="lever">
+      <div class="lever-head"><div class="lever-num">2</div><h2>Il consenso privacy che sblocca Google (flag DMA)</h2></div>
+      <div class="chips"><span class="chip who">CHI: team app (banner consensi) + config AppsFlyer</span><span class="chip eff-mid">SFORZO: MEDIO</span><span class="chip">IMPATTO: recupera iPhone senza ATT</span></div>
+      <p>In Europa vige una regola in più: Google può usare i propri dati per attribuire un'install <strong>solo se riceve i segnali di consenso privacy</strong> insieme ai dati. Questi segnali li raccoglie il banner consensi dentro l'app e li inoltra AppsFlyer.</p>
+      <p>Perché è potente: chi clicca un annuncio su Google Search o YouTube è quasi sempre <strong>loggato col proprio account Google</strong>. Google non ha bisogno del device ID per riconoscerlo — riconosce il suo stesso utente. Ma senza i flag di consenso, per legge, butta via il match. Attivare questo canale = recuperare attribuzione su una fetta di iPhone <em>senza chiedere l'ATT</em>.</p>
+      <div class="flow">
+        <div class="fbox">Banner consensi<br>nell'app</div>
+        <div class="farr">→</div>
+        <div class="fbox hi">AppsFlyer inoltra i flag<br><small>insieme all'install</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">Google può dire<br>"è mio, campagna X"<br><small>via account loggato</small></div>
+      </div>
+    </div>
+
+    <div class="lever">
+      <div class="lever-head"><div class="lever-num">3</div><h2>OneLink su tutti i canali nostri</h2></div>
+      <div class="chips"><span class="chip who">CHI: noi (marketing) — quasi zero engineering</span><span class="chip eff-low">SFORZO: BASSO</span><span class="chip">IMPATTO: sgonfia il falso "organico"</span></div>
+      <p>Oggi chi arriva all'app dal <strong>nostro sito, dalle nostre email, da un SMS o da un QR</strong> è invisibile: finisce nel mucchio "organico" perché nessuno registra il click. Il paradosso: i canali che controlliamo al 100% sono quelli che vediamo peggio.</p>
+      <p>Soluzione: ogni link verso lo store diventa un <strong>OneLink</strong> — un link AppsFlyer che registra il click <em>da noi</em>, senza intermediari. Sul sito, uno smart banner fa lo stesso lavoro automaticamente.</p>
+      <div class="flow">
+        <div class="fbox">Sito · email · SMS · QR · venditori<br><small>ogni link → OneLink</small></div>
+        <div class="farr">→</div>
+        <div class="fbox hi">AppsFlyer registra<br>il click direttamente</div>
+        <div class="farr">→</div>
+        <div class="fbox good">Android: certezza<br>iPhone: stima buona<small>e l'"organico" torna vero</small></div>
+      </div>
+      <p style="margin-top:12px;">È <strong>il determinismo più economico di tutto il piano</strong>: nessuna dipendenza da Apple o Google, si attiva con lavoro nostro.</p>
+      <p><strong>Include i referral offline dei venditori:</strong> a ogni venditore o team il suo QR / short link personale — il "scarica l'app" detto a voce diventa un canale misurato come gli altri, con granularità per singolo venditore. E se il venditore crea comunque il profilo cliente nel gestionale, il canale è timbrato ancora prima dell'install (meccanismo "via persona", documento del piano completo).</p>
+    </div>
+
+    <div class="lever">
+      <div class="lever-head"><div class="lever-num">4</div><h2>Apple Search Ads — il canale iPhone privilegiato</h2></div>
+      <div class="chips"><span class="chip who">CHI: config integrazione + media</span><span class="chip eff-low">SFORZO: BASSO</span><span class="chip">IMPATTO: iPhone misurabile per certezza</span></div>
+      <p>Sorpresa contro-intuitiva: <strong>esiste un canale paid su iPhone dove il tracking funziona quasi perfettamente</strong> — la pubblicità dentro l'App Store stesso (Apple Search Ads). Apple gioca in casa: consegna all'app un token di attribuzione al primo avvio, <em>senza bisogno del popup ATT</em>.</p>
+      <div class="flow">
+        <div class="fbox">Utente cerca nello<br>App Store, tocca l'ad</div>
+        <div class="farr">→</div>
+        <div class="fbox hi">Apple consegna il token<br><small>al primo avvio dell'app</small></div>
+        <div class="farr">→</div>
+        <div class="fbox good">AppsFlyer lo legge:<br>certezza a livello campagna</div>
+      </div>
+      <p style="margin-top:12px;">Implicazione strategica: se serve crescita iPhone <em>misurabile</em>, questo è il canale dove il problema di tracking non esiste. Da tenere sul tavolo quando si decide dove spingere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIMITI ===================== -->
+<section id="limiti">
+  <div class="wrap">
+    <h2><span class="num">04</span>Cosa questa architettura NON risolve (detto chiaro)</h2>
+    <p class="sub">Meglio saperlo prima: due limiti sono fisici, non nostri. Si gestiscono con il modulo successivo del piano, non con più tecnologia.</p>
+
+    <table>
+      <tr><th>Limite</th><th>Perché nessuno può risolverlo</th><th>Come si gestisce</th></tr>
+      <tr>
+        <td>iPhone paid senza consenso</td>
+        <td>Apple, per design, manda solo totali per campagna (con 1-3 giorni di ritardo). Nessun fornitore, nessuna tecnologia, nessun competitor ha di più</td>
+        <td>i conteggi bastano per confrontare campagne; la parte mancante si stima statisticamente (modulo successivo)</td>
+      </tr>
+      <tr>
+        <td>Passaparola, TV, podcast, stampa</td>
+        <td>non esiste un click: non c'è proprio nulla da tracciare, con qualunque strumento</td>
+        <td>una domanda diretta all'utente in fase di registrazione ("come ci hai conosciuto?") — modulo successivo</td>
+      </tr>
+    </table>
+
+    <div class="callout green">
+      <b>Dove atterriamo con la sola Architettura B:</b> Android tracciato quasi al 100% per certezza · i nostri canali finalmente visibili · Apple Search Ads certo · iPhone paid: una parte certa (da misurare, cresce con le leve 1-2) + il resto in conteggi per campagna · organico finalmente pulito. Il residuo si copre con i due moduli del documento successivo.
+    </div>
+
+    <h3>Prima di agire — cinque cose, in quest'ordine</h3>
+    <p style="font-size:15px;">AppsFlyer è scelto ma con ogni probabilità non è ancora dentro l'app. Questo cambia la natura del primo passo: non è un audit del passato, è <strong>un'implementazione da fare bene al primo colpo</strong>. Motivo di urgenza: l'attribuzione non è retroattiva — <strong>ogni settimana senza SDK è una settimana di install che non sapremo mai da dove sono arrivate</strong>.</p>
+
+    <div class="film">
+      <div class="frame"><div class="txt"><b>Verifica stato SDK.</b> AppsFlyer è già nell'app? Su entrambi i sistemi? Se no (probabile), la priorità assoluta è metterlo dentro: da quel giorno parte il contatore dei dati.</div></div>
+      <div class="frame"><div class="txt"><b>Una release sola, fatta bene.</b> I rilasci app sono lenti (review degli store). Nella <em>stessa</em> release vanno insieme: SDK + popup ATT ben preparato + banner consensi coi flag privacy + aggancio dell'ID cliente al login. Farli in tre release separate = mesi persi e dati monchi.</div></div>
+      <div class="frame"><div class="txt"><b>Tassonomia canali congelata prima del primo dato.</b> La lista ufficiale dei nomi canale (la stessa per link, dashboard, CRM e survey) si decide <em>prima</em> che arrivi la prima install — rinominare dopo significa spezzare le serie storiche.</div></div>
+      <div class="frame"><div class="txt"><b>Conto economico del piano.</b> Gratis fino a 12.000 conversioni nei primi 12 mesi, poi $0,07 l'una: stimare il volume install atteso per sapere quando scatta il costo, e verificare a contratto <em>cosa</em> conta come conversione fatturabile — anche la scelta di quali eventi mandare è una scelta di costo.</div></div>
+      <div class="frame"><div class="txt"><b>Check dello stack dati esistente.</b> Se in azienda gira già un CDP (es. Segment), valutare l'inoltro eventi server-to-server verso AppsFlyer invece di duplicare instrumentazione — già valutato che da solo non basta a chiudere il loop, ma come <em>tramite</em> può far risparmiare lavoro.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Documento 1 di 2 · Architettura B in profondità — il determinismo massimo.<br>
+    Segue: <code>tracking-master-plan.html</code> — il piano completo: come i moduli C (attribuzione via persona) e D (correzione statistica) si montano sopra questa base e come tutto si collega.<br>
+    File correlati: <code>attribution-architectures.html</code> (le 5 architetture a confronto) · <code>measurement-architecture-v2.md</code>.
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>

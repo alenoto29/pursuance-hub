@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architettura di misurazione — Documento canonical</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --red: #B42318;
+    --red-soft: #FBE2E2;
+    --yellow: #A16207;
+    --yellow-soft: #FDF3D7;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--paper); color: var(--body); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--purple); z-index: 100; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 90; background: rgba(247,245,240,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; padding: 10px 24px; overflow-x: auto; white-space: nowrap; }
+  nav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 15px; margin-right: 16px; flex-shrink: 0; }
+  nav .brand span { color: var(--purple); }
+  nav a { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 99px; transition: all .15s; }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  header.hero { padding: 150px 0 60px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent), var(--paper); }
+  .hero .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); color: var(--ink); line-height: 1.15; margin-bottom: 18px; }
+  .hero p.lead { font-size: 19px; max-width: 700px; }
+  .hero .canonical-note { margin-top: 24px; font-size: 14px; background: var(--purple-soft); border: 1px solid #CDC9FF; border-radius: 12px; padding: 14px 18px; max-width: 700px; }
+  .hero .canonical-note b { color: var(--purple-deep); }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+  h2 .num { font-family: var(--mono); font-size: 14px; color: var(--purple); display: block; margin-bottom: 6px; letter-spacing: .12em; }
+  h3 { font-size: 16px; color: var(--ink); margin: 26px 0 8px; }
+  p { margin-bottom: 14px; }
+  p.sub { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; max-width: 680px; }
+  strong { color: var(--ink); }
+  code { font-family: var(--mono); font-size: 14px; background: var(--paper-deep); padding: 1px 6px; border-radius: 5px; color: var(--purple-deep); }
+
+  .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-t1 { background: var(--green-soft); color: var(--green); }
+  .b-t2 { background: var(--yellow-soft); color: var(--yellow); }
+  .b-t3 { background: var(--orange-soft); color: var(--orange); }
+  .b-verify { background: var(--red-soft); color: var(--red); }
+  .b-agg { background: var(--purple-soft); color: var(--purple-deep); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--paper-deep); vertical-align: top; }
+  td:first-child { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+  .num-cell { font-family: var(--mono); font-size: 13px; }
+
+  /* stack figure */
+  .stack { margin: 28px 0; }
+  .stratum { border-radius: 16px; padding: 20px 24px; border: 2px solid var(--line); background: #fff; display: flex; gap: 18px; align-items: flex-start; }
+  .stratum .tag { flex-shrink: 0; width: 100px; text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 6px 8px; border-radius: 10px; margin-top: 2px; }
+  .stratum h3 { margin: 0 0 4px; font-size: 17px; }
+  .stratum p { margin: 0; font-size: 14.5px; }
+  .stratum.s-id { border-color: var(--ink); }
+  .stratum.s-id .tag { background: var(--paper-deep); color: var(--ink); }
+  .stratum.s1 { border-color: var(--green); }
+  .stratum.s1 .tag { background: var(--green-soft); color: var(--green); }
+  .stratum.s2 { border-color: var(--yellow); }
+  .stratum.s2 .tag { background: var(--yellow-soft); color: var(--yellow); }
+  .stratum.s3 { border-color: var(--orange); }
+  .stratum.s3 .tag { background: var(--orange-soft); color: var(--orange); }
+  .stratum.s-causal { border-color: var(--purple); }
+  .stratum.s-causal .tag { background: var(--purple-soft); color: var(--purple-deep); }
+  .stack-arrow { text-align: center; color: var(--muted); font-size: 15px; padding: 6px 0; }
+  .stack-arrow small { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .final-bar { background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 24px; text-align: center; font-size: 15px; }
+  .final-bar b { display: block; font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+  .final-bar small { opacity: .8; }
+
+  .rule-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0; }
+  .rule { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--purple); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; }
+  .rule b { display: block; color: var(--ink); margin-bottom: 5px; }
+  .rule .rn { font-family: var(--mono); font-size: 11px; color: var(--purple); letter-spacing: .1em; display: block; margin-bottom: 6px; }
+
+  .callout { border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 24px 0; font-size: 15px; }
+  .callout b { color: var(--orange); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout.purple b { color: var(--purple-deep); }
+  .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.green b { color: var(--green); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); }
+  .callout.red b { color: var(--red); }
+
+  .road { margin: 24px 0; }
+  .phase { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+  .phase:last-child { border-bottom: none; }
+  .phase .ph { flex-shrink: 0; width: 82px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--purple-deep); background: var(--purple-soft); border-radius: 10px; height: fit-content; padding: 6px 0; text-align: center; margin-top: 2px; }
+  .phase .txt { font-size: 15px; }
+  .phase .txt b { color: var(--ink); display: block; }
+  .phase .txt .who { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--purple-deep); background: var(--purple-soft); padding: 3px 10px; border-radius: 99px; display: inline-block; margin-top: 8px; }
+
+  .dontlist { margin: 18px 0; }
+  .dont { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .dont:last-child { border-bottom: none; }
+  .dont .x { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .dont b { color: var(--ink); }
+
+  footer { padding: 40px 0 60px; font-size: 13.5px; color: var(--muted); }
+  footer code { font-size: 12.5px; }
+  footer table { font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">papernest <span>× misurazione</span></span>
+  <a href="#punto">Il punto</a>
+  <a href="#lavori">I tre lavori</a>
+  <a href="#sistema">Il sistema</a>
+  <a href="#moltiplicatori">I tre moltiplicatori</a>
+  <a href="#tier">I tier</a>
+  <a href="#regole">Le regole</a>
+  <a href="#canali">Canali</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#non-fare">Cosa non fare</a>
+  <a href="#aperto">Da verificare</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Misurazione app · Documento canonical · 2026-07</div>
+    <h1>L'architettura di misurazione,<br>in un documento solo.</h1>
+    <p class="lead">Sintesi definitiva di tutta la ricerca AppsFlyer: <strong>una tassonomia sola</strong>, i tre lavori della misurazione, i tre moltiplicatori che tengono tutto insieme, le regole, la roadmap. Tutto il resto della cartella è approfondimento — questo è il disegno che comanda.</p>
+    <div class="canonical-note">
+      <b>Status:</b> questo documento SUPERA <code>measurement-architecture.html</code> (v1), <code>measurement-architecture-explained.md</code>, <code>measurement-architecture-v2.md</code> e <code>tracking-master-plan.html</code> come fonte del disegno complessivo. Restano validi come approfondimenti: <code>attribution-explainer.html</code> (meccanica per canale), <code>arch-b-deep-dive.html</code> (le 4 leve del determinismo), <code>attribution-architectures.html</code> (perché questa architettura e non altre). Mappa completa in fondo.
+    </div>
+  </div>
+</header>
+
+<!-- ===================== IL PUNTO ===================== -->
+<section id="punto">
+  <div class="wrap">
+    <h2><span class="num">00</span>Il punto in una frase</h2>
+    <p style="font-size:18px; max-width:720px;">La domanda sbagliata è <em>"da quale canale arriva ogni install?"</em>. La domanda giusta è <strong>"quanto margine incrementale da contratti produce ogni euro speso per canale?"</strong> — e per rispondere non serve tracciare ogni install: servono tre sistemi separati, tenuti insieme da tre moltiplicatori.</p>
+    <div class="callout purple">
+      <b>Perché è la domanda giusta:</b> il nostro business non è "install". È <code>install → registrazione → bolletta → lead → telefonata Ops → contratto</code>, dove i soldi stanno in fondo, giorni o settimane dopo, spesso al telefono. Tutto il mondo adtech misura il primo secondo; noi dobbiamo misurare la fine della catena. iOS rompe solo il tracking del primo secondo — non rompe la catena.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== I TRE LAVORI ===================== -->
+<section id="lavori">
+  <div class="wrap">
+    <h2><span class="num">01</span>I tre lavori della misurazione (mai più confonderli)</h2>
+    <p class="sub">All'attribuzione chiedevamo tre lavori diversi impacchettati insieme. iOS rompe il pacchetto, non i singoli lavori: separati, ognuno ha uno strumento che funziona.</p>
+
+    <table>
+      <tr><th>#</th><th>Lavoro</th><th>Domanda</th><th>Strumento</th><th>iOS lo rompe?</th></tr>
+      <tr><td>J1</td><td><strong>Contare & valorizzare</strong></td><td>quante install? quanto valore vero per canale?</td><td>SDK (conta il 100%) + spina identità + attribuzione a tier (sotto)</td><td><strong>No</strong> sul contare; sul "da dove" degrada con onestà dichiarata</td></tr>
+      <tr><td>J2</td><td><strong>Ottimizzare le campagne</strong></td><td>come faccio imparare gli algoritmi di Google/Meta?</td><td>postback dell'evento proxy + conversion value SKAN + consent + advanced matching</td><td><strong>No</strong> — il segnale serve al network, non a noi</td></tr>
+      <tr><td>J3</td><td><strong>Allocare il budget</strong></td><td>se spengo X, quanti contratti perdo?</td><td>GeoLift + MMM bayesiano</td><td><strong>No</strong> — aggregato per costruzione, ATT irrilevante</td></tr>
+    </table>
+
+    <p>L'unico lavoro che iOS rompe davvero — l'attribuzione user-level per canale — con i tre lavori coperti diventa una <strong>vista operativa</strong>, non le fondamenta. La costruiamo comunque (serve per J1), ma con livelli di fiducia dichiarati invece che con la pretesa di certezza.</p>
+
+    <div class="callout green">
+      <b>La metafora che regge tutto:</b> non serve il nome di ogni studente che arriva col pullman. Serve (a) <strong>contarli</strong> all'ingresso — facile, lo facciamo al 100%; (b) <strong>dire all'autista dove fermarsi</strong> — gli mandi un segnale; (c) <strong>decidere quanti pullman comprare</strong> — togli un pullman una settimana e guardi cosa succede. Tre lavori, tre strumenti. Il registro coi nomi serviva solo perché facevamo tutto con un quaderno solo.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IL SISTEMA ===================== -->
+<section id="sistema">
+  <div class="wrap">
+    <h2><span class="num">02</span>Il sistema completo, in una figura</h2>
+    <p class="sub">Si legge dall'alto in basso. La spina identità corre sempre, per il 100% delle install. L'attribuzione scende a cascata sui tre tier: se il tier sopra etichetta, finito; sennò scende. In fondo, il layer causale decide il budget.</p>
+
+    <div class="stack">
+      <div class="stratum s-id">
+        <div class="tag">SPINA<br>IDENTITÀ</div>
+        <div>
+          <h3>af_id ↔ ppn_id ↔ contratto — funziona sempre, 100%</h3>
+          <p>L'SDK crea <code>af_id</code> a ogni install (sempre, anche Organic). Al login <code>setCustomerUserId(ppn_id)</code> aggancia il profilo CRM. Dal backend, S2S: eventi funnel + <code>is_new_customer</code> + contratto + margine. Indipendente dall'attribuzione: è il registro contabile. <strong>Senza questa spina, niente ha senso. Priorità assoluta.</strong></p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>ogni install riceve poi un canale, dal tier più alto disponibile</small></div>
+      <div class="stratum s1">
+        <div class="tag">TIER 1<br>CLICK</div>
+        <div>
+          <h3>Click osservato — la certezza</h3>
+          <p>Referrer + GAID su Android, token AdServices di Apple Search Ads (senza ATT!), OneLink Android, iPhone col doppio consenso ATT. Il click esiste ed è registrato: etichetta certa, install per install. Copre la maggioranza del traffico (l'Italia è in maggioranza Android).</p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>se il click non c'è…</small></div>
+      <div class="stratum s2">
+        <div class="tag">TIER 2<br>PERSONA /<br>MODELLO</div>
+        <div>
+          <h3>Il timbro sulla persona, o il modello del network</h3>
+          <p><strong>Persona:</strong> se l'utente è passato prima dal nostro sito (UTM, email catturata), il canale è già timbrato sul <code>ppn_id</code> nel CRM — l'install lo eredita al login. Aggira iOS senza chiedere nulla ad Apple. <strong>Modello:</strong> claim first-party di Google via consent DMA, SKAN aggregato, OneLink iOS probabilistico, Meta AEM. Buono, ma è stima — e va etichettato come tale.</p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>se nemmeno la persona è nota…</small></div>
+      <div class="stratum s3">
+        <div class="tag">TIER 3<br>STIMA</div>
+        <div>
+          <h3>La correzione statistica</h3>
+          <p>Survey "come ci hai conosciuto?" alla registrazione + totali SKAN per campagna → il blocco "ignoto" viene ripartito statisticamente, con cadenza mensile (settimanale solo se i volumi lo reggono). È l'unico tier che vede i canali senza click: passaparola, TV, podcast. Output: sempre con forchetta.</p>
+        </div>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>tutto confluisce in…</small></div>
+      <div class="final-bar">
+        <b>AppsFlyer arbitro unico + dashboard di triangolazione</b>
+        AppsFlyer deduplica i claim (le somme tornano). La dashboard mostra, per canale: conteggio T1 + aggregato T2 + stima T3 → <strong>un numero condiviso con forchetta e mix di tier</strong>.
+        <br><small>Fine delle tre dashboard in disaccordo dove ognuno sceglie il numero che gli conviene.</small>
+      </div>
+      <div class="stack-arrow">↓ &nbsp;<small>e per le decisioni di budget…</small></div>
+      <div class="stratum s-causal">
+        <div class="tag">LAYER<br>CAUSALE</div>
+        <div>
+          <h3>GeoLift → MMM bayesiano (J3)</h3>
+          <p>Contare non basta per "se spengo X, cosa perdo?". <strong>GeoLift:</strong> spegni un canale in alcune province, synthetic control costruisce l'Italia controfattuale, il delta è l'effetto causale vero — zero tracking, zero ATT. <strong>MMM:</strong> impara adstock e saturazione dalla storia di spend, alloca il budget. GeoLift calibra MMM: esperimento = bussola, modello = mappa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout purple">
+      <b>Il principio dietro il disegno:</b> su iPhone il momento dell'install è l'unico che Apple controlla del tutto. Quindi misuriamo <em>prima</em> (sul web, tier 2 persona), <em>al click</em> dove si può (tier 1), <em>dopo</em> (al login, spina identità), o <em>dall'alto</em> in aggregato (tier 3 e layer causale). La porta è cieca — il resto della casa no.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== I TRE MOLTIPLICATORI ===================== -->
+<section id="moltiplicatori">
+  <div class="wrap">
+    <h2><span class="num">03</span>I tre moltiplicatori (se uno è zero, il prodotto è zero)</h2>
+    <p class="sub">Il sistema sopra è la struttura. Questi tre pezzi sono la corrente che ci scorre dentro: senza anche uno solo, il resto misura benissimo la cosa sbagliata.</p>
+
+    <h3>① La spina identità con flag new/existing</h3>
+    <p><code>af_id ↔ ppn_id ↔ contratto</code>, più il flag <strong><code>is_new_customer</code></strong> calcolato dal backend al login (data creazione account). Perché il flag è vitale: una parte delle install viene da <strong>clienti che papernest ce l'hanno già</strong> — scaricano l'app per gestire il contratto esistente. Se facciamo paid UA, gli algoritmi imparano a "riconquistare" la nostra base clienti: CAC splendido, valore incrementale <strong>zero</strong>. Nessun sensore di attribuzione lo vede; solo il registro account lo riconosce. Conseguenze pratiche: metriche di acquisizione solo sui nuovi, postback solo per i nuovi, audience CRM di <em>esclusione</em> verso Google/Meta.</p>
+
+    <h3>② L'evento proxy — la palla che tutti i cannoni sparano</h3>
+    <p>Le campagne di Google e Meta sono cannoni che imparano da soli — ma imparano <strong>da quello che gli diciamo noi</strong>, entro finestre corte (ore/giorni; su iOS ~2 giorni per il valore SKAN fine). Il contratto firmato arriva troppo tardi. Se il segnale è "install", i cannoni imparano a trovare gente brava a installare app, non gente che firma contratti luce e gas. Serve <strong>UN evento precoce (24-48h) che predice il contratto</strong> — "bolletta caricata", "lead creato", "registrazione + primo step switch". La scelta è statistica, non di gusto: miglior compromesso frequenza × correlazione col contratto, calcolato dal funnel storico. Quell'evento va <em>ovunque</em>:</p>
+    <table>
+      <tr><th>Dove va</th><th>A cosa serve</th></tr>
+      <tr><td>Postback → Google (Link ID) e Meta</td><td>i cannoni Android imparano sul bersaglio giusto</td></tr>
+      <tr><td>Conversion value SKAN / AdAttributionKit</td><td>anche l'aggregato iOS trasporta valore, non solo "install sì/no"</td></tr>
+      <tr><td>KPI della dashboard di triangolazione</td><td>confrontiamo i testimoni su un numero che conta</td></tr>
+      <tr><td>Target di MMM e metrica dei GeoLift</td><td>il budget si alloca sul predittore del margine</td></tr>
+    </table>
+
+    <h3>③ Il consent plumbing</h3>
+    <p>Prompt ATT mostrato e preparato bene (se non viene mostrato, il deterministico iOS è <strong>zero</strong>, non 25%) + banner consensi che inoltra i flag DMA via AppsFlyer. I flag DMA dovrebbero sbloccare i claim first-party di Google (utenti loggati su Search/YouTube) anche senza IDFA — <span class="badge b-verify">DA VERIFICARE</span> quanto recupero porta davvero: la meccanica è documentata solo in parte, e ODM (l'altro fallback di Google) è spento in EEA per legge. Trattarla come leva promettente, non come certezza.</p>
+  </div>
+</section>
+
+<!-- ===================== I TIER ===================== -->
+<section id="tier">
+  <div class="wrap">
+    <h2><span class="num">04</span>I tre tier di fiducia — la tassonomia unica</h2>
+    <p class="sub">Ogni numero di attribuzione porta il suo tier. Questa scala sostituisce tutte le tassonomie precedenti (Layer 0-3, Strati 1-3, Spina A/B, Moduli C/D, etichette DET/PROB/AGG/SELF): d'ora in poi si parla solo di T1/T2/T3.</p>
+
+    <table>
+      <tr><th>Tier</th><th>Cosa</th><th>Esempi</th></tr>
+      <tr><td><span class="badge b-t1">T1 · CLICK</span></td><td>click osservato direttamente — verità, non stima</td><td>Google/Meta Android (referrer+GAID) · OneLink Android · Apple Search Ads (token AdServices) · iOS con doppio consenso ATT</td></tr>
+      <tr><td><span class="badge b-t2">T2 · PERSONA / MODELLO</span></td><td>timbro sul profilo CRM, o modello del network</td><td>canale ereditato dal <code>ppn_id</code> (web-first) · SKAN aggregato · claim first-party Google via consent · Meta AEM · OneLink iOS probabilistico</td></tr>
+      <tr><td><span class="badge b-t3">T3 · STIMA</span></td><td>inferenza statistica nostra</td><td>ripartizione survey · quote MMM · correzioni GeoLift</td></tr>
+    </table>
+
+    <h3>Mappa dai vecchi documenti (per non perdersi)</h3>
+    <table>
+      <tr><th>Vecchio nome</th><th>Documento</th><th>Qui diventa</th></tr>
+      <tr><td>Layer 0 (sensori) + Layer 1 (MMP)</td><td>measurement-architecture v1</td><td>Spina identità + raccolta per i tier</td></tr>
+      <tr><td>Spina A / Spina B</td><td>measurement-architecture-v2</td><td>Spina identità / cascata T1→T3</td></tr>
+      <tr><td>Strato 1 · Click / Strato 2 · Persona / Strato 3 · Stima</td><td>tracking-master-plan</td><td>T1 / T2 (persona) / T3</td></tr>
+      <tr><td>Modulo C (via persona) / Modulo D (survey)</td><td>tracking-master-plan</td><td>T2-persona / T3</td></tr>
+      <tr><td>Architettura B / C / D / E</td><td>attribution-architectures</td><td>T1 / T2-persona / T3 / il sistema intero</td></tr>
+      <tr><td>DET / PROB / AGG / SELF</td><td>attribution-architectures, arch-b</td><td>T1 / T2 / T2-aggregato / T3</td></tr>
+      <tr><td>Layer 2 (riconciliazione) / Layer 3 (causale)</td><td>measurement-architecture v1</td><td>Dashboard di triangolazione / Layer causale</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== LE REGOLE ===================== -->
+<section id="regole">
+  <div class="wrap">
+    <h2><span class="num">05</span>Le quattro regole (valgono sempre, per tutti)</h2>
+    <p class="sub">I tier diventano un sistema solo se queste regole non si negoziano.</p>
+
+    <div class="rule-cards">
+      <div class="rule">
+        <span class="rn">REGOLA 1 · PRECEDENZA</span>
+        <b>T1 batte T2, T2 batte T3.</b>
+        Per ogni install vale la fonte più affidabile disponibile. Mai doppi conteggi: ogni install ha un canale solo, e le somme tornano col totale reale (che conosciamo sempre, dalla spina).
+      </div>
+      <div class="rule">
+        <span class="rn">REGOLA 2 · UNA LINGUA SOLA</span>
+        <b>Stessi nomi di canale ovunque.</b>
+        Survey, parametri dei link, CRM e dashboard usano la stessa identica lista di canali, congelata <em>prima</em> del primo dato. Se i nomi divergono, i tier smettono di potersi sommare. È la regola più banale e quella che cade per prima.
+      </div>
+      <div class="rule">
+        <span class="rn">REGOLA 3 · FIDUCIA DICHIARATA</span>
+        <b>Mai un numero senza tier e senza forchetta.</b>
+        Ogni cifra dice come è nata (T1/T2/T3) e ha un intervallo. Le forchette si <em>calcolano</em> (post-stratificazione sulla survey), non si stimano a occhio: se il campione non regge la cadenza settimanale, si passa a mensile — non si inventano intervalli. Un numero secco senza fonte è una bugia vestita bene.
+      </div>
+      <div class="rule">
+        <span class="rn">REGOLA 4 · FINESTRE DICHIARATE</span>
+        <b>Il timbro persona è primo contatto; il click è ultimo click.</b>
+        T2-persona eredita un canale scritto una volta e mai sovrascritto (first touch, anche vecchio di mesi); T1 è last-click. Sono logiche temporali diverse nella stessa colonna: la dashboard le etichetta, e nei confronti di CAC per canale il mix va dichiarato. Ignorarlo = confrontare mele first-touch con pere last-click.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CANALI ===================== -->
+<section id="canali">
+  <div class="wrap">
+    <h2><span class="num">06</span>Copertura canale per canale</h2>
+    <p class="sub">Ogni canale richiesto, il tier con cui lo vediamo, e la nota che conta. Nessuno resta scoperto — cambia solo il livello di fiducia, sempre dichiarato.</p>
+
+    <table>
+      <tr><th>Canale</th><th>Tier</th><th>Nota che conta</th></tr>
+      <tr><td>Google Ads · Android</td><td><span class="badge b-t1">T1</span></td><td>il caso migliore: campagna, ad group, keyword. Postback = evento proxy, non install</td></tr>
+      <tr><td>Google Ads · iOS</td><td><span class="badge b-t2">T2</span> + <span class="badge b-t1">T1</span> parziale</td><td>T1 solo col doppio ATT (quota da misurare nei nostri dati, non da benchmark). Resto: SKAN + claim first-party via consent <span class="badge b-verify">DA VERIFICARE</span>. ODM spento in EEA: non studiarlo</td></tr>
+      <tr><td>Meta Ads</td><td><span class="badge b-t1">T1</span> Android / <span class="badge b-t2">T2</span> iOS</td><td>Meta è people-based (utenti loggati): la leva vera è advanced matching con email/telefono hashati che già possediamo + audience di esclusione clienti esistenti</td></tr>
+      <tr><td>Apple Search Ads</td><td><span class="badge b-t1">T1</span></td><td><strong>il canale iOS privilegiato:</strong> token AdServices first-party, niente ATT richiesto. Se serve scala iOS misurabile, è qui. (Non appare nella dashboard SKAN: Apple non fa SKAN a se stessa)</td></tr>
+      <tr><td>Play Store Ads</td><td><span class="badge b-t1">T1</span></td><td>non è un canale: è un placement delle App Campaign Google. Zero lavoro extra</td></tr>
+      <tr><td>Sito / SEO / email / SMS / QR</td><td><span class="badge b-t1">T1</span> Android / <span class="badge b-t2">T2</span> iOS</td><td>OneLink ovunque = il determinismo più economico del piano. In più il web è la <strong>superficie di cattura identità</strong>: ogni email presa sul sito è un'install tolta per sempre dal bucket ignoto (T2-persona, anche su iPhone)</td></tr>
+      <tr><td>Referral offline venditori</td><td><span class="badge b-t1">T1</span> + <span class="badge b-t2">T2</span></td><td>QR/short link personale per venditore (granularità singolo venditore); se il venditore crea il profilo nel gestionale, timbro persona ancora prima dell'install: coperto due volte</td></tr>
+      <tr><td>Organico store</td><td>residuale</td><td>contato al 100% per definizione. Su iOS è gonfiato dal paid non riconosciuto: la ripartizione T3 lo raddrizza — è il suo lavoro migliore</td></tr>
+      <tr><td>Passaparola / TV / podcast</td><td><span class="badge b-t3">T3</span></td><td>nessun click esiste, con nessuna tecnologia. Solo survey (+ MMM se ci sarà spend variabile). Irrisolvibile per costruzione, va bene così</td></tr>
+    </table>
+
+    <h3>Il prodotto finale — la tabella di triangolazione (formato)</h3>
+    <p class="sub" style="margin-bottom:10px;">Una riga per canale. Numeri illustrativi, servono solo a mostrare il formato.</p>
+    <table>
+      <tr><th>Canale</th><th>T1 <span class="badge b-t1">certo</span></th><th>T2 <span class="badge b-t2">stima buona</span></th><th>T3 <span class="badge b-t3">statistico</span></th><th>Totale periodo</th></tr>
+      <tr><td>Google Ads · Android</td><td class="num-cell">1.240</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell"><strong>1.240</strong> (certo)</td></tr>
+      <tr><td>Google Ads · iPhone</td><td class="num-cell">210</td><td class="num-cell">480</td><td class="num-cell">+60</td><td class="num-cell"><strong>700–790</strong></td></tr>
+      <tr><td>Sito / email / QR</td><td class="num-cell">620</td><td class="num-cell">85 <em>(persona)</em></td><td class="num-cell">+35</td><td class="num-cell"><strong>705–740</strong></td></tr>
+      <tr><td>Passaparola / altro</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">~220</td><td class="num-cell"><strong>180–260</strong> (stima)</td></tr>
+      <tr><td>Organico vero</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">residuo</td><td class="num-cell"><strong>410–470</strong></td></tr>
+    </table>
+    <p style="font-size:14px; color:var(--muted);">KPI della tabella: <strong>evento proxy e contratti dei soli nuovi clienti</strong> (dalla spina identità), non install. Le install sono la colonna di controllo, non il bersaglio.</p>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap">
+  <div class="wrap">
+    <h2><span class="num">07</span>Roadmap — ordinata per chi deve agire</h2>
+    <p class="sub">Vincolo reale: l'app non la costruiamo noi. Ogni fase è etichettata <code>APP-ENG</code> (serve il team app) o <code>NOI</code> (marketing/growth, zero codice app). Ogni fase produce valore da sola.</p>
+
+    <div class="road">
+      <div class="phase">
+        <div class="ph">FASE 0</div>
+        <div class="txt"><b>Audit fondamenta + una release ben fatta — prima di spendere 1€</b>
+        L'attribuzione non è retroattiva: ogni settimana senza SDK è una settimana di install perse per sempre. Verificare: SDK attivo su entrambi gli OS? <code>setCustomerUserId</code> al login (con che copertura)? prompt ATT mostrato? CMP coi flag DMA? S2S attiva? il backend sa calcolare <code>is_new_customer</code>? quali mercati serve l'app? E poi <strong>una sola release</strong> con dentro tutto (SDK + prompt ATT preparato + banner consensi + aggancio login): i rilasci app sono lenti, farne tre = mesi persi. Tassonomia canali congelata prima del primo dato. <em>Output: 1 pagina con lo stato reale di ogni voce.</em>
+        <span class="who">APP-ENG + NOI</span></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 0.5</div>
+        <div class="txt"><b>I 5 numeri — in parallelo alla Fase 0</b>
+        (1) split install iOS/Android; (2) % install iOS con IDFA — il nostro vero joint ATT rate, non benchmark francesi del 2021; (3) split spesa per canale/OS; (4) % install da clienti esistenti + % con touch web pre-install; (5) <strong>conto economico eventi</strong>: volumi attesi × $0,07/conversione post free-tier (12.000 conversioni nei primi 12 mesi) — quali eventi S2S mandare è una scelta di costo. <em>Questi numeri decidono quanto investire in ogni fase successiva — e chiudono il business case che oggi è assunto, non verificato.</em>
+        <span class="who">NOI</span></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 1</div>
+        <div class="txt"><b>Determinismo T1 — le quattro leve</b>
+        OneLink su sito (Smart Banner), email, SMS, QR, venditori (subito, quasi solo marketing) · integrazione Apple Search Ads · prompt ATT ben preparato · consent flag DMA. Ogni leva è indipendente e porta valore da sola. Dettaglio: <code>arch-b-deep-dive.html</code>.
+        <span class="who">NOI + APP-ENG per prompt e CMP</span></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 2</div>
+        <div class="txt"><b>Survey T3 + evento proxy</b>
+        Survey "come ci hai conosciuto?" alla registrazione (6-8 opzioni fisse = stessa tassonomia canali, ordine casuale, sempre attiva; la risposta viaggia come evento agganciato all'af_id — così si auto-misura contro le etichette T1). In parallelo: analisi funnel storico → scelta evento proxy → wiring postback (solo <code>is_new_customer=true</code>) + schema conversion value su AdAttributionKit + audience di esclusione. <strong>Prototipare la matematica della ripartizione una volta, su dati finti, prima di promettere il rituale.</strong>
+        <span class="who">NOI per analisi e rituale + APP-ENG per survey e wiring</span></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 3</div>
+        <div class="txt"><b>Timbro persona T2 — il web come superficie di cattura</b>
+        Disciplina UTM su ogni campagna/email/QR · campo "canale di primo contatto" sul profilo CRM (si scrive una volta, mai sovrascritto) · CTA "continua con la tua email" dove ha senso (occhio all'attrito: ogni landing in più costa conversion rate) · aggancio al primo accesso in app.
+        <span class="who">NOI + CRM + APP-ENG</span></div>
+      </div>
+      <div class="phase">
+        <div class="ph">SEMPRE</div>
+        <div class="txt"><b>La dashboard di triangolazione</b>
+        Dal momento in cui esistono i primi dati (già dopo la Fase 1) la tabella esce a cadenza fissa e migliora man mano che i tier si aggiungono. Conteggi T1: anche settimanali. Ripartizione T3: mensile finché il campione survey non regge di più.
+        <span class="who">NOI</span></div>
+      </div>
+      <div class="phase">
+        <div class="ph">FASE 4</div>
+        <div class="txt"><b>Layer causale — GeoLift, poi MMM</b>
+        GeoLift quando la spesa lo giustifica (KPI: evento proxy per provincia — su iOS funziona perché contiamo tutto anche senza attribuire), un canale alla volta, dal più costoso. MMM bayesiano (PyMC-Marketing → Meridian) quando c'è storia di spend variabile — il geo-level (20 regioni) accorcia i tempi. Ogni GeoLift = un punto di calibrazione del modello.
+        <span class="who">NOI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COSA NON FARE ===================== -->
+<section id="non-fare">
+  <div class="wrap">
+    <h2><span class="num">08</span>Cosa NON fare (importante quanto il resto)</h2>
+
+    <div class="dontlist">
+      <div class="dont"><div class="x">✕</div><div><b>Non lanciare paid iOS a scala</b> prima che evento proxy + flag new/existing esistano: compreremmo installatori seriali e riconquisteremmo clienti nostri, con dashboard che dicono "tutto benissimo".</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non ottimizzare mai le campagne su "install".</b> È il segnale di default e il bersaglio sbagliato: popolazioni diverse da chi firma contratti.</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non continuare la ricerca su ODM/ICM:</b> spento in EEA per legge. Tempo a valore zero per noi.</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non cercare benchmark ATT esterni:</b> il numero vero (joint rate) è nei nostri dati, Fase 0.5.</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non fare reverse-engineering della riconciliazione SKAN↔Google:</b> verificare la modalità SSOT di AppsFlyer che deduplica per noi, e trattare SKAN come testimone separato. Serve non contare doppio, non capire il meccanismo esatto.</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non partire col MMM senza mesi di storia con spesa variabile:</b> modello senza dati = numeri a caso con l'aria seria.</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non pubblicare mai un numero secco</b> senza tier e forchetta — vietato per costruzione (Regola 3).</div></div>
+      <div class="dont"><div class="x">✕</div><div><b>Non perfezionare oltre la mappatura per-canale:</b> è già al livello di dettaglio utile. Ogni ora in più lì è un'ora tolta alla Fase 0.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DA VERIFICARE ===================== -->
+<section id="aperto">
+  <div class="wrap">
+    <h2><span class="num">09</span>Aperto e dichiarato (non nascosto)</h2>
+
+    <table>
+      <tr><th>Cosa</th><th>Perché conta</th></tr>
+      <tr><td>Business case formale <span class="badge b-verify">APERTO</span></td><td>"MMP = AppsFlyer" è dato per deciso nei doc, ma il criterio (spend mobile ≥10-20k€/mese multi-network) si verifica solo coi numeri della Fase 0.5. Se la decisione è definitiva (contratto), va scritta come ADR in <code>vault/decisions/</code> con chi l'ha presa e perché.</td></tr>
+      <tr><td>Recupero reale dei consent flag DMA <span class="badge b-verify">DA VERIFICARE</span></td><td>quanto attribution first-party di Google sblocca davvero su iOS senza ATT, in EEA. Oggi: leva promettente, evidenza parziale.</td></tr>
+      <tr><td>Modalità SSOT di AppsFlyer</td><td>dedup SKAN vs attribuzione tradizionale: serve per non contare doppio nella dashboard.</td></tr>
+      <tr><td>AdAttributionKit (iOS 17.4+)</td><td>lo schema conversion value si disegna per AAK, non per SKAN legacy.</td></tr>
+      <tr><td>OneLink probabilistico su iOS</td><td>meccanica e conformità policy Apple (zona grigia nota). Non bloccante: con CTA identity-first diventa fallback.</td></tr>
+      <tr><td>Matematica della ripartizione T3</td><td>post-stratificazione con vincoli SKAN: da prototipare su dati finti prima del primo report (Fase 2). Decide anche la cadenza sostenibile.</td></tr>
+      <tr><td>Meta Ads dettagli</td><td>nome click ID, AEM, requisiti SDK — gap #1 delle research notes, il più veloce da chiudere.</td></tr>
+    </table>
+
+    <div class="callout red">
+      <b>Test anti-fumo per i vendor (sempre valido):</b> chiunque venda "AI che ricostruisce l'attribuzione persa" senza dichiarare quale fonte esterna inietta (campione etichettato / variazione esogena / assunzione comportamentale) sta vendendo fumo. L'informazione distrutta on-device non si ricostruisce: si sostituisce con inferenza + esperimenti.
+    </div>
+
+    <div class="callout green">
+      <b>La combinazione, in una frase:</b> spina identità (con flag new/existing) × evento proxy precoce × consent plumbing = ogni altro pezzo — SKAN, OneLink, survey, triangolazione, GeoLift, MMM — smette di essere un cerotto e diventa un consumatore affidabile. I tre pezzi sono <strong>moltiplicati, non sommati</strong>: se uno è zero, il prodotto è zero.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="color:var(--ink); font-weight:600; margin-bottom:10px;">Mappa dei documenti — work/growth/appsflyer/</p>
+    <table>
+      <tr><th>File</th><th>Ruolo</th></tr>
+      <tr><td><code>canonical-architecture.html</code></td><td><strong>questo documento — il disegno che comanda</strong></td></tr>
+      <tr><td><code>attribution-explainer.html</code></td><td>approfondimento: meccanica del tracking canale per canale, trappole, gap (il manuale)</td></tr>
+      <tr><td><code>arch-b-deep-dive.html</code></td><td>approfondimento: le 4 leve del determinismo T1, una per una</td></tr>
+      <tr><td><code>attribution-architectures.html</code></td><td>retroterra: le 5 architetture valutate e perché si arriva a questa</td></tr>
+      <tr><td><code>measurement-architecture.html</code> · <code>-explained.md</code> · <code>-v2.md</code> · <code>tracking-master-plan.html</code></td><td><em>superati da questo doc</em> — storia del ragionamento, non aggiornarli</td></tr>
+      <tr><td><code>Appsflyer_docs/</code></td><td>ricerca grezza: research notes (gap tecnici + fonti), docx, diagrammi step 1-9</td></tr>
+      <tr><td><code>appsflyer-attribution-recap-colleague.md</code></td><td>recap della ricerca meccanica, per chi subentra</td></tr>
+    </table>
+    <p style="margin-top:16px;">Generato 2026-07-07 · sintesi canonical di tutta la ricerca attribution/measurement · tassonomia unica T1/T2/T3.</p>
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>

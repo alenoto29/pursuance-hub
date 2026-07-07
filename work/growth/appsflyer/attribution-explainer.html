@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppsFlyer Attribution — Il Manuale</title>
+<style>
+  :root {
+    --paper: #F7F5F0;
+    --paper-deep: #EFECE4;
+    --ink: #1A1721;
+    --body: #3E3A47;
+    --muted: #7A7585;
+    --purple: #5A52FF;
+    --purple-soft: #EEEDFF;
+    --purple-deep: #3B34C4;
+    --orange: #EA580C;
+    --orange-soft: #FDEBDD;
+    --green: #0E7C4A;
+    --green-soft: #E3F2EA;
+    --line: #DDD8CC;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--paper);
+    color: var(--body);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- top progress bar ---------- */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--purple); z-index: 100; transition: width .1s linear;
+  }
+
+  /* ---------- sticky nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+    background: rgba(247,245,240,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 4px;
+    padding: 10px 24px; overflow-x: auto; white-space: nowrap;
+  }
+  nav .brand {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: 15px; margin-right: 16px; flex-shrink: 0;
+  }
+  nav .brand span { color: var(--purple); }
+  nav a {
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+    color: var(--muted); text-decoration: none; padding: 5px 10px;
+    border-radius: 99px; transition: all .15s;
+  }
+  nav a:hover { color: var(--purple); background: var(--purple-soft); }
+
+  /* ---------- layout ---------- */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+  .wrap-wide { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    padding: 150px 0 70px;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 10%, rgba(90,82,255,.08), transparent),
+      var(--paper);
+  }
+  .hero .kicker {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--purple); margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: clamp(38px, 6vw, 62px); line-height: 1.08; letter-spacing: -.015em;
+    margin-bottom: 26px; max-width: 780px;
+  }
+  .hero h1 em { font-style: italic; color: var(--purple); }
+  .hero .lede {
+    font-size: 20px; line-height: 1.6; max-width: 640px; color: var(--body);
+  }
+  .hero .meta {
+    margin-top: 34px; display: flex; gap: 26px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+  .hero .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- chapters ---------- */
+  section.chapter { padding: 76px 0 30px; }
+  .ch-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 10px; }
+  .ch-num {
+    font-family: var(--serif); font-style: italic; font-size: 60px;
+    color: var(--purple); opacity: .32; line-height: 1; flex-shrink: 0;
+  }
+  .ch-head h2 {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: clamp(27px, 4vw, 36px); letter-spacing: -.01em; line-height: 1.15;
+  }
+  .ch-sub { font-size: 18px; color: var(--muted); margin-bottom: 34px; max-width: 640px; }
+
+  h3 {
+    font-family: var(--serif); color: var(--ink); font-size: 22px;
+    margin: 44px 0 14px; letter-spacing: -.005em;
+  }
+  h4 {
+    font-family: var(--sans); color: var(--ink); font-size: 15px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em; margin: 34px 0 10px;
+  }
+  p { margin-bottom: 16px; max-width: 720px; }
+  p strong, li strong { color: var(--ink); }
+  ul, ol { margin: 0 0 18px 24px; max-width: 700px; }
+  li { margin-bottom: 8px; }
+  code {
+    font-family: var(--mono); font-size: .85em; background: var(--paper-deep);
+    border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--ink);
+  }
+  hr.spacer { border: none; border-top: 1px solid var(--line); margin: 60px 0 0; }
+
+  /* ---------- callout boxes ---------- */
+  .box {
+    border-radius: 10px; padding: 20px 24px; margin: 26px 0; max-width: 720px;
+    border: 1px solid; font-size: 16px;
+  }
+  .box .box-tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; display: block; margin-bottom: 8px; font-weight: 600;
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box-idea { background: var(--purple-soft); border-color: #CDC9FF; }
+  .box-idea .box-tag { color: var(--purple-deep); }
+  .box-warn { background: var(--orange-soft); border-color: #F5C9A8; }
+  .box-warn .box-tag { color: var(--orange); }
+  .box-ok { background: var(--green-soft); border-color: #B7DCC8; }
+  .box-ok .box-tag { color: var(--green); }
+
+  /* ---------- glossary cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 30px 0; }
+  .card {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,23,33,.07); }
+  .card .who {
+    font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--purple);
+    margin-bottom: 6px;
+  }
+  .card .alias { font-size: 12px; color: var(--muted); font-family: var(--mono); font-weight: 400; }
+  .card p { font-size: 14.5px; line-height: 1.55; margin: 0; color: var(--body); }
+  .card .metaphor {
+    display: block; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+    font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink);
+  }
+
+  /* ---------- step list (flow) ---------- */
+  .steps { counter-reset: step; margin: 34px 0; max-width: 760px; }
+  .step {
+    display: grid; grid-template-columns: 46px 1fr; gap: 18px;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .step:last-child { border-bottom: 1px solid var(--line); }
+  .step .n {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--paper);
+    font-family: var(--mono); font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .step.alt .n { background: var(--purple); }
+  .step h5 {
+    font-family: var(--sans); font-size: 16px; font-weight: 700; color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .step h5 .where {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted);
+    letter-spacing: .08em; text-transform: uppercase; margin-left: 8px;
+  }
+  .step p { font-size: 15.5px; margin-bottom: 6px; }
+  .step p:last-child { margin-bottom: 0; }
+
+  /* ---------- diagrams ---------- */
+  figure.diagram {
+    margin: 36px 0; background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: 14px; padding: 26px 20px 16px; overflow-x: auto;
+  }
+  figure.diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+  figure.diagram figcaption {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding: 14px 6px 4px; border-top: 1px dashed var(--line); margin-top: 14px;
+  }
+
+  /* ---------- channel table ---------- */
+  .chan { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 30px 0; background: #fff; }
+  .chan-row {
+    display: grid; grid-template-columns: 200px 110px 1fr; gap: 18px;
+    padding: 18px 22px; border-top: 1px solid var(--line); align-items: start;
+  }
+  .chan-row:first-child { border-top: none; }
+  .chan-row.head {
+    background: var(--paper-deep); font-family: var(--mono); font-size: 11px;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 12px 22px;
+  }
+  .chan-row .name { font-weight: 700; color: var(--ink); font-size: 15px; }
+  .chan-row .name small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .chan-row .desc { font-size: 14.5px; line-height: 1.55; }
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 99px; letter-spacing: .04em; white-space: nowrap;
+  }
+  .badge.done { background: var(--green-soft); color: var(--green); }
+  .badge.todo { background: var(--orange-soft); color: var(--orange); }
+  .badge.zero { background: #FBE2E2; color: #B42318; }
+
+  /* ---------- trap list ---------- */
+  .trap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 18px 0;
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 760px;
+    background: #fff;
+  }
+  .trap > div { padding: 16px 20px; font-size: 14.5px; line-height: 1.55; }
+  .trap .wrong { background: #FBE2E2; border-right: 1px solid var(--line); }
+  .trap .right { background: var(--green-soft); }
+  .trap .lbl {
+    display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .trap .wrong .lbl { color: #B42318; }
+  .trap .right .lbl { color: var(--green); }
+
+  /* ---------- gap / todo ---------- */
+  .gaps { margin: 30px 0; max-width: 760px; }
+  .gap {
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start;
+    padding: 16px 0; border-top: 1px solid var(--line);
+  }
+  .gap:last-child { border-bottom: 1px solid var(--line); }
+  .gap .gn {
+    font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--orange);
+    background: var(--orange-soft); width: 30px; height: 30px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .gap b { color: var(--ink); }
+  .gap p { font-size: 15px; margin: 3px 0 0; }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 70px; border-top: 1px solid var(--line); background: var(--paper-deep);
+    padding: 44px 0 60px; font-size: 14px; color: var(--muted);
+  }
+  footer h4 { margin-top: 0; }
+  footer li { font-family: var(--mono); font-size: 13px; }
+
+  /* ---------- reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media (max-width: 720px) {
+    .chan-row { grid-template-columns: 1fr; gap: 8px; }
+    .trap { grid-template-columns: 1fr; }
+    .trap .wrong { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+
+  /* ---------- svg shared ---------- */
+  text { font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; }
+  .svg-mono { font-family: "SF Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <span class="brand">AppsFlyer <span>/ Attribution</span></span>
+  <a href="#problema">Il problema</a>
+  <a href="#personaggi">Personaggi</a>
+  <a href="#modello">Modello mentale</a>
+  <a href="#android">Android</a>
+  <a href="#ios">iOS</a>
+  <a href="#canali">Canali</a>
+  <a href="#trappole">Trappole</a>
+  <a href="#gap">Gap aperti</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Papernest · Growth · Mobile Attribution</div>
+    <h1>Come facciamo a sapere <em>da dove arriva</em> ogni installazione della nostra app</h1>
+    <p class="lede">Tutto quello che serve per capire il tracking AppsFlyer — dai concetti base al flusso completo, canale per canale, sistema operativo per sistema operativo. Scritto per chi parte da zero.</p>
+    <div class="meta">
+      <span>Lettura <b>~25 min</b></span>
+      <span>Stato <b>Google Ads mappato · altri canali in corso</b></span>
+      <span>Fonte <b>appsflyer-attribution-by-channel.docx + research notes</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<section class="chapter" id="problema">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">01</span><h2>Il problema, in una frase</h2></div>
+    <p class="ch-sub reveal">Perché tutto questo apparato esiste, e perché non è banale.</p>
+
+    <p class="reveal">Spendiamo budget su più canali pubblicitari — Google Ads, Meta Ads, Apple Ads — per far installare la nostra app. Per decidere dove investire, dobbiamo rispondere a due domande:</p>
+    <ol class="reveal">
+      <li><strong>Attribuzione:</strong> questa installazione è arrivata da quale annuncio, di quale campagna, su quale canale?</li>
+      <li><strong>Identità:</strong> questa installazione corrisponde a quale utente nel nostro CRM (il nostro <code>ppn_id</code>)?</li>
+    </ol>
+    <p class="reveal">Sul web questo è relativamente facile: l'utente clicca un link, arriva sul nostro sito nella stessa sessione, e i parametri del click viaggiano nell'URL. <strong>Sul mobile no.</strong> Tra il click sull'annuncio e l'apertura della nostra app c'è di mezzo un passaggio che spezza tutto:</p>
+
+    <div class="box box-idea reveal">
+      <span class="box-tag">Il concetto chiave</span>
+      <p>Lo store (Play Store su Android, App Store su iOS) è un <strong>muro</strong> tra il click e l'installazione. L'utente clicca l'annuncio in un'app, viene portato allo store, scarica, e apre la nostra app <em>anche ore dopo</em>. Non c'è nessun URL, nessun cookie, nessuna sessione che sopravviva a quel passaggio. Tutta l'ingegneria dell'attribuzione mobile esiste per <strong>scavalcare quel muro</strong>.</p>
+    </div>
+
+    <p class="reveal">Una metafora che regge per tutto il documento: un locale notturno distribuisce volantini in giro per la città tramite promoter diversi. Il buttafuori vede chi entra, ma non sa chi gli ha dato il volantino. Come fai a pagare il promoter giusto? O metti un <em>codice sul volantino</em> che il cliente consegna all'ingresso (il referrer di Android), o <em>riconosci la persona</em> perché il promoter ti ha detto che faccia aveva (il device ID), o <em>tiri a indovinare</em> in base a orario e zona (il matching probabilistico). Sono esattamente le tre strategie che vedrai in tutto il resto.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="personaggi">
+  <div class="wrap-wide">
+    <div class="wrap" style="padding:0">
+      <div class="ch-head reveal"><span class="ch-num">02</span><h2>I personaggi</h2></div>
+      <p class="ch-sub reveal">Tutte le sigle che incontrerai, spiegate una volta sola. Torna qui ogni volta che ti perdi.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <div class="who">AppsFlyer <span class="alias">— l'MMP</span></div>
+        <p>Mobile Measurement Partner: una società <em>indipendente</em> certificata dai grandi network pubblicitari per misurare l'attribuzione in modo neutrale. Google e Meta si auto-attribuirebbero volentieri ogni installazione; AppsFlyer fa da arbitro.</p>
+        <span class="metaphor">L'arbitro della partita: non gioca, decide chi ha segnato.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">af_id <span class="alias">— AppsFlyer ID</span></div>
+        <p>Generato dall'SDK AppsFlyer a ogni nuova installazione. Identifica <em>quella installazione su quel device</em>. Esiste sempre, indipendentemente dall'esito dell'attribuzione (anche se l'install risulta organica).</p>
+        <span class="metaphor">La targhetta che l'arbitro attacca a ogni nuovo arrivato.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">ppn_id <span class="alias">— Customer User ID</span></div>
+        <p>Il nostro ID interno CRM. Si aggancia all'af_id con la chiamata SDK <code>setCustomerUserId()</code>, fatta <strong>al login</strong> — non all'install, perché all'install l'utente è ancora anonimo.</p>
+        <span class="metaphor">Il nome vero della persona, che scopri solo quando si presenta.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">GAID / IDFA <span class="alias">— device ID pubblicitari</span></div>
+        <p>L'ID pubblicitario del telefono: GAID su Android (letto liberamente da Play Services), IDFA su iOS (dietro consenso ATT). È il <strong>segnale primario</strong> per il matching, su entrambe le piattaforme.</p>
+        <span class="metaphor">La faccia della persona: se due testimoni la descrivono uguale, è lei.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">gclid <span class="alias">— Google Click ID</span></div>
+        <p>Lo "scontrino" che Google genera a <em>ogni</em> click su un annuncio, sempre, a prescindere da come verrà usato. Nel matching è solo il <strong>fallback</strong> quando manca il device ID. Meta ha un equivalente proprio (nome da verificare).</p>
+        <span class="metaphor">Il codice sul volantino.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">SRN <span class="alias">— Self-Reporting Network</span></div>
+        <p>I grandi network (Google, Meta, TikTok…) che non usano i classici link di attribuzione di AppsFlyer: tengono il <em>proprio</em> log dei click e rispondono alle domande dell'MMP. "Chiedi a me, il registro ce l'ho io."</p>
+        <span class="metaphor">Il promoter che tiene il suo registro privato dei volantini distribuiti.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">Link ID <span class="alias">— il canale privato</span></div>
+        <p>L'integrazione riservata tra AppsFlyer e Google: un canale privato accessibile solo agli MMP certificati (non è un'API pubblica). Ci passano sia le richieste di claim sia i postback verso Google Ads.</p>
+        <span class="metaphor">La linea telefonica diretta arbitro ↔ promoter.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">Install Referrer <span class="alias">— solo Android</span></div>
+        <p>Il meccanismo del Play Store che porta un "bigliettino" (referrer criptato con dentro il gclid) attraverso l'installazione, dall'annuncio fino alla prima apertura dell'app. <strong>Su iOS non esiste nulla di equivalente.</strong></p>
+        <span class="metaphor">Il bigliettino infilato sotto la porta durante il trasloco.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">ATT <span class="alias">— App Tracking Transparency</span></div>
+        <p>Il framework di consenso di Apple: per leggere l'IDFA serve l'ok esplicito dell'utente, <strong>app per app</strong> (non a livello di sistema). Opt-in medio globale ~35%. È il motivo per cui iOS è tutto più difficile.</p>
+        <span class="metaphor">Il cartello "vietato fotografare" che ogni negozio decide per sé.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">SKAdNetwork <span class="alias">— SKAN</span></div>
+        <p>Il sistema di attribuzione <em>di Apple stessa</em>: binario completamente separato, decide Apple e manda il postback direttamente a Google Ads, con 24–72h di ritardo, in forma aggregata, senza device ID. <strong>AppsFlyer non è coinvolto.</strong></p>
+        <span class="metaphor">Il notaio di stato che manda il verbale per posta, giorni dopo, senza nomi.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">ODM / ICM <span class="alias">— il fallback di Google su iOS</span></div>
+        <p>On-Device / Integrated Conversion Measurement: quando manca l'IDFA, un modello statistico di Google gira <em>direttamente sul telefono</em> (via Firebase o SDK dedicato) e produce un claim probabilistico — solo campagna, niente ad group. AppsFlyer lo valida con un proprio modello prima di accettarlo. <strong>Inattivo in EEA/UK/Svizzera.</strong></p>
+        <span class="metaphor">L'indovino: bravo, ma non gli si chiede il numero civico.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">OneLink <span class="alias">— i link di AppsFlyer</span></div>
+        <p>Link intelligenti di AppsFlyer per i canali <em>nostri</em> (sito, email, SMS, QR code): qui è AppsFlyer stesso a loggare il click, senza SRN e senza Link ID. Referrer deterministico su Android, matching probabilistico (di AppsFlyer) su iOS.</p>
+        <span class="metaphor">I volantini che distribuiamo noi in prima persona: il registro lo tiene l'arbitro.</span>
+      </div>
+      <div class="card reveal">
+        <div class="who">S2S Events API <span class="alias">— server-to-server</span></div>
+        <p>Il canale con cui <em>il nostro backend</em> manda eventi ad AppsFlyer (con af_id obbligatorio + campi custom, es. LTV dal CRM). Identico su ogni piattaforma, indipendente dall'attribuzione.</p>
+        <span class="metaphor">Il fax dell'ufficio verso l'arbitro: "quel cliente ha comprato".</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="modello">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">03</span><h2>Il modello mentale: il muro e i tre modi per scavalcarlo</h2></div>
+    <p class="ch-sub reveal">Se ti ricordi solo una cosa di tutto il documento, che sia questo diagramma.</p>
+
+    <p class="reveal">Ogni installazione ha due mondi: il <strong>mondo del click</strong> (l'utente vede e clicca l'annuncio dentro un'app publisher) e il <strong>mondo dell'install</strong> (l'utente apre la nostra app per la prima volta). In mezzo, il muro dello store. L'attribuzione è l'arte di dimostrare che la persona nei due mondi è la stessa.</p>
+
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramma del muro dello store tra mondo del click e mondo dell'install">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5A52FF"/>
+          </marker>
+          <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+          </marker>
+        </defs>
+
+        <!-- zone labels -->
+        <text x="185" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#63697F" letter-spacing="2">MONDO DEL CLICK</text>
+        <text x="815" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#63697F" letter-spacing="2">MONDO DELL'INSTALL</text>
+
+        <!-- left world -->
+        <rect x="60" y="60" width="250" height="120" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="185" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">App publisher</text>
+        <text x="185" y="118" text-anchor="middle" font-size="12.5" fill="#63697F">l'utente vede e clicca l'annuncio</text>
+        <text x="185" y="152" text-anchor="middle" font-size="12" fill="#3B34C4" class="svg-mono">conosce: device ID + click ID</text>
+
+        <rect x="60" y="210" width="250" height="100" rx="12" fill="#FFFFFF" stroke="#63697F" stroke-width="1.2"/>
+        <text x="185" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">Network (Google/Meta)</text>
+        <text x="185" y="270" text-anchor="middle" font-size="12.5" fill="#63697F">logga: click ID + device ID</text>
+        <text x="185" y="288" text-anchor="middle" font-size="12.5" fill="#63697F">+ dati campagna</text>
+        <line x1="185" y1="180" x2="185" y2="210" stroke="#5A52FF" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- the wall -->
+        <rect x="452" y="60" width="96" height="340" rx="10" fill="#F1F1F4" stroke="#63697F" stroke-width="1.5"/>
+        <text x="500" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721" transform="rotate(-90 500 230)">LO STORE  ·  IL MURO</text>
+
+        <!-- right world -->
+        <rect x="690" y="60" width="250" height="120" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="815" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">La nostra app</text>
+        <text x="815" y="118" text-anchor="middle" font-size="12.5" fill="#63697F">SDK AppsFlyer al primo avvio</text>
+        <text x="815" y="152" text-anchor="middle" font-size="12" fill="#3B34C4" class="svg-mono">genera: af_id · legge: device ID</text>
+
+        <rect x="690" y="210" width="250" height="100" rx="12" fill="#FFFFFF" stroke="#63697F" stroke-width="1.2"/>
+        <text x="815" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1721">AppsFlyer (server)</text>
+        <text x="815" y="270" text-anchor="middle" font-size="12.5" fill="#63697F">chiede ai network: "è tuo?"</text>
+        <text x="815" y="288" text-anchor="middle" font-size="12.5" fill="#63697F">e decide l'attribuzione</text>
+        <line x1="815" y1="180" x2="815" y2="210" stroke="#5A52FF" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- three crossing strategies -->
+        <line x1="310" y1="335" x2="690" y2="335" stroke="#0E7C4A" stroke-width="2" marker-end="url(#arr)" style="stroke:#0E7C4A"/>
+        <rect x="380" y="318" width="240" height="32" rx="16" fill="#E3F2EA" stroke="#0E7C4A"/>
+        <text x="500" y="339" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0E7C4A">1 · REFERRER (solo Android)</text>
+
+        <line x1="310" y1="380" x2="690" y2="380" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="380" y="363" width="240" height="32" rx="16" fill="#EEEDFF" stroke="#5A52FF"/>
+        <text x="500" y="384" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3B34C4">2 · MATCH SUL DEVICE ID</text>
+
+        <line x1="310" y1="425" x2="690" y2="425" stroke="#EA580C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrOrange)"/>
+        <rect x="380" y="408" width="240" height="32" rx="16" fill="#FDEBDD" stroke="#EA580C"/>
+        <text x="500" y="429" text-anchor="middle" font-size="12.5" font-weight="700" fill="#EA580C">3 · PROBABILISTICO (stima)</text>
+      </svg>
+      <figcaption>Le tre strategie per collegare click e install attraverso il muro dello store. Ogni canale/OS ne usa una combinazione diversa.</figcaption>
+    </figure>
+
+    <h3 class="reveal">Le tre strategie, in ordine di affidabilità</h3>
+    <ol class="reveal">
+      <li><strong>Il bigliettino attraverso il muro (referrer).</strong> Il Play Store accetta di trasportare un parametro criptato dall'annuncio fino alla prima apertura dell'app. Deterministico, perfetto. <em>Esiste solo su Android</em> — l'App Store non ha nulla del genere, ed è una differenza strutturale, non un dettaglio.</li>
+      <li><strong>Il riconoscimento facciale (device ID).</strong> L'app publisher legge il device ID al click e lo passa al network, che lo logga. Al primo avvio, l'SDK legge lo stesso device ID e AppsFlyer chiede al network: "hai un click con questo ID?". Se sì, match deterministico. Su Android il GAID si legge liberamente; su iOS l'IDFA richiede il doppio consenso ATT (ne parliamo al capitolo 5).</li>
+      <li><strong>L'indovino (probabilistico).</strong> Quando mancano sia referrer sia device ID, si stima: modelli statistici su segnali deboli (IP, timestamp, tipo di device). È il mondo di ODM/ICM di Google e del fingerprinting di AppsFlyer per OneLink su iOS. Risposta meno granulare e non garantita.</li>
+    </ol>
+
+    <div class="box box-idea reveal">
+      <span class="box-tag">Chi decide, alla fine?</span>
+      <p>Sempre <strong>il server di AppsFlyer</strong> (con un'eccezione: SKAdNetwork, dove decide Apple e AppsFlyer resta fuori). Al primo avvio dell'app, AppsFlyer interroga <em>in parallelo</em> tutte le fonti connesse. Chi risponde con un claim valido si prende l'attribuzione; se nessuno rivendica il click entro la lookback window, l'installazione è <strong>Organic</strong>. E qualunque sia l'esito, tutto il resto — af_id, aggancio ppn_id, eventi S2S — funziona uguale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="android">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">04</span><h2>Il flusso di riferimento: Google Ads × Android</h2></div>
+    <p class="ch-sub reveal">Il primo flusso mappato per intero. Tutti gli altri canali sono descritti come differenze rispetto a questo. Impara questo, e hai il 70% di tutto.</p>
+
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flusso Google Ads Android in 9 passi">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5A52FF"/>
+          </marker>
+          <marker id="arr2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#63697F"/>
+          </marker>
+        </defs>
+
+        <!-- Row 1: click journey -->
+        <rect x="30" y="50" width="200" height="90" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="130" y="85" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">App publisher</text>
+        <text x="130" y="106" text-anchor="middle" font-size="11.5" fill="#63697F">Search / YouTube / Display</text>
+        <text x="130" y="124" text-anchor="middle" font-size="11" fill="#3B34C4" class="svg-mono">legge GAID (locale)</text>
+
+        <rect x="320" y="50" width="200" height="90" rx="12" fill="#FFFFFF" stroke="#63697F" stroke-width="1.2"/>
+        <text x="420" y="85" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">Google Ads</text>
+        <text x="420" y="106" text-anchor="middle" font-size="11.5" fill="#63697F">genera gclid, logga</text>
+        <text x="420" y="124" text-anchor="middle" font-size="11" fill="#3B34C4" class="svg-mono">{gclid + GAID + campagna}</text>
+
+        <rect x="610" y="50" width="180" height="90" rx="12" fill="#F1F1F4" stroke="#63697F" stroke-width="1.5"/>
+        <text x="700" y="85" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">Play Store</text>
+        <text x="700" y="106" text-anchor="middle" font-size="11.5" fill="#63697F">salva il referrer in locale</text>
+        <text x="700" y="124" text-anchor="middle" font-size="11" fill="#63697F">senza elaborarlo</text>
+
+        <rect x="880" y="50" width="210" height="90" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="985" y="85" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">La nostra app</text>
+        <text x="985" y="106" text-anchor="middle" font-size="11.5" fill="#63697F">SDK AppsFlyer, primo avvio</text>
+        <text x="985" y="124" text-anchor="middle" font-size="11" fill="#3B34C4" class="svg-mono">legge GAID + referrer, crea af_id</text>
+
+        <!-- arrows row 1 -->
+        <line x1="230" y1="95" x2="318" y2="95" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr2)"/>
+        <circle cx="274" cy="95" r="13" fill="#1A1721"/><text x="274" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">1</text>
+        <text x="274" y="70" text-anchor="middle" font-size="10.5" fill="#63697F" class="svg-mono">click + GAID</text>
+
+        <line x1="520" y1="95" x2="608" y2="95" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr2)"/>
+        <circle cx="564" cy="95" r="13" fill="#1A1721"/><text x="564" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">2</text>
+        <text x="564" y="70" text-anchor="middle" font-size="10.5" fill="#63697F" class="svg-mono">redirect + referrer</text>
+
+        <line x1="790" y1="95" x2="878" y2="95" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr2)"/>
+        <circle cx="834" cy="95" r="13" fill="#1A1721"/><text x="834" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">3</text>
+        <text x="834" y="70" text-anchor="middle" font-size="10.5" fill="#63697F" class="svg-mono">install</text>
+
+        <!-- Row 2 -->
+        <rect x="610" y="270" width="240" height="100" rx="12" fill="#5A52FF"/>
+        <text x="730" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">AppsFlyer (server)</text>
+        <text x="730" y="330" text-anchor="middle" font-size="11.5" fill="#DDDBFF">riceve tutto, interroga le fonti,</text>
+        <text x="730" y="347" text-anchor="middle" font-size="11.5" fill="#DDDBFF">decide l'attribuzione</text>
+
+        <rect x="180" y="270" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#63697F" stroke-width="1.2"/>
+        <text x="290" y="305" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">Google Ads</text>
+        <text x="290" y="327" text-anchor="middle" font-size="11.5" fill="#63697F">consulta il suo log dei click</text>
+        <text x="290" y="345" text-anchor="middle" font-size="11.5" fill="#63697F">risponde: claim / no claim</text>
+
+        <!-- app -> appsflyer -->
+        <line x1="985" y1="140" x2="985" y2="230" stroke="#5A52FF" stroke-width="2"/>
+        <line x1="985" y1="230" x2="860" y2="300" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr2)"/>
+        <circle cx="985" cy="185" r="13" fill="#1A1721"/><text x="985" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">4</text>
+        <text x="1002" y="190" font-size="10.5" fill="#63697F" class="svg-mono">af_id + GAID + referrer</text>
+
+        <!-- link id bidirectional -->
+        <line x1="610" y1="300" x2="402" y2="300" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr2)"/>
+        <circle cx="506" cy="300" r="13" fill="#5A52FF"/><text x="506" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">5</text>
+        <text x="506" y="278" text-anchor="middle" font-size="10.5" fill="#3B34C4" class="svg-mono">LINK ID: "hai questo GAID?"</text>
+
+        <line x1="402" y1="340" x2="610" y2="340" stroke="#63697F" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr2g)"/>
+        <text x="506" y="362" text-anchor="middle" font-size="10.5" fill="#63697F" class="svg-mono">claim: campagna + ad group + kw</text>
+
+        <!-- postback 8 -->
+        <path d="M 620 380 Q 440 440 300 372" fill="none" stroke="#63697F" stroke-width="2" marker-end="url(#arr2g)"/>
+        <circle cx="455" cy="416" r="13" fill="#1A1721"/><text x="455" y="421" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">8</text>
+        <text x="455" y="446" text-anchor="middle" font-size="10.5" fill="#63697F" class="svg-mono">postback eventi (via Link ID)</text>
+
+        <!-- PPN backend -->
+        <rect x="880" y="420" width="210" height="100" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="985" y="458" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">Backend PPN</text>
+        <text x="985" y="480" text-anchor="middle" font-size="11.5" fill="#63697F">CRM · login · eventi</text>
+
+        <line x1="930" y1="420" x2="800" y2="372" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr2)"/>
+        <circle cx="862" cy="392" r="13" fill="#1A1721"/><text x="862" y="397" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">6</text>
+        <text x="920" y="392" font-size="10.5" fill="#63697F" class="svg-mono">login: af_id ↔ ppn_id</text>
+
+        <line x1="1000" y1="420" x2="850" y2="365" stroke="#5A52FF" stroke-width="0" />
+        <path d="M 985 420 Q 1010 370 860 345" fill="none" stroke="#5A52FF" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
+        <circle cx="990" cy="382" r="13" fill="#1A1721"/><text x="990" y="387" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">7</text>
+        <text x="1048" y="382" font-size="10.5" fill="#63697F" class="svg-mono">S2S events</text>
+
+        <!-- step 9 note -->
+        <rect x="30" y="440" width="330" height="80" rx="12" fill="#F1F1F4" stroke="#63697F" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <circle cx="62" cy="470" r="13" fill="#1A1721"/><text x="62" y="475" text-anchor="middle" font-size="12" font-weight="700" fill="#F7F5F0">9</text>
+        <text x="85" y="466" font-size="12.5" font-weight="700" fill="#1A1721">Nessun claim da nessuna fonte?</text>
+        <text x="85" y="486" font-size="11.5" fill="#63697F">→ Organic. Tutto il resto (af_id, ppn_id,</text>
+        <text x="85" y="503" font-size="11.5" fill="#63697F">S2S) funziona comunque.</text>
+      </svg>
+      <figcaption>Google Ads × Android, step 1–9. Stessa numerazione del docx e dei diagrammi in Appsflyer_docs/.</figcaption>
+    </figure>
+
+    <h3 class="reveal">I nove passi, raccontati</h3>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><div>
+        <h5>Il click <span class="where">app publisher → Google</span></h5>
+        <p>L'utente clicca un annuncio Google dentro un'app publisher (Google Search, YouTube, o un'app terza del network Display). L'app publisher legge il <strong>GAID in locale</strong> da Play Services — su Android non serve alcun consenso — e lo manda a Google insieme al click. Google genera il <strong>gclid</strong> e salva tutto insieme nel proprio log interno: <code>gclid + GAID + dati campagna</code>. Questa riga di log è il tesoro che verrà consultato dopo.</p>
+      </div></div>
+      <div class="step reveal"><div class="n">2</div><div>
+        <h5>Il redirect <span class="where">Google → Play Store</span></h5>
+        <p>Google Ads reindirizza l'utente al Play Store, aggiungendo all'URL un <strong>referrer criptato</strong> che contiene il gclid. È il bigliettino che attraverserà il muro.</p>
+      </div></div>
+      <div class="step reveal"><div class="n">3</div><div>
+        <h5>Lo store fa il postino <span class="where">Play Store</span></h5>
+        <p>Il Play Store salva quel referrer in locale, associato al pacchetto della nostra app. Non lo elabora, non lo legge: fa solo da custode fino al primo avvio.</p>
+      </div></div>
+      <div class="step reveal"><div class="n">4</div><div>
+        <h5>Primo avvio: l'SDK raccoglie tutto <span class="where">la nostra app → AppsFlyer</span></h5>
+        <p>L'utente installa e apre l'app. L'SDK AppsFlyer legge <strong>in locale</strong> sia il GAID (Play Services) sia il referrer (Install Referrer API) — nessuna chiamata di rete serve per queste due letture. Genera l'<strong>af_id</strong> e spedisce il pacchetto completo <code>{af_id, GAID, referrer}</code> ai server di AppsFlyer. Questa è la prima vera chiamata di rete di tutto il flusso.</p>
+      </div></div>
+      <div class="step reveal alt"><div class="n">5</div><div>
+        <h5>L'attribuzione: il server chiede a Google <span class="where">AppsFlyer ⇄ Google, via Link ID</span></h5>
+        <p>È il <strong>server di AppsFlyer</strong> — non l'SDK — a interrogare Google tramite l'integrazione Link ID. Manda il <strong>GAID come segnale primario</strong>; il gclid è solo il fallback se il GAID manca. Google confronta col proprio log e risponde con un <strong>claim</strong> (campagna, ad group, keyword) oppure con niente. Contro-intuitivo ma fondamentale: il device ID vince sullo "scontrino del click".</p>
+      </div></div>
+      <div class="step reveal"><div class="n">6</div><div>
+        <h5>Il login: l'utente smette di essere anonimo <span class="where">app → AppsFlyer</span></h5>
+        <p>Quando l'utente fa login, l'app chiama <code>setCustomerUserId(ppn_id)</code>: la coppia <strong>af_id ↔ ppn_id</strong> arriva ad AppsFlyer, e da quel momento l'installazione è collegata al nostro utente CRM. Identico su ogni piattaforma e su ogni canale.</p>
+      </div></div>
+      <div class="step reveal"><div class="n">7</div><div>
+        <h5>Gli eventi dal backend <span class="where">backend PPN → AppsFlyer</span></h5>
+        <p>Dal nostro backend possiamo mandare eventi via <strong>S2S Events API</strong> — con af_id obbligatorio più qualsiasi campo custom (es. LTV dal CRM). Anche questo identico ovunque. Attenzione: ciò che puoi mandare ad AppsFlyer <em>non</em> coincide con ciò che il postback del network accetterà (vedi step 8).</p>
+      </div></div>
+      <div class="step reveal"><div class="n">8</div><div>
+        <h5>Il postback: AppsFlyer riferisce a Google <span class="where">AppsFlyer → Google, via Link ID</span></h5>
+        <p>AppsFlyer rimanda a Google Ads gli eventi selezionati — sempre via <strong>Link ID</strong>, non tramite l'API pubblica di Google Ads (quella è riservata alle conversioni web/PC/console). Match su GAID, poi gclid; se nessuno dei due, l'evento non arriva. La config permette di mandare postback anche per utenti non attribuiti a Google ("all media sources, including organic").</p>
+      </div></div>
+      <div class="step reveal"><div class="n">9</div><div>
+        <h5>E se non veniva da Google? <span class="where">AppsFlyer</span></h5>
+        <p>La valutazione avviene <strong>in parallelo su tutte le fonti connesse</strong>, non in sequenza. Se nessuna rivendica il click entro la lookback window, l'installazione diventa <strong>Organic</strong>. Tutto ciò che sta a valle — af_id, mapping ppn_id, S2S — funziona comunque, qualunque sia l'esito.</p>
+      </div></div>
+    </div>
+
+    <div class="box box-ok reveal">
+      <span class="box-tag">Bonus verificato</span>
+      <p><strong>Play Store Ads non è un canale separato.</strong> È solo uno dei placement delle stesse App Campaign di Google Ads (insieme a Search, YouTube, Display, Discover). Stesso meccanismo end-to-end, nessun lavoro aggiuntivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="ios">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">05</span><h2>iOS: cosa si rompe (quasi tutto)</h2></div>
+    <p class="ch-sub reveal">Stesso canale — Google Ads — ma su iPhone. Le differenze non sono di dettaglio: sono strutturali.</p>
+
+    <h3 class="reveal">Rottura n.1 — Il bigliettino non esiste</h3>
+    <p class="reveal">L'App Store <strong>non ha un equivalente dell'Install Referrer</strong>. Niente viaggia attraverso il flusso di installazione. Delle tre strategie del capitolo 3, la prima (la più affidabile) è semplicemente assente. Restano il device ID e l'indovino.</p>
+
+    <h3 class="reveal">Rottura n.2 — La faccia è coperta (ATT)</h3>
+    <p class="reveal">Il device ID di iOS (IDFA) esiste, ma per leggerlo serve il consenso esplicito dell'utente tramite <strong>ATT</strong>, concesso <em>app per app</em>. E qui sta il punto che quasi tutti sottovalutano: per un match deterministico serve un <strong>doppio consenso</strong>:</p>
+    <ul class="reveal">
+      <li>nell'<strong>app publisher</strong> che mostra l'annuncio (per riportare l'IDFA al momento del click), <em>e</em></li>
+      <li>nella <strong>nostra app</strong> una volta installata (perché l'SDK possa leggere l'IDFA).</li>
+    </ul>
+    <p class="reveal">Se manca anche uno solo dei due, niente match diretto. Facciamo i conti: opt-in medio globale ~35% (Adjust, Q2 2025); la Francia è sopra media, ~48–55%. Prendendo il valore alto e assumendo (semplificando) indipendenza tra le due decisioni: <strong>50% × 50% ≈ 25%</strong> — solo un'installazione su quattro ha il consenso in entrambe le app. Nella realtà un po' di più (chi accetta una volta tende ad accettare anche altrove), ma resta una minoranza. <em>Questo</em> è il motivo per cui esistono tutti i meccanismi di fallback che seguono.</p>
+    <p class="reveal">Dettagli utili: l'IDFA è fornito da Apple (framework AdSupport), non da Google — Google è solo un destinatario. Esiste anche l'<strong>IDFV</strong> (stesso valore per tutte le app di uno stesso sviluppatore sul device, senza consenso), usato come segnale per ODM ma inutile per il matching cross-sviluppatore.</p>
+
+    <h3 class="reveal">Rottura n.3 — Entra in scena l'indovino (ODM/ICM)</h3>
+    <p class="reveal">Quando manca l'IDFA, Google usa <strong>ODM/ICM</strong> (On-Device / Integrated Conversion Measurement): tramite il Firebase SDK o l'SDK standalone Google ODM, un modello statistico gira <em>direttamente sul telefono</em> e produce un claim probabilistico. Caratteristiche da ricordare:</p>
+    <ul class="reveal">
+      <li>Risposta povera: <strong>solo campagna e campaign ID</strong> — niente ad group, niente creatività; timestamp arrotondato a 15 minuti.</li>
+      <li>Il matching avviene on-device: nessun dato identificabile dovrebbe lasciare il telefono.</li>
+      <li>AppsFlyer non si fida ciecamente: valida il claim con un <strong>proprio modello probabilistico indipendente</strong> prima di accettarlo (logica interna non pubblica).</li>
+    </ul>
+    <div class="box box-warn reveal">
+      <span class="box-tag">Attenzione — rilevante per noi</span>
+      <p><strong>ODM è inattivo in EEA/UK/Svizzera.</strong> Per i nostri mercati europei (Italia, Francia) questo fallback non c'è: su iOS senza consenso ATT si dipende ancora di più da SKAdNetwork.</p>
+    </div>
+
+    <h3 class="reveal">Il binario parallelo: SKAdNetwork</h3>
+    <p class="reveal">In parallelo a tutto ciò esiste <strong>SKAdNetwork (SKAN)</strong>, il sistema di attribuzione di Apple stessa. Non è un fallback dentro il flusso AppsFlyer: è un <strong>binario completamente separato</strong>:</p>
+    <ul class="reveal">
+      <li>È <strong>Apple</strong> a decidere l'attribuzione, non AppsFlyer, non Google.</li>
+      <li>Apple manda il postback <strong>direttamente a Google Ads</strong>, con 24–72h di ritardo, senza device ID, in forma aggregata.</li>
+      <li><strong>AppsFlyer non è coinvolto</strong> in questo scambio. Come i due numeri si riconciliano nella reportistica è uno dei gap aperti (capitolo 8).</li>
+      <li>Curiosità di reporting: le install da Apple Search Ads <em>non compaiono</em> nella dashboard SKAdNetwork.</li>
+    </ul>
+
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flusso Google Ads iOS con SKAdNetwork">
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5A52FF"/>
+          </marker>
+          <marker id="arr3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#63697F"/>
+          </marker>
+          <marker id="arr3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+          </marker>
+        </defs>
+
+        <!-- SKAN box top -->
+        <rect x="380" y="20" width="360" height="70" rx="12" fill="#F1F1F4" stroke="#63697F" stroke-width="1.5"/>
+        <text x="560" y="48" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">Apple · SKAdNetwork</text>
+        <text x="560" y="70" text-anchor="middle" font-size="11.5" fill="#63697F">binario separato: decide Apple, aggregato, 24–72h</text>
+
+        <!-- row: publisher, google, app store, our app -->
+        <rect x="30" y="150" width="200" height="100" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="130" y="185" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">App publisher</text>
+        <text x="130" y="207" text-anchor="middle" font-size="11" fill="#EA580C" class="svg-mono">IDFA solo con ATT ✓ (qui)</text>
+        <text x="130" y="226" text-anchor="middle" font-size="11.5" fill="#63697F">click + (forse) IDFA</text>
+
+        <rect x="320" y="150" width="200" height="100" rx="12" fill="#FFFFFF" stroke="#63697F" stroke-width="1.2"/>
+        <text x="420" y="185" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">Google Ads</text>
+        <text x="420" y="207" text-anchor="middle" font-size="11.5" fill="#63697F">logga il click</text>
+        <text x="420" y="226" text-anchor="middle" font-size="11" fill="#3B34C4" class="svg-mono">gclid / gbraid / odm_info</text>
+
+        <rect x="610" y="150" width="180" height="100" rx="12" fill="#F1F1F4" stroke="#63697F" stroke-width="1.5"/>
+        <text x="700" y="185" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">App Store</text>
+        <text x="700" y="210" text-anchor="middle" font-size="11.5" fill="#EA580C" font-weight="700">✗ nessun referrer</text>
+        <text x="700" y="228" text-anchor="middle" font-size="11" fill="#63697F">niente passa di qui</text>
+
+        <rect x="880" y="150" width="210" height="100" rx="12" fill="#EEEDFF" stroke="#5A52FF" stroke-width="1.5"/>
+        <text x="985" y="180" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1A1721">La nostra app</text>
+        <text x="985" y="200" text-anchor="middle" font-size="11" fill="#63697F">SDK AppsFlyer + Firebase/ODM</text>
+        <text x="985" y="218" text-anchor="middle" font-size="11" fill="#EA580C" class="svg-mono">IDFA solo con ATT ✓ (qui)</text>
+        <text x="985" y="236" text-anchor="middle" font-size="11" fill="#3B34C4" class="svg-mono">crea af_id</text>
+
+        <line x1="230" y1="200" x2="318" y2="200" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="520" y1="200" x2="608" y2="200" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="790" y1="200" x2="878" y2="200" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="834" y="185" text-anchor="middle" font-size="10.5" fill="#63697F" class="svg-mono">install</text>
+
+        <!-- ODM on device -->
+        <rect x="880" y="290" width="210" height="80" rx="12" fill="#FDEBDD" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="985" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#EA580C">ODM/ICM on-device</text>
+        <text x="985" y="340" text-anchor="middle" font-size="10.5" fill="#63697F">claim probabilistico: solo campagna</text>
+        <text x="985" y="357" text-anchor="middle" font-size="10.5" fill="#B42318" font-weight="700">inattivo in EEA/UK/CH</text>
+        <line x1="985" y1="250" x2="985" y2="288" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr3o)"/>
+
+        <!-- AppsFlyer -->
+        <rect x="440" y="330" width="240" height="100" rx="12" fill="#5A52FF"/>
+        <text x="560" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">AppsFlyer (server)</text>
+        <text x="560" y="390" text-anchor="middle" font-size="11.5" fill="#DDDBFF">match su IDFA se doppio ATT ✓</text>
+        <text x="560" y="407" text-anchor="middle" font-size="11.5" fill="#DDDBFF">altrimenti valida il claim ODM</text>
+
+        <line x1="880" y1="330" x2="683" y2="368" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="800" y="322" font-size="10.5" fill="#63697F" class="svg-mono">af_id + segnali</text>
+
+        <!-- link id -->
+        <line x1="440" y1="368" x2="420" y2="252" stroke="#5A52FF" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="360" y="310" font-size="10.5" fill="#3B34C4" class="svg-mono">Link ID ⇄</text>
+
+        <!-- SKAN direct arrows -->
+        <line x1="985" y1="150" x2="742" y2="80" stroke="#63697F" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr3g)"/>
+        <text x="905" y="105" font-size="10.5" fill="#63697F" class="svg-mono">segnali install (OS)</text>
+        <line x1="378" y1="65" x2="420" y2="148" stroke="#63697F" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr3g)"/>
+        <text x="290" y="105" font-size="10.5" fill="#63697F" class="svg-mono">postback diretto 24–72h</text>
+        <text x="290" y="121" font-size="10.5" fill="#B42318" class="svg-mono" font-weight="700">AppsFlyer fuori dal giro</text>
+      </svg>
+      <figcaption>Google Ads × iOS: niente referrer, IDFA dietro doppio ATT, ODM come fallback (non in EU), SKAN come binario parallelo Apple→Google.</figcaption>
+    </figure>
+
+    <h3 class="reveal">Dettagli iOS che tornano utili</h3>
+    <ul class="reveal">
+      <li><strong>iOS Search inventory:</strong> Google non usa il device ID sulle ricerche iOS <em>per policy propria</em> dal gennaio 2020 — prima ancora di ATT. Sul Display invece il device ID è usabile, ma solo col doppio consenso.</li>
+      <li><strong>Chiavi di fallback per i postback iOS:</strong> <code>gbraid</code> (re-engagement via deep link, aggregato, da mar 2021) e <code>odm_info</code> (install, aggregato, da nov 2025). Servono solo quando manca l'IDFA — e siccome iOS non ha referrer, sono fallback esclusivamente iOS.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="canali">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">06</span><h2>Gli altri canali, come differenze</h2></div>
+    <p class="ch-sub reveal">Il metodo del progetto: Google Ads è il modello di riferimento, ogni altro canale è descritto come diff. Ecco la mappa completa con lo stato di verifica.</p>
+
+    <div class="chan reveal">
+      <div class="chan-row head"><span>Canale</span><span>Stato</span><span>Come funziona (in diff rispetto a Google Ads)</span></div>
+      <div class="chan-row">
+        <div class="name">Google Ads<small>Android + iOS</small></div>
+        <div><span class="badge done">MAPPATO</span></div>
+        <div class="desc">Il modello di riferimento (capitoli 4–5). Step 1–9, con tutte le varianti iOS.</div>
+      </div>
+      <div class="chan-row">
+        <div class="name">Play Store Ads<small>placement, non canale</small></div>
+        <div><span class="badge done">MAPPATO</span></div>
+        <div class="desc">Non è un prodotto separato: uno dei placement delle App Campaign Google Ads (con Search, YouTube, Display, Discover). Stesso meccanismo end-to-end, zero lavoro extra.</div>
+      </div>
+      <div class="chan-row">
+        <div class="name">Organico puro<small>Play Store / App Store</small></div>
+        <div><span class="badge done">MAPPATO</span></div>
+        <div class="desc">Caso limite dello step 9: nessun click avviene fuori dallo store, quindi non c'è niente da catturare, nemmeno in teoria. La piattaforma (iOS/Android) è comunque sempre nota: è un metadato base dell'SDK, indipendente dall'attribuzione.</div>
+      </div>
+      <div class="chan-row">
+        <div class="name">Meta Ads<small>Facebook / Instagram</small></div>
+        <div><span class="badge todo">DA VERIFICARE</span></div>
+        <div class="desc">Stessa struttura di fondo: è una SRN, ha un proprio referrer su Android, SKAN su iOS, stesso schema device-ID-primario/click-ID-fallback. Da verificare: il nome del loro click ID (equivalente del gclid), il framework <strong>AEM</strong> (Aggregated Event Measurement, controparte di ODM/ICM), e l'uso del Facebook SDK al posto di Firebase per il deep linking.</div>
+      </div>
+      <div class="chan-row">
+        <div class="name">Apple Ads<small>Apple Search Ads</small></div>
+        <div><span class="badge zero">DA ZERO</span></div>
+        <div class="desc"><strong>Strutturalmente diverso</strong> — lo schema Google/Meta non si riusa. Apple è sia piattaforma che network: l'attribuzione passa per il framework proprietario di prima parte <strong>AdServices</strong> (un attribution token consegnato direttamente all'app al primo avvio), niente referrer/device-ID/Link-ID. Curiosità: le sue install non compaiono nella dashboard SKAN. Serve ricerca dedicata.</div>
+      </div>
+      <div class="chan-row">
+        <div class="name">SEO / canali owned<small>sito, email, SMS, referral</small></div>
+        <div><span class="badge todo">DA VERIFICARE</span></div>
+        <div class="desc">Senza strumentazione: <strong>indistinguibile dall'organico puro</strong> — AppsFlyer non può sapere se l'utente ha cercato sul web o direttamente nello store; finisce tutto nel bucket Organic. Con <strong>OneLink Smart Banner</strong> sul sito: AppsFlyer stesso logga il click (niente SRN, niente Link ID) → referrer deterministico su Android, match probabilistico su iOS <em>fatto dal modello di AppsFlyer</em> (non da ODM di Google). Da approfondire la meccanica esatta del probabilistic matching.</div>
+      </div>
+      <div class="chan-row">
+        <div class="name">QR code offline<small>volantini, poster, TV</small></div>
+        <div><span class="badge todo">DA VERIFICARE</span></div>
+        <div class="desc">Se il QR incapsula un OneLink, il meccanismo è identico al caso SEO/owned qui sopra — probabilmente riusabile in blocco una volta scritta bene quella sezione. Da verificare solo eventuali differenze tecniche dello scan via fotocamera.</div>
+      </div>
+    </div>
+
+    <div class="box box-idea reveal">
+      <span class="box-tag">La struttura nascosta</span>
+      <p>Guarda la colonna di destra e nota il pattern: i canali si dividono in <strong>tre famiglie</strong>. (1) Le <strong>SRN</strong> — Google, Meta — dove il matching passa dal log del network via canale privato. (2) <strong>Apple</strong>, che gioca in casa con framework di prima parte (AdServices, SKAN). (3) I <strong>canali nostri</strong> — OneLink — dove AppsFlyer logga i click in prima persona. Ogni nuovo canale che incontrerai cadrà in una di queste tre famiglie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="trappole">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">07</span><h2>Le trappole: cosa si tende a pensare, e com'è davvero</h2></div>
+    <p class="ch-sub reveal">Errori concettuali emersi (e corretti) durante la ricerca. Da non commettere di nuovo.</p>
+
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>Il gclid è il segnale principale per l'attribuzione: è lo "scontrino del click", no?</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>Il <strong>device ID (GAID/IDFA) è sempre il segnale primario</strong>; il gclid è solo il fallback quando il device ID manca. Il gclid viene comunque generato a ogni click, a prescindere.</div>
+    </div>
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>L'SDK AppsFlyer nella nostra app parla con Google per verificare il click.</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>L'SDK <strong>non parla mai con Google</strong>: parla solo coi server di AppsFlyer. È il server di AppsFlyer a interrogare Google, via Link ID.</div>
+    </div>
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>Leggere GAID e referrer al primo avvio richiede chiamate di rete e scambi di dati.</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>Sono <strong>letture locali</strong> (Play Services + Install Referrer API): istantanee, nessuna rete, nessuno scambio di device ID con terzi in quel momento.</div>
+    </div>
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>Il postback verso Google Ads usa l'API pubblica di Google Ads.</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>Per le app mobile passa dal <strong>Link ID</strong> (canale riservato agli MMP certificati). L'API pubblica + OCI col gclid serve solo per conversioni web/PC/console — flusso separato.</div>
+    </div>
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>L'IDFA è un dato che Google fornisce o gestisce.</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>L'IDFA lo fornisce <strong>Apple</strong> (framework AdSupport). Google è solo un destinatario. E il consenso ATT è per-app, non di sistema — da cui il problema del doppio consenso.</div>
+    </div>
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>SKAdNetwork è uno dei tanti fallback dentro il flusso AppsFlyer.</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>SKAN è un <strong>binario completamente separato</strong>: decide Apple, il postback va diretto a Google Ads, e AppsFlyer non è coinvolto. La riconciliazione tra i due mondi è un gap aperto.</div>
+    </div>
+    <div class="trap reveal">
+      <div class="wrong"><span class="lbl">Verrebbe da pensare</span>Se un'installazione non viene attribuita, il tracking a valle si perde.</div>
+      <div class="right"><span class="lbl">Com'è davvero</span>L'af_id esiste <strong>sempre</strong>; aggancio ppn_id e S2S funzionano identici anche per install Organic. Attribuzione e identità sono due binari indipendenti.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="gap">
+  <div class="wrap">
+    <div class="ch-head reveal"><span class="ch-num">08</span><h2>I gap aperti: da dove ripartire</h2></div>
+    <p class="ch-sub reveal">La lista esplicita di ciò che NON è ancora verificato. È il tuo backlog di ricerca.</p>
+
+    <div class="gaps">
+      <div class="gap reveal"><div class="gn">1</div><div>
+        <b>Meta Ads — i dettagli specifici.</b>
+        <p>Nome del loro click ID, funzionamento di AEM (Aggregated Event Measurement), requisito del Facebook SDK per il deep linking. Lo scheletro è già noto (stessa famiglia SRN di Google): dovrebbe essere il gap più veloce da chiudere.</p>
+      </div></div>
+      <div class="gap reveal"><div class="gn">2</div><div>
+        <b>Apple Search Ads — ricerca da zero.</b>
+        <p>Framework AdServices, meccanica dell'attribution token, come riporta ad AppsFlyer, perché è escluso dalla dashboard SKAN. Non riusa lo schema Google/Meta: sezione tutta da costruire.</p>
+      </div></div>
+      <div class="gap reveal"><div class="gn">3</div><div>
+        <b>OneLink — il matching probabilistico di AppsFlyer su iOS.</b>
+        <p>Per il traffico web-to-app senza SRN nel giro: come funziona esattamente il fingerprinting di AppsFlyer? Chiude anche il capitolo canali owned (sito, email, SMS).</p>
+      </div></div>
+      <div class="gap reveal"><div class="gn">4</div><div>
+        <b>QR code — differenze reali vs OneLink da browser.</b>
+        <p>Scan via fotocamera vs in-app, gestione deep link. Probabilmente riusabile in blocco dal gap 3.</p>
+      </div></div>
+      <div class="gap reveal"><div class="gn">5</div><div>
+        <b>SKAN ↔ Google Ads — la riconciliazione.</b>
+        <p>Come/se AppsFlyer vede e riporta le conversioni attribuite da SKAN per la stessa install, e come interagisce col problema di undercount della dashboard tradizionale.</p>
+      </div></div>
+      <div class="gap reveal"><div class="gn">6</div><div>
+        <b>Il modello di validazione ODM di AppsFlyer.</b>
+        <p>Oggi descritto solo come "esiste, fa trust-but-verify". Logica non pubblica — probabilmente resterà una scatola nera, ma vale un tentativo.</p>
+      </div></div>
+      <div class="gap reveal"><div class="gn">7</div><div>
+        <b>ATT opt-in Francia — un dato fresco.</b>
+        <p>Il range attuale (48–55%) viene da fonti 2021–2023 miste. Serve una fonte singola aggiornata 2025/2026 per irrobustire l'intro del documento.</p>
+      </div></div>
+    </div>
+
+    <div class="box box-idea reveal">
+      <span class="box-tag">Ordine suggerito</span>
+      <p>1 → 3 → 4 chiudono in fretta (riuso di pattern noti). Il 2 è il blocco di ricerca vero. Il 5 è il più importante per la <em>reportistica</em> (capire i numeri che vediamo in dashboard). 6 e 7 sono rifiniture.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="spacer">
+
+<footer>
+  <div class="wrap">
+    <h4>I file del progetto — work/growth/appsflyer/</h4>
+    <ul>
+      <li><b>Appsflyer_docs/appsflyer-attribution-by-channel.docx</b> — il deliverable principale (Google Ads come sezione di riferimento, altri canali come diff, tag [NEEDS FURTHER RESEARCH])</li>
+      <li><b>Appsflyer_docs/diagram_android.png / diagram_ios.png</b> (+ .svg sorgente) — schemi a blocchi con la stessa numerazione step 1–9</li>
+      <li><b>Appsflyer_docs/appsflyer-attribution-research-notes.md</b> — note tecniche + lista gap + fonti raccolte</li>
+      <li><b>appsflyer-attribution-recap-colleague.md</b> — il recap della conversazione originale</li>
+      <li><b>attribution-explainer.html</b> — questo documento</li>
+    </ul>
+    <p style="margin-top:20px; font-family: var(--mono); font-size: 12px;">Generato dal materiale di ricerca esistente · luglio 2026 · Papernest Growth</p>
+  </div>
+</footer>
+
+<script>
+  // progress bar
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
