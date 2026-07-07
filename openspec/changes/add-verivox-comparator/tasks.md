@@ -15,11 +15,11 @@
 
 ## 2. Pipeline dati
 
-- [ ] 2.1 `build_comparator_data.py`: parser snapshot ARERA (auto-detect ultimo non vuoto, warning stale) — offerte domestiche + condizioni contrattuali + tariffa riferimento da PLACET/tutela
-- [ ] 2.2 Parser O&R xlsx: offerte partner (Energy), stato partnership (HL overview), parametri metodologia bolletta completa (How to calculate) — partner override su ARERA con log divergenze
-- [ ] 2.3 Parser commenti social xlsx: normalizzazione schema colonne per sheet, esclusione commenti senza SOURCE_URL, cap top N per fornitore
-- [ ] 2.4 Selezione deterministica offerte (1 per fornitore × commodity × pricing_type, la più economica) + merge curated → `comparator_data.json`
-- [ ] 2.5 Test pipeline `tools/tests/test_pipeline.py`: run riproducibile (doppio run identico, `generated_at` deterministico), snapshot vuoto saltato, divergenze partner loggate, commenti senza fonte esclusi, assert sugli esempi numerici della guida (Engie fisso 30.63 €/mese, Iren variabile 47.36 €/mese a 2700 kWh), validazione totali metodologia ±0.5€ vs foglio O&R
+- [x] 2.1 `build_comparator_data.py`: parser snapshot ARERA (auto-detect ultimo non vuoto, warning stale) — offerte domestiche + condizioni contrattuali + tariffa riferimento da PLACET/tutela
+- [x] 2.2 Parser O&R xlsx: offerte partner (Energy), stato partnership (HL overview), parametri metodologia bolletta completa (How to calculate) — partner override su ARERA con log divergenze
+- [x] 2.3 Parser commenti social xlsx: normalizzazione schema colonne per sheet, esclusione commenti senza SOURCE_URL, cap top N per fornitore
+- [x] 2.4 Selezione deterministica offerte (1 per fornitore × commodity × pricing_type, la più economica) + merge curated → `comparator_data.json`
+- [x] 2.5 Test pipeline `tools/tests/test_pipeline.py`: run riproducibile (doppio run identico, `generated_at` deterministico), snapshot vuoto saltato, divergenze partner loggate, commenti senza fonte esclusi, assert sugli esempi numerici della guida (Engie fisso 30.63 €/mese, Iren variabile 47.36 €/mese a 2700 kWh), validazione totali metodologia ±0.5€ vs foglio O&R
 
 ## 3. Bundle Gutenberg — struttura e intake
 
