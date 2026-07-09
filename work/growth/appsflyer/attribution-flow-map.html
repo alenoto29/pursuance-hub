@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attribution Flow Map — dove vedi lo user, dove no</title>
+<style>
+  :root{
+    --bg:#0f1117;
+    --panel:#181b24;
+    --panel2:#1f2330;
+    --line:#2c3140;
+    --txt:#e8eaf0;
+    --muted:#8b93a7;
+    --green:#34d399;      /* user-level deterministico */
+    --green-dim:rgba(52,211,153,.12);
+    --orange:#fbbf24;     /* aggregato / parziale */
+    --orange-dim:rgba(251,191,36,.10);
+    --red:#f87171;        /* buio */
+    --red-dim:rgba(248,113,113,.10);
+    --blue:#60a5fa;
+    --blue-dim:rgba(96,165,250,.12);
+    --purple:#c084fc;
+    --purple-dim:rgba(192,132,252,.12);
+    --mono:'SF Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.5;padding:40px 24px 80px}
+  .wrap{max-width:1200px;margin:0 auto}
+
+  h1{font-size:26px;font-weight:700;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+  h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:44px 0 16px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--blue-dim);color:var(--blue);font-size:13px;font-weight:800;letter-spacing:0}
+
+  /* legend */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px;font-size:13px}
+  .legend span{display:flex;align-items:center;gap:8px}
+  .dot{width:11px;height:11px;border-radius:3px;flex:none}
+  .dot.g{background:var(--green)} .dot.o{background:var(--orange)} .dot.r{background:var(--red)} .dot.b{background:var(--blue)} .dot.p{background:var(--purple)}
+
+  /* ===== matrix ===== */
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{background:var(--panel2);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  td.ch{font-weight:600;white-space:nowrap}
+  .os{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:1px}
+  .os.ios{background:var(--blue-dim);color:var(--blue)}
+  .os.and{background:var(--green-dim);color:var(--green)}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap}
+  .badge.yes{background:var(--green-dim);color:var(--green)}
+  .badge.mix{background:var(--orange-dim);color:var(--orange)}
+  .badge.no{background:var(--red-dim);color:var(--red)}
+  td .why{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-weight:400}
+  code{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--purple)}
+
+  /* ===== flow ===== */
+  .flow{display:flex;flex-direction:column;gap:0;margin-top:8px}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;position:relative}
+  .stage .tag{position:absolute;top:-10px;left:16px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .stage h3{font-size:15px;font-weight:700;margin-bottom:10px}
+  .cols{display:flex;gap:12px;flex-wrap:wrap}
+  .card{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px}
+  .card b{display:block;font-size:13px;margin-bottom:6px}
+  .card.g{border-color:rgba(52,211,153,.4)} .card.g b{color:var(--green)}
+  .card.o{border-color:rgba(251,191,36,.4)} .card.o b{color:var(--orange)}
+  .card.r{border-color:rgba(248,113,113,.4)} .card.r b{color:var(--red)}
+  .card.b{border-color:rgba(96,165,250,.4)} .card.b b{color:var(--blue)}
+  .card.p{border-color:rgba(192,132,252,.4)} .card.p b{color:var(--purple)}
+  .card ul{list-style:none;margin-top:2px}
+  .card li{padding:2px 0;color:var(--muted)}
+  .card li::before{content:"·";margin-right:6px;color:var(--txt)}
+  .card li.hot{color:var(--txt)}
+  .arrow{display:flex;justify-content:center;padding:6px 0;color:var(--muted);font-size:20px;line-height:1}
+  .arrow small{font-size:11px;align-self:center;margin-left:10px;color:var(--muted)}
+
+  /* glue callout */
+  .glue{background:linear-gradient(135deg,rgba(192,132,252,.10),rgba(96,165,250,.08));border:1px dashed var(--purple);border-radius:12px;padding:16px 20px;margin:6px 0;font-size:13.5px}
+  .glue b{color:var(--purple)}
+
+  /* join table */
+  .join{font-family:var(--mono);font-size:12px;background:#0a0c10;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin-top:12px}
+  .join table{background:transparent;border:none;border-radius:0;font-size:12px;font-family:var(--mono)}
+  .join th{background:transparent;border-bottom:1px solid var(--line);color:var(--muted);padding:6px 14px 6px 0;text-transform:none;letter-spacing:0}
+  .join td{border-bottom:1px dashed #23283555;padding:6px 14px 6px 0;color:var(--txt)}
+  .join td.g{color:var(--green)} .join td.b{color:var(--blue)} .join td.o{color:var(--orange)} .join td.p{color:var(--purple)}
+  .join .null{color:var(--red);font-style:italic}
+
+  /* loop back */
+  .loopwrap{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .kpi{font-size:12px;color:var(--muted);margin-top:10px}
+
+  .note{background:var(--panel);border-left:3px solid var(--orange);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--muted);margin-top:14px}
+  .note b{color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Attribution Flow Map</h1>
+  <div class="sub">Dove vedi lo <code>user_id</code> e dove no · come si merge tutto · BigQuery come quaderno · loop di ritorno verso le ad platform</div>
+
+  <div class="legend">
+    <span><span class="dot g"></span>User-level deterministico (sai CHI)</span>
+    <span><span class="dot o"></span>Aggregato / parziale (sai QUANTI, non chi)</span>
+    <span><span class="dot r"></span>Buio (né chi né quanti affidabili)</span>
+    <span><span class="dot b"></span>Tuo dato first-party</span>
+    <span><span class="dot p"></span>Colla / identificatori</span>
+  </div>
+
+  <!-- ============ 1. MATRIX ============ -->
+  <h2><span class="n">1</span>Matrice: canale × OS → cosa vedi</h2>
+  <table>
+    <tr>
+      <th style="width:26%">Canale</th>
+      <th style="width:18%">User-level?</th>
+      <th>Perché / con cosa</th>
+    </tr>
+    <tr>
+      <td class="ch">Apple Search Ads <span class="os ios">iOS</span></td>
+      <td><span class="badge yes">SÌ (quasi pieno)</span></td>
+      <td>Framework <b>AdServices</b>: token deterministico anche senza consenso ATT. Caso migliore su iOS.<span class="why">Asterisco: granularità keyword fine può degradare senza consenso.</span></td>
+    </tr>
+    <tr>
+      <td class="ch">Google Ads <span class="os ios">iOS</span></td>
+      <td><span class="badge mix">MISTO</span></td>
+      <td>Slice verde: ATT opt-in (~13-35%) + deep link match + <b>PII match</b> (Enhanced Conversions con email hashata). Slice arancio: resto = solo <b>SKAN</b> aggregato.<span class="why">Click ID: <code>gclid</code>. SRN: self-reporting, AppsFlyer riconcilia.</span></td>
+    </tr>
+    <tr>
+      <td class="ch">Meta <span class="os ios">iOS</span></td>
+      <td><span class="badge mix">MISTO</span></td>
+      <td>Identico a Google come struttura. PII match via <b>CAPI</b> (guarda EMQ score). Resto = SKAN aggregato.<span class="why">Click ID: <code>fbclid</code> + <code>fbp/fbc</code>. Finestra 7gg click — rischio con ciclo contratto lungo.</span></td>
+    </tr>
+    <tr>
+      <td class="ch">Google Ads / Meta <span class="os and">Android</span></td>
+      <td><span class="badge yes">SÌ</span></td>
+      <td>GAID vivo, no SKAN. AppsFlyer attribuisce user-level deterministico standard.</td>
+    </tr>
+    <tr>
+      <td class="ch">SEO / Organico <span class="os ios">iOS</span><span class="os and">Android</span></td>
+      <td><span class="badge yes">SÌ (occhio)</span></td>
+      <td>Install organico attribuito da AppsFlyer come "organic". Dentro app tracci tutto (è roba tua).<span class="why">Rischio: cannibalizzazione — user SEO che clicca anche un ad viene rubato dal paid. Serve incrementality per separare.</span></td>
+    </tr>
+    <tr>
+      <td class="ch">iOS view-through (ad vista, non cliccata)</td>
+      <td><span class="badge no">QUASI BUIO</span></td>
+      <td>Nessun click ID, no deep link. Solo SKAN/modeling della piattaforma.</td>
+    </tr>
+  </table>
+
+  <!-- ============ 2. FLOW ============ -->
+  <h2><span class="n">2</span>Flusso: dal click al contratto — chi genera quale ID</h2>
+  <div class="flow">
+
+    <div class="stage">
+      <span class="tag">A · Click / View</span>
+      <h3>User vede o clicca ad</h3>
+      <div class="cols">
+        <div class="card p"><b>Google Ads</b><ul><li class="hot"><code>gclid</code> nel link</li><li>campaign / adgroup params</li></ul></div>
+        <div class="card p"><b>Meta</b><ul><li class="hot"><code>fbclid</code> + cookie <code>fbp/fbc</code></li><li>campaign params</li></ul></div>
+        <div class="card p"><b>Apple Search Ads</b><ul><li class="hot">AdServices token</li><li>deterministico, no ATT richiesto</li></ul></div>
+        <div class="card"><b>SEO</b><ul><li>nessun click ID</li><li>arriva "pulito" allo store</li></ul></div>
+      </div>
+    </div>
+
+    <div class="arrow">↓ <small>OneLink AppsFlyer (deferred deep link) porta i param oltre lo store</small></div>
+
+    <div class="stage">
+      <span class="tag">B · Install + primo open</span>
+      <h3>AppsFlyer SDK si sveglia → nasce <code>appsflyer_id</code> (braccialetto verde)</h3>
+      <div class="cols">
+        <div class="card g"><b>iOS — slice deterministico</b><ul><li>ATT opt-in / deep link match / ASA token</li><li class="hot">→ appsflyer_id LEGATO alla campagna</li></ul></div>
+        <div class="card o"><b>iOS — slice SKAN</b><ul><li>niente match user-level</li><li class="hot">→ Apple manda postback aggregato: "campagna X: +1 install"</li><li>appsflyer_id esiste ma NON sa da che ad viene</li></ul></div>
+        <div class="card g"><b>Android</b><ul><li>GAID → match deterministico</li><li class="hot">→ appsflyer_id legato alla campagna, sempre</li></ul></div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="glue">
+      🔗 <b>LA COLLA — <code>setCustomerUserId(user_id)</code></b> — al signup, l'app dice ad AppsFlyer: "questo <code>appsflyer_id</code> = questo <code>user_id</code> del nostro backend". Senza questa riga il merge del punto 3 <b>non esiste</b>: braccialetto verde e blu restano scollegati per sempre.
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="stage">
+      <span class="tag">C · Funnel in-app → contratto</span>
+      <h3>Da qui in poi è roba TUA (first-party) — ATT non c'entra più</h3>
+      <div class="cols">
+        <div class="card b"><b>Eventi in-app (SDK)</b><ul><li>signup, bolletta caricata, preventivo</li><li class="hot">evento precoce ad alto valore = segnale dentro finestra 7gg Meta</li></ul></div>
+        <div class="card b"><b>Backend (contratto firmato)</b><ul><li class="hot"><code>user_id</code> + valore € reale + offerta</li><li class="hot">PII: email, telefono, CF</li></ul></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 3. MERGE ============ -->
+  <h2><span class="n">3</span>Merge: BigQuery = il quaderno dove tutto sta sulla stessa riga</h2>
+  <div class="flow">
+    <div class="stage">
+      <span class="tag">Sorgenti → BigQuery</span>
+      <h3>3 export che atterrano nel warehouse</h3>
+      <div class="cols">
+        <div class="card g"><b>1 · AppsFlyer raw data export</b><ul><li><code>appsflyer_id</code>, media_source, campaign</li><li>install + in-app events</li><li>+ SKAN report (aggregato, per campagna)</li></ul></div>
+        <div class="card b"><b>2 · Tuo backend</b><ul><li><code>user_id</code>, contratto, valore €, data firma</li><li>PII (resta da te, mai raw fuori)</li></ul></div>
+        <div class="card o"><b>3 · Ad spend</b><ul><li>costi per campagna da Google/Meta/ASA API</li><li>serve per ROAS: € contratto ÷ € spesi</li></ul></div>
+      </div>
+
+      <div class="join">
+        <b style="color:var(--muted)">JOIN su appsflyer_id ⇄ customer_user_id — risultato:</b>
+        <table>
+          <tr><th>appsflyer_id</th><th>user_id</th><th>media_source</th><th>campaign</th><th>os</th><th>valore €</th><th>tipo attribution</th></tr>
+          <tr><td class="p">af-847</td><td class="b">marco_01</td><td class="g">google_ads</td><td class="g">it_luce_search</td><td>android</td><td class="b">40</td><td class="g">deterministico</td></tr>
+          <tr><td class="p">af-912</td><td class="b">lucia_02</td><td class="g">meta</td><td class="g">it_gas_adv+</td><td>ios</td><td class="b">55</td><td class="g">determ. (PII/deeplink)</td></tr>
+          <tr><td class="p">af-733</td><td class="b">paolo_03</td><td class="g">asa</td><td class="g">brand_it</td><td>ios</td><td class="b">48</td><td class="g">determ. (AdServices)</td></tr>
+          <tr><td class="p">af-518</td><td class="b">anna_04</td><td class="o null">NULL → "organic/unknown"</td><td class="o null">NULL</td><td>ios</td><td class="b">62</td><td class="o">slice SKAN — solo aggregato</td></tr>
+        </table>
+        <div class="kpi">Riga 4 = il buco iOS: il contratto lo vedi (62€, è tuo), ma la campagna no. Lo recuperi <b>a livello aggregato</b>: SKAN dice "it_luce_meta: 12 install" → allochi i NULL statisticamente, mai user-per-user.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 4. LOOP BACK ============ -->
+  <h2><span class="n">4</span>Loop di ritorno: da BigQuery verso le API delle piattaforme</h2>
+  <div class="flow">
+    <div class="stage">
+      <span class="tag">D · Send-back S2S</span>
+      <h3>Il contratto (valore vero) torna alle piattaforme → loro ottimizzano su ROAS, non su install</h3>
+      <div class="cols">
+        <div class="card b"><b>→ Meta CAPI</b><ul><li>email/phone hashati SHA-256 + <code>fbp/fbc</code></li><li><code>event_id</code> per dedup Pixel⇄CAPI (senza = doppio conteggio)</li><li class="hot">monitora EMQ score in Events Manager</li></ul></div>
+        <div class="card b"><b>→ Google Enhanced Conv. + offline conversions</b><ul><li>email hashata → match account loggati</li><li><code>gclid</code> + timestamp click per offline conv</li></ul></div>
+        <div class="card b"><b>→ AppsFlyer S2S</b><ul><li>evento "contratto" con revenue</li><li>alimenta SSOT + cohort LTV in dashboard</li></ul></div>
+        <div class="card p"><b>→ SKAN conversionValue</b><ul><li>mappa evento precoce (bolletta/preventivo) nei 6 bit</li><li>così anche lo slice anonimo porta segnale di valore</li></ul></div>
+      </div>
+      <div class="kpi">Effetto: le piattaforme smettono di ottimizzare su "install a caso" e puntano gli user simili a chi <b>firma contratti</b>. Recupero tipico 10-25% conversioni attribuite.</div>
+    </div>
+
+    <div class="arrow">↺ <small>il loop si chiude: piattaforme ottimizzano → nuovi click migliori → punto A</small></div>
+  </div>
+
+  <div class="note"><b>Giudice finale:</b> tutto questo resta correlazione. Per la verità causale (l'ad ha CAUSATO il contratto o l'avrebbero firmato comunque? il paid sta cannibalizzando la SEO?) → incrementality test (geo holdout) + MMM sopra i dati BigQuery. È il layer che i team deboli saltano.</div>
+
+</div>
+</body>
+</html>
