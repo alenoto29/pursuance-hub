@@ -11,6 +11,10 @@
 - Template struttura output (vincolante): `work/growth/appsflyer/flows/specs/TEMPLATE.md`
 - Output attesi: `work/growth/appsflyer/flows/<NN>-<scenario>.md` (stesso nome dello spec, senza prefisso `specs/`)
 
+## Modalità di esecuzione raccomandata: sessione fresca per iterazione
+
+Ogni iterazione va eseguita in una sessione NUOVA (`claude -p` da shell, prompt in `GLM-PROMPT-ITER.txt`), non in un'unica sessione lunga: il runbook è idempotente apposta (trova il primo file mancante e riparte da lì). Una singola invocazione fa UNA iterazione e si ferma.
+
 ## Loop — UNA iterazione = UN file
 
 Ad ogni invocazione:
