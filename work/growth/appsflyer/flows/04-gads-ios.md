@@ -16,7 +16,7 @@
 | # | Step | Cosa succede | ID in gioco | Dove lo vedi | Config richiesta |
 |---|------|--------------|-------------|--------------|------------------|
 | 1 | Click | Click su YouTube/Search/Display (in app Google o web mobile). `gclid` generato come su Android. MA: serve solo finché sei nel mondo web/Google — vedi step 2. | `gclid` | Google Ads console (click/impression) | Auto-tagging Google attivo |
-| 2 | App Store: il muro | **iOS non ha install referrer API**: il `gclid` NON attraversa lo store. Qualunque parametro click muore alla porta, salto percorsi speciali (deep link se app già installata = non è install flow). È IL buco strutturale che genera SKAN + gap allocation. | nessuno (muore qui) | — | Niente da fare — limite piattaforma, si aggira con gli step seguenti |
+| 2 | App Store: il muro | **iOS non ha install referrer API**: il `gclid` NON attraversa lo store. Qualunque parametro click muore alla porta, salvo percorsi speciali (deep link se app già installata = non è install flow). È IL buco strutturale che genera SKAN + gap allocation. | nessuno (muore qui) | — | Niente da fare — limite piattaforma, si aggira con gli step seguenti |
 | 3 | Install + primo open | `appsflyer_id` nasce. IDFA disponibile SOLO se ATT opt-in (~13-35%, [a-to-z §1](../attribution-a-to-z.md)). | `appsflyer_id`, IDFA (se ATT) | AppsFlyer dashboard (install) | ATT prompt design (timing/copy influenzano opt-in rate — leva reale) |
 | 4 | Attribution: lo SPLIT (cuore) | Il traffico si spacca in slice — ogni install cade in UNO di questi. **(1) Deterministico**: ATT granted entrambi i lati → IDFA match con click Google; deep link/deferred deep link via OneLink — per Google raro nel flusso standard (il click lo gestisce Google, non passa da OneLink) [DA VERIFICARE: casi reali OneLink su traffico Google]. **(2) Probabilistico AppsFlyer**: modeling su segnali tipo IP/user agent, consent-dependent — quota e affidabilità variabili [DA VERIFICARE policy probabilistic AppsFlyer × Google 2026]. **(3) SKAN aggregato**: Apple manda postback SKAN a Google (ad network registrato); copia postback ad AppsFlyer se configurato il secondary endpoint (`NSAdvertisingAttributionReportEndpoint` in Info.plist → appsflyer). Campagna-level, mai user. **(4) Dentro Google**: modeled conversions proprie (search intent + first-party graph Google) — numeri Ads Manager ≠ numeri AppsFlyer by design. Dipendenza SKAN Google = MEDIA ([a-to-z §5](../attribution-a-to-z.md)): compensa con i suoi dati. | `appsflyer_id`, IDFA (determ), SKAN postback (slice 3) | AppsFlyer dashboard (slice 1-2 user-level; SKAN in report SKAN separato); Google Ads (suoi numeri modellati); MAI vista unica user-level completa | SKAN 4 attivo lato Google; secondary postback endpoint; SSOT AppsFlyer ON (dedup determ vs SKAN — [a-to-z §4](../attribution-a-to-z.md) correzione chiave) |
 | 5 | SKAN conversionValue | Il postback SKAN porta il CV: mapping 6 bit NOSTRO su eventi precoci ("signup", "bolletta caricata", "preventivo") — [a-to-z §9](../attribution-a-to-z.md). 3 postback SKAN 4: 0-2gg fine / 3-7gg coarse / 8-35gg coarse. Il 3° è oro per ciclo contratto ([a-to-z §9](../attribution-a-to-z.md)). | SKAN CV (6 bit) | Report SKAN AppsFlyer | **CV schema configurato in AppsFlyer** (Conversion Studio o equivalente) — trappola #1 se manca: postback con CV vuoto |
@@ -31,7 +31,7 @@
 
 > ⚠️ **Secondary postback endpoint mancante** — AppsFlyer non vede i postback SKAN → SSOT incompleta, gap allocation impossibile (non conosci il totale SKAN per campagna). Sintomo: install in Google Ads non rintracciabili in AppsFlyer. Fix: `NSAdvertisingAttributionReportEndpoint` in Info.plist → appsflyer.
 
-> ⚠️ **SSOT off / doppio conteggio determ+SKAN** — install contati 2× (una user-level, una nel report SKAN). Sintoma: totale install > reale. Fix: SSOT AppsFlyer ON (dedup determ vs SKAN).
+> ⚠️ **SSOT off / doppio conteggio determ+SKAN** — install contati 2× (una user-level, una nel report SKAN). Sintomo: totale install > reale. Fix: SSOT AppsFlyer ON (dedup determ vs SKAN).
 
 > ⚠️ **setCustomerUserId mancante** — `appsflyer_id` e `user_id` scollegati per sempre → tratto install→contratto invisibile nel join. Fix: `setCustomerUserId(user_id)` al login/signup backend. ([a-to-z §12](../attribution-a-to-z.md))
 
@@ -46,7 +46,7 @@
 ## Riga BigQuery finale
 
 Riga determ:
-`af-847 | marco_01 | google_ads | it_luce_search | ios | 40€ | determ.`
+`af-266 | dario_07 | google_ads | it_luce_search | ios | 40€ | determ.` (utente iOS con ATT granted o deep link — NON confondere con marco_01 di [a-to-z §7](../attribution-a-to-z.md), che è il caso Android)
 
 Riga NULL (slice SKAN):
 `af-518 | anna_04 | NULL | NULL | ios | 62€ | slice SKAN` ([a-to-z §7](../attribution-a-to-z.md), riga anna_04)
