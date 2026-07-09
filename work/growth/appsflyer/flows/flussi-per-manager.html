@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attribution app — i 6 flussi spiegati semplice</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#181b24; --panel2:#1f2330; --line:#2c3140;
+    --txt:#e8eaf0; --muted:#8b93a7;
+    --green:#34d399; --green-dim:rgba(52,211,153,.12);
+    --orange:#fbbf24; --orange-dim:rgba(251,191,36,.10);
+    --red:#f87171; --red-dim:rgba(248,113,113,.10);
+    --blue:#60a5fa; --blue-dim:rgba(96,165,250,.12);
+    --purple:#c084fc; --purple-dim:rgba(192,132,252,.12);
+    --gray:#8b93a7; --gray-dim:rgba(139,147,167,.12);
+    --mono:'SF Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.55;padding:40px 24px 80px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:26px;font-weight:700;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+  h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:44px 0 16px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--blue-dim);color:var(--blue);font-size:13px;font-weight:800}
+
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:12px}
+  .box p+p{margin-top:10px}
+  .hl{color:var(--txt);font-weight:600}
+  .mut{color:var(--muted)}
+
+  /* glossario cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card .t{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .card .t .emoji{font-size:18px}
+  .card p{font-size:13px;color:var(--muted)}
+  .card p b{color:var(--txt)}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+  .tab:hover{color:var(--txt);border-color:var(--blue)}
+  .tab.active{background:var(--blue-dim);border-color:var(--blue);color:var(--blue)}
+  .scenario{display:none}
+  .scenario.show{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .sc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sc-head h3{font-size:20px;font-weight:700}
+  .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:20px}
+  .b-green{background:var(--green-dim);color:var(--green)}
+  .b-orange{background:var(--orange-dim);color:var(--orange)}
+  .b-gray{background:var(--gray-dim);color:var(--gray)}
+  .pitch{color:var(--muted);font-size:14px;margin-bottom:18px;font-style:italic}
+
+  /* flow steps */
+  .flow{margin-bottom:18px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;position:relative}
+  .step+.step{margin-top:26px}
+  .step+.step::before{content:'↓';position:absolute;top:-24px;left:28px;color:var(--muted);font-size:16px}
+  .step .st{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .step .st .num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--muted)}
+  .step p{font-size:13px;color:var(--muted)}
+  .step p b,.step p .hl{color:var(--txt)}
+  .step.good{border-left:3px solid var(--green)}
+  .step.warn{border-left:3px solid var(--orange)}
+  .step.bad{border-left:3px solid var(--red)}
+  .step.info{border-left:3px solid var(--blue)}
+
+  /* see / not see */
+  .seegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  @media(max-width:640px){.seegrid{grid-template-columns:1fr}}
+  .see{border-radius:12px;padding:16px 18px;font-size:13px}
+  .see .t{font-weight:700;margin-bottom:8px;font-size:13px}
+  .see ul{list-style:none}
+  .see li{padding-left:18px;position:relative;margin-bottom:5px;color:var(--muted)}
+  .see-yes{background:var(--green-dim);border:1px solid rgba(52,211,153,.25)}
+  .see-yes .t{color:var(--green)}
+  .see-yes li::before{content:'✓';position:absolute;left:0;color:var(--green)}
+  .see-no{background:var(--red-dim);border:1px solid rgba(248,113,113,.22)}
+  .see-no .t{color:var(--red)}
+  .see-no li::before{content:'✕';position:absolute;left:0;color:var(--red)}
+
+  .quote{background:var(--purple-dim);border:1px solid rgba(192,132,252,.3);border-radius:12px;padding:16px 18px;font-size:14px;margin-bottom:8px}
+  .quote .t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--purple);margin-bottom:6px}
+
+  /* summary table */
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border-radius:12px;overflow:hidden}
+  th{background:var(--panel2);text-align:left;padding:11px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  td{padding:11px 14px;border-top:1px solid var(--line);color:var(--muted)}
+  td:first-child{color:var(--txt);font-weight:600}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .d-green{background:var(--green)} .d-orange{background:var(--orange)} .d-gray{background:var(--gray)}
+
+  /* takeaways */
+  .take{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  .take .k{display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:var(--blue-dim);color:var(--blue);font-weight:800;font-size:14px;flex-shrink:0}
+  .take p{font-size:14px;color:var(--muted)}
+  .take p b{color:var(--txt)}
+
+  .foot{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+  code{font-family:var(--mono);font-size:12px;background:var(--panel2);padding:2px 6px;border-radius:5px;color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Dall'annuncio al contratto: come tracciamo l'app</h1>
+<div class="sub">I 6 flussi di attribution spiegati semplice — papernest app · luglio 2026</div>
+
+<!-- ══════════ PROBLEMA ══════════ -->
+<h2><span class="n">1</span> Il problema in 30 secondi</h2>
+<div class="box">
+  <p>Spendiamo su Google, Meta e Apple Search Ads. La domanda a cui dobbiamo rispondere è una: <span class="hl">quale euro di pubblicità porta contratti veri, e quanto vale ognuno?</span></p>
+  <p>Su <span class="hl">Android è facile</span>: il sistema è costruito per farci vedere tutto il percorso, utente per utente. Su <span class="hl">iOS è difficile</span>: Apple, per privacy, ha rotto il collegamento tra il click sull'annuncio e l'installazione dell'app. Non del tutto, però — e il nostro lavoro è ricostruire il quadro combinando i pezzi che restano.</p>
+  <p class="mut">Vantaggio nostro, raro nel settore: per firmare un contratto luce/gas l'utente ci dà email, telefono, codice fiscale. Questi dati (cifrati) ci permettono agganci che il 90% delle app non può fare.</p>
+</div>
+
+<!-- ══════════ GLOSSARIO ══════════ -->
+<h2><span class="n">2</span> Le 5 cose da sapere prima (60 secondi)</h2>
+<div class="cards">
+  <div class="card"><div class="t"><span class="emoji">📊</span>AppsFlyer</div>
+    <p>Il <b>contatore centrale</b>: uno strumento terzo che conta gli install e decide a quale canale assegnarli. L'arbitro, così non ci fidiamo solo dei voti che Google e Meta si danno da soli.</p></div>
+  <div class="card"><div class="t"><span class="emoji">🧾</span>Lo "scontrino" (click ID)</div>
+    <p>Ogni click su un annuncio genera un codice (<b>gclid</b> per Google, <b>fbclid</b> per Meta): lo scontrino che prova "questo utente arriva da questa campagna". Il gioco è farlo sopravvivere fino all'app.</p></div>
+  <div class="card"><div class="t"><span class="emoji">🔗</span>La "colla"</div>
+    <p>Una riga di codice nell'app che lega l'identità AppsFlyer al <b>nostro user_id interno</b>. Senza, sappiamo che qualcuno ha installato ma non chi ha poi firmato. È il pezzo più importante di tutti.</p></div>
+  <div class="card"><div class="t"><span class="emoji">📮</span>SKAN (il bollettino di Apple)</div>
+    <p>Su iOS Apple manda un <b>bollettino anonimo</b>: "campagna X: +1 install, l'utente ha fatto cose di valore sì/no". Dice il cosa, mai il chi. È il pezzo aggregato del puzzle iOS.</p></div>
+  <div class="card"><div class="t"><span class="emoji">📒</span>Il "quaderno" (warehouse)</div>
+    <p>BigQuery: il posto dove mettiamo insieme dati AppsFlyer, contratti dal nostro backend e spesa pubblicitaria. <b>Qui vive il numero vero</b> — non nei pannelli di Google o Meta.</p></div>
+</div>
+
+<!-- ══════════ SCENARI ══════════ -->
+<h2><span class="n">3</span> I 6 flussi, uno per uno</h2>
+
+<div class="tabs">
+  <button class="tab active" data-s="s1">1 · Google × Android</button>
+  <button class="tab" data-s="s2">2 · Meta × Android</button>
+  <button class="tab" data-s="s3">3 · Apple Search Ads × iOS</button>
+  <button class="tab" data-s="s4">4 · Google × iOS</button>
+  <button class="tab" data-s="s5">5 · Meta × iOS</button>
+  <button class="tab" data-s="s6">6 · Organico</button>
+</div>
+
+<!-- ── 01 ── -->
+<div class="scenario show" id="s1">
+  <div class="sc-head"><h3>Google Ads × Android</h3><span class="badge b-green">Vediamo tutto</span></div>
+  <div class="pitch">Il caso ideale: ogni passaggio è collegato al precedente. È il metro con cui misurare tutti gli altri.</div>
+  <div class="flow">
+    <div class="step good"><div class="st"><span class="num">1</span>Click sull'annuncio</div><p>L'utente clicca su Google (ricerca, YouTube...). Google stampa lo <b>scontrino</b> (gclid) con scritto quale campagna.</p></div>
+    <div class="step good"><div class="st"><span class="num">2</span>Play Store passa lo scontrino</div><p>Il Play Store ha una "buca delle lettere" ufficiale (install referrer): lo scontrino <b>sopravvive all'installazione</b> e l'app lo trova al primo avvio. iOS questa buca non ce l'ha — da qui nascono tutti i problemi degli scenari 4 e 5.</p></div>
+    <div class="step good"><div class="st"><span class="num">3</span>AppsFlyer legge lo scontrino</div><p>Al primo avvio AppsFlyer legge lo scontrino e scrive: <b>questo preciso utente viene dalla campagna X</b>. Certezza, non stima.</p></div>
+    <div class="step info"><div class="st"><span class="num">4</span>La colla + il percorso in app</div><p>L'app lega l'utente al nostro user_id (la colla). Da qui vediamo tutto: registrazione, <b>bolletta caricata, preventivo</b>... fino alla firma.</p></div>
+    <div class="step info"><div class="st"><span class="num">5</span>Contratto firmato → lo diciamo a Google</div><p>Rimandiamo a Google il risultato finale (con lo scontrino originale): così Google <b>impara quali click portano contratti</b> e ottimizza le campagne sul valore vero, non sugli install.</p></div>
+    <div class="step good"><div class="st"><span class="num">6</span>Quaderno: riga completa</div><p>Nel warehouse: utente → campagna → contratto → €. Riga piena, nessun buco.</p></div>
+  </div>
+  <div class="seegrid">
+    <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Quale campagna ha portato ogni singolo utente</li><li>Tutto il percorso fino al contratto e ai €</li><li>ROAS per campagna, calcolato da noi</li></ul></div>
+    <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>Praticamente nulla — se la configurazione è a posto</li></ul></div>
+  </div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«Su Google-Android vediamo il filo completo click → contratto per ogni utente. È il nostro punto di riferimento: qui i numeri sono certi.»</div>
+</div>
+
+<!-- ── 02 ── -->
+<div class="scenario" id="s2">
+  <div class="sc-head"><h3>Meta × Android</h3><span class="badge b-green">Vediamo tutto (con una chiave)</span></div>
+  <div class="pitch">Identico al flusso 1, con due particolarità: lo scontrino arriva in busta chiusa, e il risultato torna a Meta in un altro modo.</div>
+  <div class="flow">
+    <div class="step good"><div class="st"><span class="num">1</span>Click su Facebook/Instagram</div><p>Stesso principio: click → scontrino (fbclid).</p></div>
+    <div class="step warn"><div class="st"><span class="num">2</span>Scontrino in busta chiusa</div><p>Meta passa lo scontrino nella stessa buca del Play Store, ma <b>criptato</b>. Serve una <b>chiave di decifratura</b> (si genera nel pannello Meta, si installa in AppsFlyer). Con la chiave: certezza come nel flusso 1. Senza: si scende a un match più approssimativo.</p></div>
+    <div class="step good"><div class="st"><span class="num">3</span>AppsFlyer decifra e assegna</div><p>Utente → campagna Meta, per ogni singolo utente.</p></div>
+    <div class="step info"><div class="st"><span class="num">4</span>Colla + percorso in app</div><p>Identico al flusso 1.</p></div>
+    <div class="step info"><div class="st"><span class="num">5</span>Contratto → lo diciamo a Meta (CAPI)</div><p>A Meta il risultato torna via <b>CAPI</b>: mandiamo email/telefono <b>cifrati</b> del firmatario e Meta li abbina ai suoi utenti. Qui il nostro vantaggio PII rende: più dati mandiamo, più abbinamenti riesce a fare (c'è un punteggio, EMQ, che ci dice quanto stiamo abbinando bene). Attenzione tecnica: ogni evento va marcato con un codice univoco, o Meta lo conta due volte.</p></div>
+    <div class="step good"><div class="st"><span class="num">6</span>Quaderno: riga completa</div><p>Come il flusso 1: nessun buco.</p></div>
+  </div>
+  <div class="seegrid">
+    <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Utente per utente, come Google-Android</li><li>Contratti abbinati via email/telefono cifrati</li></ul></div>
+    <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>Senza chiave di decifratura: il dettaglio campagna si impoverisce</li><li>Contratti firmati oltre 7 giorni dal click: Meta non se li attribuisce più (noi nel quaderno sì)</li></ul></div>
+  </div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«Meta-Android è affidabile quanto Google-Android, a patto di due configurazioni: la chiave di decifratura e il canale CAPI ben fatto. Sono setup una-tantum, poi il flusso è pieno.»</div>
+</div>
+
+<!-- ── 03 ── -->
+<div class="scenario" id="s3">
+  <div class="sc-head"><h3>Apple Search Ads × iOS</h3><span class="badge b-green">Vediamo quasi tutto</span></div>
+  <div class="pitch">La sorpresa: il caso migliore su iOS. Apple fa un'eccezione per la sua stessa pubblicità.</div>
+  <div class="flow">
+    <div class="step good"><div class="st"><span class="num">1</span>Annuncio dentro l'App Store</div><p>L'utente cerca "bollette" nell'App Store e il nostro annuncio è in cima. Il click avviene <b>già dentro casa di Apple</b>: niente scontrini esterni, niente redirect.</p></div>
+    <div class="step good"><div class="st"><span class="num">2</span>Apple ci dice tutto lei</div><p>Al primo avvio, l'app chiede ad Apple "da dove viene questo utente?" e Apple risponde: <b>campagna, gruppo, perfino la parola chiave cercata</b>. Senza chiedere nessun permesso privacy all'utente: per i suoi annunci, Apple se lo concede.</p></div>
+    <div class="step info"><div class="st"><span class="num">3</span>Colla + percorso in app</div><p>Come sempre: utente legato al nostro user_id, percorso completo fino al contratto.</p></div>
+    <div class="step warn"><div class="st"><span class="num">4</span>Il ritorno non esiste</div><p>Non c'è un canale per "insegnare" ad Apple quali utenti firmano (niente equivalente di CAPI). Il ciclo si chiude <b>a mano</b>: guardiamo nel quaderno quali parole chiave portano contratti e <b>spostiamo noi il budget</b> su quelle.</p></div>
+    <div class="step good"><div class="st"><span class="num">5</span>Quaderno: riga completa, su iOS</div><p>Utente iOS con campagna e keyword piene. La prova che "iOS = buio" è falso: dipende dal canale.</p></div>
+  </div>
+  <div class="seegrid">
+    <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Utente per utente, fino alla keyword cercata</li><li>Su iOS, senza consenso privacy richiesto</li><li>ROAS per keyword nel quaderno</li></ul></div>
+    <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>Nessuna ottimizzazione automatica: il budget lo spostiamo noi</li><li>Su volumi piccoli il dettaglio keyword può impoverirsi</li></ul></div>
+  </div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«Apple Search Ads è l'unico posto dove su iOS compriamo visibilità utente per utente, keyword inclusa. Per il pubblico iOS è il canale con la misurazione migliore in assoluto.»</div>
+</div>
+
+<!-- ── 04 ── -->
+<div class="scenario" id="s4">
+  <div class="sc-head"><h3>Google Ads × iOS</h3><span class="badge b-orange">Vediamo a pezzi</span></div>
+  <div class="pitch">Qui inizia il puzzle: lo scontrino muore alla porta dell'App Store. Ricostruiamo con tre pezzi diversi.</div>
+  <div class="flow">
+    <div class="step good"><div class="st"><span class="num">1</span>Click sull'annuncio</div><p>Come su Android: click su YouTube/ricerca, Google stampa lo scontrino.</p></div>
+    <div class="step bad"><div class="st"><span class="num">2</span>L'App Store non ha la buca delle lettere</div><p>A differenza del Play Store, l'App Store <b>non trasporta lo scontrino</b>. Il collegamento click → install si spezza qui. Questo è IL problema di iOS, tutto il resto è rimedio.</p></div>
+    <div class="step warn"><div class="st"><span class="num">3</span>Il puzzle: tre pezzi</div><p><b>Pezzo 1 — utenti riconosciuti:</b> chi accetta il popup privacy (circa 1-3 su 10) è tracciato per intero, come su Android. <b>Pezzo 2 — bollettino SKAN:</b> per tutti gli altri Apple ci dice i totali per campagna ("campagna X: 100 install, di cui 40 hanno fatto azioni di valore") senza mai dire chi. <b>Pezzo 3 — stime di Google:</b> nel suo pannello Google riempie i buchi con stime sue. Per questo <b>i numeri di Google e i nostri non coincidono mai: è normale</b>, non è un errore.</p></div>
+    <div class="step info"><div class="st"><span class="num">4</span>Colla + percorso in app: sempre pieno</div><p>Importante: <b>dall'install in poi vediamo sempre tutto</b> (è roba nostra, non serve consenso ad-tracking). Il buco è solo sul tratto click → install.</p></div>
+    <div class="step warn"><div class="st"><span class="num">5</span>Contratto → ritorno debole verso Google</div><p>Senza scontrino, a Google possiamo restituire meno segnale che su Android. Compensiamo con il bollettino SKAN configurato bene (le "azioni di valore" = bolletta caricata, preventivo) e accettiamo che il pannello Google sia una stima.</p></div>
+    <div class="step warn"><div class="st"><span class="num">6</span>Quaderno: righe piene + righe con buco</div><p>Contratti da utenti riconosciuti = riga piena. Contratti da utenti non riconosciuti = <b>riga senza campagna</b>. I buchi si ripartiscono con statistica onesta: usiamo i totali del bollettino SKAN per distribuire i contratti "orfani" tra le campagne, <b>sempre etichettati come "stimato"</b>, mai spacciati per certi.</p></div>
+  </div>
+  <div class="seegrid">
+    <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Una minoranza di utenti per intero (chi dà il consenso)</li><li>Totali affidabili per campagna via SKAN</li><li>Tutto il percorso in-app → contratto, per tutti</li></ul></div>
+    <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>Il click di provenienza per la maggioranza degli utenti</li><li>Un numero "esatto" per campagna: una parte è sempre stima dichiarata</li></ul></div>
+  </div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«Su Google-iOS non è buio: è un misto. Una parte la vediamo per intero, il resto lo conosciamo per totali di campagna e lo ripartiamo statisticamente, tenendo sempre separato il certo dallo stimato.»</div>
+</div>
+
+<!-- ── 05 ── -->
+<div class="scenario" id="s5">
+  <div class="sc-head"><h3>Meta × iOS</h3><span class="badge b-orange">Il più difficile</span></div>
+  <div class="pitch">Stesso puzzle di Google-iOS, più due aggravanti: Meta dipende di più dal bollettino SKAN, e la sua finestra di 7 giorni si scontra col nostro ciclo contratto lento.</div>
+  <div class="flow">
+    <div class="step good"><div class="st"><span class="num">1</span>Click (o solo visione) su FB/IG</div><p>Nota: su Meta pesa anche chi <b>vede l'annuncio senza cliccare</b> — quel pezzo è quasi tutto stima di Meta.</p></div>
+    <div class="step bad"><div class="st"><span class="num">2</span>Stesso muro dell'App Store</div><p>Come il flusso 4: lo scontrino non passa.</p></div>
+    <div class="step warn"><div class="st"><span class="num">3</span>Il puzzle, versione Meta</div><p>Stessi tre pezzi del flusso 4 (riconosciuti / bollettino SKAN / stime della piattaforma), ma la quota di utenti riconosciuti è <b>ancora più piccola</b> (serve un doppio consenso) e le stime di Meta sono più aggressive. Il pannello Meta va letto come <b>indicazione, mai come verità contratti</b>.</p></div>
+    <div class="step bad"><div class="st"><span class="num">4</span>Il problema della finestra: 7 giorni</div><p>Meta attribuisce solo conversioni entro <b>7 giorni dal click</b>. Ma chi cambia fornitore luce/gas ci mette spesso di più a decidere → <b>il contratto quasi mai rientra nella finestra</b>. Se ottimizzassimo sul contratto, Meta girerebbe alla cieca.</p></div>
+    <div class="step info"><div class="st"><span class="num">5</span>La soluzione: il segnale precoce</div><p>Diamo a Meta un segnale che arriva <b>presto e predice il contratto</b>: la <b>bolletta caricata</b> o il <b>preventivo</b>, che avvengono nei primi giorni. Meta ottimizza su quello; il contratto glielo mandiamo comunque dopo, via CAPI con dati cifrati (utile al suo modello anche fuori finestra).</p></div>
+    <div class="step warn"><div class="st"><span class="num">6</span>Quaderno: come il flusso 4, con più buchi</div><p>La quota di righe senza campagna è più alta che su Google → la ripartizione statistica pesa di più. La verità sui contratti per campagna Meta-iOS vive <b>solo nel quaderno</b>.</p></div>
+  </div>
+  <div class="seegrid">
+    <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Totali per campagna via SKAN (incluse le "azioni di valore")</li><li>Percorso in-app completo per tutti</li><li>Contratti abbinati via CAPI (vantaggio dei nostri dati PII)</li></ul></div>
+    <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>La provenienza della grande maggioranza dei singoli utenti</li><li>Il contratto dentro il pannello Meta (finestra 7 giorni superata)</li><li>Quanto vale davvero il "visto senza click": lo dice solo un test di incrementalità</li></ul></div>
+  </div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«Meta-iOS è il flusso più difficile: al puzzle di iOS si aggiunge la finestra di 7 giorni, più corta del nostro ciclo di decisione. La strategia è: Meta ottimizza sul segnale precoce (bolletta/preventivo), e i contratti veri li contiamo noi nel warehouse.»</div>
+</div>
+
+<!-- ── 06 ── -->
+<div class="scenario" id="s6">
+  <div class="sc-head"><h3>Organico (store + SEO)</h3><span class="badge b-gray">Il cassetto di tutto il resto</span></div>
+  <div class="pitch">Niente pubblicità: l'utente ci trova da solo. Ma "organico" non è una misurazione — è ciò che resta quando nessun canale rivendica l'install.</div>
+  <div class="flow">
+    <div class="step info"><div class="st"><span class="num">1</span>Tre porte d'ingresso</div><p>(1) Ricerca diretta nello store, (2) <b>dal nostro sito</b> (SEO) al badge "Scarica l'app", (3) passaparola. Nessuno scontrino.</p></div>
+    <div class="step warn"><div class="st"><span class="num">2</span>Il bivio del link (unica configurazione)</div><p>Se il badge sul sito è un <b>link nudo</b> allo store, quell'install finisce in "organico" e <b>il lavoro SEO diventa invisibile</b>. Se invece usiamo un <b>link taggato</b> (OneLink), AppsFlyer lo classifica come canale nostro ("sito/SEO") e diventa misurabile. Regola: taggare tutti i punti di contatto nostri — sito, email, QR code.</p></div>
+    <div class="step warn"><div class="st"><span class="num">3</span>Attribution per esclusione</div><p>AppsFlyer cerca un canale che rivendichi l'install; non lo trova → scrive "organic". Attenzione: questo cassetto contiene la vera scoperta spontanea <b>ma anche tutti i guasti degli altri flussi</b> (es. si rompe il tracking di Apple Search Ads → quegli install cadono qui). Se l'organico sale all'improvviso: buona notizia o tracking rotto — da verificare, sempre.</p></div>
+    <div class="step info"><div class="st"><span class="num">4</span>Colla + percorso: identico al paid</div><p>L'utente organico ha lo stesso viaggio completo install → contratto → €. La colla non distingue pagato/gratis.</p></div>
+    <div class="step good"><div class="st"><span class="num">5</span>Quaderno: la base di confronto</div><p>I contratti organici sono il <b>termine di paragone</b>: LTV organico vs pagato, e la baseline per i test di incrementalità ("se spengo la pubblicità in una regione, quanti contratti arrivano comunque?"). Senza un organico pulito, non sappiamo se il paid <em>aggiunge</em> contratti o si prende il merito di utenti che sarebbero arrivati lo stesso.</p></div>
+  </div>
+  <div class="seegrid">
+    <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Percorso completo install → contratto, come per il paid</li><li>Quanto vale un utente organico (confronto qualità col paid)</li></ul></div>
+    <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>Da quale porta è entrato (store? passaparola?) — a meno di link taggati</li><li>Quanti "organici" sono in realtà utenti rubati dalle campagne brand (serve un test di incrementalità)</li></ul></div>
+  </div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«L'organico è il nostro gruppo di controllo: ci dice se la pubblicità aggiunge contratti o si prende meriti non suoi. Per tenerlo pulito basta una regola: ogni link nostro verso gli store va taggato.»</div>
+</div>
+
+<!-- ══════════ RIEPILOGO ══════════ -->
+<h2><span class="n">4</span> Riepilogo in una tabella</h2>
+<table>
+  <thead><tr><th>Flusso</th><th>Vediamo il singolo utente?</th><th>La cosa da ricordare</th></tr></thead>
+  <tbody>
+    <tr><td>Google × Android</td><td><span class="dot d-green"></span>Sì, tutto</td><td>Il metro di riferimento: filo completo click → contratto</td></tr>
+    <tr><td>Meta × Android</td><td><span class="dot d-green"></span>Sì, tutto</td><td>Come sopra, con chiave di decifratura + canale CAPI</td></tr>
+    <tr><td>Apple Search Ads × iOS</td><td><span class="dot d-green"></span>Sì, quasi tutto</td><td>Il migliore su iOS: Apple ci dice perfino la keyword</td></tr>
+    <tr><td>Google × iOS</td><td><span class="dot d-orange"></span>A pezzi</td><td>Minoranza per intero + totali SKAN + ripartizione statistica</td></tr>
+    <tr><td>Meta × iOS</td><td><span class="dot d-orange"></span>A pezzi (il più difficile)</td><td>Finestra 7gg vs ciclo lento → ottimizzare sul segnale precoce</td></tr>
+    <tr><td>Organico</td><td><span class="dot d-gray"></span>Sì, ma senza provenienza</td><td>Cassetto residuale + base di confronto per l'incrementalità</td></tr>
+  </tbody>
+</table>
+
+<!-- ══════════ TAKEAWAYS ══════════ -->
+<h2><span class="n">5</span> I 5 messaggi da portare a casa</h2>
+<div class="take"><div class="k">1</div><p><b>iOS non è buio, è un misto.</b> Una parte la vediamo per intero, il resto per totali di campagna. E Apple Search Ads è l'eccezione quasi perfetta.</p></div>
+<div class="take"><div class="k">2</div><p><b>Il numero vero vive nel nostro warehouse.</b> I pannelli di Google e Meta sono stime, utili per ottimizzare, non per contare i contratti. I loro numeri e i nostri non coincideranno mai: è previsto.</p></div>
+<div class="take"><div class="k">3</div><p><b>Senza la "colla" è tutto inutile.</b> Una riga di codice nell'app lega install e contratto: è il prerequisito di tutto il resto. Se manca, nessuna analisi è possibile a posteriori.</p></div>
+<div class="take"><div class="k">4</div><p><b>Il contratto energia è lento, le finestre pubblicitarie sono corte.</b> La soluzione è ottimizzare sul segnale precoce che predice il contratto: bolletta caricata e preventivo.</p></div>
+<div class="take"><div class="k">5</div><p><b>I buchi si colmano con statistica dichiarata, mai con fantasia.</b> I contratti iOS senza campagna si ripartiscono in proporzione ai totali SKAN, sempre etichettati "stimato" — e ogni trimestre un test di incrementalità verifica che le proporzioni reggano.</p></div>
+
+<div class="foot">
+  Versione divulgativa dei 6 flow doc tecnici in <code>work/growth/appsflyer/flows/</code> · doc madre: <code>attribution-a-to-z.md</code> · luglio 2026
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.scenario').forEach(x=>x.classList.remove('show'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.s).classList.add('show');
+  });
+});
+</script>
+</body>
+</html>
