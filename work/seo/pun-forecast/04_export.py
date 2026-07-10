@@ -1,10 +1,14 @@
 """Export dashboard.json for the weekly product dashboard.
 
 Sections (spec forecast-export):
-  weekly      — current D+1..D+7 daily triplets + relative % vs week mean + anchor
-  track_record— all archived forecasts joined with realized PUN (rebuilt every run)
-  backtest    — metric tables + gate verdict + calibrated coverage
-  trend_30d   — Prophet directional trend (separate, no gate role)
+  weekly      — current D+1..D+7 daily triplets + relative % vs week mean +
+                anchor + this origin's `status` and live D+1 `data_quality`
+  track_record— all archived forecasts joined with realized PUN (rebuilt every
+                run), each row tagged with the status it was produced under
+  backtest    — metric tables + drift verdict + calibrated coverage. The drift
+                verdict grades the model over the backtest window; it is not a
+                publication gate and no forecast is withheld on it.
+  trend_30d   — Prophet directional trend (separate, no drift role)
   history     — recent daily PUN for context plotting
 """
 import json
@@ -40,6 +44,9 @@ def weekly_view(forecast_payload):
     return {"origin": weekly["origin"], "anchor": weekly["anchor"],
             "model": weekly["model"], "calibration": weekly["calibration"],
             "information_set": weekly["information_set"],
+            "status": weekly.get("status", "unknown"),
+            "data_quality": weekly.get("data_quality", {}),
+            "drift": weekly.get("drift", {}),
             "week_mean_p50": round(week_mean, 3), "days": days}
 
 
@@ -78,7 +85,8 @@ def main():
     out = HERE / cfg["paths"]["dashboard_json"]
     out.write_text(json.dumps(no_nan(dashboard), indent=1, default=str, allow_nan=False))
     print(f"OK: dashboard.json — weekly origin {forecast['origin']}, "
-          f"{track['n_forecasts']} archived forecasts, gate "
+          f"{track['n_forecasts']} archived forecasts, "
+          f"status {dashboard['weekly']['status']}, drift "
           f"{'PASS' if backtest['gate']['pass'] else 'FAIL'} -> {out}")
 
 

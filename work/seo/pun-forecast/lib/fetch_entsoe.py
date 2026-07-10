@@ -49,6 +49,12 @@ KINDS = {
                       "domain_param": "in_Domain", "ahead_days": 2},
 }
 
+# Day-ahead kinds: the only ones that must carry the D+1 delivery day at the
+# forecast cutoff. A65 publishes in the morning, A71/A69 in the afternoon
+# (MoP ref2: guaranteed by 18:00 Brussels) — hence the 18:30 cutoff. Their
+# current-year cache is validated on content, never on filename.
+DA_KINDS = ("da_load", "da_gen", "da_wind_solar")
+
 # A44 day-ahead prices for coupled neighbor zones (add-pun-neighbor-prices).
 # SDAC coupling: published together with the Italian price -> any delivery
 # day <= origin is in the origin's information set.
@@ -180,12 +186,40 @@ def _fetch_chunk(token, kind, start, end, fetch=requests.get):
     return parse_gl_xml(r.content)
 
 
+def covered_local_dates(rows):
+    """Set of Europe/Rome calendar days the cached rows actually carry.
+
+    Hourly rows are stamped in UTC (22:00Z in summer is already the next local
+    day); P1D week-ahead rows carry the local date directly."""
+    days = {r["date"] for r in rows if "date" in r}
+    hourly = [r["ts_utc"] for r in rows if "ts_utc" in r]
+    if hourly:
+        idx = pd.to_datetime(hourly, utc=True, format="mixed").tz_convert(ROME)
+        days |= set(idx.strftime("%Y-%m-%d"))
+    return days
+
+
+def _cache_complete(path, kind, today):
+    """A current-year partial cache counts as complete only when it carries the
+    D+1 delivery day of a day-ahead kind. Before ~18:00 the A71/A69 documents
+    for D+1 do not exist yet: the file is written, exists, and is useless for
+    the live origin. Trusting the filename is what produced the training-serving
+    skew (backtest saw generation forecasts the 13:30 run never had)."""
+    if kind not in DA_KINDS:
+        return True
+    rows = json.loads(path.read_text()).get("rows", [])
+    d1 = (today + dt.timedelta(days=1)).strftime("%Y-%m-%d")
+    return d1 in covered_local_dates(rows)
+
+
 def fetch_year_cached(kind, year, cache_dir, token, today=None, fetch=requests.get):
     """Cache one JSON per (kind, year), incremental like the meteo cache.
 
     Past years immutable as <kind>_<year>.json; current year partial
     self-describing <kind>_<year>.upto-YYYYMMDD.json (covers today+ahead_days,
     so the live origin sees the already-published forecasts). Quarterly chunks.
+    A day-ahead partial missing D+1 is refetched, so a run before publication
+    retries later the same day instead of freezing an empty cache.
     Returns the cached Path.
     """
     cache_dir = Path(cache_dir)
@@ -200,7 +234,7 @@ def fetch_year_cached(kind, year, cache_dir, token, today=None, fetch=requests.g
     else:
         end_d = today + dt.timedelta(days=ahead)
         path = cache_dir / f"{kind}_{year}.upto-{end_d.strftime('%Y%m%d')}.json"
-        if path.exists():
+        if path.exists() and _cache_complete(path, kind, today):
             return path
         end = dt.datetime(end_d.year, end_d.month, end_d.day)
     rows = []
@@ -274,6 +308,20 @@ def _cached_rows(cache_dir, kind):
     for path in sorted(Path(cache_dir).glob(f"{kind}_*.json")):
         rows.extend(json.loads(path.read_text()).get("rows", []))
     return rows
+
+
+def d1_completeness(cache_dir, target_date):
+    """{day-ahead kind: bool} — is the D+1 delivery day present on disk?
+
+    The source-level half of the data-quality check: it decides whether the
+    cutoff had the published documents at all. The feature-level half lives in
+    lib/matrix.d1_feature_completeness (what the model actually consumed)."""
+    cache_dir = Path(cache_dir)
+    if not cache_dir.exists():
+        return {kind: False for kind in DA_KINDS}
+    day = target_date.strftime("%Y-%m-%d")
+    return {kind: day in covered_local_dates(_cached_rows(cache_dir, kind))
+            for kind in DA_KINDS}
 
 
 def load_da_hourly(cache_dir):

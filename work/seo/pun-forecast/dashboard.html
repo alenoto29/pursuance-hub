@@ -54,9 +54,15 @@
       futuro. Poi abbiamo confrontato con due rivali semplicissimi: <i>«domani il prezzo sarà come
       oggi»</i> e <i>«sarà come lo stesso giorno della settimana scorsa»</i>. Se un modello complicato
       non batte nemmeno questi, non serve a niente.</p>
-      <p><b>Cosa significa il "gate"?</b> È il semaforo di pubblicazione: la previsione si pubblica
-      solo se batte il rivale "come 7 giorni fa" su <b>tutti e 7</b> i giorni, con un margine minimo.
-      Niente trucchi: se un giorno il modello non supera l'asticella, il semaforo è rosso e lo dichiariamo.</p>
+      <p><b>Cosa significa il "drift"?</b> È un <b>termometro</b>, non un semaforo: dice se il modello
+      batte ancora il rivale "come 7 giorni fa" su tutti e 7 i giorni, con un margine minimo, sulle 52
+      settimane di prova. Quando è rosso, il modello sta perdendo colpi e va indagato — ma la previsione
+      di oggi <b>si pubblica lo stesso</b>. Nascondere le previsioni difficili renderebbe lo storico qui
+      sotto una vetrina dei giorni fortunati, non un track record.</p>
+      <p><b>E lo "status"?</b> Riguarda la previsione di oggi, non lo storico. <span class="badge pass">champion</span>
+      = al momento del taglio (18:30) tutti i dati per D+1 erano arrivati. <span class="badge fail">degraded</span>
+      = ne mancava qualcuno (tipico: le previsioni ENTSO-E di generazione ed eolico/solare, pubblicate
+      solo nel pomeriggio) e il modello ha girato con un buco nelle sue informazioni.</p>
       <p><b>E la "coverage"?</b> Misura quante volte il prezzo vero è caduto davvero dentro la
       forchetta ottimista–pessimista. L'obiettivo è il 75–85%: se fosse il 100% la forchetta sarebbe
       inutilmente larga ("domani tra 0 e 1000 €"), se fosse il 50% sarebbe troppo stretta e
@@ -78,7 +84,7 @@
     <p class="muted">Errore medio in €/MWh (più basso = meglio), misurato su 52 settimane di prove
     oneste: a ogni prova il modello vedeva solo i dati disponibili quel giorno.</p>
   </div>
-  <div class="card"><h2>Backtest — gate vs seasonal-naive (daily)</h2>
+  <div class="card"><h2>Backtest — drift monitor vs seasonal-naive (daily)</h2>
     <div id="gate_badge"></div>
     <table id="gate_table"></table>
   </div>
@@ -220,9 +226,13 @@ function twoLineChart(el, points, w=1100, h=240) {
 
 fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   const wk = d.weekly, bt = d.backtest;
-  document.getElementById("sub").textContent =
+  const st = wk.status || "unknown";
+  const holes = Object.entries(wk.data_quality || {}).filter(([, v]) => v < 1).map(([k]) => k);
+  document.getElementById("sub").innerHTML =
     `origine ${wk.origin} · modello ${wk.model.name} (${wk.model.code_version}) · ` +
-    `ancora: media ultima settimana nota ${fmt(wk.anchor.last_known_week_mean)} €/MWh (${wk.anchor.last_known_week})`;
+    `<span class="badge ${st === "champion" ? "pass" : "fail"}">${st}</span>` +
+    (holes.length ? ` <span class="muted">dati D+1 mancanti: ${holes.join(", ")}</span>` : "") +
+    ` · ancora: media ultima settimana nota ${fmt(wk.anchor.last_known_week_mean)} €/MWh (${wk.anchor.last_known_week})`;
 
   // weekly chart: trailing known history + forecast band
   const hist = d.history.slice(-21).map(r=>({p10:r.pun, p50:r.pun, p90:r.pun, label:String(r.date).slice(5)}));
@@ -235,11 +245,11 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
       `<td><b>${fmt(x.p50)}</b></td><td>${fmt(x.p90)}</td>`+
       `<td class="${x.rel_vs_week_pct>=0?'pass':'fail'}">${x.rel_vs_week_pct>0?"+":""}${fmt(x.rel_vs_week_pct)}%</td></tr>`).join("");
 
-  // gate — verdetto informativo, la pubblicazione resta un atto umano
+  // drift — monitoraggio storico del modello, MAI un gate di pubblicazione
   const g = bt.gate;
   document.getElementById("gate_badge").innerHTML =
-    `<span class="badge ${g.pass?"pass":"fail"}">${g.pass?"GATE PASS — pubblicabile":"GATE FAIL — non pubblicare"}</span>
-     <span class="muted"> finestra: ${bt.train_window}</span>`;
+    `<span class="badge ${g.pass?"pass":"fail"}">${g.pass?"DRIFT PASS — modello in salute":"DRIFT FAIL — modello da indagare"}</span>
+     <span class="muted"> finestra: ${bt.train_window} — la previsione di oggi si pubblica comunque</span>`;
   document.getElementById("gate_table").innerHTML =
     "<tr><th>orizzonte</th><th>MAE modello</th><th>MAE naive-7g</th><th>migl.</th><th>soglia</th><th>esito</th></tr>" +
     Object.entries(g.per_horizon).map(([h,r])=>`<tr><td>D+${h}</td><td>${fmt(r.mae_model,2)}</td>`+

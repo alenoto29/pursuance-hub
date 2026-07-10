@@ -5,7 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 from lib.fetch_entsoe import (parse_gl_xml, fetch_year_cached, load_da_hourly,
-                              load_wa_daily, load_token, wa_available_from)
+                              load_wa_daily, load_token, wa_available_from,
+                              covered_local_dates, d1_completeness)
 
 NS = 'xmlns="urn:iec62325.351:tc57wg16:451-6:generationloaddocument:3:0"'
 
@@ -320,3 +321,97 @@ def test_fetch_price_year_cached_writes_and_reuses(tmp_path):
     p2 = fetch_price_year_cached("fr", 2023, tmp_path, "tok",
                                  today=dt.date(2026, 7, 1), fetch=fake_fetch)
     assert p2 == p and len(calls) == n  # cache hit, no new calls
+
+
+# --- D+1 delivery-day completeness (fix-pun-scheduler-recovery) ---
+
+TODAY = dt.date(2026, 7, 10)
+D1 = "2026-07-11"
+
+
+def _counting_fetch(calls):
+    class FakeResp:
+        status_code = 200
+        content = ACK_XML
+        def raise_for_status(self): pass
+
+    def fake(url, params=None, timeout=None):
+        calls.append(params["periodStart"])
+        return FakeResp()
+    return fake
+
+
+def _write_partial(cache_dir, kind, upto, rows):
+    Path(cache_dir).mkdir(parents=True, exist_ok=True)
+    path = Path(cache_dir) / f"{kind}_2026.upto-{upto}.json"
+    path.write_text(json.dumps({"kind": kind, "year": 2026, "rows": rows}))
+    return path
+
+
+def _hour_row(ts_utc):
+    return {"ts_utc": ts_utc, "value": 1.0, "business_type": "A04", "psr_type": None}
+
+
+def test_covered_local_dates_maps_utc_to_rome_calendar():
+    # 22:00Z on 10 Jul (CEST, UTC+2) is local midnight of 11 Jul
+    assert covered_local_dates([_hour_row("2026-07-10T22:00:00Z")]) == {"2026-07-11"}
+    assert covered_local_dates([_hour_row("2026-07-10T21:00:00Z")]) == {"2026-07-10"}
+    # P1D week-ahead rows already carry a local date
+    assert covered_local_dates([{"date": "2026-07-11", "value": 1.0}]) == {"2026-07-11"}
+
+
+def test_current_year_cache_missing_d1_is_refetched():
+    """A 13:30 cache exists but lacks the D+1 delivery day (A71/A69 publish in
+    the afternoon). Filename existence must not count as complete."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        _write_partial(d, "da_gen", "20260712", [_hour_row("2026-07-09T22:00:00Z")])
+        calls = []
+        fetch_year_cached("da_gen", 2026, d, "tok", today=TODAY,
+                          fetch=_counting_fetch(calls))
+        assert calls, "incomplete cache must trigger a refetch"
+        # still incomplete after the retry (ack = no rows) -> retries again later
+        calls2 = []
+        fetch_year_cached("da_gen", 2026, d, "tok", today=TODAY,
+                          fetch=_counting_fetch(calls2))
+        assert calls2, "still-incomplete cache must stay retryable same day"
+
+
+def test_current_year_cache_with_d1_is_complete_no_http():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        _write_partial(d, "da_gen", "20260712", [_hour_row("2026-07-10T22:00:00Z")])
+        calls = []
+        path = fetch_year_cached("da_gen", 2026, d, "tok", today=TODAY,
+                                 fetch=_counting_fetch(calls))
+        assert calls == [] and path.name == "da_gen_2026.upto-20260712.json"
+
+
+def test_week_ahead_kind_not_subject_to_d1_check():
+    """wa_load is not a day-ahead source: its cache stays filename-addressed
+    (no refetch storm when the next ISO week is not published yet)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        _write_partial(d, "wa_load", "20260718", [{"date": "2026-07-09", "value": 1.0}])
+        calls = []
+        fetch_year_cached("wa_load", 2026, d, "tok", today=TODAY,
+                          fetch=_counting_fetch(calls))
+        assert calls == []
+
+
+def test_past_year_cache_never_rechecked():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "da_gen_2025.json").write_text(json.dumps(
+            {"kind": "da_gen", "year": 2025, "rows": []}))
+        calls = []
+        fetch_year_cached("da_gen", 2025, d, "tok", today=TODAY,
+                          fetch=_counting_fetch(calls))
+        assert calls == []
+
+
+def test_d1_completeness_reports_each_day_ahead_source(tmp_path):
+    _write_partial(tmp_path, "da_load", "20260712", [_hour_row("2026-07-10T22:00:00Z")])
+    _write_partial(tmp_path, "da_gen", "20260712", [_hour_row("2026-07-09T22:00:00Z")])
+    assert d1_completeness(tmp_path, dt.date.fromisoformat(D1)) == {
+        "da_load": True, "da_gen": False, "da_wind_solar": False}

@@ -55,6 +55,20 @@ NEIGHBOR_ZONES = ("fr", "ch", "at")
 NEIGHBOR_PRICE_COLS = ([f"price_{z}_lag1d" for z in NEIGHBOR_ZONES]
                        + [f"price_{z}_dmean_lag1" for z in NEIGHBOR_ZONES])
 
+# Live data-quality groups: which sources the D+1 row of a production origin
+# matrix actually received. Deterministic columns (calendar, holiday) are
+# excluded — they cannot be missing, so they carry no information about the
+# state of the feeds at the cutoff.
+FEATURE_GROUPS = {
+    "pun_lags": PUN_COLS,
+    "gas": ["gas_da"],
+    "meteo": METEO_COLS,
+    "entsoe_load_da": ["entsoe_load_da"],
+    "entsoe_gen_da": ["entsoe_gen_da"],
+    "entsoe_load_wa": ENTSOE_WA_COLS,
+    "entsoe_res": ENTSOE_RES_COLS,
+}
+
 FEATURE_MIN_LAG_DAYS = {
     **{c: 0 for c in CALENDAR_COLS},          # deterministic
     **{f"pun_lag_{k}d": k for k in PUN_LAGS},
@@ -251,6 +265,23 @@ def build_training_matrix(canon, gas_df=None, meteo_train=None, horizons=HORIZON
         f["y"] = s.to_numpy()
         frames.append(f)
     return pd.concat(frames, ignore_index=True)
+
+
+def d1_feature_completeness(origin_matrix, feature_cols):
+    """{group: fraction of non-NaN cells} on the D+1 rows of a live origin.
+
+    This is the information set the model actually received at the cutoff — the
+    backtest replays historical rows where these are always present, so a gap
+    here is training-serving skew, not a normal missing value."""
+    d1 = origin_matrix[origin_matrix["horizon"] == 1]
+    out = {}
+    for group, cols in FEATURE_GROUPS.items():
+        used = [c for c in cols if c in feature_cols and c in origin_matrix.columns]
+        if not used:
+            continue
+        out[group] = (round(float(d1[used].notna().to_numpy().mean()), 4)
+                      if len(d1) else 0.0)
+    return out
 
 
 def build_origin_matrix(canon, gas_df, meteo_forecast, origin_date, horizons=HORIZONS,

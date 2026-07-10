@@ -2,11 +2,19 @@
 
 Flow (design D1-D3, D8):
   1. walk-forward (weekly origins, retrain per origin) -> out-of-sample preds
-  2. baselines + gate evaluation (non-blocking verdict)
+  2. baselines + DRIFT evaluation vs seasonal-naive (monitoring, never blocks)
   3. conformal calibration (crossfit coverage + production offsets)
   4. final fit on all data -> live origin forecast D+1..D+7 (daily triplets)
-  5. archive write data/forecasts/<origin>.json (lib/archive)
-  6. Prophet 30d trend (model_a) — separate output, no gate/archive role
+  5. archive write data/forecasts/<origin>.json (lib/archive) — ALWAYS, with a
+     data-quality `status` measured on the live D+1 information set
+  6. Prophet 30d trend (model_a) — separate output, no drift/archive role
+
+Three distinct verdicts, deliberately not one (fix-pun-scheduler-recovery):
+  drift        historical backtest vs seasonal-naive. Describes the model over a
+               52-origin window, says nothing about today's forecast. Reported.
+  data quality completeness of THIS origin's D+1 features. Sets `status`.
+  release      whether new code/config replaces the champion. A human decision,
+               taken against the backtest — it does not live in the daily run.
 
 Outputs to .tmp/: wf_daily.csv, wf_hourly.csv, backtest_v2.json, forecast_v2.json
 """
@@ -20,7 +28,7 @@ import yaml
 
 from lib.matrix import (FEATURE_COLS, ENTSOE_COLS, ENTSOE_RES_COLS,
                         HOLIDAY_EXT_COLS, build_training_matrix,
-                        build_origin_matrix)
+                        build_origin_matrix, d1_feature_completeness)
 import numpy as np
 
 from lib.model_q import (QuantileModel, daily_triplets, apply_offsets,
@@ -30,7 +38,7 @@ from lib.backtest_v2 import (run_walk_forward, weekly_origins, baselines_daily,
                              _target_date_col, crossfit_blend)
 from lib.fetch_gas import gas_value_for_origin
 from lib.fetch_meteo import load_production_forecast
-from lib.archive import write_forecast, code_version, config_hash
+from lib.archive import write_forecast, code_version, config_hash, live_status
 from lib.model_a import forecast_model_a
 
 HERE = Path(__file__).parent
@@ -110,7 +118,7 @@ def main():
     results["conformal_offsets"] = {str(k): v for k, v in offsets.items()}
     results["train_window"] = train_window
     (tmp / "backtest_v2.json").write_text(json.dumps(results, indent=1, default=str))
-    print(f"gate: {'PASS' if results['gate']['pass'] else 'FAIL'} | "
+    print(f"drift: {'PASS' if results['gate']['pass'] else 'FAIL'} | "
           f"coverage: {[round(r['coverage'], 2) for r in results['coverage_calibrated']]}")
 
     # 4. final fit (same train window as the walk-forward) + live origin forecast
@@ -167,11 +175,37 @@ def main():
     anchor = {"last_known_week_mean": round(float(last7["pun"].mean()), 3),
               "last_known_week": f"{last7['date'].iloc[0]}/{last7['date'].iloc[-1]}"}
 
+    # data quality: what the model actually received for D+1 at this cutoff.
+    # Measured on the origin matrix, not on cache filenames — a cache file can
+    # exist and still hold no D+1 rows (that gap is exactly what the 13:30
+    # schedule produced for A71/A69, silently, for every run since June).
+    data_quality = d1_feature_completeness(om, feature_cols)
+    status = live_status(data_quality)
+    entsoe_sources = {}
+    if use_entsoe or use_entsoe_res:
+        from lib.fetch_entsoe import d1_completeness
+        entsoe_sources = d1_completeness(HERE / cfg["paths"].get("entsoe_dir",
+                                                                 "data/raw/entsoe"),
+                                         origin + dt.timedelta(days=1))
+
+    # drift: a property of the 52-origin backtest window, recorded next to the
+    # forecast for monitoring. It never decides whether this forecast is
+    # published — a model that only publishes the weeks it wins has no track
+    # record, and the window moves under a frozen model anyway.
+    drift = {"gate_pass": bool(results["gate"]["pass"]),
+             "improvement_by_horizon": {
+                 str(h): (round(v["improvement"], 4)
+                          if v["improvement"] is not None else None)
+                 for h, v in results["gate"]["per_horizon"].items()},
+             "backtest_origins": int(len(origins)),
+             "blocking": False}
+
     gas_price, gas_session, _ = gas_value_for_origin(
         gas if gas is not None else pd.DataFrame(), origin)
     info_set = {"pun_max_date": str(origin),
                 "gas_last_session": gas_session,
-                "meteo_forecast_fetched_utc": meteo_fetched}
+                "meteo_forecast_fetched_utc": meteo_fetched,
+                "entsoe_d1_sources": entsoe_sources}
     model_info = {"name": model.name,
                   "lightgbm_version": getattr(__import__("lightgbm"), "__version__", None)
                   if model.use_lgbm else None,
@@ -190,8 +224,13 @@ def main():
 
     archive_dir = HERE / cfg["paths"].get("forecasts_dir", "data/forecasts")
     path = write_forecast(archive_dir, origin, live_daily, model_info,
-                          info_set, calibration, anchor)
-    print(f"OK: forecast origin={origin} -> {path}")
+                          info_set, calibration, anchor,
+                          status=status, data_quality=data_quality, drift=drift)
+    missing = [g for g, v in data_quality.items() if v < 1.0]
+    if missing:
+        print(f"WARN: D+1 information set incomplete for {missing} — status degraded")
+    print(f"OK: forecast origin={origin} status={status} "
+          f"drift={'PASS' if drift['gate_pass'] else 'FAIL'} -> {path}")
 
     # 6. Prophet 30d trend — secondary output only (no gate, no archive)
     try:

@@ -145,6 +145,34 @@ def test_origin_matrix_shape_and_no_y():
     assert om["pun_lag_1d"].notna().all()
 
 
+# --- live D+1 information set (fix-pun-scheduler-recovery) ---
+
+def test_d1_feature_completeness_flags_missing_day_ahead_sources():
+    """The 13:30 production reality: ENTSO-E day-ahead absent, meteo present."""
+    from lib.matrix import d1_feature_completeness, ENTSOE_COLS, ENTSOE_RES_COLS
+    canon = make_canon(start="2024-01-01", days=40)
+    origin = dt.date(2024, 2, 5)
+    om = build_origin_matrix(canon, None, None, origin,
+                             entsoe_da=make_entsoe_da(canon), entsoe_res=None)
+    cols = FEATURE_COLS + ENTSOE_COLS + ENTSOE_RES_COLS
+    dq = d1_feature_completeness(om, cols)
+    assert dq["entsoe_load_da"] == 1.0 and dq["entsoe_gen_da"] == 1.0
+    assert dq["entsoe_res"] == 0.0        # A69 never fetched
+    assert dq["entsoe_load_wa"] == 0.0    # week-ahead not supplied
+    assert dq["pun_lags"] == 1.0
+    assert dq["meteo"] == 0.0             # no production forecast passed
+
+
+def test_d1_feature_completeness_only_reports_enabled_features():
+    """Disabled feature groups say nothing about data quality."""
+    from lib.matrix import d1_feature_completeness
+    canon = make_canon(start="2024-01-01", days=40)
+    om = build_origin_matrix(canon, None, None, dt.date(2024, 2, 5))
+    dq = d1_feature_completeness(om, FEATURE_COLS)  # ENTSO-E off
+    assert "entsoe_gen_da" not in dq and "entsoe_res" not in dq
+    assert set(dq) == {"pun_lags", "gas", "meteo"}
+
+
 # --- ENTSO-E features (add-pun-entsoe-exog): availability honest by construction ---
 
 def make_entsoe_da(canon):

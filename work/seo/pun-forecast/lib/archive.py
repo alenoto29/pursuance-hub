@@ -1,9 +1,14 @@
-"""Forecast archive: data/forecasts/<origin>.json, schema_version 1 (design D6).
+"""Forecast archive: data/forecasts/<origin>.json, schema_version 2 (design D6).
 
 Append-only: a committed origin file is never modified; re-running on the same
 origin before commit overwrites the uncommitted file (idempotent). Files are
 COMMITTED to git (deliberate gitignore exception) — they are the product.
 No actuals inside: the forecast-vs-actual join is export's job.
+
+EVERY forecast produced at the cutoff is archived, whatever its quality. A run
+that only publishes its good days reports a track record of its good days:
+selection bias, not a track record. Honesty lives in `status`, never in a
+missing file. Schema 2 adds `status` + `data_quality` + `drift`.
 """
 import hashlib
 import json
@@ -12,7 +17,21 @@ from pathlib import Path
 
 import pandas as pd
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+# champion  — every enabled feature group was complete for D+1 at the cutoff
+# degraded  — the champion model ran with a hole in its live information set
+# fallback  — reserved: emitted once a reduced-feature/naive fallback model has
+#             been validated on its own. Nothing writes it yet; a status the
+#             code cannot produce is a promise, so it stays unused until then.
+STATUSES = ("champion", "degraded", "fallback")
+
+
+def live_status(data_quality):
+    """champion only when the live D+1 information set is whole."""
+    if not data_quality:
+        return "degraded"
+    return "champion" if all(v == 1.0 for v in data_quality.values()) else "degraded"
 
 
 def code_version(repo_dir):
@@ -29,9 +48,16 @@ def config_hash(config_path):
 
 
 def write_forecast(archive_dir, origin_date, daily, model_info,
-                   information_set, calibration, anchor):
+                   information_set, calibration, anchor, *,
+                   status, data_quality, drift):
     """Write <origin>.json. daily: DataFrame[date, horizon, p10, p50, p90]
-    with exactly 7 rows. Returns the Path. Never touches other origins."""
+    with exactly 7 rows. Returns the Path. Never touches other origins.
+
+    status/data_quality/drift are required: a snapshot whose quality is unstated
+    reads as a clean forecast, which is the failure this schema exists to stop.
+    drift is recorded, never consulted — it describes the historical backtest,
+    not this forecast."""
+    assert status in STATUSES, f"unknown status {status!r}"
     daily = daily.sort_values("horizon")
     assert len(daily) == 7 and daily["horizon"].tolist() == list(range(1, 8)), \
         "archive expects exactly 7 daily triplets, horizons 1-7"
@@ -41,6 +67,9 @@ def write_forecast(archive_dir, origin_date, daily, model_info,
         "schema_version": SCHEMA_VERSION,
         "origin": str(origin_date),
         "created_utc": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "status": status,
+        "data_quality": data_quality,
+        "drift": drift,
         "model": model_info,
         "information_set": information_set,
         "calibration": calibration,
@@ -92,10 +121,14 @@ def build_track_record(records, pun_daily):
     (predicted triplet vs actual where realized) + overall band coverage."""
     actual = dict(zip(pun_daily["date"], pun_daily["pun"]))
     rows, hits, scored = [], 0, 0
+    by_status = {}
     for rec in records:
+        # schema 1 predates the status field: "unknown", never silently champion
+        status = rec.get("status", "unknown")
+        by_status[status] = by_status.get(status, 0) + 1
         for d in rec["daily"]:
             y = actual.get(d["date"])
-            row = {"origin": rec["origin"], **d,
+            row = {"origin": rec["origin"], "status": status, **d,
                    "actual": round(float(y), 3) if y is not None else None}
             if y is not None:
                 scored += 1
@@ -105,4 +138,5 @@ def build_track_record(records, pun_daily):
             rows.append(row)
     return {"rows": rows,
             "coverage_overall": round(hits / scored, 4) if scored else None,
-            "n_scored": scored, "n_forecasts": len(records)}
+            "n_scored": scored, "n_forecasts": len(records),
+            "by_status": by_status}
