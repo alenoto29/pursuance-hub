@@ -114,7 +114,7 @@
 <div class="box">
   <p>Spendiamo su Google, Meta e Apple Search Ads. La domanda a cui dobbiamo rispondere è una: <span class="hl">quale euro di pubblicità porta contratti veri, e quanto vale ognuno?</span></p>
   <p>Su <span class="hl">Android è facile</span>: il sistema è costruito per farci vedere tutto il percorso, utente per utente. Su <span class="hl">iOS è difficile</span>: Apple, per privacy, ha rotto il collegamento tra il click sull'annuncio e l'installazione dell'app. Non del tutto, però — e il nostro lavoro è ricostruire il quadro combinando i pezzi che restano.</p>
-  <p class="mut">Vantaggio nostro, raro nel settore: per firmare un contratto luce/gas l'utente ci dà email, telefono, codice fiscale. Questi dati (cifrati) ci permettono agganci che il 90% delle app non può fare.</p>
+  <p class="mut">Vantaggio nostro, raro nel settore: per firmare un contratto électricité/gaz l'utente ci dà email, telefono, codice fiscale. Questi dati (cifrati) ci permettono agganci che il 90% delle app non può fare.</p>
 </div>
 
 <!-- ══════════ GLOSSARIO ══════════ -->
@@ -152,7 +152,7 @@
     <div class="step good"><div class="st"><span class="num">1</span>Click sull'annuncio</div><p>L'utente clicca su Google (ricerca, YouTube...). Google stampa lo <b>scontrino</b> (gclid) con scritto quale campagna.</p></div>
     <div class="step good"><div class="st"><span class="num">2</span>Play Store passa lo scontrino</div><p>Il Play Store ha una "buca delle lettere" ufficiale (install referrer): lo scontrino <b>sopravvive all'installazione</b> e l'app lo trova al primo avvio. iOS questa buca non ce l'ha — da qui nascono tutti i problemi degli scenari 4 e 5.</p></div>
     <div class="step good"><div class="st"><span class="num">3</span>AppsFlyer legge lo scontrino</div><p>Al primo avvio AppsFlyer legge lo scontrino e scrive: <b>questo preciso utente viene dalla campagna X</b>. Certezza, non stima.</p></div>
-    <div class="step info"><div class="st"><span class="num">4</span>La colla + il percorso in app</div><p>L'app lega l'utente al nostro user_id (la colla). Da qui vediamo tutto: registrazione, <b>bolletta caricata, preventivo</b>... fino alla firma.</p></div>
+    <div class="step info"><div class="st"><span class="num">4</span>La colla + il percorso in app</div><p>L'app lega l'utente al nostro user_id (la colla). Da qui vediamo tutto: registrazione, <b>facture chargée, devis</b>... fino alla firma.</p></div>
     <div class="step info"><div class="st"><span class="num">5</span>Contratto firmato → lo diciamo a Google</div><p>Rimandiamo a Google il risultato finale (con lo scontrino originale): così Google <b>impara quali click portano contratti</b> e ottimizza le campagne sul valore vero, non sugli install.</p></div>
     <div class="step good"><div class="st"><span class="num">6</span>Quaderno: riga completa</div><p>Nel warehouse: utente → campagna → contratto → €. Riga piena, nessun buco.</p></div>
   </div>
@@ -187,7 +187,7 @@
   <div class="sc-head"><h3>Apple Search Ads × iOS</h3><span class="badge b-green">Vediamo quasi tutto</span></div>
   <div class="pitch">La sorpresa: il caso migliore su iOS. Apple fa un'eccezione per la sua stessa pubblicità.</div>
   <div class="flow">
-    <div class="step good"><div class="st"><span class="num">1</span>Annuncio dentro l'App Store</div><p>L'utente cerca "bollette" nell'App Store e il nostro annuncio è in cima. Il click avviene <b>già dentro casa di Apple</b>: niente scontrini esterni, niente redirect.</p></div>
+    <div class="step good"><div class="st"><span class="num">1</span>Annuncio dentro l'App Store</div><p>L'utente cerca "facture" nell'App Store e il nostro annuncio è in cima. Il click avviene <b>già dentro casa di Apple</b>: niente scontrini esterni, niente redirect.</p></div>
     <div class="step good"><div class="st"><span class="num">2</span>Apple ci dice tutto lei</div><p>Al primo avvio, l'app chiede ad Apple "da dove viene questo utente?" e Apple risponde: <b>campagna, gruppo, perfino la parola chiave cercata</b>. Senza chiedere nessun permesso privacy all'utente: per i suoi annunci, Apple se lo concede.</p></div>
     <div class="step info"><div class="st"><span class="num">3</span>Colla + percorso in app</div><p>Come sempre: utente legato al nostro user_id, percorso completo fino al contratto.</p></div>
     <div class="step warn"><div class="st"><span class="num">4</span>Il ritorno non esiste</div><p>Non c'è un canale per "insegnare" ad Apple quali utenti firmano (niente equivalente di CAPI). Il ciclo si chiude <b>a mano</b>: guardiamo nel quaderno quali parole chiave portano contratti e <b>spostiamo noi il budget</b> su quelle.</p></div>
@@ -209,7 +209,7 @@
     <div class="step bad"><div class="st"><span class="num">2</span>L'App Store non ha la buca delle lettere</div><p>A differenza del Play Store, l'App Store <b>non trasporta lo scontrino</b>. Il collegamento click → install si spezza qui. Questo è IL problema di iOS, tutto il resto è rimedio.</p></div>
     <div class="step warn"><div class="st"><span class="num">3</span>Il puzzle: tre pezzi</div><p><b>Pezzo 1 — utenti riconosciuti:</b> chi accetta il popup privacy (circa 1-3 su 10) è tracciato per intero, come su Android. <b>Pezzo 2 — bollettino SKAN:</b> per tutti gli altri Apple ci dice i totali per campagna ("campagna X: 100 install, di cui 40 hanno fatto azioni di valore") senza mai dire chi. <b>Pezzo 3 — stime di Google:</b> nel suo pannello Google riempie i buchi con stime sue. Per questo <b>i numeri di Google e i nostri non coincidono mai: è normale</b>, non è un errore.</p></div>
     <div class="step info"><div class="st"><span class="num">4</span>Colla + percorso in app: sempre pieno</div><p>Importante: <b>dall'install in poi vediamo sempre tutto</b> (è roba nostra, non serve consenso ad-tracking). Il buco è solo sul tratto click → install.</p></div>
-    <div class="step warn"><div class="st"><span class="num">5</span>Contratto → ritorno debole verso Google</div><p>Senza scontrino, a Google possiamo restituire meno segnale che su Android. Compensiamo con il bollettino SKAN configurato bene (le "azioni di valore" = bolletta caricata, preventivo) e accettiamo che il pannello Google sia una stima.</p></div>
+    <div class="step warn"><div class="st"><span class="num">5</span>Contratto → ritorno debole verso Google</div><p>Senza scontrino, a Google possiamo restituire meno segnale che su Android. Compensiamo con il bollettino SKAN configurato bene (le "azioni di valore" = facture chargée, devis) e accettiamo che il pannello Google sia una stima.</p></div>
     <div class="step warn"><div class="st"><span class="num">6</span>Quaderno: righe piene + righe con buco</div><p>Contratti da utenti riconosciuti = riga piena. Contratti da utenti non riconosciuti = <b>riga senza campagna</b>. I buchi si ripartiscono con statistica onesta: usiamo i totali del bollettino SKAN per distribuire i contratti "orfani" tra le campagne, <b>sempre etichettati come "stimato"</b>, mai spacciati per certi.</p></div>
   </div>
   <div class="seegrid">
@@ -227,15 +227,15 @@
     <div class="step good"><div class="st"><span class="num">1</span>Click (o solo visione) su FB/IG</div><p>Nota: su Meta pesa anche chi <b>vede l'annuncio senza cliccare</b> — quel pezzo è quasi tutto stima di Meta.</p></div>
     <div class="step bad"><div class="st"><span class="num">2</span>Stesso muro dell'App Store</div><p>Come il flusso 4: lo scontrino non passa.</p></div>
     <div class="step warn"><div class="st"><span class="num">3</span>Il puzzle, versione Meta</div><p>Stessi tre pezzi del flusso 4 (riconosciuti / bollettino SKAN / stime della piattaforma), ma la quota di utenti riconosciuti è <b>ancora più piccola</b> (serve un doppio consenso) e le stime di Meta sono più aggressive. Il pannello Meta va letto come <b>indicazione, mai come verità contratti</b>.</p></div>
-    <div class="step bad"><div class="st"><span class="num">4</span>Il problema della finestra: 7 giorni</div><p>Meta attribuisce solo conversioni entro <b>7 giorni dal click</b>. Ma chi cambia fornitore luce/gas ci mette spesso di più a decidere → <b>il contratto quasi mai rientra nella finestra</b>. Se ottimizzassimo sul contratto, Meta girerebbe alla cieca.</p></div>
-    <div class="step info"><div class="st"><span class="num">5</span>La soluzione: il segnale precoce</div><p>Diamo a Meta un segnale che arriva <b>presto e predice il contratto</b>: la <b>bolletta caricata</b> o il <b>preventivo</b>, che avvengono nei primi giorni. Meta ottimizza su quello; il contratto glielo mandiamo comunque dopo, via CAPI con dati cifrati (utile al suo modello anche fuori finestra).</p></div>
+    <div class="step bad"><div class="st"><span class="num">4</span>Il problema della finestra: 7 giorni</div><p>Meta attribuisce solo conversioni entro <b>7 giorni dal click</b>. Ma chi cambia fornitore électricité/gaz ci mette spesso di più a decidere → <b>il contratto quasi mai rientra nella finestra</b>. Se ottimizzassimo sul contratto, Meta girerebbe alla cieca.</p></div>
+    <div class="step info"><div class="st"><span class="num">5</span>La soluzione: il segnale precoce</div><p>Diamo a Meta un segnale che arriva <b>presto e predice il contratto</b>: la <b>facture chargée</b> o il <b>devis</b>, che avvengono nei primi giorni. Meta ottimizza su quello; il contratto glielo mandiamo comunque dopo, via CAPI con dati cifrati (utile al suo modello anche fuori finestra).</p></div>
     <div class="step warn"><div class="st"><span class="num">6</span>Quaderno: come il flusso 4, con più buchi</div><p>La quota di righe senza campagna è più alta che su Google → la ripartizione statistica pesa di più. La verità sui contratti per campagna Meta-iOS vive <b>solo nel quaderno</b>.</p></div>
   </div>
   <div class="seegrid">
     <div class="see see-yes"><div class="t">Cosa vediamo</div><ul><li>Totali per campagna via SKAN (incluse le "azioni di valore")</li><li>Percorso in-app completo per tutti</li><li>Contratti abbinati via CAPI (vantaggio dei nostri dati PII)</li></ul></div>
     <div class="see see-no"><div class="t">Cosa non vediamo</div><ul><li>La provenienza della grande maggioranza dei singoli utenti</li><li>Il contratto dentro il pannello Meta (finestra 7 giorni superata)</li><li>Quanto vale davvero il "visto senza click": lo dice solo un test di incrementalità</li></ul></div>
   </div>
-  <div class="quote"><div class="t">Da dire alla manager</div>«Meta-iOS è il flusso più difficile: al puzzle di iOS si aggiunge la finestra di 7 giorni, più corta del nostro ciclo di decisione. La strategia è: Meta ottimizza sul segnale precoce (bolletta/preventivo), e i contratti veri li contiamo noi nel warehouse.»</div>
+  <div class="quote"><div class="t">Da dire alla manager</div>«Meta-iOS è il flusso più difficile: al puzzle di iOS si aggiunge la finestra di 7 giorni, più corta del nostro ciclo di decisione. La strategia è: Meta ottimizza sul segnale precoce (facture/devis), e i contratti veri li contiamo noi nel warehouse.»</div>
 </div>
 
 <!-- ── 06 ── -->
@@ -275,7 +275,7 @@
 <div class="take"><div class="k">1</div><p><b>iOS non è buio, è un misto.</b> Una parte la vediamo per intero, il resto per totali di campagna. E Apple Search Ads è l'eccezione quasi perfetta.</p></div>
 <div class="take"><div class="k">2</div><p><b>Il numero vero vive nel nostro warehouse.</b> I pannelli di Google e Meta sono stime, utili per ottimizzare, non per contare i contratti. I loro numeri e i nostri non coincideranno mai: è previsto.</p></div>
 <div class="take"><div class="k">3</div><p><b>Senza la "colla" è tutto inutile.</b> Una riga di codice nell'app lega install e contratto: è il prerequisito di tutto il resto. Se manca, nessuna analisi è possibile a posteriori.</p></div>
-<div class="take"><div class="k">4</div><p><b>Il contratto energia è lento, le finestre pubblicitarie sono corte.</b> La soluzione è ottimizzare sul segnale precoce che predice il contratto: bolletta caricata e preventivo.</p></div>
+<div class="take"><div class="k">4</div><p><b>Il contrat énergie è lento, le finestre pubblicitarie sono corte.</b> La soluzione è ottimizzare sul segnale precoce che predice il contratto: facture chargée e devis.</p></div>
 <div class="take"><div class="k">5</div><p><b>I buchi si colmano con statistica dichiarata, mai con fantasia.</b> I contratti iOS senza campagna si ripartiscono in proporzione ai totali SKAN, sempre etichettati "stimato" — e ogni trimestre un test di incrementalità verifica che le proporzioni reggano.</p></div>
 
 <div class="foot">

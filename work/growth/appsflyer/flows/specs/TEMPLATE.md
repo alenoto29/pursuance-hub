@@ -2,7 +2,7 @@
 
 > Questo file definisce la struttura IDENTICA che ognuno dei 6 flow doc (`flows/<scenario>.md`) deve avere.
 > L'HTML di fase 2 parsa i doc assumendo questa struttura: non deviare.
-> Lingua: italiano, termini tecnici in inglese. Stile: denso, tabelle, zero fronzoli (come `attribution-a-to-z.md`).
+> Lingua: francese, termini tecnici in inglese. Stile: denso, tabelle, zero fronzoli (come `attribution-a-to-z.md`).
 > Concetti base (ATT, SKAN, SSOT, gap allocation...) NON si rispiegano: link a `../attribution-a-to-z.md#sezione`.
 
 ---

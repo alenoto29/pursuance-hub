@@ -44,7 +44,7 @@ Meta:
 - Config: Apple Ads ↔ AppsFlyer integration per cost data (spend per campagna → ROAS in cohort report).
 
 ### Step 8 — Warehouse
-- Riga esempio (da a-to-z §7): `af-733 | paolo_03 | asa | brand_it | ios | 48€ | determ. (AdServices)`
+- Riga esempio (da a-to-z §7): `af-733 | paolo_03 | asa | brand_fr | ios | 48€ | determ. (AdServices)`
 - Caratteristica: iOS MA deterministico — media_source popolato, keyword-level. È la prova che "iOS = buio" è falso: dipende dal canale.
 - ASA è anche il canale naturale per il **brand** su iOS (difesa brand search nello store) → occhio cannibalizzazione organico (stesso tema di 06-organic).
 

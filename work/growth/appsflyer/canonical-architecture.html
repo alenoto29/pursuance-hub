@@ -157,7 +157,7 @@
     <h2><span class="num">00</span>Il punto in una frase</h2>
     <p style="font-size:18px; max-width:720px;">La domanda sbagliata è <em>"da quale canale arriva ogni install?"</em>. La domanda giusta è <strong>"quanto margine incrementale da contratti produce ogni euro speso per canale?"</strong> — e per rispondere non serve tracciare ogni install: servono tre sistemi separati, tenuti insieme da tre moltiplicatori.</p>
     <div class="callout purple">
-      <b>Perché è la domanda giusta:</b> il nostro business non è "install". È <code>install → registrazione → bolletta → lead → telefonata Ops → contratto</code>, dove i soldi stanno in fondo, giorni o settimane dopo, spesso al telefono. Tutto il mondo adtech misura il primo secondo; noi dobbiamo misurare la fine della catena. iOS rompe solo il tracking del primo secondo — non rompe la catena.
+      <b>Perché è la domanda giusta:</b> il nostro business non è "install". È <code>install → registrazione → facture → lead → telefonata Ops → contratto</code>, dove i soldi stanno in fondo, giorni o settimane dopo, spesso al telefono. Tutto il mondo adtech misura il primo secondo; noi dobbiamo misurare la fine della catena. iOS rompe solo il tracking del primo secondo — non rompe la catena.
     </div>
   </div>
 </section>
@@ -202,7 +202,7 @@
         <div class="tag">TIER 1<br>CLICK</div>
         <div>
           <h3>Click osservato — la certezza</h3>
-          <p>Referrer + GAID su Android, token AdServices di Apple Search Ads (senza ATT!), OneLink Android, iPhone col doppio consenso ATT. Il click esiste ed è registrato: etichetta certa, install per install. Copre la maggioranza del traffico (l'Italia è in maggioranza Android).</p>
+          <p>Referrer + GAID su Android, token AdServices di Apple Search Ads (senza ATT!), OneLink Android, iPhone col doppio consenso ATT. Il click esiste ed è registrato: etichetta certa, install per install. Copre la maggioranza del traffico (l'Francia è in maggioranza Android).</p>
         </div>
       </div>
       <div class="stack-arrow">↓ &nbsp;<small>se il click non c'è…</small></div>
@@ -232,7 +232,7 @@
         <div class="tag">LAYER<br>CAUSALE</div>
         <div>
           <h3>GeoLift → MMM bayesiano (J3)</h3>
-          <p>Contare non basta per "se spengo X, cosa perdo?". <strong>GeoLift:</strong> spegni un canale in alcune province, synthetic control costruisce l'Italia controfattuale, il delta è l'effetto causale vero — zero tracking, zero ATT. <strong>MMM:</strong> impara adstock e saturazione dalla storia di spend, alloca il budget. GeoLift calibra MMM: esperimento = bussola, modello = mappa.</p>
+          <p>Contare non basta per "se spengo X, cosa perdo?". <strong>GeoLift:</strong> spegni un canale in alcune province, synthetic control costruisce l'Francia controfattuale, il delta è l'effetto causale vero — zero tracking, zero ATT. <strong>MMM:</strong> impara adstock e saturazione dalla storia di spend, alloca il budget. GeoLift calibra MMM: esperimento = bussola, modello = mappa.</p>
         </div>
       </div>
     </div>
@@ -253,7 +253,7 @@
     <p><code>af_id ↔ ppn_id ↔ contratto</code>, più il flag <strong><code>is_new_customer</code></strong> calcolato dal backend al login (data creazione account). Perché il flag è vitale: una parte delle install viene da <strong>clienti che papernest ce l'hanno già</strong> — scaricano l'app per gestire il contratto esistente. Se facciamo paid UA, gli algoritmi imparano a "riconquistare" la nostra base clienti: CAC splendido, valore incrementale <strong>zero</strong>. Nessun sensore di attribuzione lo vede; solo il registro account lo riconosce. Conseguenze pratiche: metriche di acquisizione solo sui nuovi, postback solo per i nuovi, audience CRM di <em>esclusione</em> verso Google/Meta.</p>
 
     <h3>② L'evento proxy — la palla che tutti i cannoni sparano</h3>
-    <p>Le campagne di Google e Meta sono cannoni che imparano da soli — ma imparano <strong>da quello che gli diciamo noi</strong>, entro finestre corte (ore/giorni; su iOS ~2 giorni per il valore SKAN fine). Il contratto firmato arriva troppo tardi. Se il segnale è "install", i cannoni imparano a trovare gente brava a installare app, non gente che firma contratti luce e gas. Serve <strong>UN evento precoce (24-48h) che predice il contratto</strong> — "bolletta caricata", "lead creato", "registrazione + primo step switch". La scelta è statistica, non di gusto: miglior compromesso frequenza × correlazione col contratto, calcolato dal funnel storico. Quell'evento va <em>ovunque</em>:</p>
+    <p>Le campagne di Google e Meta sono cannoni che imparano da soli — ma imparano <strong>da quello che gli diciamo noi</strong>, entro finestre corte (ore/giorni; su iOS ~2 giorni per il valore SKAN fine). Il contratto firmato arriva troppo tardi. Se il segnale è "install", i cannoni imparano a trovare gente brava a installare app, non gente che firma contratti électricité e gaz. Serve <strong>UN evento precoce (24-48h) che predice il contratto</strong> — "facture chargée", "lead creato", "registrazione + primo step switch". La scelta è statistica, non di gusto: miglior compromesso frequenza × correlazione col contratto, calcolato dal funnel storico. Quell'evento va <em>ovunque</em>:</p>
     <table>
       <tr><th>Dove va</th><th>A cosa serve</th></tr>
       <tr><td>Postback → Google (Link ID) e Meta</td><td>i cannoni Android imparano sul bersaglio giusto</td></tr>

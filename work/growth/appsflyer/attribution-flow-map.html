@@ -188,7 +188,7 @@
       <span class="tag">C · Funnel in-app → contratto</span>
       <h3>Da qui in poi è roba TUA (first-party) — ATT non c'entra più</h3>
       <div class="cols">
-        <div class="card b"><b>Eventi in-app (SDK)</b><ul><li>signup, bolletta caricata, preventivo</li><li class="hot">evento precoce ad alto valore = segnale dentro finestra 7gg Meta</li></ul></div>
+        <div class="card b"><b>Eventi in-app (SDK)</b><ul><li>signup, facture chargée, devis</li><li class="hot">evento precoce ad alto valore = segnale dentro finestra 7gg Meta</li></ul></div>
         <div class="card b"><b>Backend (contratto firmato)</b><ul><li class="hot"><code>user_id</code> + valore € reale + offerta</li><li class="hot">PII: email, telefono, CF</li></ul></div>
       </div>
     </div>
@@ -211,12 +211,12 @@
         <b style="color:var(--muted)">JOIN su appsflyer_id ⇄ customer_user_id — risultato:</b>
         <table>
           <tr><th>appsflyer_id</th><th>user_id</th><th>media_source</th><th>campaign</th><th>os</th><th>valore €</th><th>tipo attribution</th></tr>
-          <tr><td class="p">af-847</td><td class="b">marco_01</td><td class="g">google_ads</td><td class="g">it_luce_search</td><td>android</td><td class="b">40</td><td class="g">deterministico</td></tr>
-          <tr><td class="p">af-912</td><td class="b">lucia_02</td><td class="g">meta</td><td class="g">it_gas_adv+</td><td>ios</td><td class="b">55</td><td class="g">determ. (PII/deeplink)</td></tr>
-          <tr><td class="p">af-733</td><td class="b">paolo_03</td><td class="g">asa</td><td class="g">brand_it</td><td>ios</td><td class="b">48</td><td class="g">determ. (AdServices)</td></tr>
+          <tr><td class="p">af-847</td><td class="b">marco_01</td><td class="g">google_ads</td><td class="g">fr_elec_search</td><td>android</td><td class="b">40</td><td class="g">deterministico</td></tr>
+          <tr><td class="p">af-912</td><td class="b">lucia_02</td><td class="g">meta</td><td class="g">fr_gaz_adv+</td><td>ios</td><td class="b">55</td><td class="g">determ. (PII/deeplink)</td></tr>
+          <tr><td class="p">af-733</td><td class="b">paolo_03</td><td class="g">asa</td><td class="g">brand_fr</td><td>ios</td><td class="b">48</td><td class="g">determ. (AdServices)</td></tr>
           <tr><td class="p">af-518</td><td class="b">anna_04</td><td class="o null">NULL → "organic/unknown"</td><td class="o null">NULL</td><td>ios</td><td class="b">62</td><td class="o">slice SKAN — solo aggregato</td></tr>
         </table>
-        <div class="kpi">Riga 4 = il buco iOS: il contratto lo vedi (62€, è tuo), ma la campagna no. Lo recuperi <b>a livello aggregato</b>: SKAN dice "it_luce_meta: 12 install" → allochi i NULL statisticamente, mai user-per-user.</div>
+        <div class="kpi">Riga 4 = il buco iOS: il contratto lo vedi (62€, è tuo), ma la campagna no. Lo recuperi <b>a livello aggregato</b>: SKAN dice "fr_elec_meta: 12 install" → allochi i NULL statisticamente, mai user-per-user.</div>
       </div>
     </div>
   </div>
@@ -231,7 +231,7 @@
         <div class="card b"><b>→ Meta CAPI</b><ul><li>email/phone hashati SHA-256 + <code>fbp/fbc</code></li><li><code>event_id</code> per dedup Pixel⇄CAPI (senza = doppio conteggio)</li><li class="hot">monitora EMQ score in Events Manager</li></ul></div>
         <div class="card b"><b>→ Google Enhanced Conv. + offline conversions</b><ul><li>email hashata → match account loggati</li><li><code>gclid</code> + timestamp click per offline conv</li></ul></div>
         <div class="card b"><b>→ AppsFlyer S2S</b><ul><li>evento "contratto" con revenue</li><li>alimenta SSOT + cohort LTV in dashboard</li></ul></div>
-        <div class="card p"><b>→ SKAN conversionValue</b><ul><li>mappa evento precoce (bolletta/preventivo) nei 6 bit</li><li>così anche lo slice anonimo porta segnale di valore</li></ul></div>
+        <div class="card p"><b>→ SKAN conversionValue</b><ul><li>mappa evento precoce (facture/devis) nei 6 bit</li><li>così anche lo slice anonimo porta segnale di valore</li></ul></div>
       </div>
       <div class="kpi">Effetto: le piattaforme smettono di ottimizzare su "install a caso" e puntano gli user simili a chi <b>firma contratti</b>. Recupero tipico 10-25% conversioni attribuite.</div>
     </div>

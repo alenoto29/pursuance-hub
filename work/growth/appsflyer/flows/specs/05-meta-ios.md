@@ -29,14 +29,14 @@ Meta:
 ### Step 5 — SKAN conversionValue (più critico che in 04)
 - Meta ottimizza AEO/value su CV → schema CV mal fatto = delivery peggiora DAVVERO (non solo reporting).
 - **Lo schema CV è per-APP, non per-network**: lo stesso mapping 6 bit serve Google e Meta insieme → va progettato una volta, bene, per entrambi (decisione condivisa con 04).
-- Eventi precoci nel CV: "bolletta caricata"/"preventivo" (a-to-z §10). 3° postback (8-35gg) = contratto entro 35gg visibile almeno coarse=high.
+- Eventi precoci nel CV: "facture chargée"/"devis" (a-to-z §10). 3° postback (8-35gg) = contratto entro 35gg visibile almeno coarse=high.
 - Config: CV schema (trappola #1), coordinato con 04.
 
 ### Step 6 — setCustomerUserId
 - Colla, identico. Stesso punto di 04: install→contratto è sempre user-level nostro.
 
 ### Step 7 — Eventi in-app + il problema finestra (SPECIFICO papernest)
-- **Finestra Meta 7d click / 1d view** vs ciclo ricerca→firma contratto energia che spesso la supera (a-to-z §10).
+- **Finestra Meta 7d click / 1d view** vs ciclo ricerca→firma contrat énergie che spesso la supera (a-to-z §10).
 - Fix vincolato (a-to-z §10): evento intermedio precoce ad alto valore DENTRO la finestra → è il segnale su cui Meta ottimizza; il contratto arriva dopo via CAPI ma spesso fuori attribuzione Meta.
 - Conseguenza pratica: dentro Ads Manager il contratto può NON comparire mai — la verità contratti per campagna Meta iOS vive nel warehouse (determ + skan_modeled), non in Ads Manager.
 
@@ -47,7 +47,7 @@ Meta:
 - Config: CAPI, hashing, event_id, EMQ; scegliere quali eventi mandare anche se fuori finestra (servono comunque al modeling Meta [DA VERIFICARE: uso Meta di eventi out-of-window 2026]).
 
 ### Step 9 — Warehouse + gap allocation
-- Righe miste come 04. Esempio determ: `af-912 | lucia_02 | meta | it_gas_adv+ | ios | 55€ | determ. (PII/deeplink)` (a-to-z §7).
+- Righe miste come 04. Esempio determ: `af-912 | lucia_02 | meta | fr_gaz_adv+ | ios | 55€ | determ. (PII/deeplink)` (a-to-z §7).
 - Quota NULL attesa più alta che su Google (meno determ) → gap allocation pesa di più. Rimando a-to-z §8.
 
 ## Failure modes

@@ -35,7 +35,7 @@ Il traffico si spacca in slice — ogni install cade in UNO di questi:
 - Config: SKAN 4 attivo lato Google; secondary postback endpoint; SSOT AppsFlyer ON (dedup determ vs SKAN — a-to-z §4 correzione chiave).
 
 ### Step 5 — SKAN conversionValue
-- Il postback SKAN porta il CV: mapping 6 bit NOSTRO su eventi precoci ("signup", "bolletta caricata", "preventivo") — a-to-z §9.
+- Il postback SKAN porta il CV: mapping 6 bit NOSTRO su eventi precoci ("signup", "facture chargée", "devis") — a-to-z §9.
 - 3 postback SKAN 4: 0-2gg fine / 3-7gg coarse / 8-35gg coarse. Il 3° è oro per ciclo contratto (a-to-z §9).
 - Config: **CV schema configurato in AppsFlyer** (Conversion Studio o equivalente) — trappola #1 se manca: postback arrivano con CV vuoto.
 
@@ -52,7 +52,7 @@ Il traffico si spacca in slice — ogni install cade in UNO di questi:
 - Il segnale a Google resta più povero che su Android: accettarlo e compensare con incrementality (a-to-z §2).
 
 ### Step 9 — Warehouse + gap allocation
-- Righe miste: determ (`google_ads | it_luce_search | ios | determ.`) + righe NULL (`NULL | NULL | ios | slice SKAN`) — a-to-z §7 riga anna_04.
+- Righe miste: determ (`google_ads | fr_elec_search | ios | determ.`) + righe NULL (`NULL | NULL | ios | slice SKAN`) — a-to-z §7 riga anna_04.
 - Gap allocation: campagna×giorno, peso CV, flag `skan_modeled` — meccanica in a-to-z §8, NON riderivare, rimandare.
 
 ## Failure modes

@@ -1,7 +1,7 @@
 # Attribution A→Z — iOS/Android, SKAN, warehouse join, allocazione statistica
 
 > Sessione 2026-07-08/09. Companion visuale: `attribution-flow-map.html` (stessa cartella).
-> Contesto: capire come le migliori app tracciano dal click ad → contratto firmato → € reale, e come applicarlo a papernest (app + contratti energia).
+> Contesto: capire come le migliori app tracciano dal click ad → contratto firmato → € reale, e come applicarlo a papernest (app + contratti énergie).
 
 ## 1. Problema base iOS (post-ATT)
 
@@ -30,15 +30,15 @@ Nessun tool singolo dà la verità. Si triangola:
 | IDFA | Apple, cross-app | solo con consenso ATT |
 | AdServices token | Apple Search Ads | deterministico ANCHE senza ATT |
 
-**PII** = Personally Identifiable Information (email, telefono, nome, CF, indirizzo). Papernest la ha sempre (serve per il contratto luce/gas) → vantaggio raro: match deterministico via hashed PII dove il 90% delle app è cieco.
+**PII** = Personally Identifiable Information (email, telefono, nome, CF, indirizzo). Papernest la ha sempre (serve per il contratto électricité/gaz) → vantaggio raro: match deterministico via hashed PII dove il 90% delle app è cieco.
 
 ## 4. Matrice canale × OS → cosa vedi
 
 | Canale | user-level? | Note |
 |---|---|---|
-| Apple Search Ads (iOS) | ✅ quasi pieno | AdServices token deterministico senza ATT. Caso migliore iOS. Asterisco: granularità keyword fine può degradare |
-| Google Ads (iOS) | ⚠️ MISTO | slice determ. (ATT + deeplink + PII/Enhanced Conv) + slice SKAN aggregato. SRN: self-reporting, AppsFlyer riconcilia |
-| Meta (iOS) | ⚠️ MISTO | identica struttura. PII via CAPI (EMQ score). Finestra 7gg click = rischio con ciclo contratto lungo |
+| Apple Search Ads (iOS) | ✅ quasi pieno | AdServices token deterministico senza ATT resta il canale primario. Caso migliore iOS. Dal 10 apr 2025 Apple Ads manda ANCHE postback SKAN (ingeriti da AppsFlyer) → non è più "zero SKAN", ma la quota SKAN è complementare al deterministico. Asterisco: granularità keyword fine può degradare |
+| Google Ads (iOS) | ⚠️ MISTO | slice determ. (ATT + deeplink + PII/Enhanced Conv) + slice SKAN aggregato. SRN: self-reporting, AppsFlyer riconcilia. Google ICM/ODM (2026) NON attivo in EEA — per FR/IT il regime resta SKAN-centrico |
+| Meta (iOS) | ⚠️ MISTO | slice determ. (ATT + PII via CAPI) + SKAN + **AEM** (Aggregate Event Measurement: attribuisce install ed eventi in-app anche senza IDFA, claim probabilistici click/view, finestra 24h, richiede Advanced Data Sharing). EMQ score. Finestra 7gg click = rischio con ciclo contratto lungo |
 | Google/Meta (Android) | ✅ | GAID, deterministico standard |
 | SEO / organico | ✅ con asterisco | attribuito "organic"; rischio cannibalizzazione (user SEO che clicca ad → rubato dal paid). Serve incrementality per separare |
 | iOS view-through | ❌ quasi buio | no click ID, solo SKAN/modeling piattaforma |
@@ -70,9 +70,10 @@ Entrambe = SRN (Self-Reporting Network): non danno raw click-level all'MMP; Apps
    ├─ slice deterministico: ATT / deeplink / ASA token → legato a campagna
    └─ slice SKAN: postback aggregato Apple ("campagna X: +1 install")
    ↓
-[setCustomerUserId(user_id)]  ← LA COLLA. Senza, warehouse join impossibile
+[identity bridge]  setCustomerUserId(user_id) + getAppsFlyerUID()→backend (§7)
+   (senza almeno una delle due vie → bridge vuoto → warehouse join impossibile)
    ↓
-[Eventi in-app]  signup, bolletta caricata, preventivo
+[Eventi in-app]  signup, facture chargée, devis
    (evento precoce ad alto valore = segnale DENTRO finestra 7gg Meta)
    ↓
 [Contratto firmato]  backend: user_id, valore €, offerta, PII
@@ -88,27 +89,59 @@ Entrambe = SRN (Self-Reporting Network): non danno raw click-level all'MMP; Apps
 [MMM + incrementality]  geo holdout = giudice causale, calibra i pesi
 ```
 
-## 7. Warehouse join (il "quaderno")
+## 7. Warehouse — modello a 4 oggetti (il "quaderno")
 
-Tre export in BigQuery:
-1. **AppsFlyer raw data**: appsflyer_id, media_source, campaign, install, eventi (+ SKAN report aggregato)
-2. **Backend**: user_id, contratto, valore €, data firma (PII resta interna, mai raw fuori)
-3. **Ad spend**: costi campagna da API Google/Meta/ASA (per ROAS)
+> ADR: `vault/decisions/2026-07-10_appsflyer-warehouse-4-object-model.md` (stato: Proposta). Regola portante: **osservato, arricchito deterministico e stimato non convivono mai nella stessa riga.**
 
-Join su `appsflyer_id ⇄ customer_user_id`:
+Input sempre tre (AppsFlyer raw export, backend contratti, ad spend API) — ma il modello è a **quattro oggetti**, non una tabella unica.
 
-| appsflyer_id | user_id | media_source | campaign | os | € | tipo |
-|---|---|---|---|---|---|---|
-| af-847 | marco_01 | google_ads | it_luce_search | android | 40 | determ. |
-| af-912 | lucia_02 | meta | it_gas_adv+ | ios | 55 | determ. (PII/deeplink) |
-| af-733 | paolo_03 | asa | brand_it | ios | 48 | determ. (AdServices) |
-| af-518 | anna_04 | **NULL** | **NULL** | ios | 62 | **slice SKAN** |
+### 1 — fact user-level AppsFlyer (solo osservato)
 
-Riga NULL = buco iOS: contratto visibile (è nostro), campagna no → si recupera ad **allocazione statistica** (mai user-level).
+Raw export, un evento per riga. `media_source_raw` = valore export così com'è: install non attribuito = letteralmente `organic` — **`NULL` non esiste nell'export**. `attribution_observed_status` = colonna derivata con regola dichiarata (`organic` → `unattributed`); non è una media source e qui non entra mai un valore modellato.
 
-## 8. Allocazione statistica dei NULL (SKAN gap allocation)
+| appsflyer_id | media_source_raw | campaign_raw | observed_status | os |
+|---|---|---|---|---|
+| af-847 | googleadwords_int | fr_elec_search | attributed | android |
+| af-912 | meta | fr_gaz_adv+ | attributed | ios |
+| af-733 | Apple Search Ads | brand_fr | attributed | ios |
+| af-518 | organic | — | unattributed | ios |
 
-Principio: allocare conteggi/€ attesi a granularità **campagna × giorno**, colonna `attribution_type='skan_modeled'`, SEMPRE separata dal deterministico.
+Riga af-518: AppsFlyer non ha riconosciuto la campagna → `organic`. Organico vero o paid iOS non riconosciuto? **A livello riga è indecidibile per costruzione** — la quota paid dentro gli unattributed si stima solo nel mart (oggetto 4).
+
+### 2 — identity bridge first-party (arricchimento deterministico)
+
+`appsflyer_id ⇄ user_id` con origine e validità. Bridge **temporale, potenzialmente M:N** (più install/device per utente; più account per device) — NON un lookup 1:1.
+
+| appsflyer_id | user_id | origine | valid_from |
+|---|---|---|---|
+| af-518 | anna_04 | cuid_sdk | 2026-07-02 |
+| af-847 | marco_01 | backend_capture | 2026-06-28 |
+
+Due vie di alimentazione: (a) `setCustomerUserId()` — marca gli eventi **dalla chiamata in poi**, l'install NON viene retro-arricchito da AppsFlyer; (b) il backend legge `getAppsFlyerUID()` e salva la relazione. Il warehouse retro-collega l'install all'utente **deterministicamente via bridge**, senza sostenere che il raw sia cambiato.
+
+### 3 — fact SKAN aggregata (zero identità)
+
+Postback report SKAN/AAK, grain campagna × giorno. Per costruzione **nessun** `appsflyer_id`, CUID o user id: i postback non li contengono.
+
+| campaign | day | skan_installs | cv_high_share |
+|---|---|---|---|
+| fr_gaz_adv+ | 2026-07-01 | 100 | 40% |
+
+### 4 — mart di riconciliazione (l'unico posto dove vive la stima)
+
+Grain aggregato dichiarato (campagna × giorno/coorte), gap allocation (§8), flag `attribution_type='skan_modeled'`. **Mai scrivere una campagna dentro la riga di una persona.**
+
+| campaign | day | contracts_modeled | attribution_type | grain |
+|---|---|---|---|---|
+| fr_gaz_adv+ | 2026-07-01 | 3.2 | skan_modeled | campagna×giorno |
+
+### La storia di anna_04, letta giusta
+
+Contratto firmato → backend (`anna_04`, 62€). Bridge → install `af-518`, iOS: **osservato**, sappiamo con certezza chi è, quando ha installato e che ha firmato. Cosa NON sappiamo: da quale campagna arriva — quello esiste solo come stima aggregata nel mart. "Quanti contratti ha portato la campagna X?" ha sempre risposta a due componenti: **N osservati (determ.) + M stimati (skan_modeled)** — mai sommati senza flag.
+
+## 8. Allocazione statistica degli unattributed (SKAN gap allocation)
+
+Principio: allocare conteggi/€ attesi a granularità **campagna × giorno**, colonna `attribution_type='skan_modeled'`, SEMPRE separata dal deterministico. L'output vive SOLO nel mart (§7 oggetto 4): stima quote per campagna, **mai ricongiunta alle persone**.
 
 ### Metodo base — gap proporzionale
 
@@ -117,7 +150,7 @@ Principio: allocare conteggi/€ attesi a granularità **campagna × giorno**, c
 | Campagna A | 100 install | 30 | 70 |
 | Campagna B | 50 install | 10 | 40 |
 
-Gap = install visti da SKAN ma non matchati user-level. 22 contratti NULL:
+Gap = install visti da SKAN ma non matchati user-level. 22 contratti unattributed iOS (pool del periodo, via bridge §7):
 - quota A = 22 × 70/110 = 14
 - quota B = 22 × 40/110 = 8
 
@@ -125,9 +158,9 @@ Gap = install visti da SKAN ma non matchati user-level. 22 contratti NULL:
 
 ### Upgrade — pesare per qualità (conversionValue)
 
-Assunzione debole del metodo base: tutte le campagne convertono uguale. SKAN CV corregge: % postback con CV alto (es. "preventivo generato") per campagna.
+Assunzione debole del metodo base: tutte le campagne convertono uguale. SKAN CV corregge: % postback con CV alto (es. "devis généré") per campagna.
 
-| | Gap | % CV "preventivo" | Peso = gap × CV% |
+| | Gap | % CV "devis" | Peso = gap × CV% |
 |---|---|---|---|
 | A | 70 | 40% | 28 |
 | B | 40 | 10% | 4 |
@@ -148,10 +181,11 @@ w AS (
          SUM(gap_installs * skan_cv_high_share) OVER (PARTITION BY day) AS tot
   FROM gap
 )
+-- output nel mart: grain campagna × giorno, MAI joinato a user_id
 SELECT campaign, day,
-       null_contracts * weight / tot AS contracts_modeled,
-       null_revenue   * weight / tot AS revenue_modeled
-FROM w JOIN null_pool USING (day)
+       unattributed_contracts * weight / tot AS contracts_modeled,
+       unattributed_revenue   * weight / tot AS revenue_modeled
+FROM w JOIN unattributed_pool USING (day)
 ```
 
 ### Gotchas allocazione
@@ -166,17 +200,17 @@ FROM w JOIN null_pool USING (day)
 
 - 1 postback = 1 **install** da campagna X. Dentro: `conversionValue` = cosa l'installer HA FATTO dopo, entro la finestra.
 - Eventi in-app aggiornano il CV finché il timer non scade → Apple congela → postback (delay random privacy).
-- Decodifica = TUO mapping dei 6 bit (es. 37 = "signup + bolletta caricata").
+- Decodifica = TUO mapping dei 6 bit (es. 37 = "signup + facture chargée").
 
-SKAN 4 = 3 postback per install:
+SKAN 4 = **fino a** 3 postback per install (non garantiti tutti):
 
 | Postback | Finestra | Granularità |
 |---|---|---|
-| 1° | 0-2 gg | fine (0-63) + coarse |
-| 2° | 3-7 gg | solo coarse (low/med/high) |
-| 3° | 8-35 gg | solo coarse |
+| 1° | 0-2 gg | fine (0-63) + coarse, se il tier di privacy lo consente |
+| 2° | 3-7 gg | solo coarse (low/med/high), può essere omesso |
+| 3° | 8-35 gg | solo coarse, può essere omesso; consegna fino a 144h dopo la chiusura della finestra |
 
-Il 3° è oro per contratto energia (ciclo lungo): cade in 8-35gg → almeno `coarse=high`.
+Il 3° postback è la finestra utile per il contrat énergie (ciclo lungo): se arriva e se supera la soglia di privacy, può portare un `coarse` valorizzato. **Non è una garanzia**: (a) i tier bassi di volume mandano solo il primo postback; (b) il `coarse` può essere omesso da Apple sotto soglia; (c) `high` è il NOSTRO mapping dei bucket, non un esito automatico; (d) l'arrivo può ritardare fino a 144h oltre il giorno 35. Progettare il CV assumendo che spesso il 3° manchi.
 
 **Trappola #1 (dai pezzi 2026)**: team ancora su schema SKAN 2 / CV non configurato → postback con CV vuoto → paghi il segnale e non lo leggi. Config CV = non opzionale.
 
@@ -185,7 +219,7 @@ SKAN 5 atteso 2026: postback in ore, incrementality built-in, retargeting privac
 ## 10. Problema specifico papernest: ciclo contratto lungo
 
 Ricerca → firma può superare finestra Meta 7gg. Fix:
-1. **Evento intermedio precoce** ad alto valore ("bolletta caricata"/"preventivo") dentro finestra → segnale per ottimizzazione Meta/Google
+1. **Evento intermedio precoce** ad alto valore ("facture chargée"/"devis") dentro finestra → segnale per ottimizzazione Meta/Google
 2. SKAN conversionValue mappato sull'evento precoce, non solo sul contratto
 3. Contratto finale = offline conversion S2S con timestamp del click originale (gclid)
 
@@ -205,15 +239,21 @@ Ricerca → firma può superare finestra Meta 7gg. Fix:
 - No `event_id` dedup Pixel⇄CAPI → conversioni contate 2×
 - Ottimizzare su install invece che su valore reale contratto
 - GA4 sotto 300-400 conv/mese → reverte a last-click in silenzio
-- Scordare `setCustomerUserId` → braccialetto verde e blu scollegati per sempre → niente join warehouse
+- Nessuna identity capture (né `setCustomerUserId` né `getAppsFlyerUID()` salvato dal backend) → bridge vuoto → niente join warehouse. NB: il CUID non retro-arricchisce l'install — il retro-collegamento è compito del bridge (§7)
 
-## Fonti (verificate 2026-07-08)
+## Fonti
 
-- https://adlibrary.com/posts/skadnetwork — SKAN 2026 reality
-- https://www.aarki.com/insights/ios-attribution-in-2026-5-things-marketers-need-to-know/
-- https://geeklab.app/posts/how-to-choose-the-right-ios-attribution-setup-in-2026-skan-creative-level-attribution-or-traditional-mmp/
-- https://segwise.ai/blog/meta-aem-vs-skan-2025-ios-attribution
+### Primarie (autorevoli — usare queste per config e claim di modello, verificate 2026-07-10)
+
+- Apple — [Receiving postbacks in multiple conversion windows](https://developer.apple.com/documentation/storekit/receiving-postbacks-in-multiple-conversion-windows) — meccanica dei 3 postback SKAN 4 (finestre, "fino a", ritardi)
+- AppsFlyer — [Customer User ID (CUID)](https://support.appsflyer.com/hc/en-us/articles/207032016-Customer-User-ID-field-CUID) — CUID non retroattivo, associato solo agli eventi successivi
+- AppsFlyer — [Bulletin: Apple Ads now supports SKAN attribution](https://support.appsflyer.com/hc/en-us/articles/34395758837137-Bulletin-Apple-Ads-now-supports-SKAN-attribution) (postback SKAN Apple Ads da apr 2025) + [Apple Ads integration setup](https://support.appsflyer.com/hc/en-us/articles/213747963-Apple-Ads-integration-setup) (media_source `Apple Search Ads`, keyword via Cost API)
+- AppsFlyer — [Meta Ads AEM for iOS](https://support.appsflyer.com/hc/en-us/articles/19228737402129-Meta-Ads-Aggregate-Event-Measurement-AEM-for-iOS) (AEM app: install + eventi, probabilistico, finestra 24h, Advanced Data Sharing) + [SKAN interoperation with Meta](https://support.appsflyer.com/hc/en-us/articles/360017095198-SKAdNetwork-SKAN-interoperation-with-Meta-ads) (interop, non solo endpoint)
+- AppsFlyer — [OneLink link structure and parameters](https://support.appsflyer.com/hc/en-us/articles/207447163-About-link-structure-and-parameters) (`pid`/`c`, non "UTM" generici)
+- Google — [On-device conversion measurement for iOS](https://support.google.com/google-ads/answer/12119136) (ODM inattivo in EEA/UK/CH) + [AppsFlyer & Google attribution solution (ICM, beta)](https://support.appsflyer.com/hc/en-us/articles/37857301293457) (stessa limitazione EEA)
+
+### Secondarie (contesto/panoramica — non usare come fonte di config)
+
+- https://www.appsflyer.com/blog/measurement-analytics/apple-search-ads-skan/ — ASA + SKAN
 - https://www.appsflyer.com/blog/measurement-analytics/google-ios-attribution/ — Google + AppsFlyer SSOT
-- https://steerads.com/en/blog/meta-capi-vs-google-enhanced-conversions — dual implementation
-- https://www.cometly.com/post/google-enhanced-conversions
-- https://www.bounteous.com/insights/2026/03/02/server-side-analytics-2026-and-beyond/
+- https://www.aarki.com/insights/ios-attribution-in-2026-5-things-marketers-need-to-know/, https://segwise.ai/blog/meta-aem-vs-skan-2025-ios-attribution, https://steerads.com/en/blog/meta-capi-vs-google-enhanced-conversions

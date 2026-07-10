@@ -52,7 +52,7 @@ Meta:
 - Config: CAPI setup (gateway o integrazione diretta backend), hashing PII, event_id, monitoraggio EMQ.
 
 ### Step 9 — Warehouse
-- Riga esempio: `af-291 | giulia_05 | Facebook Ads | it_luce_adv+ | android | 45€ | determ.`
+- Riga esempio: `af-291 | giulia_05 | Facebook Ads | fr_elec_adv+ | android | 45€ | determ.`
 - media_source popolato, no gap allocation (come 01).
 
 ## Failure modes

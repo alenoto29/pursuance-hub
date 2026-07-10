@@ -76,10 +76,10 @@ Fin qui abbiamo *contato*. Ma contare non basta per una domanda più profonda: *
 
 **GeoLift (la scatola verde)** = il metodo scientifico applicato al marketing, identico all'esperimento col gruppo di controllo che si studia a scuola:
 
-1. Scegli alcune province italiane e lì **spegni** (o alzi) la pubblicità di un canale per qualche settimana.
-2. Il resto d'Italia continua normale: è il gruppo di controllo.
-3. Un algoritmo (synthetic control) costruisce una "Italia finta" che dice cosa *sarebbe successo* in quelle province senza il cambiamento.
-4. La differenza tra realtà e "Italia finta" = l'effetto **vero** del canale.
+1. Scegli alcune province francesi e lì **spegni** (o alzi) la pubblicità di un canale per qualche settimana.
+2. Il resto d'Francia continua normale: è il gruppo di controllo.
+3. Un algoritmo (synthetic control) costruisce una "Francia finta" che dice cosa *sarebbe successo* in quelle province senza il cambiamento.
+4. La differenza tra realtà e "Francia finta" = l'effetto **vero** del canale.
 
 Nessun tracking di nessuno. Zero problemi di privacy. Misuri l'effetto direttamente, come in un esperimento di fisica.
 
@@ -135,7 +135,7 @@ Risposta corta: **sì, ogni canale è visto da almeno un layer — ma con qualit
 
 ### Lettura della tabella in tre punti
 
-1. **Android è il mondo facile.** La maggioranza del mercato italiano è Android → la maggioranza delle nostre install è tracciabile in modo deterministico. La palla di vetro serve soprattutto per iOS.
+1. **Android è il mondo facile.** La maggioranza del mercato francese è Android → la maggioranza delle nostre install è tracciabile in modo deterministico. La palla di vetro serve soprattutto per iOS.
 2. **iOS è il buco strutturale, e in Europa di più.** ~25% deterministico, il resto aggregato SKAN, e ODM (la rete di sicurezza di Google) da noi è spenta per legge. Per questo la dashboard di triangolazione (Layer 2) non è un lusso: è l'unico modo di dare un numero onesto su iOS.
 3. **I due buchi su cui possiamo agire subito** sono in Fase 1 della roadmap: (a) i canali owned senza OneLink — oggi il traffico dal nostro sito è invisibile, si confonde con l'organico, e la soluzione costa quasi zero; (b) i canali senza click — passaparola in primis — che si catturano solo con la survey. Tutto il resto (iOS, SKAN) è un limite di piattaforma: non si ripara, si gestisce con i layer 2-3.
 

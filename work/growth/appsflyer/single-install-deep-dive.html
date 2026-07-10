@@ -58,6 +58,7 @@
   .b-t3 { background: var(--orange-soft); color: var(--orange); }
   .b-agg { background: var(--purple-soft); color: var(--purple-deep); }
   .b-verify { background: var(--red-soft); color: var(--red); }
+  .b-ok { background: var(--green-soft); color: var(--green); }
   .b-none { background: var(--red-soft); color: var(--red); }
 
   /* film steps */
@@ -165,7 +166,7 @@
         <code>setCustomerUserId(ppn_id)</code> aggancia install ↔ persona. Il backend calcola <code>is_new_customer</code> (data creazione account). Identico su ogni OS e ogni canale, <strong>indipendente dall'esito dell'attribuzione</strong>.
         <span class="data">→ af_id ↔ ppn_id ↔ (poi) contratto + margine</span></div></div>
       <div class="frame"><div class="txt"><b>Evento proxy + postback.</b><span class="where">backend → AppsFlyer → network</span>
-        Quando l'utente compie l'evento proxy (es. bolletta caricata, entro 24-48h), il backend lo manda via S2S. AppsFlyer lo rimanda al network d'origine (postback) — <strong>solo se <code>is_new_customer=true</code></strong> — e lo codifica nel conversion value SKAN su iOS. È la palla che fa imparare i cannoni sul bersaglio giusto.</div></div>
+        Quando l'utente compie l'evento proxy (es. facture chargée, entro 24-48h), il backend lo manda via S2S. AppsFlyer lo rimanda al network d'origine (postback) — <strong>solo se <code>is_new_customer=true</code></strong> — e lo codifica nel conversion value SKAN su iOS. È la palla che fa imparare i cannoni sul bersaglio giusto.</div></div>
     </div>
 
     <div class="callout purple">
@@ -198,7 +199,7 @@
         <div class="frame"><div class="txt"><b>Etichetta.</b><span class="where">dashboard</span>
           Nessun altro ha un click più recente → install attribuita a Google Ads, <span class="badge b-t1">T1</span>, granularità fino alla keyword.</div></div>
         <div class="frame"><div class="txt"><b>Spina + proxy + postback.</b><span class="where">tronco comune</span>
-          Maria si registra (af_id ↔ ppn_id, <code>is_new_customer=true</code>), carica la bolletta il giorno dopo → S2S → AppsFlyer postbacka l'evento proxy a Google <strong>via Link ID</strong> (match su GAID, gclid fallback). La campagna impara: "questa keyword porta gente che carica bollette", non solo "gente che installa".</div></div>
+          Maria si registra (af_id ↔ ppn_id, <code>is_new_customer=true</code>), carica la facture il giorno dopo → S2S → AppsFlyer postbacka l'evento proxy a Google <strong>via Link ID</strong> (match su GAID, gclid fallback). La campagna impara: "questa keyword porta gente che carica facture", non solo "gente che installa".</div></div>
       </div>
 
       <div class="breaks">
@@ -233,13 +234,13 @@
       <div class="ladder-q">La scala di fallback — si scende finché un gradino regge</div>
       <div class="ladder">
         <div class="rung r1"><span class="tag">GRADINO 1<br>T1</span><div><b>Doppio ATT ✓ (publisher E noi).</b> AppsFlyer manda l'IDFA a Google via Link ID, Google trova il click con lo stesso IDFA → claim deterministico completo. È la minoranza: media settore ~35% di opt-in per app, il tasso <em>congiunto</em> è il numero da misurare nei nostri dati (Fase 0.5) — se il popup non viene mostrato, questo gradino vale <strong>zero</strong>, non 25%.</div></div>
-        <div class="rung r2"><span class="tag">GRADINO 2<br>T2</span><div><b>Niente IDFA, ma consent DMA ✓ + utente loggato Google.</b> Chi clicca su Search/YouTube è quasi sempre loggato col suo account: Google non ha bisogno del device ID per riconoscere <em>il suo stesso utente</em>. Ma in Europa può usare quel match solo se riceve i flag di consenso insieme all'install — è il consent plumbing della Leva 2. Claim first-party, per-install ma modellato. <span class="badge b-verify">DA VERIFICARE</span> quanto recupera davvero. Nota: l'altro fallback di Google (ODM, il modello on-device) è <strong>spento in EEA per legge</strong> — per noi non esiste.</div></div>
-        <div class="rung r3"><span class="tag">GRADINO 3<br>T2 AGG</span><div><b>Nessuno dei due: resta il binario Apple (SKAN/AdAttributionKit).</b> Binario <em>completamente separato</em>: è Apple a decidere l'attribuzione, in aggregato, e a mandare il postback direttamente a Google — 24-72h di ritardo, niente device ID, soglie di privacy che censurano i numeri piccoli. AppsFlyer ingerisce i report SKAN e li mostra come conteggi per campagna: sappiamo <em>quante</em> install ha portato la campagna X, mai <em>quali</em>. Dedup col binario tradizionale via modalità SSOT <span class="badge b-verify">DA VERIFICARE</span>.</div></div>
+        <div class="rung r2"><span class="tag">GRADINO 2<br>T2</span><div><b>Niente IDFA, ma consent DMA ✓ + utente loggato Google.</b> Chi clicca su Search/YouTube è quasi sempre loggato col suo account: Google non ha bisogno del device ID per riconoscere <em>il suo stesso utente</em>. Ma in Europa può usare quel match solo se riceve i flag di consenso insieme all'install — è il consent plumbing della Leva 2. In pratica è <strong>conversion modeling</strong> di Google sotto Consent Mode v2: richiede i due flag <code>ad_storage</code>+<code>ad_user_data</code>, e il recupero è <em>modellato in aggregato dentro il reporting di Google</em> — non una riga per-install pulita che AppsFlyer vede come T2. <span class="badge b-ok">VERIFICATO</span>: nessuna % di recupero pubblicata (dipende da opt-in consenso + traffico consented/storico). Nota: l'altro fallback di Google (ODM, il modello on-device) è <strong>spento in EEA per legge</strong> — per noi non esiste.</div></div>
+        <div class="rung r3"><span class="tag">GRADINO 3<br>T2 AGG</span><div><b>Nessuno dei due: resta il binario Apple (SKAN/AdAttributionKit).</b> Binario <em>completamente separato</em>: è Apple a decidere l'attribuzione, in aggregato, e a mandare il postback direttamente a Google — 24-72h di ritardo, niente device ID, soglie di privacy che censurano i numeri piccoli. AppsFlyer ingerisce i report SKAN e li mostra come conteggi per campagna: sappiamo <em>quante</em> install ha portato la campagna X, mai <em>quali</em>. Dedup col binario tradizionale via modalità <strong>SSOT</strong> (Single Source of Truth) <span class="badge b-ok">VERIFICATO</span>: usa <strong>1 bit del conversion value SKAN</strong> per segnalare che un'attribuzione AppsFlyer esiste già, così deduplica install SKAN vs install attribuite in modo tradizionale (conta l'utente una volta sola). Config: Settings → SKAN Conversion Studio → modalità Custom → Single Source of Truth. Vincolo: non supportata con measurement mode Revenue/Engagement (solo Decode/Encode).</div></div>
       </div>
 
       <div class="film">
         <div class="frame" style="counter-reset: step 4;"><div class="txt"><b>Il conversion value: il valore viaggia anche in aggregato.</b><span class="where">nostra app → Apple → Google</span>
-          Nei primi ~2 giorni l'app aggiorna il conversion value SKAN (schema configurato in AppsFlyer, disegnato per AdAttributionKit): dentro ci codifichiamo <strong>l'evento proxy</strong>. Così anche il gradino 3 — cieco sul singolo utente — dice a Google "questa campagna porta gente che carica bollette", e l'algoritmo impara comunque sul bersaglio giusto.</div></div>
+          Nei primi ~2 giorni l'app aggiorna il conversion value SKAN (schema configurato in AppsFlyer, disegnato per AdAttributionKit): dentro ci codifichiamo <strong>l'evento proxy</strong>. Così anche il gradino 3 — cieco sul singolo utente — dice a Google "questa campagna porta gente che carica facture", e l'algoritmo impara comunque sul bersaglio giusto.</div></div>
         <div class="frame"><div class="txt"><b>Spina identica.</b><span class="where">tronco comune</span>
           Qualunque gradino abbia retto (anche nessuno): af_id esiste, login aggancia ppn_id, S2S manda il proxy, <code>is_new_customer</code> filtra. <strong>Il valore si misura sempre; è solo il "da dove" che degrada</strong> — con onestà dichiarata dal tier.</div></div>
       </div>
@@ -262,21 +263,23 @@
 
       <div class="film">
         <div class="frame"><div class="txt"><b>Il click.</b><span class="where">app FB/IG → Meta</span>
-          Sara vede l'annuncio su Instagram. Meta logga il click <strong>direttamente sull'account</strong> di Sara — più il device ID dove leggibile (Android sì; iOS solo con ATT). Il click ID proprietario di Meta esiste ma il nome esatto è <span class="badge b-verify">DA VERIFICARE</span> (gap #1 research notes).
+          Sara vede l'annuncio su Instagram. Meta logga il click <strong>direttamente sull'account</strong> di Sara — più il device ID dove leggibile (Android sì; iOS solo con ATT). Il click ID proprietario di Meta è <strong>fbclid</strong> (Facebook Click Identifier) <span class="badge b-ok">VERIFICATO</span> — ma è il parametro <em>web</em> (diventa i cookie <code>_fbc</code>/<code>_fbp</code>). Nel flusso install app-to-app puro Meta <strong>non</strong> usa un click ID in URL stile gclid: il match è people-based (account + device ID). L'fbclid conta nel percorso web→app, dove viaggia nel postback CAPI.
           <span class="data">log Meta: { account Sara, click, device_id?, campagna, adset }</span></div></div>
         <div class="frame"><div class="txt"><b>Il muro.</b><span class="where">store</span>
-          <strong>Android:</strong> Meta ha un proprio meccanismo di install referrer attraverso il Play Store (contenuto criptato, decodifica lato AppsFlyer con app secret) → il bigliettino passa. <strong>iOS:</strong> come sempre, nulla passa.</div></div>
+          <strong>Android:</strong> due bigliettini in parallelo <span class="badge b-ok">VERIFICATO</span> — (a) il Google Play Install Referrer classico (solo click, ultima sessione) e (b) il <strong>Meta install referrer</strong>: l'SDK AppsFlyer lo legge dallo storage locale dell'app Facebook/Instagram sul device, include <strong>click E impression</strong>, anche multi-sessione. Contenuto criptato AES-GCM, decodificato con la <strong>Install Referrer Decryption Key</strong> (dal Meta App Dashboard — NON è l'app secret). Match type in dashboard: <code>gp_referrer</code> / <code>fb_referrer</code> / <code>ig_referrer</code>; granularità piena campagna/adset/ad. <strong>iOS:</strong> come sempre, nulla passa.</div></div>
         <div class="frame"><div class="txt"><b>Primo avvio + interrogatorio.</b><span class="where">SDK → AppsFlyer ⇄ Meta</span>
-          Android: referrer + GAID → claim deterministico <span class="badge b-t1">T1</span>. iOS: scala di fallback come Google — ATT ✓ → T1; altrimenti <strong>AEM</strong> (Aggregated Event Measurement, la controparte Meta di ODM) + SKAN → <span class="badge b-t2">T2</span>. Dettagli AEM <span class="badge b-verify">DA VERIFICARE</span>.</div></div>
-        <div class="frame"><div class="txt"><b>La leva vera: advanced matching.</b><span class="where">backend → AppsFlyer → Meta</span>
-          Qui Meta si differenzia: siccome è people-based, il segnale più potente che possiamo dargli non è il device ID — è <strong>l'identità hashata</strong>. Email e telefono di Sara (che abbiamo via ppn_id) viaggiano hashati col postback dell'evento proxy: Meta li incrocia coi suoi account e chiude il cerchio anche dove il click-matching era cieco. Più match = algoritmo impara meglio = CPA giù.</div></div>
+          Android: referrer + GAID → claim deterministico <span class="badge b-t1">T1</span>. iOS: scala di fallback come Google — ATT ✓ → T1; altrimenti <strong>App AEM</strong> (Aggregated Event Measurement, la controparte Meta di ODM) in parallelo a SKAN → <span class="badge b-t2">T2</span>. <span class="badge b-ok">VERIFICATO</span> (doc AppsFlyer agg. 2026-06): per le app eleggibili AEM è <strong>selezionato di default</strong> alla creazione dell'ad set e convive con SKAN. Meccanica senza ATT: AppsFlyer condivide i segnali via toggle <strong>Advanced data sharing</strong> (IP, IDFV, anon_id, user agent — anche per device senza IDFA), Meta risponde col claim, e AppsFlyer attribuisce click-through e view-through con finestra last-touch <strong>max 24h</strong>. Caveat: con AAP attiva le install AEM sono <strong>escluse dai raw report</strong>; e Meta modella diversamente nel suo reporting → i conteggi in Ads Manager e in AppsFlyer possono divergere. (Il vecchio limite "8 eventi" era dell'AEM <em>web</em>, rimosso da Meta a giu 2025 — non riguarda le app.)</div></div>
+        <div class="frame"><div class="txt"><b>La leva people-based — con una correzione importante.</b><span class="where">backend → Meta</span>
+          <span class="badge b-ok">VERIFICATO</span> con una sorpresa: l'<strong>advanced matching con email/telefono hashati NON passa dal postback AppsFlyer→Meta</strong> — quel postback matcha su device ID e segnali AEM (IP, IDFV, anon_id), niente PII. L'advanced matching vero è una feature del <strong>Facebook SDK / App Events API</strong> (Meta non lista AppsFlyer tra i canali supportati). Quindi l'identità hashata di Sara arriva a Meta per due strade nostre: (a) <strong>Custom Audiences dal CRM</strong> (liste email/telefono hashate caricate direttamente — per targeting ED esclusione), (b) eventualmente il Facebook SDK in app <em>accanto</em> ad AppsFlyer — attenzione: Meta deduplica le install doppie ma NON gli eventi in-app, configurarli in un posto solo.</div></div>
         <div class="frame"><div class="txt"><b>L'esclusione: l'audience anti-riconquista.</b><span class="where">CRM → Meta</span>
           Sync dell'audience CRM "clienti esistenti" verso Meta come <strong>lista di esclusione</strong> delle campagne UA. Senza questa, l'algoritmo people-based di Meta è il più bravo di tutti a "riconquistare" la nostra base clienti: CAC splendido, valore zero. La feature Audiences è prima di tutto uno strumento di esclusione, non di targeting.</div></div>
       </div>
 
       <div class="breaks">
-        <div class="bk"><span class="w">✕</span><div><b>App secret non configurato</b> → il referrer Meta su Android non si decodifica → si degrada al claim via log Meta. Da mettere in checklist Fase 1.</div></div>
-        <div class="bk"><span class="w">✕</span><div><b>Advanced matching senza consenso</b> → i flag privacy valgono anche qui: l'identità hashata viaggia solo col consenso raccolto dal CMP.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Decryption Key non configurata</b> → il referrer Meta su Android non si decodifica → si degrada al claim via log Meta (senza i campi campagna dal referrer). La chiave sta in Meta App Dashboard → Settings → Basic → sezione Android ("Install Referrer Decryption Key", una sola per Google Play e Meta referrer); si incolla nell'integrazione Meta di AppsFlyer. Checklist Fase 1.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Raw data user-level Meta</b> → richiede la firma dei termini <strong>AMM</strong> (Advanced Mobile Measurement, riattivato da Meta il 2025-06-17) da un admin dell'app Meta; senza, i claim attribuiscono ma i report riga-per-riga restano ciechi.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Facebook SDK: serve solo per due cose</b> → deferred deep linking (su iOS solo con AEM attivo o doppio consenso) e Dynamic Product Ads. Per attribuzione install e deep link diretti basta AppsFlyer/OneLink.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Identità hashata senza consenso</b> → i flag privacy valgono anche qui: Custom Audiences e advanced matching solo col consenso raccolto dal CMP.</div></div>
       </div>
     </div>
   </div>
@@ -286,26 +289,27 @@
 <section id="asa">
   <div class="wrap">
     <div class="chan-card">
-      <div class="chan-head"><h2>Apple Search Ads</h2><span class="os">iOS</span><span class="badge b-t1">ESITO: T1 — senza chiedere ATT</span></div>
-      <p class="sub" style="margin-bottom:6px;">Il reframe contro-intuitivo: <strong>il canale paid iOS dove il tracking funziona meglio di tutti</strong>. Perché? Non c'è nessun muro da scavalcare: click e install avvengono <em>dentro la stessa casa</em> — l'App Store. Apple gioca in casa e consegna l'attribuzione lei stessa.</p>
+      <div class="chan-head"><h2>Apple Ads</h2><span class="os">iOS · EX "APPLE SEARCH ADS"</span><span class="badge b-t1">ESITO: T1 — senza chiedere ATT</span></div>
+      <p class="sub" style="margin-bottom:6px;">Rinominato da Apple il 2025-04-14 ("Apple Search Ads" → "Apple Ads": l'offerta è andata oltre la search). Il reframe contro-intuitivo resta: <strong>il canale paid iOS dove il tracking funziona meglio di tutti</strong>. Perché? Non c'è nessun muro da scavalcare: click e install avvengono <em>dentro la stessa casa</em> — l'App Store. Apple gioca in casa e consegna l'attribuzione lei stessa.</p>
 
       <div class="film">
         <div class="frame"><div class="txt"><b>Il click, dentro lo store.</b><span class="where">App Store → Apple</span>
-          Giulia cerca "bolletta luce" nell'App Store e tocca l'annuncio papernest. Apple registra tap e campagna nel proprio sistema first-party. Nessun network terzo, nessun redirect, nessun click ID che viaggia: tutto resta in casa Apple.</div></div>
+          Giulia cerca "facture électricité" nell'App Store e tocca l'annuncio papernest. Apple registra tap e campagna nel proprio sistema first-party. Nessun network terzo, nessun redirect, nessun click ID che viaggia: tutto resta in casa Apple.</div></div>
         <div class="frame"><div class="txt"><b>Install — nessun muro.</b><span class="where">App Store</span>
           Giulia installa direttamente. Il "muro dello store" qui non esiste come problema: lo store È il punto di partenza.</div></div>
         <div class="frame"><div class="txt"><b>Primo avvio: il token.</b><span class="where">nostra app → Apple → AppsFlyer</span>
-          L'SDK AppsFlyer chiama il framework <strong>AdServices</strong> di Apple, che consegna all'app un <strong>attribution token</strong>. L'SDK lo gira ad AppsFlyer, che lo scambia coi server Apple e riceve i dati di attribuzione. <strong>Niente ATT richiesto</strong> per l'attribuzione standard: è un canale first-party di Apple, non "tracking cross-app".
-          <span class="data">→ token AdServices → { campagna, ad group } a livello install</span></div></div>
+          L'SDK AppsFlyer chiama il framework <strong>AdServices</strong> di Apple (<code>attributionToken()</code>), che consegna all'app un <strong>attribution token</strong> Base64 con <strong>TTL 24h</strong>. L'SDK lo gira ad AppsFlyer, che lo riscatta server-side contro l'API di Apple e riceve i dati di attribuzione. <strong>Niente ATT richiesto</strong> per il payload standard: è un canale first-party di Apple, non "tracking cross-app".
+          <span class="data">→ token AdServices → { campaignId, adGroupId, keywordId, adId, conversionType, claimType } — per-install, senza ATT</span></div></div>
         <div class="frame"><div class="txt"><b>Etichetta.</b><span class="where">dashboard</span>
-          Install attribuita ad Apple Search Ads <span class="badge b-t1">T1</span>, granularità campagna. Curiosità che confonde se non la sai: queste install <strong>non compaiono nella dashboard SKAN</strong> — Apple non fa SKAN a se stessa. Non è un buco: è l'altro binario.</div></div>
+          Install attribuita ad Apple Ads <span class="badge b-t1">T1</span>, granularità <strong>fino alla keyword</strong> (keywordId nel payload standard; il <em>nome</em> keyword arriva via integrazione Cost API, delay 8-12h; le keyword Search Match non vengono mai condivise). <span class="badge b-ok">AGGIORNATO 2025-26</span>: la vecchia curiosità "Apple Ads non compare nella dashboard SKAN" è <strong>superata</strong> — dal 2025-04-10 Apple Ads si è registrato con SKAdNetwork 1-3 / AdAttributionKit (solo click-through), e da mag 2026 AppsFlyer ingerisce anche i suoi postback SKAN. Niente doppio conteggio: <strong>SSOT deduplica</strong> il postback SKAN contro l'attribuzione AdServices della stessa install.</div></div>
         <div class="frame"><div class="txt"><b>Spina + proxy.</b><span class="where">tronco comune</span>
           Identico: login, is_new_customer, S2S, proxy. L'implicazione strategica: <strong>se serve crescita iOS misurabile per certezza, questo è il canale dove spingere</strong> — l'unico paid iOS con attribuzione per-install nativa.</div></div>
       </div>
 
       <div class="breaks">
         <div class="bk"><span class="w">✕</span><div><b>Integrazione non accesa</b> in AppsFlyer → il token non viene riscattato → install finisce Organic. Config da checklist Fase 1, sforzo basso.</div></div>
-        <div class="bk"><span class="w">✕</span><div><b>Meccanica fine del token</b> (finestre, granularità keyword, re-download) → gap #2 delle research notes, ricerca dedicata <span class="badge b-verify">DA VERIFICARE</span>.</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Meccanica fine del token</b> <span class="badge b-ok">VERIFICATO su doc Apple</span> (correzione: più ricco di quanto scritto prima): il payload <strong>standard, senza ATT</strong>, include già { orgId, campaignId, adGroupId, <strong>keywordId</strong>, adId, conversionType, claimType, countryOrRegion } — l'ATT aggiunge SOLO <code>clickDate</code>/<code>impressionDate</code>. <code>claimType</code>: Click o Impression (view-through, finestra 24h; supportato da AppsFlyer da mar 2025). Finestra Apple: <strong>tap ≤30 giorni</strong> prima del download, view ≤24h. Token 404 se riscattato troppo presto → retry a 5s, max 3 tentativi (fa tutto AppsFlyer).</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Re-download: Apple e AppsFlyer contano diverso</b> <span class="badge b-ok">VERIFICATO</span>: Apple manda <code>conversionType=Redownload</code> e si prende SEMPRE la conversione; AppsFlyer invece, col toggle <em>Reinstall attribution</em> attivo, riclassifica i reinstall dentro la sua finestra di re-attribution (default 90gg) come re-attribution, non nuove install — divergenza <strong>strutturale</strong> tra console Apple Ads e dashboard AppsFlyer, da sapere prima di confrontare i numeri.</div></div>
       </div>
     </div>
   </div>
@@ -325,7 +329,7 @@
         <div class="frame"><div class="txt"><b>Il muro — due strade.</b><span class="where">store</span>
           <strong>Android:</strong> OneLink infila i suoi parametri nel referrer del Play Store → il bigliettino passa, deterministico. <strong>iOS:</strong> nulla passa (come sempre); resta l'indovino.</div></div>
         <div class="frame"><div class="txt"><b>Primo avvio + match.</b><span class="where">SDK → AppsFlyer</span>
-          <strong>Android:</strong> referrer letto in locale → match certo → <span class="badge b-t1">T1</span>. <strong>iOS:</strong> AppsFlyer confronta l'install col click loggato pochi minuti prima usando il <strong>proprio modello probabilistico</strong> (IP, modello device, timing — finestra corta): <span class="badge b-t2">T2</span>. Meccanica esatta e conformità policy Apple = zona grigia nota del settore <span class="badge b-verify">DA VERIFICARE</span> — ma con la CTA identity-first (film "Via persona") diventa fallback, non meccanismo portante.</div></div>
+          <strong>Android:</strong> referrer letto in locale → match certo → <span class="badge b-t1">T1</span>. <strong>iOS:</strong> AppsFlyer confronta l'install col click loggato pochi minuti prima usando il <strong>proprio modello probabilistico</strong>: fingerprint = <strong>IP + modello device + timestamp</strong>, confrontato coi click loggati nell'ultima ~1h → <span class="badge b-t2">T2</span>. Conformità Apple <span class="badge b-ok">VERIFICATO</span>: dall'iOS 14.5 la modellazione probabilistica è <strong>permessa esplicitamente</strong> per owned media, cross-promo e flussi web→app con consenso — cioè <em>esattamente</em> il caso OneLink. Non è la zona grigia del settore (quella è il fingerprinting di network terzi senza consenso). Con la CTA identity-first (film "Via persona") resta comunque fallback, non meccanismo portante.</div></div>
         <div class="frame"><div class="txt"><b>Etichetta.</b><span class="where">dashboard</span>
           Il traffico owned <strong>esce dal bucket Organic</strong> — e l'organico residuo torna credibile. Doppio guadagno con un solo lavoro.</div></div>
         <div class="frame"><div class="txt"><b>Deep link (bonus).</b><span class="where">app</span>
@@ -349,7 +353,7 @@
 
       <div class="film">
         <div class="frame"><div class="txt"><b>Copertura 1 — il QR personale.</b><span class="where">venditore → cliente</span>
-          Ogni venditore (o team) ha il SUO QR / short link: dentro c'è un OneLink con <code>sub-parametro = id venditore</code>. Il cliente scansiona → da qui il film è identico a OneLink (T1 Android, T2 iOS), ma con granularità per singolo venditore. Lo scan da fotocamera vs in-app: differenze tecniche <span class="badge b-verify">DA VERIFICARE</span> (probabilmente nessuna).</div></div>
+          Ogni venditore (o team) ha il SUO QR / short link: dentro c'è un OneLink con <code>sub-parametro = id venditore</code>. Il cliente scansiona → da qui il film è identico a OneLink (T1 Android, T2 iOS), ma con granularità per singolo venditore. Lo scan da fotocamera vs scanner in-app: <span class="badge b-ok">VERIFICATO</span> <strong>nessuna differenza di attribuzione</strong> — entrambi generano un click che OneLink logga, stesso flusso. Unica sfumatura UX: la fotocamera apre il browser di default, uno scanner in-app può usare un webview integrato; l'attribuzione è identica.</div></div>
         <div class="frame"><div class="txt"><b>Copertura 2 — il timbro nel gestionale.</b><span class="where">venditore → CRM</span>
           Se il venditore crea il profilo cliente nel gestionale (come spesso fa), canale E venditore vengono timbrati sul <code>ppn_id</code> <strong>ancora prima che l'install esista</strong>. Quando il cliente installa e fa login — anche giorni dopo, anche senza aver scansionato niente — l'install eredita il canale dal profilo (meccanismo "via persona", film successivo).</div></div>
         <div class="frame"><div class="txt"><b>Precedenza.</b><span class="where">dashboard</span>
@@ -384,7 +388,7 @@
       <div class="breaks">
         <div class="bk"><span class="w">✕</span><div><b>Regola 4 — finestre diverse:</b> il timbro è FIRST touch (magari vecchio di mesi), il click è LAST click. Anna vede Meta a gennaio (nessun match), a marzo cerca su Google, lascia l'email ("SEO"), installa: dashboard dice SEO, verità è Meta-assisted. Non fatale — ma il mix va dichiarato quando si confrontano CAC.</div></div>
         <div class="bk"><span class="w">✕</span><div><b>Attrito:</b> ogni step in più prima dello store costa conversion rate. La CTA identity-first si usa dove ha senso, non ovunque.</div></div>
-        <div class="bk"><span class="w">✕</span><div><b>Campagne store-direct</b> (App Campaign, Apple Search Ads) non passano MAI dal web: questo film non le copre per costruzione — ma sono già coperte dai loro film (T1).</div></div>
+        <div class="bk"><span class="w">✕</span><div><b>Campagne store-direct</b> (App Campaign, Apple Ads) non passano MAI dal web: questo film non le copre per costruzione — ma sono già coperte dai loro film (T1).</div></div>
       </div>
     </div>
   </div>
@@ -446,7 +450,7 @@
       <tr><td>Google Ads · Android</td><td>bigliettino (referrer) + faccia (GAID)</td><td>Google, interrogato via Link ID</td><td><span class="badge b-t1">T1</span> fino alla keyword</td></tr>
       <tr><td>Google Ads · iOS</td><td>scala: faccia (doppio ATT) → identità loggata (consent) → aggregato Apple</td><td>Google / Apple (SKAN)</td><td><span class="badge b-t1">T1</span> minoranza + <span class="badge b-t2">T2</span></td></tr>
       <tr><td>Meta Ads</td><td>come Google + identità hashata (people-based)</td><td>Meta</td><td><span class="badge b-t1">T1</span> Android / <span class="badge b-t2">T2</span> iOS</td></tr>
-      <tr><td>Apple Search Ads</td><td>nessun muro: tutto in casa Apple (token AdServices)</td><td>Apple, first-party</td><td><span class="badge b-t1">T1</span> senza ATT</td></tr>
+      <tr><td>Apple Ads (ex Search Ads)</td><td>nessun muro: tutto in casa Apple (token AdServices)</td><td>Apple, first-party</td><td><span class="badge b-t1">T1</span> senza ATT, fino alla keyword</td></tr>
       <tr><td>Owned (sito/email/SMS/QR)</td><td>bigliettino Android / indovino iOS — click loggato da noi</td><td><strong>AppsFlyer stesso</strong> (OneLink)</td><td><span class="badge b-t1">T1</span> Android / <span class="badge b-t2">T2</span> iOS</td></tr>
       <tr><td>Venditori offline</td><td>QR-OneLink + timbro persona nel gestionale</td><td>AppsFlyer + CRM</td><td><span class="badge b-t1">T1</span> + <span class="badge b-t2">T2</span> (doppia copertura)</td></tr>
       <tr><td>Web → app (via persona)</td><td>il canale viaggia nella persona, non nel click</td><td>il nostro CRM</td><td><span class="badge b-t2">T2</span> anche su iPhone</td></tr>
@@ -455,7 +459,7 @@
     </table>
 
     <div class="callout green">
-      <b>La frase da portare via:</b> il "quante" è sempre certo (af_id, 100%). Il "da dove" attraversa il muro con tre strategie — bigliettino, faccia, indovino — più due scorciatoie che il muro non lo toccano proprio: <strong>restare in casa</strong> (Apple Search Ads, OneLink) e <strong>far viaggiare il canale nella persona</strong> (web → CRM → login). E dove nessuna strategia arriva, si chiede — e si dichiara la forchetta.
+      <b>La frase da portare via:</b> il "quante" è sempre certo (af_id, 100%). Il "da dove" attraversa il muro con tre strategie — bigliettino, faccia, indovino — più due scorciatoie che il muro non lo toccano proprio: <strong>restare in casa</strong> (Apple Ads, OneLink) e <strong>far viaggiare il canale nella persona</strong> (web → CRM → login). E dove nessuna strategia arriva, si chiede — e si dichiara la forchetta.
     </div>
 
     <div class="callout purple">
@@ -468,7 +472,8 @@
   <div class="wrap">
     Approfondimento del documento canonical: <code>canonical-architecture.html</code> (il disegno che comanda).<br>
     Meccanica sorgente: <code>attribution-explainer.html</code> (manuale) · <code>Appsflyer_docs/appsflyer-attribution-research-notes.md</code> (gap tecnici + fonti) · <code>arch-b-deep-dive.html</code> (le 4 leve).<br>
-    Generato 2026-07-07 · film per canale a leve accese · tassonomia T1/T2/T3.
+    Generato 2026-07-07 · film per canale a leve accese · tassonomia T1/T2/T3.<br>
+    Verifiche 2026-07-08 su fonti primarie (Apple Developer, ads.apple.com, AppsFlyer Help Center, developers.facebook.com): badge VERIFICATO nel testo. Correzioni principali: keywordId Apple Ads disponibile SENZA ATT · Apple Ads dentro SKAN/AAK da apr 2025, dedup via SSOT · Meta referrer si decodifica con la Install Referrer Decryption Key (non l'app secret) · advanced matching hashato NON passa dal postback AppsFlyer→Meta · limite "8 eventi" AEM era solo web, rimosso giu 2025.
   </div>
 </footer>
 

@@ -133,313 +133,990 @@
 </div>
 
 <script>
-const SCENARIOS = [
-
-/* ============ 01 — Google × Android ============ */
-{
-  id:'01', short:'Google × Android', os:'android', type:{label:'deterministico pieno', cls:'yes'},
-  src:'flows/01-gads-android.md',
-  tldr:[
-    'Caso base, il più semplice: Android ha il Play Install Referrer che iOS non ha → match deterministico pieno.',
-    'Google è SRN (click-level raw resta dentro Google), ma il referrer trasporta gclid + campaign oltre l\'install → AppsFlyer attribuisce deterministicamente.',
-    'Nessun problema di gap allocation: media_source e campaign SEMPRE popolati, mai NULL.',
-    'Cieco solo se: auto-tagging OFF, setCustomerUserId mancante, eventi non forwardati a Google.'
-  ],
-  steps:[
-    {n:'1', name:'Click', what:'User clicca ad su Google Search / YouTube / Display / Play Store (App Campaign). Google genera gclid (auto-tagging) + campaign params. Google = SRN: click-level raw resta dentro Google, non passato all\'MMP. Su Android il ponte referrer (step 2) rende il flusso deterministico comunque.',
-     ids:['gclid','campaign params'], seen:'Google Ads (click)', cfg:'Auto-tagging ON (senza gclid muore ritorno offline step 8)'},
-    {n:'2', name:'Play Store — il ponte che iOS non ha', what:'Redirect al Play Store. La Play Install Referrer API trasporta il referrer (gclid + campaign) OLTRE l\'install: il payload sopravvive e l\'app lo legge al primo open. Questo è il motivo per cui Android è deterministico e iOS no (App Store non ha equivalente).',
-     ids:['referrer (gclid + campaign)'], seen:'Nessuna UI — meccanica invisibile', cfg:'Nessuna (referrer Google in chiaro, no decryption key)'},
-    {n:'3', name:'Install + primo open', what:'AppsFlyer SDK genera appsflyer_id (nasce qui, primo open), legge GAID (disponibile di default, revocabile) + install referrer.',
-     ids:['appsflyer_id','GAID','install referrer'], seen:'AppsFlyer dashboard, raw data export',
-     cfg:'SDK AppsFlyer integrato + inizializzato al primo open', dv:'Google Privacy Sandbox for Android punterà a deprecare GAID nel tempo — non ancora operativo come rottura; stato 2026 se serve data'},
-    {n:'4', name:'Attribution (decisione)', what:'AppsFlyer matcha: install referrer (deterministico, priorità massima) → GAID match vs click self-reported Google → fallback probabilistico. Esito: match referrer → media_source = googleadwords_int (nome storico integrazione), campaign, adset, user-level pieno.',
-     ids:['appsflyer_id','gclid','GAID'], seen:'AppsFlyer dashboard (Overview + raw / Export Data)', cfg:'Integrazione partner AppsFlyer ↔ Google Ads attiva (link customer ID; cost data per ROAS)'},
-    {n:'5', name:'setCustomerUserId (la colla)', what:'Al login/signup backend: setCustomerUserId(user_id) → da qui appsflyer_id ⇄ customer_user_id viaggiano insieme in ogni evento e nel raw export.',
-     ids:['appsflyer_id ⇄ customer_user_id'], seen:'—', cfg:'Failure mode portante (vedi sotto) · a-to-z §3 + §7'},
-    {n:'6', name:'Eventi in-app', what:'Eventi di valore: af_complete_registration, bolletta_caricata, preventivo_generato. SDK → AppsFlyer → forwarding a Google: le App Campaign ottimizzano su questi eventi (tROAS/tCPA), non solo su install.',
-     ids:['appsflyer_id','customer_user_id','eventi'], seen:'AppsFlyer in-app events; Google Ads (conv. importate)', cfg:'Mapping eventi nella partner integration', dv:'naming eventi papernest reale da definire col team'},
-    {n:'7', name:'Contratto firmato', what:'Backend: user_id, valore €, offerta, data firma. PII resta interna. AppsFlyer non lo sa finché non glielo mandi (step 8).',
-     ids:['user_id','€','offerta'], seen:'Backend interno', cfg:'—'},
-    {n:'8', name:'S2S ritorno (dove i gemelli divergono di più)', what:'(a) AppsFlyer S2S event contratto_firmato con appsflyer_id + customer_user_id + revenue → cohort LTV e SSOT. (b) Google offline conversion import: contratto caricato con gclid + timestamp click originale → Google impara che quel click è finito in contratto. Per App Campaign il segnale principale resta l\'evento in-app forwardato (a); il gclid upload copre soprattutto flussi web/Search.',
-     ids:['appsflyer_id','customer_user_id','gclid','revenue'], seen:'Google Ads → conv. importate; AppsFlyer cohort', cfg:'Offline conversion import attivo; pipeline backend → upload',
-     dv:'Canale esatto: Enhanced Conversions for Leads vs offline conversion import per il caso app-first papernest'},
-    {n:'9', name:'Warehouse (riga finale)', what:'AppsFlyer raw export → BigQuery: riga join con appsflyer_id ⇄ customer_user_id. Caratteristica: media_source e campaign SEMPRE popolati, mai NULL. Su Android il problema gap allocation non esiste.',
-     ids:['appsflyer_id','customer_user_id','media_source','campaign'], seen:'BigQuery (join finale)', cfg:'AppsFlyer raw data export → BigQuery attivo'}
-  ],
-  failures:[
-    {t:'setCustomerUserId mancante', d:'appsflyer_id e user_id scollegati per sempre → contratto invisibile nel join → warehouse cieco. Fix: chiamare setCustomerUserId(user_id) al login/signup backend. (a-to-z §12)'},
-    {t:'Auto-tagging OFF', d:'Niente gclid → offline conversion import impossibile → Google ottimizza cieco sul valore reale. Fix: auto-tagging ON nell\'account Google Ads.'},
-    {t:'Eventi non forwardati a Google', d:'App Campaign ottimizza su install anziché su valore → traffico basso-intent. Fix: mapping eventi nella partner integration.'}
-  ],
-  bqRows:[{af:'af-847',u:'marco_01',ms:'googleadwords_int',camp:'it_luce_search',os:'android',v:'40€',t:'determ.',tcls:'g'}],
-  bqNote:'Riconoscibile: media_source = googleadwords_int e campaign popolati, os=android, tipo=determ. Niente NULL. Gap allocation non applicabile su Android.',
-  differ:[
-    'Referrer Google = in chiaro; referrer Meta = criptato (serve decryption key da Business Manager).',
-    'Ritorno: Google = offline conversions con gclid; Meta = CAPI con hashed PII + event_id dedup + EMQ.',
-    'Nessun equivalente Google del rischio doppio conteggio Pixel⇄CAPI (dedup Google è su gclid).'
-  ],
-  viewthrough:'View-through non applicabile come appendice separata (Android deterministico); view-through Google su Android esiste ma minore — data-driven attribution lo pesa dentro Google.'
-},
-
-/* ============ 02 — Meta × Android ============ */
-{
-  id:'02', short:'Meta × Android', os:'android', type:{label:'deterministico pieno', cls:'yes'},
-  src:'flows/02-meta-android.md',
-  tldr:[
-    'Stessa ossatura di 01 (Android = referrer → match deterministico), con un gradino in più: il referrer Meta è CRITTOGRAFATO, serve la decryption key in AppsFlyer↔Meta.',
-    'Con key: attribution click-level via referrer, granularità piena. Senza key: si degrada a self-report Meta (match GAID via claim) — failure mode portante di questo scenario.',
-    'Cieco su: doppio conteggio Pixel⇄CAPI se event_id mancante, EMQ basso, setCustomerUserId mancante.',
-    'Nessun problema di gap allocation: media_source popolato, no slice NULL (come 01).',
-    'View-through pesa più di Google (feed/reel) anche su Android: Meta attribuisce 1d view oltre al click.'
-  ],
-  steps:[
-    {n:'1', name:'Click', what:'User clicca ad in FB/IG (feed, reel, stories, Audience Network). Meta genera fbclid; fbp/fbc sono cookie Pixel (rilevanti sul web, meno nel flusso app puro). Meta = SRN: click-level raw resta dentro Meta. Su Android il ponte è il referrer criptato (step 2).',
-     ids:['fbclid','fbp/fbc'], seen:'Meta Ads Manager (click)', cfg:'Nessuna a questo step'},
-    {n:'2', name:'Play Store — referrer criptato (LA differenza vs Google)', what:'Meta inserisce nel Play Install Referrer un payload CRITTOGRAFATO con i dati click-level. AppsFlyer lo decripta SOLO se hai configurato la decryption key (Meta app settings / Business Manager) nella partner integration. Con key: deterministico click-level via referrer. Senza key: si degrada a self-report Meta (match GAID via claim Meta, granularità peggiore).',
-     ids:['referrer criptato'], seen:'Esito in AppsFlyer (step 4); key in Meta app settings + AppsFlyer partner config', cfg:'Decryption key installata — il gradino che Google non ha'},
-    {n:'3', name:'Install + primo open', what:'Identico a 01: appsflyer_id nasce (primo open), GAID letto (disponibile di default, revocabile), referrer letto e decriptato.',
-     ids:['appsflyer_id','GAID','install referrer'], seen:'AppsFlyer dashboard, raw data export', cfg:'SDK AppsFlyer integrato + inizializzato al primo open'},
-    {n:'4', name:'Attribution (decisione)', what:'Priorità: referrer Meta decriptato (deterministico) → GAID match su claim self-report Meta → probabilistico. Esito: media_source = Facebook Ads (o naming integrazione corrente), campaign/adset/ad user-level.',
-     ids:['appsflyer_id','fbclid','GAID'], seen:'AppsFlyer dashboard + raw export',
-     cfg:'Partner integration AppsFlyer↔Meta attiva (+ cost data)', dv:'Naming esatto media_source Meta in raw export', dv2:'Stato AMM (Advanced Mobile Measurement) ToS Meta 2026 — richiede accettazione per user-level'},
-    {n:'5', name:'setCustomerUserId (la colla)', what:'Identico a 01: al login/signup backend setCustomerUserId(user_id) → appsflyer_id ⇄ customer_user_id viaggiano insieme in ogni evento e nel raw export.',
-     ids:['appsflyer_id ⇄ customer_user_id'], seen:'—', cfg:'Failure mode portante identica a 01 (vedi sotto)'},
-    {n:'6', name:'Eventi in-app', what:'Eventi → AppsFlyer → forwarding a Meta (App Events). Meta li usa per ottimizzare delivery (Advantage+). Dedup event_id: se lo stesso evento arriva a Meta da due vie (SDK Meta/Pixel E CAPI/forwarding), senza event_id identico Meta conta doppio. EMQ (Event Match Quality): score /10 in Events Manager — sale con più match key (hashed email/phone, external_id).',
-     ids:['appsflyer_id','customer_user_id','eventi'], seen:'Meta Events Manager (eventi + EMQ); AppsFlyer in-app events', cfg:'Mapping eventi; event_id coerente cross-via; advanced matching (hashed PII) attivo'},
-    {n:'7', name:'Contratto firmato', what:'Identico a 01: backend-only finché non parte il ritorno. user_id, valore €, offerta, data firma. PII resta interna. AppsFlyer non lo sa finché non glielo mandi (step 8).',
-     ids:['user_id','€','offerta'], seen:'Backend interno', cfg:'—'},
-    {n:'8', name:'S2S ritorno (dove i gemelli divergono di più)', what:'(a) AppsFlyer S2S event contratto_firmato → cohort LTV e SSOT (identico a 01). (b) Meta CAPI: contratto come evento server con hashed email/phone + external_id + event_id. Match via PII (vantaggio papernest: PII sempre presente). EMQ alto = match rate alto. Finestra Meta: 7d click / 1d view — contratto oltre finestra non è attribuito da Meta anche se lo mandi → serve l\'evento precoce (step 6) come segnale di ottimizzazione. Su Android il problema è meno grave che su iOS (attribution user-level nel warehouse resta completa via referrer), ma il segnale di ottimizzazione dentro Meta ne soffre uguale.',
-     ids:['appsflyer_id','customer_user_id','hashed PII','external_id','event_id','revenue'], seen:'Events Manager (match rate); Ads Manager (conv. attribuite)', cfg:'CAPI setup, hashing PII, event_id, monitoraggio EMQ'},
-    {n:'9', name:'Warehouse (riga finale)', what:'AppsFlyer raw export → BigQuery: riga join con appsflyer_id ⇄ customer_user_id. Caratteristica: media_source popolato, no gap allocation (come 01).',
-     ids:['appsflyer_id','customer_user_id','media_source','campaign'], seen:'BigQuery (join finale)', cfg:'AppsFlyer raw data export → BigQuery attivo'}
-  ],
-  failures:[
-    {t:'Decryption key mancante', d:'Si perde il click-level referrer → attribution degrada a self-report → granularità e affidabilità peggiori. Sintomo: quota alta di install Meta con dettaglio campagna povero. Fix: generare e installare la decryption key in Meta app settings + partner integration AppsFlyer↔Meta.'},
-    {t:'event_id mancante/incoerente', d:'Doppio conteggio Pixel⇄CAPI → ROAS gonfiato dentro Meta. Fix: event_id identico sulle due copie dell\'evento (SDK Meta/Pixel e CAPI/forwarding). (a-to-z §5)'},
-    {t:'EMQ basso', d:'Poche match key → match rate contratti basso → Meta sottostima le conversioni → ottimizzazione peggiora. Fix: advanced matching attivo, inviare più match key, monitorare EMQ /10 in Events Manager.'},
-    {t:'setCustomerUserId mancante', d:'appsflyer_id e user_id scollegati per sempre → contratto invisibile nel join → warehouse cieco. Fix: setCustomerUserId(user_id) al login/signup backend. (a-to-z §12)'}
-  ],
-  bqRows:[{af:'af-291',u:'giulia_05',ms:'Facebook Ads',camp:'it_luce_adv+',os:'android',v:'45€',t:'determ.',tcls:'g'}],
-  bqNote:'Riconoscibile: media_source = Facebook Ads e campaign popolati, os=android, tipo=determ. Niente NULL. Gap allocation non applicabile su Android.',
-  differ:[
-    'Referrer criptato + decryption key (Google: referrer in chiaro, no key).',
-    'Ritorno via CAPI + hashed PII + event_id dedup + EMQ (Google: gclid + offline conversion import).',
-    'Finestra corta 7d click / 1d view rigida (Google: data-driven, meno rigida) — contratto oltre finestra non attribuito da Meta, serve evento precoce come segnale.',
-    'View-through pesa di più (feed/reel) anche su Android: Meta attribuisce 1d view oltre al click.',
-    'Rischio doppio conteggio Pixel⇄CAPI assente in Google (dedup Google è su gclid).'
-  ],
-  viewthrough:'Meta su Android attribuisce anche 1d view (impression senza click) → nel raw AppsFlyer arriva come attributed touch type = impression.',
-  viewthroughDV:'Campo esatto attributed touch type view-through in raw AppsFlyer'
-},
-
-/* ============ 03 — ASA × iOS ============ */
-{
-  id:'03', short:'ASA × iOS', os:'ios', type:{label:'deterministico quasi pieno', cls:'yes'},
-  src:'flows/03-asa-ios.md',
-  tldr:[
-    'Caso migliore su iOS: attribution deterministica quasi piena via AdServices token, ANCHE senza ATT (Apple attribuisce se stessa).',
-    'Uno step in meno: niente redirect store, niente OneLink — il "click" avviene dentro l\'App Store, click e store visit coincidono.',
-    'Niente SKAN, niente conversionValue, niente soglia privacy per questo canale → gli install ASA NON entrano nel gap SKAN.',
-    'Cieco sul ritorno: non esiste una "CAPI di Apple" — il bidding si decide su ROAS warehouse, non su un feed di segnale automatico.',
-    'Riga warehouse iOS MA deterministica (media_source + keyword-level popolati): la prova che "iOS = buio" dipende dal canale, non dal sistema operativo.'
-  ],
-  steps:[
-    {n:'1', name:'Tap sull\'ad (niente redirect: sei GIÀ nello store)', what:'User cerca nell\'App Store → ad in cima ai risultati → tap. Non c\'è click ID esterno, non c\'è redirect, non c\'è OneLink: il "click" avviene dentro l\'ecosistema Apple. Per questo lo scenario ha uno step in meno: click e store visit coincidono.',
-     ids:['nessuno esterno'], seen:'Apple Ads console (tap/impression)', cfg:'—'},
-    {n:'2', name:'Install + primo open + AdServices token (attribution)', what:'Al primo open l\'SDK AppsFlyer interroga il framework AdServices di Apple → riceve un attribution token → mandato all\'API di attribution Apple → risposta: payload con campaignId, adGroupId, keywordId, conversionType. Deterministico e ATT NON richiesto (privilegio strutturale di ASA). Asterisco granularità: con ATT granted payload "detailed", senza resta "standard".',
-     ids:['AdServices token','appsflyer_id','campaignId/adGroupId/keywordId'], seen:'AppsFlyer dashboard (media_source = asa), user-level',
-     cfg:'SDK AppsFlyer con supporto AdServices (versioni moderne: automatico); NIENTE da configurare lato ATT per attribution base',
-     dv:'Lista esatta campi standard vs detailed payload 2026', dv2:'Durata validità token per il claim'},
-    {n:'3', name:'SKAN: NON in gioco', what:'SKAN serve agli ad network per install attribuiti da app terze; ASA usa AdServices, canale proprio Apple. Niente postback SKAN, niente conversionValue, niente soglia privacy. Conseguenza warehouse: gli install ASA NON entrano nel gap SKAN — sono quasi tutti deterministici.',
-     ids:['—'], seen:'—', cfg:'—'},
-    {n:'4', name:'setCustomerUserId (la colla)', what:'Identico agli altri scenari: setCustomerUserId(user_id) al login/signup backend → appsflyer_id ⇄ customer_user_id viaggiano insieme in ogni evento e nel raw export. Failure mode portante (vedi sotto).',
-     ids:['appsflyer_id ⇄ customer_user_id'], seen:'—', cfg:'a-to-z §3 + §7'},
-    {n:'5', name:'Eventi in-app', what:'Eventi di valore → AppsFlyer, user-level (attribution già risolta). Nessun forwarding "di ottimizzazione" verso Apple paragonabile a Google/Meta: Apple Ads non ha un event-based optimization engine equivalente.',
-     ids:['appsflyer_id','customer_user_id','eventi'], seen:'AppsFlyer in-app events per media_source = asa', cfg:'—',
-     dv:'Stato ottimizzazione conversion-based Apple Ads 2026'},
-    {n:'6', name:'Contratto firmato', what:'Backend, come sempre: user_id, valore €, offerta, data firma. PII resta interna.',
-     ids:['user_id','€','offerta'], seen:'Backend interno', cfg:'—'},
-    {n:'7', name:'S2S ritorno (QUI la differenza grossa)', what:'Non esiste una "CAPI di Apple": niente hashed PII da rimandare, niente EMQ, niente offline conversion import. Il loop di ritorno è: warehouse → ROAS per keyword/campagna → decisioni di bidding (manuali o via Apple Ads API). Il "ritorno" è umano/strategico, non un feed di segnale automatico. (a) AppsFlyer S2S contratto_firmato comunque: alimenta cohort LTV per media_source = asa.',
-     ids:['appsflyer_id','customer_user_id','revenue','keyword'], seen:'Apple Ads console (spend/tap per keyword) + warehouse (€ reali per keyword)', cfg:'Apple Ads ↔ AppsFlyer integration per cost data (spend → ROAS in cohort report)'},
-    {n:'8', name:'Warehouse (riga finale)', what:'AppsFlyer raw export → BigQuery: riga join con appsflyer_id ⇄ customer_user_id. Caratteristica: iOS MA deterministico — media_source popolato, keyword-level. È la prova che "iOS = buio" è falso: dipende dal canale. ASA è anche il canale naturale per il brand su iOS (difesa brand search nello store) → occhio cannibalizzazione organico (stesso tema di 06-organic).',
-     ids:['appsflyer_id','customer_user_id','media_source','campaign','keyword'], seen:'BigQuery (join finale)', cfg:'AppsFlyer raw data export → BigQuery attivo'}
-  ],
-  failures:[
-    {t:'SDK vecchio senza AdServices', d:'Si perde l\'attribution deterministica → ASA finisce in organic. Sintomo: spend ASA > 0 ma install ASA ≈ 0 in AppsFlyer. Fix: SDK AppsFlyer con supporto AdServices (versioni moderne, automatico).'},
-    {t:'setCustomerUserId mancante', d:'appsflyer_id e user_id scollegati per sempre → contratto invisibile nel join → warehouse cieco. Fix: setCustomerUserId(user_id) al login/signup backend. (a-to-z §12)'},
-    {t:'Cost data non collegata', d:'Hai install e contratti ma non ROAS per keyword → bidding cieco. Fix: Apple Ads ↔ AppsFlyer integration per cost data (spend per campagna → ROAS in cohort report).'}
-  ],
-  bqRows:[{af:'af-733',u:'paolo_03',ms:'asa',camp:'brand_it',os:'ios',v:'48€',t:'determ. (AdServices)',tcls:'g'}],
-  bqNote:'Riconoscibile: media_source = asa + keyword-level popolati (mai NULL), os=ios, tipo=determ. (AdServices). iOS MA deterministico — non entra nel gap SKAN. Gap allocation non si applica a questo canale.',
-  differ:[
-    'ASA: deterministico senza ATT; Google iOS: misto determ+SKAN.',
-    'ASA: no SKAN, no CV, no soglia privacy; Google iOS: SKAN centrale.',
-    'ASA: no S2S di ritorno; Google iOS: Enhanced Conversions/offline + CV mapping.',
-    'Take: su iOS il mix canale CAMBIA la qualità di misura — ASA è l\'unico posto dove compri iOS user-level quasi pieno.'
-  ],
-  viewthrough:'ASA search results = click-driven; i formati Today tab / product page hanno impression ma l\'attribution resta AdServices-based.',
-  viewthroughDV:'Meccanica view-through ASA'
-},
-
-/* ============ 04 — Google × iOS ============ */
-{
-  id:'04', short:'Google × iOS', os:'ios', type:{label:'misto determ+SKAN', cls:'mix'},
-  src:'flows/04-gads-ios.md',
-  tldr:[
-    'Lo scenario che GENERA tutto il resto: iOS non ha install referrer API → il gclid NON attraversa l\'App Store. Il click ID muore alla porta dello store. Questo buco strutturale produce lo split determ/SKAN/modeled e la gap allocation.',
-    'Forte sullo slice deterministico (ATT granted + IDFA match, ~13-35% opt-in) e su SKAN aggregato; cieco user-level sul resto.',
-    'Mai una vista unica user-level completa: AppsFlyer e Google Ads dicono numeri diversi by design.',
-    'Il ritorno verso Google è più povero che su Android (gclid non esiste post-store): offline conversion import copre solo flussi web; per traffico app si accetta il segnale debole e si compensa con incrementality.',
-    'Riga warehouse mista: determ popolata + riga NULL (slice SKAN) — riga anna_04 in a-to-z §7.'
-  ],
-  steps:[
-    {n:'1', name:'Click', what:'Click su YouTube/Search/Display (in app Google o web mobile). gclid generato come su Android. MA: serve solo finché sei nel mondo web/Google — vedi step 2.',
-     ids:['gclid'], seen:'Google Ads console (click/impression)', cfg:'Auto-tagging Google attivo'},
-    {n:'2', name:'App Store: il muro', what:'iOS non ha install referrer API: il gclid NON attraversa lo store. Qualunque parametro click muore alla porta, salvo percorsi speciali (deep link se app già installata = non è install flow). È IL buco strutturale che genera SKAN + gap allocation.',
-     ids:['nessuno (muore qui)'], seen:'—', cfg:'Niente da fare — limite piattaforma, si aggira con gli step seguenti'},
-    {n:'3', name:'Install + primo open', what:'appsflyer_id nasce. IDFA disponibile SOLO se ATT opt-in (~13-35%).',
-     ids:['appsflyer_id','IDFA (se ATT)'], seen:'AppsFlyer dashboard (install)', cfg:'ATT prompt design (timing/copy influenzano opt-in rate — leva reale)'},
-    {n:'4', name:'Attribution: lo SPLIT (cuore)', what:'Il traffico si spacca in slice. (1) Deterministico: ATT granted entrambi i lati → IDFA match con click Google; deep link/deferred deep link via OneLink — per Google raro nel flusso standard. (2) Probabilistico AppsFlyer: modeling su segnali tipo IP/user agent, consent-dependent. (3) SKAN aggregato: Apple manda postback SKAN a Google; copia postback ad AppsFlyer se configurato il secondary endpoint. Campagna-level, mai user. (4) Dentro Google: modeled conversions proprie — numeri Ads Manager ≠ numeri AppsFlyer by design. Dipendenza SKAN Google = MEDIA: compensa con i suoi dati.',
-     ids:['appsflyer_id','IDFA (determ)','SKAN postback (slice 3)'], seen:'AppsFlyer (slice 1-2 user-level; SKAN in report separato); Google Ads (modellati); MAI vista unica user-level',
-     cfg:'SKAN 4 attivo lato Google; secondary postback endpoint; SSOT AppsFlyer ON (dedup determ vs SKAN)',
-     dv:'Casi reali OneLink su traffico Google', dv2:'Policy probabilistic AppsFlyer × Google 2026'},
-    {n:'5', name:'SKAN conversionValue', what:'Il postback SKAN porta il CV: mapping 6 bit NOSTRO su eventi precoci ("signup", "bolletta caricata", "preventivo"). 3 postback SKAN 4: 0-2gg fine / 3-7gg coarse / 8-35gg coarse. Il 3° è oro per ciclo contratto.',
-     ids:['SKAN CV (6 bit)'], seen:'Report SKAN AppsFlyer', cfg:'CV schema configurato in AppsFlyer (Conversion Studio o equivalente) — trappola #1 se manca: postback con CV vuoto'},
-    {n:'6', name:'setCustomerUserId', what:'Colla, identico. Nota iOS: la colla funziona SEMPRE per il tratto install→contratto (roba nostra, non serve consenso ad-tracking) — quello che può mancare è il tratto click→install, non il resto.',
-     ids:['appsflyer_id ⇄ customer_user_id'], seen:'—', cfg:'a-to-z §3 + §7'},
-    {n:'7', name:'Eventi in-app + contratto', what:'Eventi user-level dentro AppsFlyer normalmente (il buio è a monte, non qui). Contratto firmato → backend.',
-     ids:['appsflyer_id','customer_user_id','€','offerta'], seen:'AppsFlyer in-app events; backend interno', cfg:'—'},
-    {n:'8', name:'S2S ritorno', what:'(a) AppsFlyer S2S contratto → SSOT/LTV. (b) Verso Google: LIMITATO. Il gclid per flusso app-install iOS non esiste post-store → offline conversion import con gclid copre solo flussi web (Search → sito → app o lead web). Per traffico app: eventi forwarded (slice determ) + SKAN CV. Enhanced Conversions (hashed PII) lato web parallelo. Il segnale a Google resta più povero che su Android: accettarlo e compensare con incrementality.',
-     ids:['appsflyer_id','customer_user_id','revenue'], seen:'AppsFlyer S2S → SSOT/LTV; Google Ads (offline conv web, Enhanced Conv web)', cfg:'Enhanced Conversions web; offline conversion import (flusso web)',
-     dv:'Opzioni 2026 Google per app-first iOS senza gclid — on-device measurement?'},
-    {n:'9', name:'Warehouse + gap allocation', what:'Righe miste: determ (google_ads | it_luce_search | ios | determ.) + righe NULL (NULL | NULL | ios | slice SKAN) — riga anna_04 in a-to-z §7. Gap allocation: campagna×giorno, peso CV, flag skan_modeled — meccanica in a-to-z §8, NON riderivare.',
-     ids:['appsflyer_id','customer_user_id','media_source (determ) / NULL (SKAN)'], seen:'BigQuery (join finale)', cfg:'AppsFlyer raw data export → BigQuery; export report SKAN aggregato'}
-  ],
-  failures:[
-    {t:'CV schema non configurato / fermo a SKAN 2', d:'Trappola #1: paghi il segnale, non lo leggi. Sintomo: postback con CV vuoto → gap allocation senza peso qualità. Fix: configurare CV schema in AppsFlyer, SKAN 4 attivo. (a-to-z §9)'},
-    {t:'Secondary postback endpoint mancante', d:'AppsFlyer non vede i postback SKAN → SSOT incompleta, gap allocation impossibile (non conosci il totale SKAN per campagna). Sintomo: install in Google Ads non rintracciabili in AppsFlyer. Fix: NSAdvertisingAttributionReportEndpoint in Info.plist → appsflyer.'},
-    {t:'SSOT off / doppio conteggio determ+SKAN', d:'Install contati 2× (una user-level, una nel report SKAN). Sintomo: totale install > reale. Fix: SSOT AppsFlyer ON (dedup determ vs SKAN).'},
-    {t:'setCustomerUserId mancante', d:'appsflyer_id e user_id scollegati per sempre → tratto install→contratto invisibile nel join. Fix: setCustomerUserId(user_id) al login/signup backend. (a-to-z §12)'},
-    {t:'Confronto ingenuo Ads Manager vs AppsFlyer', d:'Numeri diversi by design (modeled vs misurato): non è un bug, è il motivo per cui si riconcilia nel warehouse. Sintomo: "Google dice 100, AppsFlyer dice 60". Fix: non confrontare a user-level — riconcilia nel warehouse. (a-to-z §12)'}
-  ],
-  bqRows:[
-    {af:'af-266',u:'dario_07',ms:'google_ads',camp:'it_luce_search',os:'ios',v:'40€',t:'determ.',tcls:'g',note:'(iOS con ATT granted o deep link — NON confondere con marco_01 di a-to-z §7, che è Android)'},
-    {af:'af-518',u:'anna_04',ms:'NULL',camp:'NULL',os:'ios',v:'62€',t:'slice SKAN',tcls:'null',note:'riga anna_04 in a-to-z §7'}
-  ],
-  bqNote:'Coesistenza di righe popolate (media_source = google_ads, os=ios, tipo=determ.) e righe NULL (media_source + campaign vuoti, os=ios, tipo=slice SKAN). La riga NULL = buco iOS: contratto visibile (nostro), campagna no → recupero via gap allocation (a-to-z §8), mai user-level.',
-  slice:'Ripartizione: quota determ dipende da ATT opt-in (13-35%) + deep link; il resto è SKAN/NULL. Allocazione NULL: gap proporzionale + peso CV + gotchas lag/soglia/coorte (a-to-z §8). Flag attribution_type=skan_modeled, SEMPRE separata dal deterministico.',
-  differ:[
-    'Dipendenza SKAN: Google MEDIA (compensa con search intent + first-party), Meta ALTA.',
-    'Ritorno: Google gclid/Enhanced Conversions (web-centrico), Meta CAPI (PII-centrico, più adatto al caso papernest app).',
-    'Finestra: Google data-driven; Meta 7d click rigida → problema ciclo lungo più acuto su Meta.'
-  ],
-  viewthrough:'Impression YouTube/Display senza click: nessun click ID, nessun token → quasi buio totale. Solo SKAN view-through (se configurato lato Google) e modeling interno Google. Trattare come "non misurabile user-level, solo aggregato/incrementality".'
-},
-
-/* ============ 05 — Meta × iOS ============ */
-{
-  id:'05', short:'Meta × iOS', os:'ios', type:{label:'misto determ+SKAN', cls:'mix'},
-  src:'flows/05-meta-ios.md',
-  tldr:[
-    'Lo scenario più difficile dei 6: SKAN-dipendenza ALTA, finestra 7d click / 1d view rigida, ciclo contratto energia che la supera spesso.',
-    'Stesso muro iOS di 04 (no install referrer → fbclid non attraversa lo store), ma con quota deterministico più piccola (ATT granted + match Meta) e view-through che pesa molto (feed/reel) → più buio user-level del gemello Google.',
-    'Dentro Meta: Advantage+ = modeling aggressivo → numeri Ads Manager fortemente modellati e ≠ da AppsFlyer by design. La verità contratti per campagna Meta iOS vive nel warehouse, NON in Ads Manager.',
-    'Il ritorno verso Meta è CAPI + PII hashed: è qui che il vantaggio PII papernest (sempre disponibili, servono per il contratto) si esprime al massimo. EMQ score = termometro del match.',
-    'Riga warehouse mista come 04 ma con quota NULL più alta (meno determ) → gap allocation pesa di più.'
-  ],
-  steps:[
-    {n:'1', name:'Click (o view)', what:'Click su ad in FB/IG feed/reel/stories → fbclid. View-through pesa molto (feed/reel: 1d view) — vedi appendice. Per il web iOS Meta usa AEM (Aggregated Event Measurement); per il flusso APP il regime è SKAN-centrico. AEM citato come contesto, non protagonista qui.',
-     ids:['fbclid (+ fbp/fbc lato Pixel)'], seen:'Meta Ads console (click/impression)', cfg:'Nessuna a questo step (fbclid automatico)',
-     dv:'Perimetro AEM app vs web 2026'},
-    {n:'2', name:'App Store: stesso muro di 04', what:'fbclid non attraversa lo store (no install referrer iOS). Buco strutturale identico a 04 — non riderivare.',
-     ids:['nessuno (muore qui)'], seen:'—', cfg:'Niente da fare — limite piattaforma'},
-    {n:'3', name:'Install + primo open', what:'appsflyer_id nasce. IDFA solo con doppio consenso (ATT nell\'app + segnale lato Meta) → quota determ piccola.',
-     ids:['appsflyer_id','IDFA (se ATT granted entrambi i lati)'], seen:'AppsFlyer dashboard (install)', cfg:'ATT prompt design (timing/copy influenzano opt-in rate — leva reale)'},
-    {n:'4', name:'Attribution: lo SPLIT (cuore)', what:'Il traffico si spacca in slice. (1) Deterministico (piccolo): ATT granted + match Meta; deep link dove esiste. (2) SKAN: postback Apple → Meta; copia ad AppsFlyer via secondary endpoint (identico a 04). (3) Dentro Meta: Advantage+ = modeling aggressivo; numeri Ads Manager fortemente modellati. Dipendenza SKAN ALTA: AEO/Advantage+ sensibile a CV mapping e soglia privacy.',
-     ids:['appsflyer_id','IDFA (determ)','SKAN postback (slice 2)'], seen:'AppsFlyer (slice determ user-level; SKAN in report separato); Ads Manager (numeri modellati)', cfg:'SSOT ON; secondary postback endpoint; SKAN 4 lato Meta'},
-    {n:'5', name:'SKAN conversionValue (più critico che in 04)', what:'Meta ottimizza AEO/value su CV → schema CV mal fatto = delivery peggiora DAVVERO (non solo reporting). Lo schema CV è per-APP, non per-network: lo stesso mapping 6 bit serve Google e Meta insieme → progettato una volta, bene, per entrambi (decisione condivisa con 04). Eventi precoci nel CV: "bolletta caricata"/"preventivo". 3° postback (8-35gg) = contratto entro 35gg visibile almeno coarse=high.',
-     ids:['SKAN CV (6 bit)'], seen:'Report SKAN AppsFlyer', cfg:'CV schema configurato (trappola #1), coordinato con 04'},
-    {n:'6', name:'setCustomerUserId', what:'Colla, identico. Stesso punto di 04: install→contratto è sempre user-level nostro.',
-     ids:['appsflyer_id ⇄ customer_user_id'], seen:'—', cfg:'a-to-z §3 + §7'},
-    {n:'7', name:'Eventi in-app + il problema finestra (SPECIFICO papernest)', what:'Finestra Meta 7d click / 1d view vs ciclo ricerca→firma contratto energia che spesso la supera. Fix vincolato: evento intermedio precoce ad alto valore DENTRO la finestra → è il segnale su cui Meta ottimizza; il contratto arriva dopo via CAPI ma spesso fuori attribuzione Meta. Conseguenza pratica: dentro Ads Manager il contratto può NON comparire mai — la verità contratti per campagna Meta iOS vive nel warehouse (determ + skan_modeled), non in Ads Manager.',
-     ids:['appsflyer_id','customer_user_id','€','offerta'], seen:'AppsFlyer in-app events; backend interno', cfg:'Evento intermedio precoce ad alto valore dentro finestra (a-to-z §10)'},
-    {n:'8', name:'S2S ritorno', what:'(a) AppsFlyer S2S contratto → SSOT/LTV. (b) Meta CAPI: contratto come evento server con hashed email/phone + external_id + event_id. Vantaggio PII papernest al massimo qui. EMQ da monitorare in Events Manager. (c) Dedup event_id Pixel⇄CAPI se il funnel tocca anche web. Scegliere quali eventi mandare anche se fuori finestra (servono comunque al modeling Meta).',
-     ids:['appsflyer_id','customer_user_id','hashed PII','event_id'], seen:'AppsFlyer S2S → SSOT/LTV; Events Manager (EMQ); Meta CAPI', cfg:'CAPI, hashing, event_id, EMQ; eventi out-of-window al modeling',
-     dv:'Uso Meta di eventi out-of-window 2026'},
-    {n:'9', name:'Warehouse + gap allocation', what:'Righe miste come 04. Quota NULL attesa più alta che su Google (meno determ) → gap allocation pesa di più. Meccanica in a-to-z §8, non riderivare.',
-     ids:['appsflyer_id','customer_user_id','media_source (determ) / NULL (SKAN)'], seen:'BigQuery (join finale)', cfg:'AppsFlyer raw data export → BigQuery; export report SKAN aggregato'}
-  ],
-  failures:[
-    {t:'CV schema non configurato', d:'Qui è doppio danno: reporting cieco E delivery Advantage+ peggiora (ottimizza su segnale vuoto). Sintomo: postback con CV vuoto + campagne che non trovano volume. Fix: configurare CV schema in AppsFlyer, SKAN 4 lato Meta, coordinato con 04.'},
-    {t:'Soglia privacy SKAN', d:'Campagne piccole → Apple nasconde source o manda solo coarse → bucket unknown, non forzare. Sintomo: traffico disperso in unknown. Fix: non forzare, accettare aggregato. (a-to-z §8)'},
-    {t:'event_id mancante', d:'Doppio conteggio (identico a 02): Pixel e CAPI contano la stessa conversione 2×. Sintomo: totale conversioni > reale. Fix: event_id condiviso Pixel⇄CAPI. (a-to-z §12)'},
-    {t:'EMQ basso', d:'Match contratti basso → modeling Meta sottostima → bid scendono su campagne che in realtà convertono. Sintomo: Events Manager EMQ basso, CPA Ads Manager che sale su buone campagne. Fix: più PII hashed via CAPI (email/phone/external_id), monitora EMQ.'},
-    {t:'Leggere Ads Manager come verità contratti', d:'Per iOS Meta è la lettura più sbagliata di tutte (finestra + modeling): verità = warehouse. Sintomo: "Meta dice N contratti", warehouse ne dice M. Fix: riconcilia nel warehouse (determ + skan_modeled), mai Ads Manager come fonte contratti. (a-to-z §12)'},
-    {t:'setCustomerUserId mancante', d:'appsflyer_id e user_id scollegati per sempre → tratto install→contratto invisibile nel join. Fix: setCustomerUserId(user_id) al login/signup backend. (a-to-z §12)'}
-  ],
-  bqRows:[
-    {af:'af-912',u:'lucia_02',ms:'meta',camp:'it_gas_adv+',os:'ios',v:'55€',t:'determ. (PII/deeplink)',tcls:'g',note:'riga lucia_02 in a-to-z §7'},
-    {af:'af-518',u:'anna_04',ms:'NULL',camp:'NULL',os:'ios',v:'62€',t:'slice SKAN',tcls:'null',note:''}
-  ],
-  bqNote:'Coesistenza di righe popolate (media_source = meta, os=ios, tipo=determ. (PII/deeplink)) e righe NULL (media_source + campaign vuoti, os=ios, tipo=slice SKAN). Quota NULL più alta che in 04 → gap allocation è il recupero principale, mai user-level (a-to-z §8).',
-  slice:'Come 04 ma con NULL share più alta (meno determ: ATT granted + match Meta = fetta piccola). Peso CV nell\'allocazione particolarmente utile qui: campagne Advantage+ con CV alto vs basso divergono molto. Flag attribution_type=skan_modeled, SEMPRE separata dal deterministico — meccanica e gotchas (lag, soglia, coorte) in a-to-z §8.',
-  differ:[
-    'Dipendenza SKAN: ALTA vs media.',
-    'Finestra: 7d click / 1d view rigida vs data-driven → problema ciclo lungo più acuto qui.',
-    'Ritorno: CAPI + PII (più adatto a papernest app) vs gclid/Enhanced Conversions (web-centrico).',
-    'View-through: pesa molto di più (feed/reel).',
-    'Quota determ più piccola → gap allocation più importante.'
-  ],
-  viewthrough:'1d view Meta: impression senza click → nessun ID → solo SKAN view-through + modeling Meta. Quota rilevante del reported Meta può essere view-through modellato: altro motivo per non leggere Ads Manager come verità. Incrementality (geo holdout) = unico giudice del valore reale del view-through (a-to-z §2).'
-},
-
-/* ============ 06 — Organic ============ */
-{
-  id:'06', short:'Organic', os:'both', type:{label:'residuale — bucket di default', cls:'res'},
-  src:'flows/06-organic.md',
-  tldr:[
-    'Organic non è una misurazione positiva: è il bucket di default di AppsFlyer. Niente match dentro le lookback window → media_source = organic. Contiene vera discovery store + WOM, MA ANCHE tutti i fallimenti di attribution degli scenari paid → organic che cresce può = marketing che funziona O tracking che si rompe.',
-    'Nessun click ID, nessun ritorno S2S verso un engine, nessuna finestra. Attribution per esclusione, non per match. Config non si "attiva": igiene = config corretta degli ALTRI canali (ogni fix altrui pulisce organic).',
-    'Il bivio OneLink è l\'unico punto di CONFIG: badge store con link nudo → organic; badge con OneLink taggato → owned media (website/seo) → SEO misurabile come canale. Senza questo tagging il lavoro SEO→app è invisibile nel funnel app.',
-    'Stesso identico tratto install→contratto→warehouse del paid: setCustomerUserId è la colla e non distingue paid/organic. L\'utente organico ha viaggio user-level first-party completo.',
-    'Organic = baseline per incrementality: il geo holdout confronta "cosa succede all\'organico quando spengo il paid" (a-to-z §2).'
-  ],
-  steps:[
-    {n:'1', name:'Discovery (niente click ad)', what:'Tre porte d\'ingresso: (1) ricerca store diretta ("papernest"/"bollette" in App Store/Play Store) — nessun touchpoint tracciabile a monte; (2) SEO/sito web → pagina papernest → badge "Scarica l\'app" (qui si apre il bivio step 1b); (3) word of mouth/diretto — zero segnale.',
-     ids:['nessuno a monte'], seen:'—', cfg:'Nessuna'},
-    {n:'1b', name:'Bivio OneLink (unico punto di CONFIG)', what:'Badge store con link "nudo" → install finisce in organic: perdi la distinzione "SEO ha portato questo install". Badge con OneLink taggato (UTM/campaign params) → AppsFlyer attribuisce a owned media (media_source = website/seo) → SEO misurabile come canale. Azione team: taggare con OneLink TUTTI i touchpoint owned (sito, email, QR code, social organico) così organic resta pulito = solo vera discovery store + WOM. Nota SEO: senza questo tagging il lavoro SEO→app è invisibile nel funnel app.',
-     ids:['OneLink params (se taggato)'], seen:'AppsFlyer dashboard (media_source = website/seo vs organic)', cfg:'OneLink tagging di tutti i touchpoint owned'},
-    {n:'2', name:'Store', what:'Visita store senza referrer/parametri (porte 1 e 3; la porta 2 taggata diventa owned, esce da questo scenario).',
-     ids:['nessuno'], seen:'—', cfg:'Nessuna'},
-    {n:'3', name:'Install + primo open', what:'appsflyer_id nasce come sempre. Nessun referrer (Android), nessun token ASA, nessun click da matchare.',
-     ids:['appsflyer_id'], seen:'AppsFlyer dashboard (install)', cfg:'Nessuna'},
-    {n:'4', name:'Attribution: il residuo', what:'AppsFlyer cerca match dentro le lookback window (click/impression dei canali integrati) → nessun match → media_source = organic. Organic = bucket di default, non misurazione positiva: contiene vera discovery, WOM, ma anche TUTTI i fallimenti di attribution degli altri scenari (SDK ASA rotto → ASA finisce qui; referrer perso → idem). Organic che cresce può = marketing che funziona O tracking che si rompe. Config: nessuna per "attivare" organic; igiene = config corretta degli ALTRI canali (ogni fix altrui pulisce organic).',
-     ids:['appsflyer_id','media_source = organic'], seen:'AppsFlyer dashboard (media_source = organic)', cfg:'Nessuna diretta; igiene = config corretta degli altri canali'},
-    {n:'5', name:'setCustomerUserId', what:'Identico: la colla funziona per l\'organico ESATTAMENTE come per il paid. L\'utente organico ha il viaggio install→contratto user-level completo — è tutto first-party nostro.',
-     ids:['appsflyer_id ⇄ customer_user_id'], seen:'—', cfg:'setCustomerUserId(user_id) al login/signup backend'},
-    {n:'6-7', name:'Eventi in-app + contratto', what:'Standard, user-level pieno. Signup, bolletta caricata, preventivo, contratto firmato (backend: user_id, valore €, offerta, PII).',
-     ids:['appsflyer_id','customer_user_id','€','offerta'], seen:'AppsFlyer in-app events; backend interno', cfg:'Nessuna specifica'},
-    {n:'8', name:'S2S ritorno: nessun engine da alimentare', what:'Nessuna piattaforma a cui rimandare (non c\'è ad account dietro). (a) AppsFlyer S2S contratto comunque → cohort LTV organic (benchmark qualità: LTV organic vs paid per canale = domanda ricorrente del management).',
-     ids:['appsflyer_id','customer_user_id'], seen:'AppsFlyer S2S → SSOT/cohort LTV organic', cfg:'AppsFlyer S2S'},
-    {n:'9', name:'Warehouse: la baseline', what:'Riga esempio: af-104 | sara_06 | organic | NULL | ios | 51€ | organic. NB: campaign NULL qui è NORMALE (non è il NULL SKAN di 04/05 — distinguere: media_source=organic ≠ media_source=NULL). Il NULL SKAN è "paid non matchato"; organic è "nessun paid in gioco". Valore strategico: organic = baseline per incrementality — il geo holdout confronta "cosa succede all\'organico quando spengo il paid".',
-     ids:['appsflyer_id','customer_user_id','media_source = organic','campaign NULL'], seen:'BigQuery (join finale)', cfg:'AppsFlyer raw data export → BigQuery'}
-  ],
-  failures:[
-    {t:'Cannibalizzazione brand', d:'User organico (già deciso) clicca brand ad (ASA brand / Google brand) → contato paid → paid sovrastimato, organic sottostimato. Rilevabile solo con incrementality. Sintomo: paid brand performa "troppo bene" vs organic che cala. Fix: incrementality (geo holdout) per separare, non report platform. (a-to-z §4)'},
-    {t:'Link owned non taggati', d:'SEO/email/QR finiscono in organic → lavoro SEO invisibile, organic gonfio. Sintomo: organic share alto non spiegato dalla brand search. Fix: taggare con OneLink tutti i touchpoint owned (sito, email, QR code, social organico) → diventano media_source = website/seo.'},
-    {t:'Tracking rotto altrove', d:'Organic cresce artificialmente (assorbe i fallimenti degli altri scenari). Sintomo da monitorare: salto di organic share concomitante a un cambio SDK/config. Fix: indagare il canale rotto (SDK ASA, referrer Android), ogni fix altrui pulisce organic.'},
-    {t:'setCustomerUserId mancante', d:'Identico sempre, ma per organic è l\'UNICO collegamento esistente (non c\'è nemmeno un report piattaforma di riserva). Sintomo: install organici senza legame contratto nel warehouse. Fix: setCustomerUserId(user_id) al login/signup backend.'}
-  ],
-  bqRows:[{af:'af-104',u:'sara_06',ms:'organic',camp:'NULL',os:'ios',v:'51€',t:'organic',tcls:'g'}],
-  bqNote:'Riconoscibile: media_source = organic (popolato, NON NULL), campaign = NULL normale qui, tipo = organic. Distingui dal NULL SKAN di 04/05: lì media_source = NULL (paid non matchato); qui media_source = organic (nessun paid in gioco). Organic = baseline per incrementality (a-to-z §2).',
-  differ:[
-    'Nessun click ID, nessun ritorno S2S engine, nessuna finestra.',
-    'Attribution per esclusione, non per match.',
-    'Ma stesso identico tratto install→contratto→warehouse: la colla (setCustomerUserId) non distingue paid/organic.'
-  ]
-}
-
+const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, modifica i 6 MD */
+[
+  {
+    "id": "01",
+    "short": "Google × Android",
+    "os": "android",
+    "type": {
+      "label": "deterministico pieno",
+      "cls": "yes"
+    },
+    "src": "flows/01-gads-android.md",
+    "tldr": [
+      "Caso base, il più semplice dei 6: Android ha il ponte Play Install Referrer che iOS non ha → match deterministico pieno.",
+      "Google è SRN (click-level raw resta dentro Google), ma il referrer trasporta <code>gclid</code> + campaign info oltre l'install → AppsFlyer attribuisce deterministicamente.",
+      "Nessun problema di gap allocation: <code>media_source</code> e <code>campaign</code> SEMPRE popolati, mai NULL.",
+      "Cieco solo se: auto-tagging OFF (muore offline import), <code>setCustomerUserId</code> mancante (muore join warehouse), eventi non forwardati a Google (App Campaign ottimizza su install)."
+    ],
+    "steps": [
+      {
+        "n": "1",
+        "name": "Click",
+        "what": "User clicca ad su Google Search / YouTube / rete Display / Play Store (App Campaign). Google genera <code>gclid</code> (auto-tagging) + campaign params. Google = SRN: click-level raw resta dentro Google, non passato all'MMP come stream. Su Android il ponte referrer (step 2) rende il flusso deterministico comunque.",
+        "ids": [
+          "gclid + campaign params"
+        ],
+        "seen": "Google Ads (click riportati)",
+        "cfg": "Auto-tagging ON nell'account Google Ads (senza gclid muore il ritorno offline di step 8)"
+      },
+      {
+        "n": "2",
+        "name": "Play Store (il ponte che iOS non ha)",
+        "what": "Redirect al Play Store. La <b>Play Install Referrer API</b> trasporta il referrer (<code>gclid</code> + campaign info) OLTRE l'install: il payload sopravvive e l'app lo legge al primo open. Questo è il motivo per cui Android è deterministico e iOS no (App Store non ha equivalente).",
+        "ids": [
+          "referrer (gclid + campaign)"
+        ],
+        "seen": "Nessuna UI — meccanica invisibile, la vedi solo nell'esito (step 4)",
+        "cfg": "Nessuna specifica (referrer Google in chiaro, no decryption key)"
+      },
+      {
+        "n": "3",
+        "name": "Install + primo open",
+        "what": "AppsFlyer SDK genera <code>appsflyer_id</code> (nasce qui, primo open), legge GAID (disponibile di default, revocabile dall'utente) + install referrer.",
+        "ids": [
+          "appsflyer_id",
+          "GAID",
+          "install referrer"
+        ],
+        "seen": "AppsFlyer dashboard (install near real-time), raw data export",
+        "cfg": "SDK AppsFlyer integrato + inizializzato al primo open. Nota futuro: Google Privacy Sandbox for Android punta a deprecare GAID nel tempo — non ancora operativo come rottura ``",
+        "dv": "stato deprecazione GAID via Google Privacy Sandbox for Android — fonte: Google Privacy Sandbox timeline + AppsFlyer Android privacy doc; owner: Alessandro; trigger: se/quando i match GAID Android iniziano a degradare"
+      },
+      {
+        "n": "4",
+        "name": "Attribution (decisione)",
+        "what": "AppsFlyer matcha: install referrer (deterministico, priorità massima) → GAID match vs click self-reported Google → fallback probabilistico. Esito tipico: match referrer → <code>media_source = googleadwords_int</code> (nome storico integrazione), campaign, adset, user-level pieno.",
+        "ids": [
+          "appsflyer_id",
+          "gclid",
+          "GAID"
+        ],
+        "seen": "AppsFlyer dashboard (Overview aggregati, raw data / Export Data per user-level)",
+        "cfg": "Integrazione partner AppsFlyer ↔ Google Ads attiva (link customer ID; abilita cost data per ROAS)"
+      },
+      {
+        "n": "5",
+        "name": "setCustomerUserId (la colla)",
+        "what": "Al login/signup backend: <code>setCustomerUserId(user_id)</code> → da qui <code>appsflyer_id ⇄ customer_user_id</code> viaggiano insieme in ogni evento e nel raw export.",
+        "ids": [
+          "appsflyer_id ⇄ customer_user_id"
+        ],
+        "seen": "—",
+        "cfg": "Rimando: <a href=\"../attribution-a-to-z.md\">a-to-z §3</a> (tabella ID) + <a href=\"../attribution-a-to-z.md\">§7</a> (join). Failure mode portante (vedi sotto)"
+      },
+      {
+        "n": "6",
+        "name": "Eventi in-app",
+        "what": "Eventi di valore: <code>af_complete_registration</code>, <code>facture_chargee</code>, <code>devis_genere</code> (naming reale da definire col team — ``). SDK → AppsFlyer → forwarding a Google via integrazione: le App Campaign ottimizzano su questi eventi (tROAS/tCPA), non solo su install.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "eventi"
+        ],
+        "seen": "AppsFlyer in-app events dashboard; Google Ads (conversioni importate/eventi app)",
+        "cfg": "Mapping eventi nella partner integration (quali eventi forwardare a Google + con che nome conversione)",
+        "dv": "naming eventi papernest FR (af_complete_registration, facture_chargee, devis_genere) — fonte: team growth/dev papernest FR; owner: Alessandro; trigger: prima del mapping eventi nella partner integration"
+      },
+      {
+        "n": "7",
+        "name": "Contratto firmato",
+        "what": "Backend: user_id, valore €, offerta, data firma. PII resta interna. AppsFlyer non lo sa finché non glielo mandi (step 8).",
+        "ids": [
+          "user_id",
+          "€",
+          "offerta"
+        ],
+        "seen": "Backend interno",
+        "cfg": "—"
+      },
+      {
+        "n": "8",
+        "name": "S2S ritorno (dove i gemelli divergono di più)",
+        "what": "(a) <b>AppsFlyer S2S event</b> <code>contratto_firmato</code> con <code>appsflyer_id</code> + <code>customer_user_id</code> + revenue → alimenta cohort LTV e SSOT. (b) <b>Google offline conversion import</b>: contratto caricato con <code>gclid</code> + timestamp del click originale → Google impara che quel click è finito in contratto (Search/YouTube). Per le App Campaign il segnale principale resta l'evento in-app forwardato (a), il gclid upload copre soprattutto flussi web/Search. ``",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "gclid",
+          "revenue"
+        ],
+        "seen": "Google Ads → conversioni (colonna conv. importate); AppsFlyer cohort report",
+        "cfg": "Offline conversion import attivo in Google Ads; pipeline backend → upload (batch o API)",
+        "dv": "canale esatto Enhanced Conversions for Leads vs offline conversion import per il caso app-first papernest — fonte: Google Ads help (Enhanced Conversions for Leads / offline conversion import); owner: Alessandro; trigger: setup del ritorno S2S verso Google"
+      },
+      {
+        "n": "9",
+        "name": "Warehouse (riga finale)",
+        "what": "AppsFlyer raw export → BigQuery: riga join con <code>appsflyer_id ⇄ customer_user_id</code>. Caratteristica riconoscibile: <code>media_source</code> e campaign SEMPRE popolati, mai NULL. Su Android il problema gap allocation non esiste.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "media_source",
+          "campaign"
+        ],
+        "seen": "BigQuery (join finale)",
+        "cfg": "AppsFlyer raw data export → BigQuery attivo"
+      }
+    ],
+    "failures": [
+      {
+        "t": "Identity capture mancante",
+        "d": "senza né <code>setCustomerUserId(user_id)</code> né la cattura di <code>getAppsFlyerUID()</code> salvata dal backend, l'identity bridge resta vuoto → contratto non collegabile all'install nel warehouse. NB: <code>setCustomerUserId</code> marca solo gli eventi <b>dalla chiamata in poi</b> (non retro-arricchisce l'install); il retro-collegamento install→utente è compito del bridge first-party. Fix: chiamare <code>setCustomerUserId(user_id)</code> al login/signup e/o salvare la relazione <code>appsflyer_id → user_id</code> dal backend. (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a> bridge, <a href=\"../attribution-a-to-z.md\">§12</a>)"
+      },
+      {
+        "t": "Auto-tagging OFF",
+        "d": "niente <code>gclid</code> → offline conversion import impossibile → Google ottimizza cieco sul valore reale. Fix: auto-tagging ON nell'account Google Ads."
+      },
+      {
+        "t": "Eventi non forwardati a Google",
+        "d": "App Campaign ottimizza su install anziché su valore → traffico basso-intent. Fix: mapping eventi nella partner integration (quali eventi forwardare a Google + con che nome conversione)."
+      }
+    ],
+    "bqRows": [
+      {
+        "af": "af-847",
+        "u": "marco_01",
+        "ms": "googleadwords_int",
+        "camp": "fr_elec_search",
+        "os": "android",
+        "v": "40€",
+        "t": "determ.",
+        "tcls": "g"
+      }
+    ],
+    "bqNote": "Riconoscibile per: <code>media_source</code> e campaign SEMPRE popolati (mai NULL), <code>os = android</code>, <code>tipo = determ.</code>. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> per la meccanica, non applicabile qui).",
+    "differ": [
+      "Referrer Google = in chiaro; referrer Meta = criptato (serve decryption key da Business Manager).",
+      "Ritorno: Google = offline conversions con <code>gclid</code>; Meta = CAPI con hashed PII + <code>event_id</code> dedup + EMQ.",
+      "Nessun equivalente Google del rischio doppio conteggio Pixel⇄CAPI (dedup Google è su <code>gclid</code>)."
+    ],
+    "viewthrough": "non applicabile come appendice separata (Android deterministico); view-through Google su Android esiste ma minore — data-driven attribution lo pesa dentro Google."
+  },
+  {
+    "id": "02",
+    "short": "Meta × Android",
+    "os": "android",
+    "type": {
+      "label": "deterministico pieno",
+      "cls": "yes"
+    },
+    "src": "flows/02-meta-android.md",
+    "tldr": [
+      "Stessa ossatura di 01-gads-android (Android = referrer → match deterministico), con un gradino in più: il referrer Meta è <b>criptato</b>, serve la <b>decryption key</b> in AppsFlyer↔Meta partner integration.",
+      "Con key: attribution click-level via referrer, granularità piena. Senza key: si degrada a self-report Meta (match GAID via claim), granularità e affidabilità peggiori — è il failure mode portante di questo scenario.",
+      "Cieco su: doppio conteggio Pixel⇄CAPI se <code>event_id</code> mancante (ROAS gonfiato dentro Meta), EMQ basso (sottostima conversioni → ottimizzazione peggiora), <code>setCustomerUserId</code> mancante (join warehouse muore).",
+      "Nessun problema di gap allocation: <code>media_source</code> popolato, no slice NULL (come 01).",
+      "View-through pesa più di Google (feed/reel) anche su Android: Meta attribuisce 1d view oltre al click."
+    ],
+    "steps": [
+      {
+        "n": "1",
+        "name": "Click",
+        "what": "User clicca ad in FB/IG (feed, reel, stories, Audience Network). Meta genera <code>fbclid</code>; <code>fbp</code>/<code>fbc</code> sono cookie Pixel (rilevanti sul web, meno nel flusso app puro — contesto, vedi <a href=\"../attribution-a-to-z.md\">a-to-z §5</a>). Meta = SRN: click-level raw resta dentro Meta. Su Android il ponte è il referrer criptato (step 2).",
+        "ids": [
+          "fbclid + fbp/fbc"
+        ],
+        "seen": "Meta Ads Manager (click)",
+        "cfg": "Nessuna a questo step"
+      },
+      {
+        "n": "2",
+        "name": "Play Store (referrer criptato — LA differenza vs Google)",
+        "what": "Meta inserisce nel Play Install Referrer un payload <b>criptato</b> con i dati click-level. AppsFlyer lo decripta SOLO se hai configurato la <b>decryption key</b> (si genera in Meta app settings / Business Manager) dentro la partner integration AppsFlyer↔Meta. Con key: attribution deterministica click-level via referrer. Senza key: si degrada a self-report Meta (match GAID via claim Meta, granularità peggiore).",
+        "ids": [
+          "referrer criptato"
+        ],
+        "seen": "Esito in AppsFlyer (step 4); key si gestisce in Meta app settings + AppsFlyer partner config",
+        "cfg": "<b>Decryption key installata</b> — il gradino che Google non ha"
+      },
+      {
+        "n": "3",
+        "name": "Install + primo open",
+        "what": "Identico a 01: <code>appsflyer_id</code> nasce (primo open), GAID letto (disponibile di default, revocabile), referrer letto e decriptato.",
+        "ids": [
+          "appsflyer_id",
+          "GAID",
+          "install referrer"
+        ],
+        "seen": "AppsFlyer dashboard (install near real-time), raw data export",
+        "cfg": "SDK AppsFlyer integrato + inizializzato al primo open"
+      },
+      {
+        "n": "4",
+        "name": "Attribution (decisione)",
+        "what": "Priorità: referrer Meta decriptato (deterministico) → GAID match su claim self-report Meta → probabilistico. Esito: <code>media_source = Facebook Ads</code> (o naming integrazione corrente ``), campaign/adset/ad user-level.",
+        "ids": [
+          "appsflyer_id",
+          "fbclid",
+          "GAID"
+        ],
+        "seen": "AppsFlyer dashboard + raw export",
+        "cfg": "Partner integration AppsFlyer↔Meta attiva (+ cost data; richiede anche accettazione Advanced Mobile Measurement ToS di Meta per il user-level ``)",
+        "dv": "naming esatto media_source Meta in raw export — fonte: AppsFlyer Meta integration doc + raw export reale; owner: Alessandro; trigger: prima di scrivere query BigQuery su media_source Meta",
+        "dv2": "stato AMM (Advanced Mobile Measurement) ToS Meta 2026 — fonte: Meta Business ToS + AppsFlyer Meta integration doc; owner: Alessandro; trigger: attivazione user-level Meta su Android"
+      },
+      {
+        "n": "5",
+        "name": "setCustomerUserId (la colla)",
+        "what": "Identico a 01: al login/signup backend <code>setCustomerUserId(user_id)</code> → <code>appsflyer_id ⇄ customer_user_id</code> viaggiano insieme in ogni evento e nel raw export.",
+        "ids": [
+          "appsflyer_id ⇄ customer_user_id"
+        ],
+        "seen": "—",
+        "cfg": "Rimando: <a href=\"../attribution-a-to-z.md\">a-to-z §3</a> (tabella ID) + <a href=\"../attribution-a-to-z.md\">§7</a> (join). Failure mode portante identica a 01 (vedi sotto)"
+      },
+      {
+        "n": "6",
+        "name": "Eventi in-app",
+        "what": "Eventi → AppsFlyer → forwarding a Meta (App Events). Meta li usa per ottimizzare delivery (Advantage+ app campaigns). <b>Dedup <code>event_id</code></b>: se lo stesso evento arriva a Meta da due vie (es. SDK Meta/Pixel E CAPI/forwarding), senza <code>event_id</code> identico sulle due copie Meta conta doppio (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>). <b>EMQ (Event Match Quality)</b>: score /10 in Events Manager — sale con più match key (hashed email/phone, external_id). Monitorarlo = igiene di base.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "eventi"
+        ],
+        "seen": "Meta Events Manager (eventi ricevuti + EMQ); AppsFlyer in-app events",
+        "cfg": "Mapping eventi nella partner integration; <code>event_id</code> coerente cross-via; advanced matching (hashed PII) attivo"
+      },
+      {
+        "n": "7",
+        "name": "Contratto firmato",
+        "what": "Identico a 01: backend-only finché non parte il ritorno. user_id, valore €, offerta, data firma. PII resta interna. AppsFlyer non lo sa finché non glielo mandi (step 8).",
+        "ids": [
+          "user_id",
+          "€",
+          "offerta"
+        ],
+        "seen": "Backend interno",
+        "cfg": "—"
+      },
+      {
+        "n": "8",
+        "name": "S2S ritorno (dove i gemelli divergono di più)",
+        "what": "(a) <b>AppsFlyer S2S event</b> <code>contratto_firmato</code> con <code>appsflyer_id</code> + <code>customer_user_id</code> + revenue → alimenta cohort LTV e SSOT — identico a 01. (b) <b>Meta CAPI</b>: contratto come evento server (offline/CRM conversion) con hashed email/phone + <code>external_id</code> + <code>event_id</code>. Match via PII (vantaggio papernest: PII sempre presente, <a href=\"../attribution-a-to-z.md\">a-to-z §3</a>). EMQ alto = match rate alto. Finestra attribuzione Meta: 7d click / 1d view — contratto oltre finestra non viene attribuito da Meta anche se lo mandi → serve l'evento precoce (step 6) come segnale di ottimizzazione. Su Android il problema è meno grave che su iOS (l'attribution user-level VOSTRA nel warehouse resta comunque completa via referrer), ma il segnale di ottimizzazione dentro Meta ne soffre uguale.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "hashed PII",
+          "external_id",
+          "event_id",
+          "revenue"
+        ],
+        "seen": "Events Manager (evento ricevuto, match rate); Ads Manager (conversioni attribuite)",
+        "cfg": "CAPI setup (gateway o integrazione diretta backend), hashing PII, <code>event_id</code>, monitoraggio EMQ"
+      },
+      {
+        "n": "9",
+        "name": "Warehouse (riga finale)",
+        "what": "AppsFlyer raw export → BigQuery: riga join con <code>appsflyer_id ⇄ customer_user_id</code>. Caratteristica riconoscibile: <code>media_source</code> popolato, no gap allocation (come 01).",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "media_source",
+          "campaign"
+        ],
+        "seen": "BigQuery (join finale)",
+        "cfg": "AppsFlyer raw data export → BigQuery attivo"
+      }
+    ],
+    "failures": [
+      {
+        "t": "Decryption key mancante",
+        "d": "si perde il click-level referrer → attribution degrada a self-report → granularità e affidabilità peggiori. Sintomo: quota alta di install Meta con dettaglio campagna povero. Fix: generare e installare la decryption key in Meta app settings + partner integration AppsFlyer↔Meta."
+      },
+      {
+        "t": "event_id mancante/incoerente",
+        "d": "doppio conteggio Pixel⇄CAPI → ROAS gonfiato dentro Meta. Fix: <code>event_id</code> identico sulle due copie dell'evento (SDK Meta/Pixel e CAPI/forwarding). (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>)"
+      },
+      {
+        "t": "EMQ basso",
+        "d": "poche match key (niente hashed email/phone/external_id) → match rate contratti basso → Meta sottostima le conversioni → ottimizzazione peggiora. Fix: advanced matching attivo, inviare più match key possibile, monitorare EMQ /10 in Events Manager."
+      },
+      {
+        "t": "Identity capture mancante",
+        "d": "senza né <code>setCustomerUserId(user_id)</code> né la cattura di <code>getAppsFlyerUID()</code> salvata dal backend, l'identity bridge resta vuoto → contratto non collegabile all'install nel warehouse. NB: <code>setCustomerUserId</code> marca solo gli eventi <b>dalla chiamata in poi</b> (non retro-arricchisce l'install); il retro-collegamento install→utente è compito del bridge first-party. Fix: chiamare <code>setCustomerUserId(user_id)</code> al login/signup e/o salvare la relazione <code>appsflyer_id → user_id</code> dal backend. (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a> bridge, <a href=\"../attribution-a-to-z.md\">§12</a>)"
+      }
+    ],
+    "bqRows": [
+      {
+        "af": "af-291",
+        "u": "giulia_05",
+        "ms": "Facebook Ads",
+        "camp": "fr_elec_adv+",
+        "os": "android",
+        "v": "45€",
+        "t": "determ.",
+        "tcls": "g"
+      }
+    ],
+    "bqNote": "Riconoscibile per: <code>media_source</code> popolato (mai NULL), <code>os = android</code>, <code>tipo = determ.</code>. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> per la meccanica, non applicabile qui).",
+    "differ": [
+      "Referrer criptato + decryption key (Google: referrer in chiaro, no key).",
+      "Ritorno via CAPI + hashed PII + <code>event_id</code> dedup + EMQ (Google: <code>gclid</code> + offline conversion import).",
+      "Finestra corta 7d click / 1d view esplicita (Google: data-driven, meno rigida) — il contratto oltre finestra non è attribuito da Meta, serve evento precoce come segnale di ottimizzazione.",
+      "View-through pesa di più (feed/reel) anche su Android: Meta attribuisce 1d view (impression senza click) oltre al click, dove Google su Android lo pesa dentro la data-driven attribution.",
+      "Rischio doppio conteggio Pixel⇄CAPI assente in Google (dedup Google è su <code>gclid</code>)."
+    ],
+    "viewthrough": "non applicabile come appendice separata (Android deterministico); Meta su Android attribuisce anche 1d view (impression senza click) → nel raw AppsFlyer arriva come attributed touch type = impression ``. Menzione breve, non sezione lunga (lo spec lo esclude esplicitamente).",
+    "viewthroughDV": "campo esatto attributed touch type view-through in raw AppsFlyer — fonte: AppsFlyer raw data export schema; owner: Alessandro; trigger: analisi view-through in BigQuery"
+  },
+  {
+    "id": "03",
+    "short": "ASA × iOS",
+    "os": "ios",
+    "type": {
+      "label": "deterministico quasi pieno",
+      "cls": "yes"
+    },
+    "src": "flows/03-asa-ios.md",
+    "tldr": [
+      "Caso migliore su iOS: attribution deterministica quasi piena via <b>AdServices token</b>, ANCHE senza ATT (Apple attribuisce se stessa). Questo resta il canale primario per ASA.",
+      "Uno step in meno: niente redirect store, niente OneLink — il \"click\" avviene dentro l'App Store, click e store visit coincidono.",
+      "<b>Aggiornamento 2025</b>: dal 10 apr 2025 Apple Ads manda ANCHE postback SKAN (ingeriti da AppsFlyer). Quindi NON è più \"zero SKAN\": la maggior parte degli install ASA resta deterministica via AdServices, ma esiste una quota SKAN complementare (dove AdServices non copre / per parità con gli altri network). La riga user-level ASA resta deterministica; la quota SKAN vive nel modello aggregato come per gli altri canali.",
+      "Cieco sul ritorno: non esiste una \"CAPI di Apple\" — il bidding si decide su ROAS warehouse, non su un feed di segnale automatico.",
+      "Riga warehouse iOS MA deterministica (<code>media_source = Apple Search Ads</code> + campaign popolati): la prova che \"iOS = buio\" dipende dal canale, non dal sistema operativo."
+    ],
+    "steps": [
+      {
+        "n": "1",
+        "name": "Tap sull'ad (niente redirect: sei GIÀ nello store)",
+        "what": "User cerca nell'App Store → ad in cima ai risultati → tap. Non c'è click ID esterno, non c'è redirect, non c'è OneLink: il \"click\" avviene dentro l'ecosistema Apple. Per questo lo scenario ha uno step in meno: click e store visit coincidono.",
+        "ids": [
+          "nessuno esterno"
+        ],
+        "seen": "Apple Ads console (tap/impression)",
+        "cfg": "—"
+      },
+      {
+        "n": "2",
+        "name": "Install + primo open + AdServices token (attribution)",
+        "what": "Al primo open l'SDK AppsFlyer interroga il framework <b>AdServices</b> di Apple → riceve un attribution token → mandato all'API di attribution Apple → risposta: payload con <code>campaignId</code>, <code>adGroupId</code>, <code>keywordId</code>, <code>conversionType</code> (download/redownload). Deterministico e <b>ATT NON richiesto</b> (privilegio strutturale di ASA). Attenzione ai nomi leggibili: il payload porta gli <b>ID</b> (campaign/adgroup/keyword), NON sempre i <b>nomi</b>; keyword e campaign name arrivano via <b>Apple Ads Cost API</b> (integrazione cost) e possono arrivare in ritardo. Asterisco granularità: con ATT granted payload \"detailed\", senza resta \"standard\" — a granularità keyword fine i dettagli possono degradare.",
+        "ids": [
+          "AdServices token",
+          "appsflyer_id",
+          "campaignId/adGroupId/keywordId"
+        ],
+        "seen": "AppsFlyer dashboard (<code>media_source = Apple Search Ads</code>), campaign/adgroup/keyword user-level",
+        "cfg": "SDK AppsFlyer con supporto AdServices (versioni moderne: automatico); Apple Ads Cost API per i nomi keyword/campaign; NIENTE da configurare lato ATT per l'attribution base",
+        "dv": "lista esatta campi standard vs detailed payload 2026 — fonte: Apple Ads AdServices docs; owner: Alessandro; rivedere prima dell'implementazione keyword-level"
+      },
+      {
+        "n": "3",
+        "name": "SKAN: quota complementare (dal 2025)",
+        "what": "AdServices resta il canale primario e deterministico. Ma dal 10 apr 2025 Apple Ads manda ANCHE postback SKAN, ingeriti da AppsFlyer → esiste una quota SKAN complementare (copertura dove AdServices non arriva). Conseguenza warehouse: la parte deterministica (maggioranza) resta user-level; la quota SKAN entra nel modello aggregato (§8 gap allocation) come per gli altri canali, mai come riga-persona.",
+        "ids": [
+          "SKAN postback (quota complementare)"
+        ],
+        "seen": "Report SKAN AppsFlyer (per la quota SKAN)",
+        "cfg": "Secondary postback endpoint per la quota SKAN (come 04/05); il grosso non richiede config SKAN"
+      },
+      {
+        "n": "4",
+        "name": "setCustomerUserId (la colla)",
+        "what": "Identico agli altri scenari: <code>setCustomerUserId(user_id)</code> al login/signup backend → da qui <code>appsflyer_id ⇄ customer_user_id</code> viaggiano insieme in ogni evento e nel raw export. Failure mode portante (vedi sotto).",
+        "ids": [
+          "appsflyer_id ⇄ customer_user_id"
+        ],
+        "seen": "—",
+        "cfg": "Rimando: <a href=\"../attribution-a-to-z.md\">a-to-z §3</a> (tabella ID) + <a href=\"../attribution-a-to-z.md\">§7</a> (join)"
+      },
+      {
+        "n": "5",
+        "name": "Eventi in-app",
+        "what": "Eventi di valore → AppsFlyer, user-level (attribution già risolta). Nessun forwarding \"di ottimizzazione\" verso Apple paragonabile a Google/Meta: Apple Ads non ha un event-based optimization engine equivalente.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "eventi"
+        ],
+        "seen": "AppsFlyer in-app events per <code>media_source = Apple Search Ads</code>",
+        "cfg": "—",
+        "dv": "stato ottimizzazione conversion-based Apple Ads 2026 — fonte: Apple Ads help; owner: Alessandro; rivedere a pianificazione bidding"
+      },
+      {
+        "n": "6",
+        "name": "Contratto firmato",
+        "what": "Backend, come sempre: <code>user_id</code>, valore €, offerta, data firma. PII resta interna.",
+        "ids": [
+          "user_id",
+          "€",
+          "offerta"
+        ],
+        "seen": "Backend interno",
+        "cfg": "—"
+      },
+      {
+        "n": "7",
+        "name": "S2S ritorno (QUI la differenza grossa)",
+        "what": "<b>Non esiste una \"CAPI di Apple\"</b>: niente hashed PII da rimandare, niente EMQ, niente offline conversion import. Il loop di ritorno è: warehouse → ROAS per keyword/campagna → <b>decisioni di bidding</b> (manuali o via Apple Ads API) su keyword/adgroup. Il \"ritorno\" è umano/strategico, non un feed di segnale automatico. (a) AppsFlyer S2S <code>contratto_firmato</code> comunque: alimenta cohort LTV per <code>media_source = Apple Search Ads</code>.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "revenue",
+          "keyword"
+        ],
+        "seen": "Apple Ads console (spend/tap per keyword) + warehouse (€ reali per keyword)",
+        "cfg": "Apple Ads ↔ AppsFlyer integration per cost data (spend per campagna → ROAS in cohort report)"
+      },
+      {
+        "n": "8",
+        "name": "Warehouse (riga finale)",
+        "what": "AppsFlyer raw export → BigQuery: riga join con <code>appsflyer_id ⇄ customer_user_id</code> via bridge (§7). Caratteristica riconoscibile: iOS MA deterministico — <code>media_source_raw = Apple Search Ads</code> popolato, keyword-level. È la prova che \"iOS = buio\" è falso: dipende dal canale. ASA è anche il canale naturale per il <b>brand</b> su iOS (difesa brand search nello store) → occhio cannibalizzazione organico (stesso tema di 06-organic).",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "media_source",
+          "campaign",
+          "keyword"
+        ],
+        "seen": "BigQuery (join finale)",
+        "cfg": "AppsFlyer raw data export → BigQuery attivo"
+      }
+    ],
+    "failures": [
+      {
+        "t": "SDK vecchio senza AdServices",
+        "d": "si perde l'attribution deterministica → ASA finisce in organic. Sintomo: spend ASA &gt; 0 ma install ASA ≈ 0 in AppsFlyer. Fix: SDK AppsFlyer con supporto AdServices (versioni moderne, automatico)."
+      },
+      {
+        "t": "Identity capture mancante",
+        "d": "senza né <code>setCustomerUserId(user_id)</code> né la cattura di <code>getAppsFlyerUID()</code> salvata dal backend, l'identity bridge resta vuoto → contratto non collegabile all'install nel warehouse. NB: <code>setCustomerUserId</code> marca solo gli eventi <b>dalla chiamata in poi</b> (non retro-arricchisce l'install); il retro-collegamento install→utente è compito del bridge first-party. Fix: chiamare <code>setCustomerUserId(user_id)</code> al login/signup e/o salvare la relazione <code>appsflyer_id → user_id</code> dal backend. (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a> bridge, <a href=\"../attribution-a-to-z.md\">§12</a>)"
+      },
+      {
+        "t": "Cost data non collegata",
+        "d": "hai install e contratti ma non ROAS per keyword, e i nomi keyword/campaign mancano (arrivano via Cost API). Fix: Apple Ads ↔ AppsFlyer integration per cost data (spend + nomi per campagna → ROAS in cohort report)."
+      }
+    ],
+    "bqRows": [
+      {
+        "af": "af-733",
+        "u": "paolo_03",
+        "ms": "Apple Search Ads",
+        "camp": "brand_fr",
+        "os": "ios",
+        "v": "48€",
+        "t": "determ. (AdServices)",
+        "tcls": "g"
+      }
+    ],
+    "bqNote": "Riconoscibile per: <code>media_source_raw = Apple Search Ads</code> + keyword-level popolati, <code>os = ios</code>, <code>tipo = determ. (AdServices)</code>. iOS MA deterministico. La quota SKAN complementare (dal 2025) vive nel modello aggregato (<a href=\"../attribution-a-to-z.md\">a-to-z §8</a>), mai come riga-persona.",
+    "differ": [
+      "ASA: deterministico senza ATT (AdServices primario); Google iOS: misto determ+SKAN.",
+      "ASA: SKAN complementare dal 2025 (minoranza, la maggioranza resta deterministica); Google iOS: SKAN centrale.",
+      "ASA: no S2S di ritorno automatico; Google iOS: Enhanced Conversions/offline + CV mapping.",
+      "Take: su iOS il mix canale CAMBIA la qualità di misura — ASA è l'unico posto dove compri iOS user-level quasi pieno."
+    ],
+    "viewthrough": "ASA search results = click-driven; i formati Today tab / product page hanno impression ma l'attribution resta AdServices-based..",
+    "viewthroughDV": "meccanica view-through ASA — fonte: Apple Ads help / AppsFlyer Apple Ads integration; owner: Alessandro; rivedere se si comprano formati non-search"
+  },
+  {
+    "id": "04",
+    "short": "Google × iOS",
+    "os": "ios",
+    "type": {
+      "label": "misto determ+SKAN",
+      "cls": "mix"
+    },
+    "src": "flows/04-gads-ios.md",
+    "tldr": [
+      "Lo scenario che GENERA tutto il resto: iOS non ha install referrer API → il <code>gclid</code> NON attraversa l'App Store. Il click ID muore alla porta dello store. Questo buco strutturale produce lo split determ/SKAN/modeled e la gap allocation.",
+      "Forte sullo slice deterministico (ATT granted + IDFA match, ~13-35% opt-in) e su SKAN aggregato (campagna-level via secondary postback endpoint); cieco user-level sul resto.",
+      "Mai una vista unica user-level completa: AppsFlyer (slice 1-2 + report SKAN separato) e Google Ads (suoi numeri modellati) dicono numeri diversi by design.",
+      "Il ritorno verso Google è più povero che su Android (gclid non esiste post-store): offline conversion import copre solo flussi web; per traffico app si accetta il segnale debole e si compensa con incrementality.",
+      "Warehouse a 4 oggetti (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a>): la riga user-level determ è popolata (<code>google_ads | fr_elec_search | ios</code>); gli install non riconosciuti finiscono <code>media_source_raw = organic</code> (mai <code>NULL</code>). La campagna per quegli install NON si scrive sulla persona — si stima nel mart aggregato (§8). La \"riga slice SKAN\" con identità NON esiste: i postback SKAN non contengono <code>appsflyer_id</code>/CUID."
+    ],
+    "steps": [
+      {
+        "n": "1",
+        "name": "Click",
+        "what": "Click su YouTube/Search/Display (in app Google o web mobile). <code>gclid</code> generato come su Android. MA: serve solo finché sei nel mondo web/Google — vedi step 2.",
+        "ids": [
+          "gclid"
+        ],
+        "seen": "Google Ads console (click/impression)",
+        "cfg": "Auto-tagging Google attivo"
+      },
+      {
+        "n": "2",
+        "name": "App Store: il muro",
+        "what": "<b>iOS non ha install referrer API</b>: il <code>gclid</code> NON attraversa lo store. Qualunque parametro click muore alla porta, salvo percorsi speciali (deep link se app già installata = non è install flow). È IL buco strutturale che genera SKAN + gap allocation.",
+        "ids": [
+          "nessuno (muore qui)"
+        ],
+        "seen": "—",
+        "cfg": "Niente da fare — limite piattaforma, si aggira con gli step seguenti"
+      },
+      {
+        "n": "3",
+        "name": "Install + primo open",
+        "what": "<code>appsflyer_id</code> nasce. IDFA disponibile SOLO se ATT opt-in (~13-35%, <a href=\"../attribution-a-to-z.md\">a-to-z §1</a>).",
+        "ids": [
+          "appsflyer_id",
+          "IDFA (se ATT)"
+        ],
+        "seen": "AppsFlyer dashboard (install)",
+        "cfg": "ATT prompt design (timing/copy influenzano opt-in rate — leva reale)"
+      },
+      {
+        "n": "4",
+        "name": "Attribution: lo SPLIT (cuore)",
+        "what": "Il traffico si spacca in slice — ogni install cade in UNO di questi. <b>(1) Deterministico</b>: ATT granted entrambi i lati → IDFA match con click Google; deep link/deferred deep link via OneLink — per Google raro nel flusso standard (il click lo gestisce Google, non passa da OneLink). <b>(2) Probabilistico AppsFlyer</b>: modeling su segnali tipo IP/user agent, consent-dependent — quota e affidabilità variabili. <b>(3) SKAN aggregato</b>: Apple manda postback SKAN a Google (ad network registrato); copia postback ad AppsFlyer se configurato il secondary endpoint (<code>NSAdvertisingAttributionReportEndpoint</code> in Info.plist → appsflyer). Campagna-level, mai user. <b>(4) Dentro Google</b>: modeled conversions proprie (search intent + first-party graph Google) — numeri Ads Manager ≠ numeri AppsFlyer by design. Dipendenza SKAN Google = MEDIA (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>): compensa con i suoi dati.",
+        "ids": [
+          "appsflyer_id",
+          "IDFA (determ)",
+          "SKAN postback (slice 3)"
+        ],
+        "seen": "AppsFlyer dashboard (slice 1-2 user-level; SKAN in report SKAN separato); Google Ads (suoi numeri modellati); MAI vista unica user-level completa",
+        "cfg": "SKAN 4 attivo lato Google; secondary postback endpoint; SSOT AppsFlyer ON (dedup determ vs SKAN — <a href=\"../attribution-a-to-z.md\">a-to-z §4</a> correzione chiave)",
+        "dv": "casi reali OneLink su traffico Google — fonte: test reale OneLink + AppsFlyer deep linking doc; owner: Alessandro; trigger: se si valuta deep linking su traffico Google iOS",
+        "dv2": "policy probabilistic modeling AppsFlyer per traffico Google 2026 (quota + consent-dependency) — fonte: AppsFlyer attribution model doc; owner: Alessandro; trigger: stima delle quote slice per il mart"
+      },
+      {
+        "n": "5",
+        "name": "SKAN conversionValue",
+        "what": "Il postback SKAN porta il CV: mapping 6 bit NOSTRO su eventi precoci (\"signup\", \"facture chargée\", \"devis\") — <a href=\"../attribution-a-to-z.md\">a-to-z §9</a>. 3 postback SKAN 4: 0-2gg fine / 3-7gg coarse / 8-35gg coarse. Il 3° è oro per ciclo contratto (<a href=\"../attribution-a-to-z.md\">a-to-z §9</a>).",
+        "ids": [
+          "SKAN CV (6 bit)"
+        ],
+        "seen": "Report SKAN AppsFlyer",
+        "cfg": "<b>CV schema configurato in AppsFlyer</b> (Conversion Studio o equivalente) — trappola #1 se manca: postback con CV vuoto"
+      },
+      {
+        "n": "6",
+        "name": "setCustomerUserId",
+        "what": "Colla, identico. Nota iOS: la colla funziona SEMPRE per il tratto install→contratto (roba nostra, non serve consenso ad-tracking) — quello che può mancare è il tratto click→install, non il resto.",
+        "ids": [
+          "appsflyer_id ⇄ customer_user_id"
+        ],
+        "seen": "—",
+        "cfg": "Rimando: <a href=\"../attribution-a-to-z.md\">a-to-z §3</a> + <a href=\"../attribution-a-to-z.md\">§7</a>"
+      },
+      {
+        "n": "7",
+        "name": "Eventi in-app + contratto",
+        "what": "Eventi user-level dentro AppsFlyer normalmente (il buio è a monte, non qui). Contratto firmato → backend.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "€",
+          "offerta"
+        ],
+        "seen": "AppsFlyer in-app events; backend interno",
+        "cfg": "—"
+      },
+      {
+        "n": "8",
+        "name": "S2S ritorno",
+        "what": "(a) AppsFlyer S2S contratto → SSOT/LTV. (b) Verso Google: <b>limitato</b>. Il <code>gclid</code> per flusso app-install iOS non esiste post-store → offline conversion import con gclid copre solo flussi web (Search → sito → app o lead web). Per traffico app: eventi forwarded (slice determ) + SKAN CV. Enhanced Conversions (hashed PII) lato web parallelo. Il segnale a Google resta più povero che su Android: accettarlo e compensare con incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>).",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "revenue"
+        ],
+        "seen": "AppsFlyer S2S → SSOT/LTV; Google Ads (offline conv web, Enhanced Conv web)",
+        "cfg": "Enhanced Conversions web; offline conversion import (flusso web)",
+        "dv": "opzioni Google 2026 per app-first iOS senza gclid (ICM/ODM) — NB ODM/ICM inattivi in EEA, quindi per FR resta SKAN-centrico (a-to-z §4) — fonte: Google Ads help ODM/ICM + bulletin AppsFlyer-Google beta; owner: Alessandro; trigger: rollout ICM standalone EEA"
+      },
+      {
+        "n": "9",
+        "name": "Warehouse (4 oggetti) + gap allocation",
+        "what": "Fact user-level: riga determ popolata (`google_ads",
+        "ids": [
+          "fr_elec_search"
+        ],
+        "seen": "ios<code>); install non riconosciuti → </code>media_source_raw = organic<code>, </code>observed_status = unattributed<code> (mai </code>NULL<code>). Fact SKAN aggregata: separata, zero identità. Mart: gap allocation campagna×giorno, peso CV, flag </code>skan_modeled` — meccanica in <a href=\"../attribution-a-to-z.md\">a-to-z §8</a>, NON riderivare. La campagna stimata resta nel mart, mai scritta sulla riga-persona.",
+        "cfg": "<code>appsflyer_id</code>, <code>customer_user_id</code>, <code>media_source_raw</code> (fact user-level); SKAN → fact aggregata"
+      }
+    ],
+    "failures": [
+      {
+        "t": "CV schema non configurato / fermo a SKAN 2",
+        "d": "trappola #1 (<a href=\"../attribution-a-to-z.md\">a-to-z §9</a>): paghi il segnale, non lo leggi. Sintomo: postback arrivano con CV vuoto → gap allocation senza peso qualità. Fix: configurare CV schema in AppsFlyer (Conversion Studio o equivalente), SKAN 4 attivo."
+      },
+      {
+        "t": "Secondary postback endpoint mancante",
+        "d": "AppsFlyer non vede i postback SKAN → SSOT incompleta, gap allocation impossibile (non conosci il totale SKAN per campagna). Sintomo: install in Google Ads non rintracciabili in AppsFlyer. Fix: <code>NSAdvertisingAttributionReportEndpoint</code> in Info.plist → appsflyer."
+      },
+      {
+        "t": "SSOT off / doppio conteggio determ+SKAN",
+        "d": "install contati 2× (una user-level, una nel report SKAN). Sintomo: totale install &gt; reale. Fix: SSOT AppsFlyer ON (dedup determ vs SKAN)."
+      },
+      {
+        "t": "Identity capture mancante",
+        "d": "senza né <code>setCustomerUserId(user_id)</code> né la cattura di <code>getAppsFlyerUID()</code> salvata dal backend, l'identity bridge resta vuoto → tratto install→contratto non ricostruibile nel join. NB: <code>setCustomerUserId</code> marca solo gli eventi <b>dalla chiamata in poi</b> (non retro-arricchisce l'install); il retro-collegamento è compito del bridge first-party. Fix: <code>setCustomerUserId(user_id)</code> al login/signup e/o salvare <code>appsflyer_id → user_id</code> dal backend. (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a> bridge, <a href=\"../attribution-a-to-z.md\">§12</a>)"
+      },
+      {
+        "t": "Confronto ingenuo Ads Manager vs AppsFlyer",
+        "d": "numeri diversi by design (modeled vs misurato): non è un bug, è il motivo per cui si riconcilia nel warehouse. Sintomo: \"Google dice 100, AppsFlyer dice 60\". Fix: non confrontare a user-level — riconcilia nel warehouse (<a href=\"../attribution-a-to-z.md\">a-to-z §12</a>)."
+      }
+    ],
+    "bqRows": [
+      {
+        "af": "af-266",
+        "u": "dario_07",
+        "ms": "google_ads",
+        "camp": "fr_elec_search",
+        "os": "ios",
+        "v": "40€",
+        "t": "determ.",
+        "tcls": "g",
+        "note": "utente iOS con ATT granted o deep link — NON confondere con marco_01 di a-to-z §7, che è il caso Android"
+      },
+      {
+        "af": "af-518",
+        "u": "anna_04",
+        "ms": "organic",
+        "camp": "—",
+        "os": "ios",
+        "v": "62€",
+        "t": "unattributed",
+        "tcls": "g"
+      }
+    ],
+    "bqNote": "Le riconosci: nella fact user-level <code>media_source_raw</code> è <b>sempre popolato</b> (<code>google_ads</code> se riconosciuto, <code>organic</code> se no) — <code>NULL</code> non esiste qui. Per af-518 sappiamo con certezza chi è, quando ha installato e che ha firmato (osservato); da quale campagna Google arriva è <b>stima aggregata</b> nel mart (§8, <code>skan_modeled</code>), MAI scritta su questa riga. Non esiste una riga-persona con <code>media_source = NULL</code> né con <code>tipo = slice SKAN</code>: i postback SKAN sono aggregati e senza identità.",
+    "differ": [
+      "Dipendenza SKAN: Google MEDIA (compensa con search intent + first-party), Meta ALTA (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>).",
+      "Ritorno: Google <code>gclid</code>/Enhanced Conversions (web-centrico), Meta CAPI (PII-centrico, più adatto al caso papernest app).",
+      "Finestra: Google data-driven; Meta 7d click rigida → problema ciclo lungo più acuto su Meta."
+    ],
+    "slice": "Ripartizione: quota determ dipende da ATT opt-in (13-35%) + deep link; il resto sono install <code>unattributed</code> (fact user-level) più il segnale SKAN aggregato (fact aggregata). Allocazione: rimando secco a <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> (gap proporzionale + peso CV + gotchas lag/soglia/coorte). Output nel mart, flag <code>attribution_type='skan_modeled'</code>, SEMPRE separato dal deterministico e MAI joinato a una persona.",
+    "viewthrough": "Impression YouTube/Display senza click: nessun click ID, nessun token → quasi buio totale (<a href=\"../attribution-a-to-z.md\">a-to-z §4</a> ultima riga). Solo SKAN view-through (se configurato lato Google) e modeling interno Google. Trattare come \"non misurabile user-level, solo aggregato/incrementality\"."
+  },
+  {
+    "id": "05",
+    "short": "Meta × iOS",
+    "os": "ios",
+    "type": {
+      "label": "misto determ+SKAN",
+      "cls": "mix"
+    },
+    "src": "flows/05-meta-ios.md",
+    "tldr": [
+      "Lo scenario più difficile dei 6: SKAN-dipendenza ALTA, finestra 7d click / 1d view rigida, ciclo contrat énergie che la supera spesso.",
+      "Stesso muro iOS di 04 (no install referrer → <code>fbclid</code> non attraversa lo store), ma con quota deterministico più piccola (ATT granted + match Meta) e view-through che pesa molto (feed/reel) → più buio user-level del gemello Google.",
+      "Tre vie di misura per l'app iOS Meta, non due: (1) slice deterministico (ATT + PII), (2) SKAN aggregato, (3) <b>AEM</b> (Aggregate Event Measurement) — attribuisce install ed eventi in-app anche senza IDFA, con claim probabilistici click/view, finestra 24h, se attivo <b>Advanced Data Sharing</b>. AEM è una via reale, non \"roba web\".",
+      "Dentro Meta: Advantage+ = modeling aggressivo → numeri Ads Manager fortemente modellati e ≠ da AppsFlyer by design. La verità contratti per campagna Meta iOS vive nel warehouse, NON in Ads Manager.",
+      "Il ritorno verso Meta è CAPI + PII hashed: è qui che il vantaggio PII papernest (sempre disponibili, servono per il contratto) si esprime al massimo (<a href=\"../attribution-a-to-z.md\">a-to-z §3</a>). EMQ score = termometro del match.",
+      "Warehouse a 4 oggetti come 04, ma quota <code>unattributed</code> più alta (meno determ) → il mart aggregato pesa di più. Riga determ esempio: <code>meta | fr_gaz_adv+ | ios | determ. (PII/deeplink)</code> — riga lucia_02 in <a href=\"../attribution-a-to-z.md\">a-to-z §7</a>."
+    ],
+    "steps": [
+      {
+        "n": "1",
+        "name": "Click (o view)",
+        "what": "Click su ad in FB/IG feed/reel/stories → <code>fbclid</code>. View-through pesa molto (feed/reel: 1d view) — vedi appendice. Per l'app iOS Meta la misura ha tre vie: slice deterministico (ATT+PII), SKAN aggregato e <b>AEM</b> (Aggregate Event Measurement for App Promotion) — AEM attribuisce install ed eventi in-app anche senza IDFA con claim probabilistici, non è solo web. Perimetro AEM app dettagliato allo step 4.",
+        "ids": [
+          "fbclid (+ fbp/fbc lato Pixel)"
+        ],
+        "seen": "Meta Ads console (click/impression)",
+        "cfg": "Nessuna a questo step (<code>fbclid</code> è automatico)",
+        "dv": "disponibilità AEM/Advanced Data Sharing in EEA sotto DMA e consent mode Meta — fonte: AppsFlyer Meta AEM doc + Meta business help; owner: Alessandro; trigger: prima di attivare Advanced Data Sharing per FR"
+      },
+      {
+        "n": "2",
+        "name": "App Store: stesso muro di 04",
+        "what": "<code>fbclid</code> non attraversa lo store (no install referrer iOS). Buco strutturale identico a 04 — non riderivare, vedi <a href=\"04-gads-ios.md\">04 step 2</a> e <a href=\"../attribution-a-to-z.md\">a-to-z §1</a>.",
+        "ids": [
+          "nessuno (muore qui)"
+        ],
+        "seen": "—",
+        "cfg": "Niente da fare — limite piattaforma"
+      },
+      {
+        "n": "3",
+        "name": "Install + primo open",
+        "what": "<code>appsflyer_id</code> nasce. IDFA solo con doppio consenso (ATT nell'app + segnale lato Meta) → quota determ piccola.",
+        "ids": [
+          "appsflyer_id",
+          "IDFA (se ATT granted entrambi i lati)"
+        ],
+        "seen": "AppsFlyer dashboard (install)",
+        "cfg": "ATT prompt design (timing/copy influenzano opt-in rate — leva reale)"
+      },
+      {
+        "n": "4",
+        "name": "Attribution: lo SPLIT (cuore)",
+        "what": "Il traffico si spacca. <b>(1) Deterministico (piccolo)</b>: ATT granted + match Meta; deep link dove esiste. <b>(2) SKAN</b>: postback Apple, interoperati con Meta; copia ad AppsFlyer. <b>(3) AEM</b> (Aggregate Event Measurement for App Promotion): attribuisce install ed eventi in-app anche senza IDFA, claim probabilistici click/view, finestra 24h — <b>richiede Advanced Data Sharing</b> attivo (con ADS off, solo device con IDFA). <b>(4) Dentro Meta</b>: Advantage+ = modeling aggressivo; numeri Ads Manager fortemente modellati. Dipendenza SKAN ALTA (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>): AEO/Advantage+ sensibile a CV mapping e soglia privacy. Dove lo vedi: AppsFlyer (slice determ user-level + report SKAN/AEM aggregati), Ads Manager (numeri modellati, ≠ by design).",
+        "ids": [
+          "appsflyer_id",
+          "IDFA (determ)",
+          "SKAN postback + AEM (aggregati)"
+        ],
+        "seen": "AppsFlyer dashboard (slice determ user-level; SKAN/AEM in report separato); Ads Manager (numeri modellati)",
+        "cfg": "SSOT ON; SKAN interoperability Meta (non solo endpoint: autorizzazione + schema CV condiviso); Advanced Data Sharing per AEM"
+      },
+      {
+        "n": "5",
+        "name": "SKAN conversionValue (più critico che in 04)",
+        "what": "Meta ottimizza AEO/value su CV → schema CV mal fatto = delivery peggiora DAVVERO (non solo reporting). Lo schema CV è per-APP, non per-network: lo stesso mapping 6 bit serve Google e Meta insieme → progettato una volta, bene, per entrambi (decisione condivisa con 04). Eventi precoci nel CV: \"facture chargée\"/\"devis\" (<a href=\"../attribution-a-to-z.md\">a-to-z §10</a>). Il 3° postback (finestra 8-35gg) è la sola chance di vedere il contratto lungo via SKAN, ma <b>non è garantito</b>: fino a 3 postback, i tier bassi mandano solo il primo, il <code>coarse</code> può essere omesso, <code>high</code> è il nostro mapping (non un esito automatico) e l'arrivo può ritardare fino a 144h (<a href=\"../attribution-a-to-z.md\">a-to-z §9</a>). Progettare il CV assumendo che spesso il 3° manchi.",
+        "ids": [
+          "SKAN CV (6 bit)"
+        ],
+        "seen": "Report SKAN AppsFlyer",
+        "cfg": "CV schema configurato (trappola #1), coordinato con 04"
+      },
+      {
+        "n": "6",
+        "name": "setCustomerUserId",
+        "what": "Colla, identico. Stesso punto di 04: install→contratto è sempre user-level nostro.",
+        "ids": [
+          "appsflyer_id ⇄ customer_user_id"
+        ],
+        "seen": "—",
+        "cfg": "Rimando: <a href=\"../attribution-a-to-z.md\">a-to-z §3</a> + <a href=\"../attribution-a-to-z.md\">§7</a>"
+      },
+      {
+        "n": "7",
+        "name": "Eventi in-app + il problema finestra (SPECIFICO papernest)",
+        "what": "Finestra Meta 7d click / 1d view vs ciclo ricerca→firma contrat énergie che spesso la supera (<a href=\"../attribution-a-to-z.md\">a-to-z §10</a>). Fix vincolato: evento intermedio precoce ad alto valore DENTRO la finestra → è il segnale su cui Meta ottimizza; il contratto arriva dopo via CAPI ma spesso fuori attribuzione Meta. Conseguenza pratica: dentro Ads Manager il contratto può NON comparire mai — la verità contratti per campagna Meta iOS vive nel warehouse (determ + skan_modeled), non in Ads Manager.",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "€",
+          "offerta"
+        ],
+        "seen": "AppsFlyer in-app events; backend interno",
+        "cfg": "Evento intermedio precoce ad alto valore dentro finestra (<a href=\"../attribution-a-to-z.md\">a-to-z §10</a>)"
+      },
+      {
+        "n": "8",
+        "name": "S2S ritorno",
+        "what": "(a) AppsFlyer S2S contratto → SSOT/LTV. (b) <b>Meta CAPI</b>: contratto come evento server con hashed email/phone + external_id + event_id. Vantaggio PII papernest al massimo qui (<a href=\"../attribution-a-to-z.md\">a-to-z §3</a>). EMQ da monitorare in Events Manager. (c) Dedup <code>event_id</code> Pixel⇄CAPI vale per il funnel <b>web</b> (Pixel+CAPI sullo stesso evento). Per gli <b>app event mobile</b> invece Meta NON deduplica automaticamente le copie che arrivano da SDK Facebook e da postback AppsFlyer → <b>evitare la doppia via</b> (mandare l'evento app da una sola sorgente), non affidarsi a un dedup che lì non c'è. Scegliere quali eventi mandare anche se fuori finestra (servono comunque al modeling Meta ).",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "hashed PII",
+          "event_id"
+        ],
+        "seen": "AppsFlyer S2S → SSOT/LTV; Events Manager (EMQ); Meta CAPI",
+        "cfg": "CAPI, hashing, event_id (web); sorgente unica per app event; EMQ; eventi out-of-window al modeling",
+        "dv": "uso Meta di eventi out-of-window 2026 — fonte: Meta CAPI/AEO docs; owner: Alessandro; trigger: setup CAPI"
+      },
+      {
+        "n": "9",
+        "name": "Warehouse (4 oggetti) + gap allocation",
+        "what": "Fact user-level come 04: riga determ popolata `af-912",
+        "ids": [
+          "lucia_02"
+        ],
+        "seen": "meta",
+        "cfg": "fr_gaz_adv+"
+      }
+    ],
+    "failures": [
+      {
+        "t": "CV schema non configurato",
+        "d": "qui è doppio danno: reporting cieco E delivery Advantage+ peggiora (ottimizza su segnale vuoto). Sintomo: postback con CV vuoto + campagne che non trovano volume. Fix: configurare CV schema in AppsFlyer (Conversion Studio o equivalente), SKAN 4 lato Meta, coordinato con 04."
+      },
+      {
+        "t": "Soglia privacy SKAN",
+        "d": "campagne piccole → Apple nasconde source o manda solo coarse → bucket <code>unknown</code>, non forzare (<a href=\"../attribution-a-to-z.md\">a-to-z §8</a> gotchas). Meta soffre di più per la granularità campagne. Sintomo: traffico disperso in <code>unknown</code>. Fix: non forzare, accettare aggregato."
+      },
+      {
+        "t": "Doppio conteggio eventi",
+        "d": "due casi distinti. <b>Web</b> (Pixel+CAPI stesso evento): <code>event_id</code> condiviso deduplica. <b>App event mobile</b> (SDK Facebook + postback AppsFlyer): Meta NON deduplica automaticamente → mandare l'app event da UNA sola sorgente, non affidarsi al dedup. Sintomo: totale conversioni &gt; reale. Fix: <code>event_id</code> sul web; sorgente unica per gli app event (<a href=\"../attribution-a-to-z.md\">a-to-z §12</a>)."
+      },
+      {
+        "t": "EMQ basso",
+        "d": "match contratti basso → modeling Meta sottostima → bid scendono su campagne che in realtà convertono. Sintomo: Events Manager EMQ basso, CPA Ads Manager che sale su buone campagne. Fix: più PII hashed via CAPI (email/phone/external_id), monitora EMQ in Events Manager."
+      },
+      {
+        "t": "Leggere Ads Manager come verità contratti",
+        "d": "per iOS Meta è la lettura più sbagliata di tutte (finestra + modeling): verità = warehouse. Sintomo: \"Meta dice N contratti\", warehouse ne dice M (spesso M&gt;N o distribuito diverso). Fix: riconcilia nel warehouse (determ + skan_modeled), mai Ads Manager come fonte contratti (<a href=\"../attribution-a-to-z.md\">a-to-z §12</a>)."
+      },
+      {
+        "t": "Identity capture mancante",
+        "d": "senza né <code>setCustomerUserId(user_id)</code> né la cattura di <code>getAppsFlyerUID()</code> salvata dal backend, l'identity bridge resta vuoto → tratto install→contratto non ricostruibile nel join. NB: <code>setCustomerUserId</code> marca solo gli eventi <b>dalla chiamata in poi</b> (non retro-arricchisce l'install); il retro-collegamento è compito del bridge first-party. Fix: <code>setCustomerUserId(user_id)</code> al login/signup e/o salvare <code>appsflyer_id → user_id</code> dal backend. (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a> bridge, <a href=\"../attribution-a-to-z.md\">§12</a>)"
+      }
+    ],
+    "bqRows": [
+      {
+        "af": "af-912",
+        "u": "lucia_02",
+        "ms": "meta",
+        "camp": "fr_gaz_adv+",
+        "os": "ios",
+        "v": "55€",
+        "t": "determ. (PII/deeplink)",
+        "tcls": "g",
+        "note": "a-to-z §7, riga lucia_02"
+      },
+      {
+        "af": "af-518",
+        "u": "anna_04",
+        "ms": "organic",
+        "camp": "—",
+        "os": "ios",
+        "v": "62€",
+        "t": "unattributed",
+        "tcls": "g"
+      }
+    ],
+    "bqNote": "Le riconosci: nella fact user-level <code>media_source_raw</code> è <b>sempre popolato</b> (<code>meta</code> se riconosciuto, <code>organic</code> se no) — <code>NULL</code> non esiste qui. Per af-518 osserviamo chi/quando/firma; la campagna Meta di provenienza è <b>stima aggregata</b> nel mart (§8, <code>skan_modeled</code>), mai scritta sulla riga. Quota <code>unattributed</code> più alta che in 04 → il mart pesa di più. Nessuna riga-persona con <code>media_source = NULL</code> né <code>tipo = slice SKAN</code>: SKAN/AEM sono aggregati e senza identità.",
+    "differ": [
+      "Dipendenza SKAN: ALTA vs media (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>).",
+      "Finestra: 7d click / 1d view rigida vs data-driven → problema ciclo lungo più acuto qui.",
+      "Ritorno: CAPI + PII (più adatto a papernest app) vs <code>gclid</code>/Enhanced Conversions (web-centrico).",
+      "View-through: pesa molto di più (feed/reel).",
+      "Quota determ più piccola → il mart aggregato pesa di più.",
+      "Via in più: AEM app (probabilistico senza IDFA) che su Google iOS non ha equivalente diretto."
+    ],
+    "slice": "Come 04 ma con quota <code>unattributed</code> più alta (meno determ: ATT granted + match Meta = fetta piccola). Peso CV nell'allocazione particolarmente utile qui: campagne Advantage+ con CV alto vs basso divergono molto (esempio numerico in <a href=\"../attribution-a-to-z.md\">a-to-z §8</a>). Output nel mart, flag <code>attribution_type='skan_modeled'</code>, SEMPRE separato dal deterministico e MAI joinato a una persona — meccanica e gotchas (lag, soglia, coorte) in <a href=\"../attribution-a-to-z.md\">a-to-z §8</a>, non riderivare.",
+    "viewthrough": "1d view Meta: impression senza click → nessun ID → solo SKAN view-through + modeling Meta. Quota rilevante del reported Meta può essere view-through modellato: altro motivo per non leggere Ads Manager come verità. Incrementality (geo holdout) = unico giudice del valore reale del view-through (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>)."
+  },
+  {
+    "id": "06",
+    "short": "Organic",
+    "os": "both",
+    "type": {
+      "label": "residuale — bucket di default",
+      "cls": "res"
+    },
+    "src": "flows/06-organic.md",
+    "tldr": [
+      "Organic non è una misurazione positiva: è il <b>bucket di default</b> di AppsFlyer. Niente match dentro le lookback window → <code>media_source = organic</code>. Contiene vera discovery store + WOM, MA ANCHE tutti i fallimenti di attribution degli scenari paid (SDK ASA rotto, referrer perso) → organic che cresce può = marketing che funziona O tracking che si rompe.",
+      "Nessun click ID, nessun ritorno S2S verso un engine, nessuna finestra. Attribution per esclusione, non per match. Config non si \"attiva\": igiene = config corretta degli ALTRI canali (ogni fix altrui pulisce organic).",
+      "Il bivio OneLink è l'unico punto di CONFIG: badge store con link nudo → organic; badge con OneLink taggato → owned media (<code>website</code>/<code>seo</code>) → SEO misurabile come canale. Senza questo tagging il lavoro SEO→app è invisibile nel funnel app.",
+      "Stesso identico tratto install→contratto→warehouse del paid: <code>setCustomerUserId</code> è la colla e non distingue paid/organic. L'utente organico ha viaggio user-level first-party completo.",
+      "Organic = <b>baseline per incrementality</b>: il geo holdout confronta \"cosa succede all'organico quando spengo il paid\" (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>)."
+    ],
+    "steps": [
+      {
+        "n": "1",
+        "name": "Discovery (niente click ad)",
+        "what": "Tre porte d'ingresso: (1) ricerca store diretta (\"papernest\"/\"facture\" in App Store/Play Store) — nessun touchpoint tracciabile a monte; (2) SEO/sito web → pagina papernest → badge \"Scarica l'app\" (qui si apre il bivio step 1b); (3) word of mouth/diretto — zero segnale.",
+        "ids": [
+          "nessuno a monte"
+        ],
+        "seen": "—",
+        "cfg": "Nessuna"
+      },
+      {
+        "n": "1b",
+        "name": "Bivio OneLink (unico punto di CONFIG)",
+        "what": "Badge store con link \"nudo\" → install finisce in <b>organic</b>: perdi la distinzione \"SEO ha portato questo install\". Badge con <b>OneLink taggato</b> → AppsFlyer attribuisce a <b>owned media</b> → SEO misurabile come canale. Parametri OneLink corretti: <b><code>pid</code></b> (media source, es. <code>pid=seo</code>) e <b><code>c</code></b> (campaign) — sono i parametri nativi AppsFlyer, NON \"UTM\" generici (gli UTM servono a GA, non guidano l'attribution AppsFlyer). Azione team: taggare con OneLink (<code>pid</code>/<code>c</code>) TUTTI i touchpoint owned (sito, email, QR code, social organico) così organic resta pulito = solo vera discovery store + WOM. Nota SEO: senza questo tagging il lavoro SEO→app è invisibile nel funnel app.",
+        "ids": [
+          "OneLink pid/c (se taggato)"
+        ],
+        "seen": "AppsFlyer dashboard (<code>media_source = seo</code>/<code>website</code> vs <code>organic</code>)",
+        "cfg": "OneLink tagging (<code>pid</code>/<code>c</code>) di tutti i touchpoint owned"
+      },
+      {
+        "n": "2",
+        "name": "Store",
+        "what": "Visita store senza referrer/parametri (porte 1 e 3; la porta 2 taggata diventa owned, esce da questo scenario).",
+        "ids": [
+          "nessuno"
+        ],
+        "seen": "—",
+        "cfg": "Nessuna"
+      },
+      {
+        "n": "3",
+        "name": "Install + primo open",
+        "what": "<code>appsflyer_id</code> nasce come sempre. Nessun referrer (Android), nessun token ASA, nessun click da matchare.",
+        "ids": [
+          "appsflyer_id"
+        ],
+        "seen": "AppsFlyer dashboard (install)",
+        "cfg": "Nessuna"
+      },
+      {
+        "n": "4",
+        "name": "Attribution: il residuo",
+        "what": "AppsFlyer cerca match dentro le lookback window (click/impression dei canali integrati) → <b>nessun match</b> → <code>media_source = organic</code>. Organic = bucket di default, non misurazione positiva: contiene vera discovery, WOM, ma anche TUTTI i fallimenti di attribution degli altri scenari (SDK ASA rotto → ASA finisce qui; referrer perso → idem). Organic che cresce può = marketing che funziona O tracking che si rompe. Config: nessuna per \"attivare\" organic; igiene = config corretta degli ALTRI canali (ogni fix altrui pulisce organic).",
+        "ids": [
+          "appsflyer_id",
+          "media_source = organic"
+        ],
+        "seen": "AppsFlyer dashboard (<code>media_source = organic</code>)",
+        "cfg": "Nessuna diretta; igiene = config corretta degli altri canali"
+      },
+      {
+        "n": "5",
+        "name": "setCustomerUserId",
+        "what": "Identico: la colla funziona per l'organico ESATTAMENTE come per il paid. L'utente organico ha il viaggio install→contratto user-level completo — è tutto first-party nostro.",
+        "ids": [
+          "appsflyer_id ⇄ customer_user_id"
+        ],
+        "seen": "—",
+        "cfg": "<code>setCustomerUserId(user_id)</code> al login/signup backend"
+      },
+      {
+        "n": "6-7",
+        "name": "Eventi in-app + contratto",
+        "what": "Standard, user-level pieno. Signup, facture chargée, devis, contratto firmato (backend: user_id, valore €, offerta, PII).",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "€",
+          "offerta"
+        ],
+        "seen": "AppsFlyer in-app events; backend interno",
+        "cfg": "Nessuna specifica"
+      },
+      {
+        "n": "8",
+        "name": "S2S ritorno: nessun engine da alimentare",
+        "what": "Nessuna piattaforma a cui rimandare (non c'è ad account dietro). (a) AppsFlyer S2S contratto comunque → cohort LTV organic (benchmark qualità: LTV organic vs paid per canale = domanda ricorrente del management).",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id"
+        ],
+        "seen": "AppsFlyer S2S → SSOT/cohort LTV organic",
+        "cfg": "AppsFlyer S2S"
+      },
+      {
+        "n": "9",
+        "name": "Warehouse: la baseline",
+        "what": "Riga esempio: <code>af-104 | sara_06 | organic | — | ios | 51€ | organic</code>. NB: <code>campaign</code> vuoto è NORMALE (l'organico non ha campagna). Attenzione al punto sottile: nel modello a 4 oggetti (§7) <code>media_source_raw = organic</code> contiene SIA il vero organico SIA il paid iOS non riconosciuto — <b>indistinguibili a livello riga</b>. La quota \"in realtà paid\" dentro l'organic si stima solo nel mart aggregato (§8), mai riclassificando la riga-persona. Valore strategico: organic = baseline per incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>) — il geo holdout confronta \"cosa succede all'organico quando spengo il paid\".",
+        "ids": [
+          "appsflyer_id",
+          "customer_user_id",
+          "media_source_raw = organic",
+          "campaign vuoto"
+        ],
+        "seen": "BigQuery (fact user-level, §7)",
+        "cfg": "AppsFlyer raw data export → BigQuery"
+      }
+    ],
+    "failures": [
+      {
+        "t": "Cannibalizzazione brand",
+        "d": "user organico (già deciso) clicca brand ad (ASA brand / Google brand) → contato paid → paid sovrastimato, organic sottostimato. Rilevabile solo con incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §4</a> riga SEO). Sintomo: paid brand performa \"troppo bene\" vs organic che cala. Fix: incrementality (geo holdout) per separare, non report platform."
+      },
+      {
+        "t": "Link owned non taggati",
+        "d": "SEO/email/QR finiscono in organic → lavoro SEO invisibile, organic gonfio. Sintomo: organic share alto non spiegato dalla brand search. Fix: taggare con OneLink tutti i touchpoint owned (sito, email, QR code, social organico) → diventano <code>media_source = website</code>/<code>seo</code>."
+      },
+      {
+        "t": "Tracking rotto altrove",
+        "d": "organic cresce artificialmente (assorbe i fallimenti degli altri scenari). Sintomo da monitorare: salto di organic share concomitante a un cambio SDK/config. Fix: indagare il canale rotto (SDK ASA, referrer Android), ogni fix altrui pulisce organic."
+      },
+      {
+        "t": "Identity capture mancante",
+        "d": "identico sempre, ma per organic è l'UNICO collegamento esistente (non c'è nemmeno un report piattaforma di riserva). Senza né <code>setCustomerUserId(user_id)</code> né la cattura di <code>getAppsFlyerUID()</code> dal backend, l'identity bridge resta vuoto. NB: <code>setCustomerUserId</code> marca solo gli eventi dalla chiamata in poi; il retro-collegamento install→utente è compito del bridge first-party (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a>). Sintomo: install organici senza legame contratto nel warehouse. Fix: <code>setCustomerUserId(user_id)</code> al login/signup e/o salvare <code>appsflyer_id → user_id</code> dal backend."
+      }
+    ],
+    "bqRows": [
+      {
+        "af": "af-104",
+        "u": "sara_06",
+        "ms": "organic",
+        "camp": "—",
+        "os": "ios",
+        "v": "51€",
+        "t": "organic",
+        "tcls": "g",
+        "note": "a-to-z §7 per la struttura a 4 oggetti"
+      }
+    ],
+    "bqNote": "La riconosci: <code>media_source_raw = organic</code> (popolato — <code>NULL</code> non esiste nel raw), <code>campaign</code> vuoto (l'organico non ha campagna), <code>tipo = organic</code>. Punto chiave del modello a 4 oggetti: questa stessa riga <code>organic</code> può essere vero organico O paid iOS non riconosciuto — a livello riga sono indistinguibili; la quota paid si stima solo nel mart (§8). Organic = baseline per incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>).",
+    "differ": [
+      "Nessun click ID, nessun ritorno S2S engine, nessuna finestra.",
+      "Attribution per esclusione, non per match.",
+      "Ma stesso identico tratto install→contratto→warehouse: la colla (<code>setCustomerUserId</code>) non distingue paid/organic."
+    ]
+  }
 ];
 
 /* ============ RENDER ============ */

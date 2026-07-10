@@ -18,7 +18,7 @@
 | 1 | Click | User clicca ad in FB/IG (feed, reel, stories, Audience Network). Meta genera `fbclid`; `fbp`/`fbc` sono cookie Pixel (rilevanti sul web, meno nel flusso app puro — contesto, vedi [a-to-z §5](../attribution-a-to-z.md)). Meta = SRN: click-level raw resta dentro Meta. Su Android il ponte è il referrer criptato (step 2). | `fbclid` + `fbp`/`fbc` | Meta Ads Manager (click) | Nessuna a questo step |
 | 2 | Play Store (referrer criptato — LA differenza vs Google) | Meta inserisce nel Play Install Referrer un payload **criptato** con i dati click-level. AppsFlyer lo decripta SOLO se hai configurato la **decryption key** (si genera in Meta app settings / Business Manager) dentro la partner integration AppsFlyer↔Meta. Con key: attribution deterministica click-level via referrer. Senza key: si degrada a self-report Meta (match GAID via claim Meta, granularità peggiore). | referrer criptato | Esito in AppsFlyer (step 4); key si gestisce in Meta app settings + AppsFlyer partner config | **Decryption key installata** — il gradino che Google non ha |
 | 3 | Install + primo open | Identico a 01: `appsflyer_id` nasce (primo open), GAID letto (disponibile di default, revocabile), referrer letto e decriptato. | `appsflyer_id`, GAID, install referrer | AppsFlyer dashboard (install near real-time), raw data export | SDK AppsFlyer integrato + inizializzato al primo open |
-| 4 | Attribution (decisione) | Priorità: referrer Meta decriptato (deterministico) → GAID match su claim self-report Meta → probabilistico. Esito: `media_source = Facebook Ads` (o naming integrazione corrente `[DA VERIFICARE: naming esatto media_source Meta in raw export]`), campaign/adset/ad user-level. | `appsflyer_id`, `fbclid`, GAID | AppsFlyer dashboard + raw export | Partner integration AppsFlyer↔Meta attiva (+ cost data; richiede anche accettazione Advanced Mobile Measurement ToS di Meta per il user-level `[DA VERIFICARE: stato AMM (Advanced Mobile Measurement) ToS Meta 2026]`) |
+| 4 | Attribution (decisione) | Priorità: referrer Meta decriptato (deterministico) → GAID match su claim self-report Meta → probabilistico. Esito: `media_source = Facebook Ads` (o naming integrazione corrente `[DA VERIFICARE: naming esatto media_source Meta in raw export — fonte: AppsFlyer Meta integration doc + raw export reale; owner: Alessandro; trigger: prima di scrivere query BigQuery su media_source Meta]`), campaign/adset/ad user-level. | `appsflyer_id`, `fbclid`, GAID | AppsFlyer dashboard + raw export | Partner integration AppsFlyer↔Meta attiva (+ cost data; richiede anche accettazione Advanced Mobile Measurement ToS di Meta per il user-level `[DA VERIFICARE: stato AMM (Advanced Mobile Measurement) ToS Meta 2026 — fonte: Meta Business ToS + AppsFlyer Meta integration doc; owner: Alessandro; trigger: attivazione user-level Meta su Android]`) |
 | 5 | setCustomerUserId (la colla) | Identico a 01: al login/signup backend `setCustomerUserId(user_id)` → `appsflyer_id ⇄ customer_user_id` viaggiano insieme in ogni evento e nel raw export. | `appsflyer_id ⇄ customer_user_id` | — | Rimando: [a-to-z §3](../attribution-a-to-z.md) (tabella ID) + [§7](../attribution-a-to-z.md) (join). Failure mode portante identica a 01 (vedi sotto) |
 | 6 | Eventi in-app | Eventi → AppsFlyer → forwarding a Meta (App Events). Meta li usa per ottimizzare delivery (Advantage+ app campaigns). **Dedup `event_id`**: se lo stesso evento arriva a Meta da due vie (es. SDK Meta/Pixel E CAPI/forwarding), senza `event_id` identico sulle due copie Meta conta doppio ([a-to-z §5](../attribution-a-to-z.md)). **EMQ (Event Match Quality)**: score /10 in Events Manager — sale con più match key (hashed email/phone, external_id). Monitorarlo = igiene di base. | `appsflyer_id`, `customer_user_id`, eventi | Meta Events Manager (eventi ricevuti + EMQ); AppsFlyer in-app events | Mapping eventi nella partner integration; `event_id` coerente cross-via; advanced matching (hashed PII) attivo |
 | 7 | Contratto firmato | Identico a 01: backend-only finché non parte il ritorno. user_id, valore €, offerta, data firma. PII resta interna. AppsFlyer non lo sa finché non glielo mandi (step 8). | `user_id`, €, offerta | Backend interno | — |
@@ -27,7 +27,7 @@
 
 Riga esempio (stile [a-to-z §7](../attribution-a-to-z.md)):
 
-`af-291 | giulia_05 | Facebook Ads | it_luce_adv+ | android | 45€ | determ.`
+`af-291 | giulia_05 | Facebook Ads | fr_elec_adv+ | android | 45€ | determ.`
 
 La riconosci: `media_source = Facebook Ads` e campaign popolati, `os=android`, `tipo=determ.`. Niente NULL.
 
@@ -39,7 +39,7 @@ La riconosci: `media_source = Facebook Ads` e campaign popolati, `os=android`, `
 
 > ⚠️ **EMQ basso** — poche match key (niente hashed email/phone/external_id) → match rate contratti basso → Meta sottostima le conversioni → ottimizzazione peggiora. Fix: advanced matching attivo, inviare più match key possibile, monitorare EMQ /10 in Events Manager.
 
-> ⚠️ **setCustomerUserId mancante** — `appsflyer_id` e `user_id` scollegati per sempre → contratto invisibile nel join → warehouse cieco. Fix: chiamare `setCustomerUserId(user_id)` al login/signup backend. ([a-to-z §12](../attribution-a-to-z.md))
+> ⚠️ **Identity capture mancante** — senza né `setCustomerUserId(user_id)` né la cattura di `getAppsFlyerUID()` salvata dal backend, l'identity bridge resta vuoto → contratto non collegabile all'install nel warehouse. NB: `setCustomerUserId` marca solo gli eventi **dalla chiamata in poi** (non retro-arricchisce l'install); il retro-collegamento install→utente è compito del bridge first-party. Fix: chiamare `setCustomerUserId(user_id)` al login/signup e/o salvare la relazione `appsflyer_id → user_id` dal backend. ([a-to-z §7](../attribution-a-to-z.md) bridge, [§12](../attribution-a-to-z.md))
 
 ## Differenze vs gemello (01-gads-android)
 
@@ -51,12 +51,12 @@ La riconosci: `media_source = Facebook Ads` e campaign popolati, `os=android`, `
 
 ## Riga BigQuery finale
 
-`af-291 | giulia_05 | Facebook Ads | it_luce_adv+ | android | 45€ | determ.`
+`af-291 | giulia_05 | Facebook Ads | fr_elec_adv+ | android | 45€ | determ.`
 
 Riconoscibile per: `media_source` popolato (mai NULL), `os = android`, `tipo = determ.`. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi [a-to-z §8](../attribution-a-to-z.md) per la meccanica, non applicabile qui).
 
 ## Rimandi
 
 - [a-to-z §3](../attribution-a-to-z.md) (ID), [§5](../attribution-a-to-z.md) (Google vs Meta — cuore di questo scenario), [§6](../attribution-a-to-z.md) (flusso completo), [§7](../attribution-a-to-z.md) (join), [§12](../attribution-a-to-z.md) (errori).
-- View-through: non applicabile come appendice separata (Android deterministico); Meta su Android attribuisce anche 1d view (impression senza click) → nel raw AppsFlyer arriva come attributed touch type = impression `[DA VERIFICARE: campo esatto attributed touch type view-through in raw AppsFlyer]`. Menzione breve, non sezione lunga (lo spec lo esclude esplicitamente).
+- View-through: non applicabile come appendice separata (Android deterministico); Meta su Android attribuisce anche 1d view (impression senza click) → nel raw AppsFlyer arriva come attributed touch type = impression `[DA VERIFICARE: campo esatto attributed touch type view-through in raw AppsFlyer — fonte: AppsFlyer raw data export schema; owner: Alessandro; trigger: analisi view-through in BigQuery]`. Menzione breve, non sezione lunga (lo spec lo esclude esplicitamente).
 - Spec sorgente: `specs/02-meta-android.md`.

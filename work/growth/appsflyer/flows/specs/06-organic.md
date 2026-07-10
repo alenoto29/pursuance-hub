@@ -10,7 +10,7 @@ Meta:
 
 ### Step 1 — Discovery (niente click ad)
 Tre porte d'ingresso principali:
-1. **Ricerca store diretta** ("papernest" / "bollette" in App Store/Play Store) — nessun touchpoint tracciabile a monte.
+1. **Ricerca store diretta** ("papernest" / "facture" in App Store/Play Store) — nessun touchpoint tracciabile a monte.
 2. **SEO / sito web** → pagina papernest → badge "Scarica l'app". QUI c'è una scelta strategica (step 1b).
 3. **Word of mouth / diretto** — zero segnale.
 

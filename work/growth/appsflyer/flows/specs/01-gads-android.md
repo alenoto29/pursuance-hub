@@ -39,7 +39,7 @@ Meta:
 - Failure mode PORTANTE (vedi sotto).
 
 ### Step 6 — Eventi in-app
-- Eventi di valore: `af_complete_registration`, `bolletta_caricata`, `preventivo_generato` (naming reale da definire col team — [DA VERIFICARE naming eventi papernest]).
+- Eventi di valore: `af_complete_registration`, `facture_chargee`, `devis_genere` (naming reale da definire col team — [DA VERIFICARE naming eventi papernest]).
 - SDK → AppsFlyer → forwarding a Google via integrazione: le App Campaign ottimizzano su questi eventi (tROAS/tCPA), non solo su install.
 - Dove lo vedi: AppsFlyer in-app events dashboard; Google Ads (conversioni importate/eventi app).
 - Config: mapping eventi nella partner integration (quali eventi forwardare a Google + con che nome conversione).
@@ -55,7 +55,7 @@ Meta:
 - Config: offline conversion import attivo in Google Ads; pipeline backend → upload (batch o API).
 
 ### Step 9 — Warehouse (riga finale)
-- Riga BigQuery esempio (stile a-to-z §7): `af-847 | marco_01 | googleadwords_int | it_luce_search | android | 40€ | determ.`
+- Riga BigQuery esempio (stile a-to-z §7): `af-847 | marco_01 | googleadwords_int | fr_elec_search | android | 40€ | determ.`
 - Caratteristica riconoscibile: media_source e campaign SEMPRE popolati, mai NULL. Su Android il problema gap allocation non esiste.
 - Config: AppsFlyer raw data export → BigQuery attivo.
 

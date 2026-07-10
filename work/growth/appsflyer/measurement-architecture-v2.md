@@ -51,7 +51,7 @@ dashboard — misura benissimo **il bersaglio sbagliato**.
 Tutti i doc trattano implicitamente "conversione = install". Ma il nostro business è:
 
 ```
-install → registrazione → bolletta/simulazione → lead → (telefonata Ops) → CONTRATTO
+install → registrazione → facture/simulazione → lead → (telefonata Ops) → CONTRATTO
    ↑                                                                          ↑
    qui misura tutto il mondo adtech                    qui stanno i soldi veri
    (secondi)                                           (giorni o settimane dopo,
@@ -67,7 +67,7 @@ alla cieca.
 
 **Conseguenza brutale:** se il segnale che rimandiamo è "install" (l'unico che oggi
 esisterebbe di default), i cannoni imparano a trovare gente brava a *installare
-app* — non gente che *firma contratti luce e gas*. Sono popolazioni diverse.
+app* — non gente che *firma contratti électricité e gaz*. Sono popolazioni diverse.
 Otterremmo CAC bassissimo e valore zero, e nessuna dashboard ce lo direbbe.
 
 ### 2b. La soluzione: l'evento proxy
@@ -75,7 +75,7 @@ Otterremmo CAC bassissimo e valore zero, e nessuna dashboard ce lo direbbe.
 Serve **UN evento precoce che predice il contratto** e che avviene entro 24-48h
 dall'install. Candidati (da validare coi dati funnel esistenti, es. conversion-harness):
 
-- "bolletta caricata" / "simulazione completata"
+- "facture chargée" / "simulazione completata"
 - "lead creato" / "richiesta di richiamata"
 - "registrazione + primo step switch"
 
@@ -311,7 +311,7 @@ Un'architettura di sensori perfetta che ottimizza sul bersaglio sbagliato
    comprare**.
 2. I cannoni di Google e Meta imparano da soli, ma imparano **da quello che gli
    diciamo noi**. Se gli diciamo "bravo, un download!", imparano a trovare gente
-   che scarica. Se gli diciamo "bravo, uno che ha caricato la bolletta!", imparano
+   che scarica. Se gli diciamo "bravo, uno che ha caricato la facture!", imparano
    a trovare gente che poi firma. **La palla giusta vale più del cannone.**
 3. Alcuni che entrano **erano già nostri clienti**: contarli come nuovi è barare
    (con noi stessi). Solo il registro degli account li riconosce.
