@@ -2,24 +2,51 @@
 # Daily PUN forecast refresh — deterministic replica of the /pun-update
 # runtime rules (skills/pun-update/SKILL.md). Registered as a launchd job
 # by scripts/install-launchd.sh; manual runs are safe (idempotent same-day).
+#
+# Runs in a DEDICATED PRODUCTION WORKTREE pinned to PROD_BRANCH, never in the
+# checkout a human is working in. Three properties this buys, each of which
+# broke in production before:
+#
+#   1. Paths. The repo root is asked of git, never counted in `../..` — the
+#      old script hardcoded the depth and silently addressed work/work/seo/...
+#      after work/ moved under work/seo/, so every publish became a no-op.
+#   2. Branch. A scheduled job must not commit onto whatever branch a human
+#      left checked out, nor rebase that branch onto main behind their back.
+#   3. Reachability. The forecast is a function of the 18:30 cutoff, not of
+#      GitHub being up. Generate and commit locally; push is best-effort and
+#      retried by the next run.
+#
+# The forecast is ALWAYS archived and published. `drift` is monitoring, not a
+# publication gate: withholding the days the model finds hard is how a public
+# track record becomes a highlight reel.
 set -uo pipefail
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # .../work/seo/pun-forecast/scripts
-PROJ="$(dirname "$HERE")"                              # .../work/seo/pun-forecast
-REPO="$(cd "$PROJ/../.." && pwd)"                      # repo root
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # <worktree>/work/seo/pun-forecast/scripts
+PROJ="$(dirname "$HERE")"                              # <worktree>/work/seo/pun-forecast
 LOG="$PROJ/.tmp/daily_update.log"
+PROD_BRANCH="${PUN_PROD_BRANCH:-pun-prod}"
+PUBLISH_REF="${PUN_PUBLISH_REF:-main}"
+# overridable so the integration tests can drive the git logic without LightGBM
+PIPELINE_CMD="${PUN_PIPELINE_CMD:-$PROJ/.venv/bin/python $PROJ/run_all.py}"
 
 parse_origin() {
-  grep -Eo 'weekly origin [0-9]{4}-[0-9]{2}-[0-9]{2}' <<<"$1" | tail -1 | awk '{print $3}'
+  grep -Eo 'forecast origin=[0-9]{4}-[0-9]{2}-[0-9]{2}' <<<"$1" | tail -1 | cut -d= -f2
 }
-parse_gate() {
-  grep -Eo 'gate (PASS|FAIL)' <<<"$1" | tail -1 | awk '{print $2}'
+parse_status() {
+  grep -Eo 'status=(champion|degraded|fallback)' <<<"$1" | tail -1 | cut -d= -f2
+}
+parse_drift() {
+  grep -Eo 'drift=(PASS|FAIL)' <<<"$1" | tail -1 | cut -d= -f2
 }
 
 notify() {
   /usr/bin/osascript -e "display notification \"$1\" with title \"pun-update\"" 2>/dev/null || true
 }
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" >>"$LOG"; }
+
+# git, always rooted at the project dir: the pathspecs below are relative to it
+# and cannot drift when the repo is reorganised.
+g() { git -C "$PROJ" "$@"; }
 
 main() {
   mkdir -p "$PROJ/.tmp"
@@ -29,78 +56,101 @@ main() {
   fi
   log "=== run start ==="
 
-  cd "$REPO" || { notify "pun-update: repo missing"; exit 1; }
-  if ! git pull --rebase --autostash origin main >>"$LOG" 2>&1; then
-    git rebase --abort >>"$LOG" 2>&1 || true
-    log "git pull failed — run skipped (rebase aborted, repo restored)"
-    notify "pun-update: git pull failed — run skipped"
+  if ! g rev-parse --git-dir >/dev/null 2>&1; then
+    log "not a git worktree: $PROJ"
+    notify "pun-update: worktree missing"
+    exit 1
+  fi
+  branch="$(g branch --show-current)"
+  if [ "$branch" != "$PROD_BRANCH" ]; then
+    log "refusing to run on branch '$branch' (expected '$PROD_BRANCH') — see scripts/install-launchd.sh"
+    notify "pun-update: wrong branch '$branch' — not run"
     exit 1
   fi
 
-  out="$("$PROJ/.venv/bin/python" "$PROJ/run_all.py" 2>&1)"
-  status=$?
+  # Best effort: pick up approved code and the other laptop's snapshots. A
+  # failure here (GitHub down, no network) must NOT cost us the forecast.
+  if g pull --rebase --autostash origin "$PUBLISH_REF" >>"$LOG" 2>&1; then
+    log "synced with origin/$PUBLISH_REF"
+  else
+    g rebase --abort >>"$LOG" 2>&1 || true
+    log "WARN: pull failed — running on local code, push retried later"
+  fi
+
+  out="$($PIPELINE_CMD 2>&1)"
+  pipeline_status=$?
   printf '%s\n' "$out" >>"$LOG"
-  if [ $status -ne 0 ]; then
-    log "pipeline FAILED (exit $status)"
+  if [ $pipeline_status -ne 0 ]; then
+    log "pipeline FAILED (exit $pipeline_status) — no forecast produced"
     notify "pun-update: pipeline failed — see .tmp/daily_update.log"
     exit 1
   fi
 
   origin="$(parse_origin "$out")"
-  verdict="$(parse_gate "$out")"
-  if [ -z "$origin" ] || [ -z "$verdict" ]; then
-    log "export line not found in pipeline output"
-    notify "pun-update: export line missing — see log"
+  status="$(parse_status "$out")"
+  drift="$(parse_drift "$out")"
+  if [ -z "$origin" ] || [ -z "$status" ] || [ -z "$drift" ]; then
+    log "forecast line not found (origin='$origin' status='$status' drift='$drift')"
+    notify "pun-update: forecast line missing — see log"
     exit 1
   fi
-  log "origin=$origin gate=$verdict"
-
-  if [ "$verdict" = "FAIL" ]; then
-    log "gate FAIL — forecast NOT published (tree left dirty for inspection)"
-    notify "pun-update: gate FAIL origin $origin — NOT published"
-    exit 0
+  log "origin=$origin status=$status drift=$drift"
+  if [ "$drift" = "FAIL" ]; then
+    log "drift FAIL — model losing to seasonal-naive on >=1 horizon; publishing anyway, investigate the backtest"
+  fi
+  if [ "$status" != "champion" ]; then
+    log "status $status — archived with its data-quality holes recorded, not withheld"
   fi
 
-  # Immutability guard: a modified already-tracked snapshot must never be
-  # committed (SKILL.md rule 5). New untracked files ('??') are the safe case.
-  modified="$(git status --porcelain -- work/seo/pun-forecast/data/forecasts/ | grep -v '^??' || true)"
+  # Immutability guard: an already-tracked snapshot must never be re-committed
+  # with different bytes (SKILL.md rule 5). Untracked '??' is the safe case.
+  modified="$(g status --porcelain -- data/forecasts/ | grep -v '^??' || true)"
   if [ -n "$modified" ]; then
-    printf '%s\n' "$modified" | awk '{print $2}' | while read -r f; do git restore -- "$f"; done
+    printf '%s\n' "$modified" | awk '{print $2}' | while read -r f; do g restore -- "$f"; done
     log "immutability guard tripped: $modified"
     notify "pun-update: committed snapshot re-generated differently — restored, NOT pushed"
-    exit 0
+    exit 1
   fi
 
-  if [ -z "$(git status --porcelain -- work/seo/pun-forecast/data/forecasts/ work/seo/pun-forecast/dashboard.json)" ]; then
-    log "no changes to publish"
-    exit 0
-  fi
-
-  git add work/seo/pun-forecast/data/forecasts/ work/seo/pun-forecast/dashboard.json
-  new_snapshot="$(git diff --cached --name-only --diff-filter=A -- work/seo/pun-forecast/data/forecasts/)"
-  if [ -n "$new_snapshot" ]; then
-    msg="add: pun-forecast $origin snapshot"
+  # dashboard.json is gitignored and rebuilt every run — staging it aborts
+  # `git add` with "paths are ignored". The snapshots alone are the product.
+  if [ -n "$(g status --porcelain -- data/forecasts/)" ]; then
+    if ! g add -- data/forecasts/ >>"$LOG" 2>&1; then
+      log "staging failed"
+      notify "pun-update: staging failed — see log"
+      exit 1
+    fi
+    if ! g commit -m "add: pun-forecast $origin snapshot ($status)" >>"$LOG" 2>&1; then
+      log "commit failed"
+      notify "pun-update: commit failed — see log"
+      exit 1
+    fi
+    log "committed $origin ($status)"
   else
-    msg="update: pun-forecast dashboard (origin $origin)"
+    log "snapshot for $origin already committed — nothing new to stage"
   fi
-  if ! git commit -m "$msg" >>"$LOG" 2>&1; then
-    log "commit failed"
-    notify "pun-update: commit failed — see log"
-    exit 1
+
+  # Anything unpushed: today's commit, or a backlog from the days GitHub was
+  # unreachable (2026-07-04, -05, -09).
+  if [ -z "$(g log --oneline "origin/$PUBLISH_REF..HEAD" 2>/dev/null)" ]; then
+    log "nothing to push"
+    notify "pun-update: $origin up to date (status $status, drift $drift)"
+    exit 0
   fi
-  if ! git pull --rebase --autostash origin main >>"$LOG" 2>&1; then
-    git rebase --abort >>"$LOG" 2>&1 || true
-    log "post-commit pull failed (rebase aborted, commit kept locally)"
-    notify "pun-update: pull failed — commit local only"
-    exit 1
+
+  if ! g pull --rebase --autostash origin "$PUBLISH_REF" >>"$LOG" 2>&1; then
+    g rebase --abort >>"$LOG" 2>&1 || true
+    log "pre-push pull failed — commit kept locally, next run retries"
+    notify "pun-update: $origin committed locally, push deferred"
+    exit 0
   fi
-  if ! git push origin main >>"$LOG" 2>&1; then
-    log "push failed (commit kept locally)"
-    notify "pun-update: push failed — commit local only"
-    exit 1
+  if ! g push origin "HEAD:$PUBLISH_REF" >>"$LOG" 2>&1; then
+    log "push failed — commit kept locally, next run retries"
+    notify "pun-update: $origin committed locally, push deferred"
+    exit 0
   fi
-  log "published: $msg"
-  notify "pun-update: $origin published (gate $verdict)"
+  log "published: $origin ($status, drift $drift)"
+  notify "pun-update: $origin published (status $status, drift $drift)"
 }
 
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
