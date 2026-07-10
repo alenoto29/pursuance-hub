@@ -85,7 +85,9 @@ EOF
 }
 
 run_scheduler() { # runs the prod copy; env drives branch + stub pipeline
+  # cutoff 0 by default: the suite must not depend on the wall clock
   PUN_PIPELINE_CMD="$1" PUN_PROD_BRANCH="${2:-pun-prod}" \
+    PUN_CUTOFF_HOUR="${PUN_TEST_CUTOFF:-0}" \
     bash "$SANDBOX/prod/$REL/scripts/daily_update.sh" 2>&1
 }
 
@@ -192,6 +194,26 @@ check "re-run succeeds" "0" "$rc"
 contains "re-run stages nothing new" "$(prod_log)" "already committed"
 check "still one commit for the origin" "1" \
   "$(git -C "$SANDBOX/prod" log --oneline --grep='2026-07-10 snapshot' | wc -l | tr -d ' ')"
+cleanup
+
+# --- 10. pre-cutoff run generates but does not claim the origin --------------
+# The 18:30 slot is missed (laptop asleep) and launchd fires at next wake. If
+# that run committed, the day would be locked as `degraded` and the evening
+# champion forecast would be rejected as an immutability violation.
+setup
+PUN_TEST_CUTOFF=24 run_scheduler "$(stub 2026-07-10 degraded PASS)" >/dev/null
+rc=$?
+check "pre-cutoff run succeeds" "0" "$rc"
+contains "explains the deferral" "$(prod_log)" "NOT published; the 24:30 run owns this origin"
+check "nothing published pre-cutoff" "" "$(pushed_files | grep 'data/forecasts/.*json' || true)"
+[ -f "$SANDBOX/prod/$REL/data/forecasts/2026-07-10.json" ] \
+  && { t=$((t+1)); } || { f=$((f+1)); echo "FAIL: pre-cutoff run must still generate the forecast"; }
+# ...and the cutoff run then commits the champion snapshot over it
+run_scheduler "$(stub 2026-07-10 champion PASS)" >/dev/null
+contains "cutoff run publishes champion" "$(pushed_files)" "$REL/data/forecasts/2026-07-10.json"
+lacks "no immutability violation" "$(prod_log)" "immutability guard tripped"
+check "committed as champion" "add: pun-forecast 2026-07-10 snapshot (champion)" \
+  "$(git -C "$SANDBOX/origin.git" log -1 --pretty=%s main)"
 cleanup
 
 echo "$t passed, $f failed"

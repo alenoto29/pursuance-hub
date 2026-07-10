@@ -26,6 +26,10 @@ PROJ="$(dirname "$HERE")"                              # <worktree>/work/seo/pun
 LOG="$PROJ/.tmp/daily_update.log"
 PROD_BRANCH="${PUN_PROD_BRANCH:-pun-prod}"
 PUBLISH_REF="${PUN_PUBLISH_REF:-main}"
+# Hour (Europe/Rome) from which the D+1 ENTSO-E documents are guaranteed to
+# exist. launchd fires at 18:30; a run missed while the laptop slept fires at
+# the next wake, which can be the following morning.
+CUTOFF_HOUR="${PUN_CUTOFF_HOUR:-18}"
 # overridable so the integration tests can drive the git logic without LightGBM
 PIPELINE_CMD="${PUN_PIPELINE_CMD:-$PROJ/.venv/bin/python $PROJ/run_all.py}"
 
@@ -100,6 +104,18 @@ main() {
   fi
   if [ "$status" != "champion" ]; then
     log "status $status — archived with its data-quality holes recorded, not withheld"
+  fi
+
+  # One snapshot per origin, immutable once committed — so the run that commits
+  # an origin must be the one that had the full information set. A wake-up run
+  # the morning after a missed 18:30 would otherwise lock the day as `degraded`
+  # and get its own evening champion forecast rejected by the guard below.
+  # The uncommitted snapshot on disk is simply overwritten by the 18:30 run.
+  hour=$((10#$(date +%H)))
+  if [ "$hour" -lt "$CUTOFF_HOUR" ]; then
+    log "pre-cutoff run (${hour}h < ${CUTOFF_HOUR}h) — $origin generated ($status), NOT published; the ${CUTOFF_HOUR}:30 run owns this origin"
+    notify "pun-update: pre-cutoff run — $origin generated, not published"
+    exit 0
   fi
 
   # Immutability guard: an already-tracked snapshot must never be re-committed

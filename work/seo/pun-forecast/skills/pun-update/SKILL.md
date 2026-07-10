@@ -34,6 +34,12 @@ Thin orchestration wrapper — all forecasting logic lives in the numbered Pytho
   earlier and those features are NaN in production while the backtest replays
   them from history — training-serving skew. An early run is not forbidden; it
   is honestly labelled `degraded`.
+- **Never COMMIT a pre-cutoff forecast.** One immutable snapshot per origin: the
+  first commit wins, so a morning run would lock the day as `degraded` and get
+  the evening's champion forecast rejected by the immutability guard. Run the
+  pipeline as often as you like before 18:30 — read the numbers, publish
+  nothing. `scripts/daily_update.sh` enforces this itself (`PUN_CUTOFF_HOUR`);
+  when running /pun-update by hand, it is on you. See Runtime Rule 4.
 - **Origin ≠ today.** The origin is derived from the latest available PUN data, which
   can lag the calendar by a day or two. Read the actual origin from the run output /
   git status; never hardcode the date in the commit message.
@@ -52,9 +58,11 @@ Thin orchestration wrapper — all forecasting logic lives in the numbered Pytho
    verdict (`OK: forecast origin=… status=… drift=…`).
 3. Confirm the snapshot `data/forecasts/<origin>.json` is present (new or updated)
    before touching git. `dashboard.json` is gitignored — regenerated, never staged.
-4. **Publish every forecast.** drift FAIL → report the failing horizon(s) and say
-   the backtest needs investigation, then publish anyway. status `degraded` →
-   report which sources were missing; the snapshot already records them.
+4. **Publish every forecast produced at the cutoff — and only those.** Before
+   18:30 Europe/Rome: report the numbers, commit nothing. At/after the cutoff:
+   drift FAIL → report the failing horizon(s), say the backtest needs
+   investigation, publish anyway; status `degraded` → report which sources were
+   missing, publish anyway (the snapshot records them).
 5. **Immutability guard.** `git status data/forecasts/` — if an *already-tracked*
    `*.json` was MODIFIED (not a brand-new untracked file), STOP and warn: re-running
    would overwrite a committed origin. Only commit when the snapshot is a new file
