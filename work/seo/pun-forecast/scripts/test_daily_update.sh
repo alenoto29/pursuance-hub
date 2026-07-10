@@ -173,6 +173,12 @@ check "immutability violation fails the run" "1" "$rc"
 contains "guard tripped" "$(prod_log)" "immutability guard tripped"
 lacks "tampered bytes not committed" \
   "$(git -C "$SANDBOX/prod" show "HEAD:$REL/data/forecasts/2026-07-10.json")" "tampered"
+# the restore must actually happen — a no-op restore leaves the tree dirty and
+# poisons every later run
+check "tampered file restored on disk" "" \
+  "$(git -C "$SANDBOX/prod" status --porcelain -- "$REL/data/forecasts/")"
+lacks "tampered bytes gone from disk" \
+  "$(cat "$SANDBOX/prod/$REL/data/forecasts/2026-07-10.json")" "tampered"
 cleanup
 
 # --- 8. pipeline crash: nothing is published ---------------------------------
@@ -214,6 +220,28 @@ contains "cutoff run publishes champion" "$(pushed_files)" "$REL/data/forecasts/
 lacks "no immutability violation" "$(prod_log)" "immutability guard tripped"
 check "committed as champion" "add: pun-forecast 2026-07-10 snapshot (champion)" \
   "$(git -C "$SANDBOX/origin.git" log -1 --pretty=%s main)"
+cleanup
+
+# --- 11. a pre-cutoff re-run of a committed origin leaves the tree clean ------
+# Every run rewrites the snapshot and created_utc alone changes the bytes. If a
+# pre-cutoff run left that tracked file dirty, the evening run would see an
+# immutability violation and publish nothing.
+setup
+run_scheduler "$(stub 2026-07-10 champion PASS)" >/dev/null    # committed + pushed
+cat >"$SANDBOX/pipeline_rerun.sh" <<EOF
+#!/bin/bash
+echo '{"origin":"2026-07-10","created_utc":"later"}' > "$SANDBOX/prod/$REL/data/forecasts/2026-07-10.json"
+echo "OK: forecast origin=2026-07-10 status=degraded drift=PASS -> x"
+EOF
+chmod +x "$SANDBOX/pipeline_rerun.sh"
+PUN_TEST_CUTOFF=24 run_scheduler "$SANDBOX/pipeline_rerun.sh" >/dev/null
+rc=$?
+check "pre-cutoff re-run succeeds" "0" "$rc"
+check "working tree left clean" "" "$(git -C "$SANDBOX/prod" status --porcelain -- "$REL/data/forecasts/")"
+lacks "not reported as a violation" "$(prod_log)" "immutability guard tripped"
+# the evening run can therefore still publish a fresh origin
+run_scheduler "$(stub 2026-07-11 champion PASS)" >/dev/null
+contains "evening run still publishes" "$(pushed_files)" "$REL/data/forecasts/2026-07-11.json"
 cleanup
 
 echo "$t passed, $f failed"

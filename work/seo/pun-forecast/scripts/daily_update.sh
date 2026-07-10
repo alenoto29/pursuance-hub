@@ -31,7 +31,11 @@ PUBLISH_REF="${PUN_PUBLISH_REF:-main}"
 # the next wake, which can be the following morning.
 CUTOFF_HOUR="${PUN_CUTOFF_HOUR:-18}"
 # overridable so the integration tests can drive the git logic without LightGBM
-PIPELINE_CMD="${PUN_PIPELINE_CMD:-$PROJ/.venv/bin/python $PROJ/run_all.py}"
+if [ -n "${PUN_PIPELINE_CMD:-}" ]; then
+  read -r -a PIPELINE <<<"$PUN_PIPELINE_CMD"
+else
+  PIPELINE=("$PROJ/.venv/bin/python" "$PROJ/run_all.py")   # array: PROJ may contain spaces
+fi
 
 parse_origin() {
   grep -Eo 'forecast origin=[0-9]{4}-[0-9]{2}-[0-9]{2}' <<<"$1" | tail -1 | cut -d= -f2
@@ -81,7 +85,7 @@ main() {
     log "WARN: pull failed — running on local code, push retried later"
   fi
 
-  out="$($PIPELINE_CMD 2>&1)"
+  out="$("${PIPELINE[@]}" 2>&1)"
   pipeline_status=$?
   printf '%s\n' "$out" >>"$LOG"
   if [ $pipeline_status -ne 0 ]; then
@@ -106,6 +110,21 @@ main() {
     log "status $status — archived with its data-quality holes recorded, not withheld"
   fi
 
+  # Every run rewrites data/forecasts/<origin>.json, and created_utc alone makes
+  # the bytes differ. Restore any already-committed snapshot the pipeline just
+  # touched BEFORE deciding anything else: leaving it dirty would hand the
+  # evening run a modified tracked file and cost it its publish.
+  modified="$(g status --porcelain -- data/forecasts/ | grep -v '^??' || true)"
+  if [ -n "$modified" ]; then
+    # --porcelain prints paths relative to the repo ROOT, not to -C's cwd, so
+    # the restore has to be issued from the root or it silently no-ops.
+    root="$(g rev-parse --show-toplevel)"
+    printf '%s\n' "$modified" | awk '{print $2}' | while read -r f; do
+      git -C "$root" restore -- "$f"
+    done
+    log "restored already-committed snapshot(s) the run re-generated: $modified"
+  fi
+
   # One snapshot per origin, immutable once committed — so the run that commits
   # an origin must be the one that had the full information set. A wake-up run
   # the morning after a missed 18:30 would otherwise lock the day as `degraded`
@@ -118,11 +137,9 @@ main() {
     exit 0
   fi
 
-  # Immutability guard: an already-tracked snapshot must never be re-committed
-  # with different bytes (SKILL.md rule 5). Untracked '??' is the safe case.
-  modified="$(g status --porcelain -- data/forecasts/ | grep -v '^??' || true)"
+  # Past the cutoff, a re-generated committed origin is a real violation: the
+  # published bytes are the product and something upstream of them changed.
   if [ -n "$modified" ]; then
-    printf '%s\n' "$modified" | awk '{print $2}' | while read -r f; do g restore -- "$f"; done
     log "immutability guard tripped: $modified"
     notify "pun-update: committed snapshot re-generated differently — restored, NOT pushed"
     exit 1
