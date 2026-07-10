@@ -77,7 +77,7 @@
   <div class="card full"><h2>Il modello sbaglia meno delle alternative ingenue, su tutti e 7 i giorni</h2>
     <div class="legend">
       <span><i class="swatch" style="background:var(--accent)"></i>modello</span>
-      <span><i class="swatch" style="background:#8b949e"></i>«come 7 giorni fa» (il rivale del gate)</span>
+      <span><i class="swatch" style="background:#8b949e"></i>«come 7 giorni fa» (il rivale nel drift monitor)</span>
       <span><i class="swatch" style="background:#5a6470"></i>«domani come oggi»</span>
     </div>
     <div id="mae_chart"></div>
@@ -272,7 +272,7 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
       `<td>${r.n}</td><td class="${r.in_target?"pass":"fail"}">${r.in_target?"sì":"no"}</td></tr>`).join("");
   const da = bt.diagnostics && bt.diagnostics.hourly_day_ahead;
   document.getElementById("diag").textContent = da ?
-    `Diagnostica motore (NON gate): day-ahead orario MAE ${fmt(da.mae,2)} €/MWh su ${da.n} ore.` : "";
+    `Diagnostica motore (NON entra nel drift): day-ahead orario MAE ${fmt(da.mae,2)} €/MWh su ${da.n} ore.` : "";
 
   // confronto con/senza ENTSO-E (presente solo se il comparison run esiste)
   const ec = d.entsoe_comparison;
@@ -288,9 +288,13 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
 
   // track record
   const t = d.track_record;
-  document.getElementById("track_summary").textContent =
+  const bs = t.by_status || {};
+  const statusMix = Object.keys(bs).sort().map(k=>`${bs[k]} ${k}`).join(" · ");
+  document.getElementById("track_summary").innerHTML =
     `${t.n_forecasts} previsioni archiviate · ${t.n_scored} giorni verificati · coverage banda ` +
-    (t.coverage_overall==null ? "—" : fmt(t.coverage_overall*100)+"%");
+    (t.coverage_overall==null ? "—" : fmt(t.coverage_overall*100)+"%") +
+    (statusMix ? `<br><span class="muted">qualità dei dati all'origine: ${statusMix} ` +
+      `— «unknown» = archiviata prima che lo status venisse registrato, non «champion»</span>` : "");
   const scored = t.rows.filter(r=>r.actual!=null);
   // grafico 2 linee: una previsione per data (orizzonte più corto disponibile)
   const byDate = {};
@@ -298,14 +302,19 @@ fetch("dashboard.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   const tpts = Object.keys(byDate).sort().map(dt=>({
     label: dt.slice(5), predicted: byDate[dt].p50, actual: byDate[dt].actual }));
   if (tpts.length) twoLineChart(document.getElementById("track_chart"), tpts);
+  // lo status viaggia con la riga: una previsione fatta con dati mancanti non
+  // deve sembrare identica a una fatta con l'informazione completa
+  const stCls = s => s === "champion" ? "pass" : s === "unknown" ? "muted" : "fail";
   document.getElementById("track_table").innerHTML = scored.length ?
-    "<tr><th>origine</th><th>giorno</th><th>p50 previsto</th><th>reale</th><th>err ass.</th><th>in banda</th></tr>" +
-    scored.map(r=>`<tr><td>${r.origin}</td><td>${r.date} (D+${r.horizon})</td><td>${fmt(r.p50)}</td>`+
+    "<tr><th>origine</th><th>status</th><th>giorno</th><th>p50 previsto</th><th>reale</th><th>err ass.</th><th>in banda</th></tr>" +
+    scored.map(r=>`<tr><td>${r.origin}</td>`+
+      `<td class="${stCls(r.status)}">${r.status||"unknown"}</td>`+
+      `<td>${r.date} (D+${r.horizon})</td><td>${fmt(r.p50)}</td>`+
       `<td>${fmt(r.actual)}</td><td>${fmt(r.abs_err_p50)}</td>`+
       `<td class="${r.in_band?"pass":"fail"}">${r.in_band?"✓":"✗"}</td></tr>`).join("")
     : "<tr><td class='muted'>nessuna previsione ancora verificabile</td></tr>";
 
-  // trend 30g — sezione separata, nessun ruolo nel gate
+  // trend 30g — sezione separata, nessun ruolo nel drift
   if (d.trend_30d && d.trend_30d.length)
     lineChart(document.getElementById("trend_chart"),
       d.trend_30d.map(r=>({p10:r.lo, p50:r.pred, p90:r.hi, label:String(r.date).slice(5)})), 1100, 200);
