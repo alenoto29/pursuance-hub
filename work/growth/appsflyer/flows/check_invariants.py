@@ -20,6 +20,8 @@ from pathlib import Path
 FLOWS_DIR = Path(__file__).parent
 FILES = sorted(FLOWS_DIR.glob("0*.md")) + [FLOWS_DIR / "attribution-flows.html",
                                            FLOWS_DIR.parent / "attribution-a-to-z.md"]
+# Companion HTML: scan testuale leggero (struttura <table>, non i parser BQ) — anti-regressione modello.
+COMPANION = [FLOWS_DIR / "flussi-per-manager.html", FLOWS_DIR.parent / "attribution-flow-map.html"]
 
 BQ_MD_RE = re.compile(r"`([^`\n|]+\|[^`\n]+\|[^`\n]+\|[^`\n]+\|[^`\n]+\|[^`\n]+\|[^`\n]+)`")
 BQ_JS_RE = re.compile(r'\{\s*"af":\s*"[^"]*",\s*"u":\s*"[^"]*",\s*"ms":\s*"([^"]*)",\s*"camp":\s*"[^"]*",\s*"os":\s*"[^"]*",\s*"v":\s*"[^"]*",\s*"t":\s*"([^"]*)"')
@@ -75,6 +77,17 @@ def main():
                 fails.append(f"{path.name}:{i}: I5 — 'scollegati per sempre' (il bridge retro-collega, vedi ADR)")
         for mk in malformed_markers(path, text):
             warns.append(f"{path.name}: marker sotto-specificato (manca fonte/owner/trigger) → {mk}…")
+
+    # Companion HTML: scan testuale anti-regressione (table cell NULL person-row + mito CUID)
+    for path in COMPANION:
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if re.search(r">\s*NULL\s*</td>", text):
+            fails.append(f"{path.name}: I2 — cella tabella media_source/campaign = NULL (usare 'organic'/'—')")
+        for i, line in enumerate(text.splitlines(), 1):
+            if "scollegat" in line and "per sempre" in line:
+                fails.append(f"{path.name}:{i}: I5 — 'scollegati per sempre' (il bridge retro-collega, vedi ADR)")
 
     print(f"[info] marker DA VERIFICARE totali: {dv_total}")
     if warns:
