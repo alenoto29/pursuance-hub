@@ -43,8 +43,8 @@ Tre porte d'ingresso principali:
 - (a) AppsFlyer S2S contratto comunque → cohort LTV organic (benchmark qualità: LTV organic vs paid per canale = domanda ricorrente del management).
 
 ### Step 9 — Warehouse: la baseline
-- Riga esempio: `af-104 | sara_06 | organic | NULL | ios | 51€ | organic`.
-- NB: campaign NULL qui è NORMALE (non è il NULL SKAN di 04/05 — distinguere: `media_source=organic` ≠ `media_source=NULL`). Il NULL SKAN è "paid non matchato"; organic è "nessun paid in gioco".
+- Riga esempio: `af-104 | sara_06 | organic | — | ios | 51€ | organic` (colonna media_source mostrata = `media_source_normalized`; nel raw export organico i campi attribution sono vuoti — COALESCE dichiarato, a-to-z §7).
+- NB: `campaign` vuota qui è NORMALE (l'organico non ha campagna). Vero organico e paid non riconosciuto restano indistinguibili a livello riga — la quota paid si stima solo nel mart aggregato (a-to-z §8), mai riclassificando la riga-persona.
 - Valore strategico: organic = **baseline per incrementality** (a-to-z §2) — il geo holdout confronta proprio "cosa succede all'organico quando spengo il paid".
 
 ## Failure modes

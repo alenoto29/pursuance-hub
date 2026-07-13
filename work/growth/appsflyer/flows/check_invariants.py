@@ -5,7 +5,9 @@ Scansiona i 6 MD flow + attribution-a-to-z.md + attribution-flows.html.
 Exit 1 su violazione. Invarianti (dall'ADR):
   I1  nessun record SKAN contiene appsflyer_id/CUID/user id
       → proxy: nessuna riga BQ user-level con tipo contenente "SKAN"
-  I2  nessuna riga user-level usa media_source = NULL
+  I2  nessuna riga user-level con media_source_normalized NULL/vuoto
+      (le righe esempio nei doc mostrano la colonna normalized; il RAW
+      può essere vuoto — report organici — e va preservato, mai falsificato)
   I3  nessuna campagna modellata assegnata a una persona
       → proxy: nessuna riga BQ user-level con tipo "skan_modeled"
   I5  spiegazioni CUID: mai "scollegati per sempre" (il bridge retro-collega)
@@ -68,8 +70,8 @@ def main():
         for ms, tipo in bq_rows(path, text):
             if "SKAN" in tipo:
                 fails.append(f"{path.name}: I1 — riga user-level con tipo SKAN ({ms} | {tipo})")
-            if ms.strip("*") == "NULL":
-                fails.append(f"{path.name}: I2 — riga user-level con media_source=NULL (tipo {tipo})")
+            if ms.strip("*") in ("NULL", ""):
+                fails.append(f"{path.name}: I2 — riga user-level con media_source_normalized NULL/vuoto (tipo {tipo})")
             if "skan_modeled" in tipo:
                 fails.append(f"{path.name}: I3 — skan_modeled assegnato a una persona")
         for i, line in enumerate(text.splitlines(), 1):
@@ -84,7 +86,7 @@ def main():
             continue
         text = path.read_text(encoding="utf-8")
         if re.search(r">\s*NULL\s*</td>", text):
-            fails.append(f"{path.name}: I2 — cella tabella media_source/campaign = NULL (usare 'organic'/'—')")
+            fails.append(f"{path.name}: I2 — cella tabella media_source/campaign = NULL (mostrare la colonna normalized: 'organic'/'—')")
         for i, line in enumerate(text.splitlines(), 1):
             if "scollegat" in line and "per sempre" in line:
                 fails.append(f"{path.name}:{i}: I5 — 'scollegati per sempre' (il bridge retro-collega, vedi ADR)")

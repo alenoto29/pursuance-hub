@@ -7,7 +7,7 @@
 
 - Caso base, il più semplice dei 6: Android ha il ponte Play Install Referrer che iOS non ha → match deterministico pieno.
 - Google è SRN (click-level raw resta dentro Google), ma il referrer trasporta `gclid` + campaign info oltre l'install → AppsFlyer attribuisce deterministicamente.
-- Nessun problema di gap allocation: `media_source` e `campaign` SEMPRE popolati, mai NULL.
+- Nessun problema di gap allocation: install attribuito → report non-organic con `media_source` e `campaign` popolati dall'export.
 - Cieco solo se: auto-tagging OFF (muore offline import), `setCustomerUserId` mancante (muore join warehouse), eventi non forwardati a Google (App Campaign ottimizza su install).
 
 ## Viaggio dati (spina dorsale)
@@ -22,13 +22,13 @@
 | 6 | Eventi in-app | Eventi di valore: `af_complete_registration`, `facture_chargee`, `devis_genere` (naming reale da definire col team — `[DA VERIFICARE: naming eventi papernest FR (af_complete_registration, facture_chargee, devis_genere) — fonte: team growth/dev papernest FR; owner: Alessandro; trigger: prima del mapping eventi nella partner integration]`). SDK → AppsFlyer → forwarding a Google via integrazione: le App Campaign ottimizzano su questi eventi (tROAS/tCPA), non solo su install. | `appsflyer_id`, `customer_user_id`, eventi | AppsFlyer in-app events dashboard; Google Ads (conversioni importate/eventi app) | Mapping eventi nella partner integration (quali eventi forwardare a Google + con che nome conversione) |
 | 7 | Contratto firmato | Backend: user_id, valore €, offerta, data firma. PII resta interna. AppsFlyer non lo sa finché non glielo mandi (step 8). | `user_id`, €, offerta | Backend interno | — |
 | 8 | S2S ritorno (dove i gemelli divergono di più) | (a) **AppsFlyer S2S event** `contratto_firmato` con `appsflyer_id` + `customer_user_id` + revenue → alimenta cohort LTV e SSOT. (b) **Google offline conversion import**: contratto caricato con `gclid` + timestamp del click originale → Google impara che quel click è finito in contratto (Search/YouTube). Per le App Campaign il segnale principale resta l'evento in-app forwardato (a), il gclid upload copre soprattutto flussi web/Search. `[DA VERIFICARE: canale esatto Enhanced Conversions for Leads vs offline conversion import per il caso app-first papernest — fonte: Google Ads help (Enhanced Conversions for Leads / offline conversion import); owner: Alessandro; trigger: setup del ritorno S2S verso Google]` | `appsflyer_id`, `customer_user_id`, `gclid`, revenue | Google Ads → conversioni (colonna conv. importate); AppsFlyer cohort report | Offline conversion import attivo in Google Ads; pipeline backend → upload (batch o API) |
-| 9 | Warehouse (riga finale) | AppsFlyer raw export → BigQuery: riga join con `appsflyer_id ⇄ customer_user_id`. Caratteristica riconoscibile: `media_source` e campaign SEMPRE popolati, mai NULL. Su Android il problema gap allocation non esiste. | `appsflyer_id`, `customer_user_id`, `media_source`, campaign | BigQuery (join finale) | AppsFlyer raw data export → BigQuery attivo |
+| 9 | Warehouse (riga finale) | AppsFlyer raw export → BigQuery: riga join con `appsflyer_id ⇄ customer_user_id`. Caratteristica riconoscibile: install attribuito → `media_source` e campaign popolati dall'export (report non-organic). Su Android il problema gap allocation non esiste. | `appsflyer_id`, `customer_user_id`, `media_source`, campaign | BigQuery (join finale) | AppsFlyer raw data export → BigQuery attivo |
 
 Riga esempio (stile [a-to-z §7](../attribution-a-to-z.md)):
 
 `af-847 | marco_01 | googleadwords_int | fr_elec_search | android | 40€ | determ.`
 
-La riconosci: `media_source = googleadwords_int` e campaign popolati, os=android, tipo=determ. Niente NULL.
+La riconosci: `media_source = googleadwords_int` e campaign popolati, os=android, tipo=determ.
 
 ## Failure modes
 
@@ -48,7 +48,7 @@ La riconosci: `media_source = googleadwords_int` e campaign popolati, os=android
 
 `af-847 | marco_01 | googleadwords_int | fr_elec_search | android | 40€ | determ.`
 
-Riconoscibile per: `media_source` e campaign SEMPRE popolati (mai NULL), `os = android`, `tipo = determ.`. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi [a-to-z §8](../attribution-a-to-z.md) per la meccanica, non applicabile qui).
+Riconoscibile per: `media_source` e campaign popolati dall'export (install attribuito → report non-organic), `os = android`, `tipo = determ.`. Su Android il problema gap allocation non esiste — niente quota unattributed da allocare statisticamente (vedi [a-to-z §8](../attribution-a-to-z.md) per la meccanica, non applicabile qui).
 
 ## Rimandi
 

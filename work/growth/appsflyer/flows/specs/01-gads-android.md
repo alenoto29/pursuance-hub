@@ -56,12 +56,12 @@ Meta:
 
 ### Step 9 — Warehouse (riga finale)
 - Riga BigQuery esempio (stile a-to-z §7): `af-847 | marco_01 | googleadwords_int | fr_elec_search | android | 40€ | determ.`
-- Caratteristica riconoscibile: media_source e campaign SEMPRE popolati, mai NULL. Su Android il problema gap allocation non esiste.
+- Caratteristica riconoscibile: install attribuito → media_source e campaign popolati dall'export (report non-organic; il raw dei non attribuiti può essere vuoto — si normalizza a `organic` in colonna derivata, a-to-z §7). Su Android il problema gap allocation non esiste.
 - Config: AppsFlyer raw data export → BigQuery attivo.
 
 ## Failure modes
 
-1. **setCustomerUserId mancante** → appsflyer_id e user_id scollegati per sempre → contratto invisibile nel join → warehouse cieco. (a-to-z §12)
+1. **Identity capture mancante** (né `setCustomerUserId` né cattura `getAppsFlyerUID()` dal backend) → identity bridge vuoto → contratto non collegabile all'install nel warehouse. NB: `setCustomerUserId` marca solo gli eventi dalla chiamata in poi; il retro-collegamento install→utente è compito del bridge first-party. (a-to-z §7 bridge, §12)
 2. **Auto-tagging OFF** → niente gclid → offline conversion import impossibile → Google ottimizza cieco sul valore reale.
 3. **Eventi non forwardati a Google** → App Campaign ottimizza su install anziché su valore → traffico basso-intent.
 

@@ -147,7 +147,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
     "tldr": [
       "Caso base, il più semplice dei 6: Android ha il ponte Play Install Referrer che iOS non ha → match deterministico pieno.",
       "Google è SRN (click-level raw resta dentro Google), ma il referrer trasporta <code>gclid</code> + campaign info oltre l'install → AppsFlyer attribuisce deterministicamente.",
-      "Nessun problema di gap allocation: <code>media_source</code> e <code>campaign</code> SEMPRE popolati, mai NULL.",
+      "Nessun problema di gap allocation: install attribuito → report non-organic con <code>media_source</code> e <code>campaign</code> popolati dall'export.",
       "Cieco solo se: auto-tagging OFF (muore offline import), <code>setCustomerUserId</code> mancante (muore join warehouse), eventi non forwardati a Google (App Campaign ottimizza su install)."
     ],
     "steps": [
@@ -248,7 +248,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
       {
         "n": "9",
         "name": "Warehouse (riga finale)",
-        "what": "AppsFlyer raw export → BigQuery: riga join con <code>appsflyer_id ⇄ customer_user_id</code>. Caratteristica riconoscibile: <code>media_source</code> e campaign SEMPRE popolati, mai NULL. Su Android il problema gap allocation non esiste.",
+        "what": "AppsFlyer raw export → BigQuery: riga join con <code>appsflyer_id ⇄ customer_user_id</code>. Caratteristica riconoscibile: install attribuito → <code>media_source</code> e campaign popolati dall'export (report non-organic). Su Android il problema gap allocation non esiste.",
         "ids": [
           "appsflyer_id",
           "customer_user_id",
@@ -285,7 +285,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
         "tcls": "g"
       }
     ],
-    "bqNote": "Riconoscibile per: <code>media_source</code> e campaign SEMPRE popolati (mai NULL), <code>os = android</code>, <code>tipo = determ.</code>. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> per la meccanica, non applicabile qui).",
+    "bqNote": "Riconoscibile per: <code>media_source</code> e campaign popolati dall'export (install attribuito → report non-organic), <code>os = android</code>, <code>tipo = determ.</code>. Su Android il problema gap allocation non esiste — niente quota unattributed da allocare statisticamente (vedi <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> per la meccanica, non applicabile qui).",
     "differ": [
       "Referrer Google = in chiaro; referrer Meta = criptato (serve decryption key da Business Manager).",
       "Ritorno: Google = offline conversions con <code>gclid</code>; Meta = CAPI con hashed PII + <code>event_id</code> dedup + EMQ.",
@@ -306,7 +306,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
       "Stessa ossatura di 01-gads-android (Android = referrer → match deterministico), con un gradino in più: il referrer Meta è <b>criptato</b>, serve la <b>decryption key</b> in AppsFlyer↔Meta partner integration.",
       "Con key: attribution click-level via referrer, granularità piena. Senza key: si degrada a self-report Meta (match GAID via claim), granularità e affidabilità peggiori — è il failure mode portante di questo scenario.",
       "Cieco su: doppio conteggio Pixel⇄CAPI se <code>event_id</code> mancante (ROAS gonfiato dentro Meta), EMQ basso (sottostima conversioni → ottimizzazione peggiora), <code>setCustomerUserId</code> mancante (join warehouse muore).",
-      "Nessun problema di gap allocation: <code>media_source</code> popolato, no slice NULL (come 01).",
+      "Nessun problema di gap allocation: install attribuito → <code>media_source</code> popolato dall'export (come 01).",
       "View-through pesa più di Google (feed/reel) anche su Android: Meta attribuisce 1d view oltre al click."
     ],
     "steps": [
@@ -449,7 +449,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
         "tcls": "g"
       }
     ],
-    "bqNote": "Riconoscibile per: <code>media_source</code> popolato (mai NULL), <code>os = android</code>, <code>tipo = determ.</code>. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> per la meccanica, non applicabile qui).",
+    "bqNote": "Riconoscibile per: <code>media_source</code> popolato dall'export (install attribuito → report non-organic), <code>os = android</code>, <code>tipo = determ.</code>. Su Android il problema gap allocation non esiste — niente quota unattributed da allocare statisticamente (vedi <a href=\"../attribution-a-to-z.md\">a-to-z §8</a> per la meccanica, non applicabile qui).",
     "differ": [
       "Referrer criptato + decryption key (Google: referrer in chiaro, no key).",
       "Ritorno via CAPI + hashed PII + <code>event_id</code> dedup + EMQ (Google: <code>gclid</code> + offline conversion import).",
@@ -623,7 +623,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
       "Forte sullo slice deterministico (ATT granted + IDFA match, ~13-35% opt-in) e su SKAN aggregato (campagna-level via secondary postback endpoint); cieco user-level sul resto.",
       "Mai una vista unica user-level completa: AppsFlyer (slice 1-2 + report SKAN separato) e Google Ads (suoi numeri modellati) dicono numeri diversi by design.",
       "Il ritorno verso Google è più povero che su Android (gclid non esiste post-store): offline conversion import copre solo flussi web; per traffico app si accetta il segnale debole e si compensa con incrementality.",
-      "Warehouse a 4 oggetti (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a>): la riga user-level determ è popolata (<code>google_ads | fr_elec_search | ios</code>); gli install non riconosciuti finiscono <code>media_source_raw = organic</code> (mai <code>NULL</code>). La campagna per quegli install NON si scrive sulla persona — si stima nel mart aggregato (§8). La \"riga slice SKAN\" con identità NON esiste: i postback SKAN non contengono <code>appsflyer_id</code>/CUID."
+      "Warehouse a 4 oggetti (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a>): la riga user-level determ è popolata (<code>google_ads | fr_elec_search | ios</code>); gli install non riconosciuti arrivano nel report raw organico con i campi attribution vuoti → <code>media_source_normalized = 'organic'</code> (COALESCE dichiarato, §7). La campagna per quegli install NON si scrive sulla persona — si stima nel mart aggregato (§8). La \"riga slice SKAN\" con identità NON esiste: i postback SKAN non contengono <code>appsflyer_id</code>/CUID."
     ],
     "steps": [
       {
@@ -724,7 +724,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
         "ids": [
           "fr_elec_search"
         ],
-        "seen": "ios<code>); install non riconosciuti → </code>media_source_raw = organic<code>, </code>observed_status = unattributed<code> (mai </code>NULL<code>). Fact SKAN aggregata: separata, zero identità. Mart: gap allocation campagna×giorno, peso CV, flag </code>skan_modeled` — meccanica in <a href=\"../attribution-a-to-z.md\">a-to-z §8</a>, NON riderivare. La campagna stimata resta nel mart, mai scritta sulla riga-persona.",
+        "seen": "ios<code>); install non riconosciuti → raw vuoto (report organico) normalizzato a </code>organic<code>, </code>observed_status = unattributed<code>. Fact SKAN aggregata: separata, zero identità. Mart: gap allocation campagna×giorno, peso CV, flag </code>skan_modeled` — meccanica in <a href=\"../attribution-a-to-z.md\">a-to-z §8</a>, NON riderivare. La campagna stimata resta nel mart, mai scritta sulla riga-persona.",
         "cfg": "<code>appsflyer_id</code>, <code>customer_user_id</code>, <code>media_source_raw</code> (fact user-level); SKAN → fact aggregata"
       }
     ],
@@ -773,7 +773,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
         "tcls": "g"
       }
     ],
-    "bqNote": "Le riconosci: nella fact user-level <code>media_source_raw</code> è <b>sempre popolato</b> (<code>google_ads</code> se riconosciuto, <code>organic</code> se no) — <code>NULL</code> non esiste qui. Per af-518 sappiamo con certezza chi è, quando ha installato e che ha firmato (osservato); da quale campagna Google arriva è <b>stima aggregata</b> nel mart (§8, <code>skan_modeled</code>), MAI scritta su questa riga. Non esiste una riga-persona con <code>media_source = NULL</code> né con <code>tipo = slice SKAN</code>: i postback SKAN sono aggregati e senza identità.",
+    "bqNote": "Le riconosci: la colonna mostrata è <code>media_source_normalized</code>, <b>sempre valorizzata</b> (<code>google_ads</code> se riconosciuto, <code>organic</code> se no) — il raw sottostante può essere vuoto (report organico) e si preserva così com'è (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a>). Per af-518 sappiamo con certezza chi è, quando ha installato e che ha firmato (osservato); da quale campagna Google arriva è <b>stima aggregata</b> nel mart (§8, <code>skan_modeled</code>), MAI scritta su questa riga. Non esiste una riga-persona con <code>media_source_normalized</code> NULL né con <code>tipo = slice SKAN</code>: i postback SKAN sono aggregati e senza identità.",
     "differ": [
       "Dipendenza SKAN: Google MEDIA (compensa con search intent + first-party), Meta ALTA (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>).",
       "Ritorno: Google <code>gclid</code>/Enhanced Conversions (web-centrico), Meta CAPI (PII-centrico, più adatto al caso papernest app).",
@@ -951,7 +951,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
         "tcls": "g"
       }
     ],
-    "bqNote": "Le riconosci: nella fact user-level <code>media_source_raw</code> è <b>sempre popolato</b> (<code>meta</code> se riconosciuto, <code>organic</code> se no) — <code>NULL</code> non esiste qui. Per af-518 osserviamo chi/quando/firma; la campagna Meta di provenienza è <b>stima aggregata</b> nel mart (§8, <code>skan_modeled</code>), mai scritta sulla riga. Quota <code>unattributed</code> più alta che in 04 → il mart pesa di più. Nessuna riga-persona con <code>media_source = NULL</code> né <code>tipo = slice SKAN</code>: SKAN/AEM sono aggregati e senza identità.",
+    "bqNote": "Le riconosci: la colonna mostrata è <code>media_source_normalized</code>, <b>sempre valorizzata</b> (<code>meta</code> se riconosciuto, <code>organic</code> se no) — il raw sottostante può essere vuoto (report organico) e si preserva così com'è (<a href=\"../attribution-a-to-z.md\">a-to-z §7</a>). Per af-518 osserviamo chi/quando/firma; la campagna Meta di provenienza è <b>stima aggregata</b> nel mart (§8, <code>skan_modeled</code>), mai scritta sulla riga. Quota <code>unattributed</code> più alta che in 04 → il mart pesa di più. Nessuna riga-persona con <code>media_source_normalized</code> NULL né <code>tipo = slice SKAN</code>: SKAN/AEM sono aggregati e senza identità.",
     "differ": [
       "Dipendenza SKAN: ALTA vs media (<a href=\"../attribution-a-to-z.md\">a-to-z §5</a>).",
       "Finestra: 7d click / 1d view rigida vs data-driven → problema ciclo lungo più acuto qui.",
@@ -1023,7 +1023,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
       {
         "n": "4",
         "name": "Attribution: il residuo",
-        "what": "AppsFlyer cerca match dentro le lookback window (click/impression dei canali integrati) → <b>nessun match</b> → <code>media_source = organic</code>. Organic = bucket di default, non misurazione positiva: contiene vera discovery, WOM, ma anche TUTTI i fallimenti di attribution degli altri scenari (SDK ASA rotto → ASA finisce qui; referrer perso → idem). Organic che cresce può = marketing che funziona O tracking che si rompe. Config: nessuna per \"attivare\" organic; igiene = config corretta degli ALTRI canali (ogni fix altrui pulisce organic).",
+        "what": "AppsFlyer cerca match dentro le lookback window (click/impression dei canali integrati) → <b>nessun match</b> → bucket <b>Organic</b> (così in dashboard; nel raw export i campi attribution restano vuoti → <code>media_source_normalized = 'organic'</code>, <a href=\"../attribution-a-to-z.md\">a-to-z §7</a>). Organic = bucket di default, non misurazione positiva: contiene vera discovery, WOM, ma anche TUTTI i fallimenti di attribution degli altri scenari (SDK ASA rotto → ASA finisce qui; referrer perso → idem). Organic che cresce può = marketing che funziona O tracking che si rompe. Config: nessuna per \"attivare\" organic; igiene = config corretta degli ALTRI canali (ogni fix altrui pulisce organic).",
         "ids": [
           "appsflyer_id",
           "media_source = organic"
@@ -1068,11 +1068,11 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
       {
         "n": "9",
         "name": "Warehouse: la baseline",
-        "what": "Riga esempio: <code>af-104 | sara_06 | organic | — | ios | 51€ | organic</code>. NB: <code>campaign</code> vuoto è NORMALE (l'organico non ha campagna). Attenzione al punto sottile: nel modello a 4 oggetti (§7) <code>media_source_raw = organic</code> contiene SIA il vero organico SIA il paid iOS non riconosciuto — <b>indistinguibili a livello riga</b>. La quota \"in realtà paid\" dentro l'organic si stima solo nel mart aggregato (§8), mai riclassificando la riga-persona. Valore strategico: organic = baseline per incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>) — il geo holdout confronta \"cosa succede all'organico quando spengo il paid\".",
+        "what": "Riga esempio: <code>af-104 | sara_06 | organic | — | ios | 51€ | organic</code> (colonna mostrata = <code>media_source_normalized</code>; nel raw export organico i campi attribution sono vuoti). NB: <code>campaign</code> vuoto è NORMALE (l'organico non ha campagna). Attenzione al punto sottile: nel modello a 4 oggetti (§7) <code>media_source_normalized = 'organic'</code> contiene SIA il vero organico SIA il paid iOS non riconosciuto — <b>indistinguibili a livello riga</b>. La quota \"in realtà paid\" dentro l'organic si stima solo nel mart aggregato (§8), mai riclassificando la riga-persona. Valore strategico: organic = baseline per incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>) — il geo holdout confronta \"cosa succede all'organico quando spengo il paid\".",
         "ids": [
           "appsflyer_id",
           "customer_user_id",
-          "media_source_raw = organic",
+          "media_source_normalized = organic (raw vuoto)",
           "campaign vuoto"
         ],
         "seen": "BigQuery (fact user-level, §7)",
@@ -1110,7 +1110,7 @@ const SCENARIOS = /* GENERATO da generate_flows_html.py — NON editare a mano, 
         "note": "a-to-z §7 per la struttura a 4 oggetti"
       }
     ],
-    "bqNote": "La riconosci: <code>media_source_raw = organic</code> (popolato — <code>NULL</code> non esiste nel raw), <code>campaign</code> vuoto (l'organico non ha campagna), <code>tipo = organic</code>. Punto chiave del modello a 4 oggetti: questa stessa riga <code>organic</code> può essere vero organico O paid iOS non riconosciuto — a livello riga sono indistinguibili; la quota paid si stima solo nel mart (§8). Organic = baseline per incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>).",
+    "bqNote": "La riconosci: <code>media_source_normalized = 'organic'</code> (nel raw export organico i campi attribution sono vuoti — la normalizzazione è il COALESCE dichiarato, <a href=\"../attribution-a-to-z.md\">a-to-z §7</a>), <code>campaign</code> vuoto (l'organico non ha campagna), <code>tipo = organic</code>. Punto chiave del modello a 4 oggetti: questa stessa riga <code>organic</code> può essere vero organico O paid iOS non riconosciuto — a livello riga sono indistinguibili; la quota paid si stima solo nel mart (§8). Organic = baseline per incrementality (<a href=\"../attribution-a-to-z.md\">a-to-z §2</a>).",
     "differ": [
       "Nessun click ID, nessun ritorno S2S engine, nessuna finestra.",
       "Attribution per esclusione, non per match.",

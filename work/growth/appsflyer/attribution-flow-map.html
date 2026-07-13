@@ -209,13 +209,13 @@
       <div class="join">
         <b style="color:var(--muted)">JOIN su appsflyer_id ⇄ customer_user_id — risultato:</b>
         <table>
-          <tr><th>appsflyer_id</th><th>user_id</th><th>media_source</th><th>campaign</th><th>os</th><th>valore €</th><th>tipo attribution</th></tr>
+          <tr><th>appsflyer_id</th><th>user_id</th><th>media_source (normalized)</th><th>campaign</th><th>os</th><th>valore €</th><th>tipo attribution</th></tr>
           <tr><td class="p">af-847</td><td class="b">marco_01</td><td class="g">google_ads</td><td class="g">fr_elec_search</td><td>android</td><td class="b">40</td><td class="g">deterministico</td></tr>
           <tr><td class="p">af-912</td><td class="b">lucia_02</td><td class="g">meta</td><td class="g">fr_gaz_adv+</td><td>ios</td><td class="b">55</td><td class="g">determ. (PII/deeplink)</td></tr>
           <tr><td class="p">af-733</td><td class="b">paolo_03</td><td class="g">Apple Search Ads</td><td class="g">brand_fr</td><td>ios</td><td class="b">48</td><td class="g">determ. (AdServices)</td></tr>
           <tr><td class="p">af-518</td><td class="b">anna_04</td><td class="g">organic</td><td>—</td><td>ios</td><td class="b">62</td><td class="o">unattributed</td></tr>
         </table>
-        <div class="kpi">Riga 4 = install non riconosciuto: il contratto lo vedi (62€, è tuo, <b>osservato</b>) e <code>media_source_raw</code> = <code>organic</code> — <b>mai NULL</b>. Da quale campagna venga NON si scrive su questa riga: è una <b>stima aggregata</b> (SKAN dice "fr_elec_meta: 12 install" → il mart alloca statisticamente per campagna, flag <code>skan_modeled</code>), mai user-per-user.</div>
+        <div class="kpi">Riga 4 = install non riconosciuto: il contratto lo vedi (62€, è tuo, <b>osservato</b>); nel raw export i campi attribution sono <b>vuoti</b> (report organico) — la vista mostra <code>media_source_normalized</code> = <code>organic</code> (COALESCE dichiarato, mai NULL per costruzione; il raw si preserva com'è). Da quale campagna venga NON si scrive su questa riga: è una <b>stima aggregata</b> (SKAN dice "fr_elec_meta: 12 install" → il mart alloca statisticamente per campagna, flag <code>skan_modeled</code>), mai user-per-user.</div>
       </div>
     </div>
   </div>

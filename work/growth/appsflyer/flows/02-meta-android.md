@@ -8,7 +8,7 @@
 - Stessa ossatura di 01-gads-android (Android = referrer → match deterministico), con un gradino in più: il referrer Meta è **criptato**, serve la **decryption key** in AppsFlyer↔Meta partner integration.
 - Con key: attribution click-level via referrer, granularità piena. Senza key: si degrada a self-report Meta (match GAID via claim), granularità e affidabilità peggiori — è il failure mode portante di questo scenario.
 - Cieco su: doppio conteggio Pixel⇄CAPI se `event_id` mancante (ROAS gonfiato dentro Meta), EMQ basso (sottostima conversioni → ottimizzazione peggiora), `setCustomerUserId` mancante (join warehouse muore).
-- Nessun problema di gap allocation: `media_source` popolato, no slice NULL (come 01).
+- Nessun problema di gap allocation: install attribuito → `media_source` popolato dall'export (come 01).
 - View-through pesa più di Google (feed/reel) anche su Android: Meta attribuisce 1d view oltre al click.
 
 ## Viaggio dati (spina dorsale)
@@ -29,7 +29,7 @@ Riga esempio (stile [a-to-z §7](../attribution-a-to-z.md)):
 
 `af-291 | giulia_05 | Facebook Ads | fr_elec_adv+ | android | 45€ | determ.`
 
-La riconosci: `media_source = Facebook Ads` e campaign popolati, `os=android`, `tipo=determ.`. Niente NULL.
+La riconosci: `media_source = Facebook Ads` e campaign popolati, `os=android`, `tipo=determ.`.
 
 ## Failure modes
 
@@ -53,7 +53,7 @@ La riconosci: `media_source = Facebook Ads` e campaign popolati, `os=android`, `
 
 `af-291 | giulia_05 | Facebook Ads | fr_elec_adv+ | android | 45€ | determ.`
 
-Riconoscibile per: `media_source` popolato (mai NULL), `os = android`, `tipo = determ.`. Su Android il problema gap allocation non esiste — niente slice NULL da allocare statisticamente (vedi [a-to-z §8](../attribution-a-to-z.md) per la meccanica, non applicabile qui).
+Riconoscibile per: `media_source` popolato dall'export (install attribuito → report non-organic), `os = android`, `tipo = determ.`. Su Android il problema gap allocation non esiste — niente quota unattributed da allocare statisticamente (vedi [a-to-z §8](../attribution-a-to-z.md) per la meccanica, non applicabile qui).
 
 ## Rimandi
 

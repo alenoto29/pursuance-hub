@@ -97,16 +97,16 @@ Input sempre tre (AppsFlyer raw export, backend contratti, ad spend API) — ma 
 
 ### 1 — fact user-level AppsFlyer (solo osservato)
 
-Raw export, un evento per riga. `media_source_raw` = valore export così com'è: install non attribuito = letteralmente `organic` — **`NULL` non esiste nell'export**. `attribution_observed_status` = colonna derivata con regola dichiarata (`organic` → `unattributed`); non è una media source e qui non entra mai un valore modellato.
+Raw export, un evento per riga. `media_source_raw` = valore export così com'è, **anche vuoto/NULL** (i report raw organici non popolano i campi attribution — mai falsificare il raw). `media_source_normalized` = `COALESCE(NULLIF(media_source_raw, ''), 'organic')` — derivata, regola dichiarata, mai NULL per costruzione: è la colonna che usano query e invarianti. `attribution_observed_status` = derivata dal normalized (`organic` → `unattributed`); non è una media source e qui non entra mai un valore modellato.
 
-| appsflyer_id | media_source_raw | campaign_raw | observed_status | os |
-|---|---|---|---|---|
-| af-847 | googleadwords_int | fr_elec_search | attributed | android |
-| af-912 | meta | fr_gaz_adv+ | attributed | ios |
-| af-733 | Apple Search Ads | brand_fr | attributed | ios |
-| af-518 | organic | — | unattributed | ios |
+| appsflyer_id | media_source_raw | media_source_norm | campaign_raw | observed_status | os |
+|---|---|---|---|---|---|
+| af-847 | googleadwords_int | googleadwords_int | fr_elec_search | attributed | android |
+| af-912 | meta | meta | fr_gaz_adv+ | attributed | ios |
+| af-733 | Apple Search Ads | Apple Search Ads | brand_fr | attributed | ios |
+| af-518 | *(vuoto)* | organic | — | unattributed | ios |
 
-Riga af-518: AppsFlyer non ha riconosciuto la campagna → `organic`. Organico vero o paid iOS non riconosciuto? **A livello riga è indecidibile per costruzione** — la quota paid dentro gli unattributed si stima solo nel mart (oggetto 4).
+Riga af-518: AppsFlyer non ha riconosciuto la campagna → raw vuoto (report organico), normalizzato a `organic`. Organico vero o paid iOS non riconosciuto? **A livello riga è indecidibile per costruzione** — la quota paid dentro gli unattributed si stima solo nel mart (oggetto 4).
 
 ### 2 — identity bridge first-party (arricchimento deterministico)
 
