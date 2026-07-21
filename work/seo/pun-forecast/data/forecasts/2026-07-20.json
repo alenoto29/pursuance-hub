@@ -1,0 +1,121 @@
+{
+ "schema_version": 2,
+ "origin": "2026-07-20",
+ "created_utc": "2026-07-21T03:08:23Z",
+ "status": "champion",
+ "data_quality": {
+  "pun_lags": 1.0,
+  "gas": 1.0,
+  "meteo": 1.0,
+  "entsoe_load_da": 1.0,
+  "entsoe_gen_da": 1.0,
+  "entsoe_load_wa": 1.0,
+  "entsoe_res": 1.0
+ },
+ "drift": {
+  "gate_pass": true,
+  "improvement_by_horizon": {
+   "1": 0.5742,
+   "2": 0.3977,
+   "3": 0.2826,
+   "4": 0.2274,
+   "5": 0.2594,
+   "6": 0.1241,
+   "7": 0.079
+  },
+  "backtest_origins": 52,
+  "blocking": false
+ },
+ "model": {
+  "name": "lightgbm-quantile",
+  "lightgbm_version": "4.6.0",
+  "code_version": "8e5048eb",
+  "config_hash": "042a1edc4beb",
+  "train_window": "rolling_3y",
+  "train_rows": 183960,
+  "entsoe_features": true,
+  "entsoe_res_features": true,
+  "recency_half_life_days": 365,
+  "holiday_ext_features": true,
+  "blend_with_naive": true,
+  "blend_alphas": {
+   "1": 1.0,
+   "2": 1.0,
+   "3": 0.9,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 0.5
+  }
+ },
+ "information_set": {
+  "pun_max_date": "2026-07-20",
+  "gas_last_session": "2026-07-18",
+  "meteo_forecast_fetched_utc": "2026-07-20T16:31:19Z",
+  "entsoe_d1_sources": {
+   "da_load": true,
+   "da_gen": true,
+   "da_wind_solar": true
+  }
+ },
+ "calibration": {
+  "method": "conformal-per-horizon",
+  "origins_used": 52,
+  "target_coverage": 0.8
+ },
+ "daily": [
+  {
+   "date": "2026-07-21",
+   "horizon": 1,
+   "p10": 153.384,
+   "p50": 165.696,
+   "p90": 176.533
+  },
+  {
+   "date": "2026-07-22",
+   "horizon": 2,
+   "p10": 145.122,
+   "p50": 164.514,
+   "p90": 176.277
+  },
+  {
+   "date": "2026-07-23",
+   "horizon": 3,
+   "p10": 146.361,
+   "p50": 159.564,
+   "p90": 168.81
+  },
+  {
+   "date": "2026-07-24",
+   "horizon": 4,
+   "p10": 139.14,
+   "p50": 155.545,
+   "p90": 168.241
+  },
+  {
+   "date": "2026-07-25",
+   "horizon": 5,
+   "p10": 113.717,
+   "p50": 135.88,
+   "p90": 157.208
+  },
+  {
+   "date": "2026-07-26",
+   "horizon": 6,
+   "p10": 115.134,
+   "p50": 138.15,
+   "p90": 154.738
+  },
+  {
+   "date": "2026-07-27",
+   "horizon": 7,
+   "p10": 143.09,
+   "p50": 168.621,
+   "p90": 180.709
+  }
+ ],
+ "anchor": {
+  "last_known_week_mean": 164.155,
+  "last_known_week": "2026-07-14/2026-07-20"
+ }
+}
