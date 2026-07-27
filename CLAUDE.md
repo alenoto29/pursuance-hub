@@ -103,17 +103,15 @@ Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via G
 
 ```
 work/seo/       → progetti Papernest SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit, internal-linking) — era work/ root fino al 2026-07-06
-work/growth/    → nuovo ruolo growth (da lug 2026): appsflyer/ (docs attribution + recap collega)
+work/growth/    → nuovo ruolo growth (da lug 2026), mercato FR — entry point `work/growth/CLAUDE.md`: appsflyer/, paid-profitability/, ppc_weekly/
 personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), health-hub/ (GRILL_LOG.md), agents/, context/, Sanfilippo/, 29/
-study/          → formazione (Python, architettura) — entry point PIANO.md per corso
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
-pursuance/      → scratch output LLM esterni (kimi, deepseek). Non operativi.
 jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
 find-job/       → job-hunt personale (LinkedIn positioning + draft). Entry point `positioning-lock.md` (locked via grill-me 2026-07-01): i draft DEVONO rispettarlo — no metriche inventate, no numeri papernest specifici
 ```
 
-Note root-level: `skills-overview.html` = visualization generata (non operativo); `page-checker/` = audit tool pagine papernest.it (readability + heading + internal-link), autocontenuto dal 2026-06: script in `page-checker/Script pyton/` (`compute_gulpease.py` indice Gulpease target 55-70, `preprocess_link_pool.py` genera `references/link_pool.json` da CSV — eseguire prima di audit link, `score_headings.py`), regole audit in `page-checker/references/` (internal-linking, spam-detection, pattern italiani), output audit in `page-checker/scratch/` (HTML/MD/JSON throwaway, non committare; qui vive `extract_article_audit.py`). Subdir: `split-audit/` = audit a 2 stadi (pillar text-only su Ollama → `claims.json` → fact-check Opus/Sonnet, vedi README locale); `benchmark/` = prompt set benchmark open model (Kimi/GLM/MiniMax, README + REPORT_CONTRACT.md); `input/`, `URL-da-check/`, `Altro/` = input/draft. Copia portabile in `work/seo/team-kit/page-checker/`. Root `scratch/` = script throwaway; `argos_sportelli.csv`, `email_finder_batch.csv` = input/output throwaway; `openrouter.env` + `hunter.env` (root) = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
+Note root-level: `page-checker/` = audit tool pagine papernest.it (readability + heading + internal-link), autocontenuto dal 2026-06: script in `page-checker/Script pyton/` (`compute_gulpease.py` indice Gulpease target 55-70, `preprocess_link_pool.py` genera `references/link_pool.json` da CSV — eseguire prima di audit link, `score_headings.py`), regole audit in `page-checker/references/` (internal-linking, spam-detection, pattern italiani), output audit in `page-checker/scratch/` (HTML/MD/JSON throwaway, non committare; qui vive `extract_article_audit.py`). Subdir: `split-audit/` = audit a 2 stadi (pillar text-only su Ollama → `claims.json` → fact-check Opus/Sonnet, vedi README locale); `benchmark/` = prompt set benchmark open model (Kimi/GLM/MiniMax, README + REPORT_CONTRACT.md); `input/`, `URL-da-check/`, `Altro/` = input/draft. Copia portabile in `work/seo/team-kit/page-checker/`. `openrouter.env` + `hunter.env` (root) = API key (gitignored via `*.env`). Non modificare senza richiesta esplicita.
 
 `AGENTS.md` (root) = symlink a CLAUDE.md per tool agent non-Claude (Codex/Copilot/Gemini). Sync automatico, niente azione richiesta.
 
@@ -161,7 +159,6 @@ Invocazione: `/skill-name` in chat, oppure tool `Skill` con nome esatto da `pers
 Route ad alto vincolo (per le altre consultare ROUTING.md — fonte autorevole, niente duplicati qui):
 - HTML/CSS papernest → **ppn-design-system** (gate obbligatorio, leggere `work/seo/design-system/CLAUDE.md` prima)
 - "genera scheda offerta" → **offer-page-generator** (pipeline obbligatoria)
-- Task `study/python/` → **exercise-reviewer** (MAI scrivere codice per Alessandro)
 - "openspec" / "proponi una change" / spec-driven → **openspec** (CLI wrapper, flusso propose→apply→archive)
 - Task specifico di un progetto → leggere CLAUDE.md del progetto
 
@@ -185,7 +182,7 @@ Solo i progetti ad alto traffico / gate-critical sono inline qui (path frequenti
 | fornitori-vert | `work/seo/pag-verticali-offerte/fornitori-vert/` | CLAUDE.md + skill `skills/generate-supplier-page/` |
 | conversion-harness | `work/seo/conversion-harness/` | CLAUDE.md — harness funnel bolletta → offerta consigliata → lead Ops, motore deterministico su JSON/CSV normalizzati ("i numeri non li decide un LLM"); test `python3 tests/test_harness.py`. Subdir `landing/` = bundle Gutenberg `switch-funnel.html` (vincolo: zero `$` nel file — vedi `landing/README.md`) |
 
-Nota husk demoliti 2026-06-09: top-level `work/seo/outreach-publishers/` e `work/seo/outreach-engine/` rimossi (scrape ora in `work/seo/new-off-page/outreach-publishers/.tmp/dse/`). Path vecchi sopravvivono solo in ADR storici + `skills-overview.html`. Grafo graphify canonical (backbone) in `graphify-out/` root; NB: `work/seo/graphify-out/` esiste ancora ma è solo cache/artefatti derivati (`cache/` + `converted/`, rigenerabili) — non il grafo canonical, non committare come fonte.
+Nota husk demoliti 2026-06-09: top-level `work/seo/outreach-publishers/` e `work/seo/outreach-engine/` rimossi (scrape ora in `work/seo/new-off-page/outreach-publishers/.tmp/dse/`). Path vecchi sopravvivono solo in ADR storici. Grafo graphify canonical (backbone) in `graphify-out/` root; NB: `work/seo/graphify-out/` esiste ancora ma è solo cache/artefatti derivati (`cache/` + `converted/`, rigenerabili) — non il grafo canonical, non committare come fonte.
 
 **Regola WIP**: qualsiasi `*.html` sciolto nella root `work/seo/` = draft throwaway finché non ha un entry point — verificare contenuto prima di trattarlo come progetto. Lista corrente dei loose draft → PROJECTS.md.
 

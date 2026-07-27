@@ -13,7 +13,6 @@ Tabella di routing: keyword/intent → skill da usare.
 | 5 | Messaggio Telegram / "coffee" / "report" / rassegna | **morning-coffee** | `personal/skills/morning-coffee/SKILL.md` — 6 digest: ai-breakthroughs, ai-philosophy, ai-neuroscience, arch-digest, seo-digest, energy-press. Modalità HTML headless via `jarvis/coffee` (rassegna mattutina auto-aperta da `jarvis`) | sonnet |
 | 6 | "Stato progetti" / "log" / "segretario" | **secretary** | `personal/skills/secretary/SKILL.md` | sonnet |
 | 7 | "whale" / "offpage" / "articolo papernest" | **whale-offpage-seo** | `work/seo/off-page/skills/off-page-skill/SKILL.md` | opus-xhigh |
-| 8 | Task in `study/python/` | **exercise-reviewer** | `study/python/skills/exercise-reviewer/SKILL.md` — MAI scrivere codice per Alessandro | opus-xhigh |
 | 9 | "aggiorna costanti" / "costanti updater" / "aggiorna prezzi costanti" / "sincronizza costanti ARERA" | **costanti-updater** | `work/seo/costanti/skills/costanti-updater/SKILL.md` — pipeline 2 step: confronta CSV WP vs snapshot ARERA, produce 3 CSV (updates_only, added_only, costanti_full_updated) | sonnet |
 | 10 | "genera scheda offerta" / "pagina offerta" | **offer-page-generator** | `work/seo/spec_offerte_ready/skill_offerta.md` — pipeline obbligatoria: pre-analisi → approvazione → generazione (vedi `work/seo/spec_offerte_ready/CLAUDE.md`) | opus-xhigh (orchestrator) + sonnet (step deterministici) |
 | 11 | "arera" / "confronta snapshot" | **arera-comparator** | `work/seo/skills/arera-comparator/SKILL.md` | sonnet |
