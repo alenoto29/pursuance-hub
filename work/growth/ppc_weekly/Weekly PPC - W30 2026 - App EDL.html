@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Executive Summary Growth — App EDL</title>
+<style>
+  @page { size: 960px 540px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e8e8e8; font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; }
+  .slide {
+    position: relative;
+    width: 960px; height: 540px;
+    background: #fff;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+  .accent { position: absolute; left: 0; top: 38px; width: 12px; height: 46px; background: #17c4a8; }
+  h1 { margin: 0; padding: 18px 0 0 42px; font-size: 27px; font-weight: 700; color: #111; letter-spacing: -.2px; }
+  .kicker { padding: 12px 0 0 42px; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; color: #222; }
+
+  .cols { display: flex; gap: 20px; padding: 14px 30px 0 42px; }
+  .left { width: 490px; }
+  .right { flex: 1; }
+
+  .sec { margin-top: 16px; }
+  .sec:first-child { margin-top: 4px; }
+  .sec > .h { font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+  .h.blue { color: #1a73e8; }
+  .h.red  { color: #d93025; }
+
+  ul { margin: 0; padding-left: 17px; }
+  ul ul { padding-left: 16px; margin-top: 2px; }
+  li { font-size: 11px; line-height: 1.5; color: #111; margin: 0 0 2px; }
+  ul     > li { list-style: disc; }
+  ul ul  > li { list-style: circle; font-size: 10px; }
+  ul ul ul > li { list-style: square; font-size: 9.5px; }
+  b { font-weight: 700; }
+  .muted { color: #5f6368; }
+
+  figure { margin: 0; }
+  figure img { width: 100%; border: 1px solid #dadce0; border-radius: 3px; display: block; }
+  figcaption { font-size: 8px; color: #5f6368; margin-top: 4px; text-align: right; }
+
+  .pageno { position: absolute; right: 22px; bottom: 12px; font-size: 9px; color: #9aa0a6; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="accent"></div>
+  <h1>Executive Summary Growth</h1>
+  <div class="kicker">APP EDL — RECAP</div>
+
+  <div class="cols">
+    <div class="left">
+
+      <div class="sec">
+        <div class="h blue">🔍 Tracking</div>
+        <ul>
+          <li><b>AppsFlyer</b>: set up in progress</li>
+          <li><b>Paid</b>
+            <ul>
+              <li><b>Apple Ads</b>: cost and installs by campaign and day <span class="muted">(few install mismatch to investigate)</span></li>
+              <li><b>Google Ads</b>: campaign created in a new account for App Store (to replicate for Play Store). Postback to set up and test — <b>ETA 27/7</b></li>
+              <li><b>Meta Ads</b>: to test creating a campaign — <b>ETA 29/7</b></li>
+            </ul>
+          </li>
+          <li><b>Organic</b>
+            <ul>
+              <li><b>SEO pages</b>: tracked link live in ~100 pages since 24/7</li>
+              <li><b>Organic app store</b>: installs per day retrieved from stores</li>
+            </ul>
+          </li>
+          <li><b>Dash ready</b> <span class="muted">(see screenshot)</span></li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <div class="h blue">💰 Profitability</div>
+        <ul>
+          <li><b>Credits</b>: 4.99€ or package ⇒ with the 20 free credits test we can't get an estimation of conversions and revenues</li>
+          <li><b>PPN conversions</b> (not linked to af_id atm): investigating CM1 estimation with the SMB team</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <div class="h blue">🎬 Campaigns</div>
+        <ul>
+          <li><b>Apple Ads</b>: scale up after investigating why no credits purchased</li>
+          <li><b>Google Ads</b>: App Store launched, Play Store to launch</li>
+          <li><b>Meta Ads</b>: to create and test</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="right">
+      <figure>
+        <img src="appsflyer_growth-dash_2026-06-01_2026-07-27.png" alt="AppsFlyer Growth dash — Jun 1 to Jul 27, 2026">
+        <figcaption>AppsFlyer · Growth dash · Jun 1 – Jul 27, 2026</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="pageno">49</div>
+</div>
+</body>
+</html>
