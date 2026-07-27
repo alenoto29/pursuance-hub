@@ -39,9 +39,23 @@ skills/
   cta-simulatore/       → skill per modificare cta-simulatore.html (quiz compatto 4 step + handoff landing)
 ```
 
-## Workflow di modifica
+## Comparatore Verivox-style (2026-07)
 
-1. Leggi `SPEC.md`
+Sostituisce il quiz sulla pagina simulatore. Change: `openspec/changes/add-verivox-comparator` + `update-comparator-v2` + `refine-comparator-ux` (hub root). **MAI editare a mano le varianti generate**: si lavora su `comparator.template.html` e si rigenera.
+
+```
+comparator.template.html   → sorgente unica (marker CMP:V:lead/switch + CMP:HEADLESS:STRIP)
+comparator.html            → variante lead (tel/wcb via ppn-cta-block-double)
+comparator-switch.html     → variante switch (form conversion-harness, test A/B)
+comparator-headless.html   → variante lead senza titoli (parte dal CAP)
+deliverable-intro.html     → campo WP INTRO pagina simulatore = <p> breve + headless
+deliverable-testo.html     → campo WP TESTO = H2 "Cosa rende unico…" + contenuto live
+curated/loghi_fornitori_wordpress.md → URL loghi CDN (fonte mappa CMP_LOGOS nel template)
+```
+
+Build: `python3 tools/build_comparator_data.py` → `python3 tools/build_bundle.py` (guard: zero `$` in script/style, whitelist `$IT_*$` solo nel markup, <500KB, no O&R/Ops) → `python3 .tmp/assemble_simulator_deliverables.py` (rigenera i deliverable). Test: `python3 tools/tests/test_pipeline.py`.
+
+Gate pre-publish (refine-comparator-ux task 8.3): verificare su pagina test WP che il campo INTRO sostituisca le costanti `$...$`; se no, CTA in versione valori-risolti (fallback in design della change).
 2. Leggi `codice_testo.html` (o la sezione rilevante)
 3. Applica modifiche con `Edit` (chirurgico) o `Write` solo per riscritture complete
 4. Esegui `italian-proofreader` prima di pubblicare

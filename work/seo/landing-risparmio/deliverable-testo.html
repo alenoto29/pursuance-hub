@@ -1,0 +1,3936 @@
+<h2>Cosa rende unico il comparatore di Papernest</h2>
+<p>Il comparatore mette a confronto le offerte nella stessa pagina, con stime e condizioni consultabili prima di proseguire. I rating dei fornitori derivano da commenti raccolti da fonti pubbliche e collegati alla fonte; i pentagoni mostrano, per ogni fornitore, le dimensioni usate per il confronto.</p>
+
+<style>
+/* ═══ TK — Content section styles ═══ */
+.tk *,.tk *::before,.tk *::after{box-sizing:border-box}
+.tk{font-family:inherit;color:#2B2B2B;line-height:1.5}
+.tk h2{font-weight:700;font-size:22px;margin-bottom:14px}
+.tk p{font-size:15px;line-height:1.7;color:#444;margin-bottom:10px}
+.tk strong{color:#2B2B2B}
+.tk .sec{margin-bottom:40px}
+.tk .co{background:#F8F9FF;border:1px solid #DDE2F7;border-radius:10px;padding:20px 24px;margin:28px 0;border-left:4px solid #5A51FF}
+.tk .co h3{margin:0 0 6px;font-size:16px;font-weight:700;color:#5A51FF}
+.tk .co p{margin:0;font-size:14px}
+
+/* ═══ BAR CHART (pure CSS) ═══ */
+.tk .bars{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #DDE2F7;border-radius:10px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tk .bars-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.tk .bars-hdr h3{font-size:16px;font-weight:700;margin:0}
+.tk .bars-hdr .avg{background:rgba(90,81,255,.1);border:1px solid #5A51FF;color:#5A51FF;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.tk .br{display:flex;align-items:center;gap:12px}
+.tk .bl{width:85px;font-size:13px;font-weight:700;flex-shrink:0;text-align:right;color:#444}
+.tk .bt{flex:1;height:36px;background:#f0f0f5;border-radius:8px;overflow:hidden}
+.tk .bf{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;position:relative;transition:width 1.8s cubic-bezier(.4,0,.2,1)}
+.tk .bf .am{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tk .bf .tag{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;background:rgba(0,0,0,.2);color:#fff;padding:2px 6px;border-radius:4px;text-transform:uppercase}
+.tk .sstrip{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:16px;padding:16px;background:rgba(0,197,175,.08);border:1px solid rgba(0,197,175,.2);border-radius:10px}
+.tk .sstrip .st{text-align:center}
+.tk .sstrip .n{font-size:20px;font-weight:800;color:#00C5AF}
+.tk .sstrip .l{font-size:11px;color:#666;text-transform:uppercase}
+.tk .disc{font-size:12px;color:#888;padding:10px 14px;background:#F8F9FF;border:1px solid #DDE2F7;border-radius:8px;font-style:italic;text-align:center;margin-top:12px}
+
+/* ═══ ACCORDION (native details/summary) ═══ */
+.tk details{border:2px solid #e8e7f0;border-radius:10px;margin-bottom:8px;overflow:hidden;transition:border-color .3s}
+.tk details[open]{border-color:#5A51FF}
+.tk summary{display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;list-style:none;font-family:inherit;background:#fff}
+.tk summary::-webkit-details-marker{display:none}
+.tk summary::marker{display:none}
+.tk summary:hover{background:#fafaff}
+.tk .alo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10px;color:#fff;flex-shrink:0}
+.tk .alo-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid #e8e7f0;flex-shrink:0;padding:3px}
+.tk summary .nm{flex:1;font-size:17px;font-weight:700;color:#2B2B2B}
+.tk summary .rt{font-size:14px;font-weight:700;color:#5A51FF;margin-right:8px}
+.tk summary .chv{font-size:18px;color:#999;transition:transform .3s;flex-shrink:0}
+.tk details[open] summary .chv{transform:rotate(180deg);color:#5A51FF}
+.tk .acc-body{padding:8px 16px 20px;display:flex;gap:12px;flex-wrap:nowrap;align-items:stretch}
+.tk .acc-body .rv{flex:0 0 38%;min-width:0;overflow:hidden}
+.tk .acc-offers{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tk .acc-offers .desktop-card{max-width:100%!important;width:100%!important;box-sizing:border-box}
+.tk .acc-offers .mobile-card{display:none!important}
+@media(max-width:768px){.tk .acc-offers .desktop-card{display:none!important}.tk .acc-offers .mobile-card{display:flex!important;max-width:100%!important;width:100%!important;box-sizing:border-box}}
+.tk .acc-offers .ofc{flex:1;background:#fff;border:2px solid #e8e7f0;border-radius:8px;padding:14px 16px;display:flex;flex-direction:row;align-items:center;gap:12px;transition:border-color .2s}
+.tk .acc-offers .ofc:hover{border-color:#5A51FF}
+.tk .acc-offers .ofc h4{font-size:14px;font-weight:700;margin:0}
+.tk .acc-offers .ofc .ofc-sub{font-size:10px;color:#888}
+.tk .acc-offers .ofc .ofc-det{font-size:12px;line-height:1.4;flex:1;min-width:0}
+.tk .acc-offers .ofc .ofc-tag{display:none}
+.tk .acc-offers .ofc .ofc-bot{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.tk .acc-offers .ofc .ofc-val{font-size:20px;font-weight:800;color:#5A51FF}
+.tk .acc-offers .ofc .ofc-per{font-size:10px;color:#888;margin-left:2px}
+.tk .acc-offers .ofc .ofc-cta{display:inline-block;background:#5A51FF;color:#fff;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;transition:background .2s}
+.tk .acc-offers .ofc .ofc-cta:hover{background:#4840e0}
+@media(max-width:580px){.tk .acc-offers .ofc{flex-direction:column;align-items:stretch;gap:6px}}
+@media(max-width:580px){.tk .acc-body{flex-direction:column;flex-wrap:wrap}.tk .acc-body .rv,.tk .acc-offers{flex:1 1 100%!important;min-width:0!important}}
+@media(max-width:580px){.tk .tk-ofc{flex-direction:column;align-items:stretch;padding:14px;gap:8px}.tk .tk-ofc-bot{justify-content:space-between;width:100%}.tk .tk-ofc-val{font-size:20px}.tk .tk-ofc-det{word-break:break-word}}
+
+/* Review card inside accordion */
+.tk .rv{background:#fff;border-radius:10px;border:1px solid #e8e7f0;overflow:hidden;margin-bottom:0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tk .rv-h{padding:14px 18px 8px;display:flex;align-items:center;gap:10px}
+.tk .rv-h h4{font-size:15px;font-weight:800;margin:0 0 2px}
+.tk .rv-h .su{font-size:11px;color:#999}
+.tk .rv-rt{display:none}
+.tk .rv-pl{padding:0 18px 6px;display:flex;gap:4px;flex-wrap:wrap}
+.tk .rv-pl span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;color:#fff}
+.tk .rv-pl .bt{background:#00b67a}
+.tk .rv-pl .bg{background:#4285f4}
+.tk .rv-pc{padding:8px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #f0f0f0}
+.tk .rv-pc .lb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.tk .rv-pc .plb{color:#49C5AE}.tk .rv-pc .clb{color:#ff6b6b}
+.tk .rv-pc ul{list-style:none;padding:0;margin:0;font-size:12px;color:#666;line-height:1.5}
+.tk .rv-pc li{padding-left:1em;position:relative;margin-bottom:2px}
+.tk .rv-pc .ps li::before{content:'+';position:absolute;left:0;font-weight:800;color:#49C5AE}
+.tk .rv-pc .cs li::before{content:'\2212';position:absolute;left:0;font-weight:800;color:#ff6b6b}
+.tk .rv-q{padding:10px 18px 14px;border-top:1px solid #f0f0f0;font-size:12px;color:#666;font-style:italic;line-height:1.5}
+.tk .rv-q .au{font-style:normal;font-weight:700;font-size:11px;color:#999;margin-top:3px}
+@media(max-width:600px){.tk .rv-pc{grid-template-columns:1fr}}
+
+/* Accordion expandable comments */
+.tk .rv-cmt{margin-bottom:6px;position:relative}
+.tk .rv-plt{display:inline-block;font-size:9px;font-weight:700;color:#fff;padding:2px 5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.tk .rv-more{border:none;margin:0;padding:0}
+.tk .rv-more summary{font-size:11px;color:#5A51FF;cursor:pointer;list-style:none;font-weight:600;padding:4px 0}
+.tk .rv-more summary::-webkit-details-marker{display:none}
+.tk .rv-more summary::marker{display:none}
+.tk .rv-expand{border:none;margin:2px 0 0;padding:0;font-style:italic}
+.tk .rv-expand summary{font-size:11px;color:#5A51FF;cursor:pointer;list-style:none;font-weight:600;padding:2px 0;font-style:normal}
+.tk .rv-expand summary::-webkit-details-marker{display:none}
+.tk .rv-expand summary::marker{display:none}
+.tk .rv-q .au a{color:#5A51FF;text-decoration:none;font-weight:600}
+.tk .rv-q .au a:hover{text-decoration:underline}
+
+/* ═══ Partner filter + offer cards (v1.0) ═══ */
+/* Non-partner accordion: slightly muted border */
+.tk details[data-partner="false"]{opacity:0.92}
+.tk details[data-partner="false"][open]{opacity:1}
+/* Non-partner disclaimer badge */
+.tk .tk-np-badge{display:flex;align-items:center;gap:6px;background:#f8f5f0;border:1px solid #e8e0d4;border-radius:6px;padding:8px 12px;margin-top:10px;font-size:11px;color:#888;line-height:1.4;font-style:italic}
+.tk .tk-np-badge::before{content:'\2139';font-style:normal;font-weight:700;font-size:13px;color:#bbb;flex-shrink:0}
+.tk .tk-partner-badge{display:flex;align-items:center;gap:6px;background:#f0eeff;border:2px solid #5A51FF;border-radius:6px;padding:8px 12px;margin-top:10px;font-size:11px;color:#5A51FF;line-height:1.4;font-weight:600}
+.tk .tk-partner-badge::before{content:'\2139';font-weight:700;font-size:13px;flex-shrink:0}
+/* Offer cards — sized to fill accordion space */
+.tk .tk-ofc{background:#fff;border:1.5px solid #DDE2F7;border-radius:10px;padding:16px 18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .2s;flex:1}
+.tk .acc-offers>.tk-ofc{margin-bottom:0}
+.tk .tk-ofc:hover{border-color:#5A51FF}
+.tk .tk-ofc-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;color:#fff}
+.tk .tk-ofc-tag.fisso{background:#5A51FF}
+.tk .tk-ofc-tag.variabile{background:#00C5AF}
+.tk .tk-ofc-det{font-size:12px;color:#555;margin-top:4px;line-height:1.5}
+.tk .tk-ofc-bot{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tk .tk-ofc-val{font-size:22px;font-weight:800;color:#5A51FF}
+.tk .tk-ofc-per{font-size:12px;color:#888}
+.tk .tk-ofc-cta{display:inline-block;background:#5A51FF;color:#fff;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s;white-space:nowrap}
+.tk .tk-ofc-cta:hover{background:#4840e0}
+/* Legal disclaimer styling */
+.ckq-disc summary::-webkit-details-marker{display:none}
+.ckq-disc summary::marker{display:none}
+.ckq-disc summary p{margin:0;display:inline}
+
+/* ═══ MAP (CSS hover) ═══ */
+.tk .mg{display:grid;grid-template-columns:1fr 280px;gap:0;border:1px solid #DDE2F7;border-radius:10px;overflow:hidden;background:#fff}
+@media(max-width:768px){.tk .mg{grid-template-columns:1fr}}
+.tk .mp{padding:20px;display:flex;align-items:center;justify-content:center}
+.tk .mw{width:100%;max-width:476px;position:relative}
+.tk .mw svg{width:100%;height:auto}
+.tk .rg{cursor:pointer;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;transition:all .3s}
+.tk .rg:hover{filter:brightness(1.08);stroke:#1f2340;stroke-width:2.5}
+.tk .rg-hl{stroke:#5A51FF!important;stroke-width:5!important;filter:brightness(1.18) drop-shadow(0 0 8px rgba(90,81,255,.6))!important}
+.tk .rg-hl path{stroke:#5A51FF!important;stroke-width:3.5!important}
+.tk .sp{background:#fff;border-left:1px solid #DDE2F7;padding:18px;display:flex;flex-direction:column;overflow-x:auto}
+@media(max-width:768px){.tk .sp{border-left:none;border-top:1px solid #DDE2F7}}
+.tk .dt{width:100%;border-collapse:collapse;font-size:13px}
+.tk .dt th{text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;color:#999;padding:8px;border-bottom:2px solid #eee}
+.tk .dt td{padding:8px;border-bottom:1px solid #f5f5f5}
+.tk .dt th,.tk .dt td{white-space:nowrap}
+.tk .dt tr:hover{background:#fafafe}
+.tk .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.tk .lg-i{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tk .lg-i>div{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600}
+.tk .src{font-size:10px;color:#bbb;margin-top:6px;font-style:italic}
+
+/* ═══ DONUT (static SVG + radio gate for info) ═══ */
+.tk .dg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:768px){.tk .dg{grid-template-columns:1fr;gap:18px}}
+.tk .dcw{display:flex;flex-direction:column;align-items:center}
+.tk .dc{position:relative;width:100%;max-width:280px}
+.tk .dc svg{width:100%;height:auto}
+.tk .dcc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.tk .dcc .dv{font-size:22px;font-weight:800;color:#1f2340}
+.tk .dcc .ds{font-size:11px;color:#999}
+.tk .dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:14px;width:100%;max-width:360px}
+.tk .dlr{display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:11px;cursor:pointer;border-radius:6px;transition:background .2s}
+.tk .dlr:hover{background:#F8F9FF}
+.tk .dld{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tk .dll{font-weight:600;flex:1}
+.tk .dlp{font-weight:700;color:#5A51FF}
+.tk .ip{background:#fff;border-radius:10px;border:1px solid #DDE2F7;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.tk .ip h3{font-size:17px;font-weight:700;margin:0 0 10px}
+.tk .ip p{font-size:14px;line-height:1.7}
+.tk .tp{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border-radius:8px;padding:12px 16px;border-left:4px solid #00C5AF;margin-top:14px}
+.tk .tp h4{font-size:11px;font-weight:700;color:#00C5AF;text-transform:uppercase;margin:0 0 4px}
+.tk .tp p{font-size:13px;color:#374151;line-height:1.6;margin:0}
+
+/* ═══ DONUT RADIO GATE ═══ */
+.tk .dn-wrap input[name="tk-dn"]{display:none}
+.tk .dn-def{display:none}
+.tk .dn-wrap #tk-dn-1:checked ~ .dg .ip .dn-def-1{display:block}
+.tk .dn-wrap #tk-dn-2:checked ~ .dg .ip .dn-def-2{display:block}
+.tk .dn-wrap #tk-dn-3:checked ~ .dg .ip .dn-def-3{display:block}
+.tk .dn-wrap #tk-dn-4:checked ~ .dg .ip .dn-def-4{display:block}
+.tk .dn-wrap #tk-dn-5:checked ~ .dg .ip .dn-def-5{display:block}
+
+/* Donut click */
+.tk .dc svg path{cursor:pointer;transition:filter .2s}
+.tk .dc svg path:hover{filter:brightness(1.1)}
+</style>
+
+<div class="tk">
+<section class="sec">
+
+<h2 id="mercato-libero-e-mercato-tutelato-cosa-cambia-nel-2026">
+Mercato libero e mercato tutelato: cosa cambia nel 2026
+</h2>
+
+<p class="!my-0">
+Dal luglio 2025 la tutela sul gas è terminata: tutti i clienti domestici sono passati al <a class="no-underline hover:underline text-primary-600" href="https://www.papernest.it/luce-gas/guida/differenza-mercato-libero-tutelato/">
+mercato libero
+</a>
+. Per la luce, il <a class="no-underline hover:underline text-primary-600" href="https://www.papernest.it/luce-gas/mercato-energetico/servizio-tutele-graduali/">
+Servizio a Tutele Graduali
+</a>
+ resta attivo fino al 2027, ma le offerte del mercato libero possono già risultare più convenienti.
+</p>
+
+<p class="!my-0">
+Confrontare le offerte non è mai stato così importante: i prezzi della materia prima variano ogni mese con il <a class="no-underline hover:underline text-primary-600" href="https://www.papernest.it/luce-gas/mercato-energetico/pun/">
+PUN
+</a>
+ (luce) e il <a class="no-underline hover:underline text-primary-600" href="https://www.papernest.it/luce-gas/mercato-energetico/psv/">
+PSV
+</a>
+ (gas), e le differenze tra fornitori possono superare i 15-20€ al mese sullo stesso consumo.
+</p>
+
+
+</section>
+
+
+
+
+<section class="sec">
+
+<h2 id="confronta-le-offerte-luce-e-gas-dei-fornitori">
+Confronta le offerte luce e gas dei fornitori
+</h2>
+
+<p class="!my-0">
+Seleziona un fornitore per simulare il costo in bolletta e confrontare le offerte luce e gas disponibili.
+</p>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+A2A Energia
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<div class="alo" style="background:linear-gradient(135deg,#e3001b,#b8000f)">
+A
+</div>
+<div>
+<h4>
+A2A Energia
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.5
+</span>
+<span class="rs">
+★★★☆☆
+</span>
+<span class="rc">
+2.180 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+App MyA2A intuitiva per monitorare i consumi
+</li>
+<li class="marker:text-primary-500">
+Rete di punti vendita fisici diffusa
+</li>
+<li class="marker:text-primary-500">
+Offerte dual luce+gas competitive
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Contratti modificati senza consenso esplicito del cliente
+</li>
+<li class="marker:text-primary-500">
+Costi di subentro e voltura tra i più alti del mercato
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+
+&quot;Mi avete tormentata per mesi, alla fine ho sottoscritto la vostra offerta luce e gas ad agosto e siete spariti. Email al servizio clienti 2 settimane fa per chiedere info sull&#x27;attivazione, nessuna risposta!!!&quot;
+<div class="au">
+— @MaraDallOglio · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://x.com/MaraDallOglio/status/1171364715915874304">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;A2A Energia Offerte Luce e Gas — Conviene cambiare?&quot;
+<div class="au">
+— Valerio Novelli · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=0N2V2e6e9iE">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+A2A Start Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,139 €/kWh · <b>
+Quota fissa:
+</b>
+ 10 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+41€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Easy Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0 €/kWh · <b>
+Quota fissa:
+</b>
+ 13 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+38€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+A2A Start Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,540 €/Smc · <b>
+Quota fissa:
+</b>
+ 10 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+73€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Easy Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0 €/Smc · <b>
+Quota fissa:
+</b>
+ 13 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+56€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/a2a/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-np-badge">
+A2A Energia non è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Acea Energia
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<div class="alo" style="background:linear-gradient(135deg,#003da5,#0066cc)">
+A
+</div>
+<div>
+<h4>
+Acea Energia
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.4
+</span>
+<span class="rs">
+★★★☆☆
+</span>
+<span class="rc">
+1.850 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Lunga storia nel settore (dal 1909)
+</li>
+<li class="marker:text-primary-500">
+Offerte dual luce+gas competitive
+</li>
+<li class="marker:text-primary-500">
+Programmi fedeltà e mobilità elettrica
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Servizio clienti difficile da raggiungere
+</li>
+<li class="marker:text-primary-500">
+Attivazioni bloccate senza comunicazione al cliente
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;Acea Energia multata per telemarketing aggressivo&quot;
+<div class="au">
+— Salvatore Maniaci · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/shorts/Ff7ahUyBCAw">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;Avuto ACEA Energia per il gas per 1 anno. Nessun problema, anzi: sono riuscito a guadagnare 5€ grazie al programma fedeltà. ACEA è stata recentemente venduta ad ENI; questione di tempo prima che il brand scompaia.&quot;
+<div class="au">
+— utente Reddit · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.reddit.com/r/ItaliaPersonalFinance/comments/1o4ysbr/">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Acea Fix Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,159 €/kWh · <b>
+Quota fissa:
+</b>
+ 6 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+42€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Sprint Web Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,005 €/kWh · <b>
+Quota fissa:
+</b>
+ 8 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+35€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Acea Fix Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,590 €/Smc · <b>
+Quota fissa:
+</b>
+ 6 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+75€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Sprint Web Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0,020 €/Smc · <b>
+Quota fissa:
+</b>
+ 8 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+54€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/acea/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-np-badge">
+Acea Energia non è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Edison
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<div class="alo" style="background:linear-gradient(135deg,#e30613,#ff4444)">
+E
+</div>
+<div>
+<h4>
+Edison Energia
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.8
+</span>
+<span class="rs">
+★★★★☆
+</span>
+<span class="rc">
+6.890 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Fornitura stabile e affidabile nel tempo
+</li>
+<li class="marker:text-primary-500">
+Offerte bundle fibra+energia disponibili
+</li>
+<li class="marker:text-primary-500">
+Tariffe fisse con prezzi bloccati
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Assistenza lenta per pratiche amministrative
+</li>
+<li class="marker:text-primary-500">
+Volture e subentri complessi da gestire
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;Confronto fra due bollette di corrente, Edison ed Enel&quot;
+<div class="au">
+— The-Badboy · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=Afc6Pwei9As">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;Ho ricevuto una fattura di Edison di circa 250€, quando di solito è di 120 circa.&quot;
+<details class="rv-expand">
+<summary>
+leggi tutto ▾
+</summary>
+&quot;La centralinista confessa che questo errore capita fisso a circa 1500 persone ogni mese. Senza nessun motivo apparente. Può essere che provino a colpire i poveri anziani che non si accorgono dell&#x27;errore e pagano di più?&quot;
+</details>
+
+<div class="au">
+— u/Scarlet-Poro · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.reddit.com/r/Italia/comments/khb5k8/">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Edison Web Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,1502 €/kWh · <b>
+Quota fissa:
+</b>
+ 7 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+40€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Dynamic Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,018 €/kWh · <b>
+Quota fissa:
+</b>
+ 7 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+34€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Edison Web Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,57 €/Smc · <b>
+Quota fissa:
+</b>
+ 7 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+72€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Dynamic Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0,070 €/Smc · <b>
+Quota fissa:
+</b>
+ 7 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+56€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/edison/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-np-badge">
+Edison non è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Enel Energia
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<div class="alo" style="background:linear-gradient(135deg,#004b93,#0073cf)">
+E
+</div>
+<div>
+<h4>
+Enel Energia
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.2
+</span>
+<span class="rs">
+★★★☆☆
+</span>
+<span class="rc">
+3.840 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Rete capillare con oltre 900 sportelli fisici
+</li>
+<li class="marker:text-primary-500">
+App e area clienti digitale funzionale
+</li>
+<li class="marker:text-primary-500">
+Tariffe concorrenziali per i nuovi clienti
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Call center aggressivo al momento della disdetta
+</li>
+<li class="marker:text-primary-500">
+Bollette poco chiare per i clienti di vecchia data
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;IO HO DETTO BASTA AD ENEL ENERGIA E A TUTTI QUESTI...&quot;
+<div class="au">
+— Avvocato in Famiglia · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=isI0eFtkrQ4">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;Gente che viaggia ancora a 0,25-0,30 €/kWh di sola materia energia, quando il PUN oggi è praticamente meno della metà.&quot;
+<details class="rv-expand">
+<summary>
+leggi tutto ▾
+</summary>
+&quot;La fedeltà in bolletta non è una virtù, è una tassa sulla pigrizia. A maggio 2025 l&#x27;Antitrust ha costretto Enel a rimborsare 5 milioni di euro ai clienti.&quot;
+</details>
+
+<div class="au">
+— u/Busy_Pirate_3633 · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.reddit.com/r/bollette/comments/1qlrllv/">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Fix Web Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,135 €/kWh · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+42€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Flex Web Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,022 €/kWh · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+43€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Fix Web Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,42 €/Smc · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+61€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Flex Web Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0,110 €/Smc · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+69€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/enel/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-np-badge">
+Enel Energia non è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Engie
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<img alt="Engie" loading="lazy" width="800" height="600" decoding="async" class="alo-logo" style="color:transparent" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/engie-logo-1.png"/>
+<div>
+<h4>
+Engie Italia
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.6
+</span>
+<span class="rs">
+★★★★☆
+</span>
+<span class="rc">
+5.120 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Offerte green con energia da fonti rinnovabili
+</li>
+<li class="marker:text-primary-500">
+Area clienti digitale moderna e intuitiva
+</li>
+<li class="marker:text-primary-500">
+Premi e sconti fedeltà per i clienti storici
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Tempi di risposta del servizio clienti migliorabili
+</li>
+<li class="marker:text-primary-500">
+Prezzi non sempre i più competitivi sul mercato
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;ENGIE Luce e Gas: come scegliere il fornitore giusto?&quot;
+<div class="au">
+— Valerio Novelli · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=xXscXQkpMYw">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;Ho stipulato un contratto con Engie con tariffa fissa bloccata per 2 anni. Lo stato della pratica è fermo su &#x27;verifica documenti&#x27;.&quot;
+<details class="rv-expand">
+<summary>
+leggi tutto ▾
+</summary>
+&quot;Ho ricevuto un sollecito con minaccia di annullamento per documentazione non pervenuta, nonostante sia stata inviata sia via mail che caricata nel portale. Sarà una coincidenza che facciano i furbi ora che ci sono dei rincari del gas?&quot;
+</details>
+
+<div class="au">
+— u/EnricoTanz · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.reddit.com/r/bollette/comments/1rlk7kt/">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Resti&amp;Risparmi Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,14598 €/kWh · <b>
+Quota fissa:
+</b>
+ 12,40 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+44€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Gas Fisso 12 Mesi
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,59 €/Smc · <b>
+Quota fissa:
+</b>
+ 13 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+82€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-partner-badge">
+Engie è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Eni Plenitude
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.awin1.com/cread.php?s=2625734&amp;v=9529&amp;q=387910&amp;r=291633">
+<img alt="Eni Plenitude" loading="lazy" width="800" height="600" decoding="async" class="alo-logo" style="color:transparent" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2024/02/eni-plenitude-seeklogo.svg"/>
+
+</a>
+<div>
+<h4>
+Eni Plenitude
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.9
+</span>
+<span class="rs">
+★★★★☆
+</span>
+<span class="rc">
+8.720 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Servizio clienti apprezzato per cortesia e velocità
+</li>
+<li class="marker:text-primary-500">
+Offerte fotovoltaico e servizi casa integrati
+</li>
+<li class="marker:text-primary-500">
+Attivazioni rapide e puntuali
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Prezzi che aumentano in modo significativo nel tempo
+</li>
+<li class="marker:text-primary-500">
+Sospensioni senza preavviso segnalate da alcuni clienti
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;Costo della corrente elettrica in Italia? Con Eni Plenitude quasi 1 euro al kWh&quot;
+<div class="au">
+— The-Badboy · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pHvRKvLJQcc">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;Da NEN sono passato ad Eni a dicembre ed è stato un cambio scemo. Non conoscevo questo sub e mi sono fidato di un comparatore, ed è stato un errore. In generale credo ci sia di meglio.&quot;
+<div class="au">
+— u/Born-Ad-9775 · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.reddit.com/r/bollette/comments/1qq48wp/">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Fixa Time Smart Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,1183 €/kWh · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+39€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/fixa-time-luce-gas/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Trend Casa Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,022 €/kWh · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+43€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Fixa Time Smart Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,54 €/Smc · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+75€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Trend Casa Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0,150 €/Smc · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+73€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/eni-plenitude/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-np-badge">
+Eni Plenitude non è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Iren
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<img alt="Iren" loading="lazy" width="800" height="600" decoding="async" class="alo-logo" style="color:transparent" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/08/logo_iren_2020.jpg"/>
+<div>
+<h4>
+Iren Luce Gas
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.6
+</span>
+<span class="rs">
+★★★☆☆
+</span>
+<span class="rc">
+2.100 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Tariffe trasparenti senza costi nascosti
+</li>
+<li class="marker:text-primary-500">
+App intuitiva per la gestione dei consumi
+</li>
+<li class="marker:text-primary-500">
+Assistenza apprezzata nel Nord-Ovest
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Errori di lettura del contatore segnalati
+</li>
+<li class="marker:text-primary-500">
+Problemi di fatturazione in chiusura contratto
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+
+&quot;La bolletta a me inviata via SMS di 312,42 euro non è da addebitare a me, in quanto io cliente Iren Luce e Gas.&quot;
+<div class="au">
+— @michele_canta · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://x.com/michele_canta/status/1359930971806720003">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;L’app è semplice e basic, le bollette arrivano tutti i mesi con misure reali. A Torino sono il fornitore più utilizzato, in quanto ex-AEM. L’azienda sta andando bene, tanto che il Comune di Torino si è comprato delle azioni aggiuntive.&quot;
+<div class="au">
+— u/D4vidrim · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.reddit.com/r/bollette/comments/1mef73o/">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Iren Quick Luce Web Top
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,1503 €/kWh · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+45€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Iren 10x2 Luce Servizi Variabile
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,0199 €/kWh · <b>
+Quota fissa:
+</b>
+ 6 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+35€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Iren Quick Web Gas Top
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,626 €/Smc · <b>
+Quota fissa:
+</b>
+ 12 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+85€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-partner-badge">
+Iren è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Magis
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<img alt="Magis" loading="lazy" width="800" height="600" decoding="async" class="alo-logo" style="color:transparent" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2026/03/images.png"/>
+<div>
+<h4>
+Magis Energia
+</h4>
+<span class="su">
+Mercato libero · ex AGSM
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+3.4
+</span>
+<span class="rs">
+★★★☆☆
+</span>
+<span class="rc">
+1.280 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Radicamento forte nel Nord-Est (ex multiutility pubblica)
+</li>
+<li class="marker:text-primary-500">
+Offerte trasparenti con pochi costi nascosti
+</li>
+<li class="marker:text-primary-500">
+Servizio clienti con sportelli fisici in Veneto
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Poco conosciuta fuori dal Triveneto
+</li>
+<li class="marker:text-primary-500">
+App e area digitale meno evolute dei grandi player
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff4500">
+r/
+</span>
+
+&quot;Ex AGSM, ci sono da anni. Mai avuto problemi, bollette puntuali e chiare.&quot;
+<div class="au">
+— Stefano V.
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+
+&quot;Prezzi onesti ma l&#x27;app è rimasta indietro rispetto alla concorrenza.&quot;
+<div class="au">
+— Anna
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Scudo Casa Smeraldo Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,0385 €/kWh · <b>
+Quota fissa:
+</b>
+ 13,25 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+46€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/compara/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Mia Smeraldo Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0,16 €/Smc · <b>
+Quota fissa:
+</b>
+ 13,25 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+76€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/compara/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-partner-badge">
+Magis è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+
+
+
+<details>
+
+<summary>
+<div class="nm">
+Sorgenia
+</div>
+<span class="chv">
+▼
+</span>
+
+</summary>
+
+<div class="acc-body">
+
+<div class="rv">
+
+<div class="rv-h">
+<a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.awin1.com/cread.php?s=2369895&amp;v=9584&amp;q=323988&amp;r=291633">
+<img alt="Sorgenia" loading="lazy" width="800" height="600" decoding="async" class="alo-logo" style="color:transparent" src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/55/2025/04/sorgenia-imm.png"/>
+
+</a>
+<div>
+<h4>
+Sorgenia
+</h4>
+<span class="su">
+Mercato libero
+</span>
+
+</div>
+
+</div>
+
+<div class="rv-rt">
+<span class="rn">
+4.3
+</span>
+<span class="rs">
+★★★★☆
+</span>
+<span class="rc">
+4.210 recensioni
+</span>
+
+</div>
+
+<div class="rv-pl">
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+<span class="rv-plt" style="background:#ff4500">
+Reddit
+</span>
+<span class="rv-plt" style="background:#ff0000">
+YouTube
+</span>
+
+</div>
+
+<div class="rv-pc">
+<div>
+<div class="lb plb">
+Pro
+</div>
+<ul class="ps">
+<li class="marker:text-primary-500">
+Bollette più economiche rispetto ai grandi operatori
+</li>
+<li class="marker:text-primary-500">
+Offerta fibra inclusa nel pacchetto energia
+</li>
+<li class="marker:text-primary-500">
+100% rinnovabile certificato
+</li>
+
+</ul>
+
+</div>
+<div>
+<div class="lb clb">
+Contro
+</div>
+<ul class="cs">
+<li class="marker:text-primary-500">
+Servizio clienti incoerente tra un operatore e l’altro
+</li>
+<li class="marker:text-primary-500">
+Problemi con l’attivazione della fibra segnalati
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="rv-q">
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#000">
+𝕏
+</span>
+
+&quot;Sono cliente business dal 1/04/2023, ad oggi non ho ancora ricevuto nessuna fattura. Neanche il servizio clienti sa darmi risposte. Non vorrei ritrovarmi una bolletta cumulativa di 5 mesi.&quot;
+<div class="au">
+— @MichiBibi17 · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://x.com/MichiBibi17/status/1686392446568267777">
+fonte ↗
+</a>
+
+</div>
+
+
+</div>
+
+<details class="rv-more">
+
+<summary>
+Altra opinione ▾
+</summary>
+
+<div class="rv-cmt">
+
+<span class="rv-plt" style="background:#ff0000">
+▶
+</span>
+
+&quot;Sorgenia opinioni — Cosa ne penso del gestore Sorgenia Luce e Gas&quot;
+<div class="au">
+— Ciro Muto · YouTube · <a class="no-underline hover:underline text-primary-600" rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=m8wQ4eNX_V0">
+guarda ↗
+</a>
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+</div>
+
+
+</div>
+
+<div class="acc-offers">
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Next Energy Smart Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,165 €/kWh · <b>
+Quota fissa:
+</b>
+ 9 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+46€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Luce
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Next Energy Sunlight Luce
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PUN + 0,006 €/kWh · <b>
+Quota fissa:
+</b>
+ 6 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+33€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag fisso">
+Fisso
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Next Energy Smart Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ 0,55 €/Smc · <b>
+Quota fissa:
+</b>
+ 9 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+72€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-ofc">
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+<span class="tk-ofc-tag variabile">
+Variabile
+</span>
+<span class="tk-ofc-tag" style="background:#1f2340">
+Gas
+</span>
+<span style="font-size:14px;font-weight:700;color:#1f2340">
+Next Energy Sunlight Gas
+</span>
+
+</div>
+<div class="tk-ofc-det">
+<b>
+Prezzo:
+</b>
+ PSV + 0,050 €/Smc · <b>
+Quota fissa:
+</b>
+ 7 €/mese
+</div>
+<div class="tk-ofc-det" style="color:#888;margin-top:2px">
+Stima media italiana
+</div>
+
+</div>
+<div class="tk-ofc-bot">
+<div>
+<span class="tk-ofc-val">
+56€
+</span>
+<span class="tk-ofc-per">
+/mese
+</span>
+
+</div>
+<a class="no-underline hover:underline text-primary-600 tk-ofc-cta" rel="noopener noreferrer" target="_blank" href="https://www.papernest.it/luce-gas/fornitori-energia-elettrica/sorgenia/offerte/">
+Scopri →
+</a>
+
+</div>
+
+</div>
+
+<div class="tk-np-badge">
+Sorgenia non è partner di papernest
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</details>
+
+
+
+</section>
+
+
+<div class="co">
+<h3>
+📞 Vuoi cambiare fornitore? È gratis e senza interruzioni
+</h3>
+<p class="!my-0">
+Il cambio fornitore è un diritto gratuito dal 2007. <strong>
+I nostri consulenti ti guidano gratuitamente nella scelta dell&#x27;offerta adattata al tuo profilo.
+</strong>
+
+</p>
+
+</div>
+
+
+
+
+<section class="sec">
+
+<h2 id="prezzo-luce-e-gas-per-regione-quanto-si-spende-in-italia">
+Prezzo luce e gas per regione: quanto si spende in Italia
+</h2>
+
+<p class="!my-0">
+I prezzi medi di luce e gas variano da regione a regione. Ecco quanto costa la bolletta per area geografica nel mercato libero.
+</p>
+
+<div class="mg">
+
+<div class="mp">
+<div class="mw">
+
+<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" style="width:100%;height:auto">
+
+<g class="rg" style="fill:#00C5AF" stroke="#fff" stroke-width="0.8">
+
+<path id="IT23" d="M223.7 143.1l0.4 1.7-0.4 0.1-0.1 0.3 0 0.6 0.7 4.7 0.2 2.5 0 1.4 0.3 1.7 0.2 0.4 0.2 1.4 0.1 0.4 0.2 0.3 0.1 0.2 0.5 0.4 1.3 0.7 0.2 0.1 0 0.8 0 1.1-0.3 2.7 0 1.1 0.1 0.8 0.3 0.5 0.1 0.2 0 0.3-0.4 1.1-1.9 2.8-5.6 1.8-1.6 1.2-0.5 0.3-0.4 0.1-0.6 0.1-3.4-0.2-0.6-0.2-0.7-0.5-0.2-0.1-0.3-0.1-5.7-1.3-0.5 0.1-0.5 0.2-0.8 0.4-0.5 0.2-0.5 0.2-1.1-0.1-0.5 0.1-0.4 0.2-1.1 1.1-0.7 0.9-0.4 0.4-1.2 0.7-0.2 0.1-0.8 0.8-0.2 0.2-8.6 2.9-0.4 0.3-0.4 0.1-0.8 0.1-2.8-0.4-1-0.3-0.2-0.1-0.2-0.2 0-0.2-0.1-0.1 0-0.1 0.3-0.7 0-0.3-0.3 0-0.4 0.2-2.5 2.7-0.8 0.9-0.2-0.3-2.5-1.9-2.7-1.5-0.5-1.2-0.3-3.5-0.2-0.6-0.7-1-0.1-0.7 0.2-0.7 0.7-1.4 0.1-0.5-0.4-1.3-0.7-0.5-1.9-0.5-0.8-0.6-1.3-1.3-0.8-0.3-1.5-0.3-1.6-1.2-1.2-1.8-0.6-3.4-0.1-0.5-0.1-1.1 0-1.4 0.4-1.4 0.7-1.3 0.9-0.5 1.6-0.5 0.5 0.2 0.4 0.2 0.3 0.6 0.4-0.1 0.1-0.4 0-0.6 0.1-0.4 0.4-0.1 1.4 0 1.3-0.3 1.3-0.7 1.2-1 0.8-1.4 0.4-1.1 0.4-1 0.6-0.8 0.9-0.4 2.6 3 1.4 0.8 1.8 0.3 1.9 0 1.8-0.3 3.6-1.5 1.6-1 0.8-0.3 4.4 0.5 1.9-0.7 3.5-2.5 1.7-0.8 1.2-0.1 0.7-0.9 0.5-1 1-0.5 6 1.5 0.9 0.6 0.9 0.8 1.1 1.6 0.1 0.2 0.7 0.3 0.5-0.2 0.4-0.2 0.6 0 2.8 1 1.7 0 1 0.3 0.3 0 0.8-0.4 0.1-0.3 0-0.4 0.2-0.9 0-0.1z">
+
+</path>
+
+<path id="IT21" d="M275.3 128.9l0.3 5.2 0 0.4-0.1 0.6-0.2 1-0.3 0.5-0.2 0.4-7.5 8-0.1 0.2-0.1 0.4 0 0.6 0.1 1.3 0.4 1.6 0.3 2.5 0 0.5-0.1 0.3-0.2 0.3-0.1 0.2-0.2 0.3-1.2 1-0.1 0.3-0.2 0.2-0.1 0.3 0.2 0.7 0.4 1.2 1.3 2.5 0.7 1 0.5 0.5 1.2 0.4 0.4 0.2 0.2 0.3 0.1 0.4 0 0.8-0.1 0.5-0.2 0.7 0.1 0.3 0.1 0.4 0.4 0.3 0.3 0.1 0.6-0.1 0.2 0 0.1 0.3 0 0.6 0 0.5 0.1 0.5 0.2 0.5 0.1 0.3-0.3 0.4-0.2 0-0.3 0-0.3 0 0 0.4 0.2 0.5 1.6 1.9 0.1 0.3 0.1 0.4-0.1 1.5 0.5 0.7-0.1 0.9 0.1 0.4 0.2 0.5 0.3 0.9 0.1 0.6 0.1 0.8 0.2 0.4 0.4 0.5 1.2 1 1.2 0.4 0.2 0.2 0.4 0.5 0.4 0.9 1.5 4.1 0.2 0.3 1 1.3-3.9 1.5-1.7 1.2-0.1 0.3 0.3 0.2 0.7 0.4 0.2 0.2 0.1 0.2 0.1 0.3-0.1 0.2-0.3 0.2-1.6 1-0.4 0.3-0.1 0.3-0.2 0.2-0.1 0.3-0.1 0.3-0.1 1-0.1 0.3-0.1 0.2-0.4 0.1-0.4-0.1-1.1-0.3-0.4-0.3-0.3-0.3-1-2.1-0.2-0.5-0.3-0.5-0.2-0.2-0.3-0.1-0.5-0.2-2.6-0.6-0.9 0-0.4 0.1-0.2 0.1-0.3 0.4-0.2 0.5-0.4 1.3-0.4 1.2-0.7 0.8-0.1 0.1-0.3 0.6-0.3 0.6-0.1 0.2 0 0.3 0.1 0.4 0.3 0.3 0.3 0.2 0.3 0.3 0.1 0.5 0.1 1.6 0.3 0.5 0.3 0.2 0.2 0.2 0.1 0.3-0.1 0.6 0 0.5 0.1 0.6 0.5 0.9 0.4 0.3 0.3 0.3 0.2 0.3 0 0.2-0.4 1.2 0.2 0.8 0.1 0.4 0.4 0.7 0.1 0.2 0.5 1.4 2 2.4 1.4 3.9 0.8 1.7 1.4 1.3 0.8-0.5 0.6 0 1.2 0.5 2.2 0 1.3-0.2 3.5-2.1 1-0.5 1.6 0.4 0.2 0.1 0 0.5-0.3 2.1 0 0.3 0.1 0.3 0 0.4 0.1 0.2 0.1 0.3 0.1 0.2 0.1 0.1 0.8 0.6 0.4 0.2 0.4 0.1 1.8 0.2 0.5 0.2 0.4 0.2 0.1 0.1 0.3 0.4 0.2 0.3 0.1 0.4 0.2 0.8 0 0.4-0.2 0.7 0.2 0.4 0.3 0.5 1.1 1.3 3.1 2.8 0.2 0.3 0.1 0.3 0 0.5-0.1 0.3-0.2 0.6-0.1 0.3 0 0.3 0 0.3 0.3 0.4 0.4 0.6 0.9 1 0.6 0.4 0.5 0.1 1.4 0 1.3 0.3 0.3 0.1 0.2 0.1 0.3 0.2 0.2 0.3 0.2 0.4 0.6 1.3 1.1 3.3 0.3 0.6 0.3 0.4 0.2 0.1 0.2 1-0.3 3.2 0.1 5.6-0.2 1.2-0.5 0.5-0.7 0.5-0.5 0.3-0.9 0.2-0.4 0-0.8-0.2-0.8-0.3-0.3-0.2-0.2-0.2-0.2-0.2-0.1-0.2-0.1-0.4 0-0.7-0.4-0.4-0.6-0.3-2.8-1.1-0.8-0.7-0.9-1.1-0.8-0.5-1-0.5-0.4-0.2-0.4-0.3-0.5-0.9-0.4-0.1-0.5 0-1.2 0.1-0.3 0.2-0.2 0.1-0.1 0.2-0.2 1.1-0.1 0.2-0.1 0.1-0.7 0.8-1 0.8-0.1 0.3 0 0.2 0.1 0.3 0.1 0.1 0.7 0.5 0.7 0.5 0.1 0.2 0.1 0.3 0.1 0.3 0 0.3 0 1.1 0.1 0.7 0 0.3 0 0.4-0.1 0.4-0.2 0.3-0.5 0.4-0.3 0.1-1.2-0.2-1.5 0-0.7 0.1-0.4 0.1-0.2 0.3-0.3 1.2-0.1 0.3-0.1 0.2-0.2 0.3-0.1 0.1-0.9 0.7-0.2 0.2-0.3 0.5-0.5 0.8-0.2 0.2-0.1 0-0.2-0.1-0.1-0.2-0.1-0.3 0-0.3 0.1-0.9 0-0.3-0.1-0.3-0.5-0.6-0.2-0.5-0.4-0.8-0.5-0.6-0.2-0.5-0.3-0.5-0.1-0.3-0.2-0.2-0.3-0.2-0.5-0.1-4.6-0.5-0.6 0-0.5 0.1-0.2 0.2-0.1 0.2-0.3 0.5 0 0.3-0.3 0.6 0 0.3 0 0.2 0 0.3 0.1 0.2 0.1 0.3 0 0.3-0.1 0.3-0.1 0.2-0.5 0.7-0.4 0.5-1.1 0.7-5.1-0.1-1.7 0.2-0.6 0.3-0.4 0-0.5-0.1-0.5-0.3-0.3 0.1-0.2 0.1-0.9 0.6-0.2 0.2-0.1 0.2-0.1 0.1-0.1 0.2-0.1 0.3-0.2 0.3-0.3 0.4-0.7 0.4-0.3 0.1-0.3-0.2-0.2-0.2-0.1-0.2-0.2-0.2-0.5-0.2-1.1-0.4-0.3-0.1-0.4-0.4-0.6-0.5-0.9-0.5-0.5-0.4-0.1-0.1-0.3-0.5-0.6-0.6-0.8 0.2-0.9 1.2-0.2 0.3-0.4 1-0.2 0.9-0.5 0.8-0.2 0.6-0.1 0.4 0.1 0.3 0.1 0.3 0.2 0.2 0.3 0.4 0.2 0.3 0.1 0.4 0 0.9-0.1 0.5-0.2 0.5-0.4 0.7-0.2 0.2-0.2 0.2-0.2 0.1-0.9 0.3-0.2 0.1-0.3 0.3-0.3 0.5-0.7 1.3-0.2 0.8-0.2 0.9-0.1 0.3-0.2 0.3-1.1 0.8-0.4 0.4-0.4 0.6-0.4 0.4-0.4 0.3-0.6 0.3-0.5 0.4-0.1 0.3 0 0.2 0.2 0.3 0.2 0.1 0.1 0.4 0 0.6-0.4 2-0.1 0.6 0.1 0.3 0 0.3 0.1 0.4 0 0.6-0.2 0.9 0.1 0.5 0.1 0.3 0.2 0.2 0.2 0.3 0.1 0.4 0 0.7-0.1 0.5-0.1 0.3-0.6 1-0.6 0.8-0.4 0.4-0.1 0.1-0.2 0-0.3 0-0.6-0.1-0.8-0.3-0.6-0.1-0.3 0.1-0.3 0.2-0.6 0.7-0.2 0.4 0 0.4 0.1 0.3 0.1 0.2 0.3 0.2 0.4 0.2 0.2 0.1 0.1 0.2 0 0.5 0 0.2-0.1 0.2-0.4 0.2-0.4 0.1-4-0.5-1.1-0.4-3.9-0.1-1.6-0.3-0.1-0.2-0.9-0.5-0.9-0.4-0.6-0.1-0.4 0-0.2 0.1-0.2 0.1-0.4 0.4-0.2 0.2-0.4 0.7-0.1 0.3-0.1 0.3-0.1 0.2 0.1 0.3 0.1 0.3 0.1 0.2 0.3 0.2 0 0.2 0 0.1-1.7 0.6-1.3 0.1-0.6-1.5-1.3-1.3-0.8-1.5 0.8-2.7-1.8-0.3-2.4 1.6-1.7 0.1-10.2 3-2.3-0.1-0.6-0.1-0.5-0.5-0.4-0.7-0.4-0.6-0.7-0.3-1.6-0.3-1.1-0.5-6.2-3.8-2.4-0.9-3.4-1.8-0.7-0.2-0.8 0-0.7 0.3-0.7 0.1-0.8-0.3-0.6-0.7-0.2-0.7-0.2-0.7-0.4-0.9-0.5-0.6-1.2-0.8-0.5-0.6-0.4-0.6-0.6-1.7-0.5-0.8-1-1.2-0.3-0.3-0.2-0.4-0.3-0.7 0.1-0.4 0.1-0.5 0.5-2.6 0.4-0.7 2-1.1-1.6-1.3-1.7-1.9-1.4-2.3-0.1-2.5 0.6-1.1 3-2.3 2-3.5 0.8-0.7-0.7-1.7 0.3-0.9 0.2-0.8 1-1.3 1.4-0.8 1.1 0 2.1 0.7 1-0.1-0.3-1-0.6-1.2-1.2-2.2-0.2-0.7-0.3-2.1-0.7-1.7 0-0.1 0.3-1.4 0.1 0 0-0.4 0.1-0.2 0-0.3-0.1-0.5-0.3-0.4-1-1.1-3-1.3-1 0-2.9 0.5-1.1-0.2-4-2.4-1.9-1.7-1.1-1.7 0.1-4.6-0.3-2.4-1.6-1.2-2-0.1-0.6-0.6-0.7-1.2-0.2-0.8 0.1-0.6-0.1-0.6-1-0.8-1-1.6 0.7-0.9 0.9-0.8 0.1-0.1 2.1-1.2 0.5-0.1 1.1 0 0.4 0 0.5-0.3 1.1-0.9 0.4-0.2 2.1 0.4 2.1 1.1 2.1 0.8 2-0.9 0.1-0.6-0.4-0.3-0.2-0.5 0.3-0.7 0.4-0.2 1.4 0 0.5-0.2 0.9-0.7 1-1.8 0.8-0.8 2.1-0.9 2-0.6 0.5 0.2 0.7 0.9 0.3 0.1 0.4-0.4 1.2-2 1.5-1.4 0-1.3-0.6-1.6-0.3-2.5 0.3-0.5 1.9-2.2 1.2-2.2 0.6-1.3 0-1-0.4-0.4-2.5-1.1-0.8-0.6-0.5-0.9-0.4-1.1-0.4-0.6 0.8-0.9 2.5-2.7 0.4-0.2 0.3 0 0 0.3-0.3 0.7 0 0.1 0.1 0.1 0 0.2 0.2 0.2 0.2 0.1 1 0.3 2.8 0.4 0.8-0.1 0.4-0.1 0.4-0.3 8.6-2.9 0.2-0.2 0.8-0.8 0.2-0.1 1.2-0.7 0.4-0.4 0.7-0.9 1.1-1.1 0.4-0.2 0.5-0.1 1.1 0.1 0.5-0.2 0.5-0.2 0.8-0.4 0.5-0.2 0.5-0.1 5.7 1.3 0.3 0.1 0.2 0.1 0.7 0.5 0.6 0.2 3.4 0.2 0.6-0.1 0.4-0.1 0.5-0.3 1.6-1.2 5.6-1.8 1.9-2.8 0.4-1.1 0-0.3-0.1-0.2-0.3-0.5-0.1-0.8 0-1.1 0.3-2.7 0-1.1 0-0.8-0.2-0.1-1.3-0.7-0.5-0.4-0.1-0.2-0.2-0.3-0.1-0.4-0.2-1.4-0.2-0.4-0.3-1.7 0-1.4-0.2-2.5-0.7-4.7 0-0.6 0.1-0.3 0.4-0.1-0.4-1.7 1.2-0.1 0.2-1.6 0.6-1.2 0.9-0.7 4.1-0.9 0.6-0.2 0.4-0.3 0.7-1 0.1-0.2 0.6-1.2 0.1-0.2 0.3-2.4 0-1 0.1-0.9 0.4-0.9 0.6-0.5 1.2-0.1 0.7-0.2 2.5-2.2 1.3-2.8-0.2-3.1-1.7-3.3-1.4-1.2-0.2-0.4 0.3-0.7 0.6-0.8 1.1-1.2 1.3-0.6 2.5-0.5 1.2-0.9 2.9-3.8 1.7-0.8 0.7-0.6 0.5-0.7 0.4-0.7 0-0.9-0.4-0.3-0.2-0.4 0.4-1 1.3-1.4 1.6-0.8 2.5-0.6 0.8-0.1 1.6 0.3 0.8 1.1 0.3 2 0 2.5-0.2 2.5-0.9 4.4-0.2 2.2 0.2 2 0.6 1.4 1.1 0.9 1.6 0.6 1.6 0.8 1.6 1.7 3.7 5.5 0.6 0.3 1.1 0.4 2.8 1.6 1 0.1 0.4-0.3 0.9-0.8 0.4-0.2 0.3 0.2z">
+
+</path>
+
+<path id="IT42" d="M214.2 296.5l1.3-0.1 1.7-0.6 0-0.1 0-0.2-0.3-0.2-0.1-0.2-0.1-0.3-0.1-0.3 0.1-0.2 0.1-0.3 0.1-0.3 0.4-0.7 0.2-0.2 0.4-0.4 0.2-0.1 0.2-0.1 0.4 0 0.6 0.1 0.9 0.4 0.9 0.5 0.1 0.2 1.6 0.3 3.9 0.1 1.1 0.4 4 0.5 0.4-0.1 0.4-0.2 0.1-0.2 0-0.2 0-0.5-0.1-0.2-0.2-0.1-0.4-0.2-0.3-0.2-0.1-0.2-0.1-0.3 0-0.4 0.2-0.4 0.6-0.7 0.3-0.2 0.3-0.1 0.6 0.1 0.8 0.3 0.6 0.1 0.3 0 0.2 0 0.1-0.1 0.4-0.4 0.6-0.8 0.6-1 0.1-0.3 0.1-0.5 0-0.7-0.1-0.4-0.2-0.3-0.2-0.2-0.1-0.3-0.1-0.5 0.2-0.9 0-0.6-0.1-0.4 0-0.3-0.1-0.3 0.1-0.6 0.4-2 0-0.6-0.1-0.4-0.2-0.1-0.2-0.3 0-0.2 0.1-0.3 0.5-0.4 0.6-0.3 0.4-0.3 0.4-0.4 0.4-0.6 0.4-0.4 1.1-0.8 0.2-0.3 0.1-0.3 0.2-0.9 0.2-0.8 0.7-1.3 0.3-0.5 0.3-0.3 0.2-0.1 0.9-0.3 0.2-0.1 0.2-0.2 0.2-0.2 0.4-0.7 0.2-0.5 0.1-0.5 0-0.9-0.1-0.4-0.2-0.3-0.3-0.4-0.2-0.2-0.1-0.3-0.1-0.3 0.1-0.4 0.2-0.6 0.5-0.8 0.2-0.9 0.4-1 0.2-0.3 0.9-1.2 0.8-0.2 0.6 0.6 0.3 0.5 0.1 0.1 0.5 0.4 0.9 0.5 0.6 0.5 0.4 0.4 0.3 0.1 1.1 0.4 0.5 0.2 0.2 0.2 0.1 0.2 0.2 0.2 0.3 0.2 0.3-0.1 0.7-0.4 0.3-0.4 0.2-0.3 0.1-0.3 0.1-0.2 0.1-0.1 0.1-0.2 0.2-0.2 0.9-0.6 0.2-0.1 0.3-0.1 0.5 0.3 0.5 0.1 0.4 0 0.6-0.3 1.7-0.2 5.1 0.1 1.1-0.7 0.4-0.5 0.5-0.7 0.1-0.2 0.1-0.3 0-0.3-0.1-0.3-0.1-0.2 0-0.3 0-0.2 0-0.3 0.3-0.6 0-0.3 0.3-0.5 0.1-0.2 0.2-0.2 0.5-0.1 0.6 0 4.6 0.5 0.5 0.1 0.3 0.2 0.2 0.2 0.1 0.3 0.3 0.5 0.2 0.5 0.5 0.6 0.4 0.8 0.2 0.5 0.5 0.6 0.1 0.3 0 0.3-0.1 0.9 0 0.3 0.1 0.3 0.1 0.2 0.2 0.1 0.1 0 0.2-0.2 0.5-0.8 0.3-0.5 0.2-0.2 0.9-0.7 0.1-0.1 0.2-0.3 0.1-0.2 0.1-0.3 0.3-1.2 0.2-0.3 0.4-0.1 0.7-0.1 1.5 0 1.2 0.2 0.3-0.1 0.5-0.4 0.2-0.3 0.1-0.4 0-0.4 0-0.3-0.1-0.7 0-1.1 0-0.3-0.1-0.3-0.1-0.3-0.1-0.2-0.7-0.5-0.7-0.5-0.1-0.1-0.1-0.3 0-0.2 0.1-0.3 1-0.8 0.7-0.8 0.1-0.1 0.1-0.2 0.2-1.1 0.1-0.2 0.2-0.1 0.3-0.2 1.2-0.1 0.5 0 0.4 0.1 0.5 0.9 0.4 0.3 0.4 0.2 1 0.5 0.8 0.5 0.9 1.1 0.8 0.7 2.8 1.1 0.6 0.3 0.4 0.4 0 0.7 0.1 0.4 0.1 0.2 0.2 0.2 0.2 0.2 0.3 0.2 0.8 0.3 0.8 0.2 0.4 0 0.9-0.2 0.5-0.3 0.7-0.5 0.5-0.5 0.2-1.2 0.7-0.3 0.6-0.2 0.3 0 0.4 0.2 0.5 0.4 0.5 0.6 0.2 0.1 0.4 0 0.5-0.2 0.6-0.3 0.4 0.1 0.7 0.2 2.4 1.6 0.2 0.2 0.3 0.1 0.5 0.1 1.1 0 0.5-0.1 0.3-0.2 0.5-0.6 0.2-0.2 0.2 0 0.4 0.1 0.7 1 0.3 0.4 0.6 0.3 2.3 0.9 0.6 0.7 0 0.3 0.2 1.8-0.1 1.4-0.1 0.5-0.3 0.6-0.6 1-0.4 0.4-0.4 0.3-0.2 0.1-0.2 0.1-0.2 0.3-0.1 0.2-0.5 2.5-0.2 0.7-0.1 0.4 0 0.5 0.1 0.4 0.1 0.2 0.8 0.1 1.3-0.1 0.7-0.3 0.2-0.1 0.3-0.2 0.2-0.2 0.4-0.5 0.3-0.1 1.4 0.1 1.2-0.1 0.9 0.2 1.2-0.1 0.4 0.1 3.1 1.7 0.3 0.3 0.2 0.5 0.3 1.1 0.5 1.1 1 1 1.5 2.2 2.1 2 5 3.6 0.5 0.4 0.4 0.4 0.1 0.2 0 0.4 0 0.3 0 0.4-0.1 0.3 0.1 0.3 0.3 1.6 0 0.3 0 0.3-0.1 0.7 0.1 0.4 0.1 0.2 0.3 0.1 0.2-0.2 0.1-0.2 0.5-1 0.3-0.2 0.3 0 0.7 0.4 0.3 0.3 0.1 0.4-0.1 0.3-0.4 0.8-0.1 0.3-0.1 0.4 0.1 0.2 0.1 0.1 0.6 0.2 0.6 0 1-0.2 0.5 0 0.5 0.1 0.8 0.4 0.4 0.2 0.3 0.3 0.1 0.3 0 0.3-0.1 0.3 0 0.4 0.1 0.5 0.2 0.8 0.3 0.3 0.2 0.2 0.4 0 0.5-0.2 0.4 0.1 0.6 0.2 1.1 0.8 0.5 0.4 0.2 0.4 0 0.3-0.2 0.3-0.1 0.2-0.5 0.7-0.4 0.8-0.2 0.4-0.2 0.5-0.1 0.4 0 0.1-0.8-0.2-0.9-0.5-0.6-0.2-0.3 0.4-0.2 0.4-0.5 0.4-0.5 0.1-0.6-0.4-0.9-0.9-2-1.6-0.9-1.1-0.7 0.4-1.9-1.6-1 0.1 0.4 0.6-0.3 0.1-0.3 0.3-0.2 0.1 0.3 0.7 0.3 0.5 0.5 0.3 0.5 0.2 0 0.5-0.3 0.2-0.2 0.3-0.3 0.7 0.7 0.4-0.2 0.5-0.6-0.1-0.3-1.1-0.4-0.7-2.8-1.3-3-2.7-0.7-0.4-1.6-1.5-0.6-0.4-1.7-0.1-0.7-0.2-0.6-0.3-2-2.4-0.4-0.1-0.4-1-1-0.7-2.6-1.3-0.7-0.5-0.6-0.7-0.3-1.1-0.7 0.3-1.1 0.2-1-0.2-0.4-0.6-0.4-0.8-2.8-1.2-0.4-1.8-6.2-3.5-1.9-1.4-0.5 0.8-0.5 0.9-0.2 1 0.1 1.3-2.7-1.1-1.1-0.8 0.1-1-1.1-1.9-1.6-0.9-5.9-1.1-2.9-1-1.7-1-0.5 0.3-2.7-0.1-1.4-0.3-0.4-0.3-0.7-0.9-3.7-0.3-1.5 0.2-0.7 0.4-1.7 1.4-0.7 0.7-0.4 0.3-0.4 0-0.5 0-0.4 0-1.5 1.1-2.1 1.5-1 0.2-0.7 0.3-1.5 1.4-4.3 2.9-1.3 1.7 0.3 1.6-0.6 0.9-0.2 0.5 0 0.6-0.2 0.2-0.9 0.6-0.3 0.3-0.3 1 0.1 0.8 0 0.9-0.8 0.9-1.5 0.7-3.3 1.1-1.7 1-0.8 0.8-0.8 0.8-1.4 2.1-0.2 0.6 0.1 1.3-0.1 0.6-0.3 1.3-0.5 0.9-2.7 3.2-1 1.9 0.9 1.7 0 0.5-1.4 0.3-0.8 1-0.9 1-1.5 0.6-0.5 0.4-0.3 0.5-0.2 0.4-0.3 0.6-0.7 0.4-1.4 0.4-4.2 2.8-10.2 2.5-2.9 1.9-2.4 0.6-7.3 0-1.6 0.6-0.8 0-0.4-0.4-0.6-0.3-0.6 0-1.2-3.9-0.3-2 0.9-1.7 2.6-2.8 1.2-1.9 3-2.6 1.3-1.5 0.5-0.9 0.4-1.8 0.4-1 0.7-0.7 0.8-0.7 0.7-0.9 0.1-1.4-0.3-0.5z">
+
+</path>
+
+<path id="IT25" d="M275.3 128.9l0.2 0 0.4 0.8 0.5 0.3 0.9 0.1 1.8 0 0.9 0.3 1.5 2-0.9 2-1.7 2-1 2.4-0.2 0.4-0.1 0.2 1 0.1 0.9 0.3 3.4 1.8 0.3 0.3 0.4 0.6 0.6 1.3 1 1.8 0.5 1.1 0.3 1.1 0.1 1.5-0.2 1-0.4 1-0.2 1.3 0.6-0.1 1.8-0.6 1.9 0.9 1.7 0.3 1.9-2.3 1.5-2.8 0.2-1.5-0.7-1.4-0.5-0.3-1.3-0.3-0.6-0.3-0.5-0.8-0.5-1.5-0.6-0.7-0.1-0.2-0.1-0.2 0.1-0.2 0.1-0.2 1.9-1.8-1-3 0.2-0.9 1.5-1.2 1.3-0.4 0.6-0.3 0.4-0.8 0.2-1.1-0.1-1.9 0.2-1.1 1.1-1.6 4.3-2.9 0.4-0.8 0.3-1 0.3-0.9 0.7-0.4 0.7-0.4 0.6-0.6 0.6-0.9 0.9-3 1.7-3.6 0.3-1.9 0-1.1-0.8-3 0-1.2 0.1-1.1-0.1-0.8-0.8-0.6-0.5-1.1 0.4-2.1 1-2 1.2-1.1 2.8-0.3 1.2 0.3 0 1 1.5 1.5 0.5 0.2 0.6-0.3 0.3-0.5 0.2-0.6 0.4-0.6 0.9-0.7 0.5-0.1 0.2 0.6 0.3 8.1-0.1 1.3 0.2 0.5 0.4 0.4 1.3 0.7 0.5 0.5 1.2 3 0.7 1.1 1.3 0.8 1.3 0.5 6.7 0.1 1.1-0.5 0.9-1.2 0.1-0.7-0.1-0.9 0.1-1 0.6-0.7 0.7 0 1.4 0.9 0.7 0.1 1.3-0.4 3.9-2 2.5-0.4 1.2 0.1 1.2 0.3 1.4 0.9 0.4 1.4 0 1.7 0.4 1.9 0.9 1.1 2.3 2.1 0.6 1.4 0 1.9 2 0.1 2.5-1 1.6-1 0.8-1.6-0.8-1.5-2.4-2.5-0.5-0.9-0.3-0.8 0.1-0.7 0.3-1.2 0.4-0.8 1.2-1.1 0.5-0.6 0.4-1.8-0.4-1-1-0.4-2.7-0.5-1.7-0.7-0.9-1.1 1-1.8-0.5-0.3-0.3-0.5-0.1-0.6-0.1-0.8 0.3-0.9 0-1.9 0.1-0.6 0.5-0.8 1.2-1.2 0.5-0.7 0.7-2.8 0.3-0.6 0.6-0.3 5.5-1.6 1.5 0 1 0.7 0.1 1-0.3 1.7 0.2 1 2.4 0.8 0.5 0.4 0.3 0.4 0.4 0.4 0.6 0.3 0.8 0.2 2-0.2 4.2 1.1 1.1-0.2 0.4-0.8 0.4 0.4 0.6 2 0.3 0.5 0.5 1 0.4 0.3 0.3 0.3 2.8 0.4 1.6 0.7 2.8 1.8 0.5 0.5 0.2 0.5 0.1 0.7 0.5 2.5 0 1 0 0.3-0.2 0.4-0.2 0.4-0.2 0.2-0.6 0.7-0.4 0.3-0.2 0.2-0.6 0.2-0.6 0.1-1.4-0.1-0.3 0-0.4 0.2-1 1-0.4 0.9 2.3 1.7 0.6 0.8 0.1 0.3 0.1 0.7 0 0.3-0.1 0.4 0 0.3 0 0.6 0.1 0.8 0.4 1.9 0.1 0.8 0.1 0.7-0.9 2.3-0.5 1-0.1 0.5-0.1 0.5 0 2.2-0.3 3.2-0.1 0.5-0.1 0.3-0.2 0.2-1.7 1.7-0.4 0.4-0.3 0.5-0.3 0.8-0.4 1.9-0.2 0.9-0.3 0.5-0.7 0.5-0.3 0.3-0.3 0.5-0.4 1.1-0.1 0.7 0 0.5 0 0.3 0.2 0.2 0.2 0.2 0.2 0.2 0.3 0.1 1.2 0.3 0.2 0.1 0.1 0.2 0 0.4 0.1 1.1 0 0.4 0.1 0.3 0.1 0.3 0.1 0.3 0.5 0.8 0.2 0.5 0 0.4 0 0.3-0.4 0.9-0.3 0.8 0 0.5 0 0.4 0.4 1 0.5 2.1 0.2 0.4 0.2 0.2 0.2 0.1 1 0.3 0.3 0.1 0.2 0.3 0.1 0.4-0.2 1.1 0.1 0.3 0.1 0.2 0.6 0.3 0.5 0.2 0.3 0 0.3 0 0.3-0.1 0.2-0.1 0.8-0.8 0.3-0.1 0.3-0.1 1.4 0.1 0.6-0.1 0.3-0.1 0.3-0.1 0.2-0.2 0.1-0.3 0.1-0.3 0-0.3 0.1-0.7 0.1-0.3 0.1-0.2 0.1-0.3 0.2-0.2 0.3-0.1 0.9 0.1 0.3 0 1.2-0.4 0.3 0 0.3 0.1 0.3 0.1 0.7 0.4 0.3 0 0.4 0 1.8-0.3 0.6 0 0.2 0.1 0.8 0.3 1.1 0.6-2.5 3.8-0.3 0.5-0.8 2.2-1.3 2.3-0.9 1-6 9-0.1 1.6-0.1 2.3 0.6 5.5 0 3.1-0.2 0.1-0.2 0.5 0 0.5 0.1 0.6 0.3 0.9 0.6 0.9 0.1 0 1.5-0.4 0.8 0.1 0.2 1.7-0.2 1.7 0.2 0.7 0.8 0.5 0 0.5-0.7 0.6 0 2.1-0.5 0.7 1.2 0.4 0.6-0.2 0.3 0 0.4 0.2 0.3 0.4 0.1 0.4 0.2 0.6 0.1 0.2 0.2 0.2 0.3 0.1 0.3-0.2 0.3-0.2 0.2-0.2 0.2-0.4 0.2-0.2 0.3-0.1 0.5 0.1 0.5 0.4 1.9 1.8 0.2 0.5 0.4 0.8 0.1 0.2 5.7 4.5 2 0.7 0.5 0.3 0.3 0.3 0.4 0.5 0.2 0.3 0.1 0.3 0 0.3-0.1 0.2-0.2 0.5 0 0.2-0.1 0.3 0.1 0.3 0 0.1 0.1 0.2 0.3 0.1 0.3 0.2 0.8-0.1 0.8-0.1 0.3 0 0.3 0.2 0.3 0.4 0 0.3 0 0.3-0.3 0.5-0.1 0.3 0 0.3 0 0.3 0.1 0.3 0.2 0.2 0.7 0.9 0.3 0.3 0.4 0.2 0.4 0.1 0.4-0.1 0.4-0.3 0.3-0.3 0.2-0.2 0.2-0.1 1.7-0.2 0.4-0.2 0.4-0.1 0.2-0.2 0.4-0.1 0.7 0.1 1.8 0.5 0.3 0.7-0.8 0.7-0.2 0.2-0.1 0.2 0 0.3 0.2 1.9 0.1 0.1 1 0.4 3.5-0.1 0 2.2 1.9 1.7 4.9 3.3 1 0.1 0.8 0.4 0.1 1.4-2.9-0.6-4-0.2-0.3 0.1-0.2 0.1-0.2 0.3-0.3 0.6-0.4 0.3-0.3 0-1-0.4-4.2 1.3-1.3 0.1-0.2-0.2-0.5-0.7-0.2-0.2-0.2-0.1-3.2-1.3-0.4-0.1-4.9 0.7-0.2 0.2-0.2 0.1-0.1 0.3-0.3 0.5-0.3 0.2-0.4 0.2-1.7 0.4-0.5 0.3-0.3 0.1-0.6 0.4-1.9 0.7-0.1-0.1-0.6-0.4-0.2-0.2-0.5-0.3-0.3-0.2-5.6-1.3-0.2-0.2-0.2-0.2 0.1-0.3 0-0.3 0.2-0.2 0-0.3 0-0.3-0.1-0.3-0.1-0.3-0.1-0.2-0.2-0.2-0.8-0.6-0.2-0.2-0.7 0-0.9 0-0.5 0-0.3-0.2-0.2-0.1-0.8 0.3-0.9 1.8-1.8 2.1-1.9 1.4-2.1 0.6-2.6-0.1-1-0.2-0.1 0-1.4-0.4-2-1.1-0.8-1.2-1-2.8-0.8-0.5-1.2 0.2-0.8 0.3-0.9 0.1-1.4-0.6-6-3.9-2.4-0.7-2.4 0.3-2.2 0.7-1.9-0.2-1.5-2.4-1.1-2.6-0.1-0.6-0.3-0.5-1.1-0.8-0.3-0.4-0.6-0.3-4.2 1.7 0.4-1.8-1.1-0.7-1.2 0.3 0.1 1.4 0.9 1.5-0.3 0.7-0.8 0-2.5-0.6-0.5 0.2 0.4 1 0.2 0.9-0.4 0.4-0.6 0-0.2-0.7-0.5-0.7-2.1-1.3-0.7-1.2-0.3 0-0.1 0.4 0 0.1-0.1 0-0.2 0.1 0 2.2-1.7 0.8-2.4-0.3-1.9-1-0.8-0.5-0.1-0.4 0-1.1 0.2-0.4 0.2-0.5 0-0.3-0.7-0.2-0.9 0.3-0.6 0.6-0.8 0.4-1-0.2-0.7-1.1-0.5-0.5-0.4 0.2-0.2 0.1-0.2 0.6 0.1 0.7 0.2 0.7 0.1 0.8-0.2 0.9-0.6-0.1-1.2-1.1-0.6-0.2-0.6 0-1.2 0.2-2.7 0-0.4 1.1-0.2 0.5-1.8 3-3.7 8.6-0.5 0.7-0.3 0.7-0.2 0.4-0.1 0.6 0 0.9 0 0.5 0.2 0.4 0.1 0.2 0.4 0.4 0.2 0.1 0.5 0.3 1 0.5 0.5 0.3 0.1 0.2 0.2 0.2 0.1 0.3 0 0.4 0 0.3-0.2 2.1-0.8 1.8-1.4 2.1-0.4 1-0.3 0.7 0.1 0.4 0.1 0.3 0.5 1.6 0.3 1.3 0 0.3 0 0.4-0.2 0.3-0.3 0.4-0.3 0.3-0.4 0.1-0.5 0-1.1-0.2-0.5-0.2-0.2-0.2-0.3-0.9-0.2-0.2-0.2-0.1-0.2 0.1-0.1 0.5-0.1 0.4 0.1 0.7-0.1 0.4-0.1 0.6-0.6 0.3-1.8-0.2 0.3-3.2-0.2-1-0.2-0.1-0.3-0.4-0.3-0.6-1.1-3.3-0.6-1.3-0.2-0.4-0.2-0.3-0.3-0.2-0.2-0.1-0.3-0.1-1.3-0.3-1.4 0-0.5-0.1-0.6-0.4-0.9-1-0.4-0.6-0.3-0.4 0-0.3 0-0.3 0.1-0.3 0.2-0.6 0.1-0.3 0-0.5-0.1-0.3-0.2-0.3-3.1-2.8-1.1-1.3-0.3-0.5-0.2-0.4 0.2-0.7 0-0.4-0.2-0.8-0.1-0.4-0.2-0.3-0.3-0.4-0.1-0.1-0.4-0.2-0.5-0.2-1.8-0.2-0.4-0.1-0.4-0.2-0.8-0.6-0.1-0.1-0.1-0.2-0.1-0.3-0.1-0.2 0-0.4-0.1-0.3 0-0.3 0.3-2.1 0-0.5-0.2-0.1-1.6-0.4-1 0.5-3.5 2.1-1.3 0.2-2.2 0-1.2-0.5-0.6 0-0.8 0.5-1.4-1.3-0.8-1.7-1.4-3.9-2-2.4-0.5-1.4-0.1-0.2-0.4-0.7-0.1-0.4-0.2-0.8 0.4-1.2 0-0.2-0.2-0.3-0.3-0.3-0.4-0.3-0.5-0.9-0.1-0.6 0-0.5 0.1-0.6-0.1-0.3-0.2-0.2-0.3-0.2-0.3-0.5-0.1-1.6-0.1-0.5-0.3-0.3-0.3-0.2-0.3-0.3-0.1-0.4 0-0.3 0.1-0.2 0.3-0.6 0.3-0.6 0.1-0.1 0.7-0.8 0.4-1.2 0.4-1.3 0.2-0.5 0.3-0.4 0.2-0.1 0.4-0.1 0.9 0 2.6 0.6 0.5 0.2 0.3 0.1 0.2 0.2 0.3 0.5 0.2 0.5 1 2.1 0.3 0.3 0.4 0.3 1.1 0.3 0.4 0.1 0.4-0.1 0.1-0.2 0.1-0.3 0.1-1 0.1-0.3 0.1-0.3 0.2-0.2 0.1-0.3 0.4-0.3 1.6-1 0.3-0.2 0.1-0.2-0.1-0.3-0.1-0.2-0.2-0.2-0.7-0.4-0.3-0.2 0.1-0.3 1.7-1.2 3.9-1.5-1-1.3-0.2-0.3-1.5-4.1-0.4-0.9-0.4-0.5-0.2-0.2-1.2-0.4-1.2-1-0.4-0.5-0.2-0.4-0.1-0.8-0.1-0.6-0.3-0.9-0.2-0.5-0.1-0.4 0.1-0.9-0.5-0.7 0.1-1.5-0.1-0.4-0.1-0.3-1.6-1.9-0.2-0.5 0-0.4 0.3 0 0.3 0 0.2 0 0.3-0.4-0.1-0.3-0.2-0.5-0.1-0.5 0-0.5 0-0.6-0.1-0.3-0.2 0-0.6 0.1-0.3-0.1-0.4-0.3-0.1-0.4-0.1-0.3 0.2-0.7 0.1-0.5 0-0.8-0.1-0.4-0.2-0.3-0.4-0.2-1.2-0.4-0.5-0.5-0.7-1-1.3-2.5-0.4-1.2-0.2-0.7 0.1-0.3 0.2-0.2 0.1-0.3 1.2-1 0.2-0.3 0.1-0.2 0.2-0.3 0.1-0.3 0-0.5-0.3-2.5-0.4-1.6-0.1-1.3 0-0.6 0.1-0.4 0.1-0.2 7.5-8 0.2-0.4 0.3-0.5 0.2-1 0.1-0.6 0-0.4-0.3-5.2z">
+
+</path>
+
+<text x="291.9" y="203.1" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" pointer-events="none">
+Nord-Ovest
+</text>
+
+
+</g>
+
+<g class="rg" style="fill:#33d4c2" stroke="#fff" stroke-width="0.8">
+
+<path id="IT32" d="M494.7 80.6l-1.5 0.9-0.7 0.6-0.3 0.5-0.2 0.2-0.3 0.3-1.1 0.6-0.3 0.3-0.2 0.3 0.1 0.6 0 0.3-0.3 0.2-0.3 0.1-0.7-0.1-0.3-0.1-0.3-0.2-0.2-0.2-0.3-0.2-0.3-0.1-0.4 0.1-0.4 0.1-0.6 0.5-0.6 0.3-0.6 0.2-2.9 0.3-0.9 0.5-1.4 0.8-0.3 0.1-0.3-0.3-0.1-0.7-0.1-0.2-1.3-2.2-0.2-0.2-0.3-0.1-1.3-0.2-0.5-0.3-2.3-2-0.3-0.1-0.3 0.2-0.3 0.5-0.2 0.5 0 0.4-0.1 1.2-0.1 0.7-0.4 1.2-0.4 1.2-0.5 1.1-0.8 1-0.2 0.3-0.1 0.4-0.2 1-0.1 0.4-0.1 0.2-0.1 0.3-0.2 0.2-0.2 0.2-0.9 0.4-9 1.8-1.2 0.8 0.1 1.8 0.6 0.4 1.6 0.4 0.6 0.2 0.4 0.4 0.2 0.2 0.1 0.2 0.1 0.3 0 0.3-0.1 0.4-0.3 0.6-0.3 0.2-0.6 0.4-0.4 0.3-0.2 0.3-0.1 0.2-0.2 0.4-0.1 0.7-0.3 2.5-0.2 0.3-0.3 0.2-0.9 0.1-0.3 0.2-1.1 0.8-0.2 0.2-0.1 0.3 0.1 0.6 0.1 0.4 0.1 0.3 2.2 2.4 0.3 0.5 0.1 0.2 0.1 0.3 0.1 0.5-0.1 1.4 0.1 0.4 0.2 0.3 0.2 0.1 0.4 0.1 1.4-0.1 0.3 0.1 0.2 0.1 0.2 0.2 0.2 0.6 0.2 0.2 0.2 0.1 0.6 0.3 0.2 0.1 0.1 0.1 0.1 0.1-0.4 1.4-0.1 0.5 0.1 0.5 0.1 0.2 0.2 0.2 0.4 0.4 1.8 1 0.2 0.2 0.2 0.2 0.1 0.3-0.1 0.3-0.2 0.3-0.5 0.4-0.8 0.3-0.3 0.3-0.4 0.4-1.3 1.9-0.3 0.5-0.2 0.4-0.3 0.3-0.7 0.4-2.6 0.8-1.2 0.8-0.6 0.2-0.6 0.1-3.3 0-1.8 0.4-0.3 0.1-0.3 0.4-0.2 0.6 0.1 1 0 0.5 0.3 0.7 0 0.3-0.1 0.4-0.3 0.4-0.5 0.5-0.2 0.4-0.2 0.6-0.2 2.2 0.3 1.7-1.9 0.8-0.9 0.1-1.4-0.1-0.6-0.2-0.2-0.2-0.2-0.2-0.2-0.2-0.1-0.2-0.4-1.1 0-0.1-0.4-0.4-0.3-0.4-0.3-0.2-0.2-0.1-0.3-0.1-0.3 0-0.8-0.1-2.7 0.3-0.5 0.3-2.7 1.8-1.4 0.4-1.4 0.2-0.3 0.2-0.2 0.3-0.2 0.6 0 0.5 0 0.3 0.2 0.6 0.1 0.2-0.1 0.4-0.4 0.4-0.4 0.4-0.4 0.7-0.2 0.3-0.5 0.1-0.3-0.1-0.3-0.1-0.4-0.4-0.2-0.2-0.2-0.2-0.1-0.2-0.1-0.2-0.3-0.1-0.2 0-0.3 0.2-0.2 0.1-0.7 0.8-1 0.6-0.2 0.4-0.2 0.5-0.3 1-0.5 1.1-3.3 6.1-0.1 0.3 0 0.5 0.2 0.6-0.1 0.3-0.1 0.2-0.6 0.4-0.3 0.2-0.1 0.3 0 0.4 0.2 1 0 0.3-0.1 0.3-2.1 3.7-1 0.9-1.1-0.1-2.9-1-0.3 0-0.3 0-0.6 0.1-0.4 0-0.4-0.1-0.7-0.2-0.3 0-0.3 0.2-0.8 1.1-0.2 0.3-0.2 0.1-0.2 0.2-0.2 0-1-0.2-0.3 0-0.2 0.2-0.3 0.5-0.2 0.2-0.2 0.1-0.3 0.1-0.3 0-0.4-0.4-0.5-0.5-0.8-1.3-0.5-0.5-0.4-0.3-0.6 0.1-0.3-0.1-0.1-0.4 0-0.7 0.3-1.7 0-0.3 0.1-0.3 0.1-0.3 0.1-0.3 0.1-0.2 0.8-0.8 0.2-0.3 0-0.3 0-0.5-0.2-0.8-0.1-0.6-0.3-0.5-0.3-0.4-2.3-1.4-1.1-0.6-0.8-0.3-0.2-0.1-0.6 0-1.8 0.3-0.4 0-0.3 0-0.7-0.4-0.3-0.1-0.3-0.1-0.3 0-1.2 0.4-0.3 0-0.9-0.1-0.3 0.1-0.2 0.2-0.1 0.3-0.1 0.2-0.1 0.3-0.1 0.7 0 0.3-0.1 0.3-0.1 0.3-0.2 0.2-0.3 0.1-0.3 0.1-0.6 0.1-1.4-0.1-0.3 0.1-0.3 0.1-0.8 0.8-0.2 0.1-0.3 0.1-0.3 0-0.3 0-0.5-0.2-0.6-0.3-0.1-0.2-0.1-0.3 0.2-1.1-0.1-0.4-0.2-0.3-0.3-0.1-1-0.3-0.2-0.1-0.2-0.2-0.2-0.4-0.5-2.1-0.4-1 0-0.4 0-0.5 0.3-0.8 0.4-0.9 0-0.3 0-0.4-0.2-0.5-0.5-0.8-0.1-0.3-0.1-0.3-0.1-0.3 0-0.4-0.1-1.1 0-0.4-0.1-0.2-0.2-0.1-1.2-0.3-0.3-0.1-0.2-0.2-0.2-0.2-0.2-0.2 0-0.3 0-0.5 0.1-0.7 0.4-1.1 0.3-0.5 0.3-0.3 0.7-0.5 0.3-0.5 0.2-0.9 0.4-1.9 0.3-0.8 0.3-0.5 0.4-0.4 1.7-1.7 0.2-0.2 0.1-0.3 0.1-0.5 0.3-3.2 0-2.2 0.1-0.5 0.1-0.5 0.5-1 0.9-2.3-0.1-0.7-0.1-0.8-0.4-1.9-0.1-0.8 0-0.6 0-0.3 0.1-0.4 0-0.3-0.1-0.7-0.1-0.3-0.6-0.8-2.3-1.7 0.4-0.9 1-1 0.4-0.2 0.3 0 1.4 0.1 0.6-0.1 0.6-0.2 0.2-0.2 0.4-0.3 0.6-0.7 0.2-0.2 0.2-0.4 0.2-0.4 0-0.3 0-1-0.5-2.5-0.1-0.7-0.2-0.5-0.5-0.5-2.8-1.8-1.6-0.7-2.8-0.4-0.3-0.3-0.4-0.3-0.5-1-0.3-0.5-0.6-2-0.4-0.4 0.4-0.6 0.5-2.1 0-2.2-0.4-1.7-1.3-1-2.4-0.3-1.1-1.2-0.5-1.6 0.3-0.8 0.6-0.6 0.6-1.1 0.1-1.2 0-0.9 0.2-0.8 1-0.7 0.7-1-0.2-1.2-0.4-1.3-0.1-1.2 1.3-1.6 0.3-0.5 0.3-0.8 0.3-2.8 1.9 1.6 2.4 0.3 6-1.7 1-0.1 0.9 0.2 4.5 2.7 0.6 0.9-0.3 0.6-1.3 1-0.3 0.5 0.3 0.7 0.7 0 1.2-0.4 0.7 0.3 1.7 0.9 0.6 0.1 1.1-0.4 0.6 0 0.5 0.3 1 0.9 0.6 0.2 0.6 0 1.9-0.7 1-0.1 2.1 0.2 1 0.3 0.8-0.1 0.8-0.9 1.4-2.2 0.2-0.3 0.6-0.2 0.3-0.3 0.1-0.5-0.1-0.8 0.1-0.4 1.1-2.6 0.6-3 0.5-1.1 3.8-3.8 1-0.6 4.1-1.3 4.1-0.7 2.1 0.4 1.8 0.9 1.8 0.1 2-1.9 0.5-0.7 0.5-0.4 0.6-0.1 1 0.2 0.4 0.3 0.3 0.3 0.3 0.4 0.5 0.3 0.6 0.1 0.5-0.1 0.6-0.3 1.7-0.5 1.4-0.1 3 0.6 0.1 0 0.4 0 0.5 0 1.1 0.1 1.9 1.4 1.1 0.4 0.7-0.1 1.1-1 0.7-0.4 2.6-0.4 2.1-1.6 2.5-1.4 2.5-0.9 4.2-0.2 6-3.1 1-0.2 2.7-0.5 1.4 0.4 0 1.1 0 1.2-1.3 1.7-3.5 2-0.6 1.5 0.4 0.8 0.2 1 0.4 2 0.4 1 0.4 0.8 0 0.8-0.9 0.8 0.6 0.3 1.4 0.2 0.6 0.4 0.7 0.6 0.3 0.6 0.4 0.4 0.8 0.3 2.5 0.1 0.9 0.6 0.5 1.9 0 1-0.1 0.7-0.2 0.6-0.2 0.9 0 1.2 0.1 0.5 0.4 0.4 0.5 0.4 1.3 0.4 1.2 0.2 0.9 0.6 0.6 1.9 1.1 2.8 2 1.8 2.4 0.9 1.4 0.3z">
+
+</path>
+
+<path id="IT34" d="M494.7 80.6l1.8 0.3 1.8 1.2 1 0.5 0.8 0.1 3.4-0.5 2.9 0.3 0.1 0.1 0.5 0.2 1.1 0.8 0.5 0.2 0.5 0 1-0.3 0.4-0.1 0.6 0.2 0.3 4 0.4 1.8 0 1.1-0.1 0.8 0.1 0.7-0.1 0.4-0.1 0.3-3.9 0.6-0.6 0.2-0.5 0.2-0.2 0.2-0.3 0.3-1 1.2-0.3 0.5 0 0.4 0.2 0.3 0.2 0.1 0.3 0.2 0.3 0.1 0.5 0.2 0.2 0.3 0.1 0.5 0 0.7-0.2 0.4-0.2 0.1-0.3-0.1-0.5-0.3-0.7-0.1-2.8 0-2.4 0.5-1.3 0.7-0.3 0.3-0.2 0.3-0.8 1.7-0.4 1.5-0.2 0.6-1.9 3.5-1.2 1.6-0.4 0.5-3.1 1.5-0.8 0.7-0.6 0.7-1 1.3-0.3 0.7-0.1 0.4 0 0.2 0.2 0.6 0.2 0.2 0.9 1.1 1.4 1.2 0.3 0.2 0.3 0.1 1.3 0 0.3 0.1 0.1 0.2 0.2 0.3 0.1 0.3 0.1 0.2 0.2 0.2 0.3 0 0.6 0 0.3 0.2 0.2 0.2 0.1 0.7 0.1 1.2 0.1 0.3 0.1 0.2 0.2 0.2 0.4 0.4 1.1 0.8 0.2 0.5 0.2 0.8 0.2 1.6 0 0.9 0 0.5-0.2 0.4-0.1 0.2-0.1 0.2-0.5 0.4-0.4 0.2-1.5 0.5-0.2 0.1-0.2 0.2-0.2 0.2-0.2 0.2-0.1 0.3-0.2 0.6-0.3 0.6-0.7 1 0.2 0.7 0.1 0 0.6 2.2 0.4 1.6 0.2 2.6 0.2 0.6 0.3 0.3 0.6 0.2 0.3 0.1 0.3 0.2 1.2 1.4 0.2 0.1 0.9 0.3 0.6 0.4 0.2 0.3 0.1 0.4 0.1 0.4 0.2 0.7 1.5 4 0.1 0.7 0.2 0.4 0.3 0.3 2 1 0.3 0.1 0.3-0.1 0.7-0.4 0.3-0.1 0.2 0 0.3 0.1 0.3 0.2 1 0.9 0.3 0.3 0.4 1.1 1 0.1 0.5-0.2 2-2 0.4-0.4 0.5-0.2 1-0.2 0.3-0.2 0.3-0.3 0.2-0.4 0.3-0.5 0.2-0.2 0.3-0.1 0.5 0.3 0.4 0.3 0.2 0.2 0.1 0.2 0.1 0.3 0 0.3 0 0.3 0.1 0.2 0.2 0.3 0.4 0.3 0.3 0 0.2-0.2 0.2-0.3 0.2-0.3 0.2-0.4 0.6-0.5 0.5-0.2 0.4 0 0.3 0.1 0.3 0.1 0.2 0.2 0.1 0.2 0.1 0.3-0.1 0.3 0.2 0.3 0.3 0.3 2.7 0.5 0.4 0 0.3-0.1 0.1-0.2 0.5-0.9 0.6-0.7 1.2 0.7 0.4 0.7 0 0.2-0.2 0.9 0.1 0.9 0.1 1 0 0.4 0.1 0.3 1.4 1.9 0.2 0.4 0.1 0.3-0.1 0.1 0 0.6 0.2 0.4 0.3 0.4 0.6 0.7 0.2 0.5 1.4 3.7 0.3 0.8 0.9 1.1-0.6 0.8-1.4 0.5-4.7 0.1-2.2 0.6-9.6 6.2-9.9 4.8-5.8 2.2-1 0.8-0.4 0.3-2.2 0.6-1.6 1-0.8 0.2 0.5-1.3 0.6-1.1 0.4-0.9-0.3-0.7 0.6 0 0.4-0.1 0.2-0.4 0-0.7 0.4 0 0.3 0.7 0.2 0.3 0.3 0 0.4-0.4-0.8-1.1 0.7 0 0.6 0 0.6-0.2 0.1 0.2 0.1-0.2 0.2 0.3 0.1 0.3 0.1 0.1-0.2 0-0.6 0 0 0.6 1.3-0.2 0.3-1 0-1.2 0.6-0.5 1-0.1 0.8-0.4 0.7-0.7 0.5-1.1-0.7 0.3-1.5 1.1-0.4 0-1.1-1.2-0.5-0.7-0.2-1.2-1.3 0.7-1.6 1.4-0.9 1.5 0.5 1 0 0.5-0.9 0-1-0.9-0.5 0.4-0.4 0-0.4-1.8-0.7 1.4 0.3 0.8 2 0.8 0 0.5-0.7 0.4-1.1 0.1-0.7-0.2 0.1-0.8-1.9-0.1-2.4 1.4-2.2 2.1-1.1 2.3 0 0.5 0.3 0-0.5 0.8-0.2 0.7 0.1 0.8 0.6 0.6-0.5 0.8-0.1 0.6 0 0.6-0.2 0.8-0.4 0.3-0.6 0-0.2 0.3 0.5 1.1-0.7 1.2-0.3 0.9-0.4 0.6-1.3 0.2-0.7-0.3-0.7-0.5-0.5 0.2-0.3 1.8 0.6 0.7 0.6 1.8 0.6 0.3 0.7-0.4 0.4-1 0.2-1.1-0.3-0.9 1.2 0.4 0.2 0.9 0 1.2 0.2 1.5-0.6 0.3-0.2 0.4 0.3 0.5 0.5 0.5-0.2 1.2 0.6 1 1 0.6 1.1 0-0.2-0.3-0.1 0-0.2-0.2 0.9-0.6 1.3-1.4 0.7-0.3-0.6 1.3 0.4 1.2 0.6 1.2 0.4 1.2 0 0.6 0 2.2 0.4 3.1-0.6-0.2-0.6-0.4 0-0.5 0-0.8 0-0.4-0.6 1.9 0 1.4 0.5 0.9 1.3-0.2-0.2-0.3-0.1-0.2-0.1-0.6 1.1 1 0.8 1.2 0.6 1.3 0.7 1 0 0.6-0.4 0.1-0.3 0.1-0.2 0.2-0.3 0.2 0.8 1.2 0.8-1.3 0.2-1-0.3-1-0.7-1.3 0.8 0.8 1.1 0.5 0.7 0.6-0.2 0.9 1 1 0.4 0.4 0.6 0.4 1.2 1.5 1.3 1.3 0.7-0.6-0.2 0-0.4 0.1-0.1-0.1 0-0.6 0.9 0 0.9 0.3 0.6 0.6 0.4 0.9-0.1 0.7-0.6 0.9 0.3 0.6-0.5 0.8-0.2 0.4-0.2 0.5-0.3 0-0.5 0.1-0.2 0.9-0.1 2.7-0.4 1.3-0.7 1.4-1.8 2-0.1-0.3-0.2-0.8-0.4-1-0.5-0.7 0.9-1.9 0.2-1-0.2-0.9-0.7-0.3-0.7 0.4-0.5 0.7-0.2 0.5-0.7 1.4 0 0.8 1.5 0.6-0.1 0.6-0.4 0.6-0.7 0.3 0 0.5 0.4 0.1 0.8 0.4 0.4 0-0.4 1.5-1.1 0.8-0.3 0-1.7-1.3-0.8-0.7-0.2-0.3-0.1-0.2 0-0.3-0.1-0.8 0-0.3-0.1-0.2-0.1-0.3-0.2-0.2-0.2-0.2-0.4-0.1-1.3-0.5-0.4-0.2-0.2-0.3-0.1-0.3-0.1-0.3-0.1-0.6-0.1-0.9-0.2-0.9 0-0.3 0-0.3 0.1-0.3 0.1-0.3 0.3-0.5 0.1-0.2 0-0.3-0.1-0.2-0.1-0.3-0.2-0.2-0.4 0-0.5 0-1.6 0.3-0.3 0.1-0.2 0.2-0.2 0.1-0.1 0.1-0.5 0-1.8-0.4-1-0.5-0.3 0-0.4 0.2-0.4 0.1-0.5 0-0.7-0.3-0.4-0.2-0.2-0.3-0.3-0.9-0.1-0.2-0.2-0.2-0.6-0.5-1-0.5-5.7-1.1-0.3-0.1-0.4 0-0.6 0-2.2 0.6-0.5 0-0.7-0.2-0.9-0.1-1.5-0.3-2.8 0.6-1.4 0-0.3 0.2-0.3 0.8-0.2 0.2-1 0-0.6 0.2-0.6 0.4-0.5 0.6-0.2 0.9-1 0.5-2.4 0.8-1.3 1.4-0.8 0.6-1.1 0.3-0.9-0.3-3.1-2.6-1.7-0.8-0.9-0.3-1.2 0-2.3 0.5-1.1-0.1-0.6-1-0.1-1.4-0.8-0.4-1-0.1-4.9-3.3-1.9-1.7 0-2.2-3.5 0.1-1-0.4-0.1-0.1-0.2-1.9 0-0.3 0.1-0.2 0.2-0.2 0.8-0.7-0.3-0.7-1.8-0.5-0.7-0.1-0.4 0.1-0.2 0.2-0.4 0.1-0.4 0.2-1.7 0.2-0.2 0.1-0.2 0.2-0.3 0.3-0.4 0.3-0.4 0.1-0.4-0.1-0.4-0.2-0.3-0.3-0.7-0.9-0.2-0.2-0.1-0.3 0-0.3 0-0.3 0.1-0.3 0.3-0.5 0-0.3 0-0.3-0.3-0.4-0.3-0.2-0.3 0-0.8 0.1-0.8 0.1-0.3-0.2-0.3-0.1-0.1-0.2 0-0.1-0.1-0.3 0.1-0.3 0-0.2 0.2-0.5 0.1-0.2 0-0.3-0.1-0.3-0.2-0.3-0.4-0.5-0.3-0.3-0.5-0.3-2-0.7-5.7-4.5-0.1-0.2-0.4-0.8-0.2-0.5-1.9-1.8-0.5-0.4-0.5-0.1-0.3 0.1-0.2 0.2-0.2 0.4-0.2 0.2-0.3 0.2-0.3 0.2-0.3-0.1-0.2-0.2-0.1-0.2-0.2-0.6-0.1-0.4-0.3-0.4-0.4-0.2-0.3 0-0.6 0.2-1.2-0.4 0.5-0.7 0-2.1 0.7-0.6 0-0.5-0.8-0.5-0.2-0.7 0.2-1.7-0.2-1.7-0.8-0.1-1.5 0.4-0.1 0-0.6-0.9-0.3-0.9-0.1-0.6 0-0.5 0.2-0.5 0.2-0.1 0-3.1-0.6-5.5 0.1-2.3 0.1-1.6 6-9 0.9-1 1.3-2.3 0.8-2.2 0.3-0.5 2.5-3.8 2.3 1.4 0.3 0.4 0.3 0.5 0.1 0.6 0.2 0.8 0 0.5 0 0.3-0.2 0.3-0.8 0.8-0.1 0.2-0.1 0.3-0.1 0.3-0.1 0.3 0 0.3-0.3 1.7 0 0.7 0.1 0.4 0.3 0.1 0.6-0.1 0.4 0.3 0.5 0.5 0.8 1.3 0.5 0.5 0.4 0.4 0.3 0 0.3-0.1 0.2-0.1 0.2-0.2 0.3-0.5 0.2-0.2 0.3 0 1 0.2 0.2 0 0.2-0.2 0.2-0.1 0.2-0.3 0.8-1.1 0.3-0.2 0.3 0 0.7 0.2 0.4 0.1 0.4 0 0.6-0.1 0.3 0 0.3 0 2.9 1 1.1 0.1 1-0.9 2.1-3.7 0.1-0.3 0-0.3-0.2-1 0-0.4 0.1-0.3 0.3-0.2 0.6-0.4 0.1-0.2 0.1-0.3-0.2-0.6 0-0.5 0.1-0.3 3.3-6.1 0.5-1.1 0.3-1 0.2-0.5 0.2-0.4 1-0.6 0.7-0.8 0.2-0.1 0.3-0.2 0.2 0 0.3 0.1 0.1 0.2 0.1 0.2 0.2 0.2 0.2 0.2 0.4 0.4 0.3 0.1 0.3 0.1 0.5-0.1 0.2-0.3 0.4-0.7 0.4-0.4 0.4-0.4 0.1-0.4-0.1-0.2-0.2-0.6 0-0.3 0-0.5 0.2-0.6 0.2-0.3 0.3-0.2 1.4-0.2 1.4-0.4 2.7-1.8 0.5-0.3 2.7-0.3 0.8 0.1 0.3 0 0.3 0.1 0.2 0.1 0.3 0.2 0.3 0.4 0.4 0.4 0 0.1 0.4 1.1 0.1 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.6 0.2 1.4 0.1 0.9-0.1 1.9-0.8-0.3-1.7 0.2-2.2 0.2-0.6 0.2-0.4 0.5-0.5 0.3-0.4 0.1-0.4 0-0.3-0.3-0.7 0-0.5-0.1-1 0.2-0.6 0.3-0.4 0.3-0.1 1.8-0.4 3.3 0 0.6-0.1 0.6-0.2 1.2-0.8 2.6-0.8 0.7-0.4 0.3-0.3 0.2-0.4 0.3-0.5 1.3-1.9 0.4-0.4 0.3-0.3 0.8-0.3 0.5-0.4 0.2-0.3 0.1-0.3-0.1-0.3-0.2-0.2-0.2-0.2-1.8-1-0.4-0.4-0.2-0.2-0.1-0.2-0.1-0.5 0.1-0.5 0.4-1.4-0.1-0.1-0.1-0.1-0.2-0.1-0.6-0.3-0.2-0.1-0.2-0.2-0.2-0.6-0.2-0.2-0.2-0.1-0.3-0.1-1.4 0.1-0.4-0.1-0.2-0.1-0.2-0.3-0.1-0.4 0.1-1.4-0.1-0.5-0.1-0.3-0.1-0.2-0.3-0.5-2.2-2.4-0.1-0.3-0.1-0.4-0.1-0.6 0.1-0.3 0.2-0.2 1.1-0.8 0.3-0.2 0.9-0.1 0.3-0.2 0.2-0.3 0.3-2.5 0.1-0.7 0.2-0.4 0.1-0.2 0.2-0.3 0.4-0.3 0.6-0.4 0.3-0.2 0.3-0.6 0.1-0.4 0-0.3-0.1-0.3-0.1-0.2-0.2-0.2-0.4-0.4-0.6-0.2-1.6-0.4-0.6-0.4-0.1-1.8 1.2-0.8 9-1.8 0.9-0.4 0.2-0.2 0.2-0.2 0.1-0.3 0.1-0.2 0.1-0.4 0.2-1 0.1-0.4 0.2-0.3 0.8-1 0.5-1.1 0.4-1.2 0.4-1.2 0.1-0.7 0.1-1.2 0-0.4 0.2-0.5 0.3-0.5 0.3-0.2 0.3 0.1 2.3 2 0.5 0.3 1.3 0.2 0.3 0.1 0.2 0.2 1.3 2.2 0.1 0.2 0.1 0.7 0.3 0.3 0.3-0.1 1.4-0.8 0.9-0.5 2.9-0.3 0.6-0.2 0.6-0.3 0.6-0.5 0.4-0.1 0.4-0.1 0.3 0.1 0.3 0.2 0.2 0.2 0.3 0.2 0.3 0.1 0.7 0.1 0.3-0.1 0.3-0.2 0-0.3-0.1-0.6 0.2-0.3 0.3-0.3 1.1-0.6 0.3-0.3 0.2-0.2 0.3-0.5 0.7-0.6 1.5-0.9z m-3 106.1l-0.8-0.2-1.7 0-3.2 6.2-0.1-0.5 0.5-1.5 1.4-2.8 1.2-1.6 1-0.7 1 0.2 1.4 1.3-0.7-0.4z m-4.8-0.6l-0.9-0.2-0.3-1.1 0.8-1.3 1 0 1 0.7-0.1 1-0.6 0.3-0.9 0.6z">
+
+</path>
+
+<path id="IT36" d="M511.1 83.6l1.4 0.5 3.4 2.1 13.7 1 4.8 1.1 3.7 2.3 1.3 0.5 2.3 0.2 6-1.3 2.6 0.4 3.5-0.2 0.4 0.1 0.9 1 0.4 0.3 2.5 0.1 7.1 2.3 0.9 0.1 0.9-0.2 0 0.7-0.1 0.6-0.2 0.5-0.3 0.5-0.1 2.1-0.2 0.4-0.5 1-1.1 0.6-1.4-0.1-2 0.3-1.4 1.3-1.3 1.8-1.4 1.5-2.7 1.5-1.4 1-0.8 0.3-0.7 0.1-0.7 0.8-0.8 1.8-0.8 1.4-0.2 0.5-1.6 0.9 0.5 0.9 0.3 1 0.4 2.1 0.8 1.1 0.2 1.2 0.5 0.7 1.6-0.2-0.9-1.5 0.9 0.3 1.8 0.1 0.8 0.5 1.6 0.3 1.1 0.8 1.8 1.7 1.5 0.3 1.7-0.2 0.8 0.1 0.6 0.1 0.2 0.8 0.2 0.8-1.6 3.1-5.5 4.2-1.1 0.8-1.3 1.8 0.5 0.5 0.1 0.6-0.2 0.5-0.4 0.6-0.3 0.2-0.9 0.9 0.8 0.9 0.2 0.2 0.1 0 0 0.1 0.1 0.1 0 0.1 1.6 1.8 1.7-0.1 1.9-0.9 1.7-0.4 0.3-0.1 1 1.6-0.4 1.8-0.4 1.6-0.5 1.2-1.8 4-0.2 2.9 0.5 1 0.4 0.8 0.4 0.2 1.2 0.7 2.1 0.2 0.9 0.3 2.4 1.8 0.5 0.5 4.1 1.8 4.6 7.9 0.7 0.7 0.9 0.5 0.5 0 0 0.1 0.1 0.2-0.5 1.1-1.1 1.4-1.2 1.4-2.7 0.3-2.4-1.2-1.1 0.1-1.8 0.1 0.5-0.6 0.6-1 1.6-0.1 1.8 0.2 1.2-0.3-0.7-0.2-0.6-0.6-0.5-0.9-2.2-1.2 1-0.5-0.2-1.4-0.8-1.6-0.8-1.1-4.6-4.9-1.1-0.8-2.7-1.2-0.5-0.3-1.4-0.2-1 0.9-0.6 1.8 0.3 1.7 1.6 0.2-2.2 1.1-0.3 0.3-0.3 0.5-1.6 0.4-0.7 0.3-1 1.1-1.4 1-1.5 0.5-1.5-0.6 0.8-0.2 1.1-0.5 0.9-0.6 0.4-0.7-0.5-1.5-2.4-0.5-0.7-1.2-1.1 0.4-5.6-1.3-0.6-0.3-1.4-1.4-0.4-0.3-0.6 0.1-2.1 0.8-0.6 1.2-0.5 0.2-0.6-0.3-0.5-1.1-0.7-0.3-0.5 0.4-0.2 0.8 0.3 0.8 0.6 0.3 0 0.6-1.3 0.1-1.2 0.7-0.6 1.2 0.3 1.4 1 0.7 1.2-0.2 2.2-1.1-0.7 1.3-2.1 1.7-0.4 1.4-0.9-1.1-0.3-0.8-1.4-3.7-0.2-0.5-0.6-0.7-0.3-0.4-0.2-0.4 0-0.6 0.1-0.1-0.1-0.3-0.2-0.4-1.4-1.9-0.1-0.3 0-0.4-0.1-1-0.1-0.9 0.2-0.9 0-0.2-0.4-0.7-1.2-0.7-0.6 0.7-0.5 0.9-0.1 0.2-0.3 0.1-0.4 0-2.7-0.5-0.3-0.3-0.2-0.3 0.1-0.3-0.1-0.3-0.1-0.2-0.2-0.2-0.3-0.1-0.3-0.1-0.4 0-0.5 0.2-0.6 0.5-0.2 0.4-0.2 0.3-0.2 0.3-0.2 0.2-0.3 0-0.4-0.3-0.2-0.3-0.1-0.2 0-0.3 0-0.3-0.1-0.3-0.1-0.2-0.2-0.2-0.4-0.3-0.5-0.3-0.3 0.1-0.2 0.2-0.3 0.5-0.2 0.4-0.3 0.3-0.3 0.2-1 0.2-0.5 0.2-0.4 0.4-2 2-0.5 0.2-1-0.1-0.4-1.1-0.3-0.3-1-0.9-0.3-0.2-0.3-0.1-0.2 0-0.3 0.1-0.7 0.4-0.3 0.1-0.3-0.1-2-1-0.3-0.3-0.2-0.4-0.1-0.7-1.5-4-0.2-0.7-0.1-0.4-0.1-0.4-0.2-0.3-0.6-0.4-0.9-0.3-0.2-0.1-1.2-1.4-0.3-0.2-0.3-0.1-0.6-0.2-0.3-0.3-0.2-0.6-0.2-2.6-0.4-1.6-0.6-2.2-0.1 0-0.2-0.7 0.7-1 0.3-0.6 0.2-0.6 0.1-0.3 0.2-0.2 0.2-0.2 0.2-0.2 0.2-0.1 1.5-0.5 0.4-0.2 0.5-0.4 0.1-0.2 0.1-0.2 0.2-0.4 0-0.5 0-0.9-0.2-1.6-0.2-0.8-0.2-0.5-1.1-0.8-0.4-0.4-0.2-0.2-0.1-0.2-0.1-0.3-0.1-1.2-0.1-0.7-0.2-0.2-0.3-0.2-0.6 0-0.3 0-0.2-0.2-0.1-0.2-0.1-0.3-0.2-0.3-0.1-0.2-0.3-0.1-1.3 0-0.3-0.1-0.3-0.2-1.4-1.2-0.9-1.1-0.2-0.2-0.2-0.6 0-0.2 0.1-0.4 0.3-0.7 1-1.3 0.6-0.7 0.8-0.7 3.1-1.5 0.4-0.5 1.2-1.6 1.9-3.5 0.2-0.6 0.4-1.5 0.8-1.7 0.2-0.3 0.3-0.3 1.3-0.7 2.4-0.5 2.8 0 0.7 0.1 0.5 0.3 0.3 0.1 0.2-0.1 0.2-0.4 0-0.7-0.1-0.5-0.2-0.3-0.5-0.2-0.3-0.1-0.3-0.2-0.2-0.1-0.2-0.3 0-0.4 0.3-0.5 1-1.2 0.3-0.3 0.2-0.2 0.5-0.2 0.6-0.2 3.9-0.6 0.1-0.3 0.1-0.4-0.1-0.7 0.1-0.8 0-1.1-0.4-1.8-0.3-4z">
+
+</path>
+
+<path id="IT45" d="M486.9 307.1l-0.4-0.2-0.2 0.4-0.4 0.2-0.6 0.3-1.2 0.9-2.6 1.6-0.4 0.1-0.4 0-0.3-0.1-2-0.1-0.3 0-0.7-0.4-0.2-0.1-0.2 0-0.2 0.1-0.2 0.2 0 0.3-0.1 0.7 0.2 1.2 0 0.3-1.1 5.1-0.3 0.8-1.1 1.4-0.4 0.9-0.7 2.8-1.2 0.4-0.8 0-5.8-1.5-0.8-0.7-1.1-1.1-1-0.7-2-1-0.6-0.1-2.6-0.3-0.6-0.1-0.4-0.2-0.2-0.2-0.7-0.7-0.5-0.7-0.3-0.3-3-1.7-0.7-0.6-0.3-0.2-0.4-0.5 0-2.8-0.2-0.4-0.3-0.4-0.3-0.2-0.5-0.3-0.1-0.3 0-0.4 0.1-1.1-0.1-0.4-0.1-0.3-1.4-1.2-0.4-0.5-0.1-0.3-0.1-0.4 0.1-0.3 0-1.1 0.1-0.4 0.2-0.3 0.2-0.1 1-0.1 0.3-0.1 0.2-0.2 0.6-0.9 0.1-0.3 0.3-0.9 1-1.4 0.2-0.4 0.2-0.6 0.2-1.1 0.5-1 0.2-0.4 0.3-0.7 0-0.4-0.1-0.3-0.2-0.1-0.3-0.1-0.3 0-0.5 0.1-0.2 0-1.6 0.1-0.8 0.2-1.5 0.7-0.5 0.1-0.6 0-1.8-0.4-0.6-0.3-0.3-0.2 0-0.3 0.1-0.2 0.2-0.3 0.7-0.7 0.2-0.2 0.1-0.2-0.1-0.4-0.3-0.5-0.9-0.6-0.5-0.2-0.5-0.1-0.2 0.2-0.2 0.2-0.1 0.2-0.4 0.2-0.3 0.1-1.4 0.1-0.6 0-1.2-0.4-0.7-0.6-2-2.5-0.4-0.6-0.2-0.7-0.3-0.3-0.2-0.2-0.8-0.5-0.3-0.1-0.6-0.1-0.3 0.1-0.3 0.1-0.2 0.2-0.1 0.3-0.5 1-0.2 0.2-0.3 0.2-0.5 0.1-1.1 0-0.5 0.1-0.2 0.3-0.1 0.2-0.1 0.1-0.3 0.4-1.8 2-0.6 0.2-4.6 0.8-0.2 0.1-0.1 0.3-0.1 0.2 0 0.3 0.1 0.3 0.1 0.2 0.2 0.2 0.2 0.2 0.5 0.3 1.9 0.8 0.3 0.1 0.2 0.2 0 0.3-0.1 0.3-0.5 0.4-0.9 0.3-0.9 0-0.9-0.1-0.1-0.1-8.8 1.1-0.4 0-1.9-1-0.2-0.3-0.2-0.4 0.1-0.3 0.1-0.2 0.4-0.5 0.2-0.2 0.1-0.5-0.1-0.3-0.3-0.2-0.3-0.1-0.3 0-0.5 0.1-0.1 0.2-0.1 0.3 0 0.3-0.1 0.2-0.1 0.1-0.1 0.2-0.5 0.6-0.2 0.2-0.5 1-2.3 2.8-0.2 0-0.3-0.1-1-0.5-0.5-0.3-0.5-0.6-0.2-0.2-1.3-0.5-0.3-0.2-0.1-0.2-0.2-0.2-0.6-0.5-1.1-0.4-0.9-0.4-3.9-3-1.6-0.6-3.3 0.3-0.3 0.1-0.5 0.3-0.2 0.1-0.2 0.2-0.1 0.3-0.4 0.8-0.3 0.4-0.3 0.5-1.7 0.2-0.7-0.2-2.8-2.5-0.4-0.5-1.9-2-0.1-0.3-0.1-0.2-0.1-0.3 0-0.3-0.1-1.1-0.3-0.9-3.2-0.6-1-0.4-0.2-0.1-1.5-2.1-0.7-0.7-0.5-0.3-3.2-0.6-0.5 0-1.4 0.9-0.6 0.1-0.2 0.1-1.2-1-0.7-0.9-0.2-0.3-0.6-1.5-0.3-0.3-0.3-0.2-0.3-0.1-1.1-0.4-2-1.2-0.8-0.6-2.1 0-0.8-0.3-0.7-0.7-0.4-0.5-0.1-0.2-3.6-3-0.3-0.6 0-0.2 0.1-0.3 0.2-0.2 0.6-0.3 0-0.2 0.1-0.4-0.3-0.7-0.2-0.3-0.2-0.3-3.2-1.8-2.3-0.7-1.8-0.3-0.4 0-0.4 0-0.5 0.3-0.5 0.2-0.9 1-1.1 1.6-1.4 1.6-0.9 1.3-0.1 0.3-0.2 0.2-0.2 0.9-0.1 0.3-0.2 0.1-0.3 0.2-1.6 0.6-1 0.1-0.2 0.2-0.2 0.1-0.2 0.2-0.1 0.3 0 0.3 0.2 0.5-1-1-0.5-1.1-0.3-1.1-0.2-0.5-0.3-0.3-3.1-1.7-0.4-0.1-1.2 0.1-0.9-0.2-1.2 0.1-1.4-0.1-0.3 0.1-0.4 0.5-0.2 0.2-0.3 0.2-0.2 0.1-0.7 0.3-1.3 0.1-0.8-0.1-0.1-0.2-0.1-0.4 0-0.5 0.1-0.4 0.2-0.7 0.5-2.5 0.1-0.2 0.2-0.3 0.2-0.1 0.2-0.1 0.4-0.3 0.4-0.4 0.6-1 0.3-0.6 0.1-0.5 0.1-1.4-0.2-1.8 0-0.3-0.6-0.7-2.3-0.9-0.6-0.3-0.3-0.4-0.7-1-0.4-0.1-0.2 0-0.2 0.2-0.5 0.6-0.3 0.2-0.5 0.1-1.1 0-0.5-0.1-0.3-0.1-0.2-0.2-2.4-1.6-0.7-0.2-0.4-0.1-0.6 0.3-0.5 0.2-0.4 0-0.2-0.1-0.5-0.6-0.5-0.4-0.4-0.2-0.3 0-0.6 0.2-0.7 0.3-0.1-5.6 1.8 0.2 0.6-0.3 0.1-0.6 0.1-0.4-0.1-0.7 0.1-0.4 0.1-0.5 0.2-0.1 0.2 0.1 0.2 0.2 0.3 0.9 0.2 0.2 0.5 0.2 1.1 0.2 0.5 0 0.4-0.1 0.3-0.3 0.3-0.4 0.2-0.3 0-0.4 0-0.3-0.3-1.3-0.5-1.6-0.1-0.3-0.1-0.4 0.3-0.7 0.4-1 1.4-2.1 0.8-1.8 0.2-2.1 0-0.3 0-0.4-0.1-0.3-0.2-0.2-0.1-0.2-0.5-0.3-1-0.5-0.5-0.3-0.2-0.1-0.4-0.4-0.1-0.2-0.2-0.4 0-0.5 0-0.9 0.1-0.6 0.2-0.4 0.3-0.7 0.5-0.7 3.7-8.6 1.8-3 0.2-0.5 0.4-1.1 2.7 0 1.2-0.2 0.6 0 0.6 0.2 1.2 1.1 0.6 0.1 0.2-0.9-0.1-0.8-0.2-0.7-0.1-0.7 0.2-0.6 0.2-0.1 0.4-0.2 0.5 0.5 0.7 1.1 1 0.2 0.8-0.4 0.6-0.6 0.9-0.3 0.7 0.2 0 0.3-0.2 0.5-0.2 0.4 0 1.1 0.1 0.4 0.8 0.5 1.9 1 2.4 0.3 1.7-0.8 0-2.2 0.2-0.1 0.1 0 0-0.1 0.1-0.4 0.3 0 0.7 1.2 2.1 1.3 0.5 0.7 0.2 0.7 0.6 0 0.4-0.4-0.2-0.9-0.4-1 0.5-0.2 2.5 0.6 0.8 0 0.3-0.7-0.9-1.5-0.1-1.4 1.2-0.3 1.1 0.7-0.4 1.8 4.2-1.7 0.6 0.3 0.3 0.4 1.1 0.8 0.3 0.5 0.1 0.6 1.1 2.6 1.5 2.4 1.9 0.2 2.2-0.7 2.4-0.3 2.4 0.7 6 3.9 1.4 0.6 0.9-0.1 0.8-0.3 1.2-0.2 0.8 0.5 1 2.8 0.8 1.2 2 1.1 1.4 0.4 0.1 0 1 0.2 2.6 0.1 2.1-0.6 1.9-1.4 1.8-2.1 0.9-1.8 0.8-0.3 0.2 0.1 0.3 0.2 0.5 0 0.9 0 0.7 0 0.2 0.2 0.8 0.6 0.2 0.2 0.1 0.2 0.1 0.3 0.1 0.3 0 0.3 0 0.3-0.2 0.2 0 0.3-0.1 0.3 0.2 0.2 0.2 0.2 5.6 1.3 0.3 0.2 0.5 0.3 0.2 0.2 0.6 0.4 0.1 0.1 1.9-0.7 0.6-0.4 0.3-0.1 0.5-0.3 1.7-0.4 0.4-0.2 0.3-0.2 0.3-0.5 0.1-0.3 0.2-0.1 0.2-0.2 4.9-0.7 0.4 0.1 3.2 1.3 0.2 0.1 0.2 0.2 0.5 0.7 0.2 0.2 1.3-0.1 4.2-1.3 1 0.4 0.3 0 0.4-0.3 0.3-0.6 0.2-0.3 0.2-0.1 0.3-0.1 4 0.2 2.9 0.6 0.6 1 1.1 0.1 2.3-0.5 1.2 0 0.9 0.3 1.7 0.8 3.1 2.6 0.9 0.3 1.1-0.3 0.8-0.6 1.3-1.4 2.4-0.8 1-0.5 0.2-0.9 0.5-0.6 0.6-0.4 0.6-0.2 1 0 0.2-0.2 0.3-0.8 0.3-0.2 1.4 0 2.8-0.6 1.5 0.3 0.9 0.1 0.7 0.2 0.5 0 2.2-0.6 0.6 0 0.4 0 0.3 0.1 5.7 1.1 1 0.5 0.6 0.5 0.2 0.2 0.1 0.2 0.3 0.9 0.2 0.3 0.4 0.2 0.7 0.3 0.5 0 0.4-0.1 0.4-0.2 0.3 0 1 0.5 1.8 0.4 0.5 0 0.1-0.1 0.2-0.1 0.2-0.2 0.3-0.1 1.6-0.3 0.5 0 0.4 0 0.2 0.2 0.1 0.3 0.1 0.2 0 0.3-0.1 0.2-0.3 0.5-0.1 0.3-0.1 0.3 0 0.3 0 0.3 0.2 0.9 0.1 0.9 0.1 0.6 0.1 0.3 0.1 0.3 0.2 0.3 0.4 0.2 1.3 0.5 0.4 0.1 0.2 0.2 0.2 0.2 0.1 0.3 0.1 0.2 0 0.3 0.1 0.8 0 0.3 0.1 0.2 0.2 0.3 0.8 0.7 1.7 1.3-1 0.1-1.1-1-0.6-0.9-1.5-1.5-1.1-0.8-0.6 0-1.5 1.3 0 0.5 0.8 0-1.6 5.8-0.4 3.2 0.4 3.6 0.7 2.7 0.3 0.5 0.3 0.8 0.5 0.5 0.1 0.9-0.3 5.9 0.2 3.6 1.8 8.2 0.2 2.2 0.2 0.6 0.2 0.5 0.8 1.1 0.2 0.4 0.1 1.7 0.4 1.7 1.1 3 1 1.8 0.2 0.5 1.6 2.3 2.4 2.3 1.2 2.2 1.9 2.1 2.2 1.7 1.5 0.6 3.4 4.6 1.7 1.7 1.8 1.5 1.1 0.6 2.6 0.9 0 0.1-0.3 0.8-0.6 1.8-0.1 0.7 0 0.3 0 0.3 0 0.4 0.1 0.2 0.1 0.6 0.1 0.2 0 0.3-0.1 0.3-0.6 1.3-0.1 0.3-0.2 0.2-0.2 0.1-1.3 0.6-0.2 0.2-0.2 0.2-0.1 0.2-0.2 0.2-0.2 0.6-0.1 0.2-0.2 0.2-0.3 0.2-0.3 0-2.1 0-0.4-0.1-0.3-0.2-0.3-0.5-0.2-0.4-0.3-1.2-0.3-0.5-0.4-0.7-0.3-0.5-0.2-0.2-0.2 0-0.5 0.2-0.2 0.3-0.2 0.3-0.1 0.3-0.1 0.2-0.2 0.2-0.2 0.2-0.2 0-0.2-0.2-0.2-0.6-0.1-0.4 0.1-0.4 0-0.3-0.3-0.4-0.3-0.3-2.4-1.3-0.8-0.5 0.4-0.8 0.1-0.8 0-0.6-0.1-0.7-0.1-0.7-0.4-0.8-1.7 0.3-1.5 0.8-0.3 0.2-0.3 0.3-0.3 0.3-0.3 0.3-0.3-0.2-0.8-0.6-0.9-0.2-0.7 0.8-0.6 0.5-0.8-0.7z">
+
+</path>
+
+<text x="440.6" y="184.7" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" pointer-events="none">
+Nord-Est
+</text>
+
+
+</g>
+
+<g class="rg" style="fill:#f5c842" stroke="#fff" stroke-width="0.8">
+
+<path id="IT52" d="M435 434.7l-1.8-1-1.5-0.5 0-0.6-0.5-0.3-0.6-0.2-0.7-0.1-0.6 0.1 0.4 0.5-1.7 0-4.3-1.6-0.8-0.1-1.1 0-0.9 0.3-0.4 0.6-0.2 1.2-0.9 1.3-0.1 1-0.6-0.2-0.5 0-0.5 0.1-0.1 0.1-0.4-0.4-0.8-1-1.6-0.5-0.8-1-0.4-1.2 0-0.9 0.7-1 0.8-0.3 1.7 0.6 1.3-0.1 0.9-1.3 0.6-1.9 0-2-0.1-1.2-1.3-2.1-0.4-1.4-0.6 0.1-0.7 0.3-0.5 0.1-0.7-1.1-0.5-1.5-0.6-1.3-1-0.5-0.1-1.5-1.5-1.2-2.8-1.7-0.3-0.9-0.3-1.3-0.3-1.1-0.5-0.5-0.5-0.3-1.7-1.9-3.1-1.6-9.4-3.3 1.5-1.1 0.5-1.3 0.1-1.5 0-1.9 0.1-0.5 0.4-0.4 0.2-0.5-0.3-1.1-0.6-0.8-0.7-0.5-2.7-1.3-1.4-0.6-2.9-0.8-2.8-0.1-2.6 0.9 0.2 0.8 0.2 0.3-1.6 0.8-1.2-1.3-1.2-3.9 1.4-1.3 0.9-1.4 1.3-4.5-0.2-1 0-1.7 0.2-1.7 0.4-1-0.5-1.4-0.2-1.7-0.1-3.3-0.3-1.7-0.6-1.6-4.7-9.8-3.8-5.2-0.8-1-1.9-0.9-0.5-1.3-1.4-6.1 0-0.9-1.8-18.7-0.1-0.5-0.6-2.5-2.4-6-1.8-2.8-2.1-1.7-0.4-0.2-1.8-3.1-0.9-0.8-1.1-0.3-2.2-1.5-0.4-0.1 0-0.1 0.1-0.4 0.2-0.5 0.2-0.4 0.4-0.8 0.5-0.7 0.1-0.2 0.2-0.3 0-0.3-0.2-0.4-0.5-0.4-1.1-0.8-0.6-0.2-0.4-0.1-0.5 0.2-0.4 0-0.2-0.2-0.3-0.3-0.2-0.8-0.1-0.5 0-0.4 0.1-0.3 0-0.3-0.1-0.3-0.3-0.3-0.4-0.2-0.8-0.4-0.5-0.1-0.5 0-1 0.2-0.6 0-0.6-0.2-0.1-0.1-0.1-0.2 0.1-0.4 0.1-0.3 0.4-0.8 0.1-0.3-0.1-0.4-0.3-0.3-0.7-0.4-0.3 0-0.3 0.2-0.5 1-0.1 0.2-0.2 0.2-0.3-0.1-0.1-0.2-0.1-0.4 0.1-0.7 0-0.3 0-0.3-0.3-1.6-0.1-0.3 0.1-0.3 0-0.4 0-0.3 0-0.4-0.1-0.2-0.4-0.4-0.5-0.4-5-3.6-2.1-2-1.5-2.2-0.2-0.5 0-0.3 0.1-0.3 0.2-0.2 0.2-0.1 0.2-0.2 1-0.1 1.6-0.6 0.3-0.2 0.2-0.1 0.1-0.3 0.2-0.9 0.2-0.2 0.1-0.3 0.9-1.3 1.4-1.6 1.1-1.6 0.9-1 0.5-0.2 0.5-0.3 0.4 0 0.4 0 1.8 0.3 2.3 0.7 3.2 1.8 0.2 0.3 0.2 0.3 0.3 0.7-0.1 0.4 0 0.2-0.6 0.3-0.2 0.2-0.1 0.3 0 0.2 0.3 0.6 3.6 3 0.1 0.2 0.4 0.5 0.7 0.7 0.8 0.3 2.1 0 0.8 0.6 2 1.2 1.1 0.4 0.3 0.1 0.3 0.2 0.3 0.3 0.6 1.5 0.2 0.3 0.7 0.9 1.2 1 0.2-0.1 0.6-0.1 1.4-0.9 0.5 0 3.2 0.6 0.5 0.3 0.7 0.7 1.5 2.1 0.2 0.1 1 0.4 3.2 0.6 0.3 0.9 0.1 1.1 0 0.3 0.1 0.3 0.1 0.2 0.1 0.3 1.9 2 0.4 0.5 2.8 2.5 0.7 0.2 1.7-0.2 0.3-0.5 0.3-0.4 0.4-0.8 0.1-0.3 0.2-0.2 0.2-0.1 0.5-0.3 0.3-0.1 3.3-0.3 1.6 0.6 3.9 3 0.9 0.4 1.1 0.4 0.6 0.5 0.2 0.2 0.1 0.2 0.3 0.2 1.3 0.5 0.2 0.2 0.5 0.6 0.5 0.3 1 0.5 0.3 0.1 0.2 0 2.3-2.8 0.5-1 0.2-0.2 0.5-0.6 0.1-0.2 0.1-0.1 0.1-0.2 0-0.3 0.1-0.3 0.1-0.2 0.5-0.1 0.3 0 0.3 0.1 0.3 0.2 0.1 0.3-0.1 0.5-0.2 0.2-0.4 0.5-0.1 0.2-0.1 0.3 0.2 0.4 0.2 0.3 1.9 1 0.4 0 8.8-1.1 0.1 0.1 0.9 0.1 0.9 0 0.9-0.3 0.5-0.4 0.1-0.3 0-0.3-0.2-0.2-0.3-0.1-1.9-0.8-0.5-0.3-0.2-0.2-0.2-0.2-0.1-0.2-0.1-0.3 0-0.3 0.1-0.2 0.1-0.3 0.2-0.1 4.6-0.8 0.6-0.2 1.8-2 0.3-0.4 0.1-0.1 0.1-0.2 0.2-0.3 0.5-0.1 1.1 0 0.5-0.1 0.3-0.2 0.2-0.2 0.5-1 0.1-0.3 0.2-0.2 0.3-0.1 0.3-0.1 0.6 0.1 0.3 0.1 0.8 0.5 0.2 0.2 0.3 0.3 0.2 0.7 0.4 0.6 2 2.5 0.7 0.6 1.2 0.4 0.6 0 1.4-0.1 0.3-0.1 0.4-0.2 0.1-0.2 0.2-0.2 0.2-0.2 0.5 0.1 0.5 0.2 0.9 0.6 0.3 0.5 0.1 0.4-0.1 0.2-0.2 0.2-0.7 0.7-0.2 0.3-0.1 0.2 0 0.3 0.3 0.2 0.6 0.3 1.8 0.4 0.6 0 0.5-0.1 1.5-0.7 0.8-0.2 1.6-0.1 0.2 0 0.5-0.1 0.3 0 0.3 0.1 0.2 0.1 0.1 0.3 0 0.4-0.3 0.7-0.2 0.4-0.5 1-0.2 1.1-0.2 0.6-0.2 0.4-1 1.4-0.3 0.9-0.1 0.3-0.6 0.9-0.2 0.2-0.3 0.1-1 0.1-0.2 0.1-0.2 0.3-0.1 0.4 0 1.1-0.1 0.3 0.1 0.4 0.1 0.3 0.4 0.5 1.4 1.2 0.1 0.3 0.1 0.4-0.1 1.1 0 0.4 0.1 0.3 0.5 0.3 0.3 0.2 0.3 0.4 0.2 0.4 0 2.8 0.4 0.5 0.3 0.2 0.7 0.6 3 1.7 0.3 0.3 0.5 0.7 0.7 0.7 0.2 0.2 0.4 0.2 0.6 0.1 2.6 0.3 0.6 0.1 2 1 1 0.7 1.1 1.1 0.8 0.7 5.8 1.5 0.8 0 1.2-0.4 0.8-0.3 0.6-0.1 0.3 0 0.6 0.1 0.6 0.3 0.4 0.3 0.8 0.7 0.2 0.2 0.3 0.1 0.3 0 0.3 0 0.2-0.2 0.2-0.2 0.6-0.9 0.2-0.1 0.2-0.2 0.3-0.1 0.3 0 1.2 0.2 0.3 0 0.3-0.1 0.5-0.6 0.3-0.1 0.3 0 0.3 0 0.2 0.1 0.2 0.1 0.3 0.2 0.9 0.7 3 2.9 0 0.4-0.2 0.5-0.8 1.2-0.4 0.6-0.3 0.4-0.2 0.1-0.3-0.2-0.2-0.3-0.2-0.3-0.2-2.5-0.1-0.3-0.1-0.2-0.2 0.1-0.3 0.4-0.4 1-0.3 1.1-0.2 0.4-0.3 0.3-0.5 0.3-1.1 0.2-0.3 0.3-1 1.1-0.5 0.4-0.3 0.2-0.8 0.3-0.3 0.1-0.1 0.4 0 0.3 0.7 2.3-3 5.5-1 1.4-0.3 0-0.7 0.1-0.5 0.2-0.6 0.4-0.2 0.3-0.1 0.4 0.1 0.2 0.2 0.2 0.2 0.2 1 0.5 0.4 0.3 0.2 0.3 0.1 0.3 0 0.6-0.1 0.3-0.3 0.3-0.5 0.1-0.4 0.3-0.5 0.4-1.2 1.4-0.3 0.3-0.3 0.1-0.4 0.1-0.5 0.3-0.8 0.8-0.3 0.5-0.1 0.4 0.2 0.2 0.2 0.1 0.3 0.1 1.2-0.1 0.3 0.1 0.1 0.3 0 0.5-0.1 1.3 0 0.4 0.1 0.3 0.1 0.2 0.2 0.2 2.3 0.7 0.5 0.3 0.2 0.1 0.2 0.6 0 0.8 0 1.9 0.1 0.8 0.1 0.6 0.2 0.1 0.6 0.2 0.3 0 0.6 0 0.3-0.1 0.2-0.1 0.2-0.2 0.1-0.3 0.4-0.8 0.1-0.2 0.2-0.1 0.3-0.1 0.2 0.1 0.3 0.3 0.2 0.4 0.3 0.7 0 0.5-0.1 0.3-0.8 0.7-2.5 1.6-0.2 0.1-0.3 0-1.3 0-0.3 0.1-0.2 0.1-0.2 0.2-0.4 0.4-0.4 0.3-0.3 0.1-0.2 0.1-0.4 0-0.5-0.1-1.6-0.8-0.4 0-0.4 0.1-0.4 0.4-0.3 0.3-0.1 0.3-0.4 2.5-0.1 0.5-0.1 0.4-0.2 0.3-0.5 0.5-0.3 0.2-0.2 0.1-1.6 0.5-0.5 0.3-0.2 0.2-0.5 0.5-1.3 2.4-0.3 1.2 0.1 0.4 0 0.3 0.1 0.3 0.1 0.2 0.1 0.5 0.1 0.6 0.1 1.4 0.1 0.7 0.2 0.4 0.3 0 0.2 0 0.2-0.2 0.3-0.4 0.2-0.2 0.3-0.1 0.3 0.1 0.3 0.3 0.4 0.9 0.1 0.5 0 0.5-0.1 1.4 0 0.4-0.1 0.3-0.2 0.5-0.1 0.2-0.6 0.9-0.4 0.8-0.4 1.8-0.3 0.9-0.4 2.3 0 0.6 0.1 0.4 0.5 0.3 0.2 0.3 0.3 0.4 0 0.4 0 0.3-0.1 0.3-0.1 0.3-0.1 0.3-0.2 0.2-0.3 0.4-0.4 0.3-2.5 1.7-2.8 1.1-0.5 0.3-1.4 1.5-0.4 0.2-0.3 0-0.4-0.4-0.3-0.2-0.6-0.2-0.3 0.1-0.2 0.1-0.8 0.8-0.1 0.2-0.2 0.6 1.6 1.4 0.2 0.3 0.3 0.5 0.2 0.9 0.2 0.4 0.4 0.3 0.5 0.4 0.1 0.3 0.1 0.3-0.1 0.3-0.2 0.5-0.3 0.5-0.1 0.2-0.2 0.2-0.2 0.5-0.2 0.9 0.2 2.3 0 0.9-0.1 0.7-0.3 0.1-0.2 0.1-0.9 0.1-0.3 0.1-0.2 0.1-0.1 0.1-0.1 0.2-0.1 0.2-0.5 1.2-0.2 0.3-0.2 0.3-0.4 0.3-0.4 0.3-1.1 0.3-0.2 0.2-0.3 0.3-0.8 1.2-0.1 0.2-0.2 0.1-0.2 0.2-3 1.3-0.2 0.1-0.2-0.1-0.5-0.6-0.2-0.1-0.4 0-0.4 0.2-0.2 0.3 0 0.3 0 0.3 0.1 0.3 0.1 0.3 0 0.4-0.2 0.6-0.8 0.8-0.3 0.4 0 0.3 0.1 0.2 0.2 0.2 1.7 1.3 0.3 0.4 0.2 0.2 0 0.4 0 0.6-0.1 1.2-0.1 0.6-0.2 0.4-0.2 0.2-0.2 0.1-0.3 0.1-5.4 0.7-0.3 0.1-0.3 0.1-0.5 0.4-0.3 0.3-0.1 0.3-1.2 3.5z m-33.8 0l0-1 0.4-0.4 0.8 0.4 1 0.9 0.8 1.8 0.2 1 0.6 0.8-1 0.9-0.8-0.5-2.2-2.3-0.6-1 0.8-0.6z m-27.4-30.5l1 1.3 0.3 1.5-0.9 1.1-0.2-0.8-0.5 0-0.6 0-0.7-0.3-0.2-0.5-0.6-1.4-0.2-0.3-0.8-0.5-0.7-0.7-0.8 0-0.7 1.7-0.5-1.3-2.3 1.2-1.2-1-0.3 1.2-0.3 0.5-0.3 0-4.8-0.1-1.3-0.5-1.1-1.1-0.3-2.1 0.6-1.4 1.2-0.9 1.5-0.4 1.3-0.1 0.6 0.1 1.3 0.8 0.7 0.2 1.1 0.1 1.3-0.1 0-0.4-0.1 0-0.3-0.2 0.8-0.5 0-0.6 0-0.1 1 0.1 2.2 0-0.3 1.2 0.7 0.4 0.8 0 0.4-0.2 0.2-0.7 0.5-0.4 0.5-0.4 0.4-0.4 0.6-2 0.5-0.9 0.7-0.4 0.6 0.2 0.5 0.5 0.5 0.8 0.3 0.8-0.5 0.5-0.3 0.9 0 0.9 0.4 0.9-0.4 1.4-0.6 0.9-0.8 0.6-1 0.4 1.1 0.5z m-35.3-24.8l1.1-0.6 0.9 0.7 0.1 0.2 0.1 0.2 0.2 0.2 0.4 1.1-0.7 1.6-1.1 1.3-1.3 0.1-1-1.7 1.3-3.1z m28.6 59l0.2-1.4 0.5-0.5 0.6 0.9-0.2 1.3-1.1-0.3z m-14.2-20.8l0.6-0.2 0.6-0.7 0.4-1.1 0.3 0 0.2 0.8 0.2 0.7 0.3 0.4 0.1 0.2 0 0.3-0.2 0.6-0.5 0.3-0.8 0-0.8-0.2-0.5-0.5 0.1-0.6z m124.3-97.8l0-0.3 0.4-1.1 0 0.1 0.4 0.2 2.4 0.3 0.4 0.2 0.2 0.1 0.1 0.1 0 0.1 0.1 0.1 0 0.1 0 0.3 0 0.1 0 0.1-0.1 0.1-0.2 0-0.5 0.2-1.4 1.1-0.2 0.1 0 0.1-0.5-0.2-0.5-0.5-0.3-0.6-0.3-0.7z">
+
+</path>
+
+<path id="IT55" d="M460.6 396.8l2.5-1.7 0.4-0.3 0.3-0.4 0.2-0.2 0.1-0.3 0.1-0.3 0.1-0.3 0-0.3 0-0.4-0.3-0.4-0.2-0.3-0.5-0.3-0.1-0.4 0-0.6 0.4-2.3 0.3-0.9 0.4-1.8 0.4-0.8 0.6-0.9 0.1-0.2 0.2-0.5 0.1-0.3 0-0.4 0.1-1.4 0-0.5-0.1-0.5-0.4-0.9-0.3-0.3-0.3-0.1-0.3 0.1-0.2 0.2-0.3 0.4-0.2 0.2-0.2 0-0.3 0-0.2-0.4-0.1-0.7-0.1-1.4-0.1-0.6-0.1-0.5-0.1-0.2-0.1-0.3 0-0.3-0.1-0.4 0.3-1.2 1.3-2.4 0.5-0.5 0.2-0.2 0.5-0.3 1.6-0.5 0.2-0.1 0.3-0.2 0.5-0.5 0.2-0.3 0.1-0.4 0.1-0.5 0.4-2.5 0.1-0.3 0.3-0.3 0.4-0.4 0.4-0.1 0.4 0 1.6 0.8 0.5 0.1 0.4 0 0.2-0.1 0.3-0.1 0.4-0.3 0.4-0.4 0.2-0.2 0.2-0.1 0.3-0.1 1.3 0 0.3 0 0.2-0.1 2.5-1.6 0.8-0.7 0.1-0.3 0-0.5-0.3-0.7-0.2-0.4-0.3-0.3-0.2-0.1-0.3 0.1-0.2 0.1-0.1 0.2-0.4 0.8-0.1 0.3-0.2 0.2-0.2 0.1-0.3 0.1-0.6 0-0.3 0-0.6-0.2-0.2-0.1-0.1-0.6-0.1-0.8 0-1.9 0-0.8-0.2-0.6-0.2-0.1-0.5-0.3-2.3-0.7-0.2-0.2-0.1-0.2-0.1-0.3 0-0.4 0.1-1.3 0-0.5-0.1-0.3-0.3-0.1-1.2 0.1-0.3-0.1-0.2-0.1-0.2-0.2 0.1-0.4 0.3-0.5 0.8-0.8 0.5-0.3 0.4-0.1 0.3-0.1 0.3-0.3 1.2-1.4 0.5-0.4 0.4-0.3 0.5-0.1 0.3-0.3 0.1-0.3 0-0.6-0.1-0.3-0.2-0.3-0.4-0.3-1-0.5-0.2-0.2-0.2-0.2-0.1-0.2 0.1-0.4 0.2-0.3 0.6-0.4 0.5-0.2 0.7-0.1 0.3 0 1-1.4 3-5.5 0.2 0.4 0.2 0.2 0.7 0.1 0.7 0 0.5 0.1 0.9 0.3 1.2 0.8 0.3 0.1 0.5-0.1 0.2-0.2 0.2-0.6 0.1-0.2 0.3-0.2 0.2-0.1 2.3-0.9 0.3 0 0.2 0 0.1 0.4 0 0.4-0.1 0.3-0.2 0.5-0.1 0.3 0 0.3 0.2 0.4 0 0.3 0 0.3-0.1 0.3-0.1 0.2-0.2 0.3-0.1 0.2-0.3 0.1-0.2 0.1-0.3 0-0.9-0.1-0.3-0.1-0.3 0.1-0.2 0.2-0.1 0.2 0 0.3 0.1 0.3 0.2 0.2 0.2 0.2 0.4 0.3 3.6 1.7 0.7 0.2 0.6-0.1 0.3-0.2 0.3-0.2 0.3-0.5 0.2-0.1 0.3-0.1 0.3-0.1 0.6 0.2 2.7 1.1 1.3 0.8 5.5 6.6 0.3 0.2 0.3-0.1 0.5-0.4 0.5-0.5 0.2-0.2 0.2 0 0.4 0 0.7 0.1 0.7 0.2 0.7 0.4 0.3 0.1 0.3-0.1 0.3-0.4 0.5-0.8 0.2-0.1 0.3-0.3 1.1-0.5 1.5-0.1 0 1.4 0 0.3-0.2 1.1 0 0.6 0 0.3-0.1 0.7-0.4 2 0 0.3 0.2 0.5 0.3 0.6 2 3.3 0.2 0.4 0.1 0.4 0.1 1.2-0.1 1.1 0.1 0.6 0.4 0.7 2.9 4.9 0 0.2 0.3 1.2 0 0.6 0 0.3 0 0.4-0.1 0.3 0 0.3-0.2 0.2-0.1 0.3-0.3 0.4-0.4 0.4-0.2 0.2 0 0.2 0 0.3 0.2 0.8 0.1 0.3 0.3 0.2 0.9 0.1 0.4 0.3 0.5 0.5 0.7 1.1 0.3 0.6 0.2 0.6-0.1 0.7-0.2 1.3 0 0.8 0.1 0.9 0.3 1 0 0.1 0 0.3 0 0.3-0.1 0.7 0 0.3 0 0.3 0.1 0.2 0.3 0.5 0.1 0.3 0 0.3 0 0.7 0.2 0.6 0.3 0.6 1 1.3 0.3 0.4 1.6 1 0.1 0.2 0.2 0.3 0 0.3 0.1 0.3 0 0.3 0 1.4 0 0.2 0.2 0.3 0.2 0.1 0.6-0.2 0.2-0.2 0.1-0.3 0-0.3-0.2-0.5-0.1-0.3 0-0.2 0.1-0.3 0.4-0.1 1.7 0.1 0.5-0.1 0.4-0.1 0.2-0.1 0.4 0.2 0.4 0.4 0.8 0.9 1.2 1 0.6 0.6 0.3 0.4 1.9 2.1 0.2 0.5 0.1 0.2 0.1 0.3 0.1 0.6 0.1 0.3 0.1 0.2 1-0.1 3.4-1.8 0.4 0.2 0.1 0.1 0.2 0.2 0.1 0.2 0.5 1 0.4 1 0.1 0.6 0 0.3 0 0.4 0 0.4-0.3 1.7-0.1 0.3-0.2 0.2-0.4 0.3-0.7 0.2-0.4 0-0.4-0.1-0.2-0.1-0.4 0.1-0.2 0.3-0.3 0.6 0 1.1-0.5 0.9-0.1 0.3 0 0.4 0 0.3 0.1 0.3 0.1 0.5 0.1 0.3 0 0.3-0.1 0.2-0.1 0.3-0.7 0.8-0.2 0.5-0.3 0.5-0.3 0.9-0.1 0.2-0.1 0.2-0.2 0.3-0.2 0.1-0.4 0.1-1-0.3-0.4 0-0.4 0.1-1 0.9-0.3 0.2-1.8 0.6-0.4 0-0.6-0.2-0.4-0.2-0.5-0.3-0.3 0-0.3 0-0.3 0.4-0.1 0.4-0.3 0.6-0.1 0.2-0.1 0.1-0.1 0.1-0.7 0.1-5-0.1-1.4 1.5-0.1 0.7 0.1 0.3 0.1 0.2 0.1 0.3 0 0.3-0.1 0.3-0.7 0.4-5.2 2.6-0.2 0.2-0.6 1.3-0.2 0.2-0.3 0.3-0.1 0.1-0.1 0-1.9 0.3-0.3 0.2 0 0.3 0 0.3 0.1 0.3 0.4 1 0.1 0.3 0 0.2 0 0.3-0.1 0.2-0.2 0.3-0.5 0.2-0.9 0.3-1.9 0.3-0.8 0-0.5-0.2-0.8-1.3-0.2-0.2-0.3-0.1-0.3 0.1-0.2 0.1-0.3 0.5 0 0.4 0.1 0.3 0.1 0.3 0 0.2 0.1 0.4-0.1 0.3-0.2 0.9-0.2 0.5-0.7 1.2-0.3 0.4-0.6 0.4-1.6 0.9-0.8 0.8-0.2 0.1-0.3-0.1-0.3-0.5-0.4-0.9-0.3-0.2-0.4-0.1-2.3 0.3-0.5-0.2-0.5 0.1-0.5-0.1-0.5-0.3 0.6-1.1 0.3-0.3 0.3-0.3 0-0.5-0.2-0.2-0.7-0.2-0.3-0.2-0.1-0.1-0.5 0.1-0.2 0 0-0.2 0.1-0.6-0.1-0.2-1.4-1.7-2.9-2.3-1.4-0.5-1.1 0.6-0.3-0.5-0.7-0.8-0.2-0.3-0.2-0.7-0.1-1.4-0.2-0.9 0.1-1.1-0.1-0.3-0.3 0-0.3 0.1-0.2-0.1-0.8-1.6 0.2-1.1-0.2-1.6-0.2-1.6-0.3-0.6-0.9-0.5-0.1-0.1-0.9 0-2.8-1.7-0.2 0-0.2 0.1-0.2 0.2-0.4 0.7-0.2 0.2-0.2 0.1-0.2 0.2-0.3 0-0.3 0-1.2-0.3-0.3 0-1.7 0.4-1.8 0.8-0.2 0-0.3 0-0.3-0.2-1.4-1.7-0.6-0.5-1.5-0.7-0.3-0.2-0.4-0.4-1-1.3-0.1-0.3-0.1-0.3 0.2-0.5 0.2-0.3 0.2-0.2 0.4-0.3 0.7-0.3 0.4-0.4 0.2-0.2 0.1-0.2 0.1-0.3 0.1-0.2 0.1-0.3 0-0.3-0.2-0.4-0.6-0.5-0.7-0.4-0.9-1.2-2.6-4.7z m30.8-59.9l-0.3-0.6 0-0.7 0.1-0.9 0.4-0.5 0.4-0.3 0.4 0 0.4 0.3 0.3 0.6 0.2 0.7-0.1 0.8-0.3 0.6-0.5 0.4-0.5 0-0.5-0.4z">
+
+</path>
+
+<path id="IT57" d="M491 307.5l-0.6 0.6-0.6 2 0.2 0.5 0.6 1.2 1.2 0.7 0.5 0.2 0.7-0.1 1.2-0.2 0.2-0.3 0.8-1.4 0-0.3 0-0.2 0.1-0.2 0.1-0.2 0.1-0.1 0.8 0.5 2.4 1.3 0.3 0.3 0.3 0.4 0 0.3-0.1 0.4 0.1 0.4 0.2 0.6 0.2 0.2 0.2 0 0.2-0.2 0.2-0.2 0.1-0.2 0.1-0.3 0.2-0.3 0.2-0.3 0.5-0.2 0.2 0 0.2 0.2 0.3 0.5 0.4 0.7 0.3 0.5 0.3 1.2 0.2 0.4 0.3 0.5 0.3 0.2 0.4 0.1 2.1 0 0.3 0 0.3-0.2 0.2-0.2 0.1-0.2 0.2-0.6 0.2-0.2 0.1-0.2 0.2-0.2 0.2-0.2 1.3-0.6 0.2-0.1 0.2-0.2 0.1-0.3 0.6-1.3 0.1-0.3 0-0.3-0.1-0.2-0.1-0.6-0.1-0.2 0-0.4 0-0.3 0-0.3 0.1-0.7 0.6-1.8 0.3-0.8 0-0.1 0.1 0 2.8 0.4 1.1 0.7 2.3 1.9 3.9 1.6 0.6 0.9 0.5 0.6 13.5 11.8 4.5 4 6.8 4.2 1.2 0.5 0.5 0.7 2.8 1 1.6 0.9 0.5-0.3 0.5-0.6 0.3-0.3 0.2-0.1 0.1-0.2 0.2-0.1 0.3-0.1 0.4 0.1 0.1 0.4 0.2 0.4 0.1 0.1 1.2 0.6 0.8 1.4 0.7 1.3 0.6 0.6 1.1 0.3 1 0.7 0.5 1.1-0.4 1.3 1.7 4.5 5.8 14.8 0.9 2.3 0.9 1.6 0.3 0.6 0.3 2.9 0.3 0.6 0.7 1.2 1.9 4.1 0.8 2.8 0.3 2 0.7 4.8 2.3 8.5-1 0.1-4.2 1-3.3 1.5-1.2 0.4-0.9-0.1-0.3 0.1-0.4 0.3-0.5 0.6-0.2 0.4-0.2 0.3 0 0.8-0.1 0.3-0.1 0.3-0.1 0.2-0.2 0.2-0.4 0.3-1 0.5-1.6 0.3-0.4 0-0.3-0.1-0.6-0.2-0.3 0-0.3 0-1.6 0.6-0.4 0.1-0.3 0-0.3-0.1-0.2-0.1-0.4-0.4-0.2-0.1-0.3-0.1-0.3 0.1-0.4 0.3-0.5 0.7-0.6 1.4-0.2 0.2-0.5 0.7-0.1 0.2-0.1 0.3-0.1 0.3-0.1 0.6-0.1 0.4-0.1 0.3-0.2 0.2-0.5 0.2-0.9 0.3-0.6 0.2-0.5 0.3-0.4 0.6-0.2 0.5-0.1 0.4-0.1 0.6-0.6 0.4-0.5 0.2-4.3 0.6-1.5-2.6-0.5-0.5-1.2-1.1-0.5-0.3-0.4-0.1-0.2 0-0.1 0.1-0.6 0.5-0.3 0.1-0.3 0-2.8 0.1 0-1.1 0.3-0.6 0.2-0.3 0.4-0.1 0.2 0.1 0.4 0.1 0.4 0 0.7-0.2 0.4-0.3 0.2-0.2 0.1-0.3 0.3-1.7 0-0.4 0-0.4 0-0.3-0.1-0.6-0.4-1-0.5-1-0.1-0.2-0.2-0.2-0.1-0.1-0.4-0.2-3.4 1.8-1 0.1-0.1-0.2-0.1-0.3-0.1-0.6-0.1-0.3-0.1-0.2-0.2-0.5-1.9-2.1-0.3-0.4-0.6-0.6-1.2-1-0.8-0.9-0.4-0.4-0.4-0.2-0.2 0.1-0.4 0.1-0.5 0.1-1.7-0.1-0.4 0.1-0.1 0.3 0 0.2 0.1 0.3 0.2 0.5 0 0.3-0.1 0.3-0.2 0.2-0.6 0.2-0.2-0.1-0.2-0.3 0-0.2 0-1.4 0-0.3-0.1-0.3 0-0.3-0.2-0.3-0.1-0.2-1.6-1-0.3-0.4-1-1.3-0.3-0.6-0.2-0.6 0-0.7 0-0.3-0.1-0.3-0.3-0.5-0.1-0.2 0-0.3 0-0.3 0.1-0.7 0-0.3 0-0.3 0-0.1-0.3-1-0.1-0.9 0-0.8 0.2-1.3 0.1-0.7-0.2-0.6-0.3-0.6-0.7-1.1-0.5-0.5-0.4-0.3-0.9-0.1-0.3-0.2-0.1-0.3-0.2-0.8 0-0.3 0-0.2 0.2-0.2 0.4-0.4 0.3-0.4 0.1-0.3 0.2-0.2 0-0.3 0.1-0.3 0-0.4 0-0.3 0-0.6-0.3-1.2 0-0.2-2.9-4.9-0.4-0.7-0.1-0.6 0.1-1.1-0.1-1.2-0.1-0.4-0.2-0.4-2-3.3-0.3-0.6-0.2-0.5 0-0.3 0.4-2 0.1-0.7 0-0.3 0-0.6 0.2-1.1 0-0.3 0-1.4-1.5 0.1-1.1 0.5-0.3 0.3-0.2 0.1-0.5 0.8-0.3 0.4-0.3 0.1-0.3-0.1-0.7-0.4-0.7-0.2-0.7-0.1-0.4 0-0.2 0-0.2 0.2-0.5 0.5-0.5 0.4-0.3 0.1-0.3-0.2-5.5-6.6-1.3-0.8-2.7-1.1-0.6-0.2-0.3 0.1-0.3 0.1-0.2 0.1-0.3 0.5-0.3 0.2-0.3 0.2-0.6 0.1-0.7-0.2-3.6-1.7-0.4-0.3-0.2-0.2-0.2-0.2-0.1-0.3 0-0.3 0.1-0.2 0.2-0.2 0.3-0.1 0.3 0.1 0.9 0.1 0.3 0 0.2-0.1 0.3-0.1 0.1-0.2 0.2-0.3 0.1-0.2 0.1-0.3 0-0.3 0-0.3-0.2-0.4 0-0.3 0.1-0.3 0.2-0.5 0.1-0.3 0-0.4-0.1-0.4-0.2 0-0.3 0-2.3 0.9-0.2 0.1-0.3 0.2-0.1 0.2-0.2 0.6-0.2 0.2-0.5 0.1-0.3-0.1-1.2-0.8-0.9-0.3-0.5-0.1-0.7 0-0.7-0.1-0.2-0.2-0.2-0.4-0.7-2.3 0-0.3 0.1-0.4 0.3-0.1 0.8-0.3 0.3-0.2 0.5-0.4 1-1.1 0.3-0.3 1.1-0.2 0.5-0.3 0.3-0.3 0.2-0.4 0.3-1.1 0.4-1 0.3-0.4 0.2-0.1 0.1 0.2 0.1 0.3 0.2 2.5 0.2 0.3 0.2 0.3 0.3 0.2 0.2-0.1 0.3-0.4 0.4-0.6 0.8-1.2 0.2-0.5 0-0.4-3-2.9-0.9-0.7-0.3-0.2-0.2-0.1-0.2-0.1-0.3 0-0.3 0-0.3 0.1-0.5 0.6-0.3 0.1-0.3 0-1.2-0.2-0.3 0-0.3 0.1-0.2 0.2-0.2 0.1-0.6 0.9-0.2 0.2-0.2 0.2-0.3 0-0.3 0-0.3-0.1-0.2-0.2-0.8-0.7-0.4-0.3-0.6-0.3-0.6-0.1-0.3 0-0.6 0.1-0.8 0.3 0.7-2.8 0.4-0.9 1.1-1.4 0.3-0.8 1.1-5.1 0-0.3-0.2-1.2 0.1-0.7 0-0.3 0.2-0.2 0.2-0.1 0.2 0 0.2 0.1 0.7 0.4 0.3 0 2 0.1 0.3 0.1 0.4 0 0.4-0.1 2.6-1.6 1.2-0.9 0.6-0.3 0.4-0.2 0.2-0.4 0.4 0.2 0.8 0.7 0.6-0.5 0.7-0.8 0.9 0.2 0.8 0.6 0.3 0.2z m-13.8 12.3l0.3 0.7 0.3 0.6 0.5 0.5 0.5 0.2 0-0.1 0.2-0.1 1.4-1.1 0.5-0.2 0.2 0 0.1-0.1 0-0.1 0-0.1 0-0.3 0-0.1-0.1-0.1 0-0.1-0.1-0.1-0.2-0.1-0.4-0.2-2.4-0.3-0.4-0.2 0-0.1-0.4 1.1 0 0.3z m14.2 17.1l0.5 0.4 0.5 0 0.5-0.4 0.3-0.6 0.1-0.8-0.2-0.7-0.3-0.6-0.4-0.3-0.4 0-0.4 0.3-0.4 0.5-0.1 0.9 0 0.7 0.3 0.6z">
+
+</path>
+
+<path id="IT62" d="M569.4 524.1l-1.3-1.1-0.7-0.3-1.8 0.4-0.9 0-0.4-0.7-3.6 0.5-1.8 1.2 0.7 2.3-1.9 0.2-0.6-0.2-0.5-0.5-0.3-0.8-0.3-0.3-0.5 0.6-0.4 0-1.1-1.4-9.2-4.3-2.2-0.1-4.8 0.9-1 0.5-2.1 1.4-2.2 0.7-1.4 1.9-1.3 0.4-1.4-0.5-0.4-1-0.2-1.3-0.6-1.3-0.7-1-1.1-2.2-0.8-1.2-3.3-3.9-1.7-1.5-1.9-1.1-1.2-0.4-3.9-0.2-0.7 0-0.8-0.2-4.2-2.7-1.4-0.6-0.7 0.6-0.4 0.8-0.9-0.9-4.4-6.6-5.7-6.8-6.1-5.6-1-0.7-1.5-0.5-0.9-0.8-0.5-0.2-1.8-0.3-0.4-0.2-0.9-1.1-0.5-1.4-0.2-1.5-0.1-1.6-0.3-1.6-0.6-1.5-1.5-2.6-1.3-1.9-5.7-4.4-0.7-0.4-0.5-0.6-0.2-1-0.4-0.6-1.6-0.3-0.6-0.2-0.8-1-0.9-0.8-1.1-0.8-1-0.5-4.6 0.2-0.7 0.1-0.3-1-0.7-1.5-1-1.4-0.8-0.7-0.4-1.1-1.3-1.7-0.3-0.7-0.1-1.2-0.2-0.6-0.2-0.7-3.2-6.6-1.4-2.2-7-5.5-2.9-0.8-2.2-1.2 1.2-3.5 0.1-0.3 0.3-0.3 0.5-0.4 0.3-0.1 0.3-0.1 5.4-0.7 0.3-0.1 0.2-0.1 0.2-0.2 0.2-0.4 0.1-0.6 0.1-1.2 0-0.6 0-0.4-0.2-0.2-0.3-0.4-1.7-1.3-0.2-0.2-0.1-0.2 0-0.3 0.3-0.4 0.8-0.8 0.2-0.6 0-0.4-0.1-0.3-0.1-0.3 0-0.3 0-0.3 0.2-0.3 0.4-0.2 0.4 0 0.2 0.1 0.5 0.6 0.2 0.1 0.2-0.1 3-1.3 0.2-0.2 0.2-0.1 0.1-0.2 0.8-1.2 0.3-0.3 0.2-0.2 1.1-0.3 0.4-0.3 0.4-0.3 0.2-0.3 0.2-0.3 0.5-1.2 0.1-0.2 0.1-0.2 0.1-0.1 0.2-0.1 0.3-0.1 0.9-0.1 0.2-0.1 0.3-0.1 0.1-0.7 0-0.9-0.2-2.3 0.2-0.9 0.2-0.5 0.2-0.2 0.1-0.2 0.3-0.5 0.2-0.5 0.1-0.3-0.1-0.3-0.1-0.3-0.5-0.4-0.4-0.3-0.2-0.4-0.2-0.9-0.3-0.5-0.2-0.3-1.6-1.4 0.2-0.6 0.1-0.2 0.8-0.8 0.2-0.1 0.3-0.1 0.6 0.2 0.3 0.2 0.4 0.4 0.3 0 0.4-0.2 1.4-1.5 0.5-0.3 2.8-1.1 2.6 4.7 0.9 1.2 0.7 0.4 0.6 0.5 0.2 0.4 0 0.3-0.1 0.3-0.1 0.2-0.1 0.3-0.1 0.2-0.2 0.2-0.4 0.4-0.7 0.3-0.4 0.3-0.2 0.2-0.2 0.3-0.2 0.5 0.1 0.3 0.1 0.3 1 1.3 0.4 0.4 0.3 0.2 1.5 0.7 0.6 0.5 1.4 1.7 0.3 0.2 0.3 0 0.2 0 1.8-0.8 1.7-0.4 0.3 0 1.2 0.3 0.3 0 0.3 0 0.2-0.2 0.2-0.1 0.2-0.2 0.4-0.7 0.2-0.2 0.2-0.1 0.2 0 2.8 1.7 0.9 0 0.1 0.1 0.9 0.5 0.3 0.6 0.2 1.6 0.2 1.6-0.2 1.1 0.8 1.6 0.2 0.1 0.3-0.1 0.3 0 0.1 0.3-0.1 1.1 0.2 0.9 0.1 1.4 0.2 0.7 0.2 0.3 0.7 0.8 0.3 0.5 1.1-0.6 1.4 0.5 2.9 2.3 1.4 1.7 0.1 0.2-0.1 0.6 0 0.2 0.2 0 0.5-0.1 0.1 0.1 0.3 0.2 0.7 0.2 0.2 0.2 0 0.5-0.3 0.3-0.3 0.3-0.6 1.1 0.5 0.3 0.5 0.1 0.5-0.1 0.5 0.2 2.3-0.3 0.4 0.1 0.3 0.2 0.4 0.9 0.3 0.5 0.3 0.1 0.2-0.1 0.8-0.8 1.6-0.9 0.6-0.4 0.3-0.4 0.7-1.2 0.2-0.5 0.2-0.9 0.1-0.3-0.1-0.4 0-0.2-0.1-0.3-0.1-0.3 0-0.4 0.3-0.5 0.2-0.1 0.3-0.1 0.3 0.1 0.2 0.2 0.8 1.3 0.5 0.2 0.8 0 1.9-0.3 0.9-0.3 0.5-0.2 0.2-0.3 0.1-0.2 0-0.3 0-0.2-0.1-0.3-0.4-1-0.1-0.3 0-0.3 0-0.3 0.3-0.2 1.9-0.3 0.1 0 0.1-0.1 0.3-0.3 0.2-0.2 0.6-1.3 0.2-0.2 5.2-2.6 0.7-0.4 0.1-0.3 0-0.3-0.1-0.3-0.1-0.2-0.1-0.3 0.1-0.7 1.4-1.5 5 0.1 0.7-0.1 0.1-0.1 0.1-0.1 0.1-0.2 0.3-0.6 0.1-0.4 0.3-0.4 0.3 0 0.3 0 0.5 0.3 0.4 0.2 0.6 0.2 0.4 0 1.8-0.6 0.3-0.2 1-0.9 0.4-0.1 0.4 0 1 0.3 0.4-0.1 0.2-0.1 0.2-0.3 0.1-0.2 0.1-0.2 0.3-0.9 0.3-0.5 0.2-0.5 0.7-0.8 0.1-0.3 0.1-0.2 0-0.3-0.1-0.3-0.1-0.5-0.1-0.3 0-0.3 0-0.4 0.1-0.3 0.5-0.9 2.8-0.1 0.3 0 0.3-0.1 0.6-0.5 0.1-0.1 0.2 0 0.4 0.1 0.5 0.3 1.2 1.1 0.5 0.5 1.5 2.6-0.1 0.6 0 0.3 0.1 0.5 0.4 0.5 0.2 0.3 0.2 0.2 0.3 0.2 0.2 0.1 0.7 0.1 0.2 0.1 0.3 0.2 0.2 0.1 0.2 0.2 0 0.6 0 0.5-0.7 2.2-0.4 1.4-1.8 0.9-0.2 0.1-0.4 0-1.2-0.1-0.9 0.2-0.3 0-0.6-0.2-0.2-0.1-0.5-0.3-0.3 0-1.7-0.1-0.6-0.1-0.8-0.3-0.6-0.2-0.3 0-0.3 0.1-0.2 0.3-0.2 0.4-0.1 1.1-0.2 0.5-0.3 0.5-0.4 0.1-0.9 0.1-0.3 0.1-0.2 0.2-0.1 0.2-0.1 0.4 0.2 0.4 0.1 0.3 0.2 0.3 0.7 0.4 0.2 0.2 0.2 0.2 0.1 0.2 0.1 0.3 0 0.3 0 0.5 0 0.2 0.1 0.5 0 0.4-0.1 0.4-0.4 0.6-0.3 0.4-0.3 0.2-0.8 0.6-0.2 0.2-0.1 0.3-0.1 0.5 0.1 0.7 0.1 0.4 0.1 0.4 0.2 0.4 0.3 0.4 0.2 0.2 0.5 0.3 1.1 0.4 0.2 0.2 0.2 0.2 0 0.4-0.2 0.6-0.9 1.6-0.2 0.4-0.1 0.3 0.1 0.7 0 0.4 0.2 0.3 0.2 0.1 1.5 0.8 0.6 0.4 0.4 0.4 0.3 0.4 0.1 0.3 0.1 0.2 0.2 1.2 0.1 0.6 0.2 0.5 0.2 0.5 0.2 0.2 1.2 1 0.1 0.2 0.2 0.2 0.7 1.5 0.1 0.2 0.2 0.1 0.2 0.2 0.3 0.1 1.1 0.3 0.2 0.1 0.1 0.1 0.1 0.2 0.2 0.2 0 0.3 0.2 0.6 0.1 0.2 0.1 0.3 0.2 0.1 0.2 0.1 0.7 0.2 0.9 0 0.4 0 0.2 0.1 0.2 0.2 0.2 0.2-0.3 0.3-0.5 0.2-2.2 0.5-0.7 0.4-0.2 0.3-0.1 0.4 0.1 0.3 0.2 0.4 0.1 0.3 0 0.2-0.1 0.3-0.2 0.2-0.2 0.1-0.2 0.2-0.3 0.1-0.3 0-0.6-0.1-0.6-0.4-0.2 0-0.4 0.2-0.4 0.4-0.3 0.1-0.5 0-0.8-0.2-0.4-0.1-0.3-0.2-1.1-0.8-0.9-0.6-1.8-0.4-2.6-1.2-0.3 0-0.2 0.3-0.3 0.6-0.2 0.8-0.1 0.3-0.2 0.2-0.2 0.4-1.3 1.2-1.2 0.8-0.1 0-0.9 0.6-0.1 0.5 0 0.2 0.3 3.5 0.1 0.3 0.3 1 0.1 0.3 0.2 0.2 0.4 0.3 0.8 0.4 1.3 0.3 0.6 0 0.4-0.1 0.2-0.2 0.3 0 10.7 6 0.9 0 0.2 0 0.5 0.1 0.3 0.2 0.3 0.2 0.8 1.1 0.6 0.4 0.7 0.2 0.6 0.5 0.3 0.4 0.1 0.4 0 0.3-0.1 0.3-0.1 0.3-0.5 1-0.1 0.2-0.1 0.4-0.1 2 0 0.3 0.1 0.3 0 0.3 0.1 0.3 0.3 0.1 0.3 0.1 0.6-0.1 0.8-0.2 0.3 0 0.3 0 0.3 0 5.6 2.8 0.5 0.4 0.2 0.4 0.1 0.2 0.1 0.2 0.1 0.3 0.2 0.2 0.2 0.1 0.2 0.2 0.4 0.1 0.6 0.1 1 0 1-0.1 1.1-0.7 1-0.8 1-1.2 0.4-0.3 0.2-0.1 0.2-0.1 0.6 0 3.4 1.2 0.5 0.5 0.3 0.3 0.1 0.4 0.4 1 0.2 0.5 0.1 0.2 0.2 0.3 0.3 0.2 0.5 0.2 0.9 0.1 0.4 0 0.4-0.1 0.1-0.2 0.3-0.2 0.4 0.1 0.5 0.3 1.2 0.8 0.7 0.4 1 0.3 0.8-0.1 1.1 0.6 3.2 2.8 0.3 0.7 0.4 0.4 0.6 0.5 0.1 0.2 0.1 0.2 0.1 0.3 0.2 0.5 0.2 0.5 0.7 1.4 0.1 0.2 0 0.6 0 2.7 0.1 0.8 0.2 0.5 0.2 0.2 0.2 0.1 0.1 0.3 0.1 0.5-0.1 1.2 0.1 0.4 0 0.3 0 0.3-0.2 0.4-1.5 1.2-0.1 0.2 0.1 0.3 0.2 0.3-0.1 0.3 0 0.3-1.2 1.2-0.5 0.1-0.5 0.1-0.4 0.3-1.5 1.7-0.2 0-0.7 0.6-0.4 0.2-1.4 0.4-0.2 0.1-0.1 0.3-0.1 0.3 0.8 1.4 0.1 0.6 0.1 0.4-0.1 0.5-0.3 1.8 0.2 1.8-0.3 1.1 0 1 0 0.2-0.1 0.3-0.2 0.2-0.2 0.3-0.3 0.3-0.4 0.3-0.6 0.2-0.4 0.1-0.5 0.3-0.3 0.3-0.2 0.6-0.1 0.3 0.1 0.4-0.2 0.3-0.3 0.2-2 0.3-0.5 0.3-1.1 0.6z m-75.7-52.2l0 0.1 0.1 0 0-0.1-0.1 0z m56.4 87.4l0.3-0.8 0.3-0.4 0.4 0-0.3 0.8-0.7 0.4z">
+
+</path>
+
+<text x="458.3" y="411.8" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2340" pointer-events="none">
+Centro
+</text>
+
+
+</g>
+
+<g class="rg" style="fill:#ff9f43" stroke="#fff" stroke-width="0.8">
+
+<path id="IT65" d="M578.9 392.7l2.3 8.2 2.1 5.5 1.2 2.5 3.7 5.9 0.3 1.2 0.4 0.8 4.4 5.4 4.1 4.9 2.1 1.9 1.6 1.4 4.2 2.8 1.9 1.6 2.4 4.1 7.7 7.6 2.1 1.3 3.4 1.4 2.3 0.5 1 0.8 0.4 1.2 0.3 3.2 0.4 1.6 0.7 1.1 1 0.5 0.3 0.1 0 0.2 0 0.8 0 0.2-0.2 0.4-0.3 0.5-0.3 0.7-0.1 0.4 0 0.6 0.1 0.6-0.1 0.3-0.2 0.4-4.1 4.2-0.6 0.5-0.8 0.2-0.2 0.3-0.1 0.5 0 0.3 0.1 0.6 0.1 0.4-0.2 0.4-0.6 0.9-1.5 1.6-1.9 2.5-1.2 1.9-1.4 1.9-0.3 0.5-0.2 0.5-0.3 0.4-0.3 0.3-1.4 0.8-1 0.5-0.9 0.3-0.3 0-0.2-0.1-0.1-0.3 0-0.3 0.2-0.5 0.1-0.3-0.1-0.3 0-0.2-0.3-0.5-0.3-0.4-0.3-0.4-0.1-0.2-0.1-0.3 0-0.3 0.2-1-0.1-0.3-0.1-0.2-0.1-0.2-0.1-0.2-0.4-0.4-2-1.5-0.3-0.2-0.1-0.2-0.3-0.2-0.2 0-0.4 0.3-0.4 0.6-0.3 0.1-0.3-0.1-0.6-0.3-0.3-0.2-0.2-0.3-0.1-0.2-0.4-0.7-0.1-0.2-0.2-0.2-0.2-0.2-1.1-0.4-0.3-0.3-0.2-0.2-0.1-0.1-0.1-0.2-0.3 0.1-0.3 0.1-2.5 2.1-0.1 0.1-0.6 1.2-0.2 0.3-0.1 0.2-1.2 1.2-0.4 0-1.4-0.2-0.4 0.2-0.3 0.3-0.4 0.9 0 0.4 0.1 0.3 0.3 0.5 0.3 0.3 0.2 0.5 0.1 0.6 0.1 0.2 0.3 0.4 0.2 0.2 0.6 0.5 0.2 0.2 0.2 0.1 0 0.2 0 0.2-0.2 0.2-0.5 0.2-1.2 0.4-0.9 0.5-1.5 0.9-0.9 1-0.2 0.1-0.4-0.1-0.8-0.5-0.3 0-0.4 0.2-0.5 0.5-1.1 1.5-0.3 0.2-1 0.6-0.3 0.3-0.4 0.1-0.4 0.1-1.7-0.4-1.1 0.3-3.2-2.8-1.1-0.6-0.8 0.1-1-0.3-0.7-0.4-1.2-0.8-0.5-0.3-0.4-0.1-0.3 0.2-0.1 0.2-0.4 0.1-0.4 0-0.9-0.1-0.5-0.2-0.3-0.2-0.2-0.3-0.1-0.2-0.2-0.5-0.4-1-0.1-0.4-0.3-0.3-0.5-0.5-3.4-1.2-0.6 0-0.2 0.1-0.2 0.1-0.4 0.3-1 1.2-1 0.8-1.1 0.7-1 0.1-1 0-0.6-0.1-0.4-0.1-0.2-0.2-0.2-0.1-0.2-0.2-0.1-0.3-0.1-0.2-0.1-0.2-0.2-0.4-0.5-0.4-5.6-2.8-0.3 0-0.3 0-0.3 0-0.8 0.2-0.6 0.1-0.3-0.1-0.3-0.1-0.1-0.3 0-0.3-0.1-0.3 0-0.3 0.1-2 0.1-0.4 0.1-0.2 0.5-1 0.1-0.3 0.1-0.3 0-0.3-0.1-0.4-0.3-0.4-0.6-0.5-0.7-0.2-0.6-0.4-0.8-1.1-0.3-0.2-0.3-0.2-0.5-0.1-0.2 0-0.9 0-10.7-6-0.3 0-0.2 0.2-0.4 0.1-0.6 0-1.3-0.3-0.8-0.4-0.4-0.3-0.2-0.2-0.1-0.3-0.3-1-0.1-0.3-0.3-3.5 0-0.2 0.1-0.5 0.9-0.6 0.1 0 1.2-0.8 1.3-1.2 0.2-0.4 0.2-0.2 0.1-0.3 0.2-0.8 0.3-0.6 0.2-0.3 0.3 0 2.6 1.2 1.8 0.4 0.9 0.6 1.1 0.8 0.3 0.2 0.4 0.1 0.8 0.2 0.5 0 0.3-0.1 0.4-0.4 0.4-0.2 0.2 0 0.6 0.4 0.6 0.1 0.3 0 0.3-0.1 0.2-0.2 0.2-0.1 0.2-0.2 0.1-0.3 0-0.2-0.1-0.3-0.2-0.4-0.1-0.3 0.1-0.4 0.2-0.3 0.7-0.4 2.2-0.5 0.5-0.2 0.3-0.3-0.2-0.2-0.2-0.2-0.2-0.1-0.4 0-0.9 0-0.7-0.2-0.2-0.1-0.2-0.1-0.1-0.3-0.1-0.2-0.2-0.6 0-0.3-0.2-0.2-0.1-0.2-0.1-0.1-0.2-0.1-1.1-0.3-0.3-0.1-0.2-0.2-0.2-0.1-0.1-0.2-0.7-1.5-0.2-0.2-0.1-0.2-1.2-1-0.2-0.2-0.2-0.5-0.2-0.5-0.1-0.6-0.2-1.2-0.1-0.2-0.1-0.3-0.3-0.4-0.4-0.4-0.6-0.4-1.5-0.8-0.2-0.1-0.2-0.3 0-0.4-0.1-0.7 0.1-0.3 0.2-0.4 0.9-1.6 0.2-0.6 0-0.4-0.2-0.2-0.2-0.2-1.1-0.4-0.5-0.3-0.2-0.2-0.3-0.4-0.2-0.4-0.1-0.4-0.1-0.4-0.1-0.7 0.1-0.5 0.1-0.3 0.2-0.2 0.8-0.6 0.3-0.2 0.3-0.4 0.4-0.6 0.1-0.4 0-0.4-0.1-0.5 0-0.2 0-0.5 0-0.3-0.1-0.3-0.1-0.2-0.2-0.2-0.2-0.2-0.7-0.4-0.2-0.3-0.1-0.3-0.2-0.4 0.1-0.4 0.1-0.2 0.2-0.2 0.3-0.1 0.9-0.1 0.4-0.1 0.3-0.5 0.2-0.5 0.1-1.1 0.2-0.4 0.2-0.3 0.3-0.1 0.3 0 0.6 0.2 0.8 0.3 0.6 0.1 1.7 0.1 0.3 0 0.5 0.3 0.2 0.1 0.6 0.2 0.3 0 0.9-0.2 1.2 0.1 0.4 0 0.2-0.1 1.8-0.9 0.4-1.4 0.7-2.2 0-0.5 0-0.6-0.2-0.2-0.2-0.1-0.3-0.2-0.2-0.1-0.7-0.1-0.2-0.1-0.3-0.2-0.2-0.2-0.2-0.3-0.4-0.5-0.1-0.5 0-0.3 0.1-0.6 4.3-0.6 0.5-0.2 0.6-0.4 0.1-0.6 0.1-0.4 0.2-0.5 0.4-0.6 0.5-0.3 0.6-0.2 0.9-0.3 0.5-0.2 0.2-0.2 0.1-0.3 0.1-0.4 0.1-0.6 0.1-0.3 0.1-0.3 0.1-0.2 0.5-0.7 0.2-0.2 0.6-1.4 0.5-0.7 0.4-0.3 0.3-0.1 0.3 0.1 0.2 0.1 0.4 0.4 0.2 0.1 0.3 0.1 0.3 0 0.4-0.1 1.6-0.6 0.3 0 0.3 0 0.6 0.2 0.3 0.1 0.4 0 1.6-0.3 1-0.5 0.4-0.3 0.2-0.2 0.1-0.2 0.1-0.3 0.1-0.3 0-0.8 0.2-0.3 0.2-0.4 0.5-0.6 0.4-0.3 0.3-0.1 0.9 0.1 1.2-0.4 3.3-1.5 4.2-1 1-0.1z">
+
+</path>
+
+<path id="IT67" d="M629.2 458.2l1 0.2 1.2 0.7 2.1 1.7 2 1 4.8 0.9 2.4 0.8 0.8 0.7 1.6 2.1 0.7 0.5 1 0.3 2.4 1.8 1.1 0.6 1.2 0.3-0.1 0.2-0.4 3 0 0.4 0 0.7-0.2 0.5-0.7 1.4-0.6 0.9-0.1 0.4-0.1 0.4 0 0.9 0.1 0.5 0.2 1.2 0 0.4-0.1 0.6-0.3 0.8-0.1 0.8 0.1 0.5 0.1 0.3 0 0.4 0 1 0.1 0.7 0.2 0.5 0.1 0.2 0.2 0.2 0.2 0.2 0.3 0.1 0.3 0.1 1.3 0.1 0.3 0.1 0.1 0.2-0.1 0.3-0.7 0.6-0.3 0.2-0.5 0.2-1.1 0.3-0.2 0.1-0.2 0.3-0.6 0.6-0.7 0.6-0.7 0.9-0.2 0.2-0.3 0.2-0.5 0.1-0.3 0.2-0.4 0.4-0.5 0.7-0.7 0.6-0.3 0.3-0.3 0-0.2 0-2.7-1.2-0.3 0-0.2 0-0.3 0.1-0.2 0.2-0.4 0.3-0.1 0.2-0.2 0.3-0.1 0.4 0 0.6 0.1 1.1 0.3 2.4 0 0.3 0 0.7-0.2 1 0 0.3 0 0.3 0 0.3 0.7 0.8 2.8 2.6-3.4 2.2-0.6 0.2-0.4 0.1-2.3 0.7-1.7 0.8-1.4 0.5-0.3-0.1-0.5-0.3-0.4-0.3-0.4-0.4-0.2-0.2-0.3-0.1-0.4-0.2-0.3 0.1-0.2 0.1-0.2 0.2-0.1 0.3-0.2 0.9-0.2 0.3-0.3 0.4-0.7 0.5-0.5 0.2-0.4 0.1-3.9 0.1-0.4 0.1-0.2 0.1-0.5 0.5-2.6 1.8-0.5 0.1-0.4 0.1-0.3-0.1-0.2-0.1-0.2-0.1-0.2-0.2-0.4-0.7-0.2-0.2-0.4-0.1-1.7 0.1-0.7-0.1-1.1-0.1-0.8-1-0.4-0.9-0.4-0.4-0.4-0.2-1-0.1-0.6-0.1-3-1.3-0.7-0.3-2.5-0.9-1.9-1-1.2-0.9-0.2-0.2-0.3-0.1-1.6-0.4-1-0.4-1.6 0.1-1.8 0.3-2-0.2-0.6-0.2-0.2 0.3-0.3 0.6-0.3 0.4-0.2 0.5-0.2 0.2-0.7 0.7-0.3 0.5-0.1 0.3 0 0.2 0 0.3 0 0.3 0.1 0.2 0.4 0.4 0.6 0.5 0.2 0.2 0.2 0.4 0 0.4 0 0.5 0.1 0.4 0.1 0.5 0 0.2-0.3 0.2-0.3 0.1-0.7 0-1.6-0.1-1.2-0.3-0.3-0.1-0.2-0.2-0.3-0.4-1.7-2.9-0.2-0.5-0.1-0.6-0.2-0.3-0.2-0.2-1.4-0.8 1.2-1.2 0-0.3 0.1-0.3-0.2-0.3-0.1-0.3 0.1-0.2 1.5-1.2 0.2-0.4 0-0.3 0-0.3-0.1-0.4 0.1-1.2-0.1-0.5-0.1-0.3-0.2-0.1-0.2-0.2-0.2-0.5-0.1-0.8 0-2.7 0-0.6-0.1-0.2-0.7-1.4-0.2-0.5-0.2-0.5-0.1-0.3-0.1-0.2-0.1-0.2-0.6-0.5-0.4-0.4-0.3-0.7 1.1-0.3 1.7 0.4 0.4-0.1 0.4-0.1 0.3-0.3 1-0.6 0.3-0.2 1.1-1.5 0.5-0.5 0.4-0.2 0.3 0 0.8 0.5 0.4 0.1 0.2-0.1 0.9-1 1.5-0.9 0.9-0.5 1.2-0.4 0.5-0.2 0.2-0.2 0-0.2 0-0.2-0.2-0.1-0.2-0.2-0.6-0.5-0.2-0.2-0.3-0.4-0.1-0.2-0.1-0.6-0.2-0.5-0.3-0.3-0.3-0.5-0.1-0.3 0-0.4 0.4-0.9 0.3-0.3 0.4-0.2 1.4 0.2 0.4 0 1.2-1.2 0.1-0.2 0.2-0.3 0.6-1.2 0.1-0.1 2.5-2.1 0.3-0.1 0.3-0.1 0.1 0.2 0.1 0.1 0.2 0.2 0.3 0.3 1.1 0.4 0.2 0.2 0.2 0.2 0.1 0.2 0.4 0.7 0.1 0.2 0.2 0.3 0.3 0.2 0.6 0.3 0.3 0.1 0.3-0.1 0.4-0.6 0.4-0.3 0.2 0 0.3 0.2 0.1 0.2 0.3 0.2 2 1.5 0.4 0.4 0.1 0.2 0.1 0.2 0.1 0.2 0.1 0.3-0.2 1 0 0.3 0.1 0.3 0.1 0.2 0.3 0.4 0.3 0.4 0.3 0.5 0 0.2 0.1 0.3-0.1 0.3-0.2 0.5 0 0.3 0.1 0.3 0.2 0.1 0.3 0 0.9-0.3 1-0.5 1.4-0.8 0.3-0.3 0.3-0.4 0.2-0.5 0.3-0.5 1.4-1.9 1.2-1.9 1.9-2.5 1.5-1.6 0.6-0.9 0.2-0.4-0.1-0.4-0.1-0.6 0-0.3 0.1-0.5 0.2-0.3 0.8-0.2 0.6-0.5 4.1-4.2 0.2-0.4 0.1-0.3-0.1-0.6 0-0.6 0.1-0.4 0.3-0.7 0.3-0.5 0.2-0.4 0-0.2 0-0.8 0-0.2z">
+
+</path>
+
+<path id="IT72" d="M681 616.2l-0.9-0.8-0.4-0.6 0-1-0.8 0.4-4.4-0.4-1.3 0.8-1 1.6-2.1 1.3-1.8 2.3-1.1 0.4-2.9-0.3-1.1-0.4-1.7-2.3-0.6-0.2-0.6 0.3-0.6 0.2-0.6 0.1-0.7-0.1 0-0.5 1.1-0.9-0.9-2-1.8-2-1.4-0.9-1.2-0.5-3.6-3.9-0.9-0.4-1 0.1-1.7 0.5-1.1-0.2-0.7-0.5-0.8-1.5-1.1-1.1-1.6-0.7-0.6-0.4-0.5-0.6-1.1 0.3-1-0.8-0.6-0.3-0.3-1.3 1.5-2 0.4-1.7-0.4-1.3 0-0.7 0.6-0.4 0.7-0.1 0.6-0.4 0.5-0.5 1.3-0.5 0.3-0.8-0.1-2.2-1.3-2.7-5.1-10.9-1.6-2.6-1.5-2-1.6-1.6-1.6-1.3-1.7-0.5-1.9 0.8-1.8 1.3-0.7 0.2-3-0.2-0.8 0.3-2.4 2.2-1.6 0.3-1.7-0.5-1.7-1-0.9 0.6-2.9 0.7-1.2 1.1-2.7 1.4-0.8 1-0.7-1.1-0.1-1.6 0.6-1.4 1.2-0.7 1.2-0.1 0.5-0.2 0.6-0.6 0.4-0.9 2.3-2.3 1.9-0.7 0.2-1.3-0.3-1.4-0.8-1.1-1.1-0.9-1.2 0.4-1-0.5-0.6-0.4-0.7-0.8-0.9-0.6-1.1-1.3-2.1-2.4-1.1-0.8-1.1-0.1-1.6 0.1-1.4 0.5-0.7 0.9-0.5 1.5-1.3 0-0.9-1.2-1.8-0.2-1.4-0.8-0.9-0.4-0.8 0.2-0.4 0.7 0.1 1 0.2 1 0.1 1-0.4-0.2-1.6-0.2-0.4-0.6 0.6-3.1-0.4-2.9-1.4-3.7-0.7-1.1-2.6-4.7-2-1.4-0.8-0.7-0.2-0.7-0.1-1.7-0.1-0.8-1.5-3.1-1.9-3.3-3.6-4.6-2.8-2.5 1.1-0.6 0.5-0.3 2-0.3 0.3-0.2 0.2-0.3-0.1-0.4 0.1-0.3 0.2-0.6 0.3-0.3 0.5-0.3 0.4-0.1 0.6-0.2 0.4-0.3 0.3-0.3 0.2-0.3 0.2-0.2 0.1-0.3 0-0.2 0-1 0.3-1.1-0.2-1.8 0.3-1.8 0.1-0.5-0.1-0.4-0.1-0.6-0.8-1.4 0.1-0.3 0.1-0.3 0.2-0.1 1.4-0.4 0.4-0.2 0.7-0.6 0.2 0 1.5-1.7 0.4-0.3 0.5-0.1 0.5-0.1 1.4 0.8 0.2 0.2 0.2 0.3 0.1 0.6 0.2 0.5 1.7 2.9 0.3 0.4 0.2 0.2 0.3 0.1 1.2 0.3 1.6 0.1 0.7 0 0.3-0.1 0.3-0.2 0-0.2-0.1-0.5-0.1-0.4 0-0.5 0-0.4-0.2-0.4-0.2-0.2-0.6-0.5-0.4-0.4-0.1-0.2 0-0.3 0-0.3 0-0.2 0.1-0.3 0.3-0.5 0.7-0.7 0.2-0.2 0.2-0.5 0.3-0.4 0.3-0.6 0.2-0.3 0.6 0.2 2 0.2 1.8-0.3 1.6-0.1 1 0.4 1.6 0.4 0.3 0.1 0.2 0.2 1.2 0.9 1.9 1 2.5 0.9 0.7 0.3 3 1.3 0.6 0.1 1 0.1 0.4 0.2 0.4 0.4 0.4 0.9 0.8 1 1.1 0.1 0.7 0.1 1.7-0.1 0.4 0.1 0.2 0.2 0.4 0.7 0.2 0.2 0.2 0.1 0.2 0.1 0.3 0.1 0.4-0.1 0.5-0.1 2.6-1.8 0.5-0.5 0.2-0.1 0.4-0.1 3.9-0.1 0.4-0.1 0.5-0.2 0.7-0.5 0.3-0.4 0.2-0.3 0.2-0.9 0.1-0.3 0.2-0.2 0.2-0.1 0.3-0.1 0.4 0.2 0.3 0.1 0.2 0.2 0.4 0.4 0.4 0.3 0.5 0.3 0.3 0.1 1.4-0.5 1.7-0.8 2.3-0.7 0.4-0.1 0.6-0.2 3.4-2.2 0.3 0.2 1.6 0.9 1.1 0.4 0.3 0.2 0.7 1.1 0.3 0.4 0.3 0.3 1.2 0.6 0.2 0.3 0.2 0.6 0.1 1.7 0 0.5-0.1 0.2-0.2 0.2-0.5 0.2-0.2 0.2-0.1 0.2 0 0.3-0.1 0.2-0.2 0.2-0.2 0.2-0.2 0.1-0.1 0.3-0.2 0.2 0 0.4 0 0.4 0.3 1 0.2 0.4 0.3 0.3 0.7 0.4 0.8 0.3 0.7 0.2 0.6 0.6 0.9 2.6 0.7-0.1 0.2 0 0.3-0.2 0.2-0.1 0.5-0.7 0.2-0.1 0.5 0.2 2 1.1 1.1 0.5 0.3 0.2 0.4 0.4 0.6 0.9 0.2 0.4 0.1 0.3-0.1 0.2-0.2 0.2-0.2 0.1-0.7 0.2-0.1 0.2 0 0.3 0.5 0.7 0 0.3-0.1 0.2-0.1 0.3-0.2 0.2-0.5 0.5-0.4 0.3-1.7 2-0.1 0.2-0.1 0.2 0.1 0.3 0.1 0.2 0.4 0.3 2.7 1.7 0.2 0.2 0.3 0.4 0.6 1.1 0.3 0.2 0.5 0.1 5.5 0.4 0.6-0.1 0.4-0.4 0.2-0.1 0.2-0.1 0.4 0.2 0.7 0.6 1.8 1.3 6.1 1.9 1 2.2 0.1 1.2-0.3 1-1 2-0.7 2.2-0.4 0.8-0.8 0.7-2 1.3-1.1 0.5-5.9 0.2-0.3 1-0.2 0.8 0 1 0 0.5 0.2 0.7 0.1 0.3-0.3 0.7-1 1.1 0.8 0.8 0.3 0.2 0.2 0.2 0.1 0.2 0 0.3-0.1 0.2-0.1 0.3 0.2 0.2 0.1 0.2-0.1 0.4 0 0.4 0.2 0.6 0.1 2.1 0.1 0.4 0.2 0.5 0.5 0.9 0.2 0.4 0.3 0.3 0.9 0.6 0.4 0.3 0.2 0.2 0.7 1 0.1 0.2 1.4 0.8 0.3 0.1 1 0.2 0.2 0.1 0.2 0.2 0.1 0.2 0 0.4-0.1 0.5-0.2 0.3-0.2 0.2-0.7 0.3-0.2 0.2-0.1 0.2-0.7 1-0.2 0.3-0.1 0.3 0 0.2-0.1 0.2 0.1 0.3 0.2 0.2 0.3 0.3 0.4 0.1 0.7 0.1 0.6 0.2 0.4 0.3 0.8 0.7 0.6 0.8 0.2 0.2 1.3 3.4 0 0.4-0.1 0.5-0.2 0.6 0 0.2 0 0.3 0 0.4 0.2 0.3 0.3 0.6 0.2 0.3 0.2 0.2 0.4 0.3 0.7 0.4 0.4 0.3 0.2 0.4 0.7 1.5 0.4 0.4 0.3 0.1 0.3 0 0.3 0 0.3 0.1 0.2 0.2 0.4 0.3 0.6 0.8 1 1.1 0.2 0.2 0.2 0.1 0.3 0.1 0.9 0 0.3 0.1 0.2 0.1 0.2 0.2 0.3 0.3 0.3 0.4 0.1 0.5 0.2 2.8 0.2 0.6 0.2 0.4 0.1 0.2 0.2 0.2 0.4 0.4 1.1 0.6 0.2 0.2 0.2 0.2 0.3 0.6 0.2 0.2 0.2 0.2 0.7 0.7 0.4 0.4 0.1 0.2 0.1 0.3 0.1 0.4 0 0.4-0.1 0.3 0 0.3-0.3 0.7-0.5 1.1-0.7 0.4-0.4 0.3-0.4 0.6-0.3 0.3-0.3 0.2-0.5 0.2-0.4 0.2-0.2 0.2-0.3 0.2-0.6 0.8-0.4 0.5-0.2 0.2-0.1 0.4 0 0.5 0.2 0.9 0 0.4-0.2 0.6-1.5 2.5-0.5 0.7-0.6 0.6 0 0.2 0.1 0.4 0.2 0.2 0.2 0.1 0.2 0.1 0.2 0.1-0.1 0.4-1 1.1z m-103-49.8l-0.5-0.5-1.3-0.6-0.6-0.6 0.4-1.5 0.3-0.7 0.5-0.4-0.1-0.3-0.3-0.7 1.2 0 3.7 1.3 1.2 0.8-0.2 0.5-0.1 0.4 0.3 0.6-0.5 0.3-0.8 0.8-0.6-0.3-0.9 0.1-0.9 0.3-0.8 0.5z">
+
+</path>
+
+<path id="IT75" d="M651.5 469.8l1.3 0.2 6.8 0 7 1.6 2.7 0.1 9.7-1.7 9.5 0.5 14.8-1.8 5 1.3 0 0.1 1.7 0.5 1.2 2.2 1.1-0.1-0.2 1.3 0.4 1.5 0.5 2.9 0.1 1 0 1.4-0.5 0.9-1.1 1.3-1.2 1.1-1.1 0.5-1.2 0.4-1 0.9-1.5 1.9-2.1 1.7-6 3.2-1.5 2-0.5 2.9 0.3 3.2 0.9 2.6 1.3 1.8 1.6 1.6 0.6 0.4 2.9 2.1 3.8 1.2 0.8 0.7 0.9 0.8 10.9 5.1 9.4 5.1 3.5 1 1 0.8 0.4 0.3 0.6 0.6 2.3 1.6 13.9 4.8 1.2 1 0.4 0 0-0.6 0.4 0 1.2 1.3 10.1 3.3 8.5 4.7 4.3 3.2 2 2 2.2 3.3 0.8 0.4 1 0.3 0.8 0.7 1.3 1 3.6 3.9 1 0.5 1.2 0.3 2.1 1.4 5 1.3 0.7 0.4 6 2.5 5.6 4.2 4.6 0.8 2 1-0.1 1.8 0.7 0 1.5-0.5 0.9 0.2 0.2 0.5 0 0.7 0.3 0.8 1.4 1.3 0.2 0.5-0.3 3.5 3.6 3 1.2 1 5.4 3.1 1.1 0.2 0.4 0.3 1.2 2.1 0.7 0.7 1.9 1.7 1.6 2.5 0.8 1.2 1.1 0.5 0.5 0.5 3.9 5.4 3.7 8.9 0.2 0.5 0.3 0.3 0.4 0.2-0.3 0.9 0.2 0.5 0.2 0.5-0.1 0.8-0.4 0.7-1 0.8-0.5 2.3-0.7 0.9-2.2 1.6-1.3 3.3-0.2 0.8-0.2 1.6-0.6 1.7-0.1 0.7 0.4 2 0 0.9-0.8 4 0.2 0.7-0.3 0.2-0.6 1.1-0.3 0.2-1.3-0.1-0.5-0.1-0.5-0.3-2.8-2.3-1-0.3-2.4 0-0.7-0.1-1.5-1-1.4-0.7-1.9-1.7-2.1-1.5-0.8-0.3-0.5-0.4-3.8-5.7-0.7-0.7 0-0.5 0.9-0.1 0.6-0.5 0.1-0.9-0.4-1.1-0.6-0.7-1.6-0.5-0.6-0.4 2-1.3 0.5-1.7-0.8-1.8-1.7-2-1.6-1.3-0.9-1-0.4-1.1 0-1.5-0.1-1.3-0.3-1.1-0.7-0.6 0.7 0 0-0.5-2.9-2.3-0.9-0.4-4.9-0.2-14.8-0.8-1-0.3-3.2-1.8-0.5-0.1-1.3 0.2-0.6-0.1-0.4-0.3-1-1.1-0.4-0.2-1-0.3-3.2-1.9-3.3-1.2-1.6-0.8-0.7-1.1 1.3-0.6 1.2-1 0.2-1.3-1.1-1.3 1.1-0.4 2.9 0.5 1.2-0.6 0.4-1.3-1.2-0.1-2.4 0.8 0.1-0.2 0.3-0.3-1.3-0.6-1.1 0.5-1 0.8-1.2 0.4-0.5-0.3-0.3-0.6-0.3-0.7-0.3-0.6-0.6-0.2-1.4 0-0.5-0.2-4.4-0.3-4.3 2-3.7 3.7-2.9 4.2-0.5-0.5-0.4-0.4-0.2-0.3-0.4-0.6-0.2-0.4-0.2-0.2-0.6-0.5-0.2-0.2-0.3-0.4-0.9-2.1-0.3-0.5-0.3-0.3-0.6 0-0.2 0-1.3 0.5-0.3 0-0.3-0.1-0.2-0.1-0.4-0.6-0.1-0.6-0.7-4.1-0.3-0.7 0-0.3 0.1-3.5-0.2-3.1 0.6-2.1 0-0.4 0-0.4-0.2-0.6-0.3-0.2-0.2-0.3-0.3-0.1-0.2-0.2-0.2-0.2 0-0.2 0.1-0.2 1-0.5 0-0.7-1.2-1.4-0.2-0.2-0.4-0.1-1.8-0.5-1.2-0.7-0.3-0.2-0.4-0.2-2-0.3-0.5 0.1-0.2 0.2 0 0.3 0.1 0.2-0.1 0.2-0.3 0-1.1-0.6-0.4-0.2-0.4 0.2-0.1 0.2 0 0.2 0.1 0.2 0.5 0.6 0.1 0.2 0.1 0.3 0 0.2-0.2 0.2-0.3-0.1-0.4-0.2-0.5-0.6-0.4-0.8-0.2-0.4-0.1-0.2-0.3-0.1-0.3 0-0.2 0.1-0.1 0.1-1.3 1.2-1.3 1.5-1.1 1.1-0.4 0.2-0.5 0.3-0.6-0.3-0.8-0.5-3.3-3-5.5-6.6-0.7-0.8-0.4-1-0.7-2.4-0.2-0.5-0.2-0.5-0.3-0.3-0.4-0.3-0.9-0.5-0.5-0.2-0.5-0.2-0.3 0-1.1 0.3-0.2 0.1-0.2 0.1-0.2 0.2-0.3 0.4-0.2 0.2-0.2 0.2-0.2 0-0.3 0-0.2-0.1-0.7-0.4-6.3-3.1-0.2-0.2-0.1-0.2 0-0.5 0.2-0.2 0.3-0.1 0.2 0.1 0.2-0.1 0.2 0 0.2-0.1 0.1-0.2 0.3-0.4 0.3-0.4 0.1-0.3 0.2-0.6 0.2-0.7 0.3-1 0.1-0.3-0.4-0.6-2.4-2.8-0.6-0.8-0.6-0.7-0.6-0.4-1.3-0.7-1.8-0.5-0.2-0.2-0.8-0.6-1-1.5-0.5-0.5-0.5 0.4-4.6 2.1-1 0.2-9.2-0.6-0.8 0.4-0.7 0.6-0.6 0.8-0.4 1.4 0.3 1.1-6.1-1.9-1.8-1.3-0.7-0.6-0.4-0.2-0.2 0.1-0.2 0.1-0.4 0.4-0.6 0.1-5.5-0.4-0.5-0.1-0.3-0.2-0.6-1.1-0.3-0.4-0.2-0.2-2.7-1.7-0.4-0.3-0.1-0.2-0.1-0.3 0.1-0.2 0.1-0.2 1.7-2 0.4-0.3 0.5-0.5 0.2-0.2 0.1-0.3 0.1-0.2 0-0.3-0.5-0.7 0-0.3 0.1-0.2 0.7-0.2 0.2-0.1 0.2-0.2 0.1-0.2-0.1-0.3-0.2-0.4-0.6-0.9-0.4-0.4-0.3-0.2-1.1-0.5-2-1.1-0.5-0.2-0.2 0.1-0.5 0.7-0.2 0.1-0.3 0.2-0.2 0-0.7 0.1-0.9-2.6-0.6-0.6-0.7-0.2-0.8-0.3-0.7-0.4-0.3-0.3-0.2-0.4-0.3-1 0-0.4 0-0.4 0.2-0.2 0.1-0.3 0.2-0.1 0.2-0.2 0.2-0.2 0.1-0.2 0-0.3 0.1-0.2 0.2-0.2 0.5-0.2 0.2-0.2 0.1-0.2 0-0.5-0.1-1.7-0.2-0.6-0.2-0.3-1.2-0.6-0.3-0.3-0.3-0.4-0.7-1.1-0.3-0.2-1.1-0.4-1.6-0.9-0.3-0.2-2.8-2.6-0.7-0.8 0-0.3 0-0.3 0-0.3 0.2-1 0-0.7 0-0.3-0.3-2.4-0.1-1.1 0-0.6 0.1-0.4 0.2-0.3 0.1-0.2 0.4-0.3 0.2-0.2 0.3-0.1 0.2 0 0.3 0 2.7 1.2 0.2 0 0.3 0 0.3-0.3 0.7-0.6 0.5-0.7 0.4-0.4 0.3-0.2 0.5-0.1 0.3-0.2 0.2-0.2 0.7-0.9 0.7-0.6 0.6-0.6 0.2-0.3 0.2-0.1 1.1-0.3 0.5-0.2 0.3-0.2 0.7-0.6 0.1-0.3-0.1-0.2-0.3-0.1-1.3-0.1-0.3-0.1-0.3-0.1-0.2-0.2-0.2-0.2-0.1-0.2-0.2-0.5-0.1-0.7 0-1 0-0.4-0.1-0.3-0.1-0.5 0.1-0.8 0.3-0.8 0.1-0.6 0-0.4-0.2-1.2-0.1-0.5 0-0.9 0.1-0.4 0.1-0.4 0.6-0.9 0.7-1.4 0.2-0.5 0-0.7 0-0.4 0.4-3 0.1-0.2z">
+
+</path>
+
+<path id="IT77" d="M752.4 589.8l-4.7 6.8-1.3 2.5-1.4 4.5-0.4 0.8-0.8 0.5-2.2 3.7-2.3 2.1-1.1-0.3-3.7-0.3-1.8 0.4-0.3 0-0.3 0-2.2-0.4-1.7 0.1-0.3 0-0.2-0.2-0.2-0.2-0.2-0.4-0.2-0.1-0.3 0-0.3 0.3-0.3 0.3-0.1 0.3-0.1 0.2-0.1 0.5-0.1 0.6 0 1.9-0.2 1-0.5 1.1-0.1 0.5-0.3 0.5-0.2 0.6 0 0.2-0.1 0.3 0.2 1.5-0.1 0.3 0 0.3 0 0.1-0.2 0.5-0.2 0.2-0.3 0.4-0.3 0.4-0.2 0.2-0.1 0.2-0.2 0.6-0.2 0.9-0.1 0.3-0.1 0.2-0.1 0.2-0.4 0.4-0.1 0.2-0.1 0.2 0.1 0.2 0.2 0.2 0.2 0.1 0.2 0.1 0.1 0.3 0.1 0.2 0.1 0.9 0 0.3-0.2 0.3-0.2 0.1-0.4-0.2-0.3-0.3-0.2-0.2-0.2-0.5-0.1-0.2-0.1-0.2-0.2-0.1-0.5-0.3-0.2-0.2-0.3-0.4-0.2-0.1-0.3-0.1-2.3-0.4-0.6 0-1.2 0.5-1 0.5-0.2 0.2-0.2 0.2-0.1 0.5-0.6 0.2-6.2 0.6-0.6 0.1-0.3 0-0.4-0.1-0.6-0.2-0.3-0.3-0.2-0.2-0.7-1-1.3-1.5-0.2-0.2-0.1-0.2 0-0.3 0-0.3 0.2-0.5 0.5-1 0-0.3-0.1-0.1-0.3 0-1.1 0.5-0.4 0.2-0.5-0.1-0.3-0.1-0.2-0.2-0.2-0.2-0.8-1.2-0.1-0.1-0.2-0.2-0.3-0.1-0.5 0-1 0.2-0.3 0.1-0.2 0.2-0.3 0.9-0.2 0.2-0.4-0.1-0.2-0.1-0.2-0.2-0.1-0.2-0.4-0.3-0.2-0.2-1.2-0.6-0.4 0-0.6 0.3-3.7 2.9-0.3 0.3-0.2 0.5-0.3 0.8-0.9 1.3-0.2 0.2-0.2-0.3-0.4-1.1-0.4-1.6-0.9-1.3-2-2.1-1.6-2.7-0.3-0.2 1-1.1 0.1-0.4-0.2-0.1-0.2-0.1-0.2-0.1-0.2-0.2-0.1-0.4 0-0.2 0.6-0.6 0.5-0.7 1.5-2.5 0.2-0.6 0-0.4-0.2-0.9 0-0.5 0.1-0.4 0.2-0.2 0.4-0.5 0.6-0.8 0.3-0.2 0.2-0.2 0.4-0.2 0.5-0.2 0.3-0.2 0.3-0.3 0.4-0.6 0.4-0.3 0.7-0.4 0.5-1.1 0.3-0.7 0-0.3 0.1-0.3 0-0.4-0.1-0.4-0.1-0.3-0.1-0.2-0.4-0.4-0.7-0.7-0.2-0.2-0.2-0.2-0.3-0.6-0.2-0.2-0.2-0.2-1.1-0.6-0.4-0.4-0.2-0.2-0.1-0.2-0.2-0.4-0.2-0.6-0.2-2.8-0.1-0.5-0.3-0.4-0.3-0.3-0.2-0.2-0.2-0.1-0.3-0.1-0.9 0-0.3-0.1-0.2-0.1-0.2-0.2-1-1.1-0.6-0.8-0.4-0.3-0.2-0.2-0.3-0.1-0.3 0-0.3 0-0.3-0.1-0.4-0.4-0.7-1.5-0.2-0.4-0.4-0.3-0.7-0.4-0.4-0.3-0.2-0.2-0.2-0.3-0.3-0.6-0.2-0.3 0-0.4 0-0.3 0-0.2 0.2-0.6 0.1-0.5 0-0.4-1.3-3.4-0.2-0.2-0.6-0.8-0.8-0.7-0.4-0.3-0.6-0.2-0.7-0.1-0.4-0.1-0.3-0.3-0.2-0.2-0.1-0.3 0.1-0.2 0-0.2 0.1-0.3 0.2-0.3 0.7-1 0.1-0.2 0.2-0.2 0.7-0.3 0.2-0.2 0.2-0.3 0.1-0.5 0-0.4-0.1-0.2-0.2-0.2-0.2-0.1-1-0.2-0.3-0.1-1.4-0.8-0.1-0.2-0.7-1-0.2-0.2-0.4-0.3-0.9-0.6-0.3-0.3-0.2-0.4-0.5-0.9-0.2-0.5-0.1-0.4-0.1-2.1-0.2-0.6 0-0.4 0.1-0.4-0.1-0.2-0.2-0.2 0.1-0.3 0.1-0.2 0-0.3-0.1-0.2-0.2-0.2-0.3-0.2-0.8-0.8 1-1.1 0.3-0.7-0.1-0.3-0.2-0.7 0-0.5 0-1 0.2-0.8 0.3-1 5.9-0.2 1.1-0.5 2-1.3 0.8-0.7 0.4-0.8 0.7-2.2 1-2 0.3-1-0.1-1.2-1-2.2-0.3-1.1 0.4-1.4 0.6-0.8 0.7-0.6 0.8-0.4 9.2 0.6 1-0.2 4.6-2.1 0.5-0.4 0.5 0.5 1 1.5 0.8 0.6 0.2 0.2 1.8 0.5 1.3 0.7 0.6 0.4 0.6 0.7 0.6 0.8 2.4 2.8 0.4 0.6-0.1 0.3-0.3 1-0.2 0.7-0.2 0.6-0.1 0.3-0.3 0.4-0.3 0.4-0.1 0.2-0.2 0.1-0.2 0-0.2 0.1-0.2-0.1-0.3 0.1-0.2 0.2 0 0.5 0.1 0.2 0.2 0.2 6.3 3.1 0.7 0.4 0.2 0.1 0.3 0 0.2 0 0.2-0.2 0.2-0.2 0.3-0.4 0.2-0.2 0.2-0.1 0.2-0.1 1.1-0.3 0.3 0 0.5 0.2 0.5 0.2 0.9 0.5 0.4 0.3 0.3 0.3 0.2 0.5 0.2 0.5 0.7 2.4 0.4 1 0.7 0.8 5.5 6.6 3.3 3 0.8 0.5 0.6 0.3 0.5-0.3 0.4-0.2 1.1-1.1 1.3-1.5 1.3-1.2 0.1-0.1 0.2-0.1 0.3 0 0.3 0.1 0.1 0.2 0.2 0.4 0.4 0.8 0.5 0.6 0.4 0.2 0.3 0.1 0.2-0.2 0-0.2-0.1-0.3-0.1-0.2-0.5-0.6-0.1-0.2 0-0.2 0.1-0.2 0.4-0.2 0.4 0.2 1.1 0.6 0.3 0 0.1-0.2-0.1-0.2 0-0.3 0.2-0.2 0.5-0.1 2 0.3 0.4 0.2 0.3 0.2 1.2 0.7 1.8 0.5 0.4 0.1 0.2 0.2 1.2 1.4 0 0.7-1 0.5-0.1 0.2 0 0.2 0.2 0.2 0.2 0.2 0.3 0.1 0.2 0.3 0.3 0.2 0.2 0.6 0 0.4 0 0.4-0.6 2.1 0.2 3.1-0.1 3.5 0 0.3 0.3 0.7 0.7 4.1 0.1 0.6 0.4 0.6 0.2 0.1 0.3 0.1 0.3 0 1.3-0.5 0.2 0 0.6 0 0.3 0.3 0.3 0.5 0.9 2.1 0.3 0.4 0.2 0.2 0.6 0.5 0.2 0.2 0.2 0.4 0.4 0.6 0.2 0.3 0.4 0.4 0.5 0.5z">
+
+</path>
+
+<path id="IT78" d="M739.3 610.7l-0.9 0.8-1.2 1.8-0.4 2.9 0.1 1 0.8 2.8 1.1 2.4-0.6 0.9-0.9 0.8-1 1.8-2.7 2.6-2 3.7-1 2.5-0.1 2.3 0.7 2.1 1.6 2 0 0.5-0.8 1.9 1.8 2.2 2.6 1.8 2 0.9 7.3 0.4 2 0.6 0.9 0.7 1 0.9 0.9 1.1 0.4 1.2 0.5 0.6 3.5 1.8 2.8 2.3 1 0.3 1.4 0.2 1 0.5 0.4 0.5 0.3 0.3 0.7 1.1 1.3 1.5 1.8 1.4 2.1 1 2 0.2-2.1 5.2-0.4 4.2-0.1 1 0.2 1 0.4 0.9 1 1.7 0.3 0.9-0.4 2.4-1 4.4 0.1 2.2 1.4 2.8 0.2 0.6 0.4 0.4 2 0.7 0.8 0.2-1.1 0.8-0.6 0.5-0.3 0.5 0 3 0 0.4-1.9 1.8-0.3 0.3-0.4 0.3-0.5 0.7-0.9 1.5-0.5-1.5-1.5-0.3-1.6 0.5-1.2 0.8-1.5-1.8-0.9-0.6-1.4-0.2-1.3 0.1-2.5 0.7-3.2 0.9-6.5 2.9-2.3 1.8-0.5 0.6-0.5 0.5-3.5 1.8-1.5 1.4-0.7 1-0.6 2.1-0.7 1.2-0.7 1.3-0.3 1.8 0.7 0.5 0.2 0.2-0.1 1.4 0.6 5.7 1.1 5.1 0 1.9-0.2 2.6-0.2 2.9-0.5 1-2.3 2.1-0.8 1.2-0.7 0.2-1.7 1.5-1.9 0.7-5.6 2.9-2 1.8-8 10-1 2.4-1.6 7.9-0.8 2.3-0.6 1-0.7 0.8-0.7 0.7-0.8 0.5-2.8 0.6-0.9 0.5-3.4-1.1-10.6 0.6-1.6-0.4-1.6-0.8-1.4-0.9-1-1-1.2-1.6-0.6-1.5 0.1-1.4 1.2-1.1-1.5-2.4-0.5-1.3 0.2-1.2 0.8-1.3 0.4-1.3-0.1-1.4-0.5-1.8-0.3-2.6 1.1-1.5 1.9-0.9 6-1.9 0.6-0.6 0.1-0.3 0.9-0.8 0.2-0.4 0.8-3.3 4.4-9.3 0.5-2.3 0.2-0.9-0.1-2.5-0.9-2.1-1.7-1.9-0.4-0.3-0.8-0.4-0.4-0.3-0.5-0.8-0.1-0.4 0.1-0.4 0.1-0.8 0.4-0.8 1.1-0.6 2.5-0.9 3.7-2.5 2-0.9 2.7-0.2 4.2 0.5 0.9-0.2 1-0.5 1.6-1.3 1.2-2.2 0.8-2.5 0.1-0.3 0.4-3.2-0.1-3.2-0.3-1.5-0.6-1.1-0.9-0.7-1.2-0.3-0.9-0.6-0.9-1.4-2.5-5.8-0.8-1.9-2.4-17.8-0.4-2.6-2.3-7.1-2.2-3-1.5-2.7-1.6-1.7-1.7-1.2-0.5-0.9-0.5-1.9-0.5-2-0.8-2.9-1.3-2-0.5-1.3-1-7.7 0 0.5-0.3-1.5-0.3-0.8-0.5-0.3 0-0.4 0.7-3-0.5-1.7-1.7-2.6 0.2-0.2 0.9-1.3 0.3-0.8 0.2-0.5 0.3-0.3 3.7-2.9 0.6-0.3 0.4 0 1.2 0.6 0.2 0.2 0.4 0.3 0.1 0.2 0.2 0.2 0.2 0.1 0.4 0.1 0.2-0.2 0.3-0.9 0.2-0.2 0.3-0.1 1-0.2 0.5 0 0.3 0.1 0.2 0.2 0.1 0.1 0.8 1.2 0.2 0.2 0.2 0.2 0.3 0.1 0.5 0.1 0.4-0.2 1.1-0.5 0.3 0 0.1 0.1 0 0.3-0.5 1-0.2 0.5 0 0.3 0 0.3 0.1 0.2 0.2 0.2 1.3 1.5 0.7 1 0.2 0.2 0.3 0.3 0.6 0.2 0.4 0.1 0.3 0 0.6-0.1 6.2-0.6 0.6-0.2 0.1-0.5 0.2-0.2 0.2-0.2 1-0.5 1.2-0.5 0.6 0 2.3 0.4 0.3 0.1 0.2 0.1 0.3 0.4 0.2 0.2 0.5 0.3 0.2 0.1 0.1 0.2 0.1 0.2 0.2 0.5 0.2 0.2 0.3 0.3 0.4 0.2 0.2-0.1 0.2-0.3 0-0.3-0.1-0.9-0.1-0.2-0.1-0.3-0.2-0.1-0.2-0.1-0.2-0.2-0.1-0.2 0.1-0.2 0.1-0.2 0.4-0.4 0.1-0.2 0.1-0.2 0.1-0.3 0.2-0.9 0.2-0.6 0.1-0.2 0.2-0.2 0.3-0.4 0.3-0.4 0.2-0.2 0.2-0.5 0-0.1 0-0.3 0.1-0.3-0.2-1.5 0.1-0.3 0-0.2 0.2-0.6 0.3-0.5 0.1-0.5 0.5-1.1 0.2-1 0-1.9 0.1-0.6 0.1-0.5 0.1-0.2 0.1-0.3 0.3-0.3 0.3-0.3 0.3 0 0.2 0.1 0.2 0.4 0.2 0.2 0.2 0.2 0.3 0 1.7-0.1 2.2 0.4 0.3 0 0.3 0 1.8-0.4 3.7 0.3 1.1 0.3z">
+
+</path>
+
+<text x="688.0" y="584.7" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" pointer-events="none">
+Sud
+</text>
+
+
+</g>
+
+<g class="rg" style="fill:#ff6b6b" stroke="#fff" stroke-width="0.8">
+
+<path id="IT82" d="M463.5 860.2l-0.3-0.5-0.4-1.2-0.2-1.2 0.7-0.6 0.3-0.1 0.4-0.3 0.3-0.1 0.4 0.2 0.5 0.7 0.3 0.1 0.5 0.2 0.4 0.2 0.3-0.1 0.4-0.8 2.3 2.2 0.8 1.1 0.1 1.7-1.4 1.9-2-0.2-2-1.5-1.4-1.7z m24.5-84l0.8 0.1-0.7 0.8-0.9 0.1-0.9-0.4-0.7-0.5-0.9 0.4-0.7-0.1-0.5-0.6-0.3-0.8 0.8 0.1 0.6-0.2 0.5-0.3 0.5-0.1 0.4 0.5 0.9 0.5 1.1 0.5z m13 20.4l-0.8-0.4-2.3-0.1-1.1-0.5-1-1.3-0.8-1.5-0.6-1.2-0.2-1.1-0.1-1-0.2-0.9-0.5-0.9-0.7-0.8-0.5-1.1 0-0.9 1-0.5 0.1 0.3 0.9-0.5 0.2-0.3-0.1-0.2 0.4-2.1 0.2 0 0.3-1.4 0-0.6-0.1-0.4-0.5-0.8-0.2-0.7 0-0.5 0-0.1 0.1-0.1 1.4-2.8 0.4-2 0.3-1.2 0.1-1.1-0.6-0.8 1.8-0.7 1.5-1.7 1.6-1.3 1.8 0.7 1.8-1.3 0.8-0.9 0.3-1.2 0.3-0.6 0.8 0 0.9 0.3 0.8 0.1 1.2-1.1-0.1-1.9-0.2-1.8 0.7-1.3 0.3 0.9 0.7-0.1 0.7 0.1 0.3 1.3 1.4 3.4 1.6 2.9 0.7 0.6 1.6 0.9 0.7 0.5 0.1 0.7 1.8 1.1 2.5-0.4 1.9-0.9 3-1.3 2-1.6 0.5-0.5 0.1-0.4-0.1-0.4-0.1-0.9-0.1-0.7-0.6-0.7-0.1-0.7 2-1.8-0.3-0.7 0.4-0.6 0.6-0.5 0.7-0.2 0.6 0.1 2 0.8 1.3 0.3 1.7 0 1.3-0.6 0.5-1.7 0.9 0.3 0.7-0.2 0.7-0.3 1.1-0.3 0.8-0.4 0.5-0.1 0.3 0.2 0.1 0.5 0 0.5 0.2 0.3 2.2 1.5 0.3 0.6 0.1 2.4 0.2 0.7 0.9 2.1 7.1-0.6 1.6 1.2-0.1 1.3 0.1 0.7 0.4 0.9 0.6 0.5 1.7 0.7 2.1 1.8 1.7 1.1 2.7 0.5 0.9 0.4-0.3 0.2 0 0.1-0.1 0.3 1.2 0 3.8 0.5 1.3-0.3 2.6-1.4 2.4-0.6 0.8-0.6 0.7-0.7 0.8-0.5 4.1-0.7 0.8-0.8 2.4 1.4 1.2 0.5 1.4 0.1 0.8 0 1.8-0.5 1.7 0.2 5.5 0.8 3.4-0.2 3.1-0.9 2.8-1.4 1.9 0.9 2.8-0.6 7.2-2.7 1.9-1.3 1.7-1.7 2.2-2.7 0.6-0.3 2 0.2 1.2-0.1 4.4-1.2 0.8-0.5 0.6-0.2 0.6-0.1 1.6 0.1 0.6 0.3 1 1.4 0.4 0.3 0.7 0 1.5 0.5 1.9-0.1 0.6 0.1 0.2 0.3 0.6 0.9 0.3 0.4 1.2 0.2 1-0.4 1-0.6 3.2-1.1 1.5-2 2.2-4.3-0.2-0.6 0-0.2 0-0.2 0.2-0.6-0.2-0.2 0.4 0 0.2 0.8-0.4 1.8 0.3 0.9 0.7 0.6 1 0.2 1 0 1.7-0.3 4.6-1.6 1.4-0.9 0.6-0.6 2.3-1.1 2.4-2.3 0.9-0.3 1.8 0.2 3.3 1.4 2.1 0.4-0.2 0.6-0.3 0.4-0.5 0.1-0.6-0.1-2.4 1.6-0.8 1-0.4 1-0.2 1 1 0-2.9 4.7-1.5 3.9-6.4 8.1-5.2 8.3-1.2 2.4-1 1.5-0.3 0.3-1.1 0.9-1.7 2.6-0.4 1 0.1 0.8 0.6 1.4 0.1 0.8-0.2 0.8-0.8 0.8-0.2 0.7-0.2 1.6-0.7 2.1-0.3 1.6-0.9 2.7-2.8 3.4-1.1 2-0.3 1.3-0.1 1.3 0.1 7.3 0 0.2 0.3 1.1 0.4 1 0.4 0.6 4.1 2.3 2.2 0.4 1.1 0.8 0.9 1.2 0.5 1.8-0.9-0.9-0.6 0.3-0.4 0.8-0.5 0.8 0.1-1.3-0.3-0.5-0.6 0-0.8 0.3 0.4 0.9-0.9 1.5 0.6 2.3 1.3 1.6 1-0.8 0.8 0.5 0 0.5-1.1 0.2 0.2 1.1 0.9 1.2 1 0.6 1.4 0.1 0.9 0.5 0.3 1.1-0.3 1.8-0.9-0.5-0.4 0.6 0.1 0.9 0.5 0.5 1.2-0.2 0.5 0.3 0.5 0.9 0.2 1.2-0.4 0.2-0.7-0.2-0.3-0.4-0.3 0.1-2.1 1.1 0.4 0.5-0.5 0.3-0.1 0.2 0.2 0.5 0 0.5-1.4 0.1-1 0.6-0.9 0.6-0.9 0.2-1.3 0.7-0.9 1.4-3 7.7 0 0.8-0.8 0.7 0.3 1.4 1.1 2.4 1 4.4 0 0.9-1.2 1.1-1.2 0.4-1.2-0.4-1.1-0.9-0.8-1.1-0.5-0.5-0.7-0.4-0.8-0.2-0.4 0-0.1 0-0.3 0.5-0.6 0.5-1.5-0.7-2.3-1.6-2.1-0.8-2.1 0.3-3.9 2-0.2-0.6-0.2-0.2-0.7 0.3-1-0.9-3.5-0.5-0.8-1.3-0.7-0.8-3.4-1.3-1.1-0.7-1 0.2-4.6-1.1-0.6-0.8-4.8-10.3-1.5-2.1-2-2-3.3-3.2-4.1-2.7-4.8-2.3-2.2-0.4-2.9 0.3-3.7 0.3-0.6 0.1-1.1 0.7-0.6 0.2-2.5-0.3-3.7-2.9-2.2-0.9-2.5-0.5-2.1-0.9-1.9-1.4-5-4.9-1.7-1.3-2.1-0.6-2.6-0.5-2.1-0.7-1.9-1.2-2.9-2.3-2.5-1.5-1-1.1-0.6-0.3-0.7-0.3-0.7-0.3-1.4-2.8-0.4-0.3-1.3-0.8-0.6-0.9-0.5-0.4-0.7-0.2-0.3-0.2-0.6-1.1-0.3-0.2-7.2-1-0.8 0.4-0.7 0.1-0.5-0.3-0.4-0.7-0.4-1.5-0.2-0.6-1.5-1.6-1.9-0.8-2.8-0.4-1.9-0.2-4.7 0.1-4.9 0.9-2.3-0.2-1.3-1.3-2.5-4.1-1-1z m-31.7-25.2l1-0.1 0.6 0.5 0.5 1.3 0.3 0.6 0.1 0.7-0.8 0-1.1-0.7-0.6-1-0.4-0.8 0.4-0.5z m173-27.8l-1.3-1.3-0.9-1.1-0.2-1.2 0.8-1.6 0.4 0 0 1.1 1 0.5 0.6 0.7 0.5 0.8 0.3 1.1-0.5 0.5-0.7 0.5z m-1.6-10.3l0.4 0.3 0.5 0.5 0.3 0.2 0 0.5-1.6 0 0.3 0.9 0.2 0.3 0.3 0.3 0 0.6-1 0.2-0.8-0.6-0.8-0.8-0.8-0.4-0.5-0.5 0.1-1.3 0.5-1.3 0.9-0.5 1.9 0 0.5 0.5-0.4 1.1z m-4.8-5.1l-0.3 0.3-0.2 0.4-0.3 0.8-0.1 0.8-2.2-1-1.8-1.5 1.3-0.9 2.1-0.1 0.9 0.3 0.6 0.9z m-30.3 2.3l-0.8 0.3-0.2-0.9 0.8-0.3 0.2 0.9z m10.7-3.6l0.2-0.1 1 0.3 0.7 0.5 0.2 0.8 0.4 0.4 0 0.3-0.7 0.1-1.3-0.4-0.5-1 0-0.9z m39.6-14l-0.7-0.2-1.1-1 0-0.3 0.4-0.4 0.5-0.3 0.3-0.3 0.2-0.3 0.4-0.1 0.6 0.1 0.4 0.2 0.2 0.3-0.1 0.6-0.3 0.5-0.1 0.4-0.3 0.5-0.4 0.3z m-121.1 5.3l0.3-0.6 0.6-0.5 1 0 0.6 0.4 0.1 0.3-1.2 1.1-0.7 0.2-0.7-0.3 0-0.6z m-17.7 209.9l-0.3-0.5 0-0.4 0.4-0.2 0.4-0.1 0.4 0 0.4 0.4 0.2 0.8-0.3 0.2-0.9 0-0.3-0.2z m-14.9 26.1l-0.2 0-2.3-1-1.1-0.3-0.6-0.3 0.5-0.4 1.2 0 0.7 0.2 2.7 0.3 0.5 0.1 0.1 0.1-0.1 0.2 0 0.1 0.1 0.5-0.1 0.6-0.6 0.2-0.5-0.1-0.3-0.2z">
+
+</path>
+
+<path id="IT88" d="M260.6 690.3l0.3 0.2-1.1 1-0.3 0.5 0.2 0.6-0.5 1.1-0.5 2.5-0.5 2.1-0.3 0.3-0.6 0.2-0.7-0.1-0.2-0.4-0.1-0.5-0.2-0.6-2.2-3.6-0.9-2.5 0.3-1.6 0-0.6-0.5 0 0-0.5 0.9-1.5 1.5 1 1.8-0.2 1.6 0.3 0.7 2.2 0.1 0.5 0.3 0.2 0.4-0.1 0.4-0.3 0.1-0.2z m-13.1-2.6l0.1-0.8 0-0.5-1.4-1.5-0.5-1 0.3-1.2 0.9-0.6 2.7-0.5 0.9-0.4 0 2.4 0.3 3.1-0.3 1.2-0.9 0.4-1.3-0.1-0.8-0.5z m17 4.2l-1.4-0.7-1-0.2 0.3-0.3 0.5-1.2-0.8-0.6-1.2 0.8-0.1-0.3-0.2-0.4-0.3-1.3-0.5-0.9-0.6-0.4-0.7 0.5-0.3-0.8 0.1-1.9-0.2-0.9-0.4-0.6-0.6-0.3-0.4 0.1 0.2 0.8-0.3-0.3-0.3-0.4-0.2-0.5 0-0.7-0.2-0.8-0.3-0.2-0.4-0.1-0.4-0.2-0.4-1.1-0.1-0.6 0.3-0.6 3-3.4 0.3-1.4-1-1.7 0.1-1.2-2-1.5-0.5-1.5 0.2-0.7 1.1-1.2 0.3-0.6 0.2-1.1-0.1-0.7-0.3-0.8-0.5-1.2-0.2-0.3 0-0.3 0.5-0.9 1.6-2 0.8-1.3 0.9-2.5 0.7-1.4-0.4-0.6 0.5-1-0.2-1.5-0.7-3.2-0.2-3.4-0.2-0.8 0-0.5 0.2-0.8-0.1-1.9 0.1-0.5 0.8 0.2 0.5 0.4 1.9 3 1 1 1.2 0.5 0.6-0.1 1-0.3-3-0.9-0.6-0.6 0.2-1.3 0.7-1.3 1-1.2 0.5-0.9-0.4 0-0.2 0.5-0.2 0.4-0.4 0.4-0.4 0.2 0.7-0.7 0.7-1.3 0.4-1.4 0.2-1 0.2-2.5-0.1-0.8-0.5-1.1-1.3-1.6-1.7-1-1.8-0.1-1.6 1.1 0.4 0.5 0.2-0.4 0.2-0.1 0.4 0 0.4 0-0.7 0.5-0.4 0.7-0.5 1.9-0.4-0.5 0.5-0.9-0.4-0.6-0.7-0.6-0.9-0.8-0.2 0-0.1-0.2-0.2-0.5-0.1-0.6 0.2-0.5 0.2-0.5 0.1-0.5-0.5-2.8 0.1-0.9 0.7-1.7 0-0.9-0.7-1.1-0.9 0.5-0.1-0.3 0.4-0.6 1-0.6 0.2 0 1.7-0.1 1.1-0.4 0.4-0.1 0.5-0.4 0.6-0.9 0.5-1.2 0.2-1.1-0.3-1.1-1-2-0.3-1.4-0.2-4.1 1-3.5 0-2.3-0.8-1.8-1.3-1.3-1.5-1-0.4 0.5-1.3-1-0.2-1.6 0.5-3.1 0.2-0.9-0.3-1.4-0.6-2-0.8-1.8-0.9-0.8-1.1-0.7-0.5-1.5-0.2-1.9-0.5-1.8-1.2-1.3-1.4 0.1-3 1.8-1.2-0.6 0.6-1.5 0.6-1.1-1.3-0.4-1 0.8-0.6 1.6-0.3 1.7-0.5-1-0.3-1.2-0.4-2 0-0.5 1-0.6 0.9-0.7 0.7-1.1 0.2-1.9 0.2 0 0.2-0.4 0.1-0.4-0.3-0.2-0.8-0.1-0.3-0.2-0.3-0.3-0.9-1.4-0.4-0.5-0.7-0.2 4.4-10.6 0.4-1.2 0-1.5-0.4-1.1-1-0.5-0.8-0.6 0.2-1.3 0.7-1.4 0.5-0.9 0.4 0 0.2 0.9 0.4 0.1 0.6 0 0.4 0.6 0 0.6-0.3 0.9-0.1 1 0.2 0.9 2.6 3.5 1.9 1.1 6.6 1 3.3 0.9 1.3 0.2 1.2-0.2 4.5-2 1.2-1.1 0.9-1.2 0.4-1.1 4-1.9 1.5 0 1 0.1 0.8 0.4 2.7-2.1 0.7-0.5 1-1.1 2.1-3.6 0.7-0.6-0.1-0.3 0-0.1-0.3-0.2 1.9-0.7 0.6-0.3 0.4-0.5 0.6-1.4 0.3-0.3 0.8-0.4 1-1 0.9-1.1 0.8-1.9 1.1-0.6 4.1-0.5 0.8-0.3 1.6-1.6 0.4 0.6 0.9-1.3 0.4-1.2-0.1-3.2 0.5-1.4 1.1-0.6 1.4-0.4 1-0.5 0.1 0.7 0.4 0.4 0.5 0.1 0.6-0.2 0.6 1 0 2.7 0.6 0.6-0.2-0.4-0.1-0.4 0.1-0.6 0.2-0.7 0.4 0 0.3 1-0.1 0.2-0.2 0.4 0 0.5 0.9-0.1 0.3-0.2 0.4-0.2 0.3 0.4 0.9 0.6 0.2-1.8 0.9 0.3 2.2 2.1 0-0.6 0.5 0.3 0.4 0.2 0.5 0.1 0.6 0 0 0.5-0.3 0.2-0.2 0.3-0.1 0.2-0.2 0.4 0.6 0.3 0.4 0.5 0.4 0.7 0.6 0.6-0.4 0.6 0 0.8 0.4 1.8 0.6-1.6 0.4-0.6 0.6-0.5-0.2-0.3-0.1-0.3-0.2-0.3-0.3-0.2 0.7-0.4 0.7 0 0.8 0.3 0.8 0.1 0.3-0.2 0.3-0.4 0.3-0.1 0.5 0.7-0.4 0.6 0.5 0.4 0.4 0.4 0.3 0.1 0.4-0.4 0.4 0 0.1 0.4 0.1 0 0.2 0.2-0.1 0.9-0.1 0.8-0.4 0.7-0.6 0.8-0.1-0.4-0.2-0.3-0.1-0.4-1 4.7-0.6 1.2 1.2 0-0.4-1.1 1.1-0.5 0.6 0.2 0.2 0.7-0.3 1.2 0.3 0 0.1-0.1-0.1-0.2 0.1-0.2 0.4 0.4 0.1 0.1 0.3 0 0.9-0.9 1.6 0.1 1.7 0.6 1.1 0.7-0.7 0.9-0.9-0.1-1-0.5-0.9-0.3-0.9 0.6-0.3 1.2-0.3 1.4-0.7 1 0.3 1.1-0.8 0.3-2.7-0.3 0 0.4 0.1 0.1-0.5 0.1 0.4 0.9 0.5 0 0.5-0.3 0.6-0.1 0.6 0.3 1.1 0.7 0.3 0.1 1.2-0.3 0.8-0.6 0.9-0.4 1.2 0.2-0.3 0.7-0.4 0.5-0.4 0.4-0.6 0 0 0.5 2.1 1.1 0.4 0.3 0.1 0.9 0.3 0.5 0.5-0.1 0.7-0.5 0.4 0.7 0.5 0.5 0.7 0.2 0.8 0.2-2 0.7-0.6 0.5 0.6 0.9 0 0.5-0.9-0.2-0.8 0.4-0.2 0.7 0.6 0.7 0.1-0.8 0.3 0.9 1.7 2.3 0.4 1.1 0.2 1.4 1.8 3.6 0.2 1 0 0.6 0.3 4.2 0.2 0.8 0.3 0.6 0.3 0.3 0.9 0.1 0.2 0.5 0 0.7 0.4 0.8 1.6 1.6 0.4 0.5 0 0.7-0.7 1.4-0.2 0.7-0.2 1.7-0.5 1.2-1.3 2.2-0.9 2.8-0.8 1-1.2 0.4-0.9 0.5-0.7 1-1 2.2-0.8 0.9-1.4 1.3-0.7 1-0.5 1.5-0.1 1.2 0.2 1.8 0.1 1.4 0.1 0.7 1.4 4 0.6 1 0.9 0.4 0.4 0.4 1.4 1.9 1.2 1-0.1 1.1-2.1 5.8-0.4 2.5 0.6 2 0.3-0.2 0.4-0.3 0.4 0.1 0.1 0.4-0.2 0.8-0.4 0.1-0.4 0-0.2 0.2-0.5 1-0.3 1 0 0.9 0.4 0.8-0.4 0 0 0.5 0.2 0.1 0.3 0.3 0.3 0.1 0 0.5-0.8 0.9-0.5 1.6-0.3 1.9-0.1 1.9 0.1 1 0.3 1.9 0.1 1-0.2 0.8-0.5 1.3-0.1 1.1-0.2 0.4-0.2 0.6-0.3 0.8-0.1 1 0.4 3.4-0.2 2.1-0.4 1.4-1 3.6 0.9 1.3-0.3 2.4-1.5 4.1-0.7 3.3-0.1 1.1 0.2 1.1 0.5 0.7 1.3 1.1 0 0.4-1.6 0.6-1.5 1.8-0.8 2.1 0.3 1.8-0.4 0.7 0.2 0.4 0.4 0.4 0.2 0.6-0.1 0.5-0.6 1.6-0.1 0.7-0.5 0.7-1.1 0.5-0.9 0.7-0.3 1.5-0.4-0.3-0.3-0.2 0.1-0.4 0.2-0.6-0.9-0.7-0.9-0.1-0.9 0.2-0.9 0.6-0.4 0-0.3-0.7-0.5-0.4-1.2-0.5-1.5-1.8-0.4-0.3-0.5-0.3-1.4-1.5-0.5-0.3-0.6-0.1-0.8-0.4-0.7-0.5-0.5-0.5-0.4 0.5-0.8-0.5-1.1-0.3-2.1-0.2-1.1 0.5-1 1-0.7 1.1-0.2 0.5-1.7-0.6-1.3-1.3-2.4-2.8-0.6 0.4-0.4-0.3-0.5-0.7-0.5-0.4-0.9-0.2-0.6 0-0.1 0.3 0.8 0.3 0 0.6-0.3 0.6 0.4 0.4 0.5 0.2 0.1 0.4 0.1 0 0.6 0.1 1.5-0.3 0.3 0.4 0 0.6-0.1 0.3-2.3 2.6-0.8 1-0.4 1.5-0.2 1.6 0.2 1.5 0.3 1.4 0.5 1.2 0.3 0.5 0.4 0.4 0 0.5-0.9 1.6-0.6 2.6 0.4 0-0.6 0.5-0.2-0.1-0.4-0.4-0.5 1-6 6.1-0.4 0.1-0.6 0.1-0.3 0.2-0.6 1.1-0.5 0.3-0.7-0.2-0.8-0.6-1.3-1.3 0 1.5-0.9-1.4-1.4-1.2-1.6-0.8-1.3-0.1-1.3 0.5-1.5 1.1-1 1.5 0.2 1.5-0.9 0.5-0.3-0.5 0.4-1.4-0.5-0.4-1.1-0.1-0.9-0.2 0-0.5 0.9-1.3 0-1.9-0.3-0.5-0.4-0.8-1.3 0.4-0.5-4-0.7-3.3-0.5 0-0.4 0.4z m-19-150.4l0.1-0.7 0-0.8 0.4-0.6 0.7-0.8 1.1-1 0.9-0.4 0.1-0.9-0.1-1.1 0.1-0.8 0.4-0.1 1.1 0.2 0.2-0.3 0.1-0.4 0.3-0.4 0.8-0.6 0 0.6 0.1 0.5 0.2 0.5 0.6 0.6 0.2 0.9-0.2 1-0.6 0.7-3.3 0.6-1.4 1 0 2.2-0.3 1.7-2.2-0.1 0.5-0.7 0.2-0.8z m73.5-13.2l0 0.4-0.2 0.6-0.4-0.1-0.4-0.6-0.5-0.4-0.4 0.2-0.3-0.2 0.7-1.5-0.3-0.5 0.2-0.7 0.4-1.1 0.4-0.6 0.4 0.1 0.4 0.4 0.3 0.6 0 0.3 0 0.6-0.5 2.1 0.2 0.4z m-5.9-2.9l0-0.7 0.2-0.3 0.5-0.2 0.4-0.3 0.2-0.5 0.1-0.7 0.3-0.1 0.3-0.1 0.4-0.3 0.4 0.1 0.4 0.6 0.1 0.6 0 0.6 0 0.7 0.1 0.3 0.2 0.4 0 0.3-2.3 0.5-1.1-0.3-0.2-0.6z">
+
+</path>
+
+<text x="460.9" y="738.3" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" pointer-events="none">
+Isole
+</text>
+
+
+</g>
+
+
+</svg>
+
+
+</div>
+
+</div>
+
+<div class="sp">
+
+<h3 style="margin:0 0 4px;font-size:15px">
+Prezzi Medi Luce per Area
+</h3>
+
+<p class="!my-0" style="font-size:11px;color:#999;margin-bottom:10px">
+Mercato libero Q1 2026 (medie macro-regione)
+</p>
+
+<table class="dt">
+<thead>
+<tr>
+<th class="align-middle text-center">
+Area
+</th>
+<th class="align-middle text-center">
+€/kWh
+</th>
+<th class="align-middle text-center">
+€/anno
+</th>
+
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td class="align-middle text-center">
+<span class="dot" style="background:#00C5AF">
+
+</span>
+Nord-Ovest
+</td>
+<td class="align-middle text-center">
+0,22
+</td>
+<td class="align-middle text-center">
+€ 594
+</td>
+
+</tr>
+<tr>
+<td class="align-middle text-center">
+<span class="dot" style="background:#33d4c2">
+
+</span>
+Nord-Est
+</td>
+<td class="align-middle text-center">
+0,23
+</td>
+<td class="align-middle text-center">
+€ 621
+</td>
+
+</tr>
+<tr>
+<td class="align-middle text-center">
+<span class="dot" style="background:#f5c842">
+
+</span>
+Centro
+</td>
+<td class="align-middle text-center">
+0,25
+</td>
+<td class="align-middle text-center">
+€ 675
+</td>
+
+</tr>
+<tr>
+<td class="align-middle text-center">
+<span class="dot" style="background:#ff9f43">
+
+</span>
+Sud
+</td>
+<td class="align-middle text-center">
+0,27
+</td>
+<td class="align-middle text-center">
+€ 729
+</td>
+
+</tr>
+<tr>
+<td class="align-middle text-center">
+<span class="dot" style="background:#ff6b6b">
+
+</span>
+Isole
+</td>
+<td class="align-middle text-center">
+0,29
+</td>
+<td class="align-middle text-center">
+€ 783
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="lg-i">
+<div>
+<span class="dot" style="background:#00C5AF">
+
+</span>
+Economico
+</div>
+<div>
+<span class="dot" style="background:#33d4c2">
+
+</span>
+Sotto media
+</div>
+<div>
+<span class="dot" style="background:#f5c842">
+
+</span>
+Medio
+</div>
+<div>
+<span class="dot" style="background:#ff9f43">
+
+</span>
+Sopra media
+</div>
+<div>
+<span class="dot" style="background:#ff6b6b">
+
+</span>
+Costoso
+</div>
+
+</div>
+
+<p class="src">
+Fonte: elaborazione dati ARERA, Q1 2026. Spesa su consumo tipo 2.700 kWh/anno.
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+<section class="sec">
+
+<h2 id="quanto-costa-la-bolletta-luce-e-gas-in-italia-nel-2026">
+Quanto costa la bolletta luce e gas in Italia nel 2026
+</h2>
+
+<p class="!my-0">
+Secondo i dati ARERA, una famiglia tipo con consumo di 2.700 kWh/anno di luce e 1.400 Smc/anno di gas spende in media tra 1.300 e 1.600€ all&#x27;anno, a seconda del fornitore e della zona geografica. Le variabili principali sono il <a class="no-underline hover:underline text-primary-600" href="https://www.papernest.it/luce-gas/guida/consumo-medio-luce/">
+consumo effettivo
+</a>
+, il tipo di tariffa scelta (fissa o variabile) e la <a class="no-underline hover:underline text-primary-600" href="https://www.papernest.it/luce-gas/guida/calcolo-costo-luce/">
+composizione del prezzo
+</a>
+.
+</p>
+
+<p class="!my-0">
+La differenza tra il fornitore più caro e quello più economico può arrivare a 200€/anno sulla sola componente energia. Usa il simulatore per confrontare le offerte in base al tuo consumo reale.
+</p>
+
+
+</section>
+
+
+<div class="tk">
+<ppn-cta-block-double class="show-call-opened" style="--primary-color:#5A52FF;--cta-txt-color:white;--cta-hover-color:#5A52FF;--cta-bg-color:#00C5AF" type="default" first-cta-active-mode="call" text-title="Scopri l'offerta adattata al tuo profilo per risparmiare in bolletta!" compliance-text="Servizio senza costo aggiuntivo: dal Lunedì al Venerdì dalle 9:00 alle 20:00 ed il Sabato dalle 9:00 alle 17:00" info-text="Annuncio: Servizio senza costi aggiuntivi. 4,8/5 su Trustpilot" info-hover-text="Papernest è partner diretto di Illumia, Iren, Engie, Magis e indiretto di altri fornitori" first-cta-text="02 94 75 68 03" first-cta-href="tel:0294756803" first-cta-icon="phone" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="call">I nostri consulenti ti guidano gratuitamente nella scelta dell'offerta adattata al tuo profilo.</ppn-cta-block-double>
+<ppn-cta-block-double class="show-call-closed" style="--primary-color:#5A52FF;--cta-txt-color:white;--cta-hover-color:#5A52FF;--cta-bg-color:#00C5AF" type="default" text-title="Scopri l'offerta adattata al tuo profilo per risparmiare in bolletta!" compliance-text="Servizio senza costo aggiuntivo: dal Lunedì al Venerdì dalle 9:00 alle 20:00 ed il Sabato dalle 9:00 alle 17:00" info-text="Annuncio: Servizio senza costi aggiuntivi. 4,8/5 su Trustpilot" info-hover-text="Papernest è partner diretto di Illumia, Iren, Engie, Magis e indiretto di altri fornitori" first-cta-icon="computer" first-cta-color="custom" first-cta-custom-color="#00C5AF" first-cta-custom-color-hover="#5A52FF" second-cta-text="Fatti Richiamare" second-cta-color="primary" second-cta-app-text="Fatti Richiamare" second-cta-icon="wcb" second-cta-app-icon="computer" second-cta-is-wcb="true" second-cta-app-is-wcb="true" info-direction="reverse" active-mode="app">I nostri consulenti ti guidano gratuitamente nella scelta dell'offerta adattata al tuo profilo.</ppn-cta-block-double>
+</div>
+
+<section class="sec">
+
+<h2 id="da-cosa-e-composta-la-bolletta-luce-e-gas">
+Da cosa è composta la bolletta luce e gas
+</h2>
+
+<p class="!my-0">
+La bolletta luce e gas non è solo energia: ci sono 5 componenti. Solo la materia prima (44%) cambia tra fornitori.
+</p>
+
+<div class="dn-wrap">
+
+<input type="radio" id="tk-dn-1" style="display:none" name="tk-dn" checked=""/>
+
+<input type="radio" id="tk-dn-2" style="display:none" name="tk-dn"/>
+
+<input type="radio" id="tk-dn-3" style="display:none" name="tk-dn"/>
+
+<input type="radio" id="tk-dn-4" style="display:none" name="tk-dn"/>
+
+<input type="radio" id="tk-dn-5" style="display:none" name="tk-dn"/>
+
+<div class="dg">
+
+<div class="dcw">
+
+<div class="dc" style="max-width:320px">
+
+<canvas id="tk-pie3d" width="400" height="280" style="width:100%;display:block;cursor:pointer" role="img">
+
+</canvas>
+
+
+</div>
+
+<div class="dl">
+
+<label for="tk-dn-1" class="dlr">
+<span class="dld" style="background:#5a51ff">
+
+</span>
+<span class="dll">
+Materia energia
+</span>
+<span class="dlp">
+44%
+</span>
+
+</label>
+
+<label for="tk-dn-2" class="dlr">
+<span class="dld" style="background:#00c5af">
+
+</span>
+<span class="dll">
+Trasporto
+</span>
+<span class="dlp">
+20%
+</span>
+
+</label>
+
+<label for="tk-dn-3" class="dlr">
+<span class="dld" style="background:#d9f247">
+
+</span>
+<span class="dll">
+Oneri di sistema
+</span>
+<span class="dlp">
+19%
+</span>
+
+</label>
+
+<label for="tk-dn-4" class="dlr">
+<span class="dld" style="background:#ff7a5c">
+
+</span>
+<span class="dll">
+IVA
+</span>
+<span class="dlp">
+10%
+</span>
+
+</label>
+
+<label for="tk-dn-5" class="dlr">
+<span class="dld" style="background:#f59e0b">
+
+</span>
+<span class="dll">
+Accise
+</span>
+<span class="dlp">
+7%
+</span>
+
+</label>
+
+
+</div>
+
+
+</div>
+
+<div class="ip">
+
+<h3>
+Cosa puoi controllare?
+</h3>
+
+<div class="dn-def dn-def-1">
+
+<p class="!my-0">
+<strong>
+Materia energia (44%)
+</strong>
+ — Il costo dell&#x27;energia vera e propria. È l&#x27;unica voce che cambia tra un fornitore e l&#x27;altro. Include prezzo €/kWh e quota fissa annua. Su €100/mese, vale circa €44.
+</p>
+
+<p class="!my-0">
+Cambiando fornitore puoi agire solo su questa fetta — ma vale <strong>
+€44 su €100/mese
+</strong>
+. La differenza tra l&#x27;offerta più cara e la più economica può arrivare a 15-20€/mese.
+</p>
+
+
+</div>
+
+<div class="dn-def dn-def-2">
+
+<p class="!my-0">
+<strong>
+Trasporto (20%)
+</strong>
+ — Costo per portare l&#x27;energia dalla centrale a casa tua attraverso la rete. Fissato da ARERA, uguale per tutti i fornitori.
+</p>
+
+<p class="!my-0">
+Non puoi risparmiare su questa voce cambiando fornitore: il distributore locale è assegnato in base alla tua zona.
+</p>
+
+
+</div>
+
+<div class="dn-def dn-def-3">
+
+<p class="!my-0">
+<strong>
+Oneri di sistema (19%)
+</strong>
+ — Contributi per incentivi rinnovabili, smantellamento nucleare e agevolazioni. Stabiliti per legge, non dipendono dal fornitore.
+</p>
+
+<p class="!my-0">
+Questi costi sono uguali per tutti e vengono aggiornati trimestralmente da ARERA.
+</p>
+
+
+</div>
+
+<div class="dn-def dn-def-4">
+
+<p class="!my-0">
+<strong>
+IVA (10%)
+</strong>
+ — Imposta sul valore aggiunto al 10% (aliquota ridotta per uso domestico).
+</p>
+
+<p class="!my-0">
+L&#x27;IVA si applica a tutte le voci della bolletta ed è identica indipendentemente dal fornitore scelto.
+</p>
+
+
+</div>
+
+<div class="dn-def dn-def-5">
+
+<p class="!my-0">
+<strong>
+Accise (7%)
+</strong>
+ — Imposte erariali sui consumi energetici. Non dipendono dal fornitore.
+</p>
+
+<p class="!my-0">
+Le accise sono stabilite dallo Stato e si applicano in modo uniforme a tutti i contratti.
+</p>
+
+
+</div>
+
+<div class="tp">
+
+<h4>
+Come risparmiare?
+</h4>
+
+<p class="!my-0">
+Su €100/mese di bolletta, solo €44 dipendono dal fornitore. Confronta il prezzo €/kWh tra le offerte. Scegli tariffe a prezzo fisso per stabilità, o variabili se vuoi seguire il mercato. In entrambi i casi, il primo passo è confrontare.
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+</div>
+
+<script>
+setTimeout(function(){try{
+var PIE_SEGS=[
+    {pct:0.44,color:'#5a51ff',dark:'#3d2ed4',mid:'#4c3fe6',idx:1},
+    {pct:0.20,color:'#00c5af',dark:'#008f7e',mid:'#00a997',idx:2},
+    {pct:0.19,color:'#d9f247',dark:'#a8bc20',mid:'#c0d734',idx:3},
+    {pct:0.10,color:'#ff7a5c',dark:'#cc4a30',mid:'#e66246',idx:4},
+    {pct:0.07,color:'#f59e0b',dark:'#b87208',mid:'#d88a0a',idx:5}
+  ];
+  var P_CX=200,P_CY=108,P_RX=155,P_RY=62,P_DEPTH=44,P_GAP=3;
+
+  function ptx(a){return P_CX+P_RX*Math.cos(a);}
+  function pty(a){return P_CY+P_RY*Math.sin(a);}
+  function segMid(s){return(s.a1+s.a2)/2;}
+
+  function buildSegs(){
+    var start=-Math.PI/2;
+    for(var i=0;i<PIE_SEGS.length;i++){
+      PIE_SEGS[i].a1=start;
+      PIE_SEGS[i].a2=start+PIE_SEGS[i].pct*2*Math.PI;
+      start=PIE_SEGS[i].a2;
+    }
+  }
+  buildSegs();
+
+  function drawEllipticArc(ctx,a1,a2){
+    var steps=Math.ceil(Math.abs(a2-a1)/0.04)+2;
+    var step=(a2-a1)/steps;
+    for(var t=a1;t<=a2+0.001;t+=Math.abs(step)){ctx.lineTo(ptx(t),pty(t));}
+  }
+  function drawEllipticArcRev(ctx,a1,a2,dy){
+    var steps=Math.ceil(Math.abs(a2-a1)/0.04)+2;
+    var step=(a2-a1)/steps;
+    for(var t=a2;t>=a1-0.001;t-=Math.abs(step)){ctx.lineTo(ptx(t),pty(t)+dy);}
+  }
+
+  function drawPie3dFull(activeIdx){
+    var c=document.getElementById('tk-pie3d');
+    if(!c||!c.getContext)return;
+    var ctx=c.getContext('2d');
+    ctx.clearRect(0,0,c.width,c.height);
+    var hasActive=typeof activeIdx==='number';
+
+    // Drop shadow under pie
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(P_CX,P_CY+P_DEPTH+6,P_RX+4,P_RY+4,0,0,2*Math.PI);
+    ctx.fillStyle='rgba(0,0,0,0.08)';
+    ctx.filter='blur(8px)';
+    ctx.fill();
+    ctx.restore();
+
+    // Side walls (back half first: sin < 0, then front: sin > 0)
+    // Back walls
+    for(var i=PIE_SEGS.length-1;i>=0;i--){
+      var s=PIE_SEGS[i];
+      var mid=segMid(s);
+      var gx=Math.cos(mid)*P_GAP,gy=Math.sin(mid)*P_GAP;
+      var fa1=Math.max(s.a1,-Math.PI),fa2=Math.min(s.a2,0);
+      if(fa1>=fa2)continue;
+      ctx.save();
+      ctx.translate(gx,gy);
+      ctx.beginPath();
+      ctx.moveTo(ptx(fa1),pty(fa1));
+      drawEllipticArc(ctx,fa1,fa2);
+      ctx.lineTo(ptx(fa2),pty(fa2)+P_DEPTH);
+      drawEllipticArcRev(ctx,fa1,fa2,P_DEPTH);
+      ctx.closePath();
+      ctx.fillStyle=hasActive?(s.idx===activeIdx?s.dark:'rgba(80,80,80,0.18)'):s.dark;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Front walls
+    for(var i=0;i<PIE_SEGS.length;i++){
+      var s=PIE_SEGS[i];
+      var mid=segMid(s);
+      var gx=Math.cos(mid)*P_GAP,gy=Math.sin(mid)*P_GAP;
+      var fa1=Math.max(s.a1,0),fa2=Math.min(s.a2,Math.PI);
+      if(fa1>=fa2)continue;
+      ctx.save();
+      ctx.translate(gx,gy);
+
+      // Gradient on side wall for more depth
+      ctx.beginPath();
+      ctx.moveTo(ptx(fa1),pty(fa1));
+      drawEllipticArc(ctx,fa1,fa2);
+      ctx.lineTo(ptx(fa2),pty(fa2)+P_DEPTH);
+      drawEllipticArcRev(ctx,fa1,fa2,P_DEPTH);
+      ctx.closePath();
+      var wallGrad=ctx.createLinearGradient(P_CX,P_CY,P_CX,P_CY+P_DEPTH);
+      var wColor=hasActive?(s.idx===activeIdx?s.dark:'rgba(80,80,80,0.25)'):s.dark;
+      var wColorB=hasActive?(s.idx===activeIdx?s.mid:'rgba(60,60,60,0.18)'):s.mid;
+      wallGrad.addColorStop(0,wColorB);
+      wallGrad.addColorStop(1,wColor);
+      ctx.fillStyle=wallGrad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Top pie segments — each offset by P_GAP from center
+    for(var i=0;i<PIE_SEGS.length;i++){
+      var s=PIE_SEGS[i];
+      var isActive=hasActive&&s.idx===activeIdx;
+      var explode=isActive?10:P_GAP;
+      var mid=segMid(s);
+      var gx=Math.cos(mid)*explode,gy=Math.sin(mid)*explode;
+
+      ctx.save();
+      ctx.translate(gx,gy);
+
+      // Subtle shadow under each slice
+      if(!hasActive||isActive){
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(P_CX,P_CY+3);
+        drawEllipticArc(ctx,s.a1,s.a2);
+        ctx.closePath();
+        ctx.fillStyle='rgba(0,0,0,0.06)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(P_CX,P_CY);
+      drawEllipticArc(ctx,s.a1,s.a2);
+      ctx.closePath();
+
+      // Radial-ish gradient on top for glossy 3D
+      var topGrad=ctx.createLinearGradient(P_CX-P_RX,P_CY-P_RY,P_CX+P_RX*0.3,P_CY+P_RY);
+      if(hasActive&&!isActive){
+        topGrad.addColorStop(0,s.color+'55');
+        topGrad.addColorStop(1,s.color+'33');
+      }else{
+        topGrad.addColorStop(0,s.color);
+        topGrad.addColorStop(0.6,s.color);
+        topGrad.addColorStop(1,s.dark);
+      }
+      ctx.fillStyle=topGrad;
+      ctx.fill();
+
+      // Highlight arc on upper edge for gloss
+      if(!hasActive||isActive){
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(P_CX,P_CY);
+        drawEllipticArc(ctx,s.a1,s.a2);
+        ctx.closePath();
+        ctx.clip();
+        var glossGrad=ctx.createLinearGradient(P_CX,P_CY-P_RY-10,P_CX,P_CY);
+        glossGrad.addColorStop(0,'rgba(255,255,255,0.25)');
+        glossGrad.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.fillStyle=glossGrad;
+        ctx.fillRect(P_CX-P_RX-20,P_CY-P_RY-20,P_RX*2+40,P_RY+20);
+        ctx.restore();
+      }
+
+      ctx.strokeStyle='rgba(255,255,255,0.7)';
+      ctx.lineWidth=isActive?2.5:1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+  }
+
+  drawPie3dFull();
+
+  // Click detection on canvas
+  var pieCanvas=document.getElementById('tk-pie3d');
+  if(pieCanvas){
+    pieCanvas.addEventListener('click',function(e){
+      try{
+        var rect=pieCanvas.getBoundingClientRect();
+        var scX=pieCanvas.width/rect.width,scY=pieCanvas.height/rect.height;
+        var mx=(e.clientX-rect.left)*scX,my=(e.clientY-rect.top)*scY;
+        var dx=(mx-P_CX)/P_RX,dy=(my-P_CY)/P_RY;
+        if(dx*dx+dy*dy>1.3)return;
+        var angle=Math.atan2(dy,dx);
+        for(var i=0;i<PIE_SEGS.length;i++){
+          var s=PIE_SEGS[i];
+          var a=angle;
+          while(a<-Math.PI/2)a+=2*Math.PI;
+          while(a>3*Math.PI/2)a-=2*Math.PI;
+          if(a>=s.a1&&a<=s.a2){
+            var r=document.getElementById('tk-dn-'+s.idx);
+            if(r){r.checked=true;}
+            drawPie3dFull(s.idx);
+            break;
+          }
+        }
+      }catch(ex){}
+    });
+  }
+
+  // Also redraw highlight when legend radio changes
+  var dRadios=document.querySelectorAll('input[name="tk-dn"]');
+  for(var i=0;i<dRadios.length;i++){
+    (function(r,idx){
+      r.addEventListener('change',function(){drawPie3dFull(idx);});
+    })(dRadios[i],i+1);
+  }
+}catch(e){}},300);
+</script>

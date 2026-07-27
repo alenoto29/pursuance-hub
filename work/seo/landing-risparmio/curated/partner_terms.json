@@ -1,0 +1,113 @@
+{
+  "_comment": "Condizioni contrattuali raccolte one-shot dai siti ufficiali dei fornitori per le 8 offerte partner (Ops) senza corrispondenza nell'export ARERA Portale Offerte (task 1.2, update-comparator-v2). generic=true quando la pagina non descrive l'offerta specifica ma la linea/famiglia commerciale del fornitore. Merge in build_comparator_data.py (task 1.3): entry senza source_url fa fallire il build.",
+  "offers": {
+    "engie-luce-variabile": {
+      "source_url": "https://www.engie.it/casa/offerte-luce-gas/energia-vedochiaro/",
+      "collected_at": "2026-07-10",
+      "generic": true,
+      "durata_indeterminata": true,
+      "garanzia_prezzo": "Nessuna garanzia di prezzo fisso: tariffa indicizzata al PUN, aggiornamento mensile.",
+      "attivazione": ["Non sottoscrivibile online: l'offerta VedoChiaro Smile risulta su Portale Offerte come attivabile solo tramite canale commerciale/agenzia"],
+      "pagamento": [],
+      "condizioni": [
+        "Energia 100% da fonti rinnovabili incluse senza costi aggiuntivi.",
+        "Fatturazione bimestrale per clienti domestici in bassa tensione.",
+        "Condizioni economiche specifiche della variante 'Smile' non pubblicate: riportate le condizioni generali della famiglia Energia VedoChiaro."
+      ],
+      "url_offerta": null
+    },
+    "engie-luce-fisso": {
+      "source_url": "https://www.engie.it/casa/offerte-luce-gas/energia-puntofisso-12mesi/",
+      "collected_at": "2026-07-10",
+      "generic": false,
+      "durata": "12",
+      "durata_indeterminata": false,
+      "garanzia_prezzo": "Prezzo dell'energia bloccato per 12 mesi dall'attivazione.",
+      "attivazione": ["Attivazione online tramite configuratore engie.it"],
+      "pagamento": [],
+      "condizioni": [],
+      "url_offerta": "https://www.engie.it/casa/offerte-luce-gas/energia-puntofisso-12mesi/"
+    },
+    "engie-gas-variabile": {
+      "source_url": "https://www.engie.it/casa/offerte-luce-gas/energia-vedochiaro/",
+      "collected_at": "2026-07-10",
+      "generic": true,
+      "durata_indeterminata": true,
+      "garanzia_prezzo": "Nessuna garanzia di prezzo fisso: tariffa indicizzata al PSV, aggiornamento mensile.",
+      "attivazione": ["Non sottoscrivibile online: l'offerta VedoChiaro Smile risulta su Portale Offerte come attivabile solo tramite canale commerciale/agenzia"],
+      "pagamento": [],
+      "condizioni": [
+        "Fatturazione bimestrale per clienti domestici.",
+        "Condizioni economiche specifiche della variante 'Smile' non pubblicate: riportate le condizioni generali della famiglia Energia VedoChiaro."
+      ],
+      "url_offerta": null
+    },
+    "engie-gas-fisso": {
+      "source_url": "https://www.engie.it/casa/offerte-luce-gas/energia-puntofisso-12mesi/",
+      "collected_at": "2026-07-10",
+      "generic": false,
+      "durata": "12",
+      "durata_indeterminata": false,
+      "garanzia_prezzo": "Prezzo del gas bloccato per 12 mesi dall'attivazione.",
+      "attivazione": ["Attivazione online tramite configuratore engie.it"],
+      "pagamento": [],
+      "condizioni": [],
+      "url_offerta": "https://www.engie.it/casa/offerte-luce-gas/energia-puntofisso-12mesi/"
+    },
+    "iren-luce-variabile": {
+      "source_url": "https://www.irenlucegas.it/casa/offerte-luce/iren-10x3-luce",
+      "collected_at": "2026-07-10",
+      "generic": false,
+      "durata_indeterminata": null,
+      "garanzia_prezzo": "Nessuna garanzia di prezzo fisso: tariffa variabile indicizzata al PUN (0,0332 €/kWh + PUN + 13,25 €/mese costi di commercializzazione).",
+      "attivazione": ["Attivazione online", "Cambio fornitore (23€ una tantum)"],
+      "pagamento": ["Domiciliazione bancaria (SDD)", "Bollettino postale con fatturazione bimestrale"],
+      "condizioni": [
+        "Bonus 30€ ripartito in 3 rate da 10€ (1ª bolletta, 6° mese, 12° mese): le rate non ancora accreditate decadono in caso di recesso anticipato."
+      ],
+      "url_offerta": "https://www.irenlucegas.it/casa/offerte-luce/iren-10x3-luce"
+    },
+    "iren-gas-variabile": {
+      "source_url": "https://www.irenlucegas.it/casa/offerte-gas/iren-10x3-gas",
+      "collected_at": "2026-07-10",
+      "generic": false,
+      "durata_indeterminata": null,
+      "garanzia_prezzo": "Nessuna garanzia di prezzo fisso: tariffa variabile indicizzata al PSV (0,23 €/Smc + PSV + 13 €/mese costi di commercializzazione).",
+      "attivazione": ["Attivazione online", "Documenti richiesti: bolletta gas/codice PDR, carta d'identità, IBAN"],
+      "pagamento": ["Domiciliazione bancaria (SDD)", "Bollettino postale con fatturazione bimestrale"],
+      "condizioni": [
+        "Bonus 30€ ripartito in 3 rate da 10€ (1ª bolletta, 6° mese, 12° mese)."
+      ],
+      "url_offerta": "https://www.irenlucegas.it/casa/offerte-gas/iren-10x3-gas"
+    },
+    "iren-gas-fisso": {
+      "source_url": "https://www.irenlucegas.it/casa/offerte-gas/iren-quick-gas-web",
+      "collected_at": "2026-07-10",
+      "generic": false,
+      "durata_indeterminata": false,
+      "garanzia_prezzo": "Prezzo materia prima gas bloccato a 0,47 €/Smc fino al 31/07/2028.",
+      "attivazione": ["Solo online, con richiamo di un operatore per conferma", "Riservata a clienti con consumi annui sotto 3.000 Smc, provenienti da cambio fornitore"],
+      "pagamento": ["Domiciliazione bancaria obbligatoria", "Fatturazione online"],
+      "condizioni": [
+        "Bonus 12€ accreditato al 12° mese di fornitura.",
+        "Partecipazione al programma fedeltà Be Iren."
+      ],
+      "url_offerta": "https://www.irenlucegas.it/casa/offerte-gas/iren-quick-gas-web"
+    },
+    "magis-energia-gas-fisso": {
+      "source_url": "https://www.magisenergia.it/it/casa/gas/mia-gas-fix",
+      "collected_at": "2026-07-10",
+      "generic": true,
+      "durata": "24",
+      "durata_indeterminata": false,
+      "garanzia_prezzo": "Prezzo gas bloccato a 0,4330 €/Smc per 24 mesi; dopo la scadenza si applica indice PSV DA + 0,08 €/Smc più costi di commercializzazione 120 €/PDR/anno.",
+      "attivazione": ["Cambio fornitore senza interruzione di fornitura (fino a 2 mesi di attesa)", "Nessun costo di attivazione per clienti con contatore già attivo"],
+      "pagamento": [],
+      "condizioni": [
+        "Offerta riservata a nuovi clienti titolari di siti a uso domestico.",
+        "Il sito ufficiale non conferma una variante 'Plus' distinta: condizioni riportate sono quelle pubblicate per la linea Mia Gas Fix."
+      ],
+      "url_offerta": "https://www.magisenergia.it/it/casa/gas/mia-gas-fix"
+    }
+  }
+}

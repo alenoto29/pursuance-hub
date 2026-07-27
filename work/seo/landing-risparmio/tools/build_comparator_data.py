@@ -414,6 +414,25 @@ def parse_social_comments(path: Path) -> dict[str, list[dict]]:
 # ---------------------------------------------------------------------------
 # Curated files
 # ---------------------------------------------------------------------------
+def load_partner_terms() -> dict:
+    """Condizioni curate per offerte partner senza terms ARERA (task 1.2/1.3).
+
+    Ogni entry MUST avere source_url (build fail altrimenti) — nessuna condizione
+    non verificabile in pagina. Warning se collected_at > 90gg.
+    """
+    data = json.loads((CURATED_DIR / "partner_terms.json").read_text(encoding="utf-8"))
+    offers = data.get("offers", {})
+    for offer_id, entry in offers.items():
+        if not entry.get("source_url"):
+            sys.exit(f"ERROR: partner_terms.json entry '{offer_id}' senza source_url — condizione non verificabile, build bloccata")
+        collected = entry.get("collected_at")
+        if collected:
+            age = (date.today() - date.fromisoformat(collected)).days
+            if age > 90:
+                log(f"WARN: partner_terms.json entry '{offer_id}' raccolta {age} giorni fa (>90), da rinfrescare")
+    return offers
+
+
 def load_curated() -> tuple[dict, dict, dict]:
     ratings = json.loads((CURATED_DIR / "ratings.json").read_text(encoding="utf-8"))
     providers = json.loads((CURATED_DIR / "providers.json").read_text(encoding="utf-8"))
@@ -603,22 +622,51 @@ def select_cheapest(offers: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Radar: derivazione punteggi mancanti
 # ---------------------------------------------------------------------------
-def derive_radar(slug: str, xoy_scores: dict, ratings: dict, arera_offer_count: dict, or_brand_awareness: dict) -> dict:
-    if slug in xoy_scores:
-        vals = xoy_scores[slug]
-        return {**vals, "source": "xoy"}
+RADAR_AXES = ("notorieta", "servizio_clienti", "prof_luce", "prof_gas", "ranking")
+RADAR_CAP = 92
+
+
+def xoy_by_slug(xoy_scores: dict) -> dict[str, dict]:
+    """Re-key radar_scores.json['providers'] (nomi) su slug canonico PROVIDER_REGISTRY."""
+    by_name = {info["name"]: slug for slug, info in PROVIDER_REGISTRY.items()}
+    out = {}
+    for name, vals in xoy_scores.items():
+        slug = by_name.get(name)
+        if slug:
+            out[slug] = vals
+    return out
+
+
+def curated_ranges(xoy_slugged: dict) -> dict[str, tuple[float, float]]:
+    """Min/max per asse sui soli valori curati xoy, usati per riscalare i derivati."""
+    ranges = {}
+    for axis in RADAR_AXES:
+        vals = [v[axis] for v in xoy_slugged.values() if axis in v]
+        ranges[axis] = (min(vals), max(vals)) if vals else (0, RADAR_CAP)
+    return ranges
+
+
+def derive_radar(slug: str, xoy_slugged: dict, ranges: dict, ratings: dict, arera_offer_count: dict, or_brand_awareness: dict) -> dict:
+    if slug in xoy_slugged:
+        return {**xoy_slugged[slug], "source": "xoy"}
     rating_entry = ratings.get(slug)
     rating_val = rating_entry["value"] if rating_entry else None
-    notorieta = or_brand_awareness.get(slug)
+    notorieta_raw = or_brand_awareness.get(slug)
     n_offers = arera_offer_count.get(slug, 0)
-    prof = min(100, n_offers * 15)
-    ranking_norm = round((rating_val / 10) * 100) if rating_val is not None else 50
+    prof_raw = min(100, n_offers * 15)
+    ranking_norm_raw = round((rating_val / 10) * 100) if rating_val is not None else 50
+
+    def rescale(raw: float, axis: str) -> int:
+        lo, hi = ranges[axis]
+        val = lo + (raw / 100) * (hi - lo)
+        return min(RADAR_CAP, round(val))
+
     return {
-        "notorieta": notorieta if notorieta is not None else 50,
-        "servizio_clienti": ranking_norm,
-        "prof_luce": prof,
-        "prof_gas": prof,
-        "ranking": ranking_norm,
+        "notorieta": rescale(notorieta_raw if notorieta_raw is not None else 50, "notorieta"),
+        "servizio_clienti": rescale(ranking_norm_raw, "servizio_clienti"),
+        "prof_luce": rescale(prof_raw, "prof_luce"),
+        "prof_gas": rescale(prof_raw, "prof_gas"),
+        "ranking": rescale(ranking_norm_raw, "ranking"),
         "source": "derived",
     }
 
@@ -710,7 +758,8 @@ def main() -> None:
                 brand_awareness_raw[slug].append(float(ba))
     or_brand_awareness = {s: round((sum(v) / len(v)) * 20) for s, v in brand_awareness_raw.items()}  # scala 1-5 -> 0-100
 
-    xoy_scores = radar_data["providers"]
+    xoy_slugged = xoy_by_slug(radar_data["providers"])
+    radar_ranges = curated_ranges(xoy_slugged)
 
     # ---- assembla providers ----
     providers_out = []
@@ -739,8 +788,14 @@ def main() -> None:
         if slug in providers_data.get("providers", {}):
             p = providers_data["providers"][slug]
             provider_out["facts"] = {k: v for k, v in p.items() if k != "source"} | {"source": p.get("source")}
-        provider_out["radar"] = derive_radar(slug, xoy_scores, ratings_data["providers"], arera_offer_count, or_brand_awareness)
+        provider_out["radar"] = derive_radar(slug, xoy_slugged, radar_ranges, ratings_data["providers"], arera_offer_count, or_brand_awareness)
         providers_out.append(provider_out)
+
+    for p in providers_out:
+        for axis in RADAR_AXES:
+            v = p["radar"][axis]
+            if v >= 100:
+                sys.exit(f"ERROR: radar '{axis}' del fornitore '{p['slug']}' e' {v} (>=100) — guardia anti-saturazione violata")
 
     offers_out = []
     for o in selected:
@@ -760,6 +815,17 @@ def main() -> None:
             "cta_url": f"https://www.papernest.it/luce-gas/fornitori-energia-elettrica/{PROVIDER_REGISTRY[o['provider_slug']]['rating_slug'] or o['provider_slug']}/offerte/",
             "price_source": o["price_source"],
         })
+
+    # Merge condizioni curate per offerte partner senza terms ARERA (task 1.3)
+    partner_terms = load_partner_terms()
+    for offer_out in offers_out:
+        if not offer_out["terms"] and offer_out["id"] in partner_terms:
+            entry = partner_terms[offer_out["id"]]
+            merged = {k: v for k, v in entry.items() if k not in ("source_url", "collected_at") and v not in (None, [], "")}
+            merged["source_url"] = entry["source_url"]
+            merged["collected_at"] = entry["collected_at"]
+            merged["generic"] = entry.get("generic", False)
+            offer_out["terms"] = merged
 
     config = {
         "pun": PUN, "psv": PSV,
