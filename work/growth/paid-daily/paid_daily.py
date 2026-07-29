@@ -972,10 +972,10 @@ def _fmt(value, digits=2, dash="—"):
 PANELS = [
     ("chart-installs", "Installs per day", "Platform export on paid channels (the source of truth for delivery), AppsFlyer on organic. Stacked by channel."),
     ("chart-spend", "Spend per day", "Native platform spend, stacked by channel. Organic has no cost and is absent by construction."),
-    ("chart-money", "Paid spend, revenue & ROI", "Paid channels only. Spend and revenue stay in EUR; the aligned ROI line is (revenue − spend) / spend. This is activity-date ROI, not cohort ROI."),
-    ("chart-gap", "AppsFlyer attribution coverage", "Share of native paid installs visible in AppsFlyer: attributed installs / platform installs. The weighted rate is not capped at 100%; tooltip counts show the numerator and denominator."),
+    ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars; the single ROI line is (paid + Organic revenue − spend) / spend. Activity-date view, not cohort ROI."),
+    ("chart-gap", "AppsFlyer attribution coverage", "Native and AppsFlyer paid installs are daily bars; the single line is attributed installs / platform installs. The weighted rate is not capped at 100%."),
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
-    ("chart-events", "Users by event per day", "Three non-stacked lines of unique users on attribution dates. Week and Month show the daily average over measured days because unique users cannot be safely summed across dates."),
+    ("chart-events", "Users by event per day", "Three non-stacked lines of unique users on attribution dates. Inside the transcribed event window, a missing event row is an explicit zero so the line remains continuous."),
     ("chart-credit", "Cost per inventory", "Cost / credit_used by Unique users LTV (Lifetime value). Cost and credit users sit on different date bases, so read this as a level, not as a same-day ratio."),
 ]
 
@@ -983,19 +983,19 @@ STYLE = """
 :root{
   --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
   --grid:#e1e0d9; --axis:#c3c2b7; --line:rgba(11,11,11,.10);
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --muted-mark:#898781;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#a848c1; --muted-mark:#898781;
   --warn:#fff8e2; --warn-line:#e8d59a;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c767de;
   --warn:#2b2617; --warn-line:#5c4f24;
 }}
 :root[data-theme=dark]{
   --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c767de;
   --warn:#2b2617; --warn-line:#5c4f24;
 }
 *{box-sizing:border-box}
@@ -1028,20 +1028,18 @@ button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .kpi .value{font-size:24px;font-weight:600;line-height:1.15}
 .kpi .note{font-size:11px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;
+  min-width:0}
 .panel h3{font-size:14px;margin:0 0 2px}
 .panel .sub{font-size:12px;color:var(--muted);margin:0 0 10px;max-width:62ch}
-.plot{height:250px;width:100%}
-.plot.combo{height:390px}
-.plot-main{height:238px;width:100%}
-.plot-secondary{height:126px;width:100%}
-.subplot-caption{height:20px;padding:2px 0 0 50px;color:var(--muted);font-size:10px;
-  text-transform:uppercase;letter-spacing:.05em}
-.plot svg{display:block}
+.plot{height:250px;width:100%;min-width:0}
+#chart-money .plot,#chart-gap .plot{height:290px}
+.plot svg{display:block;max-width:100%}
 .grid line.grid{stroke:var(--grid);stroke-width:1}
 line.grid{stroke:var(--grid);stroke-width:1}
 line.axis{stroke:var(--axis);stroke-width:1}
 text.tick{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
+text.value-label{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
 rect.hit{fill:transparent;outline:none}
 rect.hit.hot{fill:var(--ink);fill-opacity:.04}
 rect.hit:focus-visible{fill:var(--ink);fill-opacity:.07}
@@ -1076,7 +1074,7 @@ summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
 footer{color:var(--muted);font-size:12px;margin-top:34px}
 @media(max-width:720px){#slice{width:100%;margin-left:0}.calendar{flex-wrap:wrap}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.plot{height:220px}
-  .plot.combo{height:350px}.plot-main{height:210px}.plot-secondary{height:114px}
+  #chart-money .plot,#chart-gap .plot{height:250px}
   .controls{position:static}.calendar input{min-width:118px}}
 """
 
@@ -1123,7 +1121,7 @@ def build_dashboard(data, config):
 <div class='kpis' id='kpis'></div>
 <div class='grid'>{panels}</div>
 
-<footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events are unique users on attribution dates, transcribed from the AppsFlyer dashboard; revenue is gross and sits on the day the purchase happened, so the two are on different date bases. Paid ROI is activity-date ROI, not cohort ROI, and stays unavailable when paid revenue is not measured. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
+<footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events are unique users on attribution dates, transcribed from the AppsFlyer dashboard; missing event rows inside that transcription window are measured zero. Revenue is gross and sits on the day the purchase happened. ROI includes paid and Organic revenue against paid spend: it is an activity-date view, not cohort ROI, and stays unavailable when revenue is not measured. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
 </div>
 <div id='tooltip' hidden></div>
 <script>window.__PAID_DAILY__ = {payload};</script>

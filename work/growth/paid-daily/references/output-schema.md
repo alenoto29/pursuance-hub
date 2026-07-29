@@ -32,10 +32,10 @@ Stessa logica, più: `native_spend_eur` (spend nativo sommato sulla finestra), `
 Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità selezionati. Non aggiungono né rinominano colonne nei CSV/JSON.
 
 - **Granularità:** Day usa la data; Week usa settimane ISO lunedì-domenica; Month usa mesi di calendario. I bucket ai bordi del range possono essere parziali e vengono dichiarati nel tooltip.
-- **Event users:** usa sempre le colonne `<evento>_users`. Day mostra gli utenti unici giornalieri; Week/Month mostra la media giornaliera sui giorni misurati, non un falso totale di periodo.
+- **Event users:** usa sempre le colonne `<evento>_users`. Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno zero misurato: Day mantiene quindi la linea continua e Week/Month calcolano la media giornaliera includendo gli zeri, non un falso totale di periodo. Fuori dalla finestra il valore resta `None`.
 - **Cost per inventory:** etichetta dashboard per `Cost / credit_used by Unique users LTV (Lifetime value)`. Sul bucket è `somma spend / somma credit_used_users giornalieri`; il tooltip dichiara cost e denominatore.
-- **Paid activity ROI:** solo righe paid, `(revenue_eur - spend_eur) / spend_eur`. `revenue_eur = 0` produce `-100%`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale.
-- **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente.
+- **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-100%`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI.
+- **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.
 
 ## `daily_latest.json`
 

@@ -267,7 +267,7 @@
       }, svg);
       label.textContent = period.short;
     });
-    return { svg, width, height, plotH, y, band, marks: el("g", {}, svg) };
+    return { svg, width, height, plotH, y, band, pad: PAD, marks: el("g", {}, svg) };
   }
 
   function tooltipLines(key, series, fallbackFormat) {
@@ -287,10 +287,11 @@
 
   function hitColumns(ctx, periods, tooltipFor) {
     const layer = el("g", {}, ctx.svg);
+    const pad = ctx.pad || PAD;
     periods.forEach((period, index) => {
       const rect = el("rect", {
-        x: PAD.left + ctx.band * index,
-        y: PAD.top,
+        x: pad.left + ctx.band * index,
+        y: pad.top,
         width: ctx.band,
         height: ctx.plotH,
         class: "hit",
@@ -373,6 +374,155 @@
     });
     const tooltipSeries = options.tooltipSeries || series;
     hitColumns(ctx, periods, (key) => tooltipLines(key, tooltipSeries, format));
+  }
+
+  function comboChart(host, periods, bars, line, barFormat, lineFormat, options = {}) {
+    host.textContent = "";
+    const pad = { top: 26, right: 54, bottom: 30, left: 50 };
+    const width = host.clientWidth || 640;
+    const height = host.clientHeight || 280;
+    const svg = el("svg", {
+      width, height, viewBox: `0 0 ${width} ${height}`, role: "img",
+    }, host);
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const band = plotW / Math.max(periods.length, 1);
+    const barValues = bars.flatMap((item) => (
+      periods.map((period) => item.byPeriod[period.key])
+        .filter((value) => value !== null && value !== undefined)
+    ));
+    const barMax = niceMax(Math.max(...barValues, 0));
+    const lineValues = line
+      ? periods.map((period) => line.byPeriod[period.key])
+        .filter((value) => value !== null && value !== undefined)
+      : [];
+    const lineBounds = options.signedLine
+      ? signedBounds(lineValues)
+      : { min: 0, max: niceMax(Math.max(...lineValues, 0)) };
+    const lineSpan = lineBounds.max - lineBounds.min || 1;
+    const yBar = (value) => pad.top + plotH - (value / barMax) * plotH;
+    const yLine = (value) => (
+      pad.top + ((lineBounds.max - value) / lineSpan) * plotH
+    );
+    const marks = el("g", {}, svg);
+
+    for (let index = 0; index <= 4; index++) {
+      const fraction = index / 4;
+      const leftValue = barMax * fraction;
+      const rightValue = lineBounds.min + lineSpan * fraction;
+      const y = pad.top + plotH - fraction * plotH;
+      el("line", {
+        x1: pad.left,
+        x2: width - pad.right,
+        y1: y,
+        y2: y,
+        class: Math.abs(rightValue) < lineSpan / 10000 ? "axis zero" : "grid",
+      }, svg);
+      const leftLabel = el("text", {
+        x: pad.left - 8, y: y + 4, class: "tick", "text-anchor": "end",
+      }, svg);
+      leftLabel.textContent = barFormat.axis(leftValue);
+      if (line) {
+        const rightLabel = el("text", {
+          x: width - pad.right + 8, y: y + 4, class: "tick", "text-anchor": "start",
+        }, svg);
+        rightLabel.textContent = lineFormat.axis(rightValue);
+      }
+    }
+
+    const step = Math.max(1, Math.ceil(periods.length / 9));
+    periods.forEach((period, index) => {
+      if (index % step) return;
+      const label = el("text", {
+        x: pad.left + band * (index + 0.5),
+        y: height - 8,
+        class: "tick",
+        "text-anchor": "middle",
+      }, svg);
+      label.textContent = period.short;
+    });
+
+    if (bars.length) {
+      const slot = Math.min(22, (band * 0.72) / bars.length);
+      periods.forEach((period, index) => {
+        const groupWidth = slot * bars.length;
+        bars.forEach((item, position) => {
+          const value = item.byPeriod[period.key];
+          if (value === null || value === undefined || value === 0) return;
+          const top = yBar(value);
+          const x = pad.left + band * index + (band - groupWidth) / 2 + position * slot;
+          el("rect", {
+            x,
+            y: top,
+            width: Math.max(2, slot - GAP),
+            height: Math.max(1, yBar(0) - top),
+            rx: 4,
+            fill: item.color,
+            class: "bar",
+          }, marks);
+          if (periods.length <= 14) {
+            const label = el("text", {
+              x: x + Math.max(2, slot - GAP) / 2,
+              y: Math.max(pad.top + 10, top - 5),
+              class: "value-label",
+              "text-anchor": "middle",
+              fill: item.color,
+            }, marks);
+            label.textContent = barFormat.value(value);
+          }
+        });
+      });
+    }
+
+    if (line) {
+      let path = "";
+      let open = false;
+      periods.forEach((period, index) => {
+        const value = line.byPeriod[period.key];
+        if (value === null || value === undefined) {
+          open = false;
+          return;
+        }
+        const x = pad.left + band * (index + 0.5);
+        path += `${open ? "L" : "M"}${x} ${yLine(value)}`;
+        open = true;
+      });
+      if (path) {
+        el("path", {
+          d: path,
+          fill: "none",
+          stroke: line.color,
+          "stroke-width": line.width || 2.4,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+        }, marks);
+      }
+      const measuredCount = lineValues.length;
+      periods.forEach((period, index) => {
+        const value = line.byPeriod[period.key];
+        if (value === null || value === undefined) return;
+        const x = pad.left + band * (index + 0.5);
+        const y = yLine(value);
+        el("circle", {
+          cx: x, cy: y, r: line.radius || 4, fill: line.color, class: "dot",
+        }, marks);
+        if (measuredCount <= 16) {
+          const label = el("text", {
+            x,
+            y: Math.max(pad.top + 10, y - 9),
+            class: "value-label",
+            "text-anchor": "middle",
+            fill: line.color,
+          }, marks);
+          label.textContent = lineFormat.value(value);
+        }
+      });
+    }
+
+    const tooltipSeries = options.tooltipSeries || [...bars, ...(line ? [line] : [])];
+    hitColumns({
+      svg, plotH, band, pad,
+    }, periods, (key) => tooltipLines(key, tooltipSeries, barFormat));
   }
 
   function lines(host, periods, series, format, options = {}) {
@@ -468,18 +618,33 @@
     return map;
   }
 
-  function averageDailyByPeriod(list, periods, pick) {
+  function averageDailyByPeriod(list, periods, pick, coverage = null) {
     const daily = dailyValues(list, pick);
     const values = Object.create(null);
     const measuredDays = Object.create(null);
     periods.forEach((period) => {
-      const days = Object.keys(daily).filter((date) => date >= period.start && date <= period.end);
+      let days;
+      if (coverage) {
+        const start = later(period.start, coverage.from);
+        const end = earlier(period.end, coverage.to);
+        days = [];
+        for (let date = start; date <= end; date = addDays(date, 1)) days.push(date);
+      } else {
+        days = Object.keys(daily).filter((date) => date >= period.start && date <= period.end);
+      }
       measuredDays[period.key] = days.length;
       values[period.key] = days.length
-        ? days.reduce((total, date) => total + daily[date], 0) / days.length
+        ? days.reduce((total, date) => total + (daily[date] ?? 0), 0) / days.length
         : null;
     });
     return { values, measuredDays };
+  }
+
+  function eventCoverage(list) {
+    const dates = list.filter((row) => (
+      Object.keys(EVENT_LABEL).some((event) => userValue(row, event) !== null)
+    )).map((row) => row.date).sort();
+    return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null;
   }
 
   function ratioMap(numerator, denominator, periods, multiplier = 1) {
@@ -521,6 +686,34 @@
     }
     const draw = { stacked: stackedBars, grouped: groupedBars, line: lines }[kind];
     draw(host, periods, visible, format, options);
+  }
+
+  function drawComboPanel(
+    id,
+    periods,
+    allBars,
+    allLine,
+    barFormat,
+    lineFormat,
+    options = {},
+  ) {
+    const host = document.querySelector(`#${id} .plot`);
+    const keys = document.querySelector(`#${id} .keys`);
+    const bars = measuredSeries(allBars, periods);
+    const line = measuredSeries([allLine], periods)[0] || null;
+    const legendSeries = [...bars, ...(line ? [line] : [])];
+    legend(keys, legendSeries);
+    const visibleBars = bars.filter((item) => !state.hidden.has(item.key));
+    const visibleLine = line && !state.hidden.has(line.key) ? line : null;
+    if (!periods.length || (!visibleBars.length && !visibleLine)) {
+      emptyState(host, "Nothing to plot in this slice.");
+      return;
+    }
+    const tooltipSeries = [...visibleBars, ...(visibleLine ? [visibleLine] : [])];
+    comboChart(host, periods, visibleBars, visibleLine, barFormat, lineFormat, {
+      ...options,
+      tooltipSeries,
+    });
   }
 
   const FORMAT_EUR = {
@@ -574,12 +767,10 @@
     });
   }
 
-  function paidRoi(paidRows, periods) {
+  function roiByPeriod(paidRows, revenueRows, periods) {
     const spendDaily = dailyValues(paidRows, (row) => num(row.spend_eur));
-    const revenueDaily = dailyValues(paidRows, (row) => num(row.revenue_eur));
+    const revenueDaily = dailyValues(revenueRows, (row) => num(row.revenue_eur));
     const roi = Object.create(null);
-    const coveredSpend = Object.create(null);
-    const coveredRevenue = Object.create(null);
     const coverageLabel = Object.create(null);
     periods.forEach((period) => {
       const spendDates = Object.keys(spendDaily).filter((date) => (
@@ -588,74 +779,51 @@
       const coveredDates = spendDates.filter((date) => revenueDaily[date] !== undefined);
       const spend = sumMeasured(coveredDates.map((date) => spendDaily[date]));
       const revenue = sumMeasured(coveredDates.map((date) => revenueDaily[date]));
-      coveredSpend[period.key] = spend;
-      coveredRevenue[period.key] = revenue;
       roi[period.key] = spend ? ((revenue - spend) / spend) * 100 : null;
       coverageLabel[period.key] = coveredDates.length < spendDates.length
-        ? `paid ROI · partial revenue coverage ${coveredDates.length}/${spendDates.length}d`
-        : "paid ROI";
+        ? `ROI · partial revenue coverage ${coveredDates.length}/${spendDates.length}d`
+        : "ROI";
     });
-    return { roi, coveredSpend, coveredRevenue, coverageLabel };
+    return { roi, coverageLabel };
   }
 
-  function moneyPanel(periods, paidRows) {
-    const root = document.querySelector("#chart-money .plot");
-    const keys = document.querySelector("#chart-money .keys");
-    root.textContent = "";
-    root.classList.add("combo");
-    const moneyHost = document.createElement("div");
-    moneyHost.className = "plot-main";
-    const roiCaption = document.createElement("div");
-    roiCaption.className = "subplot-caption";
-    roiCaption.textContent = "Paid ROI";
-    const roiHost = document.createElement("div");
-    roiHost.className = "plot-secondary";
-    root.append(moneyHost, roiCaption, roiHost);
-
+  function moneyPanel(periods, paidRows, organicRows) {
     const spend = byPeriodFor(paidRows, periods, (row) => num(row.spend_eur));
-    const revenue = byPeriodFor(paidRows, periods, (row) => num(row.revenue_eur));
-    const roiData = paidRoi(paidRows, periods);
-    const moneySeries = [
+    const paidRevenue = byPeriodFor(paidRows, periods, (row) => num(row.revenue_eur));
+    const organicRevenue = byPeriodFor(organicRows, periods, (row) => num(row.revenue_eur));
+    const roiData = roiByPeriod(paidRows, [...paidRows, ...organicRows], periods);
+    const bars = [
       {
         key: "money:spend", label: "paid spend", color: "var(--s1)",
         byPeriod: spend, format: FORMAT_EUR,
       },
       {
         key: "money:revenue", label: "paid revenue", color: "var(--s2)",
-        byPeriod: revenue, format: FORMAT_EUR,
+        byPeriod: paidRevenue, format: FORMAT_EUR,
+      },
+      {
+        key: "money:organic-revenue", label: "organic revenue", color: "var(--s3)",
+        byPeriod: organicRevenue, format: FORMAT_EUR,
       },
     ];
-    const roiSeries = [{
+    const roiLine = {
       key: "money:roi",
-      label: "paid ROI",
-      color: "var(--s3)",
+      label: "ROI",
+      color: "var(--s4)",
       byPeriod: roiData.roi,
       format: FORMAT_PCT,
       tooltipLabel: (key) => roiData.coverageLabel[key],
-      width: 2.2,
-    }];
-    const allSeries = measuredSeries([...moneySeries, ...roiSeries], periods);
-    legend(keys, allSeries);
-    const visibleMoney = moneySeries.filter((item) => (
-      !state.hidden.has(item.key) && measuredSeries([item], periods).length
-    ));
-    const visibleRoi = roiSeries.filter((item) => (
-      !state.hidden.has(item.key) && measuredSeries([item], periods).length
-    ));
-    const visibleAll = [...visibleMoney, ...visibleRoi];
-    if (visibleMoney.length) {
-      groupedBars(moneyHost, periods, visibleMoney, FORMAT_EUR, { tooltipSeries: visibleAll });
-    } else {
-      emptyState(moneyHost, "Nothing to plot in this slice.");
-    }
-    if (visibleRoi.length) {
-      lines(roiHost, periods, visibleRoi, FORMAT_PCT, {
-        signed: true,
-        tooltipSeries: visibleAll,
-      });
-    } else {
-      emptyState(roiHost, "ROI is not measurable in this slice.");
-    }
+      width: 2.5,
+    };
+    drawComboPanel(
+      "chart-money",
+      periods,
+      bars,
+      roiLine,
+      FORMAT_EUR,
+      FORMAT_PCT,
+      { signedLine: true },
+    );
   }
 
   function table(list) {
@@ -699,6 +867,7 @@
     const periods = periodsIn(list);
     const channels = channelsIn(list);
     const paidRows = list.filter((row) => row.is_paid);
+    const organicRows = list.filter((row) => row.channel_display === "Organic");
     panelTitles();
     kpis(list);
 
@@ -726,19 +895,12 @@
     }));
     drawPanel("chart-spend", periods, spendSeries, FORMAT_EUR, "stacked");
 
-    moneyPanel(periods, paidRows);
+    moneyPanel(periods, paidRows, organicRows);
 
     const native = byPeriodFor(paidRows, periods, (row) => num(row.installs_native));
     const attributed = byPeriodFor(paidRows, periods, (row) => num(row.installs_af));
     const coverage = ratioMap(attributed, native, periods, 100);
-    const coverageSeries = [{
-      key: "coverage:af",
-      label: "AppsFlyer coverage",
-      color: "var(--s2)",
-      byPeriod: coverage,
-      format: FORMAT_PCT,
-    }];
-    const coverageTooltip = [
+    const coverageBars = [
       {
         key: "coverage:native", label: "native paid installs", color: "var(--s1)",
         byPeriod: native, format: FORMAT_INT,
@@ -747,11 +909,23 @@
         key: "coverage:af-count", label: "AppsFlyer attributed installs", color: "var(--s2)",
         byPeriod: attributed, format: FORMAT_INT,
       },
-      ...coverageSeries,
     ];
-    drawPanel("chart-gap", periods, coverageSeries, FORMAT_PCT, "line", {
-      tooltipSeries: coverageTooltip,
-    });
+    const coverageLine = {
+      key: "coverage:af",
+      label: "AppsFlyer coverage",
+      color: "var(--s4)",
+      byPeriod: coverage,
+      format: FORMAT_PCT,
+      width: 2.5,
+    };
+    drawComboPanel(
+      "chart-gap",
+      periods,
+      coverageBars,
+      coverageLine,
+      FORMAT_INT,
+      FORMAT_PCT,
+    );
 
     const cpiSeries = channels.filter((channel) => channel !== "Organic").map((channel) => {
       const channelRows = list.filter((row) => row.channel_display === channel);
@@ -766,8 +940,14 @@
     });
     drawPanel("chart-cpi", periods, cpiSeries, FORMAT_EUR, "line");
 
+    const eventWindow = eventCoverage(list);
     const eventSeries = Object.keys(EVENT_LABEL).map((event) => {
-      const average = averageDailyByPeriod(list, periods, (row) => userValue(row, event));
+      const average = averageDailyByPeriod(
+        list,
+        periods,
+        (row) => userValue(row, event),
+        eventWindow,
+      );
       return {
         key: "ev:" + event,
         label: EVENT_LABEL[event],

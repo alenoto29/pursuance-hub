@@ -29,10 +29,10 @@ Il dashboard è chart-first. Tre controlli indipendenti riscalano **tutto** insi
 
 Metriche e visualizzazioni dashboard-only:
 
-- `Users by event` usa tre linee non stacked di utenti unici (`registrations`, `credit users`, `purchasers`). Day mostra il valore giornaliero; Week/Month mostrano la media giornaliera sui soli giorni misurati, perché gli utenti unici non sono sommabili con sicurezza tra date.
+- `Users by event` usa tre linee non stacked di utenti unici (`registrations`, `credit users`, `purchasers`). Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno **zero misurato**: Day mostra quindi anche lo zero e mantiene la linea continua; Week/Month mostrano la media giornaliera includendo questi zeri, perché gli utenti unici non sono sommabili con sicurezza tra date.
 - `Cost per inventory` è l'etichetta business del grafico; la formula mostrata è esattamente `Cost / credit_used by Unique users LTV (Lifetime value)`. Le colonne tecniche restano `credit_used_*` e `cost_per_credit_used_eur`.
-- `Paid spend, revenue & ROI` esclude Organic. Spend e revenue restano barre EUR; la linea allineata è `ROI = (revenue - spend) / spend`, può scendere sotto zero e resta vuota se la revenue paid non è misurata. È activity-date ROI, non cohort ROI.
-- `AppsFlyer attribution coverage` è una linea percentuale paid-only: `installs_af / installs_native * 100`. Week/Month ricalcolano il rapporto sui totali, non mediano le percentuali; valori oltre 100% non vengono nascosti.
+- `Spend, revenue & ROI` mostra come barre EUR paid spend, paid revenue e Organic revenue. L'unica linea è `ROI = (paid revenue + Organic revenue - paid spend) / paid spend`: può scendere sotto zero e resta vuota fuori dalla copertura revenue. È activity-date ROI, non cohort ROI.
+- `AppsFlyer attribution coverage` è paid-only e combina barre per install nativi e install attribuiti AppsFlyer con un'unica linea percentuale: `installs_af / installs_native * 100`. Week/Month ricalcolano il rapporto sui totali, non mediano le percentuali; valori oltre 100% non vengono nascosti.
 
 ## Semantica che i test difendono
 
