@@ -1,8 +1,6 @@
-/* Chart runtime for the paid-daily dashboard.
-   No external libraries: SVG built by hand, redrawn on filter change and on resize.
-   Rules followed: one axis per chart (never dual), colour follows the entity (a filter
-   never repaints the survivors), 2px surface gaps between touching marks, one tooltip
-   listing every series at the hovered day. */
+/* Interactive runtime for the paid-daily dashboard.
+   No external libraries: SVG is built by hand and redrawn on every filter change.
+   One unit per plot, stable entity colours, honest gaps for values that are not measured. */
 (function () {
   const DATA = window.__PAID_DAILY__;
   const rows = DATA.daily_rows;
@@ -17,56 +15,155 @@
 
   const EVENT_LABEL = {
     af_complete_registration: "registrations",
-    credit_used: "credit_used",
-    af_purchase: "purchases",
+    credit_used: "credit users",
+    af_purchase: "purchasers",
   };
   const EVENT_COLOR = {
     af_complete_registration: "var(--s1)",
     credit_used: "var(--s2)",
     af_purchase: "var(--s3)",
   };
+  const GRAIN_LABEL = { day: "day", week: "week", month: "month" };
 
+  const allDates = [...new Set(rows.map((row) => row.date))].sort();
+  const dataMin = allDates[0] || "";
+  const dataMax = allDates[allDates.length - 1] || "";
   const state = {
     days: 30,
+    from: null,
+    to: null,
+    grain: "day",
     platform: "all",
     hidden: new Set(),
   };
 
-  const num = (v) => (v === null || v === undefined || v === "" ? null : Number(v));
-  const sum = (list) => list.reduce((total, v) => total + (num(v) || 0), 0);
-  const eur = (v) => (v === null ? "—" : "€" + v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-  const int = (v) => (v === null ? "—" : String(Math.round(v)));
-  const ratio = (v, digits = 2) => (v === null ? "—" : v.toFixed(digits));
-  const div = (a, b) => (b ? a / b : null);
-  // event counts where the raw export supplies them, unique users where only the transcribed
-  // charts do — `events_basis` on the row says which reading it is.
-  const eventValue = (row, event) => {
-    const count = num(row[event + "_events"]);
-    return count === null ? num(row[event + "_users"]) : count;
+  const num = (value) => (
+    value === null || value === undefined || value === "" ? null : Number(value)
+  );
+  const valuesMeasured = (list) => list.map(num).filter((value) => value !== null);
+  const sumMeasured = (list) => {
+    const measured = valuesMeasured(list);
+    return measured.length ? measured.reduce((total, value) => total + value, 0) : null;
   };
+  const eur = (value) => (
+    value === null ? "—" : "€" + value.toLocaleString("en-GB", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })
+  );
+  const int = (value) => (value === null ? "—" : String(Math.round(value)));
+  const decimal = (value, digits = 1) => (value === null ? "—" : value.toFixed(digits));
+  const pct = (value) => (value === null ? "—" : `${value.toFixed(1)}%`);
+  const div = (numerator, denominator) => (
+    numerator === null || numerator === undefined || !denominator ? null : numerator / denominator
+  );
+  const userValue = (row, event) => num(row[event + "_users"]);
+
+  const parseUTC = (date) => new Date(date + "T00:00:00Z");
+  const iso = (date) => date.toISOString().slice(0, 10);
+  const addDays = (date, amount) => {
+    const value = parseUTC(date);
+    value.setUTCDate(value.getUTCDate() + amount);
+    return iso(value);
+  };
+  const later = (a, b) => (a > b ? a : b);
+  const earlier = (a, b) => (a < b ? a : b);
+
+  function selectedBounds() {
+    if (!dataMin || !dataMax) return { from: "", to: "" };
+    if (state.from && state.to) return { from: state.from, to: state.to };
+    if (!state.days) return { from: dataMin, to: dataMax };
+    return { from: later(dataMin, addDays(dataMax, -(state.days - 1))), to: dataMax };
+  }
 
   function filtered() {
-    let out = rows.filter((r) => r.availability === "available");
-    if (state.platform !== "all") out = out.filter((r) => r.platform === state.platform);
-    if (state.days) {
-      const all = [...new Set(out.map((r) => r.date))].sort();
-      const cut = all[Math.max(0, all.length - state.days)];
-      out = out.filter((r) => r.date >= cut);
-    }
+    const bounds = selectedBounds();
+    let out = rows.filter((row) => row.availability !== "not_available");
+    if (state.platform !== "all") out = out.filter((row) => row.platform === state.platform);
+    if (bounds.from) out = out.filter((row) => row.date >= bounds.from && row.date <= bounds.to);
     return out;
   }
 
   function channelsIn(list) {
-    const found = [...new Set(list.map((r) => r.channel_display))];
+    const found = [...new Set(list.map((row) => row.channel_display))];
     const order = ["Apple Ads", "Google App Campaigns", "Organic"];
-    return [...order.filter((c) => found.includes(c)), ...found.filter((c) => !order.includes(c)).sort()];
+    return [
+      ...order.filter((channel) => found.includes(channel)),
+      ...found.filter((channel) => !order.includes(channel)).sort(),
+    ];
   }
 
-  const daysIn = (list) => [...new Set(list.map((r) => r.date))].sort();
+  function periodKey(date) {
+    if (state.grain === "day") return date;
+    if (state.grain === "month") return date.slice(0, 7) + "-01";
+    const value = parseUTC(date);
+    const offset = (value.getUTCDay() + 6) % 7;
+    value.setUTCDate(value.getUTCDate() - offset);
+    return iso(value);
+  }
+
+  function naturalPeriodEnd(key) {
+    if (state.grain === "day") return key;
+    if (state.grain === "week") return addDays(key, 6);
+    const value = parseUTC(key);
+    value.setUTCMonth(value.getUTCMonth() + 1);
+    value.setUTCDate(0);
+    return iso(value);
+  }
+
+  const SHORT_MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+  const LONG_DATE = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+  const MONTH_YEAR = new Intl.DateTimeFormat("en-GB", {
+    month: "short", year: "numeric", timeZone: "UTC",
+  });
+
+  const humanDate = (date) => LONG_DATE.format(parseUTC(date));
+  function compactRange(start, end) {
+    const first = parseUTC(start);
+    const last = parseUTC(end);
+    if (start === end) return `${first.getUTCDate()} ${SHORT_MONTH.format(first)}`;
+    if (first.getUTCMonth() === last.getUTCMonth()) {
+      return `${first.getUTCDate()}–${last.getUTCDate()} ${SHORT_MONTH.format(last)}`;
+    }
+    return `${first.getUTCDate()} ${SHORT_MONTH.format(first)}–${last.getUTCDate()} ${SHORT_MONTH.format(last)}`;
+  }
+
+  function periodsIn(list) {
+    const bounds = selectedBounds();
+    const keys = [...new Set(list.map((row) => periodKey(row.date)))].sort();
+    return keys.map((key) => {
+      const naturalEnd = naturalPeriodEnd(key);
+      const visibleStart = later(key, bounds.from);
+      const visibleEnd = earlier(naturalEnd, bounds.to);
+      const partial = visibleStart !== key || visibleEnd !== naturalEnd;
+      const short = state.grain === "month"
+        ? MONTH_YEAR.format(parseUTC(key))
+        : compactRange(visibleStart, visibleEnd);
+      const full = state.grain === "day"
+        ? humanDate(key)
+        : `${humanDate(visibleStart)} – ${humanDate(visibleEnd)}${partial ? " · partial" : ""}`;
+      return { key, start: visibleStart, end: visibleEnd, short, full, partial };
+    });
+  }
+
+  function panelTitles() {
+    const unit = GRAIN_LABEL[state.grain];
+    const titles = {
+      "chart-installs": `Installs per ${unit}`,
+      "chart-spend": `Spend per ${unit}`,
+      "chart-cpi": `CPI per ${unit}`,
+      "chart-events": `Users by event per ${unit}`,
+    };
+    Object.entries(titles).forEach(([id, title]) => {
+      document.querySelector(`#${id} h3`).textContent = title;
+    });
+  }
 
   /* ---------------------------------------------------------------- chart core */
 
-  const PAD = { top: 18, right: 16, bottom: 26, left: 46 };
+  const PAD = { top: 18, right: 16, bottom: 30, left: 50 };
   const svgNS = "http://www.w3.org/2000/svg";
 
   function el(name, attrs, parent) {
@@ -82,6 +179,17 @@
     const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
     for (const step of steps) if (value <= step * magnitude) return step * magnitude;
     return 10 * magnitude;
+  }
+
+  function signedBounds(values) {
+    if (!values.length) return { min: -1, max: 1 };
+    let min = Math.min(0, ...values);
+    let max = Math.max(0, ...values);
+    if (min === max) return min === 0 ? { min: -1, max: 1 } : { min: min - 1, max: max + 1 };
+    const pad = (max - min) * 0.08;
+    if (min < 0) min -= pad;
+    if (max > 0) max += pad;
+    return { min, max };
   }
 
   const tooltip = document.getElementById("tooltip");
@@ -117,206 +225,335 @@
 
   const hideTooltip = () => { tooltip.hidden = true; };
 
-  /** Shared frame: axes, gridlines, x labels, and one transparent hit column per day. */
-  function frame(host, days, max, formatY) {
+  function frame(host, periods, min, max, formatY) {
     host.textContent = "";
     const width = host.clientWidth || 640;
     const height = host.clientHeight || 260;
-    const svg = el("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img" }, host);
+    const svg = el("svg", {
+      width, height, viewBox: `0 0 ${width} ${height}`, role: "img",
+    }, host);
     const plotW = width - PAD.left - PAD.right;
     const plotH = height - PAD.top - PAD.bottom;
-    const y = (value) => PAD.top + plotH - (value / max) * plotH;
-    const band = plotW / Math.max(days.length, 1);
+    const span = max - min || 1;
+    const y = (value) => PAD.top + ((max - value) / span) * plotH;
+    const band = plotW / Math.max(periods.length, 1);
 
-    for (let i = 0; i <= 4; i++) {
-      const value = (max / 4) * i;
-      el("line", { x1: PAD.left, x2: width - PAD.right, y1: y(value), y2: y(value), class: i ? "grid" : "axis" }, svg);
-      const label = el("text", { x: PAD.left - 8, y: y(value) + 4, class: "tick", "text-anchor": "end" }, svg);
+    for (let index = 0; index <= 4; index++) {
+      const value = min + (span / 4) * index;
+      const isZero = Math.abs(value) < span / 10000;
+      el("line", {
+        x1: PAD.left,
+        x2: width - PAD.right,
+        y1: y(value),
+        y2: y(value),
+        class: isZero ? "axis zero" : "grid",
+      }, svg);
+      const label = el("text", {
+        x: PAD.left - 8,
+        y: y(value) + 4,
+        class: "tick",
+        "text-anchor": "end",
+      }, svg);
       label.textContent = formatY(value);
     }
-    const step = Math.max(1, Math.ceil(days.length / 10));
-    days.forEach((day, index) => {
+    const step = Math.max(1, Math.ceil(periods.length / 9));
+    periods.forEach((period, index) => {
       if (index % step) return;
-      const label = el("text", { x: PAD.left + band * (index + 0.5), y: height - 8, class: "tick", "text-anchor": "middle" }, svg);
-      label.textContent = day.slice(5);
+      const label = el("text", {
+        x: PAD.left + band * (index + 0.5),
+        y: height - 8,
+        class: "tick",
+        "text-anchor": "middle",
+      }, svg);
+      label.textContent = period.short;
     });
     return { svg, width, height, plotH, y, band, marks: el("g", {}, svg) };
   }
 
-  function hitColumns(ctx, days, tooltipFor) {
+  function tooltipLines(key, series, fallbackFormat) {
+    return series.map((item) => {
+      const value = item.byPeriod[key];
+      const format = item.format || fallbackFormat;
+      const label = typeof item.tooltipLabel === "function"
+        ? item.tooltipLabel(key)
+        : item.label;
+      return {
+        color: item.color,
+        value: format.value(value === undefined ? null : value),
+        label,
+      };
+    });
+  }
+
+  function hitColumns(ctx, periods, tooltipFor) {
     const layer = el("g", {}, ctx.svg);
-    days.forEach((day, index) => {
+    periods.forEach((period, index) => {
       const rect = el("rect", {
-        x: PAD.left + ctx.band * index, y: PAD.top, width: ctx.band, height: ctx.plotH,
-        class: "hit", tabindex: "0", role: "button", "aria-label": day,
+        x: PAD.left + ctx.band * index,
+        y: PAD.top,
+        width: ctx.band,
+        height: ctx.plotH,
+        class: "hit",
+        tabindex: "0",
+        role: "button",
+        "aria-label": period.full,
       }, layer);
       const enter = (event) => {
-        const info = tooltipFor(day);
-        if (info && info.lines.length) showTooltip(event, day, info.lines);
+        const lines = tooltipFor(period.key);
+        if (lines.length) showTooltip(event, period.full, lines);
         rect.classList.add("hot");
       };
       rect.addEventListener("pointermove", enter);
       rect.addEventListener("mousemove", enter);
-      rect.addEventListener("focus", (e) => {
+      rect.addEventListener("focus", () => {
         const box = rect.getBoundingClientRect();
         enter({ clientX: box.left + box.width / 2, clientY: box.top + 40 });
       });
       const leave = () => { hideTooltip(); rect.classList.remove("hot"); };
       rect.addEventListener("pointerleave", leave);
       rect.addEventListener("mouseleave", leave);
-      rect.addEventListener("blur", () => { hideTooltip(); rect.classList.remove("hot"); });
+      rect.addEventListener("blur", leave);
     });
   }
 
   const GAP = 2;
 
-  /** Stacked columns: one stack per day, one segment per series. */
-  function stackedBars(host, days, series, format) {
-    const totals = days.map((day) => sum(series.map((s) => s.byDay[day] || 0)));
+  function stackedBars(host, periods, series, format, options = {}) {
+    const totals = periods.map((period) => (
+      sumMeasured(series.map((item) => item.byPeriod[period.key])) || 0
+    ));
     const max = niceMax(Math.max(...totals, 0));
-    const ctx = frame(host, days, max, format.axis);
+    const ctx = frame(host, periods, 0, max, format.axis);
     const barW = Math.min(24, ctx.band * 0.62);
-    days.forEach((day, index) => {
+    periods.forEach((period, index) => {
       let baseline = ctx.y(0);
-      series.forEach((s) => {
-        const value = s.byDay[day] || 0;
-        if (!value) return;
+      series.forEach((item) => {
+        const value = item.byPeriod[period.key];
+        if (value === null || value === undefined || value === 0) return;
         const top = baseline - (value / max) * ctx.plotH;
         const height = Math.max(1, baseline - top - GAP);
         el("rect", {
-          x: PAD.left + ctx.band * index + (ctx.band - barW) / 2, y: top, width: barW, height,
-          rx: 4, fill: s.color, class: "bar",
+          x: PAD.left + ctx.band * index + (ctx.band - barW) / 2,
+          y: top,
+          width: barW,
+          height,
+          rx: 4,
+          fill: item.color,
+          class: "bar",
         }, ctx.marks);
         baseline = top;
       });
     });
-    hitColumns(ctx, days, (day) => ({
-      lines: series.filter((s) => s.byDay[day]).map((s) => ({ color: s.color, value: format.value(s.byDay[day]), label: s.label })),
-    }));
+    const tooltipSeries = options.tooltipSeries || series;
+    hitColumns(ctx, periods, (key) => tooltipLines(key, tooltipSeries, format));
   }
 
-  /** Grouped columns: two or three series side by side, same unit, one axis. */
-  function groupedBars(host, days, series, format) {
-    const max = niceMax(Math.max(...days.map((day) => Math.max(...series.map((s) => s.byDay[day] || 0))), 0));
-    const ctx = frame(host, days, max, format.axis);
+  function groupedBars(host, periods, series, format, options = {}) {
+    const max = niceMax(Math.max(...periods.map((period) => (
+      Math.max(...series.map((item) => item.byPeriod[period.key] || 0))
+    )), 0));
+    const ctx = frame(host, periods, 0, max, format.axis);
     const slot = Math.min(24, (ctx.band * 0.72) / series.length);
-    days.forEach((day, index) => {
+    periods.forEach((period, index) => {
       const groupWidth = slot * series.length;
-      series.forEach((s, position) => {
-        const value = s.byDay[day];
-        if (!value) return;
+      series.forEach((item, position) => {
+        const value = item.byPeriod[period.key];
+        if (value === null || value === undefined || value === 0) return;
         const top = ctx.y(value);
         el("rect", {
           x: PAD.left + ctx.band * index + (ctx.band - groupWidth) / 2 + position * slot,
-          y: top, width: Math.max(2, slot - GAP), height: Math.max(1, ctx.y(0) - top),
-          rx: 4, fill: s.color, class: "bar",
+          y: top,
+          width: Math.max(2, slot - GAP),
+          height: Math.max(1, ctx.y(0) - top),
+          rx: 4,
+          fill: item.color,
+          class: "bar",
         }, ctx.marks);
       });
     });
-    hitColumns(ctx, days, (day) => ({
-      lines: series.map((s) => ({ color: s.color, value: format.value(s.byDay[day] ?? null), label: s.label })),
-    }));
+    const tooltipSeries = options.tooltipSeries || series;
+    hitColumns(ctx, periods, (key) => tooltipLines(key, tooltipSeries, format));
   }
 
-  /** Lines with end markers; gaps where a value is not measurable. */
-  function lines(host, days, series, format) {
-    const values = series.flatMap((s) => days.map((d) => s.byDay[d]).filter((v) => v !== null && v !== undefined));
-    const max = niceMax(Math.max(...values, 0));
-    const ctx = frame(host, days, max, format.axis);
-    series.forEach((s) => {
+  function lines(host, periods, series, format, options = {}) {
+    const values = series.flatMap((item) => (
+      periods.map((period) => item.byPeriod[period.key])
+        .filter((value) => value !== null && value !== undefined)
+    ));
+    const bounds = options.signed
+      ? signedBounds(values)
+      : { min: 0, max: niceMax(Math.max(...values, 0)) };
+    const ctx = frame(host, periods, bounds.min, bounds.max, format.axis);
+    series.forEach((item) => {
       let path = "";
       let open = false;
-      days.forEach((day, index) => {
-        const value = s.byDay[day];
+      periods.forEach((period, index) => {
+        const value = item.byPeriod[period.key];
         const x = PAD.left + ctx.band * (index + 0.5);
-        if (value === null || value === undefined) { open = false; return; }
+        if (value === null || value === undefined) {
+          open = false;
+          return;
+        }
         path += `${open ? "L" : "M"}${x} ${ctx.y(value)}`;
         open = true;
       });
-      if (path) el("path", { d: path, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, ctx.marks);
-      days.forEach((day, index) => {
-        const value = s.byDay[day];
+      if (path) {
+        el("path", {
+          d: path,
+          fill: "none",
+          stroke: item.color,
+          "stroke-width": item.width || 2,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+        }, ctx.marks);
+      }
+      periods.forEach((period, index) => {
+        const value = item.byPeriod[period.key];
         if (value === null || value === undefined) return;
-        el("circle", { cx: PAD.left + ctx.band * (index + 0.5), cy: ctx.y(value), r: 4, fill: s.color, class: "dot" }, ctx.marks);
+        el("circle", {
+          cx: PAD.left + ctx.band * (index + 0.5),
+          cy: ctx.y(value),
+          r: item.radius || 4,
+          fill: item.color,
+          class: "dot",
+        }, ctx.marks);
       });
     });
-    hitColumns(ctx, days, (day) => ({
-      lines: series.filter((s) => s.byDay[day] !== null && s.byDay[day] !== undefined)
-        .map((s) => ({ color: s.color, value: format.value(s.byDay[day]), label: s.label })),
-    }));
+    const tooltipSeries = options.tooltipSeries || series;
+    hitColumns(ctx, periods, (key) => tooltipLines(key, tooltipSeries, format));
   }
 
   /* ------------------------------------------------------------------- panels */
 
   function legend(host, series) {
     host.textContent = "";
-    series.forEach((s) => {
-      const item = document.createElement("button");
-      item.className = "key" + (state.hidden.has(s.key) ? " off" : "");
-      item.type = "button";
+    series.forEach((item) => {
+      const button = document.createElement("button");
+      button.className = "key" + (state.hidden.has(item.key) ? " off" : "");
+      button.type = "button";
       const swatch = document.createElement("i");
-      swatch.style.background = s.color;
+      swatch.style.background = item.color;
       const label = document.createElement("span");
-      label.textContent = s.label;
-      item.append(swatch, label);
-      item.addEventListener("click", () => {
-        if (state.hidden.has(s.key)) state.hidden.delete(s.key); else state.hidden.add(s.key);
+      label.textContent = item.label;
+      button.append(swatch, label);
+      button.addEventListener("click", () => {
+        if (state.hidden.has(item.key)) state.hidden.delete(item.key);
+        else state.hidden.add(item.key);
         render();
       });
-      host.appendChild(item);
+      host.appendChild(button);
     });
   }
 
-  function byDayFor(list, days, pick) {
+  function byPeriodFor(list, periods, pick) {
     const map = Object.create(null);
-    days.forEach((day) => { map[day] = null; });
+    periods.forEach((period) => { map[period.key] = null; });
     list.forEach((row) => {
+      const key = periodKey(row.date);
+      if (!(key in map)) return;
       const value = pick(row);
       if (value === null || value === undefined) return;
-      map[row.date] = (map[row.date] || 0) + value;
+      map[key] = (map[key] === null ? 0 : map[key]) + value;
     });
     return map;
   }
 
-  function panel(id, days, allSeries, format, kind) {
-    const host = document.querySelector(`#${id} .plot`);
-    const keys = document.querySelector(`#${id} .keys`);
-    // a series with nothing in this slice is not a legend entry — it would read as "zero"
-    const series = allSeries.filter((s) => days.some((day) => {
-      const value = s.byDay[day];
-      return value !== null && value !== undefined && value !== 0;
-    }));
-    const visible = series.filter((s) => !state.hidden.has(s.key));
-    legend(keys, series);
-    if (!days.length || !visible.length) {
-      host.textContent = "";
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "Nothing to plot in this slice.";
-      host.appendChild(empty);
-      return;
-    }
-    ({ stacked: stackedBars, grouped: groupedBars, line: lines })[kind](host, days, visible, format);
+  function dailyValues(list, pick) {
+    const map = Object.create(null);
+    list.forEach((row) => {
+      const value = pick(row);
+      if (value === null || value === undefined) return;
+      map[row.date] = (map[row.date] === undefined ? 0 : map[row.date]) + value;
+    });
+    return map;
   }
 
-  const FORMAT_EUR = { axis: (v) => "€" + (v >= 100 ? Math.round(v) : v.toFixed(v < 10 ? 1 : 0)), value: (v) => eur(v) };
-  const FORMAT_INT = { axis: (v) => String(Math.round(v)), value: (v) => int(v) };
-  const FORMAT_RATIO = { axis: (v) => v.toFixed(v < 10 ? 1 : 0), value: (v) => ratio(v) };
+  function averageDailyByPeriod(list, periods, pick) {
+    const daily = dailyValues(list, pick);
+    const values = Object.create(null);
+    const measuredDays = Object.create(null);
+    periods.forEach((period) => {
+      const days = Object.keys(daily).filter((date) => date >= period.start && date <= period.end);
+      measuredDays[period.key] = days.length;
+      values[period.key] = days.length
+        ? days.reduce((total, date) => total + daily[date], 0) / days.length
+        : null;
+    });
+    return { values, measuredDays };
+  }
+
+  function ratioMap(numerator, denominator, periods, multiplier = 1) {
+    const map = Object.create(null);
+    periods.forEach((period) => {
+      const top = numerator[period.key];
+      const bottom = denominator[period.key];
+      map[period.key] = top === null || top === undefined || !bottom
+        ? null
+        : (top / bottom) * multiplier;
+    });
+    return map;
+  }
+
+  function measuredSeries(series, periods) {
+    return series.filter((item) => periods.some((period) => {
+      const value = item.byPeriod[period.key];
+      return value !== null && value !== undefined;
+    }));
+  }
+
+  function emptyState(host, message) {
+    host.textContent = "";
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = message;
+    host.appendChild(empty);
+  }
+
+  function drawPanel(id, periods, allSeries, format, kind, options = {}) {
+    const host = document.querySelector(`#${id} .plot`);
+    const keys = document.querySelector(`#${id} .keys`);
+    const series = measuredSeries(allSeries, periods);
+    const visible = series.filter((item) => !state.hidden.has(item.key));
+    legend(keys, series);
+    if (!periods.length || !visible.length) {
+      emptyState(host, "Nothing to plot in this slice.");
+      return;
+    }
+    const draw = { stacked: stackedBars, grouped: groupedBars, line: lines }[kind];
+    draw(host, periods, visible, format, options);
+  }
+
+  const FORMAT_EUR = {
+    axis: (value) => "€" + (Math.abs(value) >= 100
+      ? Math.round(value)
+      : value.toFixed(Math.abs(value) < 10 ? 1 : 0)),
+    value: eur,
+  };
+  const FORMAT_INT = { axis: (value) => String(Math.round(value)), value: int };
+  const FORMAT_AVG = { axis: (value) => decimal(value, 1), value: (value) => decimal(value, 1) };
+  const FORMAT_PCT = {
+    axis: (value) => `${Math.round(value)}%`,
+    value: pct,
+  };
 
   function kpis(list) {
-    const paid = list.filter((r) => r.is_paid);
-    const spend = sum(paid.map((r) => r.spend_eur));
-    const installs = sum(paid.map((r) => r.installs));
-    const revenue = sum(list.map((r) => r.revenue_eur));
-    const credits = sum(list.map((r) => eventValue(r, "credit_used")));
-    const registrations = sum(list.map((r) => eventValue(r, "af_complete_registration")));
+    const paid = list.filter((row) => row.is_paid);
+    const spend = sumMeasured(paid.map((row) => row.spend_eur));
+    const installs = sumMeasured(paid.map((row) => row.installs));
+    const revenue = sumMeasured(list.map((row) => row.revenue_eur));
+    const credits = sumMeasured(list.map((row) => userValue(row, "credit_used")));
+    const registrations = sumMeasured(list.map((row) => userValue(row, "af_complete_registration")));
     const tiles = [
       { label: "Paid spend", value: eur(spend), note: "native exports" },
       { label: "Paid installs", value: int(installs), note: "platform export (native)" },
-      { label: "Blended CPI", value: installs >= 3 ? eur(div(spend, installs)) : "—", note: "hidden below 3 installs" },
+      {
+        label: "Blended CPI",
+        value: installs !== null && installs >= 3 ? eur(div(spend, installs)) : "—",
+        note: "hidden below 3 installs",
+      },
       { label: "Revenue", value: eur(revenue), note: "gross, on activity date" },
-      { label: "credit_used", value: int(credits), note: "unique users, attribution date" },
-      { label: "Registrations", value: int(registrations), note: "unique users, attribution date" },
+      { label: "credit_used", value: int(credits), note: "sum of daily unique users, attribution date" },
+      { label: "Registrations", value: int(registrations), note: "sum of daily unique users, attribution date" },
     ];
     const host = document.getElementById("kpis");
     host.textContent = "";
@@ -337,17 +574,103 @@
     });
   }
 
+  function paidRoi(paidRows, periods) {
+    const spendDaily = dailyValues(paidRows, (row) => num(row.spend_eur));
+    const revenueDaily = dailyValues(paidRows, (row) => num(row.revenue_eur));
+    const roi = Object.create(null);
+    const coveredSpend = Object.create(null);
+    const coveredRevenue = Object.create(null);
+    const coverageLabel = Object.create(null);
+    periods.forEach((period) => {
+      const spendDates = Object.keys(spendDaily).filter((date) => (
+        date >= period.start && date <= period.end && spendDaily[date] !== null
+      ));
+      const coveredDates = spendDates.filter((date) => revenueDaily[date] !== undefined);
+      const spend = sumMeasured(coveredDates.map((date) => spendDaily[date]));
+      const revenue = sumMeasured(coveredDates.map((date) => revenueDaily[date]));
+      coveredSpend[period.key] = spend;
+      coveredRevenue[period.key] = revenue;
+      roi[period.key] = spend ? ((revenue - spend) / spend) * 100 : null;
+      coverageLabel[period.key] = coveredDates.length < spendDates.length
+        ? `paid ROI · partial revenue coverage ${coveredDates.length}/${spendDates.length}d`
+        : "paid ROI";
+    });
+    return { roi, coveredSpend, coveredRevenue, coverageLabel };
+  }
+
+  function moneyPanel(periods, paidRows) {
+    const root = document.querySelector("#chart-money .plot");
+    const keys = document.querySelector("#chart-money .keys");
+    root.textContent = "";
+    root.classList.add("combo");
+    const moneyHost = document.createElement("div");
+    moneyHost.className = "plot-main";
+    const roiCaption = document.createElement("div");
+    roiCaption.className = "subplot-caption";
+    roiCaption.textContent = "Paid ROI";
+    const roiHost = document.createElement("div");
+    roiHost.className = "plot-secondary";
+    root.append(moneyHost, roiCaption, roiHost);
+
+    const spend = byPeriodFor(paidRows, periods, (row) => num(row.spend_eur));
+    const revenue = byPeriodFor(paidRows, periods, (row) => num(row.revenue_eur));
+    const roiData = paidRoi(paidRows, periods);
+    const moneySeries = [
+      {
+        key: "money:spend", label: "paid spend", color: "var(--s1)",
+        byPeriod: spend, format: FORMAT_EUR,
+      },
+      {
+        key: "money:revenue", label: "paid revenue", color: "var(--s2)",
+        byPeriod: revenue, format: FORMAT_EUR,
+      },
+    ];
+    const roiSeries = [{
+      key: "money:roi",
+      label: "paid ROI",
+      color: "var(--s3)",
+      byPeriod: roiData.roi,
+      format: FORMAT_PCT,
+      tooltipLabel: (key) => roiData.coverageLabel[key],
+      width: 2.2,
+    }];
+    const allSeries = measuredSeries([...moneySeries, ...roiSeries], periods);
+    legend(keys, allSeries);
+    const visibleMoney = moneySeries.filter((item) => (
+      !state.hidden.has(item.key) && measuredSeries([item], periods).length
+    ));
+    const visibleRoi = roiSeries.filter((item) => (
+      !state.hidden.has(item.key) && measuredSeries([item], periods).length
+    ));
+    const visibleAll = [...visibleMoney, ...visibleRoi];
+    if (visibleMoney.length) {
+      groupedBars(moneyHost, periods, visibleMoney, FORMAT_EUR, { tooltipSeries: visibleAll });
+    } else {
+      emptyState(moneyHost, "Nothing to plot in this slice.");
+    }
+    if (visibleRoi.length) {
+      lines(roiHost, periods, visibleRoi, FORMAT_PCT, {
+        signed: true,
+        tooltipSeries: visibleAll,
+      });
+    } else {
+      emptyState(roiHost, "ROI is not measurable in this slice.");
+    }
+  }
+
   function table(list) {
     const host = document.getElementById("table-host");
-    if (!host) return;  // the shareable build ships charts only
+    if (!host) return;
     host.textContent = "";
     const table = document.createElement("table");
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
-    const columns = ["date", "platform", "channel_display", "campaign_name", "spend_eur", "installs",
+    const columns = [
+      "date", "platform", "channel_display", "campaign_name", "spend_eur", "installs",
       "installs_source", "installs_native", "installs_af",
-      "af_complete_registration_events", "credit_used_events", "af_purchase_events",
-      "revenue_eur", "cpi_eur", "roas_daily_activity", "flags"];
+      "af_complete_registration_users", "credit_used_users", "af_purchase_users",
+      "revenue_eur", "cpi_eur", "roas_daily_activity", "flags",
+    ];
     columns.forEach((column) => {
       const cell = document.createElement("th");
       cell.textContent = column;
@@ -360,7 +683,9 @@
       columns.forEach((column) => {
         const cell = document.createElement("td");
         const value = row[column];
-        cell.textContent = Array.isArray(value) ? value.join(" ") : (value === null || value === undefined ? "—" : String(value));
+        cell.textContent = Array.isArray(value)
+          ? value.join(" ")
+          : (value === null || value === undefined ? "—" : String(value));
         line.appendChild(cell);
       });
       body.appendChild(line);
@@ -371,78 +696,198 @@
 
   function render() {
     const list = filtered();
-    const days = daysIn(list);
+    const periods = periodsIn(list);
     const channels = channelsIn(list);
+    const paidRows = list.filter((row) => row.is_paid);
+    panelTitles();
     kpis(list);
 
-    // `installs` is the authoritative count: platform export on paid, AppsFlyer on organic.
     const installSeries = channels.map((channel) => ({
-      key: "inst:" + channel, label: channel, color: colorOf(channel),
-      byDay: byDayFor(list.filter((r) => r.channel_display === channel), days, (r) => num(r.installs)),
+      key: "inst:" + channel,
+      label: channel,
+      color: colorOf(channel),
+      byPeriod: byPeriodFor(
+        list.filter((row) => row.channel_display === channel),
+        periods,
+        (row) => num(row.installs),
+      ),
     }));
-    panel("chart-installs", days, installSeries, FORMAT_INT, "stacked");
+    drawPanel("chart-installs", periods, installSeries, FORMAT_INT, "stacked");
 
-    const spendSeries = channels.filter((c) => c !== "Organic").map((channel) => ({
-      key: "spend:" + channel, label: channel, color: colorOf(channel),
-      byDay: byDayFor(list.filter((r) => r.channel_display === channel), days, (r) => num(r.spend_eur)),
+    const spendSeries = channels.filter((channel) => channel !== "Organic").map((channel) => ({
+      key: "spend:" + channel,
+      label: channel,
+      color: colorOf(channel),
+      byPeriod: byPeriodFor(
+        list.filter((row) => row.channel_display === channel),
+        periods,
+        (row) => num(row.spend_eur),
+      ),
     }));
-    panel("chart-spend", days, spendSeries, FORMAT_EUR, "stacked");
+    drawPanel("chart-spend", periods, spendSeries, FORMAT_EUR, "stacked");
 
-    panel("chart-money", days, [
-      { key: "money:spend", label: "spend", color: "var(--s1)", byDay: byDayFor(list, days, (r) => num(r.spend_eur)) },
-      { key: "money:revenue", label: "revenue", color: "var(--s2)", byDay: byDayFor(list, days, (r) => num(r.revenue_eur)) },
-    ], FORMAT_EUR, "grouped");
+    moneyPanel(periods, paidRows);
 
-    // Paid only: organic has no native side, so including it would inflate the AppsFlyer bar
-    // and invert the comparison this chart exists to make.
-    const paidRows = list.filter((r) => r.is_paid);
-    panel("chart-gap", days, [
-      { key: "gap:native", label: "native (platform)", color: "var(--s1)", byDay: byDayFor(paidRows, days, (r) => num(r.installs_native)) },
-      { key: "gap:af", label: "attributed (AppsFlyer)", color: "var(--s2)", byDay: byDayFor(paidRows, days, (r) => num(r.installs_af)) },
-    ], FORMAT_INT, "grouped");
-
-    const cpiSeries = channels.filter((c) => c !== "Organic").map((channel) => {
-      const spend = byDayFor(list.filter((r) => r.channel_display === channel), days, (r) => num(r.spend_eur));
-      const installs = byDayFor(list.filter((r) => r.channel_display === channel), days, (r) => num(r.installs));
-      const byDay = Object.create(null);
-      days.forEach((day) => { byDay[day] = installs[day] ? div(spend[day] || 0, installs[day]) : null; });
-      return { key: "cpi:" + channel, label: channel, color: colorOf(channel), byDay };
+    const native = byPeriodFor(paidRows, periods, (row) => num(row.installs_native));
+    const attributed = byPeriodFor(paidRows, periods, (row) => num(row.installs_af));
+    const coverage = ratioMap(attributed, native, periods, 100);
+    const coverageSeries = [{
+      key: "coverage:af",
+      label: "AppsFlyer coverage",
+      color: "var(--s2)",
+      byPeriod: coverage,
+      format: FORMAT_PCT,
+    }];
+    const coverageTooltip = [
+      {
+        key: "coverage:native", label: "native paid installs", color: "var(--s1)",
+        byPeriod: native, format: FORMAT_INT,
+      },
+      {
+        key: "coverage:af-count", label: "AppsFlyer attributed installs", color: "var(--s2)",
+        byPeriod: attributed, format: FORMAT_INT,
+      },
+      ...coverageSeries,
+    ];
+    drawPanel("chart-gap", periods, coverageSeries, FORMAT_PCT, "line", {
+      tooltipSeries: coverageTooltip,
     });
-    panel("chart-cpi", days, cpiSeries, FORMAT_EUR, "line");
 
-    const eventSeries = Object.keys(EVENT_LABEL).map((event) => ({
-      key: "ev:" + event, label: EVENT_LABEL[event], color: EVENT_COLOR[event],
-      byDay: byDayFor(list, days, (r) => eventValue(r, event)),
-    }));
-    panel("chart-events", days, eventSeries, FORMAT_INT, "stacked");
+    const cpiSeries = channels.filter((channel) => channel !== "Organic").map((channel) => {
+      const channelRows = list.filter((row) => row.channel_display === channel);
+      const spend = byPeriodFor(channelRows, periods, (row) => num(row.spend_eur));
+      const installs = byPeriodFor(channelRows, periods, (row) => num(row.installs));
+      return {
+        key: "cpi:" + channel,
+        label: channel,
+        color: colorOf(channel),
+        byPeriod: ratioMap(spend, installs, periods),
+      };
+    });
+    drawPanel("chart-cpi", periods, cpiSeries, FORMAT_EUR, "line");
 
-    const spendAll = byDayFor(list, days, (r) => num(r.spend_eur));
-    const creditsAll = byDayFor(list, days, (r) => eventValue(r, "credit_used"));
-    const costPerCredit = Object.create(null);
-    days.forEach((day) => { costPerCredit[day] = creditsAll[day] ? div(spendAll[day] || 0, creditsAll[day]) : null; });
-    // one unit per axis: the EUR cost only. The volume behind it lives in the events chart.
-    panel("chart-credit", days, [
-      { key: "cc:cost", label: "cost per credit_used", color: "var(--s2)", byDay: costPerCredit },
-    ], FORMAT_EUR, "line");
+    const eventSeries = Object.keys(EVENT_LABEL).map((event) => {
+      const average = averageDailyByPeriod(list, periods, (row) => userValue(row, event));
+      return {
+        key: "ev:" + event,
+        label: EVENT_LABEL[event],
+        color: EVENT_COLOR[event],
+        byPeriod: average.values,
+        format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+        tooltipLabel: (key) => state.grain === "day"
+          ? EVENT_LABEL[event]
+          : `${EVENT_LABEL[event]} · daily average · ${average.measuredDays[key]}d measured`,
+        width: event === "af_purchase" ? 2.35 : 2,
+        radius: event === "af_purchase" ? 4.35 : 4,
+      };
+    });
+    drawPanel(
+      "chart-events",
+      periods,
+      eventSeries,
+      state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+      "line",
+    );
+
+    const spendAll = byPeriodFor(list, periods, (row) => num(row.spend_eur));
+    const inventoryUsers = byPeriodFor(list, periods, (row) => userValue(row, "credit_used"));
+    const costPerInventory = ratioMap(spendAll, inventoryUsers, periods);
+    const inventorySeries = [{
+      key: "inventory:cost",
+      label: "cost per inventory",
+      color: "var(--s2)",
+      byPeriod: costPerInventory,
+      format: FORMAT_EUR,
+    }];
+    const inventoryTooltip = [
+      {
+        key: "inventory:spend", label: "cost", color: "var(--s1)",
+        byPeriod: spendAll, format: FORMAT_EUR,
+      },
+      {
+        key: "inventory:users", label: "credit_used by Unique users LTV", color: "var(--s3)",
+        byPeriod: inventoryUsers, format: FORMAT_INT,
+      },
+      ...inventorySeries,
+    ];
+    drawPanel("chart-credit", periods, inventorySeries, FORMAT_EUR, "line", {
+      tooltipSeries: inventoryTooltip,
+    });
 
     table(list);
+    const bounds = selectedBounds();
+    const custom = state.from && state.to ? " · custom range" : "";
     document.getElementById("slice").textContent =
-      `${days.length} days · ${list.length} rows · platform: ${state.platform}`;
+      `${periods.length} ${GRAIN_LABEL[state.grain]}${periods.length === 1 ? "" : "s"} · ` +
+      `${bounds.from || "—"} → ${bounds.to || "—"} · platform: ${state.platform}${custom}`;
   }
 
   /* ------------------------------------------------------------------ controls */
 
+  const fromInput = document.getElementById("date-from");
+  const toInput = document.getElementById("date-to");
+  const dateError = document.getElementById("date-error");
+  [fromInput, toInput].forEach((input) => {
+    input.min = dataMin;
+    input.max = dataMax;
+  });
+
+  function clearDateError() {
+    dateError.textContent = "";
+    fromInput.removeAttribute("aria-invalid");
+    toInput.removeAttribute("aria-invalid");
+  }
+
+  function updateCustomRange() {
+    clearDateError();
+    if (!fromInput.value || !toInput.value) return;
+    if (fromInput.value > toInput.value) {
+      dateError.textContent = "From must be before To.";
+      fromInput.setAttribute("aria-invalid", "true");
+      toInput.setAttribute("aria-invalid", "true");
+      return;
+    }
+    state.from = fromInput.value;
+    state.to = toInput.value;
+    state.days = null;
+    document.querySelectorAll("[data-range]").forEach((button) => button.classList.remove("on"));
+    render();
+  }
+
+  fromInput.addEventListener("change", updateCustomRange);
+  toInput.addEventListener("change", updateCustomRange);
+
   document.querySelectorAll("[data-range]").forEach((button) => {
     button.addEventListener("click", () => {
       state.days = Number(button.dataset.range);
-      document.querySelectorAll("[data-range]").forEach((other) => other.classList.toggle("on", other === button));
+      state.from = null;
+      state.to = null;
+      fromInput.value = "";
+      toInput.value = "";
+      clearDateError();
+      document.querySelectorAll("[data-range]").forEach((other) => (
+        other.classList.toggle("on", other === button)
+      ));
       render();
     });
   });
+
+  document.querySelectorAll("[data-grain]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.grain = button.dataset.grain;
+      document.querySelectorAll("[data-grain]").forEach((other) => (
+        other.classList.toggle("on", other === button)
+      ));
+      render();
+    });
+  });
+
   document.querySelectorAll("[data-platform]").forEach((button) => {
     button.addEventListener("click", () => {
       state.platform = button.dataset.platform;
-      document.querySelectorAll("[data-platform]").forEach((other) => other.classList.toggle("on", other === button));
+      document.querySelectorAll("[data-platform]").forEach((other) => (
+        other.classList.toggle("on", other === button)
+      ));
       render();
     });
   });

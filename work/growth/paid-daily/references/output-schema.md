@@ -27,6 +27,16 @@ Stessa logica, più: `native_spend_eur` (spend nativo sommato sulla finestra), `
 - Le colonne `_users` sono uniche **dentro il giorno**: non si sommano tra giorni. Ogni totale di periodo va ricalcolato dalle righe sorgente.
 - Le soglie di suppressione dei rapporti valgono solo nel dashboard: CSV e JSON conservano sempre il valore calcolato.
 
+## Derivate interattive del dashboard
+
+Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità selezionati. Non aggiungono né rinominano colonne nei CSV/JSON.
+
+- **Granularità:** Day usa la data; Week usa settimane ISO lunedì-domenica; Month usa mesi di calendario. I bucket ai bordi del range possono essere parziali e vengono dichiarati nel tooltip.
+- **Event users:** usa sempre le colonne `<evento>_users`. Day mostra gli utenti unici giornalieri; Week/Month mostra la media giornaliera sui giorni misurati, non un falso totale di periodo.
+- **Cost per inventory:** etichetta dashboard per `Cost / credit_used by Unique users LTV (Lifetime value)`. Sul bucket è `somma spend / somma credit_used_users giornalieri`; il tooltip dichiara cost e denominatore.
+- **Paid activity ROI:** solo righe paid, `(revenue_eur - spend_eur) / spend_eur`. `revenue_eur = 0` produce `-100%`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale.
+- **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente.
+
 ## `daily_latest.json`
 
 Le stesse righe più: `coverage` (quale metrica è misurabile a quale grana e perché no), `limits` (i vincoli di lettura, in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichiarato), `counters` (duplicati, righe fuori scope), `notes` (es. `timezone_mismatch`).

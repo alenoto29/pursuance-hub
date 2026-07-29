@@ -10,7 +10,7 @@ Non sostituisce `../paid-profitability/`: quello ragiona per **coorte** e produc
 cd work/growth/paid-daily
 python3 run_all.py --config .tmp/manifest.local.json    # pipeline 00 -> 03
 python3 00_ingest.py --config .tmp/manifest.local.json  # singolo stage (legge il .tmp/ precedente)
-python3 -m pytest tests/                                # 21 test, dalla root del progetto
+python3 -m pytest tests/                                # 30 test, dalla root del progetto
 ```
 
 `.tmp/manifest.local.json` è una copia di `config.example.json` con path assoluti agli export **fuori dal repo**. Non committare né il manifest né gli export. `outputs/` è gitignored.
@@ -23,9 +23,16 @@ python3 -m pytest tests/                                # 21 test, dalla root de
 | `outputs/daily_<run-date>.csv` | snapshot datato: serve a vedere se un giorno passato è cambiato tra due run |
 | `outputs/period_campaign.csv` | grana campagna sulla finestra del partners report — **l'unico posto dove i costi per credito paid esistono oggi** |
 | `outputs/daily_latest.json` | stesse righe + lineage, counter, coverage, limiti |
-| `outputs/dashboard.html` | pagina standalone e **interattiva**, zero asset esterni: 7 grafici + KPI + matrice di copertura |
+| `outputs/dashboard.html` | pagina standalone e **interattiva**, zero asset esterni: 7 pannelli chart-first + KPI |
 
-Il dashboard è chart-first: filtri (range 7/30/90/All, piattaforma All/iOS/Android) in una riga sopra, che riscalano **tutto** insieme; tooltip su ogni giorno con tutte le serie; legenda cliccabile per accendere/spegnere una serie; dark mode; tabella collassata in fondo (accessibilità, non è il deliverable). Il colore segue l'entità: filtrare non ricolora le serie superstiti. Sorgente del runtime: `dashboard.js`, inlinato nell'HTML a build time.
+Il dashboard è chart-first. Tre controlli indipendenti riscalano **tutto** insieme: range 7/30/90/All, granularità Day/Week/Month e calendario From/To inclusivo; il filtro piattaforma resta All/iOS/Android. Le settimane sono ISO lunedì-domenica, i mesi sono di calendario e i periodi incompleti restano visibili come `partial`. Tooltip, legenda toggle, dark mode e colori stabili per entità restano invariati. La tabella non è nel file condivisibile: i CSV sono il livello di dettaglio. Sorgente del runtime: `dashboard.js`, inlinato nell'HTML a build time.
+
+Metriche e visualizzazioni dashboard-only:
+
+- `Users by event` usa tre linee non stacked di utenti unici (`registrations`, `credit users`, `purchasers`). Day mostra il valore giornaliero; Week/Month mostrano la media giornaliera sui soli giorni misurati, perché gli utenti unici non sono sommabili con sicurezza tra date.
+- `Cost per inventory` è l'etichetta business del grafico; la formula mostrata è esattamente `Cost / credit_used by Unique users LTV (Lifetime value)`. Le colonne tecniche restano `credit_used_*` e `cost_per_credit_used_eur`.
+- `Paid spend, revenue & ROI` esclude Organic. Spend e revenue restano barre EUR; la linea allineata è `ROI = (revenue - spend) / spend`, può scendere sotto zero e resta vuota se la revenue paid non è misurata. È activity-date ROI, non cohort ROI.
+- `AppsFlyer attribution coverage` è una linea percentuale paid-only: `installs_af / installs_native * 100`. Week/Month ricalcolano il rapporto sui totali, non mediano le percentuali; valori oltre 100% non vengono nascosti.
 
 ## Semantica che i test difendono
 
@@ -68,7 +75,7 @@ Deciso 2026-07-29. Su Apple Ads e Google Ads l'export della piattaforma è **la 
 
 - `installs` = conteggio autorevole → nativo dove la piattaforma ha riportato qualcosa, AppsFlyer dove no. `installs_source` (`native` / `appsflyer` / `none`) dice sempre quale è stato usato.
 - `cpi_eur` e `revenue_per_install_eur` usano `installs`. `cpi_attributed_eur` resta accanto come vista attribuzione.
-- `installs_native` e `installs_af` restano entrambe in colonna: il grafico "Native vs attributed" mostra quanto sta perdendo l'attribuzione.
+- `installs_native` e `installs_af` restano entrambe in colonna: il grafico `AppsFlyer attribution coverage` mostra quale quota percentuale degli install nativi è visibile in AppsFlyer.
 - **Organic non ha lato nativo** → resta AppsFlyer, per costruzione.
 - Eventi, ricavi e crediti non esistono lato piattaforma: quelli restano AppsFlyer, unica fonte disponibile.
 

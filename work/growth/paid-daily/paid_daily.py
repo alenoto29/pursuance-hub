@@ -972,11 +972,11 @@ def _fmt(value, digits=2, dash="—"):
 PANELS = [
     ("chart-installs", "Installs per day", "Platform export on paid channels (the source of truth for delivery), AppsFlyer on organic. Stacked by channel."),
     ("chart-spend", "Spend per day", "Native platform spend, stacked by channel. Organic has no cost and is absent by construction."),
-    ("chart-money", "Spend vs revenue", "Both in EUR on one axis. Revenue sits on the day the purchase happened, not on the day its buyer was acquired."),
-    ("chart-gap", "Native vs attributed installs — paid only", "What Apple Ads and Google Ads counted against what AppsFlyer attributed to them. Organic is excluded: it has no platform side, and counting it here would make attribution look larger than delivery."),
+    ("chart-money", "Paid spend, revenue & ROI", "Paid channels only. Spend and revenue stay in EUR; the aligned ROI line is (revenue − spend) / spend. This is activity-date ROI, not cohort ROI."),
+    ("chart-gap", "AppsFlyer attribution coverage", "Share of native paid installs visible in AppsFlyer: attributed installs / platform installs. The weighted rate is not capped at 100%; tooltip counts show the numerator and denominator."),
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
-    ("chart-events", "Events per day", "Unique users per event, on attribution dates — the day the user was acquired, not the day the event fired. Transcribed from the AppsFlyer dashboard, which is the only place paid events are readable today."),
-    ("chart-credit", "Cost per credit_used", "Spend on a day divided by the credits consumed by users attributed to that day. Spend and credits sit on different date bases, so read it as a level, not as a same-day ratio."),
+    ("chart-events", "Users by event per day", "Three non-stacked lines of unique users on attribution dates. Week and Month show the daily average over measured days because unique users cannot be safely summed across dates."),
+    ("chart-credit", "Cost per inventory", "Cost / credit_used by Unique users LTV (Lifetime value). Cost and credit users sit on different date bases, so read this as a level, not as a same-day ratio."),
 ]
 
 STYLE = """
@@ -1013,6 +1013,13 @@ button{font:inherit;font-size:13px;color:var(--ink-2);background:var(--surface);
   border-radius:999px;padding:5px 12px;cursor:pointer}
 button:hover{border-color:var(--axis)}
 button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.calendar{gap:5px}
+.calendar label{font-size:11px;color:var(--muted)}
+.calendar input{font:inherit;font-size:12px;color:var(--ink-2);background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-width:126px;color-scheme:light dark}
+.calendar input:hover,.calendar input:focus{border-color:var(--axis);outline:none}
+.calendar input[aria-invalid=true]{border-color:#c4513d}
+.date-error{font-size:11px;color:#b8432f;min-height:16px}
 #slice{margin-left:auto;font-size:12px;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:0 0 22px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
@@ -1025,6 +1032,11 @@ button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .panel h3{font-size:14px;margin:0 0 2px}
 .panel .sub{font-size:12px;color:var(--muted);margin:0 0 10px;max-width:62ch}
 .plot{height:250px;width:100%}
+.plot.combo{height:390px}
+.plot-main{height:238px;width:100%}
+.plot-secondary{height:126px;width:100%}
+.subplot-caption{height:20px;padding:2px 0 0 50px;color:var(--muted);font-size:10px;
+  text-transform:uppercase;letter-spacing:.05em}
 .plot svg{display:block}
 .grid line.grid{stroke:var(--grid);stroke-width:1}
 line.grid{stroke:var(--grid);stroke-width:1}
@@ -1062,7 +1074,10 @@ summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
 #table-host th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .empty{color:var(--muted);font-size:13px;padding:24px 0}
 footer{color:var(--muted);font-size:12px;margin-top:34px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.plot{height:220px}}
+@media(max-width:720px){#slice{width:100%;margin-left:0}.calendar{flex-wrap:wrap}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.plot{height:220px}
+  .plot.combo{height:350px}.plot-main{height:210px}.plot-secondary{height:114px}
+  .controls{position:static}.calendar input{min-width:118px}}
 """
 
 
@@ -1090,6 +1105,14 @@ def build_dashboard(data, config):
     <button type='button' data-range='30' class='on'>30d</button>
     <button type='button' data-range='90'>90d</button>
     <button type='button' data-range='0'>All</button></div>
+  <div class='group'><span class='name'>Grain</span>
+    <button type='button' data-grain='day' class='on'>Day</button>
+    <button type='button' data-grain='week'>Week</button>
+    <button type='button' data-grain='month'>Month</button></div>
+  <div class='group calendar'><span class='name'>Calendar</span>
+    <label for='date-from'>From</label><input id='date-from' type='date'>
+    <label for='date-to'>To</label><input id='date-to' type='date'>
+    <span class='date-error' id='date-error' role='status'></span></div>
   <div class='group'><span class='name'>Platform</span>
     <button type='button' data-platform='all' class='on'>All</button>
     <button type='button' data-platform='ios'>iOS</button>
@@ -1100,7 +1123,7 @@ def build_dashboard(data, config):
 <div class='kpis' id='kpis'></div>
 <div class='grid'>{panels}</div>
 
-<footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events are unique users on attribution dates, transcribed from the AppsFlyer dashboard; revenue is gross and sits on the day the purchase happened, so the two are on different date bases. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
+<footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events are unique users on attribution dates, transcribed from the AppsFlyer dashboard; revenue is gross and sits on the day the purchase happened, so the two are on different date bases. Paid ROI is activity-date ROI, not cohort ROI, and stays unavailable when paid revenue is not measured. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
 </div>
 <div id='tooltip' hidden></div>
 <script>window.__PAID_DAILY__ = {payload};</script>

@@ -4,11 +4,32 @@ Run from the project root: python3 -m pytest tests/
 """
 import json
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 import paid_daily as pd
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+
+class BalancedHTMLParser(HTMLParser):
+    """Minimal balance check for the generated standalone shell."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+            "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            raise AssertionError(f"unexpected closing tag </{tag}>")
+        self.stack.pop()
 
 
 class PrimitiveTests(unittest.TestCase):
@@ -178,6 +199,35 @@ class PipelineTests(unittest.TestCase):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
         pd.privacy_scan(rendered, "dashboard")
         self.assertIn("roas_daily_activity", rendered)
+
+    def test_dashboard_exposes_period_calendar_and_monitoring_controls(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertIn("data-grain='day'", rendered)
+        self.assertIn("data-grain='week'", rendered)
+        self.assertIn("data-grain='month'", rendered)
+        self.assertIn("id='date-from' type='date'", rendered)
+        self.assertIn("id='date-to' type='date'", rendered)
+        self.assertIn("Paid spend, revenue &amp; ROI", rendered)
+        self.assertIn("AppsFlyer attribution coverage", rendered)
+        self.assertIn("Cost per inventory", rendered)
+        self.assertIn("Cost / credit_used by Unique users LTV (Lifetime value)", rendered)
+
+    def test_empty_dashboard_is_a_valid_private_aggregate_shell(self):
+        rendered = pd.build_dashboard(
+            {"daily_rows": [], "run_date": "2026-07-29"},
+            {"date_end": "2026-07-28"},
+        )
+        pd.privacy_scan(rendered, "empty dashboard")
+        self.assertTrue(rendered.startswith("<!doctype html>"))
+        self.assertIn("window.__PAID_DAILY__", rendered)
+        self.assertIn('"daily_rows": []', rendered)
+
+    def test_dashboard_html_tags_are_balanced(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        parser = BalancedHTMLParser()
+        parser.feed(rendered)
+        parser.close()
+        self.assertEqual(parser.stack, [])
 
 
 if __name__ == "__main__":
