@@ -18,6 +18,7 @@ Lavoro del ruolo **growth** (da lug 2026, prima SEO). Focus: acquisizione paid m
 | `appsflyer/Appsflyer_docs/` | Generatori DOCX/SVG in Node (`build_*.js` + `node_modules` committati, dep `docx`). Ogni doc per il manager ha il suo script versionato (`build_report3b.js`, `build_combined3.js`, …): per rigenerare un .docx si edita lo script, non il .docx. `node build_recap.js` dalla cartella |
 | `appsflyer/export/` | Export CSV AppsFlyer grezzi — **gitignored** (`.gitignore:40`), user-level, restano locali |
 | `paid-profitability/` | Pipeline Python locale 00→03 su profittabilità paid iOS FR (§ sotto). Ha README + `references/` + `openspec/` propri |
+| `paid-daily/` | Pipeline Python locale 00→03: tabella **giornaliera** giorno × piattaforma × canale × campagna, costi nativi Apple/Google uniti a mano ad attribuzione ed eventi AppsFlyer (niente ROI360). iOS + Android. Ha README + `references/` + `openspec/` + `tests/` propri (§ sotto) |
 | `ppc_weekly/` | Report settimanale PPC ("Executive Summary Growth — App EDL"): slide HTML standalone 960×540 (`@page`, CSS inline, niente asset esterni) + PPTX + PNG per settimana (W29, W30…). Nessuno script di build versionato: la slide nuova si fa copiando l'HTML della settimana prima |
 | `outputs/` | Deliverable condivisi (`growth-tracking-touchpoint.pptx`) — **gitignored** dalla regola globale `outputs/` (`.gitignore:85`) |
 
@@ -33,6 +34,23 @@ Leggere `paid-profitability/README.md` + `references/input-contracts.md` + `refe
 - **Canali** normalizzati da `channel()` su Media Source → `Apple Ads | Google App Campaigns | Meta`; il resto viene scartato. Cohort filtrata a **iOS + Country Code FR** e a `reliable_tracking_start`.
 - **Privacy gate**: `privacy_scan()` gira su ogni file in `outputs/` a fine render e solleva `InputError` se trova stringhe tipo `AppsFlyer ID`, `IDFA`, `advertising id`, `ip address`. Non aggirarlo — è il motivo per cui gli output sono aggregate-only.
 - **Catalogo acquisti**: EUR 4.99 = 1 credito, 19.99 = 5. Prezzo fuori catalogo → ricavo preservato, crediti `None` + `catalogue_mismatch` (mai indovinare).
+
+## Architettura paid-daily
+
+Leggere `paid-daily/README.md` + `references/input-contracts.md` prima di toccare. Distinto da `paid-profitability`, non lo sostituisce: quello ragiona **per coorte** e produce verdetti per canale, questo descrive **cosa è successo in un giorno** e non emette verdetti.
+
+- Stessa forma della pipeline sorella: logica in `paid_daily.py`, wrapper `00_ingest.py`…`03_render.py`, checkpoint `.tmp/0N_*.json`, manifest locale con path fuori dal repo.
+- **Grana eventi = activity date** (come i pannelli AppsFlyer): `roas_daily_activity` = ricavi del giorno / spend del giorno. Non è ROAS di coorte, e ogni output lo dichiara.
+- **Due tabelle, non una**: `daily_latest.csv` (grana piena) e `period_campaign.csv` (campagna × finestra partners report). Gli eventi paid a grana giornaliera non sono esportabili con i permessi attuali → il costo per credito paid vive nella tabella di periodo.
+- **Tre sorgenti manuali** (`manual_cost`, `manual_events`, `manual_revenue`) dichiarate nel manifest con `provenance`: eventi e ricavi trascritti dai grafici del dashboard AppsFlyer, più i giorni di spend Apple non ancora nell'export. Numeri letti da screenshot → verificare prima di usarli fuori dal team; si correggono nel CSV, non nel codice. **Gli eventi trascritti sono su attribution date**, spend e revenue sul giorno in cui sono avvenuti: `events_basis` lo dichiara riga per riga e `cost_per_credit_used` mescola due basi (livello, non rapporto same-day). Si rimuovono quando arriva il permesso raw non-organic.
+- **`date_end` nel config** (oggi `2026-07-28`): righe successive scartate e contate — il giorno in corso è parziale su tutte le fonti.
+- **Sui canali paid comanda l'export nativo** (decisione 2026-07-29): Apple Ads e Google Ads sono fonte di verità per spend/impression/click/install, AppsFlyer sotto-attribuisce. `installs` = nativo dove esiste, AppsFlyer altrove; `installs_source` lo dichiara riga per riga; `cpi_eur` usa `installs`, `cpi_attributed_eur` resta come vista attribuzione. Organic resta AppsFlyer (non ha lato nativo), e eventi/ricavi/crediti pure (la piattaforma non li ha). Interruttore `native_is_source_of_truth` nel config.
+- **Google Ads = Android** (dichiarazione di Alessandro 2026-07-29, tutto il traffico gads viene da lì): sta nel config (`google_daily.platform`, `campaign_platform`), non è inferenza. Vale anche per la campagna `EDL- IOS`.
+- **Output = dashboard interattivo**, non tabelle: 7 grafici SVG (installs, spend, spend vs revenue, native vs attributed, CPI, eventi, costo per credito) con filtri range/piattaforma che riscalano tutto, tooltip per giorno, legenda toggle, dark mode. Runtime in `dashboard.js`, inlinato a build time. Le tabelle restano nei CSV e in un `<details>` collassato.
+- **Niente inferenze silenziose**: ogni fusione o attribuzione dedotta lascia un flag (`campaign_inferred_single`, `campaign_alias_merged`, `cost_grain_account_level`, …). Vocabolario completo nel README.
+- **`None` ≠ `0`**: `safe_div` ritorna `None` su denominatore zero; riga non-paid ha `spend = None`; export assente = `not_available`; `no_activity` = export presente, giorno vuoto.
+- `media_source_raw` preservato verbatim, `channel_display` derivato (fonde `seo`+`organic`+vuoto in `Organic`) — ADR 2026-07-10.
+- Privacy gate identico: `privacy_scan` su ogni file scritto, blocca identificatori ed email. Record user-level solo in `.tmp/`.
 
 ## Stato corrente (2026-07-27)
 
@@ -61,6 +79,12 @@ Non anticipare 1 e 2 finché il secondo check non è passato: campagne su tracki
 ## Comandi
 
 ```bash
+cd work/growth/paid-daily
+python3 run_all.py --config .tmp/manifest.local.json   # pipeline end-to-end 00→03
+python3 -m pytest tests/                               # 21 test, dalla root del progetto
+```
+
+```bash
 cd work/growth/paid-profitability
 python3 run_all.py --config .tmp/manifest.local.json   # pipeline end-to-end 00→03
 python3 00_ingest.py --config .tmp/manifest.local.json # singolo stage (legge il .tmp/ precedente)
@@ -77,5 +101,8 @@ Gli export sorgente stanno **fuori dal repo**; `.tmp/` sono checkpoint locali no
 - `credit_used` e i dati Product/BI (role, outcomes) non arrivano ancora → la profittabilità full-funnel resta `measurement_blocked`. È atteso, non un bug da fixare.
 - Apple `Installs (Total)` è una metrica di delivery nativa; il denominatore delle coorti sono i **paid install AppsFlyer**. I due numeri differiscono legittimamente — non riconciliarli a forza.
 - **Niente in `work/growth/` è versionato a parte docs e codice**: `paid-profitability/outputs/`, `work/growth/outputs/` e `appsflyer/export/` sono tutti gitignored. Non contarci per la sync tra i 2 laptop — sono rigenerabili in locale.
+- **paid-daily, timezone non allineati**: Apple Ads e i dashboard export AppsFlyer sono in **UTC**, partners report e raw export in **Europe/Paris**. La pipeline non converte, segnala `timezone_mismatch`. A grana giornaliera può spostare eventi serali al giorno dopo → chiudere allineando il timezone dell'app in AppsFlyer.
+- **paid-daily, parser Apple duplicato** rispetto a `paid-profitability` (scelta consapevole: progetti indipendenti). Se cambia il formato dell'export Apple vanno toccati entrambi.
+- **paid-daily, permessi mancanti**: raw export non-organic (sblocca eventi paid daily), Google Ads segmentato per Giorno + ID campagna + OS (sblocca CPI giornaliero per campagna Google), Meta (terzo canale, oggi `not_available`).
 - `appsflyer/flows/` contiene solo `__pycache__` orfano (sorgenti `check_invariants.py` / `generate_flows_html.py` non più su disco). Non trattarlo come progetto vivo.
 - File untracked solo-locali in `appsflyer/`: study-guide.html e i draft docx per il manager usano la semantica raw vecchia → **non committare**.

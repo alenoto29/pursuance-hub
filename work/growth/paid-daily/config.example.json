@@ -1,0 +1,98 @@
+{
+  "currency": "EUR",
+  "run_date": "2026-07-29",
+  "scope": {
+    "countries": [
+      "FR"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  },
+  "catalogue": {
+    "4.99": 1,
+    "19.99": 5
+  },
+  "thresholds": {
+    "install_gap_pct": 0.25,
+    "cost_settlement_delay_days": 3,
+    "min_denominator_for_ratios": 3
+  },
+  "join_when_single_campaign": true,
+  "campaign_aliases": {},
+  "campaign_platform": {
+    "EDL- Playstore": "android",
+    "EDL- IOS": "android"
+  },
+  "sources": {
+    "apple_daily": {
+      "path": "/absolute/path/apple_daily_<campaign-id>.csv"
+    },
+    "google_daily": {
+      "paths": [
+        "/absolute/path/google_daily_account.csv"
+      ],
+      "platform": "android"
+    },
+    "google_campaign_period": {
+      "path": "/absolute/path/google_campaign_period.csv",
+      "window": [
+        "2026-07-27",
+        "2026-07-29"
+      ]
+    },
+    "af_daily_installs": [
+      {
+        "path": "/absolute/path/af_daily_installs_ios.csv",
+        "platform": "ios",
+        "timezone": "UTC"
+      },
+      {
+        "path": "/absolute/path/af_daily_installs_android.csv",
+        "platform": "android",
+        "timezone": "UTC"
+      }
+    ],
+    "af_partners_period": {
+      "path": "/absolute/path/af_partners_period.csv",
+      "window": [
+        "2026-07-22",
+        "2026-07-29"
+      ],
+      "timezone": "Europe/Paris"
+    },
+    "af_daily_purchase_count": {
+      "path": "/absolute/path/af_daily_purchase_count.csv"
+    },
+    "af_raw_installs": [
+      {
+        "path": "/absolute/path/af_raw_organic_installs.csv",
+        "timezone": "Europe/Paris",
+        "coverage": "organic only"
+      }
+    ],
+    "af_raw_events": [
+      {
+        "path": "/absolute/path/af_raw_organic_events.csv",
+        "timezone": "Europe/Paris",
+        "coverage": "organic only"
+      }
+    ],
+    "manual_cost": {
+      "path": "/absolute/path/manual_apple_cost.csv",
+      "provenance": "Apple Ads UI, days not yet in the export"
+    },
+    "manual_events": {
+      "path": "/absolute/path/manual_events.csv",
+      "provenance": "transcribed from AppsFlyer dashboard charts (unique users, attribution dates)"
+    },
+    "manual_revenue": {
+      "path": "/absolute/path/manual_revenue.csv",
+      "provenance": "transcribed from AppsFlyer revenue chart, days after the raw export window"
+    }
+  },
+  "dashboard_rows": 120,
+  "date_end": "2026-07-28",
+  "manual_platform_default": "ios"
+}

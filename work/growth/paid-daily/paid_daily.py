@@ -1,0 +1,1112 @@
+"""Daily paid table: native cost + AppsFlyer attribution/events, merged by hand (no ROI360).
+
+All logic lives here; 00_ingest.py .. 03_render.py are thin wrappers.
+Rules that the tests defend:
+  - a division by zero or by a missing denominator yields None, never 0
+  - a source that was not supplied is `not_available`, never zero performance
+  - media_source_raw is preserved verbatim; channel_display is derived
+  - nothing is inferred silently: every inference leaves a flag on the row
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import html
+import json
+import re
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+TMP = ROOT / ".tmp"
+OUT = ROOT / "outputs"
+
+FORBIDDEN = ("appsflyer id", "customer user id", "advertising id", "idfa", "idfv",
+             "imei", "android id", "ip address")
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+EVENTS = ("af_complete_registration", "credit_used", "af_purchase")
+PAID_CHANNELS = ("Apple Ads", "Google App Campaigns", "Meta")
+NO_CAMPAIGN = "__no_campaign__"
+
+
+class InputError(ValueError):
+    pass
+
+
+# ---------------------------------------------------------------- primitives
+
+def load_config(path):
+    config = json.loads(Path(path).read_text(encoding="utf-8"))
+    for key in ("currency", "run_date", "catalogue", "thresholds", "sources"):
+        if key not in config:
+            raise InputError(f"config missing required field: {key}")
+    if config["currency"] != "EUR":
+        raise InputError("config currency must be EUR")
+    return config
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+
+
+def read_checkpoint(name, produced_by):
+    path = TMP / name
+    if not path.exists():
+        raise InputError(f"missing checkpoint {name}; run {produced_by} first")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fingerprint(path):
+    p = Path(path)
+    if not p.exists():
+        raise InputError(f"source does not exist: {p}")
+    return {"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+            "modified": datetime.fromtimestamp(p.stat().st_mtime).isoformat(timespec="seconds")}
+
+
+def read_lines(path):
+    raw = Path(path).read_bytes()
+    for encoding in ("utf-8-sig", "utf-16", "latin-1"):
+        try:
+            return raw.decode(encoding).splitlines()
+        except UnicodeError:
+            continue
+    raise InputError(f"cannot decode file: {path}")
+
+
+def read_table(path, header_startswith=None):
+    """CSV reader tolerant of the preamble rows that Apple and Google put above the header."""
+    lines = read_lines(path)
+    start = 0
+    if header_startswith:
+        start = next((i for i, line in enumerate(lines) if line.lstrip('"').startswith(header_startswith)), None)
+        if start is None:
+            raise InputError(f"{Path(path).name}: header starting with {header_startswith!r} not found")
+    rows = list(csv.DictReader(lines[start:]))
+    return [r for r in rows if any((v or "").strip() for v in r.values())]
+
+
+def require(row, fields, label):
+    missing = [f for f in fields if f not in row]
+    if missing:
+        raise InputError(f"{label} missing columns: {', '.join(missing)}")
+
+
+def num(value, field="value"):
+    """EUR/percent/thousand-separated text -> float. Missing or N/A -> None (never 0)."""
+    if value is None:
+        return None
+    text = str(value).strip().replace("€", "").replace("%", "").replace(",", "").replace("\xa0", "").strip()
+    if text in ("", "--", "-", "N/A", "n/a", "None", "null"):
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        raise InputError(f"invalid numeric {field}: {value!r}")
+
+
+def num0(value, field="value"):
+    """Same as num() but a measured blank counts as a measured zero (native delivery grids)."""
+    parsed = num(value, field)
+    return 0.0 if parsed is None else parsed
+
+
+DATE_FORMATS = ("%Y-%m-%d", "%b %d, %Y", "%d/%m/%Y", "%Y-%m-%d %H:%M:%S")
+
+
+def parse_date(value, field="date"):
+    if value in (None, ""):
+        raise InputError(f"empty {field}")
+    text = str(value).strip().strip('"')
+    text = re.sub(r"^[A-Za-z]{3}, ", "", text)  # "Mon, Jul 27, 2026"
+    for fmt in DATE_FORMATS:
+        try:
+            return datetime.strptime(text[:19] if fmt.endswith("%S") else text, fmt).date().isoformat()
+        except ValueError:
+            continue
+    raise InputError(f"invalid {field}: {value!r}")
+
+
+def safe_div(a, b, digits=4):
+    if a is None or not b:
+        return None
+    return round(a / b, digits)
+
+
+def channel_display(media_source):
+    """Derived only. media_source_raw is never rewritten."""
+    m = (media_source or "").strip().lower()
+    if m in ("", "organic", "seo"):
+        return "Organic", False
+    if "apple" in m or "search ads" in m:
+        return "Apple Ads", True
+    if "google" in m or "adwords" in m:
+        return "Google App Campaigns", True
+    if m in ("meta", "facebook", "instagram", "facebook ads"):
+        return "Meta", True
+    return (media_source or "").strip(), False
+
+
+def campaign_key(campaign_id, campaign_name, aliases):
+    """Campaign ID when present, else the normalized name. Aliases fold ID/name variants together."""
+    for candidate in (campaign_id, campaign_name):
+        text = (candidate or "").strip()
+        if not text or text.lower() in ("none", "n/a"):
+            continue
+        normalized = re.sub(r"\s+", " ", text).casefold()
+        return aliases.get(text, aliases.get(normalized, normalized))
+    return NO_CAMPAIGN
+
+
+def catalogue_credits(revenue, catalogue):
+    if revenue is None:
+        return None, False
+    for price, credits in catalogue.items():
+        if abs(float(price) - revenue) < 0.01:
+            return int(credits), False
+    return None, True
+
+
+# ------------------------------------------------------------------ parsers
+
+def parse_apple_daily(path):
+    """Apple Ads 'Campaign <id> date Report': preamble carries campaign id/name/timezone."""
+    lines = read_lines(path)
+    head = "\n".join(lines[:8])
+    match = re.search(r"Campaign:\s*(.+?)\s*\(ID:\s*(\d+)\)", head)
+    if not match:
+        raise InputError(f"{Path(path).name}: campaign name/ID header not found")
+    name, campaign_id = match.group(1), match.group(2)
+    tz_match = re.search(r"Time Zone:\s*(\S+)", head)
+    rows = read_table(path, header_startswith="Period Start")
+    if rows:
+        require(rows[0], ("Period Start", "Spend", "Impressions", "Taps", "Installs (Total)"), "apple_daily")
+    records = []
+    for row in rows:
+        records.append({
+            "date": parse_date(row["Period Start"], "apple date"),
+            "platform": "ios", "channel": "Apple Ads",
+            "campaign_id": campaign_id, "campaign_name": name,
+            "spend": num0(row["Spend"], "apple spend"),
+            "impressions": num0(row["Impressions"]), "clicks": num0(row["Taps"]),
+            "installs_native": num0(row["Installs (Total)"]),
+            "cost_grain": "campaign_day",
+            "timezone": (tz_match.group(1) if tz_match else "unknown"),
+        })
+    return records, {"campaign_id": campaign_id, "campaign_name": name,
+                     "timezone": tz_match.group(1) if tz_match else "unknown"}
+
+
+def parse_google_daily(paths, platform_declared):
+    """Google Ads time-series chart export: one row per day, account level (no campaign column)."""
+    merged = {}
+    for path in paths:
+        for row in read_table(path, header_startswith="Date"):
+            require(row, ("Date",), "google_daily")
+            day = parse_date(row["Date"], "google date")
+            record = merged.setdefault(day, {
+                "date": day, "platform": platform_declared, "channel": "Google App Campaigns",
+                "campaign_id": None, "campaign_name": None,
+                "spend": None, "impressions": None, "clicks": None, "installs_native": None,
+                "cost_grain": "account_day", "timezone": "account_default",
+            })
+            for column, field in (("Cost", "spend"), ("Impr.", "impressions"),
+                                  ("Clicks", "clicks"), ("Conversions", "installs_native")):
+                if column in row:
+                    value = num(row[column], f"google {column}")
+                    if value is not None:
+                        record[field] = value
+    return sorted(merged.values(), key=lambda r: r["date"])
+
+
+def parse_google_campaign_period(path, campaign_platform, window):
+    """Google Ads campaign report: campaign level, but aggregated over the whole export window."""
+    rows = read_table(path, header_startswith="Campaign status")
+    records = []
+    for row in rows:
+        name = (row.get("Campaign") or "").strip()
+        if not name or (row.get("Campaign status") or "").startswith("Total") or name.startswith("Total"):
+            continue
+        platform = campaign_platform.get(name)
+        records.append({
+            "period_start": window[0], "period_end": window[1],
+            "platform": platform or "unknown", "channel": "Google App Campaigns",
+            "campaign_id": None, "campaign_name": name,
+            "spend": num(row.get("Cost"), "google cost"),
+            "installs_native": num(row.get("Installs")),
+            "conversions": num(row.get("Conversions")),
+            "cost_grain": "campaign_period",
+            "platform_declared": bool(platform),
+        })
+    return records
+
+
+def parse_af_daily_installs(path, platform_declared):
+    """AppsFlyer dashboard column export: media source x date x installs (no campaign dimension)."""
+    rows = read_table(path, header_startswith="Media source")
+    if rows:
+        require(rows[0], ("Media source", "Date"), "af_daily_installs")
+    records = []
+    for row in rows:
+        installs = num(row.get("Installs appsflyer"))
+        if installs is None:
+            continue
+        records.append({"date": parse_date(row["Date"], "af date"), "platform": platform_declared,
+                        "media_source_raw": row["Media source"], "installs_af": installs})
+    return records
+
+
+def parse_af_partners(path, aliases, catalogue):
+    """AppsFlyer partners report: campaign level, whole-window totals, all three events."""
+    rows = read_table(path, header_startswith="Agency/PMD")
+    if rows:
+        require(rows[0], ("Media Source (pid)", "Campaign (c)", "Installs"), "af_partners")
+    records = []
+    for row in rows:
+        source = row["Media Source (pid)"]
+        display, is_paid = channel_display(source)
+        record = {
+            "media_source_raw": source, "channel": display, "is_paid": is_paid,
+            "campaign_raw": row["Campaign (c)"],
+            "campaign_key": campaign_key(None, row["Campaign (c)"], aliases),
+            "impressions": num(row.get("Impressions")), "clicks": num(row.get("Clicks")),
+            "installs_af": num(row.get("Installs")),
+            "revenue_eur": num(row.get("Total Revenue")),
+            "cost_appsflyer_side": num(row.get("Total Cost")),
+        }
+        for event in EVENTS:
+            record[f"{event}_users"] = num(row.get(f"{event} (Unique users)"))
+            record[f"{event}_events"] = num(row.get(f"{event} (Event counter)"))
+        purchase_revenue = num(row.get("af_purchase (Sales in EUR)"))
+        record["purchase_revenue_eur"] = purchase_revenue
+        credits, mismatch = catalogue_credits(purchase_revenue, catalogue) if purchase_revenue else (None, False)
+        record["purchased_credits_if_single"] = credits
+        record["catalogue_mismatch"] = mismatch
+        records.append(record)
+    return records
+
+
+def parse_manual_cost(path):
+    """Hand-entered cost rows for days the platform export does not cover yet."""
+    rows = read_table(path, header_startswith="date")
+    records = []
+    for row in rows:
+        require(row, ("date", "channel", "platform", "spend_eur"), "manual_cost")
+        records.append({
+            "date": parse_date(row["date"], "manual cost date"),
+            "platform": row["platform"], "channel": row["channel"],
+            "campaign_id": row.get("campaign_id") or None, "campaign_name": row.get("campaign_name") or None,
+            "spend": num(row["spend_eur"], "manual spend"),
+            "impressions": num(row.get("impressions")), "clicks": num(row.get("clicks")),
+            "installs_native": num(row.get("installs_native")),
+            "cost_grain": "campaign_day", "timezone": "manual", "manual": True,
+        })
+    return records
+
+
+def parse_manual_events(path):
+    """Unique users per day/source/event, transcribed from the AppsFlyer dashboard charts.
+
+    These charts plot ATTRIBUTION dates (the install date of the user), not activity dates.
+    The basis travels with the rows so no output can pretend otherwise.
+    """
+    rows = read_table(path, header_startswith="date")
+    records = []
+    for row in rows:
+        require(row, ("date", "media_source", "event", "unique_users"), "manual_events")
+        if row["event"] not in EVENTS:
+            raise InputError(f"manual_events: unknown event {row['event']!r}")
+        records.append({"date": parse_date(row["date"], "manual event date"),
+                        "media_source_raw": row["media_source"], "event": row["event"],
+                        "users": num(row["unique_users"], "manual users"), "basis": "attribution_date"})
+    return records
+
+
+def parse_manual_revenue(path):
+    rows = read_table(path, header_startswith="date")
+    records = []
+    for row in rows:
+        require(row, ("date", "media_source", "revenue_eur"), "manual_revenue")
+        records.append({"date": parse_date(row["date"], "manual revenue date"),
+                        "media_source_raw": row["media_source"],
+                        "revenue_eur": num(row["revenue_eur"], "manual revenue")})
+    return records
+
+
+def parse_af_purchase_daily(path):
+    rows = read_table(path, header_startswith="Date")
+    column = next((c for c in (rows[0] if rows else {}) if "af_purchase" in c), None)
+    if rows and column is None:
+        raise InputError("af_purchase daily export missing an af_purchase count column")
+    return [{"date": parse_date(r["Date"], "af purchase date"), "purchase_events": num0(r[column])} for r in rows]
+
+
+def parse_af_raw(path, kind, catalogue):
+    """Raw user-level AppsFlyer export (organic only in the current permission set)."""
+    rows = read_table(path)
+    required = ("Install Time", "Media Source", "Platform", "Country Code", "AppsFlyer ID")
+    if kind == "events":
+        required += ("Event Time", "Event Name", "Event Revenue EUR")
+    if rows:
+        require(rows[0], required, f"af_raw_{kind}")
+    records = []
+    for row in rows:
+        base = {"user_id": row["AppsFlyer ID"], "media_source_raw": row["Media Source"],
+                "platform": (row["Platform"] or "").lower(), "country": row["Country Code"],
+                "campaign_raw": row.get("Campaign") or "", "campaign_id": row.get("Campaign ID") or ""}
+        if kind == "installs":
+            base["date"] = parse_date(row["Install Time"], "install time")
+        else:
+            revenue = num(row["Event Revenue EUR"])
+            credits, mismatch = catalogue_credits(revenue, catalogue) if row["Event Name"] == "af_purchase" else (None, False)
+            base.update({"date": parse_date(row["Event Time"], "event time"), "event": row["Event Name"],
+                         "event_time": row["Event Time"], "revenue_eur": revenue, "credits": credits,
+                         "catalogue_mismatch": mismatch})
+        records.append(base)
+    return records
+
+
+# ------------------------------------------------------------------- stages
+
+def stage_ingest(config_path):
+    config = load_config(config_path)
+    sources = config["sources"]
+    catalogue = config["catalogue"]
+    manifest = {"run_date": config["run_date"], "lineage": {}, "counters": defaultdict(int), "data": {}, "notes": []}
+
+    def lineage(key, path, rows, extra=None):
+        manifest["lineage"][key] = {**fingerprint(path), "rows": rows, "status": "ready", **(extra or {})}
+
+    aliases = {}
+    apple = sources.get("apple_daily")
+    if apple:
+        records, meta = parse_apple_daily(apple["path"])
+        aliases[meta["campaign_name"]] = meta["campaign_id"]
+        aliases[re.sub(r"\s+", " ", meta["campaign_name"]).casefold()] = meta["campaign_id"]
+        manifest["data"]["apple_daily"] = records
+        lineage("apple_daily", apple["path"], len(records), {"timezone": meta["timezone"], "campaign": meta})
+    else:
+        manifest["lineage"]["apple_daily"] = {"status": "not_available"}
+        manifest["data"]["apple_daily"] = []
+    aliases.update(config.get("campaign_aliases", {}))
+    manifest["campaign_aliases"] = aliases
+
+    google_daily = sources.get("google_daily")
+    if google_daily:
+        records = parse_google_daily(google_daily["paths"], google_daily.get("platform", "unknown"))
+        manifest["data"]["google_daily"] = records
+        for path in google_daily["paths"]:
+            lineage(f"google_daily::{Path(path).name}", path, len(records),
+                    {"platform_declared": google_daily.get("platform", "unknown")})
+    else:
+        manifest["lineage"]["google_daily"] = {"status": "not_available"}
+        manifest["data"]["google_daily"] = []
+
+    google_period = sources.get("google_campaign_period")
+    if google_period:
+        records = parse_google_campaign_period(google_period["path"], config.get("campaign_platform", {}),
+                                               google_period["window"])
+        manifest["data"]["google_campaign_period"] = records
+        lineage("google_campaign_period", google_period["path"], len(records), {"window": google_period["window"]})
+    else:
+        manifest["lineage"]["google_campaign_period"] = {"status": "not_available"}
+        manifest["data"]["google_campaign_period"] = []
+
+    installs = []
+    for entry in sources.get("af_daily_installs", []):
+        records = parse_af_daily_installs(entry["path"], entry["platform"])
+        installs.extend(records)
+        lineage(f"af_daily_installs::{entry['platform']}", entry["path"], len(records),
+                {"platform_declared": entry["platform"], "timezone": entry.get("timezone", "unknown")})
+    manifest["data"]["af_daily_installs"] = installs
+    if not installs:
+        manifest["lineage"]["af_daily_installs"] = {"status": "not_available"}
+
+    partners = sources.get("af_partners_period")
+    if partners:
+        records = parse_af_partners(partners["path"], aliases, catalogue)
+        manifest["data"]["af_partners_period"] = records
+        manifest["data"]["af_partners_window"] = partners["window"]
+        lineage("af_partners_period", partners["path"], len(records),
+                {"window": partners["window"], "timezone": partners.get("timezone", "unknown")})
+    else:
+        manifest["lineage"]["af_partners_period"] = {"status": "not_available"}
+        manifest["data"]["af_partners_period"] = []
+        manifest["data"]["af_partners_window"] = None
+
+    for key, parser in (("manual_cost", parse_manual_cost), ("manual_events", parse_manual_events),
+                        ("manual_revenue", parse_manual_revenue)):
+        entry = sources.get(key)
+        if not entry:
+            manifest["lineage"][key] = {"status": "not_available"}
+            manifest["data"][key] = []
+            continue
+        records = parser(entry["path"])
+        manifest["data"][key] = records
+        lineage(key, entry["path"], len(records), {"provenance": entry.get("provenance", "manual entry")})
+
+    purchases = sources.get("af_daily_purchase_count")
+    if purchases:
+        records = parse_af_purchase_daily(purchases["path"])
+        manifest["data"]["af_daily_purchase_count"] = records
+        lineage("af_daily_purchase_count", purchases["path"], len(records))
+    else:
+        manifest["lineage"]["af_daily_purchase_count"] = {"status": "not_available"}
+        manifest["data"]["af_daily_purchase_count"] = []
+
+    for kind in ("installs", "events"):
+        key = f"af_raw_{kind}"
+        gathered, seen = [], set()
+        for entry in sources.get(key, []):
+            digest = fingerprint(entry["path"])["sha256"]
+            if digest in seen:
+                manifest["counters"]["duplicate_files_skipped"] += 1
+                continue
+            seen.add(digest)
+            records = parse_af_raw(entry["path"], kind, catalogue)
+            gathered.extend(records)
+            lineage(f"{key}::{Path(entry['path']).name}", entry["path"], len(records),
+                    {"timezone": entry.get("timezone", "unknown"), "coverage": entry.get("coverage", "unknown")})
+        manifest["data"][key] = gathered
+        if not gathered:
+            manifest["lineage"][key] = {"status": "not_available"}
+
+    timezones = sorted({v.get("timezone") for v in manifest["lineage"].values() if v.get("timezone")})
+    if len(timezones) > 1:
+        manifest["notes"].append("timezone_mismatch across sources: " + ", ".join(timezones))
+    manifest["counters"] = dict(manifest["counters"])
+    write_json(TMP / "00_ingest.json", manifest)
+    return manifest
+
+
+def stage_normalize(config_path):
+    config = load_config(config_path)
+    ingest = read_checkpoint("00_ingest.json", "00_ingest.py")
+    data = ingest["data"]
+    aliases = ingest["campaign_aliases"]
+    counters = defaultdict(int)
+
+    cost_daily = []
+    for row in data["apple_daily"] + data["google_daily"] + data["manual_cost"]:
+        cost_daily.append({**row, "campaign_key": campaign_key(row.get("campaign_id"), row.get("campaign_name"), aliases)})
+
+    installs_daily = []
+    for row in data["af_daily_installs"]:
+        display, is_paid = channel_display(row["media_source_raw"])
+        installs_daily.append({**row, "channel": display, "is_paid": is_paid, "campaign_key": NO_CAMPAIGN})
+
+    # Raw user-level records give real daily events, deduplicated, FR + declared platforms only.
+    scope_countries = config.get("scope", {}).get("countries", ["FR"])
+    scope_platforms = config.get("scope", {}).get("platforms", ["ios", "android"])
+    seen = set()
+    events_daily = defaultdict(lambda: {"users": set(), "events": 0, "revenue": 0.0, "credits": 0, "mismatch": 0})
+    for row in data["af_raw_events"]:
+        if row["country"] not in scope_countries or row["platform"] not in scope_platforms:
+            counters["raw_events_out_of_scope"] += 1
+            continue
+        signature = (row["user_id"], row["event_time"], row["event"], row["revenue_eur"])
+        if signature in seen:
+            counters["duplicate_events"] += 1
+            continue
+        seen.add(signature)
+        display, _ = channel_display(row["media_source_raw"])
+        bucket = events_daily[(row["date"], row["platform"], display, row["media_source_raw"], row["event"])]
+        bucket["users"].add(row["user_id"])
+        bucket["events"] += 1
+        bucket["revenue"] += row["revenue_eur"] or 0.0
+        bucket["credits"] += row["credits"] or 0
+        bucket["mismatch"] += 1 if row["catalogue_mismatch"] else 0
+
+    events_rows = []
+    revenue_rows = []
+    for (date, platform, display, raw_source, event), bucket in events_daily.items():
+        events_rows.append({"date": date, "platform": platform, "channel": display, "media_source_raw": raw_source,
+                            "event": event, "events": bucket["events"], "users": len(bucket["users"]),
+                            "basis": "activity_date", "source": "raw_export"})
+        if event == "af_purchase":
+            revenue_rows.append({"date": date, "platform": platform, "channel": display,
+                                 "media_source_raw": raw_source, "revenue_eur": round(bucket["revenue"], 2),
+                                 "credits": bucket["credits"], "catalogue_mismatch": bucket["mismatch"],
+                                 "source": "raw_export"})
+
+    # Transcribed dashboard charts: unique users per day/source/event, on ATTRIBUTION dates.
+    # They cover the paid channels the raw export cannot reach, so they replace the raw event
+    # layer wholesale rather than sitting next to it on a different basis.
+    if data["manual_events"]:
+        events_rows = []
+        for row in data["manual_events"]:
+            display, _ = channel_display(row["media_source_raw"])
+            platform = config.get("manual_platform_default", "ios")
+            events_rows.append({"date": row["date"], "platform": platform, "channel": display,
+                                "media_source_raw": row["media_source_raw"], "event": row["event"],
+                                "events": None, "users": row["users"],
+                                "basis": row["basis"], "source": "manual_transcription"})
+    for row in data["manual_revenue"]:
+        display, _ = channel_display(row["media_source_raw"])
+        credits, mismatch = catalogue_credits(row["revenue_eur"], config["catalogue"])
+        revenue_rows.append({"date": row["date"], "platform": config.get("manual_platform_default", "ios"),
+                             "channel": display, "media_source_raw": row["media_source_raw"],
+                             "revenue_eur": row["revenue_eur"], "credits": credits,
+                             "catalogue_mismatch": 1 if mismatch else 0, "source": "manual_transcription"})
+
+    raw_installs_daily = defaultdict(lambda: {"users": set()})
+    for row in data["af_raw_installs"]:
+        if row["country"] not in scope_countries or row["platform"] not in scope_platforms:
+            counters["raw_installs_out_of_scope"] += 1
+            continue
+        display, _ = channel_display(row["media_source_raw"])
+        raw_installs_daily[(row["date"], row["platform"], display, row["media_source_raw"])]["users"].add(row["user_id"])
+    raw_installs_rows = [{"date": d, "platform": p, "channel": c, "media_source_raw": s,
+                          "installs_af_raw": len(v["users"])}
+                         for (d, p, c, s), v in raw_installs_daily.items()]
+
+    partners = []
+    for row in data["af_partners_period"]:
+        partners.append({**row, "campaign_key": campaign_key(None, row["campaign_raw"], aliases)})
+
+    normalized = {
+        "run_date": config["run_date"],
+        "cost_daily": cost_daily,
+        "installs_daily": installs_daily,
+        "events_daily": events_rows,
+        "revenue_daily": revenue_rows,
+        "raw_installs_daily": raw_installs_rows,
+        "partners_period": partners,
+        "partners_window": data.get("af_partners_window"),
+        "google_campaign_period": data["google_campaign_period"],
+        "purchase_daily_total": data["af_daily_purchase_count"],
+        "counters": dict(counters),
+        "lineage": ingest["lineage"],
+        "notes": ingest["notes"],
+    }
+    write_json(TMP / "01_normalize.json", normalized)
+    return normalized
+
+
+def _blank_row(date, platform, channel, key, is_paid):
+    row = {"date": date, "platform": platform, "channel_display": channel, "campaign_key": key,
+           "campaign_name": None, "media_source_raw": None, "is_paid": is_paid,
+           "spend_eur": None, "impressions": None, "clicks": None,
+           "installs_native": None, "installs_af": None, "cost_grain": None,
+           "revenue_eur": None, "purchased_credits": None, "events_basis": None, "flags": []}
+    for event in EVENTS:
+        row[f"{event}_events"] = None
+        row[f"{event}_users"] = None
+    return row
+
+
+def stage_analyze(config_path):
+    config = load_config(config_path)
+    n = read_checkpoint("01_normalize.json", "01_normalize.py")
+    thresholds = config["thresholds"]
+    run_date = config["run_date"]
+    rows = {}
+
+    def get(date, platform, channel, key, is_paid):
+        composite = (date, platform, channel, key)
+        if composite not in rows:
+            rows[composite] = _blank_row(date, platform, channel, key, is_paid)
+        return rows[composite]
+
+    for cost in n["cost_daily"]:
+        row = get(cost["date"], cost["platform"], cost["channel"], cost["campaign_key"], True)
+        row["campaign_name"] = cost.get("campaign_name")
+        row["spend_eur"] = cost["spend"]
+        row["impressions"] = cost["impressions"]
+        row["clicks"] = cost["clicks"]
+        row["installs_native"] = cost["installs_native"]
+        row["cost_grain"] = cost["cost_grain"]
+        if cost["cost_grain"] == "account_day":
+            row["flags"].append("cost_grain_account_level")
+        if cost.get("platform") == "unknown":
+            row["flags"].append("platform_ambiguous")
+
+    # AppsFlyer daily installs and events carry no campaign dimension in the exports available
+    # today. Attach them to the single known paid campaign of that day when there is exactly one.
+    single_campaign_join = config.get("join_when_single_campaign", True)
+
+    def resolve_campaign(date, platform, channel, is_paid):
+        if not (is_paid and single_campaign_join):
+            return NO_CAMPAIGN, False
+        candidates = {c["campaign_key"] for c in n["cost_daily"]
+                      if c["date"] == date and c["platform"] == platform
+                      and c["channel"] == channel and c["campaign_key"] != NO_CAMPAIGN}
+        return (candidates.pop(), True) if len(candidates) == 1 else (NO_CAMPAIGN, False)
+
+    for install in n["installs_daily"]:
+        key, joined = resolve_campaign(install["date"], install["platform"], install["channel"], install["is_paid"])
+        row = get(install["date"], install["platform"], install["channel"], key, install["is_paid"])
+        row["media_source_raw"] = install["media_source_raw"]
+        row["installs_af"] = (row["installs_af"] or 0) + install["installs_af"]
+        if joined:
+            row["flags"].append("campaign_inferred_single")
+        elif install["is_paid"]:
+            row["flags"].append("attribution_campaign_not_available")
+
+    for event in n["events_daily"]:
+        is_paid = event["channel"] in PAID_CHANNELS
+        key, _ = resolve_campaign(event["date"], event["platform"], event["channel"], is_paid)
+        row = get(event["date"], event["platform"], event["channel"], key, is_paid)
+        row["media_source_raw"] = row["media_source_raw"] or event["media_source_raw"]
+        if event["events"] is not None:
+            row[f"{event['event']}_events"] = (row[f"{event['event']}_events"] or 0) + event["events"]
+        if event["users"] is not None:
+            row[f"{event['event']}_users"] = (row[f"{event['event']}_users"] or 0) + event["users"]
+        row["events_basis"] = event["basis"]
+        row["flags"].append("events_from_raw_export" if event["source"] == "raw_export"
+                            else "events_transcribed_attribution_date")
+
+    for revenue in n["revenue_daily"]:
+        is_paid = revenue["channel"] in PAID_CHANNELS
+        key, _ = resolve_campaign(revenue["date"], revenue["platform"], revenue["channel"], is_paid)
+        row = get(revenue["date"], revenue["platform"], revenue["channel"], key, is_paid)
+        row["media_source_raw"] = row["media_source_raw"] or revenue["media_source_raw"]
+        row["revenue_eur"] = round((row["revenue_eur"] or 0) + revenue["revenue_eur"], 2)
+        row["purchased_credits"] = (row["purchased_credits"] or 0) + (revenue["credits"] or 0)
+        if revenue["catalogue_mismatch"]:
+            row["flags"].append("catalogue_mismatch")
+        if revenue["source"] == "manual_transcription":
+            row["flags"].append("revenue_transcribed")
+
+    for raw in n["raw_installs_daily"]:
+        row = get(raw["date"], raw["platform"], raw["channel"], NO_CAMPAIGN, raw["channel"] in PAID_CHANNELS)
+        row["media_source_raw"] = row["media_source_raw"] or raw["media_source_raw"]
+        if row["installs_af"] is None:
+            row["installs_af"] = raw["installs_af_raw"]
+            row["flags"].append("installs_from_raw_export")
+
+    attribution_dates = [i["date"] for i in n["installs_daily"]]
+    attribution_window = (min(attribution_dates), max(attribution_dates)) if attribution_dates else None
+
+    native_wins = config.get("native_is_source_of_truth", True)
+
+    finalized = []
+    for row in rows.values():
+        if not row["is_paid"]:
+            row["spend_eur"] = None  # no cost is not zero cost
+        spend = row["spend_eur"]
+        # On a paid channel the platform's own export is the source of truth for delivery:
+        # AppsFlyer under-attributes it. Where the platform reported nothing, attribution is
+        # the only number there is. `installs_source` says which one the metrics used.
+        if native_wins and row["is_paid"] and row["installs_native"] is not None:
+            row["installs"], row["installs_source"] = row["installs_native"], "native"
+        elif row["installs_af"] is not None:
+            row["installs"], row["installs_source"] = row["installs_af"], "appsflyer"
+        else:
+            row["installs"], row["installs_source"] = row["installs_native"], (
+                "native" if row["installs_native"] is not None else "none")
+        row["cpi_eur"] = safe_div(spend, row["installs"])
+        row["cpi_attributed_eur"] = safe_div(spend, row["installs_af"])
+        for event in EVENTS:
+            # event counts where the raw export supplies them, unique users where only the
+            # transcribed charts do; `events_basis` says which reading a row carries
+            row[f"cost_per_{event}_eur"] = safe_div(spend, row[f"{event}_events"] or row[f"{event}_users"])
+        row["roas_daily_activity"] = safe_div(row["revenue_eur"], spend)
+        row["revenue_per_install_eur"] = safe_div(row["revenue_eur"], row["installs"])
+        if row["installs_native"] and row["installs_af"] is not None:
+            row["install_gap_pct"] = safe_div(row["installs_native"] - row["installs_af"], row["installs_native"])
+        else:
+            row["install_gap_pct"] = None
+        gap = row["install_gap_pct"]
+        if gap is not None and abs(gap) > thresholds["install_gap_pct"]:
+            row["flags"].append("install_gap_high")
+        if spend and row["installs_af"] is None and row["is_paid"]:
+            # "we asked and got nothing" is a mismatch; "the attribution export never covered
+            # this day" is a coverage hole, and conflating the two would cry wolf on every old day
+            outside = attribution_window and not (attribution_window[0] <= row["date"] <= attribution_window[1])
+            row["flags"].append("outside_attribution_export_window" if outside else "cost_without_attribution")
+        if spend is None and row["installs_af"] and row["is_paid"]:
+            row["flags"].append("attribution_without_cost")
+        if all(row[f"{event}_events"] is None and row[f"{event}_users"] is None for event in EVENTS):
+            row["flags"].append("events_daily_not_available")
+        delay = (datetime.fromisoformat(run_date).date() - datetime.fromisoformat(row["date"]).date()).days
+        if delay < thresholds["cost_settlement_delay_days"] and spend is not None:
+            row["flags"].append("cost_not_settled")
+        measured = any(row[f"{event}_events"] is not None or row[f"{event}_users"] is not None for event in EVENTS)
+        if spend or row["installs"] or measured:
+            row["availability"] = "available"
+        elif spend is None and row["installs"] is None:
+            row["availability"] = "not_available"
+        else:
+            # the export covered this day and reported nothing happening on it
+            row["availability"] = "no_activity"
+        row["flags"] = sorted(set(row["flags"]))
+        finalized.append(row)
+
+    # The last day the sources actually agree on. Anything after it is partial by definition.
+    date_end = config.get("date_end")
+    if date_end:
+        dropped = len([r for r in finalized if r["date"] > date_end])
+        finalized = [r for r in finalized if r["date"] <= date_end]
+        if dropped:
+            n["counters"]["rows_after_date_end"] = dropped
+    finalized.sort(key=lambda r: (r["date"], r["platform"], r["channel_display"], r["campaign_key"]))
+
+    period = _period_table(n, config)
+    daily_totals = _daily_totals(finalized)
+    result = {
+        "run_date": run_date,
+        "currency": "EUR",
+        "scope": config.get("scope", {}),
+        "daily_rows": finalized,
+        "period_rows": period,
+        "daily_totals": daily_totals,
+        "purchase_daily_total_crosscheck": n["purchase_daily_total"],
+        "counters": n["counters"],
+        "lineage": n["lineage"],
+        "notes": n["notes"],
+        "coverage": _coverage(n, finalized),
+        "limits": LIMITS,
+    }
+    write_json(TMP / "02_analyze.json", result)
+    return result
+
+
+def _period_table(n, config):
+    """Campaign-level table over the partners-report window: the only grain where events exist for paid."""
+    window = n.get("partners_window")
+    rows = []
+    if not window:
+        return rows
+    start, end = window
+    spend_by_key = defaultdict(float)
+    native_installs_by_key = defaultdict(float)
+    has_native_installs = set()
+    grain_by_key = {}
+    for cost in n["cost_daily"]:
+        if not (start <= cost["date"] <= end):
+            continue
+        key = (cost["channel"], cost["campaign_key"])
+        if cost["spend"] is not None:
+            spend_by_key[key] += cost["spend"]
+            grain_by_key[key] = cost["cost_grain"]
+        if cost["installs_native"] is not None:
+            native_installs_by_key[key] += cost["installs_native"]
+            has_native_installs.add(key)
+
+    merged = {}
+    for partner in n["partners_period"]:
+        key = (partner["channel"], partner["campaign_key"])
+        row = merged.get(key)
+        if row is None:
+            row = merged[key] = {"channel_display": partner["channel"], "campaign_key": partner["campaign_key"],
+                                 "media_source_raw": partner["media_source_raw"], "is_paid": partner["is_paid"],
+                                 "period_start": start, "period_end": end,
+                                 "impressions": None, "clicks": None, "installs_af": None,
+                                 "revenue_eur": None, "cost_appsflyer_side_eur": None,
+                                 "campaign_variants": [], "flags": []}
+            for event in EVENTS:
+                row[f"{event}_events"] = None
+                row[f"{event}_users"] = None
+        else:
+            row["flags"].append("campaign_alias_merged")
+        row["campaign_variants"].append(partner["campaign_raw"])
+        for field, source_field in (("impressions", "impressions"), ("clicks", "clicks"),
+                                    ("installs_af", "installs_af"), ("revenue_eur", "revenue_eur"),
+                                    ("cost_appsflyer_side_eur", "cost_appsflyer_side")):
+            value = partner[source_field]
+            if value is not None:
+                row[field] = (row[field] or 0) + value
+        for event in EVENTS:
+            for suffix in ("events", "users"):
+                value = partner[f"{event}_{suffix}"]
+                if value is not None:
+                    row[f"{event}_{suffix}"] = (row[f"{event}_{suffix}"] or 0) + value
+        if partner["catalogue_mismatch"]:
+            row["flags"].append("catalogue_mismatch")
+
+    for (channel, key), row in merged.items():
+        spend = spend_by_key.get((channel, key))
+        if spend is None and row["is_paid"]:
+            row["flags"].append("attribution_without_cost")
+        row["native_spend_eur"] = round(spend, 2) if spend is not None else None
+        row["cost_grain"] = grain_by_key.get((channel, key))
+        native_installs = native_installs_by_key.get((channel, key)) if (channel, key) in has_native_installs else None
+        row["installs_native"] = native_installs
+        if config.get("native_is_source_of_truth", True) and row["is_paid"] and native_installs is not None:
+            row["installs"], row["installs_source"] = native_installs, "native"
+        else:
+            row["installs"], row["installs_source"] = row["installs_af"], "appsflyer"
+        row["cpi_eur"] = safe_div(row["native_spend_eur"], row["installs"])
+        row["cpi_attributed_eur"] = safe_div(row["native_spend_eur"], row["installs_af"])
+        for event in EVENTS:
+            row[f"cost_per_{event}_eur"] = safe_div(row["native_spend_eur"], row[f"{event}_events"])
+        row["cost_per_credit_used_user_eur"] = safe_div(row["native_spend_eur"], row["credit_used_users"])
+        row["roas_period"] = safe_div(row["revenue_eur"], row["native_spend_eur"])
+        row["revenue_per_install_eur"] = safe_div(row["revenue_eur"], row["installs"])
+        if row["cost_appsflyer_side_eur"] is not None and row["native_spend_eur"]:
+            row["cost_delta_vs_native_pct"] = safe_div(
+                row["cost_appsflyer_side_eur"] - row["native_spend_eur"], row["native_spend_eur"])
+            if row["cost_delta_vs_native_pct"] is not None and abs(row["cost_delta_vs_native_pct"]) > 0.05:
+                row["flags"].append("appsflyer_cost_differs_from_native")
+        else:
+            row["cost_delta_vs_native_pct"] = None
+        row["campaign_variants"] = sorted(set(row["campaign_variants"]))
+        row["flags"] = sorted(set(row["flags"]))
+        rows.append(row)
+    rows.sort(key=lambda r: (not r["is_paid"], r["channel_display"], r["campaign_key"]))
+    return rows
+
+
+def _daily_totals(rows):
+    totals = defaultdict(lambda: {"spend_eur": None, "installs_af": None, "revenue_eur": None})
+    for row in rows:
+        bucket = totals[row["date"]]
+        for field in ("spend_eur", "installs_af", "revenue_eur"):
+            if row[field] is not None:
+                bucket[field] = round((bucket[field] or 0) + row[field], 4)
+    return [{"date": date, **values} for date, values in sorted(totals.items())]
+
+
+def _coverage(n, rows):
+    """What is actually measurable today, per metric and grain. Drives the honest part of the dashboard."""
+    has_paid_daily_events = any(row["is_paid"] and row["af_purchase_events"] is not None for row in rows)
+    return [
+        {"metric": "spend", "grain": "day x campaign", "status": "partial",
+         "detail": "Apple Ads daily per campaign; Google Ads daily only at account level, campaign split only as a period total."},
+        {"metric": "impressions / clicks", "grain": "day x campaign", "status": "partial",
+         "detail": "Apple daily; Google daily account level."},
+        {"metric": "installs (native)", "grain": "day x campaign", "status": "partial",
+         "detail": "Apple Installs (Total) daily; Google reports Conversions, not installs."},
+        {"metric": "installs (paid)", "grain": "day x campaign", "status": "available",
+         "detail": "Taken from the platform export, which is authoritative for paid delivery. The AppsFlyer count is kept beside it as the attribution view, not as the install count."},
+        {"metric": "installs (organic)", "grain": "day x media source", "status": "available",
+         "detail": "AppsFlyer only — organic has no native counterpart. The dashboard export carries no campaign dimension."},
+        {"metric": "events (registration / credit_used / purchase)", "grain": "day",
+         "status": "available_organic_only" if not has_paid_daily_events else "available",
+         "detail": "Raw export permission covers organic only, so paid daily events are unavailable; paid events exist at period grain in the partners report."},
+        {"metric": "revenue", "grain": "day", "status": "available_organic_only",
+         "detail": "Same permission limit as events."},
+        {"metric": "cost per credit_used", "grain": "period x campaign", "status": "available",
+         "detail": "Native spend over the partners-report window divided by credit_used from AppsFlyer."},
+        {"metric": "cost per credit_used", "grain": "day x campaign", "status": "blocked",
+         "detail": "Needs raw or cohort event export for non-organic traffic."},
+    ]
+
+
+LIMITS = [
+    "On paid channels the platform's own export is the source of truth for spend, impressions, clicks and installs; "
+    "AppsFlyer under-attributes them. Installs, CPI and revenue-per-install therefore use the native count wherever the "
+    "platform reported one, and the attributed count only where it did not. Organic has no native side and stays AppsFlyer.",
+    "Revenue is gross: store fees, refunds, taxes and variable costs are not available.",
+    "Attributed performance is not incrementality.",
+    "roas_daily_activity divides revenue that happened on a day by spend on that day; the buyers were acquired on other days, so it is not a cohort ROAS.",
+    "credit_used comes from AppsFlyer, so it covers only attributed users with an active SDK and consent, and carries no credit origin: a welcome or referral credit is indistinguishable from a purchased one.",
+    "Sources declare different timezones (Apple and the dashboard exports in UTC, the partners and raw exports in Europe/Paris). Rows are not shifted; the divergence is reported, not silently corrected.",
+    "Google Ads spend is daily only at account level and per campaign only as a period total, so no daily campaign CPI exists for Google.",
+]
+
+
+# ------------------------------------------------------------------- render
+
+def privacy_scan(text, label):
+    hits = [token for token in FORBIDDEN if token in text.lower()]
+    if EMAIL_RE.search(text):
+        hits.append("email address")
+    if hits:
+        raise InputError(f"privacy scan blocked {label}; forbidden token(s): {', '.join(hits)}")
+
+
+def _csv(path, rows, fields):
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({field: (";".join(row[field]) if isinstance(row.get(field), list) else row.get(field))
+                             for field in fields})
+
+
+DAILY_FIELDS = ["date", "platform", "channel_display", "media_source_raw", "campaign_key", "campaign_name",
+                "is_paid", "availability", "cost_grain", "spend_eur", "impressions", "clicks",
+                "installs", "installs_source", "installs_native", "installs_af", "install_gap_pct",
+                "af_complete_registration_events", "af_complete_registration_users",
+                "credit_used_events", "credit_used_users", "af_purchase_events", "af_purchase_users",
+                "revenue_eur", "purchased_credits", "events_basis", "cpi_eur", "cpi_attributed_eur",
+                "cost_per_af_complete_registration_eur", "cost_per_credit_used_eur",
+                "cost_per_af_purchase_eur", "revenue_per_install_eur", "roas_daily_activity", "flags"]
+
+PERIOD_FIELDS = ["channel_display", "media_source_raw", "campaign_key", "campaign_variants", "is_paid",
+                 "period_start", "period_end", "cost_grain", "native_spend_eur", "cost_appsflyer_side_eur",
+                 "cost_delta_vs_native_pct", "impressions", "clicks", "installs", "installs_source",
+                 "installs_native", "installs_af", "cpi_eur", "cpi_attributed_eur",
+                 "af_complete_registration_events", "af_complete_registration_users",
+                 "credit_used_events", "credit_used_users", "af_purchase_events", "af_purchase_users",
+                 "revenue_eur", "cost_per_af_complete_registration_eur", "cost_per_credit_used_eur",
+                 "cost_per_credit_used_user_eur", "cost_per_af_purchase_eur", "revenue_per_install_eur",
+                 "roas_period", "flags"]
+
+
+def stage_render(config_path):
+    config = load_config(config_path)
+    data = read_checkpoint("02_analyze.json", "02_analyze.py")
+    OUT.mkdir(exist_ok=True)
+    run_date = data["run_date"]
+
+    _csv(OUT / "daily_latest.csv", data["daily_rows"], DAILY_FIELDS)
+    _csv(OUT / f"daily_{run_date}.csv", data["daily_rows"], DAILY_FIELDS)
+    _csv(OUT / "period_campaign.csv", data["period_rows"], PERIOD_FIELDS)
+    write_json(OUT / "daily_latest.json", data)
+
+    dashboard = build_dashboard(data, config)
+    privacy_scan(dashboard, "dashboard.html")
+    (OUT / "dashboard.html").write_text(dashboard, encoding="utf-8")
+
+    for artifact in sorted(OUT.iterdir()):
+        if artifact.suffix in (".csv", ".json", ".html", ".md"):
+            privacy_scan(artifact.read_text(encoding="utf-8"), artifact.name)
+    return data
+
+
+# --------------------------------------------------------------- dashboard
+
+def _fmt(value, digits=2, dash="—"):
+    if value is None:
+        return dash
+    if isinstance(value, float):
+        return f"{value:,.{digits}f}"
+    return str(value)
+
+
+PANELS = [
+    ("chart-installs", "Installs per day", "Platform export on paid channels (the source of truth for delivery), AppsFlyer on organic. Stacked by channel."),
+    ("chart-spend", "Spend per day", "Native platform spend, stacked by channel. Organic has no cost and is absent by construction."),
+    ("chart-money", "Spend vs revenue", "Both in EUR on one axis. Revenue sits on the day the purchase happened, not on the day its buyer was acquired."),
+    ("chart-gap", "Native vs attributed installs — paid only", "What Apple Ads and Google Ads counted against what AppsFlyer attributed to them. Organic is excluded: it has no platform side, and counting it here would make attribution look larger than delivery."),
+    ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
+    ("chart-events", "Events per day", "Unique users per event, on attribution dates — the day the user was acquired, not the day the event fired. Transcribed from the AppsFlyer dashboard, which is the only place paid events are readable today."),
+    ("chart-credit", "Cost per credit_used", "Spend on a day divided by the credits consumed by users attributed to that day. Spend and credits sit on different date bases, so read it as a level, not as a same-day ratio."),
+]
+
+STYLE = """
+:root{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --line:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --muted-mark:#898781;
+  --warn:#fff8e2; --warn-line:#e8d59a;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --warn:#2b2617; --warn-line:#5c4f24;
+}}
+:root[data-theme=dark]{
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --warn:#2b2617; --warn-line:#5c4f24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 20px 72px}
+h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:17px;margin:30px 0 12px}
+.lede{color:var(--ink-2);margin:0 0 18px;max-width:78ch}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 0 4px;
+  border-bottom:1px solid var(--line);margin-bottom:18px;position:sticky;top:0;background:var(--page);z-index:5}
+.group{display:flex;gap:6px;align-items:center}
+.group span.name{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:2px}
+button{font:inherit;font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--axis)}
+button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#slice{margin-left:auto;font-size:12px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:0 0 22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+  display:flex;flex-direction:column;gap:2px}
+.kpi .label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpi .value{font-size:24px;font-weight:600;line-height:1.15}
+.kpi .note{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}
+.panel h3{font-size:14px;margin:0 0 2px}
+.panel .sub{font-size:12px;color:var(--muted);margin:0 0 10px;max-width:62ch}
+.plot{height:250px;width:100%}
+.plot svg{display:block}
+.grid line.grid{stroke:var(--grid);stroke-width:1}
+line.grid{stroke:var(--grid);stroke-width:1}
+line.axis{stroke:var(--axis);stroke-width:1}
+text.tick{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
+rect.hit{fill:transparent;outline:none}
+rect.hit.hot{fill:var(--ink);fill-opacity:.04}
+rect.hit:focus-visible{fill:var(--ink);fill-opacity:.07}
+circle.dot{stroke:var(--surface);stroke-width:2}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.key{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--ink-2)}
+.key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.key.off{opacity:.4;text-decoration:line-through}
+#tooltip{position:fixed;top:0;left:0;pointer-events:none;z-index:50;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:150px;
+  box-shadow:0 8px 26px rgba(0,0,0,.16)}
+.tt-title{font-size:11px;color:var(--muted);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.tt-row{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.7}
+.tt-key{width:12px;height:2px;border-radius:2px;flex:none}
+.tt-row strong{font-variant-numeric:tabular-nums}
+.tt-label{color:var(--ink-2)}
+.callout{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin:22px 0}
+.callout ul{margin:8px 0 0;padding-left:18px}.callout li{margin:3px 0}
+.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:4px}
+.cover div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px}
+.cover .st{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cover .blocked{border-color:var(--warn-line);background:var(--warn)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
+#table-host{overflow-x:auto;margin-top:12px}
+#table-host table{border-collapse:collapse;width:100%;min-width:1000px;font-size:12px}
+#table-host th,#table-host td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+#table-host th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:24px 0}
+footer{color:var(--muted);font-size:12px;margin-top:34px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.plot{height:220px}}
+"""
+
+
+def _panel_html(panel_id, title, subtitle):
+    return (f"<section class='panel' id='{panel_id}'><h3>{html.escape(title)}</h3>"
+            f"<p class='sub'>{html.escape(subtitle)}</p><div class='plot'></div><div class='keys'></div></section>")
+
+
+def build_dashboard(data, config):
+    rows = data["daily_rows"]
+    payload = json.dumps({"daily_rows": rows}, default=str).replace("</", "<\\/")
+    runtime = (ROOT / "dashboard.js").read_text(encoding="utf-8")
+    panels = "".join(_panel_html(*panel) for panel in PANELS)
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paid daily — app EDL France</title><style>{STYLE}</style></head><body>
+<div class='wrap'>
+<h1>Paid daily — app EDL France</h1>
+<p class='lede'>Native cost joined by hand with AppsFlyer attribution and events — no ROI360. Run {html.escape(str(data['run_date']))} · EUR · France · iOS and Android. This page describes what happened; it issues no verdicts.</p>
+
+<div class='controls'>
+  <div class='group'><span class='name'>Range</span>
+    <button type='button' data-range='7'>7d</button>
+    <button type='button' data-range='30' class='on'>30d</button>
+    <button type='button' data-range='90'>90d</button>
+    <button type='button' data-range='0'>All</button></div>
+  <div class='group'><span class='name'>Platform</span>
+    <button type='button' data-platform='all' class='on'>All</button>
+    <button type='button' data-platform='ios'>iOS</button>
+    <button type='button' data-platform='android'>Android</button></div>
+  <span id='slice'></span>
+</div>
+
+<div class='kpis' id='kpis'></div>
+<div class='grid'>{panels}</div>
+
+<footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events are unique users on attribution dates, transcribed from the AppsFlyer dashboard; revenue is gross and sits on the day the purchase happened, so the two are on different date bases. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
+</div>
+<div id='tooltip' hidden></div>
+<script>window.__PAID_DAILY__ = {payload};</script>
+<script>{runtime}</script>
+</body></html>"""
+
+
+def run_date_of(data):
+    return str(data.get("run_date", ""))

@@ -1,0 +1,17 @@
+{
+  "currency": "EUR",
+  "run_date": "2026-07-29",
+  "scope": {"countries": ["FR"], "platforms": ["ios", "android"]},
+  "catalogue": {"4.99": 1, "19.99": 5},
+  "thresholds": {"install_gap_pct": 0.25, "cost_settlement_delay_days": 3, "min_denominator_for_ratios": 3},
+  "join_when_single_campaign": true,
+  "campaign_aliases": {},
+  "campaign_platform": {},
+  "sources": {
+    "apple_daily": {"path": "apple_daily.csv"},
+    "google_daily": {"paths": ["google_daily.csv"], "platform": "unknown"},
+    "af_daily_installs": [{"path": "af_daily_installs_ios.csv", "platform": "ios", "timezone": "UTC"}],
+    "af_partners_period": {"path": "af_partners.csv", "window": ["2026-07-22", "2026-07-29"], "timezone": "Europe/Paris"},
+    "af_raw_events": [{"path": "af_raw_events.csv", "timezone": "Europe/Paris", "coverage": "organic only"}]
+  }
+}
