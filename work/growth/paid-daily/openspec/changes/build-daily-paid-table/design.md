@@ -92,3 +92,21 @@ Greenfield project, nothing to migrate. `paid-profitability/` is untouched and k
 - Does the Google Ads export expose an OS/app segment usable per campaign per day, or does `platform` have to be filled manually at export time?
 - Do Google Ads and Apple Ads campaign IDs appear in the AppsFlyer export as `af_c_id`/`Campaign ID` for both channels, or only for one? Decides how often the name fallback is exercised.
 - Minimum denominator for displaying ratios — a starting value has to be chosen (proposed: hide CPI/ROAS below 3 installs on the row, show the raw counts regardless).
+
+## Dashboard feedback design — 2026-07-30
+
+- The dashboard payload excludes `user_referral` from presentation only. The
+  full-grain CSV/JSON retain it so the analytical source is not silently
+  discarded.
+- Media-source filters are global multi-select controls. Their selection applies
+  before every KPI, chart and summary-table aggregation and composes with date,
+  grain and platform filters.
+- Source colours are stable by source. Funnel-stage colours use a separate
+  palette. Cross-metric ratios use Papernest purple.
+- Funnel installs use `installs_af`, not native installs, because registrations,
+  inventory users and purchasers are AppsFlyer measures. Week/Month show daily
+  averages across measured days rather than claiming cross-day deduplication.
+- Install-to-inventory drop is `1 - credit_used unique users / AppsFlyer
+  installs`. A grouped-column panel keeps the absolute funnel stages visible
+  beside the separate drop line.
+- ROI keeps its existing formula but is rendered in units: `3.4` means `340%`.

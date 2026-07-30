@@ -972,35 +972,42 @@ def _fmt(value, digits=2, dash="—"):
 PANELS = [
     ("chart-installs", "Installs per day", "Platform export on paid channels (the source of truth for delivery), AppsFlyer on organic. Stacked by channel."),
     ("chart-spend", "Spend per day", "Native platform spend, stacked by channel. Organic has no cost and is absent by construction."),
-    ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars; the single ROI line is (paid + Organic revenue − spend) / spend. Activity-date view, not cohort ROI."),
+    ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars. ROI is (paid + Organic revenue − spend) / spend and is shown in units: 3.4 means 340%."),
     ("chart-gap", "AppsFlyer attribution coverage", "Native and AppsFlyer paid installs are daily bars; the single line is attributed installs / platform installs. The weighted rate is not capped at 100%."),
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
-    ("chart-events", "Users by event per day", "Three non-stacked lines of unique users on attribution dates. Inside the transcribed event window, a missing event row is an explicit zero so the line remains continuous."),
-    ("chart-credit", "Cost per inventory", "Cost / credit_used by Unique users LTV (Lifetime value). Cost and credit users sit on different date bases, so read this as a level, not as a same-day ratio."),
+    ("chart-events", "Users by funnel stage per day", "Grouped columns compare AppsFlyer installs, registrations, inventory users and credit purchasers. Inside the measured event window, a missing event row is an explicit zero; Week and Month show the daily average."),
+    ("chart-funnel-drop", "Install → inventory drop per day", "The line is 1 − unique inventory users / AppsFlyer installs. Inventory uses unique users, so two inventories by one user count once."),
+    ("chart-credit", "Cost per inventory", "Active paid-source cost divided by inventory unique users from every active source, including Organic inventories that carry no cost."),
 ]
 
 STYLE = """
 :root{
   --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
   --grid:#e1e0d9; --axis:#c3c2b7; --line:rgba(11,11,11,.10);
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#a848c1; --muted-mark:#898781;
+  --source-apple:#2a78d6; --source-google:#e86632; --source-meta:#5264d9; --source-organic:#1b9d70;
+  --event-install:#bc8700; --event-registration:#008c95; --event-inventory:#c04482; --event-purchase:#606875;
+  --mixed:#642f88; --metric-spend:#484b52; --metric-revenue:#c77a1f; --muted-mark:#898781;
   --warn:#fff8e2; --warn-line:#e8d59a;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c767de;
+  --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
+  --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
+  --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
   --warn:#2b2617; --warn-line:#5c4f24;
 }}
 :root[data-theme=dark]{
   --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c767de;
+  --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
+  --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
+  --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
   --warn:#2b2617; --warn-line:#5c4f24;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);
-  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  font:15px/1.5 "Avenir Next",Avenir,"Helvetica Neue",sans-serif}
 .wrap{max-width:1280px;margin:0 auto;padding:26px 20px 72px}
 h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
 h2{font-size:17px;margin:30px 0 12px}
@@ -1013,6 +1020,10 @@ button{font:inherit;font-size:13px;color:var(--ink-2);background:var(--surface);
   border-radius:999px;padding:5px 12px;cursor:pointer}
 button:hover{border-color:var(--axis)}
 button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.source-group{flex-wrap:wrap}
+.source-toggle{display:inline-flex;align-items:center;gap:7px}
+.source-toggle i,.source-name i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.source-toggle:not(.on){opacity:.52;text-decoration:line-through}
 .calendar{gap:5px}
 .calendar label{font-size:11px;color:var(--muted)}
 .calendar input{font:inherit;font-size:12px;color:var(--ink-2);background:var(--surface);
@@ -1034,6 +1045,7 @@ button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .panel .sub{font-size:12px;color:var(--muted);margin:0 0 10px;max-width:62ch}
 .plot{height:250px;width:100%;min-width:0}
 #chart-money .plot,#chart-gap .plot{height:290px}
+#chart-events .plot{height:280px}
 .plot svg{display:block;max-width:100%}
 .grid line.grid{stroke:var(--grid);stroke-width:1}
 line.grid{stroke:var(--grid);stroke-width:1}
@@ -1065,16 +1077,27 @@ circle.dot{stroke:var(--surface);stroke-width:2}
 .cover .blocked{border-color:var(--warn-line);background:var(--warn)}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
-#table-host{overflow-x:auto;margin-top:12px}
-#table-host table{border-collapse:collapse;width:100%;min-width:1000px;font-size:12px}
-#table-host th,#table-host td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;
-  white-space:nowrap;font-variant-numeric:tabular-nums}
-#table-host th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.summary-section{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:17px 16px 10px}
+.summary-section h2{font-size:16px;margin:0 0 2px}
+.summary-section .sub{font-size:12px;color:var(--muted);margin:0 0 12px;max-width:90ch}
+#summary-table-host{overflow-x:auto}
+#summary-table-host table{border-collapse:separate;border-spacing:0;width:100%;min-width:1040px;font-size:12px}
+#summary-table-host th,#summary-table-host td{padding:10px 11px;border-bottom:1px solid var(--line);
+  text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#summary-table-host th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);
+  background:var(--surface);position:sticky;top:0}
+#summary-table-host th:first-child,#summary-table-host td:first-child{text-align:left;position:sticky;left:0;
+  background:var(--surface);z-index:1}
+#summary-table-host tbody tr:hover td{background:color-mix(in srgb,var(--surface) 84%,var(--grid))}
+#summary-table-host tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--axis)}
+.source-name{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.metric-mixed{color:var(--mixed);font-weight:700}
 .empty{color:var(--muted);font-size:13px;padding:24px 0}
 footer{color:var(--muted);font-size:12px;margin-top:34px}
 @media(max-width:720px){#slice{width:100%;margin-left:0}.calendar{flex-wrap:wrap}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.plot{height:220px}
-  #chart-money .plot,#chart-gap .plot{height:250px}
+  #chart-money .plot,#chart-gap .plot,#chart-events .plot{height:250px}
   .controls{position:static}.calendar input{min-width:118px}}
 """
 
@@ -1085,17 +1108,20 @@ def _panel_html(panel_id, title, subtitle):
 
 
 def build_dashboard(data, config):
-    rows = data["daily_rows"]
+    rows = [
+        row for row in data["daily_rows"]
+        if str(row.get("channel_display", "")).casefold() != "user_referral"
+    ]
     payload = json.dumps({"daily_rows": rows}, default=str).replace("</", "<\\/")
     runtime = (ROOT / "dashboard.js").read_text(encoding="utf-8")
     panels = "".join(_panel_html(*panel) for panel in PANELS)
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paid daily — app EDL France</title><style>{STYLE}</style></head><body>
+<title>App EDL performances</title><style>{STYLE}</style></head><body>
 <div class='wrap'>
-<h1>Paid daily — app EDL France</h1>
-<p class='lede'>Native cost joined by hand with AppsFlyer attribution and events — no ROI360. Run {html.escape(str(data['run_date']))} · EUR · France · iOS and Android. This page describes what happened; it issues no verdicts.</p>
+<h1>App EDL performances</h1>
+<p class='lede'>Installs and in-app events come from AppsFlyer; paid media costs come from each active ad platform. Run {html.escape(str(data['run_date']))} · EUR · France · iOS and Android. Descriptive monitoring only — no verdicts.</p>
 
 <div class='controls'>
   <div class='group'><span class='name'>Range</span>
@@ -1115,11 +1141,17 @@ def build_dashboard(data, config):
     <button type='button' data-platform='all' class='on'>All</button>
     <button type='button' data-platform='ios'>iOS</button>
     <button type='button' data-platform='android'>Android</button></div>
+  <div class='group source-group' id='source-filters'><span class='name'>Source</span></div>
   <span id='slice'></span>
 </div>
 
 <div class='kpis' id='kpis'></div>
 <div class='grid'>{panels}</div>
+<section class='summary-section' aria-labelledby='summary-title'>
+  <h2 id='summary-title'>Performance by media source</h2>
+  <p class='sub'>AppsFlyer-style summary for the active filters. Event columns sum daily unique users; they do not claim cross-day deduplication. Total ROI uses all active-source revenue against active paid spend.</p>
+  <div id='summary-table-host'></div>
+</section>
 
 <footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events are unique users on attribution dates, transcribed from the AppsFlyer dashboard; missing event rows inside that transcription window are measured zero. Revenue is gross and sits on the day the purchase happened. ROI includes paid and Organic revenue against paid spend: it is an activity-date view, not cohort ROI, and stays unavailable when revenue is not measured. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
 </div>

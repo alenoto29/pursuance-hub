@@ -23,16 +23,19 @@ python3 -m pytest tests/                                # 30 test, dalla root de
 | `outputs/daily_<run-date>.csv` | snapshot datato: serve a vedere se un giorno passato è cambiato tra due run |
 | `outputs/period_campaign.csv` | grana campagna sulla finestra del partners report — **l'unico posto dove i costi per credito paid esistono oggi** |
 | `outputs/daily_latest.json` | stesse righe + lineage, counter, coverage, limiti |
-| `outputs/dashboard.html` | pagina standalone e **interattiva**, zero asset esterni: 7 pannelli chart-first + KPI |
+| `outputs/dashboard.html` | pagina standalone e **interattiva**, zero asset esterni: 8 pannelli chart-first + KPI + tabella per media source |
 
-Il dashboard è chart-first. Tre controlli indipendenti riscalano **tutto** insieme: range 7/30/90/All, granularità Day/Week/Month e calendario From/To inclusivo; il filtro piattaforma resta All/iOS/Android. Le settimane sono ISO lunedì-domenica, i mesi sono di calendario e i periodi incompleti restano visibili come `partial`. Tooltip, legenda toggle, dark mode e colori stabili per entità restano invariati. La tabella non è nel file condivisibile: i CSV sono il livello di dettaglio. Sorgente del runtime: `dashboard.js`, inlinato nell'HTML a build time.
+Il dashboard è chart-first. Range 7/30/90/All, granularità Day/Week/Month, calendario From/To inclusivo, piattaforma All/iOS/Android e filtro multi-select media source riscalano **tutto** insieme: KPI, grafici e tabella. Le settimane sono ISO lunedì-domenica, i mesi sono di calendario e i periodi incompleti restano visibili come `partial`. Tooltip, legenda toggle e dark mode restano invariati. I colori sono semantici e stabili: una palette per media source, una separata per gli stage del funnel e viola Papernest per i rapporti misti. La tabella visibile aggrega per media source; i CSV restano il livello di dettaglio. Sorgente del runtime: `dashboard.js`, inlinato nell'HTML a build time.
 
 Metriche e visualizzazioni dashboard-only:
 
-- `Users by event` usa tre linee non stacked di utenti unici (`registrations`, `credit users`, `purchasers`). Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno **zero misurato**: Day mostra quindi anche lo zero e mantiene la linea continua; Week/Month mostrano la media giornaliera includendo questi zeri, perché gli utenti unici non sono sommabili con sicurezza tra date.
-- `Cost per inventory` è l'etichetta business del grafico; la formula mostrata è esattamente `Cost / credit_used by Unique users LTV (Lifetime value)`. Le colonne tecniche restano `credit_used_*` e `cost_per_credit_used_eur`.
-- `Spend, revenue & ROI` mostra come barre EUR paid spend, paid revenue e Organic revenue. L'unica linea è `ROI = (paid revenue + Organic revenue - paid spend) / paid spend`: può scendere sotto zero e resta vuota fuori dalla copertura revenue. È activity-date ROI, non cohort ROI.
+- `Paid CPI` sostituisce l'ambiguo `Blended CPI`: è il costo totale delle media source paid attive diviso i loro install nativi. Sotto 3 install resta nascosto.
+- `Users by funnel stage` usa colonne raggruppate per install AppsFlyer, registrazioni, inventory users (`credit_used_users`) e credit purchasers. Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno **zero misurato**; Week/Month mostrano la media giornaliera includendo questi zeri, perché gli utenti unici giornalieri non sono sommabili con sicurezza tra date.
+- `Install → inventory drop` è una linea separata: `1 - inventory unique users / AppsFlyer installs`. Usa utenti unici, quindi due inventory dello stesso utente nello stesso giorno contano uno.
+- `Cost per inventory` è il costo totale delle media source paid attive diviso gli inventory users di **tutte** le source attive, incluse le inventory Organic gratuite. Le colonne tecniche restano `credit_used_*` e `cost_per_credit_used_eur`.
+- `Spend, revenue & ROI` mostra come barre EUR paid spend, paid revenue e Organic revenue. L'unica linea è `ROI = (paid revenue + Organic revenue - paid spend) / paid spend`: può scendere sotto zero e resta vuota fuori dalla copertura revenue. Il dashboard lo mostra in unità (`3.4`, non `340%`). È activity-date ROI, non cohort ROI.
 - `AppsFlyer attribution coverage` è paid-only e combina barre per install nativi e install attribuiti AppsFlyer con un'unica linea percentuale: `installs_af / installs_native * 100`. Week/Month ricalcolano il rapporto sui totali, non mediano le percentuali; valori oltre 100% non vengono nascosti.
+- `Performance by media source` è la tabella visibile, sincronizzata con i filtri: una riga per source attiva più il totale. `user_referral` è escluso solo dal dashboard condiviso finché la sua semantica non viene chiarita; resta negli output analitici.
 
 ## Semantica che i test difendono
 

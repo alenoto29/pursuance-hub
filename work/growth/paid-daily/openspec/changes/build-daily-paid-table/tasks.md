@@ -68,3 +68,16 @@
 - [ ] 7.4 Check the AppsFlyer app timezone setting and record the result in the README; if it is not `Europe/Paris`, raise the one-day skew as a follow-up change
 - [x] 7.5 Write `README.md`: purpose, how it differs from `paid-profitability`, the five exports, the commands, and the known limits
 - [x] 7.6 Add `paid-daily/` to the structure table and gotchas in `work/growth/CLAUDE.md`, noting the duplicated Apple parser shared in spirit with `paid-profitability`
+
+## 8. EDL dashboard feedback round — 2026-07-30
+
+- [x] 8.1 Update title and source-provenance lede; replace the ambiguous Blended CPI label with a stated Paid CPI formula
+- [x] 8.2 Add global source toggles and exclude `user_referral` from the shared dashboard payload only
+- [x] 8.3 Define stable source, event and mixed-ratio colour tokens
+- [x] 8.4 Render ROI as a decimal unit rather than a percentage
+- [x] 8.5 Add AppsFlyer installs to the unique-user funnel and render grouped columns
+- [x] 8.6 Add the install-to-inventory drop line using `credit_used_users`
+- [x] 8.7 Rewrite cost-per-inventory copy and keep its numerator and denominator filter-aware
+- [x] 8.8 Add a visible AppsFlyer-style media-source summary table
+- [x] 8.9 Add regression tests and verify desktop/mobile interactions
+- [x] 8.10 Regenerate, deploy to the existing protected Pages project and verify both production URLs

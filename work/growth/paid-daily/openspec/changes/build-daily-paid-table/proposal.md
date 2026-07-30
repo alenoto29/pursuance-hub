@@ -35,3 +35,11 @@ AppsFlyer does not ingest ad cost for the FR app (no ROI360), so attribution and
 - Python 3, stdlib only except `openpyxl` for the Apple workbook. No new services, no database, no network calls.
 - Source exports and `outputs/` stay outside version control; nothing user-level is committed.
 - Assumption carried from the grill: all sources are read as `Europe/Paris`. Worth a one-off check of the AppsFlyer app timezone, since at daily grain a mismatch silently shifts evening events to the next day.
+
+## Feedback addendum — 2026-07-30
+
+The shared dashboard SHALL incorporate the accepted EDL review round without
+changing the fact-table grain or source-of-truth rules. The round adds
+media-source toggles, clearer source provenance, stable semantic colours, ROI in
+unit form, an AppsFlyer-style source table, and a unique-user funnel view with
+both grouped columns and install-to-inventory drop.

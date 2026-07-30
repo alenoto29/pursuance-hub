@@ -216,7 +216,65 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("a missing event row is an explicit zero", rendered)
         self.assertIn("(daily[date] ?? 0)", rendered)
         self.assertIn("Cost per inventory", rendered)
-        self.assertIn("Cost / credit_used by Unique users LTV (Lifetime value)", rendered)
+        self.assertIn("active paid-source cost", rendered)
+
+    def test_dashboard_applies_edl_feedback_contract(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertIn("<title>App EDL performances</title>", rendered)
+        self.assertIn("<h1>App EDL performances</h1>", rendered)
+        self.assertIn("Installs and in-app events come from AppsFlyer", rendered)
+        self.assertIn("id='source-filters'", rendered)
+        self.assertNotIn("user_referral", rendered)
+        self.assertIn("Paid CPI", rendered)
+        self.assertNotIn("Blended CPI", rendered)
+        self.assertIn("FORMAT_ROI_UNIT", rendered)
+        self.assertIn("chart-funnel-drop", rendered)
+        self.assertIn("Performance by media source", rendered)
+        self.assertIn("summary-table-host", rendered)
+        self.assertIn("spend && revenue !== null", rendered)
+
+    def test_dashboard_uses_separate_stable_colour_palettes(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        for token in (
+            "--source-apple", "--source-google", "--source-organic",
+            "--event-install", "--event-registration", "--event-inventory",
+            "--event-purchase", "--mixed",
+        ):
+            self.assertIn(token, rendered)
+        self.assertIn('"Apple Ads": "var(--source-apple)"', rendered)
+        self.assertIn('install: "var(--event-install)"', rendered)
+        self.assertIn('color: "var(--mixed)"', rendered)
+
+    def test_dashboard_funnel_uses_appsflyer_installs_and_unique_inventory_users(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertIn("(row) => num(row.installs_af)", rendered)
+        self.assertIn('userValue(row, "credit_used")', rendered)
+        self.assertIn("installToInventoryDrop", rendered)
+        self.assertIn("1 - inventory / installs", rendered)
+        self.assertIn('drawPanel(\n      "chart-events"', rendered)
+        self.assertIn('"grouped"', rendered)
+
+    def test_feedback_does_not_delete_referral_from_analytical_rows(self):
+        data = {
+            "daily_rows": [
+                {
+                    "date": "2026-07-21",
+                    "platform": "ios",
+                    "channel_display": "user_referral",
+                    "availability": "available",
+                },
+                {
+                    "date": "2026-07-21",
+                    "platform": "ios",
+                    "channel_display": "Organic",
+                    "availability": "available",
+                },
+            ],
+            "run_date": "2026-07-29",
+        }
+        rendered = pd.build_dashboard(data, {"date_end": "2026-07-28"})
+        self.assertNotIn("user_referral", rendered)
+        self.assertEqual(data["daily_rows"][0]["channel_display"], "user_referral")
 
     def test_empty_dashboard_is_a_valid_private_aggregate_shell(self):
         rendered = pd.build_dashboard(

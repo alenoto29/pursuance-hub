@@ -6,22 +6,24 @@
   const rows = DATA.daily_rows;
 
   const CHANNEL_COLOR = {
-    "Apple Ads": "var(--s1)",
-    "Google App Campaigns": "var(--s2)",
-    "Organic": "var(--s3)",
+    "Apple Ads": "var(--source-apple)",
+    "Google App Campaigns": "var(--source-google)",
+    "Meta": "var(--source-meta)",
+    "Organic": "var(--source-organic)",
   };
   const OTHER = "var(--muted-mark)";
   const colorOf = (channel) => CHANNEL_COLOR[channel] || OTHER;
 
   const EVENT_LABEL = {
     af_complete_registration: "registrations",
-    credit_used: "credit users",
-    af_purchase: "purchasers",
+    credit_used: "inventory users",
+    af_purchase: "credit purchasers",
   };
-  const EVENT_COLOR = {
-    af_complete_registration: "var(--s1)",
-    credit_used: "var(--s2)",
-    af_purchase: "var(--s3)",
+  const FUNNEL_COLOR = {
+    install: "var(--event-install)",
+    af_complete_registration: "var(--event-registration)",
+    credit_used: "var(--event-inventory)",
+    af_purchase: "var(--event-purchase)",
   };
   const GRAIN_LABEL = { day: "day", week: "week", month: "month" };
 
@@ -34,6 +36,7 @@
     to: null,
     grain: "day",
     platform: "all",
+    sources: new Set(),
     hidden: new Set(),
   };
 
@@ -80,18 +83,24 @@
     const bounds = selectedBounds();
     let out = rows.filter((row) => row.availability !== "not_available");
     if (state.platform !== "all") out = out.filter((row) => row.platform === state.platform);
+    out = out.filter((row) => state.sources.has(row.channel_display));
     if (bounds.from) out = out.filter((row) => row.date >= bounds.from && row.date <= bounds.to);
     return out;
   }
 
   function channelsIn(list) {
     const found = [...new Set(list.map((row) => row.channel_display))];
-    const order = ["Apple Ads", "Google App Campaigns", "Organic"];
+    const order = ["Apple Ads", "Google App Campaigns", "Meta", "Organic"];
     return [
       ...order.filter((channel) => found.includes(channel)),
       ...found.filter((channel) => !order.includes(channel)).sort(),
     ];
   }
+
+  const availableSources = channelsIn(
+    rows.filter((row) => row.availability !== "not_available"),
+  );
+  availableSources.forEach((source) => state.sources.add(source));
 
   function periodKey(date) {
     if (state.grain === "day") return date;
@@ -154,7 +163,8 @@
       "chart-installs": `Installs per ${unit}`,
       "chart-spend": `Spend per ${unit}`,
       "chart-cpi": `CPI per ${unit}`,
-      "chart-events": `Users by event per ${unit}`,
+      "chart-events": `Users by funnel stage per ${unit}`,
+      "chart-funnel-drop": `Install → inventory drop per ${unit}`,
     };
     Object.entries(titles).forEach(([id, title]) => {
       document.querySelector(`#${id} h3`).textContent = title;
@@ -659,6 +669,18 @@
     return map;
   }
 
+  function installToInventoryDrop(installsByPeriod, inventoryByPeriod, periods) {
+    const map = Object.create(null);
+    periods.forEach((period) => {
+      const installs = installsByPeriod[period.key];
+      const inventory = inventoryByPeriod[period.key];
+      map[period.key] = installs && inventory !== null && inventory !== undefined
+        ? (1 - inventory / installs) * 100
+        : null;
+    });
+    return map;
+  }
+
   function measuredSeries(series, periods) {
     return series.filter((item) => periods.some((period) => {
       const value = item.byPeriod[period.key];
@@ -728,6 +750,10 @@
     axis: (value) => `${Math.round(value)}%`,
     value: pct,
   };
+  const FORMAT_ROI_UNIT = {
+    axis: (value) => decimal(value, 1),
+    value: (value) => decimal(value, 2),
+  };
 
   function kpis(list) {
     const paid = list.filter((row) => row.is_paid);
@@ -740,12 +766,12 @@
       { label: "Paid spend", value: eur(spend), note: "native exports" },
       { label: "Paid installs", value: int(installs), note: "platform export (native)" },
       {
-        label: "Blended CPI",
+        label: "Paid CPI",
         value: installs !== null && installs >= 3 ? eur(div(spend, installs)) : "—",
-        note: "hidden below 3 installs",
+        note: "active paid-source spend ÷ platform installs",
       },
       { label: "Revenue", value: eur(revenue), note: "gross, on activity date" },
-      { label: "credit_used", value: int(credits), note: "sum of daily unique users, attribution date" },
+      { label: "Inventory users", value: int(credits), note: "sum of daily unique users, attribution date" },
       { label: "Registrations", value: int(registrations), note: "sum of daily unique users, attribution date" },
     ];
     const host = document.getElementById("kpis");
@@ -779,7 +805,7 @@
       const coveredDates = spendDates.filter((date) => revenueDaily[date] !== undefined);
       const spend = sumMeasured(coveredDates.map((date) => spendDaily[date]));
       const revenue = sumMeasured(coveredDates.map((date) => revenueDaily[date]));
-      roi[period.key] = spend ? ((revenue - spend) / spend) * 100 : null;
+      roi[period.key] = spend ? (revenue - spend) / spend : null;
       coverageLabel[period.key] = coveredDates.length < spendDates.length
         ? `ROI · partial revenue coverage ${coveredDates.length}/${spendDates.length}d`
         : "ROI";
@@ -794,24 +820,24 @@
     const roiData = roiByPeriod(paidRows, [...paidRows, ...organicRows], periods);
     const bars = [
       {
-        key: "money:spend", label: "paid spend", color: "var(--s1)",
+        key: "money:spend", label: "paid spend", color: "var(--metric-spend)",
         byPeriod: spend, format: FORMAT_EUR,
       },
       {
-        key: "money:revenue", label: "paid revenue", color: "var(--s2)",
+        key: "money:revenue", label: "paid revenue", color: "var(--metric-revenue)",
         byPeriod: paidRevenue, format: FORMAT_EUR,
       },
       {
-        key: "money:organic-revenue", label: "organic revenue", color: "var(--s3)",
+        key: "money:organic-revenue", label: "organic revenue", color: "var(--source-organic)",
         byPeriod: organicRevenue, format: FORMAT_EUR,
       },
     ];
     const roiLine = {
       key: "money:roi",
       label: "ROI",
-      color: "var(--s4)",
+      color: "var(--mixed)",
       byPeriod: roiData.roi,
-      format: FORMAT_PCT,
+      format: FORMAT_ROI_UNIT,
       tooltipLabel: (key) => roiData.coverageLabel[key],
       width: 2.5,
     };
@@ -821,44 +847,106 @@
       bars,
       roiLine,
       FORMAT_EUR,
-      FORMAT_PCT,
+      FORMAT_ROI_UNIT,
       { signedLine: true },
     );
   }
 
-  function table(list) {
-    const host = document.getElementById("table-host");
-    if (!host) return;
+  function sourceSummary(list, label) {
+    const paid = list.filter((row) => row.is_paid);
+    const spend = sumMeasured(paid.map((row) => row.spend_eur));
+    const paidInstalls = sumMeasured(paid.map((row) => row.installs));
+    const installs = sumMeasured(list.map((row) => row.installs));
+    const registrations = sumMeasured(
+      list.map((row) => userValue(row, "af_complete_registration")),
+    );
+    const inventory = sumMeasured(list.map((row) => userValue(row, "credit_used")));
+    const purchasers = sumMeasured(list.map((row) => userValue(row, "af_purchase")));
+    const revenue = sumMeasured(list.map((row) => row.revenue_eur));
+    return {
+      label,
+      spend,
+      installs,
+      registrations,
+      inventory,
+      purchasers,
+      revenue,
+      cpi: paidInstalls !== null && paidInstalls >= 3 ? div(spend, paidInstalls) : null,
+      costPerInventory: div(spend, inventory),
+      roi: spend && revenue !== null ? (revenue - spend) / spend : null,
+    };
+  }
+
+  function sourceCell(label) {
+    const wrapper = document.createElement("span");
+    wrapper.className = "source-name";
+    const swatch = document.createElement("i");
+    swatch.style.background = label === "Total" ? "var(--mixed)" : colorOf(label);
+    const text = document.createElement("span");
+    text.textContent = label;
+    wrapper.append(swatch, text);
+    return wrapper;
+  }
+
+  function summaryTable(list) {
+    const host = document.getElementById("summary-table-host");
     host.textContent = "";
+    if (!list.length) {
+      emptyState(host, "No source is active for this slice.");
+      return;
+    }
+    const columns = [
+      { label: "Media source", key: "label" },
+      { label: "Spend", key: "spend", format: eur },
+      { label: "Installs", key: "installs", format: int },
+      { label: "Registrations", key: "registrations", format: int },
+      { label: "Inventory users", key: "inventory", format: int },
+      { label: "Credit purchasers", key: "purchasers", format: int },
+      { label: "Revenue", key: "revenue", format: eur },
+      { label: "Paid CPI", key: "cpi", format: eur },
+      { label: "Cost / inventory", key: "costPerInventory", format: eur },
+      { label: "ROI (unit)", key: "roi", format: FORMAT_ROI_UNIT.value, mixed: true },
+    ];
     const table = document.createElement("table");
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
-    const columns = [
-      "date", "platform", "channel_display", "campaign_name", "spend_eur", "installs",
-      "installs_source", "installs_native", "installs_af",
-      "af_complete_registration_users", "credit_used_users", "af_purchase_users",
-      "revenue_eur", "cpi_eur", "roas_daily_activity", "flags",
-    ];
     columns.forEach((column) => {
       const cell = document.createElement("th");
-      cell.textContent = column;
+      cell.scope = "col";
+      cell.textContent = column.label;
       headRow.appendChild(cell);
     });
     head.appendChild(headRow);
+
     const body = document.createElement("tbody");
-    [...list].reverse().slice(0, 300).forEach((row) => {
+    channelsIn(list).forEach((channel) => {
+      const values = sourceSummary(
+        list.filter((row) => row.channel_display === channel),
+        channel,
+      );
       const line = document.createElement("tr");
       columns.forEach((column) => {
         const cell = document.createElement("td");
-        const value = row[column];
-        cell.textContent = Array.isArray(value)
-          ? value.join(" ")
-          : (value === null || value === undefined ? "—" : String(value));
+        if (column.key === "label") cell.appendChild(sourceCell(values.label));
+        else cell.textContent = column.format(values[column.key]);
+        if (column.mixed) cell.className = "metric-mixed";
         line.appendChild(cell);
       });
       body.appendChild(line);
     });
-    table.append(head, body);
+
+    const foot = document.createElement("tfoot");
+    const totalLine = document.createElement("tr");
+    const totals = sourceSummary(list, "Total");
+    columns.forEach((column) => {
+      const cell = document.createElement("td");
+      if (column.key === "label") cell.appendChild(sourceCell(totals.label));
+      else cell.textContent = column.format(totals[column.key]);
+      if (column.mixed) cell.className = "metric-mixed";
+      totalLine.appendChild(cell);
+    });
+    foot.appendChild(totalLine);
+    table.append(head, body, foot);
     host.appendChild(table);
   }
 
@@ -902,18 +990,18 @@
     const coverage = ratioMap(attributed, native, periods, 100);
     const coverageBars = [
       {
-        key: "coverage:native", label: "native paid installs", color: "var(--s1)",
+        key: "coverage:native", label: "native paid installs", color: "var(--event-install)",
         byPeriod: native, format: FORMAT_INT,
       },
       {
-        key: "coverage:af-count", label: "AppsFlyer attributed installs", color: "var(--s2)",
+        key: "coverage:af-count", label: "AppsFlyer attributed installs", color: "var(--event-registration)",
         byPeriod: attributed, format: FORMAT_INT,
       },
     ];
     const coverageLine = {
       key: "coverage:af",
       label: "AppsFlyer coverage",
-      color: "var(--s4)",
+      color: "var(--mixed)",
       byPeriod: coverage,
       format: FORMAT_PCT,
       width: 2.5,
@@ -941,24 +1029,37 @@
     drawPanel("chart-cpi", periods, cpiSeries, FORMAT_EUR, "line");
 
     const eventWindow = eventCoverage(list);
-    const eventSeries = Object.keys(EVENT_LABEL).map((event) => {
-      const average = averageDailyByPeriod(
-        list,
-        periods,
-        (row) => userValue(row, event),
-        eventWindow,
-      );
+    const funnelStages = [
+      { key: "install", label: "AppsFlyer installs", pick: (row) => num(row.installs_af) },
+      {
+        key: "af_complete_registration",
+        label: EVENT_LABEL.af_complete_registration,
+        pick: (row) => userValue(row, "af_complete_registration"),
+      },
+      {
+        key: "credit_used",
+        label: EVENT_LABEL.credit_used,
+        pick: (row) => userValue(row, "credit_used"),
+      },
+      {
+        key: "af_purchase",
+        label: EVENT_LABEL.af_purchase,
+        pick: (row) => userValue(row, "af_purchase"),
+      },
+    ];
+    const funnelAverages = Object.create(null);
+    const eventSeries = funnelStages.map((stage) => {
+      const average = averageDailyByPeriod(list, periods, stage.pick, eventWindow);
+      funnelAverages[stage.key] = average;
       return {
-        key: "ev:" + event,
-        label: EVENT_LABEL[event],
-        color: EVENT_COLOR[event],
+        key: "ev:" + stage.key,
+        label: stage.label,
+        color: FUNNEL_COLOR[stage.key],
         byPeriod: average.values,
         format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
         tooltipLabel: (key) => state.grain === "day"
-          ? EVENT_LABEL[event]
-          : `${EVENT_LABEL[event]} · daily average · ${average.measuredDays[key]}d measured`,
-        width: event === "af_purchase" ? 2.35 : 2,
-        radius: event === "af_purchase" ? 4.35 : 4,
+          ? stage.label
+          : `${stage.label} · daily average · ${average.measuredDays[key]}d measured`,
       };
     });
     drawPanel(
@@ -966,26 +1067,59 @@
       periods,
       eventSeries,
       state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
-      "line",
+      "grouped",
     );
 
-    const spendAll = byPeriodFor(list, periods, (row) => num(row.spend_eur));
+    const dropByPeriod = installToInventoryDrop(
+      funnelAverages.install.values,
+      funnelAverages.credit_used.values,
+      periods,
+    );
+    const dropSeries = [{
+      key: "funnel:drop",
+      label: "install → inventory drop",
+      color: "var(--mixed)",
+      byPeriod: dropByPeriod,
+      format: FORMAT_PCT,
+      width: 2.6,
+    }];
+    drawPanel("chart-funnel-drop", periods, dropSeries, FORMAT_PCT, "line", {
+      tooltipSeries: [
+        {
+          key: "funnel:installs",
+          label: state.grain === "day" ? "AppsFlyer installs" : "AppsFlyer installs · daily average",
+          color: FUNNEL_COLOR.install,
+          byPeriod: funnelAverages.install.values,
+          format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+        },
+        {
+          key: "funnel:inventory",
+          label: state.grain === "day" ? "inventory unique users" : "inventory users · daily average",
+          color: FUNNEL_COLOR.credit_used,
+          byPeriod: funnelAverages.credit_used.values,
+          format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+        },
+        ...dropSeries,
+      ],
+    });
+
+    const spendAll = byPeriodFor(paidRows, periods, (row) => num(row.spend_eur));
     const inventoryUsers = byPeriodFor(list, periods, (row) => userValue(row, "credit_used"));
     const costPerInventory = ratioMap(spendAll, inventoryUsers, periods);
     const inventorySeries = [{
       key: "inventory:cost",
       label: "cost per inventory",
-      color: "var(--s2)",
+      color: "var(--mixed)",
       byPeriod: costPerInventory,
       format: FORMAT_EUR,
     }];
     const inventoryTooltip = [
       {
-        key: "inventory:spend", label: "cost", color: "var(--s1)",
+        key: "inventory:spend", label: "active paid-source cost", color: "var(--metric-spend)",
         byPeriod: spendAll, format: FORMAT_EUR,
       },
       {
-        key: "inventory:users", label: "credit_used by Unique users LTV", color: "var(--s3)",
+        key: "inventory:users", label: "inventory unique users (all active sources)", color: "var(--event-inventory)",
         byPeriod: inventoryUsers, format: FORMAT_INT,
       },
       ...inventorySeries,
@@ -994,12 +1128,14 @@
       tooltipSeries: inventoryTooltip,
     });
 
-    table(list);
+    summaryTable(list);
     const bounds = selectedBounds();
     const custom = state.from && state.to ? " · custom range" : "";
+    const activeSources = availableSources.filter((source) => state.sources.has(source));
     document.getElementById("slice").textContent =
       `${periods.length} ${GRAIN_LABEL[state.grain]}${periods.length === 1 ? "" : "s"} · ` +
-      `${bounds.from || "—"} → ${bounds.to || "—"} · platform: ${state.platform}${custom}`;
+      `${bounds.from || "—"} → ${bounds.to || "—"} · platform: ${state.platform} · ` +
+      `sources: ${activeSources.length ? activeSources.join(", ") : "none"}${custom}`;
   }
 
   /* ------------------------------------------------------------------ controls */
@@ -1070,6 +1206,29 @@
       ));
       render();
     });
+  });
+
+  const sourceFilters = document.getElementById("source-filters");
+  availableSources.forEach((source) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "source-toggle on";
+    button.dataset.source = source;
+    button.setAttribute("aria-pressed", "true");
+    const swatch = document.createElement("i");
+    swatch.style.background = colorOf(source);
+    const label = document.createElement("span");
+    label.textContent = source;
+    button.append(swatch, label);
+    button.addEventListener("click", () => {
+      if (state.sources.has(source)) state.sources.delete(source);
+      else state.sources.add(source);
+      const active = state.sources.has(source);
+      button.classList.toggle("on", active);
+      button.setAttribute("aria-pressed", String(active));
+      render();
+    });
+    sourceFilters.appendChild(button);
   });
 
   let resizeTimer = null;
