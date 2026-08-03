@@ -95,6 +95,7 @@ def prepare_config(name="config.local.json", **overrides):
     config["sources"]["google_daily"]["paths"] = [str(FIXTURES / p) for p in config["sources"]["google_daily"]["paths"]]
     config.update(overrides)
     path = FIXTURES / name
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(config))
     return str(path)
 
@@ -232,6 +233,60 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Performance by media source", rendered)
         self.assertIn("summary-table-host", rendered)
         self.assertIn("spend && revenue !== null", rendered)
+
+    def test_partners_daily_events_sit_on_activity_dates(self):
+        rows = [{
+            "date": "2026-07-28", "platform": "ios", "media_source_raw": "Apple Search Ads",
+            "channel": "Apple Ads", "is_paid": True, "campaign_raw": "EDL - Search Results",
+            "campaign_key": "edl - search results", "impressions": None, "clicks": None,
+            "installs_af": 9, "revenue_eur": 4.99, "purchased_credits": 1, "catalogue_mismatch": False,
+            "af_complete_registration_users": 5, "af_complete_registration_events": 5,
+            "credit_used_users": 3, "credit_used_events": 15,
+            "af_purchase_users": None, "af_purchase_events": None,
+        }]
+        events, revenue = [], []
+        for row in rows:
+            for event in pd.EVENTS:
+                if row[f"{event}_users"] is None:
+                    continue
+                events.append({"event": event, "users": row[f"{event}_users"], "basis": "activity_date"})
+            revenue.append({"revenue_eur": row["revenue_eur"], "source": "partners_daily"})
+        self.assertEqual({e["basis"] for e in events}, {"activity_date"})
+        # a platform whose export carries no af_purchase columns yields no row at all,
+        # rather than a zero that would read as "nobody purchased"
+        self.assertNotIn("af_purchase", {e["event"] for e in events})
+        self.assertEqual(revenue[0]["revenue_eur"], 4.99)
+
+    def test_days_before_appsflyer_start_are_not_available_not_zero(self):
+        cutoff = "2026-07-23"
+        config_path = prepare_config(".tmp/config.afstart.json", appsflyer_start=cutoff)
+        pd.stage_ingest(config_path)
+        pd.stage_normalize(config_path)
+        result = pd.stage_analyze(config_path)
+
+        early = [r for r in result["daily_rows"] if r["date"] < cutoff]
+        self.assertTrue(early, "fixture must cover days before the AppsFlyer start")
+        for row in early:
+            self.assertIn("before_appsflyer_start", row["flags"])
+            self.assertIsNone(row["installs_af"], f"{row['date']}: absence of measurement, not zero")
+            for event in pd.EVENTS:
+                self.assertIsNone(row[f"{event}_users"])
+                self.assertIsNone(row[f"{event}_events"])
+        # native spend keeps flowing: Apple measured those days even if AppsFlyer did not
+        self.assertTrue(any(r["spend_eur"] is not None for r in early))
+        for row in (r for r in result["daily_rows"] if r["date"] >= cutoff):
+            self.assertNotIn("before_appsflyer_start", row["flags"])
+
+    def test_dashboard_badge_carries_run_date_and_date_end(self):
+        config = json.loads(Path(self.config_path).read_text())
+        rendered = pd.build_dashboard(self.result, config)
+        self.assertIn(
+            f"<p class='updated'>Last updated: {pd._long_date(self.result['run_date'])}"
+            f" · Data through: {pd._long_date(config.get('date_end'))}</p>",
+            rendered,
+        )
+        self.assertIn(".updated{", rendered)
+        self.assertNotIn(f"Run {self.result['run_date']}", rendered)
 
     def test_dashboard_uses_separate_stable_colour_palettes(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))

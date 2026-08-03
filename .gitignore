@@ -39,6 +39,10 @@ work/seo/entity/export/sf/
 # AppsFlyer raw exports: user-level PII (IP, City, Postal Code, Customer User ID, IDFA/IDFV)
 work/growth/appsflyer/export/
 
+# BigQuery product-DB exports: user-level PII (email, name, address)
+# Regola: nel repo solo aggregati; export con colonne identificative in ~/paid-daily-exports/
+**/bquxjob_*.csv
+
 # outreach-publishers pipeline artifacts (path-independent: sopravvivono a spostamenti progetto)
 **/enrich_exa_log.json
 **/db.sqlite*backup*

@@ -288,6 +288,47 @@ def parse_af_partners(path, aliases, catalogue):
     return records
 
 
+def parse_af_partners_daily(path, platform_declared, aliases, catalogue):
+    """Partners report WITH a Date column: day x media source x campaign, one file per platform.
+
+    Same shape as the period report but daily, and it reaches the paid channels the raw
+    export cannot. Measured against the activity-days dashboard export the daily totals
+    match (197 vs 200 over five weeks), so these rows sit on ACTIVITY dates like the rest
+    of the table — not on attribution dates the way the transcribed charts did.
+
+    Platform is declared in the manifest, never read off a campaign name. Column sets
+    differ between platforms: an event with no columns at all is not_available, not zero.
+    """
+    rows = read_table(path, header_startswith="Date")
+    if rows:
+        require(rows[0], ("Date", "Media Source (pid)", "Campaign (c)", "Installs"), "af_partners_daily")
+    records = []
+    for row in rows:
+        source = row["Media Source (pid)"]
+        display, is_paid = channel_display(source)
+        record = {
+            "date": parse_date(row["Date"], "af partners daily date"),
+            "platform": platform_declared,
+            "media_source_raw": source, "channel": display, "is_paid": is_paid,
+            "campaign_raw": row["Campaign (c)"],
+            "campaign_key": campaign_key(None, row["Campaign (c)"], aliases),
+            "impressions": num(row.get("Impressions")), "clicks": num(row.get("Clicks")),
+            "installs_af": num(row.get("Installs")),
+            "revenue_eur": num(row.get("Total Revenue")),
+        }
+        for event in EVENTS:
+            users_column = f"{event} (Unique users)"
+            record[f"{event}_users"] = num(row[users_column]) if users_column in row else None
+            counter_column = f"{event} (Event counter)"
+            record[f"{event}_events"] = num(row[counter_column]) if counter_column in row else None
+        purchase_revenue = num(row.get("af_purchase (Sales in EUR)"))
+        credits, mismatch = catalogue_credits(purchase_revenue, catalogue) if purchase_revenue else (None, False)
+        record["purchased_credits"] = credits
+        record["catalogue_mismatch"] = mismatch
+        records.append(record)
+    return records
+
+
 def parse_manual_cost(path):
     """Hand-entered cost rows for days the platform export does not cover yet."""
     rows = read_table(path, header_startswith="date")
@@ -447,6 +488,21 @@ def stage_ingest(config_path):
         manifest["data"][key] = records
         lineage(key, entry["path"], len(records), {"provenance": entry.get("provenance", "manual entry")})
 
+    gathered, seen = [], set()
+    for entry in sources.get("af_partners_daily", []):
+        digest = fingerprint(entry["path"])["sha256"]
+        if digest in seen:
+            manifest["counters"]["duplicate_files_skipped"] += 1
+            continue
+        seen.add(digest)
+        records = parse_af_partners_daily(entry["path"], entry["platform"], aliases, catalogue)
+        gathered.extend(records)
+        lineage(f"af_partners_daily::{Path(entry['path']).name}", entry["path"], len(records),
+                {"platform": entry["platform"], "timezone": entry.get("timezone", "unknown")})
+    manifest["data"]["af_partners_daily"] = gathered
+    if not gathered:
+        manifest["lineage"]["af_partners_daily"] = {"status": "not_available"}
+
     purchases = sources.get("af_daily_purchase_count")
     if purchases:
         records = parse_af_purchase_daily(purchases["path"])
@@ -551,6 +607,28 @@ def stage_normalize(config_path):
                              "revenue_eur": row["revenue_eur"], "credits": credits,
                              "catalogue_mismatch": 1 if mismatch else 0, "source": "manual_transcription"})
 
+    # The daily partners report measures every channel on activity dates, with the platform
+    # declared per file. When it is supplied it replaces both earlier event layers wholesale:
+    # mixing it with transcribed rows would double-count and mix bases.
+    if data.get("af_partners_daily"):
+        events_rows = []
+        revenue_rows = []
+        for row in data["af_partners_daily"]:
+            for event in EVENTS:
+                users = row[f"{event}_users"]
+                if users is None:
+                    continue
+                events_rows.append({"date": row["date"], "platform": row["platform"],
+                                    "channel": row["channel"], "media_source_raw": row["media_source_raw"],
+                                    "event": event, "events": row[f"{event}_events"], "users": users,
+                                    "basis": "activity_date", "source": "partners_daily"})
+            if row["revenue_eur"] is not None:
+                revenue_rows.append({"date": row["date"], "platform": row["platform"],
+                                     "channel": row["channel"], "media_source_raw": row["media_source_raw"],
+                                     "revenue_eur": row["revenue_eur"], "credits": row["purchased_credits"],
+                                     "catalogue_mismatch": 1 if row["catalogue_mismatch"] else 0,
+                                     "source": "partners_daily"})
+
     raw_installs_daily = defaultdict(lambda: {"users": set()})
     for row in data["af_raw_installs"]:
         if row["country"] not in scope_countries or row["platform"] not in scope_platforms:
@@ -602,6 +680,7 @@ def stage_analyze(config_path):
     n = read_checkpoint("01_normalize.json", "01_normalize.py")
     thresholds = config["thresholds"]
     run_date = config["run_date"]
+    appsflyer_start = config.get("appsflyer_start")
     rows = {}
 
     def get(date, platform, channel, key, is_paid):
@@ -655,8 +734,10 @@ def stage_analyze(config_path):
         if event["users"] is not None:
             row[f"{event['event']}_users"] = (row[f"{event['event']}_users"] or 0) + event["users"]
         row["events_basis"] = event["basis"]
-        row["flags"].append("events_from_raw_export" if event["source"] == "raw_export"
-                            else "events_transcribed_attribution_date")
+        row["flags"].append({
+            "raw_export": "events_from_raw_export",
+            "partners_daily": "events_from_partners_daily",
+        }.get(event["source"], "events_transcribed_attribution_date"))
 
     for revenue in n["revenue_daily"]:
         is_paid = revenue["channel"] in PAID_CHANNELS
@@ -721,6 +802,20 @@ def stage_analyze(config_path):
             row["flags"].append("attribution_without_cost")
         if all(row[f"{event}_events"] is None and row[f"{event}_users"] is None for event in EVENTS):
             row["flags"].append("events_daily_not_available")
+        # Before AppsFlyer was measuring, an empty day is an absence of measurement, not a
+        # day where nothing happened. Without this the dashboard would draw real zeros.
+        if appsflyer_start and row["date"] < appsflyer_start:
+            for event in EVENTS:
+                row[f"{event}_events"] = None
+                row[f"{event}_users"] = None
+            row["installs_af"] = None
+            row["install_gap_pct"] = None
+            if row["installs_source"] == "appsflyer":
+                # installs came from the attribution side, which was not measuring yet:
+                # leaving the number behind would contradict the blanked installs_af
+                row["installs"] = None
+                row["installs_source"] = "not_available"
+            row["flags"].append("before_appsflyer_start")
         delay = (datetime.fromisoformat(run_date).date() - datetime.fromisoformat(row["date"]).date()).days
         if delay < thresholds["cost_settlement_delay_days"] and spend is not None:
             row["flags"].append("cost_not_settled")
@@ -1012,6 +1107,8 @@ body{margin:0;background:var(--page);color:var(--ink);
 h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
 h2{font-size:17px;margin:30px 0 12px}
 .lede{color:var(--ink-2);margin:0 0 18px;max-width:78ch}
+.updated{display:inline-block;margin:2px 0 10px;padding:5px 10px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600}
 .controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 0 4px;
   border-bottom:1px solid var(--line);margin-bottom:18px;position:sticky;top:0;background:var(--page);z-index:5}
 .group{display:flex;gap:6px;align-items:center}
@@ -1107,6 +1204,15 @@ def _panel_html(panel_id, title, subtitle):
             f"<p class='sub'>{html.escape(subtitle)}</p><div class='plot'></div><div class='keys'></div></section>")
 
 
+def _long_date(value):
+    """`2026-07-29` -> `29 July 2026`. Anything unparseable is returned verbatim."""
+    try:
+        parsed = datetime.fromisoformat(str(value)).date()
+    except (TypeError, ValueError):
+        return str(value or "—")
+    return f"{parsed.day} {parsed.strftime('%B')} {parsed.year}"
+
+
 def build_dashboard(data, config):
     rows = [
         row for row in data["daily_rows"]
@@ -1121,7 +1227,8 @@ def build_dashboard(data, config):
 <title>App EDL performances</title><style>{STYLE}</style></head><body>
 <div class='wrap'>
 <h1>App EDL performances</h1>
-<p class='lede'>Installs and in-app events come from AppsFlyer; paid media costs come from each active ad platform. Run {html.escape(str(data['run_date']))} · EUR · France · iOS and Android. Descriptive monitoring only — no verdicts.</p>
+<p class='updated'>Last updated: {html.escape(_long_date(data['run_date']))} · Data through: {html.escape(_long_date(config.get('date_end')))}</p>
+<p class='lede'>Installs and in-app events come from AppsFlyer; paid media costs come from each active ad platform. EUR · France · iOS and Android. Descriptive monitoring only — no verdicts.</p>
 
 <div class='controls'>
   <div class='group'><span class='name'>Range</span>

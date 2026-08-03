@@ -1,0 +1,89 @@
+# Checklist export — paid-daily
+
+Cosa scaricare per aggiornare la dashboard. **8 file da 3 tool. Zero CSV scritti a mano.**
+
+Revisione 2026-08-03: il partners report giornaliero ha sostituito sei export e tutte e tre
+le sorgenti manuali. La lista precedente ne chiedeva 13, di cui 3 trascritti a mano.
+
+## Tre regole
+
+1. **Non rinominare niente.** I nomi di download portano finestra, timezone e app id: sono
+   l'unico posto dove quelle informazioni esistono.
+2. **Periodo per gruppo** — non è più uno solo:
+   - Apple Ads, Google Ads → `2026-05-01 → ieri`
+   - AppsFlyer → `2026-06-29 → ieri` (prima non misurava; chiedere maggio produrrebbe
+     giorni a zero finto)
+3. **Scarica in una sessione sola.** Google ristabilisce i costi a posteriori: due export
+   presi a giorni di distanza si contraddicono sullo stesso giorno.
+
+Butta tutto in `~/Downloads` e invoca la skill. Riconosce ogni file dal contenuto, archivia
+in `~/paid-daily-exports/<oggi>/` e scrive il manifest.
+
+## Apple Ads — 1 file
+
+| # | Dove | Nota |
+|---|---|---|
+| 1 | Campagna `EDL - Search Results` → Report **per data** → CSV | livello **campagna**, non ad group |
+
+Il report di ad group apre con la stessa riga `Campaign:` ma copre un solo ad group: la
+skill lo riconosce e lo rifiuta. Apple settla lo spend con qualche giorno di ritardo — ora
+l'export recupera i giorni arretrati da solo, non serve più trascriverli.
+
+## Google Ads — 3 file
+
+| # | Dove | Come lo riconosco |
+|---|---|---|
+| 2 | Campagne → grafico time-series → export | ha `Clicks`, **non** ha `Impr.` |
+| 3 | Stesso grafico, metriche cambiate → export | ha `Cost` **e** `Impr.` |
+| 4 | Report Campagne → export | riga 1 = `Campaign report` |
+
+Due export dello stesso grafico perché Google non dà click e impression insieme. Le altre
+colonne possono variare liberamente: va bene anche un export con le sole `Date, Clicks`.
+
+## AppsFlyer — 4 file
+
+| # | Dove | Nota |
+|---|---|---|
+| 5 | Dashboard → widget colonne `Media source × Date × Installs`, filtro **iOS** | |
+| 6 | Stesso widget, filtro **Android** | |
+| 7 | Report → Partners, segmentato per **Giorno**, app **iOS** | |
+| 8 | Report → Partners, segmentato per **Giorno**, app **Android** | |
+
+I file 7 e 8 sono il cuore del contratto nuovo: `Date × Media Source × Campaign` con
+installs, utenti unici per evento e ricavi. Coprono paid **e** organic.
+
+Tre trappole che la skill intercetta:
+
+- **Non scaricare la versione install senza filtro piattaforma.** Stesso header dei filtrati,
+  ma i totali sono la somma dei due (visto: 220 + 306 = 526). Viene rifiutata.
+- **iOS e Android si distinguono dal contenuto**, non dall'header: il file iOS contiene
+  `Apple Search Ads`, l'Android `googleadwords_int`. Se in un periodo nessun canale paid ha
+  traffico, la skill te lo chiede.
+- **Timezone**: nel partners report il fuso è un'impostazione **dell'app** in AppsFlyer, non
+  del dialogo di export. Oggi iOS è `Europe/Paris` e Android `UTC`: la pipeline lo dichiara
+  e alza `timezone_mismatch`. Costa ~2% del volume che scivola di un giorno. Si chiude
+  allineando il fuso dell'app Android nelle settings AppsFlyer.
+
+## Non serve più
+
+Erano nella lista fino al 2026-08-02, ora sono opzionali o inutili. Se li scarichi la skill
+li segna `[opt ]` o `[skip]` e prosegue.
+
+| Cosa | Perché non serve |
+|---|---|
+| `manual_apple_cost.csv` | l'export Apple arriva a `date_end` da solo |
+| `manual_events.csv` | partners giornaliero, `<evento> (Unique users)` |
+| `manual_revenue.csv` | partners giornaliero, `Total Revenue` |
+| partners report di **periodo** | superato dal giornaliero |
+| raw export organic (installs + eventi) | il partners giornaliero copre anche l'organic |
+| spline `af_purchase` per data | era un cross-check |
+| widget tabella `Media source × Campaign`, barre assisted installs | mai entrati nella pipeline |
+
+## Se manca qualcosa
+
+La skill **si ferma e ti dice quale file manca**. Non gira su dati parziali: una dashboard
+senza `google_daily` mostra Android senza spend e sembra corretta.
+
+Segnala inoltre, senza bloccare: export che si fermano prima di ieri (`STALE`), i due Google
+di vintage diverso (`CONFLICT`), file dalla grana sbagliata (`[BAD ]`) ed export nuovi che
+riconosce ma non sono ancora collegati alla pipeline (`[NEW ]`).
