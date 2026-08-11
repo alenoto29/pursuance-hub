@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERP Landscape</title>
+<style>
+:root{
+  --bg:#211430; --panel:#212430; --panel-2:#292d3f; --line:#383c4c;
+  --ink:#f4f5fa; --dim:#aab2bc; --faint:#81859a;
+  --green:#00bc7d; --red:#ff2056; --amber:#fd9a00; --yellow:#ffd230;
+  --brand:#5a52ff; --brand-soft:#6c75f4; --teal:#02c5ae;
+  --sans:"Avenir Next","Avenir",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;
+  background-image:radial-gradient(circle at 12% -10%,rgba(90,82,255,.12),transparent 42%),
+    radial-gradient(circle at 100% 0%,rgba(2,197,174,.07),transparent 38%);}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 28px 90px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+h1{font-weight:800;font-size:34px;line-height:1.08;margin:0;letter-spacing:-.018em}
+.sub{color:var(--dim);margin:10px 0 0;font-size:13px}
+.sub b{color:var(--ink);font-weight:600}
+
+.note-box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:10px;padding:14px 16px;margin:0 0 18px;font-size:12.5px;color:var(--dim)}
+.note-box b{color:var(--ink)}
+.note-box.warn{border-left-color:var(--amber)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 34px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--brand))}
+.tile .lab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.tile .val{font-weight:800;font-size:34px;line-height:1;margin:12px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tile .meta{font-size:11.5px;color:var(--dim)}
+
+section{margin:0 0 42px;scroll-margin-top:20px}
+.h2{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 16px;flex-wrap:wrap}
+.h2 h2{font-weight:800;font-size:19px;margin:0;letter-spacing:-.01em}
+.h2 .note{font-size:11px;color:var(--faint)}
+
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+nav.toc a{font-size:11.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+  border-radius:99px;padding:5px 12px;background:var(--panel)}
+nav.toc a:hover{color:var(--ink);border-color:var(--brand)}
+
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+button,select{font-family:var(--sans);font-size:12px;background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--brand)}
+button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+button.ghost{background:transparent}
+.spacer{flex:1}
+
+table{width:100%;border-collapse:collapse}
+.scroll{overflow-x:auto}
+th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  font-weight:500;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid rgba(39,48,61,.55);vertical-align:middle}
+tbody tr:hover{background:var(--panel-2)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank{color:var(--faint);font-variant-numeric:tabular-nums;width:34px}
+.dom{font-weight:600}
+.bar{position:relative;min-width:120px}
+.bar i{position:absolute;left:0;top:50%;transform:translateY(-50%);height:16px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(90,82,255,.55),rgba(2,197,174,.4));display:block}
+.bar span{position:relative;padding-left:6px;font-variant-numeric:tabular-nums;font-weight:600}
+.pill{font-size:10px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);
+  border-radius:99px;padding:2px 8px;color:var(--dim);white-space:nowrap}
+.pill.unclassified{color:var(--amber);border-color:rgba(253,154,0,.4)}
+.pill.comparator{color:var(--teal);border-color:rgba(2,197,174,.4)}
+.pill.vendor{color:var(--brand-soft);border-color:rgba(108,117,244,.45)}
+.pill.marketplace{color:var(--yellow);border-color:rgba(255,210,48,.35)}
+.delta-long{color:var(--amber)}
+.delta-head{color:var(--green)}
+.u{color:var(--brand-soft);text-decoration:none;word-break:break-all}
+.u:hover{text-decoration:underline}
+.mini{font-size:11.5px;color:var(--dim)}
+.copy{font-size:11px;padding:3px 9px;border-radius:6px}
+.copy.done{background:var(--green);border-color:var(--green);color:#06251b}
+.exp{cursor:pointer}
+.exp td:first-child::before{content:"\25B8";color:var(--faint);display:inline-block;width:14px;transition:transform .12s}
+tr.open td:first-child::before{transform:rotate(90deg)}
+.detail td{background:rgba(41,45,63,.55);padding:12px 16px}
+.kwchips{display:flex;flex-wrap:wrap;gap:6px}
+.kwchip{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--dim)}
+.kwchip b{color:var(--ink);font-variant-numeric:tabular-nums}
+#fallback{position:fixed;inset:auto 20px 20px auto;width:min(560px,90vw);background:var(--panel);
+  border:1px solid var(--amber);border-radius:10px;padding:14px;display:none;z-index:50}
+#fallback textarea{width:100%;height:120px;background:var(--bg);color:var(--ink);border:1px solid var(--line);
+  border-radius:6px;font-family:ui-monospace,monospace;font-size:11px;padding:8px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:11.5px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">SERP Landscape</p>
+    <h1 id="title">—</h1>
+    <p class="sub" id="prov"></p>
+  </header>
+
+  <div class="note-box" id="method"></div>
+  <div class="note-box warn" id="stale" style="display:none"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <nav class="toc">
+    <a href="#domini">Domini</a><a href="#cluster">Cluster</a><a href="#url">URL</a>
+    <a href="#unclass">Da classificare</a><a href="#keyword">Keyword</a>
+  </nav>
+
+  <section id="domini">
+    <div class="h2"><h2>Chi presidia il mercato</h2>
+      <span class="note">traffic share = &Sigma; CTR(pos) &times; volume · presence = &Sigma; CTR(pos)</span></div>
+    <div class="controls">
+      <button id="segAll" class="on">Tutte le keyword</button>
+      <button id="segGen">Solo generiche</button>
+      <span class="spacer"></span>
+      <select id="typeFilter"></select>
+      <button id="copyDomUrls" class="ghost">Copia URL dei domini filtrati</button>
+    </div>
+    <div class="scroll"><table id="domTable">
+      <thead><tr>
+        <th></th><th>Dominio</th><th>Tipo</th><th class="num">Traffic share</th>
+        <th class="num">Presence</th><th class="num">Value share</th><th class="num">Δ</th>
+        <th class="num">KW</th><th class="num">Coverage</th><th class="num">Vol. presidiato</th>
+        <th class="num">Pos. mediana</th><th class="num">#1</th><th class="num">URL</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+    <p class="mini" id="groupNote" style="margin-top:14px"></p>
+  </section>
+
+  <section id="cluster">
+    <div class="h2"><h2>Topic (Parent Keyword Ahrefs)</h2>
+      <span class="note">traffic potential = del parent, contato una volta per cluster</span></div>
+    <div class="scroll"><table id="cluTable">
+      <thead><tr><th></th><th>Topic</th><th class="num">Volume</th><th class="num">KW</th>
+      <th class="num">Traffic potential</th><th>Chi lo presidia</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="url">
+    <div class="h2"><h2>URL da portare in Ahrefs</h2>
+      <span class="note">clicca una riga per le keyword servite</span></div>
+    <div class="controls">
+      <select id="urlDomain"></select>
+      <input id="urlSearch" placeholder="filtra URL…" style="font-family:var(--sans);font-size:12px;
+        background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px">
+      <span class="spacer"></span>
+      <span class="mini" id="bulkInfo"></span>
+      <span id="bulkButtons"></span>
+    </div>
+    <div class="scroll"><table id="urlTable">
+      <thead><tr><th>URL</th><th>Dominio</th><th class="num">KW</th><th class="num">Volume</th>
+      <th class="num">Traffic share</th><th class="num">Best</th><th class="num">Mediana</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="unclass">
+    <div class="h2"><h2>Domini da classificare</h2>
+      <span class="note">aggiungili a references/actor-types.json e rilancia analyze.py (zero crediti)</span></div>
+    <div class="scroll"><table id="uncTable">
+      <thead><tr><th></th><th>Dominio</th><th class="num">Traffic share</th><th class="num">KW</th>
+      <th class="num">Pos. mediana</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="keyword">
+    <div class="h2"><h2>Keyword una per una</h2><span class="note">top 10 organici</span></div>
+    <div class="controls">
+      <select id="kwPick"></select>
+      <span class="mini" id="kwMeta"></span>
+    </div>
+    <div class="scroll"><table id="kwTable">
+      <thead><tr><th class="rank">#</th><th>Dominio</th><th>URL</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div id="fallback">
+  <p class="mini" style="margin:0 0 8px">Copia manuale (Cmd+C):</p>
+  <textarea id="fbText"></textarea>
+  <div style="margin-top:8px"><button onclick="document.getElementById('fallback').style.display='none'">Chiudi</button></div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const M = DATA.meta;
+const fmt = n => n.toLocaleString('it-IT');
+const pct = n => (n*100).toFixed(1).replace('.',',') + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- copy: file:// is not a secure context, so clipboard API may be missing ---- */
+function copyText(text, btn){
+  const ok = () => { if(btn){ const t=btn.textContent; btn.textContent='Copiato'; btn.classList.add('done');
+    setTimeout(()=>{btn.textContent=t;btn.classList.remove('done');},1200);} };
+  const fallback = () => {
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      const done=document.execCommand('copy'); document.body.removeChild(ta);
+      if(done){ ok(); return; }
+    }catch(e){}
+    const box=document.getElementById('fallback'), ta=document.getElementById('fbText');
+    ta.value=text; box.style.display='block'; ta.focus(); ta.select();
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  } else fallback();
+}
+
+/* ---- header ---- */
+document.title = `SERP Landscape — ${M.set}`;
+document.getElementById('title').textContent = `${M.set} · google.${M.gl}`;
+document.getElementById('prov').innerHTML =
+  `Run <b>${M.date}</b> · gl=<b>${M.gl}</b> hl=<b>${M.hl}</b> · <b>${M.kw_collected}</b> keyword raccolte` +
+  (M.kw_failed ? ` · <b>${M.kw_failed}</b> in errore` : '') + ` · ${M.credits} crediti Serper`;
+document.getElementById('method').innerHTML =
+  `<b>Classifica pesata per volume di ricerca.</b> Il set vale <b>${fmt(M.total_volume)}</b> ricerche/mese; ` +
+  `volumi da <b>${M.volumes_file}</b> (${M.volumes_date}). <b>Traffic share</b> = &Sigma; CTR(posizione) &times; volume, ` +
+  `<b>presence</b> = la stessa somma senza volume: chi ha presence alta e traffic share basso vive di coda lunga, ` +
+  `chi ha l'opposto presidia le teste. <b>Value share</b> pesa anche il CPC. ` +
+  `Il traffic value per pagina non è qui: si legge in Ahrefs partendo dagli URL sotto — e va incrociato col numero di keyword ` +
+  `<i>di questo set</i> che quell'URL serve, perché Ahrefs somma anche le keyword fuori set.`;
+if(M.stale_volumes){
+  const s=document.getElementById('stale'); s.style.display='block';
+  s.innerHTML = `<b>Volumi datati.</b> Scarto di ${M.volumes_age_days} giorni fra i volumi (${M.volumes_date}) ` +
+    `e la raccolta SERP (${M.date}). Il verticale ha stagionalità: riesporta da Ahrefs prima di decidere sui pesi.`;
+}
+const topDom = DATA.domains[0] || {domain:'—', traffic_share_n:0};
+document.getElementById('tiles').innerHTML = [
+  ['Volume del set', fmt(M.total_volume), 'ricerche/mese', 'var(--brand)'],
+  ['Leader', topDom.domain, `traffic share ${topDom.traffic_share_n}`, 'var(--teal)'],
+  ['Domini in top 20', fmt(DATA.domains.length), `${DATA.unclassified.length} da classificare`, 'var(--amber)'],
+  ['URL distinti', fmt(DATA.urls.length), `${DATA.clusters.length} topic`, 'var(--brand-soft)']
+].map(([l,v,m,c]) => `<div class="tile" style="--accent:${c}"><div class="lab">${l}</div>
+  <div class="val">${esc(v)}</div><div class="meta">${esc(m)}</div></div>`).join('');
+
+/* ---- domains ---- */
+let seg='all', typeF='';
+function domRows(){
+  const rows = seg==='all' ? DATA.domains : DATA.domains_generic;
+  return typeF ? rows.filter(r=>r.type===typeF) : rows;
+}
+function renderDomains(){
+  const rows = domRows();
+  document.querySelector('#domTable tbody').innerHTML = rows.map((r,i)=>{
+    const d = r.traffic_share_n - r.presence_n;
+    const cls = d < -8 ? 'delta-long' : (d > 8 ? 'delta-head' : '');
+    const sign = d>0?'+':'';
+    return `<tr>
+      <td class="rank">${i+1}</td>
+      <td class="dom">${esc(r.domain)}</td>
+      <td><span class="pill ${esc(r.type)}">${esc(r.type)}</span></td>
+      <td class="num bar"><i style="width:${r.traffic_share_n}%"></i><span>${r.traffic_share_n}</span></td>
+      <td class="num">${r.presence_n}</td>
+      <td class="num">${r.value_share_n}</td>
+      <td class="num ${cls}">${sign}${d.toFixed(1)}</td>
+      <td class="num">${r.kw_count}</td>
+      <td class="num">${pct(r.coverage)}</td>
+      <td class="num">${pct(r.volume_share)}</td>
+      <td class="num">${r.median_pos}</td>
+      <td class="num">${r.n_first||''}</td>
+      <td class="num">${r.n_urls}</td></tr>`;
+  }).join('');
+}
+const types = [...new Set(DATA.domains.map(d=>d.type))].sort();
+document.getElementById('typeFilter').innerHTML =
+  `<option value="">Tutti i tipi (${DATA.domains.length})</option>` +
+  types.map(t=>`<option value="${esc(t)}">${esc(t)} (${DATA.domains.filter(d=>d.type===t).length})</option>`).join('');
+document.getElementById('typeFilter').onchange = e => { typeF=e.target.value; renderDomains(); };
+document.getElementById('segAll').onclick = () => { seg='all';
+  document.getElementById('segAll').classList.add('on'); document.getElementById('segGen').classList.remove('on'); renderDomains(); };
+document.getElementById('segGen').onclick = () => { seg='gen';
+  document.getElementById('segGen').classList.add('on'); document.getElementById('segAll').classList.remove('on'); renderDomains(); };
+document.getElementById('copyDomUrls').onclick = e => {
+  const keep = new Set(domRows().map(r=>r.domain));
+  copyText(DATA.urls.filter(u=>keep.has(u.domain)).map(u=>u.url).join('\n'), e.target);
+};
+renderDomains();
+if(DATA.groups.length){
+  document.getElementById('groupNote').innerHTML = '<b>Rollup di gruppo:</b> ' +
+    DATA.groups.map(g=>`${esc(g.group)} ${g.traffic_share_n} (${g.domains.map(esc).join(', ')})`).join(' · ');
+}
+
+/* ---- clusters ---- */
+document.querySelector('#cluTable tbody').innerHTML = DATA.clusters.map((c,i)=>`<tr>
+  <td class="rank">${i+1}</td><td class="dom">${esc(c.parent)}</td>
+  <td class="num">${fmt(c.volume)}</td><td class="num">${c.kw_count}</td>
+  <td class="num">${fmt(c.traffic_potential)}</td>
+  <td class="mini">${c.top_domains.map(d=>esc(d.domain)).join(' · ')}</td></tr>`).join('');
+
+/* ---- urls ---- */
+const domains = [...new Set(DATA.urls.map(u=>u.domain))];
+document.getElementById('urlDomain').innerHTML =
+  `<option value="">Tutti i domini (${domains.length})</option>` +
+  domains.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
+function urlRows(){
+  const d=document.getElementById('urlDomain').value;
+  const q=document.getElementById('urlSearch').value.toLowerCase().trim();
+  return DATA.urls.filter(u => (!d||u.domain===d) && (!q||u.url.toLowerCase().includes(q)));
+}
+function renderUrls(){
+  const rows=urlRows();
+  document.querySelector('#urlTable tbody').innerHTML = rows.map((u,i)=>`
+    <tr class="exp" data-i="${i}">
+      <td><a class="u" href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.url)}</a></td>
+      <td>${esc(u.domain)}</td><td class="num">${u.kw_count}</td><td class="num">${fmt(u.volume)}</td>
+      <td class="num">${u.traffic_share_n}</td><td class="num">${u.best_pos}</td><td class="num">${u.median_pos}</td>
+      <td class="num"><button class="copy" data-url="${esc(u.url)}">Copia</button></td></tr>
+    <tr class="detail" data-d="${i}" style="display:none"><td colspan="8"><div class="kwchips">${
+      u.keywords.map(k=>`<span class="kwchip">${esc(k.keyword)} <b>#${k.pos}</b> · ${fmt(k.volume)}/mese</span>`).join('')
+    }</div></td></tr>`).join('');
+  const chunks=Math.ceil(rows.length/M.bulk_chunk);
+  document.getElementById('bulkInfo').textContent = `${rows.length} URL`;
+  document.getElementById('bulkButtons').innerHTML = rows.length
+    ? Array.from({length:chunks},(_,i)=>`<button class="bulk" data-c="${i}">Copia blocco ${i+1}/${chunks}</button>`).join(' ')
+    : '';
+  document.querySelectorAll('.bulk').forEach(b=>b.onclick=e=>{
+    const c=+e.target.dataset.c;
+    copyText(urlRows().slice(c*M.bulk_chunk,(c+1)*M.bulk_chunk).map(u=>u.url).join('\n'), e.target);
+  });
+}
+document.querySelector('#urlTable').addEventListener('click', e => {
+  const btn = e.target.closest('.copy');
+  if(btn){ copyText(btn.dataset.url, btn); return; }
+  const tr = e.target.closest('tr.exp');
+  if(!tr || e.target.closest('a')) return;
+  const d = document.querySelector(`#urlTable tr.detail[data-d="${tr.dataset.i}"]`);
+  const open = d.style.display !== 'none';
+  d.style.display = open ? 'none' : '';
+  tr.classList.toggle('open', !open);
+});
+document.getElementById('urlDomain').onchange = renderUrls;
+document.getElementById('urlSearch').oninput = renderUrls;
+renderUrls();
+
+/* ---- unclassified ---- */
+document.querySelector('#uncTable tbody').innerHTML = DATA.unclassified.length
+  ? DATA.unclassified.map((r,i)=>`<tr><td class="rank">${i+1}</td><td class="dom">${esc(r.domain)}</td>
+      <td class="num">${r.traffic_share_n}</td><td class="num">${r.kw_count}</td>
+      <td class="num">${r.median_pos}</td></tr>`).join('')
+  : '<tr><td colspan="5" class="mini">Tutti i domini sono classificati.</td></tr>';
+
+/* ---- per keyword ---- */
+const kwSel=document.getElementById('kwPick');
+kwSel.innerHTML = DATA.keywords.map((k,i)=>
+  `<option value="${i}">${esc(k.keyword)} — ${fmt(k.volume)}/mese</option>`).join('');
+function renderKw(){
+  const k=DATA.keywords[+kwSel.value||0];
+  document.getElementById('kwMeta').innerHTML =
+    `volume <b>${fmt(k.volume)}</b> · CPC ${String(k.cpc).replace('.',',')} € · KD ${k.difficulty}` +
+    ` · topic <b>${esc(k.parent_keyword||'—')}</b> · traffic potential ${fmt(k.traffic_potential)}` +
+    (k.brand_bearing ? ' · <span class="pill">brand</span>' : '');
+  document.querySelector('#kwTable tbody').innerHTML = k.results.map(r=>`<tr>
+    <td class="rank">${r.pos}</td><td class="dom">${esc(r.domain)}</td>
+    <td><a class="u" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></td></tr>`).join('');
+}
+kwSel.onchange = renderKw;
+renderKw();
+
+document.getElementById('foot').innerHTML =
+  `Snapshot ${M.date} · set ${esc(M.set)} · ${M.kw_collected} keyword · ${M.credits} crediti · ` +
+  `generato da work/seo/serp-landscape/analyze.py — file autonomo, nessuna risorsa esterna.` +
+  (M.kw_failed ? `<br>Keyword in errore, escluse dai calcoli: ${M.failed_keywords.map(esc).join(', ')}` : '');
+</script>
+</body>
+</html>
