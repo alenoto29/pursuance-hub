@@ -46,9 +46,12 @@ nav.toc a{font-size:11.5px;color:var(--dim);text-decoration:none;border:1px soli
 nav.toc a:hover{color:var(--ink);border-color:var(--brand)}
 
 .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
-button,select{font-family:var(--sans);font-size:12px;background:var(--panel);color:var(--ink);
-  border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
-button:hover,select:hover{border-color:var(--brand)}
+button,select,input{font-family:var(--sans);font-size:12px;background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+button,select{cursor:pointer}
+input{min-width:190px}
+input::placeholder{color:var(--faint)}
+button:hover,select:hover,input:focus{border-color:var(--brand);outline:none}
 button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 button.ghost{background:transparent}
 .spacer{flex:1}
@@ -125,9 +128,12 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
       <button id="segAll" class="on">Tutte le keyword</button>
       <button id="segGen">Solo generiche</button>
       <span class="spacer"></span>
+      <input id="domSearch" placeholder="filtra dominio…">
       <select id="typeFilter"></select>
+      <button id="domReset" class="ghost">Azzera</button>
       <button id="copyDomUrls" class="ghost">Copia URL dei domini filtrati</button>
     </div>
+    <p class="mini" id="domCount" style="margin:0 0 10px"></p>
     <p class="mini" id="typeNote" style="margin:0 0 14px"></p>
     <div class="scroll"><table id="domTable">
       <thead><tr>
@@ -155,7 +161,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
       <b>KW</b> keyword del set in cui compare in top 20 · <b>Coverage</b> la stessa cosa in percentuale ·
       <b>Vol. presidiato</b> quota del volume totale del set su cui è presente a qualsiasi posizione ·
       <b>Pos. mediana</b> mediana della sua posizione migliore per keyword · <b>#1</b> quante prime posizioni ·
-      <b>URL</b> quante pagine distinte usa.
+      <b>URL</b> quante pagine distinte usa.<br>
+      Il numero in prima colonna è la posizione nella classifica <i>completa</i> del segmento: filtrando per
+      dominio o per tipo resta quella, così vedi subito dove sta l'attore fra tutti. "Copia URL dei domini
+      filtrati" segue i filtri attivi.
     </div>
   </section>
 
@@ -173,8 +182,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
       <span class="note">clicca una riga per le keyword servite</span></div>
     <div class="controls">
       <select id="urlDomain"></select>
-      <input id="urlSearch" placeholder="filtra URL…" style="font-family:var(--sans);font-size:12px;
-        background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px">
+      <input id="urlSearch" placeholder="filtra URL…">
       <span class="spacer"></span>
       <span class="mini" id="bulkInfo"></span>
       <span id="bulkButtons"></span>
@@ -290,18 +298,25 @@ document.getElementById('tiles').innerHTML = [
 
 /* ---- domains ---- */
 let seg='all', typeF='';
+/* Rank is the position in the full segment, not in the filtered view: filtering
+   down to one domain should still tell you where it sits overall. */
 function domRows(){
-  const rows = seg==='all' ? DATA.domains : DATA.domains_generic;
-  return typeF ? rows.filter(r=>r.type===typeF) : rows;
+  const all = seg==='all' ? DATA.domains : DATA.domains_generic;
+  const q = document.getElementById('domSearch').value.toLowerCase().trim();
+  return all.map((r,i)=>({r, rank:i+1}))
+            .filter(({r}) => (!typeF||r.type===typeF) && (!q||r.domain.toLowerCase().includes(q)));
 }
 function renderDomains(){
   const rows = domRows();
-  document.querySelector('#domTable tbody').innerHTML = rows.map((r,i)=>{
+  const total = (seg==='all' ? DATA.domains : DATA.domains_generic).length;
+  document.getElementById('domCount').textContent =
+    rows.length===total ? `${total} domini` : `${rows.length} di ${total} domini`;
+  document.querySelector('#domTable tbody').innerHTML = rows.length ? rows.map(({r,rank})=>{
     const d = r.traffic_share_n - r.presence_n;
     const cls = d < -8 ? 'delta-long' : (d > 8 ? 'delta-head' : '');
     const sign = d>0?'+':'';
     return `<tr>
-      <td class="rank">${i+1}</td>
+      <td class="rank">${rank}</td>
       <td class="dom">${esc(r.domain)}</td>
       <td><span class="pill ${esc(r.type)}">${esc(r.type)}</span></td>
       <td class="num strong">${fmt(r.clicks)}</td>
@@ -316,7 +331,7 @@ function renderDomains(){
       <td class="num">${r.median_pos}</td>
       <td class="num">${r.n_first||''}</td>
       <td class="num">${r.n_urls}</td></tr>`;
-  }).join('');
+  }).join('') : '<tr><td colspan="15" class="mini">Nessun dominio corrisponde ai filtri.</td></tr>';
 }
 const types = [...new Set(DATA.domains.map(d=>d.type))].sort();
 document.getElementById('typeFilter').innerHTML =
@@ -327,8 +342,14 @@ document.getElementById('segAll').onclick = () => { seg='all';
   document.getElementById('segAll').classList.add('on'); document.getElementById('segGen').classList.remove('on'); renderDomains(); };
 document.getElementById('segGen').onclick = () => { seg='gen';
   document.getElementById('segGen').classList.add('on'); document.getElementById('segAll').classList.remove('on'); renderDomains(); };
+document.getElementById('domSearch').oninput = renderDomains;
+document.getElementById('domReset').onclick = () => {
+  document.getElementById('domSearch').value = '';
+  document.getElementById('typeFilter').value = '';
+  typeF = ''; renderDomains();
+};
 document.getElementById('copyDomUrls').onclick = e => {
-  const keep = new Set(domRows().map(r=>r.domain));
+  const keep = new Set(domRows().map(({r})=>r.domain));
   copyText(DATA.urls.filter(u=>keep.has(u.domain)).map(u=>u.url).join('\n'), e.target);
 };
 renderDomains();
