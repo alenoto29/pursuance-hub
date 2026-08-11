@@ -152,6 +152,14 @@ def aggregate_domains(keywords, actors, total_volume):
         })
     for k in ("presence", "traffic_share", "value_share"):
         normalize(rows, k)
+    for r in rows:
+        # traffic_share is already a click estimate: CTR(pos) x monthly volume.
+        # Rounded here so the report can show it as clicks/month and euro/month.
+        r["clicks"] = int(round(r["traffic_share"]))
+        r["value_eur"] = int(round(r["value_share"]))
+        r["presence"] = round(r["presence"], 3)
+        r["traffic_share"] = round(r["traffic_share"], 2)
+        r["value_share"] = round(r["value_share"], 2)
     rows.sort(key=lambda r: -r["traffic_share"])
     return rows
 
@@ -183,6 +191,9 @@ def aggregate_urls(keywords):
             "keywords": a["keywords"],
         })
     normalize(rows, "traffic_share")
+    for r in rows:
+        r["clicks"] = int(round(r["traffic_share"]))
+        r["traffic_share"] = round(r["traffic_share"], 2)
     rows.sort(key=lambda r: -r["traffic_share"])
     return rows
 
@@ -219,7 +230,9 @@ def aggregate_types(domains):
     acc = {}
     for d in domains:
         acc[d["type"]] = acc.get(d["type"], 0.0) + d["traffic_share"]
-    rows = [{"type": t, "traffic_share": v} for t, v in acc.items()]
+    total = sum(acc.values())
+    rows = [{"type": t, "traffic_share": round(v, 2), "clicks": int(round(v)),
+             "share": round(v / total, 3) if total else 0.0} for t, v in acc.items()]
     normalize(rows, "traffic_share")
     rows.sort(key=lambda r: -r["traffic_share"])
     return rows
@@ -230,8 +243,11 @@ def aggregate_groups(domains):
     for d in domains:
         if not d.get("group"):
             continue
-        g = acc.setdefault(d["group"], {"group": d["group"], "traffic_share": 0.0, "domains": []})
+        g = acc.setdefault(d["group"], {"group": d["group"], "traffic_share": 0.0,
+                                        "clicks": 0, "value_eur": 0, "domains": []})
         g["traffic_share"] += d["traffic_share"]
+        g["clicks"] += d["clicks"]
+        g["value_eur"] += d["value_eur"]
         g["domains"].append(d["domain"])
     rows = list(acc.values())
     if not rows:
@@ -274,6 +290,7 @@ def analyze(snap, actors):
             "volume_weighted": True,
             "bulk_chunk": BULK_CHUNK,
         },
+        "captured_clicks": sum(d["clicks"] for d in domains),
         "domains": domains,
         "domains_generic": aggregate_domains(generic, actors, sum(k["volume"] for k in generic)),
         "urls": aggregate_urls(ok),
@@ -340,10 +357,12 @@ def main():
     print(f"clusters : {len(data['clusters'])}")
     print(f"\nexports  : {os.path.relpath(urls_path, HERE)}, {os.path.relpath(kw_path, HERE)}")
     print(f"report   : {os.path.relpath(report, HERE)}")
-    print("\ntop 5 by traffic share:")
+    print(f"\ntop 20 captures {data['captured_clicks']:,} of the set's "
+          f"{m['total_volume']:,} monthly searches")
+    print("\ntop 5 by estimated clicks:")
     for d in data["domains"][:5]:
-        print(f"  {d['traffic_share_n']:5.1f}  {d['domain']:32} presence {d['presence_n']:5.1f}  "
-              f"{d['kw_count']:3} kw  median {d['median_pos']}")
+        print(f"  {d['clicks']:7,} clicks/mo  {d['value_eur']:7,} EUR/mo  {d['domain']:32} "
+              f"share {d['traffic_share_n']:5.1f}  presence {d['presence_n']:5.1f}  {d['kw_count']:3} kw")
 
 
 if __name__ == "__main__":

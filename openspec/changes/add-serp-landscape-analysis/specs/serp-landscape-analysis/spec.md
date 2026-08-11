@@ -35,6 +35,17 @@ Ciascuna SHALL essere normalizzata a 100 sul dominio leader di quella metrica. `
 - **WHEN** l'analisi produce la leaderboard
 - **THEN** il dominio con valore assoluto più alto di ciascuna metrica ha score 100 su quella metrica
 
+### Requirement: Metriche assolute oltre alle normalizzate
+Il sistema SHALL esporre, accanto alle metriche normalizzate, i valori assoluti: clic mensili stimati per dominio e per URL (`Σ CTR(pos) × volume`) e il loro valore in euro (`× CPC`). Il sistema SHALL esporre anche il totale dei clic catturati dalla top 20 sull'intero keyword-set.
+
+#### Scenario: Traffico stimato di un dominio
+- **WHEN** un dominio è primo su una keyword da 1.000 ricerche mensili
+- **THEN** il suo contributo in clic stimati per quella keyword è circa 280
+
+#### Scenario: Totale catturato
+- **WHEN** l'analisi completa
+- **THEN** l'output riporta la somma dei clic stimati di tutti i domini, confrontabile col volume totale del set
+
 ### Requirement: Pesatura per volume dichiarata e verificabile
 Il sistema SHALL emettere nell'output `volume_weighted: true`, il volume totale del keyword-set e la data del file volumi usato. Se lo scarto fra data dei volumi e data della raccolta SERP supera 90 giorni, l'output SHALL contenere un avviso di volumi datati.
 

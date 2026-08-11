@@ -77,6 +77,20 @@ Il sistema SHALL scrivere `exports/<YYYY-MM-DD>__<set-name>/urls.txt`, con un UR
 - **WHEN** `urls.txt` viene caricato in Ahrefs
 - **THEN** ogni riga è un URL valido, senza virgolette, prefissi o numerazione
 
+### Requirement: Legende delle colonne
+Ogni tabella con metriche derivate SHALL essere accompagnata da una legenda che spiega ciascuna colonna, la formula che la produce e come leggerla. La legenda della tabella URL SHALL dichiarare che la colonna delle keyword del set è quella da incrociare col traffic value di Ahrefs.
+
+#### Scenario: Colonna non ovvia
+- **WHEN** si legge una colonna derivata come i clic stimati o la posizione mediana
+- **THEN** la legenda sotto la tabella ne spiega formula e interpretazione, senza uscire dal report
+
+### Requirement: Colonne assolute nelle tabelle
+Le tabelle domini e URL SHALL mostrare i clic mensili stimati in valore assoluto, e la tabella domini anche il loro valore in euro, accanto alle metriche normalizzate.
+
+#### Scenario: Lettura senza confronti
+- **WHEN** si guarda un singolo dominio senza confrontarlo col leader
+- **THEN** si legge quanto traffico stimato porta a casa in valore assoluto
+
 ### Requirement: Sezione cluster per topic
 Il report SHALL mostrare i cluster `Parent Keyword` con volume aggregato, numero di keyword, traffic potential deduplicato e i domini che li presidiano, ordinati per volume di cluster discendente.
 

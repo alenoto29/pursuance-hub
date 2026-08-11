@@ -35,15 +35,24 @@ analizzare uno snapshot che non sia il più recente.
 
 ## Come si legge il report
 
-- **traffic_share** = Σ CTR(posizione) × volume. Metrica primaria: traffico presidiato.
+- **Clic stimati/mese** = Σ CTR(posizione) × volume, in valore assoluto. È il traffico
+  organico che quell'attore si porta via dal set. Stima modellata su curva CTR standard,
+  non un dato misurato: serve a confrontare attori fra loro.
+- **Valore €/mese** = gli stessi clic × CPC. Quanto costerebbe comprare quel traffico in
+  Ads. Non è il traffic value di Ahrefs, che conta anche le keyword fuori dal set.
+- **traffic_share** = gli stessi clic normalizzati a 100 sul leader.
 - **presence** = la stessa somma senza volume. Presidio grezzo.
 - **Il delta fra le due è il punto.** presence alta + traffic_share basso = strategia
   di coda lunga (Leroy Merlin: presence 58,8 / ts 18,5). L'opposto = presidio delle teste.
 - **value_share** pesa anche il CPC: nel set ES il CPC varia 4×, chi porta più
   traffico non è chi presidia il traffico che vale.
-- Le tre metriche sono normalizzate a 100 **ognuna sul proprio leader**, anche nei
+- Le metriche normalizzate lo sono a 100 **ognuna sul proprio leader**, anche nei
   segmenti: confrontare "tutte" vs "solo generiche" guarda le posizioni relative,
-  non i valori assoluti.
+  non i valori assoluti. Per i confronti assoluti usa la colonna clic.
+- Nella tabella URL, **Volume** è il bacino toccato e **Clic** quanto ne raccoglie alla
+  posizione attuale: la differenza è ciò che la pagina lascia sul tavolo. **Best 1 +
+  mediana alta** = vittoria isolata; **Best 1 + mediana bassa** = presidio stabile.
+  Ogni tabella ha la legenda completa delle colonne sotto di sé, nel report.
 
 ## Modello dati
 

@@ -60,6 +60,7 @@ th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercas
 td{padding:9px 8px;border-bottom:1px solid rgba(39,48,61,.55);vertical-align:middle}
 tbody tr:hover{background:var(--panel-2)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.strong{font-weight:700;color:var(--ink)}
 .rank{color:var(--faint);font-variant-numeric:tabular-nums;width:34px}
 .dom{font-weight:600}
 .bar{position:relative;min-width:120px}
@@ -77,6 +78,11 @@ tbody tr:hover{background:var(--panel-2)}
 .u{color:var(--brand-soft);text-decoration:none;word-break:break-all}
 .u:hover{text-decoration:underline}
 .mini{font-size:11.5px;color:var(--dim)}
+.legend{margin:16px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--brand-soft);border-radius:10px;font-size:12px;color:var(--dim);line-height:1.65}
+.legend b{color:var(--ink)}
+.legend code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;background:var(--bg);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--teal)}
 .copy{font-size:11px;padding:3px 9px;border-radius:6px}
 .copy.done{background:var(--green);border-color:var(--green);color:#06251b}
 .exp{cursor:pointer}
@@ -122,15 +128,35 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
       <select id="typeFilter"></select>
       <button id="copyDomUrls" class="ghost">Copia URL dei domini filtrati</button>
     </div>
+    <p class="mini" id="typeNote" style="margin:0 0 14px"></p>
     <div class="scroll"><table id="domTable">
       <thead><tr>
-        <th></th><th>Dominio</th><th>Tipo</th><th class="num">Traffic share</th>
-        <th class="num">Presence</th><th class="num">Value share</th><th class="num">Δ</th>
+        <th></th><th>Dominio</th><th>Tipo</th>
+        <th class="num">Clic stimati/mese</th><th class="num">Valore €/mese</th>
+        <th class="num">Traffic share</th><th class="num">Presence</th><th class="num">Δ</th>
+        <th class="num">Value share</th>
         <th class="num">KW</th><th class="num">Coverage</th><th class="num">Vol. presidiato</th>
         <th class="num">Pos. mediana</th><th class="num">#1</th><th class="num">URL</th>
       </tr></thead><tbody></tbody>
     </table></div>
     <p class="mini" id="groupNote" style="margin-top:14px"></p>
+    <div class="legend">
+      <b>Clic stimati/mese</b> — quanto traffico organico quel dominio si porta a casa da <i>tutto</i> il
+      keyword-set, sommando keyword per keyword: <code>&Sigma; CTR(posizione) &times; volume mensile</code>.
+      Se sta 1° su una keyword da 1.000 ricerche prende ~280 clic, se sta 9° ne prende ~20. È una stima
+      modellata su una curva CTR standard, non un dato misurato: serve a confrontare attori, non a
+      dichiarare il fatturato di nessuno.<br>
+      <b>Valore €/mese</b> — gli stessi clic moltiplicati per il CPC di ogni keyword: quanto costerebbe
+      comprare quel traffico in Ads. Non è il "traffic value" di Ahrefs, che conta anche le keyword fuori da questo set.<br>
+      <b>Traffic share</b> — gli stessi clic normalizzati a 100 sul leader. <b>Presence</b> — la stessa
+      somma <i>senza</i> volume: presidio grezzo, guidato dal numero di keyword.<br>
+      <b>Δ</b> = traffic share − presence. Negativo forte = vive di coda lunga (sta ovunque, ma dove non
+      c'è volume). Positivo = presidia le teste. Vicino a zero = presidio uniforme.<br>
+      <b>KW</b> keyword del set in cui compare in top 20 · <b>Coverage</b> la stessa cosa in percentuale ·
+      <b>Vol. presidiato</b> quota del volume totale del set su cui è presente a qualsiasi posizione ·
+      <b>Pos. mediana</b> mediana della sua posizione migliore per keyword · <b>#1</b> quante prime posizioni ·
+      <b>URL</b> quante pagine distinte usa.
+    </div>
   </section>
 
   <section id="cluster">
@@ -155,9 +181,27 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
     </div>
     <div class="scroll"><table id="urlTable">
       <thead><tr><th>URL</th><th>Dominio</th><th class="num">KW</th><th class="num">Volume</th>
-      <th class="num">Traffic share</th><th class="num">Best</th><th class="num">Mediana</th><th></th></tr></thead>
+      <th class="num">Clic stimati/mese</th><th class="num">Traffic share</th>
+      <th class="num">Best</th><th class="num">Mediana</th><th></th></tr></thead>
       <tbody></tbody>
     </table></div>
+    <div class="legend">
+      Una riga = una pagina. Gli URL sono normalizzati (via query string, fragment e slash finale), quindi
+      <code>/alarmas/</code>, <code>/alarmas?utm=x</code> e <code>/alarmas</code> sono la stessa riga.<br>
+      <b>KW</b> — quante keyword <i>di questo set</i> quella pagina si prende in top 20. <b>È la colonna da
+      tenere accanto ad Ahrefs</b>: quando Site Explorer ti dà traffico e traffic value della pagina, quei
+      numeri comprendono tutte le keyword per cui la pagina ranka, anche le migliaia fuori da questo set.
+      Il rapporto fra i due ti dice quanto di quel valore riguarda davvero il tuo mercato.<br>
+      <b>Volume</b> — somma delle ricerche mensili delle keyword in cui la pagina compare, a qualunque
+      posizione: la dimensione del bacino che tocca.<br>
+      <b>Clic stimati/mese</b> — lo stesso volume pesato per la posizione effettiva:
+      <code>&Sigma; CTR(posizione) &times; volume</code>. La differenza fra Volume e Clic è quanto la
+      pagina sta lasciando sul tavolo per come è posizionata.<br>
+      <b>Traffic share</b> — quei clic normalizzati a 100 sull'URL leader.
+      <b>Best</b> — posizione migliore ottenuta. <b>Mediana</b> — mediana su tutte le keyword in cui compare:
+      Best 1 con mediana 12 significa una vittoria isolata, Best 1 con mediana 2 significa dominio stabile.<br>
+      Clicca una riga per vedere quali keyword serve, con posizione e volume di ciascuna.
+    </div>
   </section>
 
   <section id="unclass">
@@ -190,7 +234,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
 <script>
 const DATA = /*__DATA__*/null;
 const M = DATA.meta;
-const fmt = n => n.toLocaleString('it-IT');
+/* it-IT groups only from 5 digits up, which makes 6877 and 24.572 sit oddly in
+   the same column; force grouping, with a fallback for older engines. */
+const fmt = n => { try{ return n.toLocaleString('it-IT',{useGrouping:'always'}); }
+  catch(e){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); } };
 const pct = n => (n*100).toFixed(1).replace('.',',') + '%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -234,8 +281,8 @@ if(M.stale_volumes){
 }
 const topDom = DATA.domains[0] || {domain:'—', traffic_share_n:0};
 document.getElementById('tiles').innerHTML = [
-  ['Volume del set', fmt(M.total_volume), 'ricerche/mese', 'var(--brand)'],
-  ['Leader', topDom.domain, `traffic share ${topDom.traffic_share_n}`, 'var(--teal)'],
+  ['Volume del set', fmt(M.total_volume), `top 20 ne cattura ~${fmt(DATA.captured_clicks)} clic/mese`, 'var(--brand)'],
+  ['Leader', topDom.domain, `~${fmt(topDom.clicks||0)} clic/mese`, 'var(--teal)'],
   ['Domini in top 20', fmt(DATA.domains.length), `${DATA.unclassified.length} da classificare`, 'var(--amber)'],
   ['URL distinti', fmt(DATA.urls.length), `${DATA.clusters.length} topic`, 'var(--brand-soft)']
 ].map(([l,v,m,c]) => `<div class="tile" style="--accent:${c}"><div class="lab">${l}</div>
@@ -257,10 +304,12 @@ function renderDomains(){
       <td class="rank">${i+1}</td>
       <td class="dom">${esc(r.domain)}</td>
       <td><span class="pill ${esc(r.type)}">${esc(r.type)}</span></td>
+      <td class="num strong">${fmt(r.clicks)}</td>
+      <td class="num">${fmt(r.value_eur)} €</td>
       <td class="num bar"><i style="width:${r.traffic_share_n}%"></i><span>${r.traffic_share_n}</span></td>
       <td class="num">${r.presence_n}</td>
-      <td class="num">${r.value_share_n}</td>
       <td class="num ${cls}">${sign}${d.toFixed(1)}</td>
+      <td class="num">${r.value_share_n}</td>
       <td class="num">${r.kw_count}</td>
       <td class="num">${pct(r.coverage)}</td>
       <td class="num">${pct(r.volume_share)}</td>
@@ -283,9 +332,11 @@ document.getElementById('copyDomUrls').onclick = e => {
   copyText(DATA.urls.filter(u=>keep.has(u.domain)).map(u=>u.url).join('\n'), e.target);
 };
 renderDomains();
+document.getElementById('typeNote').innerHTML = '<b>Clic stimati per tipo di attore:</b> ' +
+  DATA.types.map(t=>`${esc(t.type)} <b>${fmt(t.clicks)}</b> (${pct(t.share)})`).join(' · ');
 if(DATA.groups.length){
   document.getElementById('groupNote').innerHTML = '<b>Rollup di gruppo:</b> ' +
-    DATA.groups.map(g=>`${esc(g.group)} ${g.traffic_share_n} (${g.domains.map(esc).join(', ')})`).join(' · ');
+    DATA.groups.map(g=>`${esc(g.group)} <b>${fmt(g.clicks)}</b> clic/mese, ${fmt(g.value_eur)} € (${g.domains.map(esc).join(', ')})`).join(' · ');
 }
 
 /* ---- clusters ---- */
@@ -311,9 +362,10 @@ function renderUrls(){
     <tr class="exp" data-i="${i}">
       <td><a class="u" href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.url)}</a></td>
       <td>${esc(u.domain)}</td><td class="num">${u.kw_count}</td><td class="num">${fmt(u.volume)}</td>
-      <td class="num">${u.traffic_share_n}</td><td class="num">${u.best_pos}</td><td class="num">${u.median_pos}</td>
+      <td class="num strong">${fmt(u.clicks)}</td><td class="num">${u.traffic_share_n}</td>
+      <td class="num">${u.best_pos}</td><td class="num">${u.median_pos}</td>
       <td class="num"><button class="copy" data-url="${esc(u.url)}">Copia</button></td></tr>
-    <tr class="detail" data-d="${i}" style="display:none"><td colspan="8"><div class="kwchips">${
+    <tr class="detail" data-d="${i}" style="display:none"><td colspan="9"><div class="kwchips">${
       u.keywords.map(k=>`<span class="kwchip">${esc(k.keyword)} <b>#${k.pos}</b> · ${fmt(k.volume)}/mese</span>`).join('')
     }</div></td></tr>`).join('');
   const chunks=Math.ceil(rows.length/M.bulk_chunk);

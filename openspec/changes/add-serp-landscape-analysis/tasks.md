@@ -73,4 +73,4 @@
 - [x] 7.2 Documentare il workflow Ahrefs: Keywords Explorer → export overview in `data/volumes/` **prima** del run; `urls.txt` → Batch Analysis / Site Explorer dopo, per traffico e traffic value per pagina
 - [x] 7.3 Riga nuova in `work/seo/PROJECTS.md`
 - [x] 7.4 Aggiungere al CLAUDE.md locale la sezione "Deferred — non costruire senza chiedere": traffico/traffic value per URL da Ahrefs, confronto multi-snapshot, clustering semantico, multi-set nello stesso run
-- [ ] 7.5 `python3 work/seo/skills/contract-checks/run_all.py` verde, poi commit `add: serp-landscape keyword-first competitor analysis` (verificare che il ripristino di `serp-ranking/keywords.txt` sia nello stesso commit)
+- [x] 7.5 `python3 work/seo/skills/contract-checks/run_all.py` verde, poi commit `add: serp-landscape keyword-first competitor analysis` (verificare che il ripristino di `serp-ranking/keywords.txt` sia nello stesso commit)
