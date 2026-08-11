@@ -27,23 +27,45 @@ RUNS_DIR = os.path.join(HERE, "data", "runs")
 EXPORTS_DIR = os.path.join(HERE, "exports")
 ACTOR_TYPES = os.path.join(HERE, "references", "actor-types.json")
 
-# Click-through by absolute SERP position. Constant on purpose: tuning it per
-# run would make runs incomparable.
-CTR_CURVE = {1: 0.28, 2: 0.15, 3: 0.10, 4: 0.07, 5: 0.05,
+# --- CTR model -------------------------------------------------------------
+# Two separate assumptions, kept apart on purpose.
+#
+# SHAPE: how clicks decay by absolute position. Follows the shape of the
+# published organic CTR curves; it is not measured on this SERP.
+CTR_SHAPE = {1: 0.28, 2: 0.15, 3: 0.10, 4: 0.07, 5: 0.05,
              6: 0.04, 7: 0.03, 8: 0.025, 9: 0.02, 10: 0.018}
 CTR_TAIL_START, CTR_TAIL_END = 0.01, 0.004   # linear across positions 11..20
+#
+# LEVEL: what share of searches ends in an organic click inside the top 20.
+# The raw shape adds up to 0.85, i.e. it assumes almost every search reaches a
+# blue link. That is far too generous here: across the es-alarmas set People
+# Also Ask sits on 96% of the volume, Shopping on 70%, video on 79% -- those
+# features eat the clicks before the organic list. 0.55 is a deliberate,
+# documented assumption, not a measurement.
+#
+# It rescales every domain by the same factor, so it moves the absolute click
+# and euro figures and leaves every comparison -- ordering, shares, the
+# traffic_share/presence delta -- exactly where it was.
+ORGANIC_CLICK_SHARE = 0.55
 STALE_VOLUMES_DAYS = 90
 BULK_CHUNK = 200                              # Ahrefs Batch Analysis paste limit
 VALID_TYPES = ("vendor", "comparator", "marketplace", "media", "installer", "other")
 
 
-def ctr(pos):
-    if pos in CTR_CURVE:
-        return CTR_CURVE[pos]
+def ctr_shape(pos):
+    if pos in CTR_SHAPE:
+        return CTR_SHAPE[pos]
     if 11 <= pos <= 20:
         step = (CTR_TAIL_START - CTR_TAIL_END) / 9
         return CTR_TAIL_START - step * (pos - 11)
     return 0.0
+
+
+CTR_SCALE = ORGANIC_CLICK_SHARE / sum(ctr_shape(p) for p in range(1, 21))
+
+
+def ctr(pos):
+    return ctr_shape(pos) * CTR_SCALE
 
 
 def normalize_url(url):
@@ -288,6 +310,8 @@ def analyze(snap, actors):
             "stale_volumes": bool(age is not None and age > STALE_VOLUMES_DAYS),
             "total_volume": total_volume,
             "volume_weighted": True,
+            "organic_click_share": ORGANIC_CLICK_SHARE,
+            "ctr_pos1": round(ctr(1), 4),
             "bulk_chunk": BULK_CHUNK,
         },
         "captured_clicks": sum(d["clicks"] for d in domains),
@@ -357,7 +381,9 @@ def main():
     print(f"clusters : {len(data['clusters'])}")
     print(f"\nexports  : {os.path.relpath(urls_path, HERE)}, {os.path.relpath(kw_path, HERE)}")
     print(f"report   : {os.path.relpath(report, HERE)}")
-    print(f"\ntop 20 captures {data['captured_clicks']:,} of the set's "
+    print(f"\nCTR model: pos 1 = {m['ctr_pos1']*100:.1f}%, top 20 = "
+          f"{ORGANIC_CLICK_SHARE*100:.0f}% of searches (assumption, not measured)")
+    print(f"top 20 captures {data['captured_clicks']:,} of the set's "
           f"{m['total_volume']:,} monthly searches")
     print("\ntop 5 by estimated clicks:")
     for d in data["domains"][:5]:

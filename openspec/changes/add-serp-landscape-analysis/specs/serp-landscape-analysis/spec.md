@@ -35,6 +35,24 @@ Ciascuna SHALL essere normalizzata a 100 sul dominio leader di quella metrica. `
 - **WHEN** l'analisi produce la leaderboard
 - **THEN** il dominio con valore assoluto più alto di ciascuna metrica ha score 100 su quella metrica
 
+### Requirement: Curva CTR separata in forma e livello
+Il sistema SHALL tenere distinte due costanti: la forma del decadimento per posizione e la quota di ricerche che si assume finisca in un clic organico nella top 20. La curva effettiva SHALL essere la forma riscalata su quella quota, e la somma dei pesi sulle posizioni 1-20 SHALL essere pari a quella costante. Entrambe MUST NOT essere configurabili a runtime.
+
+#### Scenario: Somma della curva
+- **WHEN** si sommano i pesi CTR dalle posizioni 1 a 20
+- **THEN** il totale è pari alla costante di quota organica dichiarata
+
+#### Scenario: La scala non altera i confronti
+- **WHEN** si cambia la quota organica assunta
+- **THEN** i rapporti fra le posizioni, gli ordinamenti e le metriche normalizzate restano invariati, e cambiano solo i valori assoluti
+
+### Requirement: Assunzione CTR dichiarata nell'output
+L'output di analisi SHALL riportare la quota organica assunta e il CTR risultante in prima posizione, così che il report possa dichiararli come assunzione e non come misura.
+
+#### Scenario: Metadati del modello
+- **WHEN** si ispeziona l'output di analisi
+- **THEN** contiene la quota organica assunta e il CTR di prima posizione
+
 ### Requirement: Metriche assolute oltre alle normalizzate
 Il sistema SHALL esporre, accanto alle metriche normalizzate, i valori assoluti: clic mensili stimati per dominio e per URL (`Σ CTR(pos) × volume`) e il loro valore in euro (`× CPC`). Il sistema SHALL esporre anche il totale dei clic catturati dalla top 20 sull'intero keyword-set.
 

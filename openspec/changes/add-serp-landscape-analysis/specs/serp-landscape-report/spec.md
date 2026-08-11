@@ -77,6 +77,13 @@ Il sistema SHALL scrivere `exports/<YYYY-MM-DD>__<set-name>/urls.txt`, con un UR
 - **WHEN** `urls.txt` viene caricato in Ahrefs
 - **THEN** ogni riga è un URL valido, senza virgolette, prefissi o numerazione
 
+### Requirement: Avviso sul modello CTR
+Il report SHALL dichiarare in testa che la curva CTR è un'assunzione e non una misura, riportando la quota organica assunta e il CTR di prima posizione, e SHALL spiegare che essendo un fattore di scala uniforme non influenza ordinamenti, quote e confronti.
+
+#### Scenario: Lettura dei numeri assoluti
+- **WHEN** il report si apre
+- **THEN** l'avviso sul modello CTR è visibile prima delle tabelle, con la costante usata e dove modificarla
+
 ### Requirement: Legende delle colonne
 Ogni tabella con metriche derivate SHALL essere accompagnata da una legenda che spiega ciascuna colonna, la formula che la produce e come leggerla. La legenda della tabella URL SHALL dichiarare che la colonna delle keyword del set è quella da incrociare col traffic value di Ahrefs.
 

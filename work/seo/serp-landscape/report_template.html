@@ -112,6 +112,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
   </header>
 
   <div class="note-box" id="method"></div>
+  <div class="note-box warn" id="ctrNote"></div>
   <div class="note-box warn" id="stale" style="display:none"></div>
 
   <div class="tiles" id="tiles"></div>
@@ -282,6 +283,15 @@ document.getElementById('method').innerHTML =
   `chi ha l'opposto presidia le teste. <b>Value share</b> pesa anche il CPC. ` +
   `Il traffic value per pagina non è qui: si legge in Ahrefs partendo dagli URL sotto — e va incrociato col numero di keyword ` +
   `<i>di questo set</i> che quell'URL serve, perché Ahrefs somma anche le keyword fuori set.`;
+document.getElementById('ctrNote').innerHTML =
+  `<b>La curva CTR è un'assunzione, non una misura.</b> I clic stimati usano una curva di forma standard ` +
+  `(1ª posizione = ${(M.ctr_pos1*100).toFixed(1)}%) scalata perché la top 20 raccolga il ` +
+  `<b>${(M.organic_click_share*100).toFixed(0)}%</b> delle ricerche. Il livello è scelto basso di proposito: su questo set ` +
+  `People Also Ask copre il 96% del volume, Shopping il 70%, i video il 79%, e quelle feature si mangiano i clic prima ` +
+  `dei link organici. Nessuno ha misurato il CTR reale di queste SERP.<br>` +
+  `La curva è identica per tutti i domini, quindi è un fattore di scala uniforme: <b>ordinamenti, quote, Δ e confronti ` +
+  `non dipendono da essa</b>. Cambiarla muove solo i valori assoluti di clic ed euro. Leggi i numeri assoluti come ordine ` +
+  `di grandezza, i confronti come solidi. La costante sta in <code>analyze.py</code>, <code>ORGANIC_CLICK_SHARE</code>.`;
 if(M.stale_volumes){
   const s=document.getElementById('stale'); s.style.display='block';
   s.innerHTML = `<b>Volumi datati.</b> Scarto di ${M.volumes_age_days} giorni fra i volumi (${M.volumes_date}) ` +

@@ -36,8 +36,8 @@ analizzare uno snapshot che non sia il più recente.
 ## Come si legge il report
 
 - **Clic stimati/mese** = Σ CTR(posizione) × volume, in valore assoluto. È il traffico
-  organico che quell'attore si porta via dal set. Stima modellata su curva CTR standard,
-  non un dato misurato: serve a confrontare attori fra loro.
+  organico che quell'attore si porta via dal set. Stima modellata, **non un dato misurato**
+  (vedi § Curva CTR): ordine di grandezza, non numero da citare.
 - **Valore €/mese** = gli stessi clic × CPC. Quanto costerebbe comprare quel traffico in
   Ads. Non è il traffic value di Ahrefs, che conta anche le keyword fuori dal set.
 - **traffic_share** = gli stessi clic normalizzati a 100 sul leader.
@@ -53,6 +53,27 @@ analizzare uno snapshot che non sia il più recente.
   posizione attuale: la differenza è ciò che la pagina lascia sul tavolo. **Best 1 +
   mediana alta** = vittoria isolata; **Best 1 + mediana bassa** = presidio stabile.
   Ogni tabella ha la legenda completa delle colonne sotto di sé, nel report.
+
+## Curva CTR — l'assunzione più forte del tool
+
+Due costanti separate in `analyze.py`, tenute distinte apposta:
+
+- **`CTR_SHAPE`** — come decadono i clic per posizione. Forma delle curve CTR organiche
+  pubblicate. Non misurata su queste SERP.
+- **`ORGANIC_CLICK_SHARE = 0.55`** — quale quota di ricerche finisce in un clic organico
+  in top 20. La forma grezza sommerebbe 0,85, cioè assumerebbe che quasi ogni ricerca
+  arrivi a un link blu. Troppo generoso qui: sul set es-alarmas People Also Ask sta sul
+  96% del volume, Shopping sul 70%, i video sul 79%. Quelle feature si mangiano i clic
+  prima della lista organica. 0,55 è una **scelta documentata, non una misura**.
+
+Conseguenza pratica: la curva è identica per tutti i domini, quindi è un fattore di scala
+uniforme. **Ordinamenti, quote per tipo, Δ traffic_share−presence, confronti fra URL non
+dipendono dalla costante.** Cambiarla muove solo clic ed euro assoluti. Se qualcuno
+contesta i numeri assoluti ha ragione a metà: contesti il livello, non le conclusioni.
+
+Per calibrarla sul serio servirebbe un export GSC (query/posizione/clic/impressioni) di un
+verticale ES commerciale comparabile. Finché non c'è, resta un'assunzione dichiarata in
+testa al report.
 
 ## Modello dati
 

@@ -138,6 +138,12 @@ check("pesatura dichiarata", d["meta"]["volume_weighted"] is True)
 print("\ncurva CTR")
 check("monotona decrescente 1..20", all(analyze.ctr(p) > analyze.ctr(p + 1) for p in range(1, 20)))
 check("oltre la 20 pesa zero", analyze.ctr(21) == 0.0)
+tot = sum(analyze.ctr(p) for p in range(1, 21))
+check("somma = ORGANIC_CLICK_SHARE", round(tot, 6) == round(analyze.ORGANIC_CLICK_SHARE, 6), tot)
+check("pos 1 sotto il 20%", analyze.ctr(1) < 0.20, analyze.ctr(1))
+check("la scala non altera i rapporti fra posizioni",
+      round(analyze.ctr(1) / analyze.ctr(2), 6) ==
+      round(analyze.CTR_SHAPE[1] / analyze.CTR_SHAPE[2], 6))
 
 print()
 if FAILS:
