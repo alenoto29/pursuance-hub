@@ -49,6 +49,11 @@ analizzare uno snapshot che non sia il più recente.
 - Le metriche normalizzate lo sono a 100 **ognuna sul proprio leader**, anche nei
   segmenti: confrontare "tutte" vs "solo generiche" guarda le posizioni relative,
   non i valori assoluti. Per i confronti assoluti usa la colonna clic.
+- **Clicca una riga della classifica** per aprire tutte le pagine di quel dominio: è lì che
+  si vede *come* è messo. `adt.com.es` ha 8 pagine ma `/alarma-casa` da sola fa 860 dei suoi
+  922 clic stimati — un attore mono-pagina, non un presidio diffuso.
+- Il pannello **Filtro domini** in cima alla sezione restringe classifica e tabella URL ai
+  domini spuntati, e ne copia tutti gli URL in blocco per Ahrefs.
 - Nella tabella URL, **Volume** è il bacino toccato e **Clic** quanto ne raccoglie alla
   posizione attuale: la differenza è ciò che la pagina lascia sul tavolo. **Best 1 +
   mediana alta** = vittoria isolata; **Best 1 + mediana bassa** = presidio stabile.
