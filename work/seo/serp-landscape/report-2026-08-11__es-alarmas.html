@@ -81,6 +81,16 @@ tbody tr:hover{background:var(--panel-2)}
 .u{color:var(--brand-soft);text-decoration:none;word-break:break-all}
 .u:hover{text-decoration:underline}
 .mini{font-size:11.5px;color:var(--dim)}
+.selbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;
+  background:var(--panel-2);border:1px solid var(--brand);border-radius:10px;font-size:12.5px;position:sticky;top:0;z-index:20}
+.selbar b{color:var(--ink)}
+th.pick,td.pick{width:30px;padding-right:0}
+input[type=checkbox]{min-width:0;width:14px;height:14px;accent-color:var(--brand);cursor:pointer;padding:0;margin:0}
+tr.picked{background:rgba(90,82,255,.12)}
+tr.picked:hover{background:rgba(90,82,255,.18)}
+.cascade{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:9px 14px;
+  background:var(--panel-2);border:1px solid var(--teal);border-radius:10px;font-size:12.5px}
+.cascade b{color:var(--ink)}
 .legend{margin:16px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);
   border-left:3px solid var(--brand-soft);border-radius:10px;font-size:12px;color:var(--dim);line-height:1.65}
 .legend b{color:var(--ink)}
@@ -135,9 +145,17 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
       <button id="copyDomUrls" class="ghost">Copia URL dei domini filtrati</button>
     </div>
     <p class="mini" id="domCount" style="margin:0 0 10px"></p>
+    <div id="selBar" class="selbar" style="display:none">
+      <span id="selText"></span>
+      <span class="spacer"></span>
+      <button id="selUrls">Mostra i loro URL &darr;</button>
+      <button id="selCopy">Copia i loro URL</button>
+      <button id="selClear" class="ghost">Deseleziona</button>
+    </div>
     <p class="mini" id="typeNote" style="margin:0 0 14px"></p>
     <div class="scroll"><table id="domTable">
       <thead><tr>
+        <th class="pick"><input type="checkbox" id="domAll" title="Seleziona tutti i filtrati"></th>
         <th></th><th>Dominio</th><th>Tipo</th>
         <th class="num">Clic stimati/mese</th><th class="num">Valore €/mese</th>
         <th class="num">Traffic share</th><th class="num">Presence</th><th class="num">Δ</th>
@@ -163,9 +181,13 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
       <b>Vol. presidiato</b> quota del volume totale del set su cui è presente a qualsiasi posizione ·
       <b>Pos. mediana</b> mediana della sua posizione migliore per keyword · <b>#1</b> quante prime posizioni ·
       <b>URL</b> quante pagine distinte usa.<br>
-      Il numero in prima colonna è la posizione nella classifica <i>completa</i> del segmento: filtrando per
+      Il numero in seconda colonna è la posizione nella classifica <i>completa</i> del segmento: filtrando per
       dominio o per tipo resta quella, così vedi subito dove sta l'attore fra tutti. "Copia URL dei domini
-      filtrati" segue i filtri attivi.
+      filtrati" segue i filtri attivi.<br>
+      <b>Spunta i domini</b> che ti interessano per costruire una lista su misura: la tabella URL più sotto si
+      restringe a quelli, e "Copia i loro URL" ti dà solo quelli, pronti da incollare in Ahrefs. La selezione
+      sopravvive a filtri e cambio segmento — filtra per <i>comparator</i>, spunta tutto, poi cerca un altro
+      dominio e aggiungi anche quello. La spunta in testa alla colonna seleziona tutti i domini attualmente filtrati.
     </div>
   </section>
 
@@ -181,6 +203,11 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
   <section id="url">
     <div class="h2"><h2>URL da portare in Ahrefs</h2>
       <span class="note">clicca una riga per le keyword servite</span></div>
+    <div id="cascade" class="cascade" style="display:none">
+      <span id="cascadeText"></span>
+      <span class="spacer"></span>
+      <button id="cascadeClear" class="ghost">Mostra tutti gli URL</button>
+    </div>
     <div class="controls">
       <select id="urlDomain"></select>
       <input id="urlSearch" placeholder="filtra URL…">
@@ -308,6 +335,10 @@ document.getElementById('tiles').innerHTML = [
 
 /* ---- domains ---- */
 let seg='all', typeF='';
+/* Domains ticked in the first table. Kept as a Set of names, not row indexes,
+   so a selection survives filtering and switching segment. */
+const picked = new Set();
+const urlsOf = doms => DATA.urls.filter(u=>doms.has(u.domain));
 /* Rank is the position in the full segment, not in the filtered view: filtering
    down to one domain should still tell you where it sits overall. */
 function domRows(){
@@ -320,12 +351,14 @@ function renderDomains(){
   const rows = domRows();
   const total = (seg==='all' ? DATA.domains : DATA.domains_generic).length;
   document.getElementById('domCount').textContent =
-    rows.length===total ? `${total} domini` : `${rows.length} di ${total} domini`;
+    rows.length===total ? `${total} domini`
+                        : `${rows.length} di ${total} domini${rows.length===1?' (1 corrispondenza)':''}`;
   document.querySelector('#domTable tbody').innerHTML = rows.length ? rows.map(({r,rank})=>{
     const d = r.traffic_share_n - r.presence_n;
     const cls = d < -8 ? 'delta-long' : (d > 8 ? 'delta-head' : '');
     const sign = d>0?'+':'';
-    return `<tr>
+    return `<tr class="${picked.has(r.domain)?'picked':''}">
+      <td class="pick"><input type="checkbox" data-dom="${esc(r.domain)}" ${picked.has(r.domain)?'checked':''}></td>
       <td class="rank">${rank}</td>
       <td class="dom">${esc(r.domain)}</td>
       <td><span class="pill ${esc(r.type)}">${esc(r.type)}</span></td>
@@ -341,7 +374,24 @@ function renderDomains(){
       <td class="num">${r.median_pos}</td>
       <td class="num">${r.n_first||''}</td>
       <td class="num">${r.n_urls}</td></tr>`;
-  }).join('') : '<tr><td colspan="15" class="mini">Nessun dominio corrisponde ai filtri.</td></tr>';
+  }).join('') : '<tr><td colspan="16" class="mini">Nessun dominio corrisponde ai filtri.</td></tr>';
+  const vis = rows.map(({r})=>r.domain);
+  const all = document.getElementById('domAll');
+  all.checked = vis.length > 0 && vis.every(d=>picked.has(d));
+  all.indeterminate = !all.checked && vis.some(d=>picked.has(d));
+  renderSelBar();
+}
+
+function renderSelBar(){
+  const bar = document.getElementById('selBar');
+  if(!picked.size){ bar.style.display='none'; renderUrls(); return; }
+  bar.style.display='flex';
+  const n = urlsOf(picked).length;
+  const clicks = DATA.domains.filter(d=>picked.has(d.domain)).reduce((s,d)=>s+d.clicks,0);
+  document.getElementById('selText').innerHTML =
+    `<b>${picked.size}</b> domin${picked.size===1?'io selezionato':'i selezionati'} · ` +
+    `<b>${fmt(n)}</b> URL · ~${fmt(clicks)} clic/mese stimati`;
+  renderUrls();
 }
 const types = [...new Set(DATA.domains.map(d=>d.type))].sort();
 document.getElementById('typeFilter').innerHTML =
@@ -360,8 +410,26 @@ document.getElementById('domReset').onclick = () => {
 };
 document.getElementById('copyDomUrls').onclick = e => {
   const keep = new Set(domRows().map(({r})=>r.domain));
-  copyText(DATA.urls.filter(u=>keep.has(u.domain)).map(u=>u.url).join('\n'), e.target);
+  copyText(urlsOf(keep).map(u=>u.url).join('\n'), e.target);
 };
+
+/* selection */
+document.querySelector('#domTable').addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox][data-dom]');
+  if(!cb) return;
+  cb.checked ? picked.add(cb.dataset.dom) : picked.delete(cb.dataset.dom);
+  cb.closest('tr').classList.toggle('picked', cb.checked);
+  renderDomains();
+});
+document.getElementById('domAll').onchange = e => {
+  domRows().forEach(({r}) => e.target.checked ? picked.add(r.domain) : picked.delete(r.domain));
+  renderDomains();
+};
+document.getElementById('selClear').onclick = () => { picked.clear(); renderDomains(); };
+document.getElementById('selCopy').onclick = e =>
+  copyText(urlsOf(picked).map(u=>u.url).join('\n'), e.target);
+document.getElementById('selUrls').onclick = () =>
+  document.getElementById('url').scrollIntoView({behavior:'smooth'});
 renderDomains();
 document.getElementById('typeNote').innerHTML = '<b>Clic stimati per tipo di attore:</b> ' +
   DATA.types.map(t=>`${esc(t.type)} <b>${fmt(t.clicks)}</b> (${pct(t.share)})`).join(' · ');
@@ -385,10 +453,19 @@ document.getElementById('urlDomain').innerHTML =
 function urlRows(){
   const d=document.getElementById('urlDomain').value;
   const q=document.getElementById('urlSearch').value.toLowerCase().trim();
-  return DATA.urls.filter(u => (!d||u.domain===d) && (!q||u.url.toLowerCase().includes(q)));
+  return DATA.urls.filter(u => (!picked.size||picked.has(u.domain))
+                            && (!d||u.domain===d) && (!q||u.url.toLowerCase().includes(q)));
 }
 function renderUrls(){
   const rows=urlRows();
+  const casc=document.getElementById('cascade');
+  casc.style.display = picked.size ? 'flex' : 'none';
+  if(picked.size){
+    const names=[...picked];
+    document.getElementById('cascadeText').innerHTML =
+      `Filtrato sui domini selezionati sopra: <b>${names.slice(0,6).map(esc).join(', ')}` +
+      `${names.length>6?` +${names.length-6}`:''}</b>`;
+  }
   document.querySelector('#urlTable tbody').innerHTML = rows.map((u,i)=>`
     <tr class="exp" data-i="${i}">
       <td><a class="u" href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.url)}</a></td>
@@ -421,6 +498,7 @@ document.querySelector('#urlTable').addEventListener('click', e => {
 });
 document.getElementById('urlDomain').onchange = renderUrls;
 document.getElementById('urlSearch').oninput = renderUrls;
+document.getElementById('cascadeClear').onclick = () => { picked.clear(); renderDomains(); };
 renderUrls();
 
 /* ---- unclassified ---- */
