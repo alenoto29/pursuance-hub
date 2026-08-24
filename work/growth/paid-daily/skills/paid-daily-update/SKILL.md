@@ -36,10 +36,11 @@ inventa dati: se un export manca, si ferma.
   (`Apple Search Ads` vs `googleadwords_int`; `Event Name` = `install` vs eventi).
   Se il contenuto non basta → chiedere, mai tirare a indovinare.
 - **Eventi e revenue manuali sono obsolete dal 2026-08-03.** L'export Apple raggiunge
-  `date_end` da solo e il partners report giornaliero copre eventi e ricavi. Il solo
-  `manual_cost` attivo è la stima temporanea Meta del 2026-08-03, persistita in
-  `~/paid-daily-exports/meta_daily_estimate.csv`: il classifier la inserisce nel
-  manifest con provenienza esplicita finché non arriva un export reale.
+  `date_end` da solo e il partners report giornaliero copre eventi e ricavi. `manual_cost`
+  porta il CSV giornaliero Meta iOS nella forma canonica, con provenienza esplicita.
+- **Google Ads può comparire nell'export install iOS.** Apple + Google nello stesso widget
+  identifica l'app iOS, non un export all-platform. Apple rende la piattaforma univoca;
+  Google senza Apple identifica Android.
 - **Il partners giornaliero sostituisce in blocco gli altri strati di eventi**, non li
   affianca: sommarlo al raw export o alle trascrizioni conterebbe due volte gli stessi
   utenti e mischierebbe activity date con attribution date.

@@ -529,8 +529,7 @@ class ManualSourceTests(unittest.TestCase):
 
 
 class PartnersInstallsTests(unittest.TestCase):
-    """The partners report carries installs and events on the same rows: when it is supplied
-    both must come from it, or a Paris-based event count divides a UTC-based install count."""
+    """The install widget measures attribution; Partners daily measures events and is fallback."""
 
     @classmethod
     def setUpClass(cls):
@@ -549,15 +548,15 @@ class PartnersInstallsTests(unittest.TestCase):
         return next(r for r in self.result["daily_rows"]
                     if r["date"] == date and r["platform"] == "ios" and r["channel_display"] == channel)
 
-    def test_installs_come_from_the_partners_report_not_the_daily_export(self):
+    def test_installs_come_from_the_daily_export_when_available(self):
         row = self.row("2026-07-22", "Organic")
-        self.assertEqual(row["installs_af"], 9)          # daily export says 7 on the same day
-        self.assertIn("installs_from_partners_daily", row["flags"])
+        self.assertEqual(row["installs_af"], 7)
+        self.assertIn("installs_from_daily_installs", row["flags"])
         self.assertIn("events_from_partners_daily", row["flags"])
 
     def test_paid_installs_and_events_share_the_partners_row(self):
         row = self.row("2026-07-22", "Apple Ads")
-        self.assertEqual(row["installs_af"], 6)          # daily export says 5 on the same day
+        self.assertEqual(row["installs_af"], 5)
         self.assertEqual(row["af_complete_registration_users"], 3)
 
 

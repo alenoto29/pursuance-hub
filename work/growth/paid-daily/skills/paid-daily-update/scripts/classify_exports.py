@@ -141,14 +141,11 @@ def _column_values(path, column):
 def disambiguate_installs(path):
     """iOS vs Android for the two install widgets: decided by the paid source present.
 
-    Returns (platform, reason_when_undecidable). A file holding both paid sources is
-    the unfiltered All-platforms export: its totals are the sum of the other two and
-    using it as either one would double-count.
+    Apple Search Ads can only occur in the iOS app export. Google Ads can occur in
+    both app exports, so Apple + Google is still iOS; Google without Apple is Android.
     """
     sources = _column_values(path, "Media source")
     apple, google = "apple search ads" in sources, "googleadwords_int" in sources
-    if apple and google:
-        return None, "holds both paid sources: this is the All-platforms export, not iOS or Android"
     if apple:
         return "ios", None
     if google:
@@ -556,7 +553,7 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
     if META_COST_ESTIMATE.exists() and "manual_cost" not in optional:
         optional["manual_cost"] = {
             "path": str(META_COST_ESTIMATE),
-            "provenance": "Meta Ads Manager chart estimate supplied by Alessandro on 2026-08-03",
+            "provenance": "Meta Ads Manager daily export for iOS; Android manual value retained",
         }
     return config
 

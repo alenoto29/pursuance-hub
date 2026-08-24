@@ -59,7 +59,7 @@ Tre sorgenti sono inserite a mano, dichiarate nel manifest con la loro `provenan
 
 | Sorgente | Cosa contiene | Flag sulle righe |
 |---|---|---|
-| `manual_cost` | costo non esportabile dalla piattaforma; oggi stima Meta da grafico riconciliata al totale iOS + dato Android riportato | `cost_from_manual_source` + flag di stima/provenienza |
+| `manual_cost` | costo Meta iOS dal CSV giornaliero Ads Manager + dato Android riportato | `cost_from_manual_source` + flag di provenienza |
 | `manual_events` | utenti unici per giorno/sorgente/evento, **trascritti dai grafici del dashboard AppsFlyer** | `events_transcribed_attribution_date` |
 | `manual_revenue` | ricavi dei giorni successivi alla finestra dell'export raw | `revenue_transcribed` |
 

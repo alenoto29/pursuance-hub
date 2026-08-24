@@ -585,20 +585,29 @@ def stage_normalize(config_path):
     for row in data["apple_daily"] + data["google_daily"] + data["manual_cost"]:
         cost_daily.append({**row, "campaign_key": campaign_key(row.get("campaign_id"), row.get("campaign_name"), aliases)})
 
-    # The daily partners report carries installs on the same rows as the events, in the timezone
-    # declared per file. When it is supplied it is also the installs layer: taking installs from
-    # the dashboard export instead divides Europe/Paris events by UTC installs on iOS, so the same
-    # week reads two different install counts depending on which page you look at.
-    installs_layer = "partners_daily" if data.get("af_partners_daily") else "daily_installs"
-    installs_source_rows = data["af_partners_daily"] if installs_layer == "partners_daily" else data["af_daily_installs"]
+    # The AppsFlyer installs widget is authoritative for attributed installs. The Partners daily
+    # report remains authoritative for events/revenue and only fills an install when the widget
+    # has no row for that date × platform × displayed source.
     installs_daily = []
-    for row in installs_source_rows:
+    widget_keys = set()
+    for row in data["af_daily_installs"]:
         if not row["installs_af"]:
             continue
         display, is_paid = channel_display(row["media_source_raw"])
+        widget_keys.add((row["date"], row["platform"], display))
         installs_daily.append({"date": row["date"], "platform": row["platform"],
                                "media_source_raw": row["media_source_raw"],
-                               "installs_af": row["installs_af"], "layer": installs_layer,
+                               "installs_af": row["installs_af"], "layer": "daily_installs",
+                               "channel": display, "is_paid": is_paid, "campaign_key": NO_CAMPAIGN})
+    for row in data.get("af_partners_daily", []):
+        if not row["installs_af"]:
+            continue
+        display, is_paid = channel_display(row["media_source_raw"])
+        if (row["date"], row["platform"], display) in widget_keys:
+            continue
+        installs_daily.append({"date": row["date"], "platform": row["platform"],
+                               "media_source_raw": row["media_source_raw"],
+                               "installs_af": row["installs_af"], "layer": "partners_daily_fallback",
                                "channel": display, "is_paid": is_paid, "campaign_key": NO_CAMPAIGN})
 
     # Raw user-level records give real daily events, deduplicated, FR + declared platforms only.

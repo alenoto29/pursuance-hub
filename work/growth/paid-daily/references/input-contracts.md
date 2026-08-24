@@ -31,24 +31,17 @@ piattaforma, non una base diversa. Le trascrizioni che sostituisce stavano invec
 attribution date, quindi con questo cambio `cost_per_credit_used` smette di mescolare basi.
 
 Le trascrizioni `manual_events` e `manual_revenue` sono **obsolete**: il partners giornaliero
-copre eventi e ricavi. `manual_cost` resta disponibile come eccezione temporanea quando una
-piattaforma non esporta il costo. Dal 2026-08-03 contiene la stima Meta da screenshot,
-riconciliata al totale dichiarato e marcata `cost_estimated_from_chart` /
-`cost_reconciled_to_reported_total`; va sostituita da un export reale appena disponibile.
+copre eventi e ricavi. `manual_cost` porta il CSV giornaliero Meta iOS Ads Manager nella forma
+canonica della pipeline; il residuo Android resta un valore manuale dichiarato.
 
-## Install attribuiti: da quale export (revisione 2026-08-07)
+## Install attribuiti: da quale export (revisione 2026-08-24)
 
-Stessa regola degli eventi. Il partners report giornaliero porta gli install **sulla stessa
-riga** degli eventi e nello stesso fuso, quindi quando è presente è anche lo strato install:
-`installs_af` viene da lì e la riga porta `installs_from_partners_daily`. Senza di lui si usa
-`af_daily_installs` (flag `installs_from_daily_installs`) e sotto ancora il raw organic
-(`installs_from_raw_export`, unico a coprire i giorni prima dell'inizio del partners report).
-
-I totali per sorgente dei due export coincidono; a divergere è la distribuzione giornaliera su
-iOS, dove il partners report è Europe/Paris e l'export dashboard UTC (±1-2 install per settimana,
-segno alternato). Prendendo gli install dal file sbagliato i rapporti install→registrazione
-dividevano un numeratore Paris per un denominatore UTC, e la stessa settimana leggeva due
-numeri diversi a seconda della pagina.
+Il widget `af_daily_installs` è la fonte autorevole per gli install attribuiti AppsFlyer. È il
+report che espone Google Ads anche sull'app iOS; il Partners daily può riportare zero sulla stessa
+source pur portando correttamente eventi e ricavi. Dove il widget non ha una riga per
+data × piattaforma × source, il Partners daily resta fallback esplicito
+(`installs_from_partners_daily_fallback`). Gli install nativi Google/Apple restano comunque la
+source of truth per delivery; `installs_af` misura soltanto la quota attribuita.
 
 ## Google per piattaforma (revisione 2026-08-10)
 
