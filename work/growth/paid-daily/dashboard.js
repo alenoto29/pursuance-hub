@@ -164,11 +164,13 @@
       "chart-spend": `Spend per ${unit}`,
       "chart-cpi": `CPI per ${unit}`,
       "chart-events": `Users by funnel stage per ${unit}`,
-      "chart-funnel-drop": `Install → inventory drop per ${unit}`,
+      "chart-funnel-drop": `Install → inventory conversion per ${unit}`,
     };
     Object.entries(titles).forEach(([id, title]) => {
       document.querySelector(`#${id} h3`).textContent = title;
     });
+    document.querySelector("#chart-funnel-drop .sub").textContent =
+      "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once.";
   }
 
   /* ---------------------------------------------------------------- chart core */
@@ -669,18 +671,6 @@
     return map;
   }
 
-  function installToInventoryDrop(installsByPeriod, inventoryByPeriod, periods) {
-    const map = Object.create(null);
-    periods.forEach((period) => {
-      const installs = installsByPeriod[period.key];
-      const inventory = inventoryByPeriod[period.key];
-      map[period.key] = installs && inventory !== null && inventory !== undefined
-        ? (1 - inventory / installs) * 100
-        : null;
-    });
-    return map;
-  }
-
   function measuredSeries(series, periods) {
     return series.filter((item) => periods.some((period) => {
       const value = item.byPeriod[period.key];
@@ -771,8 +761,8 @@
         note: "active paid-source spend ÷ platform installs",
       },
       { label: "Revenue", value: eur(revenue), note: "gross, on activity date" },
-      { label: "Inventory users", value: int(credits), note: "sum of daily unique users, attribution date" },
-      { label: "Registrations", value: int(registrations), note: "sum of daily unique users, attribution date" },
+      { label: "Inventory users", value: int(credits), note: "sum of daily unique users, activity date" },
+      { label: "Registrations", value: int(registrations), note: "sum of daily unique users, activity date" },
     ];
     const host = document.getElementById("kpis");
     host.textContent = "";
@@ -1070,23 +1060,24 @@
       "grouped",
     );
 
-    const dropByPeriod = installToInventoryDrop(
-      funnelAverages.install.values,
+    const conversionByPeriod = ratioMap(
       funnelAverages.credit_used.values,
+      funnelAverages.install.values,
       periods,
+      100,
     );
-    const dropSeries = [{
-      key: "funnel:drop",
-      label: "install → inventory drop",
+    const conversionSeries = [{
+      key: "funnel:conversion",
+      label: "inventory / AppsFlyer installs",
       color: "var(--mixed)",
-      byPeriod: dropByPeriod,
+      byPeriod: conversionByPeriod,
       format: FORMAT_PCT,
       width: 2.6,
     }];
-    drawPanel("chart-funnel-drop", periods, dropSeries, FORMAT_PCT, "line", {
+    drawPanel("chart-funnel-drop", periods, conversionSeries, FORMAT_PCT, "line", {
       tooltipSeries: [
         {
-          key: "funnel:installs",
+          key: "funnel:install",
           label: state.grain === "day" ? "AppsFlyer installs" : "AppsFlyer installs · daily average",
           color: FUNNEL_COLOR.install,
           byPeriod: funnelAverages.install.values,
@@ -1099,7 +1090,7 @@
           byPeriod: funnelAverages.credit_used.values,
           format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
         },
-        ...dropSeries,
+        ...conversionSeries,
       ],
     });
 

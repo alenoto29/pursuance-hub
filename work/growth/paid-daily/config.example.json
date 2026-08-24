@@ -23,25 +23,46 @@
   "campaign_aliases": {},
   "campaign_platform": {
     "EDL- Playstore": "android",
-    "EDL- IOS": "android"
+    "EDL- IOS": "ios"
   },
   "sources": {
     "apple_daily": {
       "path": "/absolute/path/apple_daily_<campaign-id>.csv"
     },
-    "google_daily": {
-      "paths": [
-        "/absolute/path/google_daily_account.csv"
-      ],
-      "platform": "android"
-    },
-    "google_campaign_period": {
-      "path": "/absolute/path/google_campaign_period.csv",
-      "window": [
-        "2026-07-27",
-        "2026-07-29"
-      ]
-    },
+    "google_daily": [
+      {
+        "paths": [
+          "/absolute/path/google_daily_clicks_ios.csv",
+          "/absolute/path/google_daily_impr_ios.csv"
+        ],
+        "platform": "ios"
+      },
+      {
+        "paths": [
+          "/absolute/path/google_daily_clicks_android.csv",
+          "/absolute/path/google_daily_impr_android.csv"
+        ],
+        "platform": "android"
+      }
+    ],
+    "google_campaign_period": [
+      {
+        "path": "/absolute/path/google_campaign_period_ios.csv",
+        "window": [
+          "2026-07-27",
+          "2026-08-09"
+        ],
+        "platform": "ios"
+      },
+      {
+        "path": "/absolute/path/google_campaign_period_android.csv",
+        "window": [
+          "2026-07-27",
+          "2026-08-09"
+        ],
+        "platform": "android"
+      }
+    ],
     "af_daily_installs": [
       {
         "path": "/absolute/path/af_daily_installs_ios.csv",
@@ -92,8 +113,8 @@
       }
     ],
     "manual_cost": {
-      "path": "/absolute/path/manual_apple_cost.csv",
-      "provenance": "Apple Ads UI, days not yet in the export"
+      "path": "/absolute/path/manual_cost.csv",
+      "provenance": "platform UI; estimated rows must carry explicit flags"
     },
     "manual_events": {
       "path": "/absolute/path/manual_events.csv",

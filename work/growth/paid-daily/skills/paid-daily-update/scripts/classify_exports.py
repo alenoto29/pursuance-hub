@@ -22,18 +22,26 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[3]
 STAGING_ROOT = Path.home() / "paid-daily-exports"
+META_COST_ESTIMATE = STAGING_ROOT / "meta_daily_estimate.csv"
 EXPORT_START = "2026-05-01"          # native spend history (Apple/Google)
 APPSFLYER_START = "2026-06-29"        # first install AppsFlyer actually recorded; earlier days are not_available
 WINDOW_IN_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})_{1,2}(\d{4}-\d{2}-\d{2})")
 GOOGLE_WINDOW = re.compile(r"([A-Z][a-z]+ \d{1,2}, \d{4})\s*-\s*([A-Z][a-z]+ \d{1,2}, \d{4})")
 APPLE_WINDOW = re.compile(r"(?:Start|End) Date:\s*([A-Z][a-z]+ \d{1,2}, \d{4})")
 
+# Campaign to platform: declared once in config.example.json, never inferred from the name.
+CAMPAIGN_PLATFORM = json.loads((PROJECT / "config.example.json").read_text(encoding="utf-8")).get(
+    "campaign_platform", {})
+
 # Sources that decide numbers: missing one stops the run.
 REQUIRED = (
-    "apple_daily", "google_daily_clicks", "google_daily_impr", "google_campaign_period",
+    "apple_daily",
+    "google_daily_clicks_ios", "google_daily_impr_ios", "google_campaign_period_ios",
+    "google_daily_clicks_android", "google_daily_impr_android", "google_campaign_period_android",
     "af_daily_installs_ios", "af_daily_installs_android",
     "af_partners_daily_ios", "af_partners_daily_android",
 )
+GOOGLE_POOLED = ("google_daily_clicks", "google_daily_impr", "google_campaign_period")
 # Read when supplied, absent without drama. The three manual CSVs became obsolete on
 # 2026-08-03: Apple's export now reaches date_end, and the daily partners report carries
 # the events and revenue that used to be transcribed from charts.
@@ -96,7 +104,8 @@ def signature(path):
         return "google_daily_impr"
     if {"Date", "Clicks"} <= cols and "Impr." not in cols:
         return "google_daily_clicks"
-    if cols == {"Media source", "Date", "Installs appsflyer"}:
+    if cols in ({"Media source", "Date", "Installs appsflyer"},
+                {"Media source", "Date", "Installs ssot"}):
         return "af_daily_installs"
     if cols == {"Date", "Count activity days appsflyer af_purchase"}:
         return "af_daily_purchase_count"
@@ -190,10 +199,123 @@ def window_of(key, path):
 
 # ---------------------------------------------------------------- collection
 
+# ------------------------------------------------------- google, platform by platform
+
+def _money(text):
+    """Google writes 20.57 as `€20.57` and 5274 as `"5,274"`."""
+    cleaned = (text or "").strip().strip('"').replace("€", "").replace(",", "").replace("%", "")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def _google_report(path):
+    """Campaign names, totals and window of a Google campaign report."""
+    window = window_of("google_campaign_period", path)
+    names, totals = [], {"Cost": 0.0, "Clicks": 0.0, "Impr.": 0.0}
+    with path.open(encoding="utf-8-sig", errors="replace") as handle:
+        rows = list(csv.reader(handle))
+    header, body = None, []
+    for cells in rows:
+        if header is None:
+            if cells and cells[0].strip() == "Campaign status":
+                header = [c.strip() for c in cells]
+            continue
+        body.append(cells)
+    if header is None:
+        return [], totals, window
+    for cells in body:
+        row = dict(zip(header, [c.strip() for c in cells]))
+        name = (row.get("Campaign") or "").strip()
+        if not name or name.startswith("Total") or (row.get("Campaign status") or "").startswith("Total"):
+            continue
+        names.append(name)
+        for metric in totals:
+            value = _money(row.get(metric))
+            if value is not None:
+                totals[metric] += value
+    return names, totals, window
+
+
+def _google_chart(path, window):
+    """Totals of a time-series export, restricted to the campaign report window."""
+    totals = {}
+    with path.open(encoding="utf-8-sig", errors="replace") as handle:
+        for row in csv.DictReader(handle):
+            day = _loose_date(row.get("Date") or "")
+            if window and day and not (window[0] <= day <= window[1]):
+                continue
+            for metric in ("Cost", "Clicks", "Impr."):
+                value = _money(row.get(metric))
+                if value is not None:
+                    totals[metric] = totals.get(metric, 0.0) + value
+    return totals
+
+
+def _platform_of_report(names):
+    """Declared, never inferred: the mapping lives in config.example.json."""
+    platforms = {CAMPAIGN_PLATFORM.get(name) for name in names}
+    if not names:
+        return None, "the report lists no campaign row"
+    if None in platforms:
+        unknown = sorted(n for n in names if n not in CAMPAIGN_PLATFORM)
+        return None, f"campaign not declared in campaign_platform: {', '.join(unknown)}"
+    if len(platforms) > 1:
+        return None, ("account-level report: it covers " + " + ".join(sorted(platforms))
+                      + ". Export one report per platform.")
+    return platforms.pop(), None
+
+
+def resolve_google(pooled, found, ambiguous, rejected):
+    """Assign each Google export to a platform: reports by declared campaign, charts by totals.
+
+    A chart export carries no campaign column, so the platform cannot be read off the file.
+    What it does carry is the same cost, clicks and impressions the campaign report totals,
+    which makes the pairing arithmetic rather than a guess. A chart that matches no report
+    is an older download of a different filter and is reported, never used.
+    """
+    reports = {}
+    for path in sorted(pooled.get("google_campaign_period", []), key=lambda p: p.stat().st_mtime):
+        names, totals, window = _google_report(path)
+        platform, why = _platform_of_report(names)
+        if platform is None:
+            rejected.append((path, "google_campaign_period", why))
+            continue
+        reports[platform] = (path, totals, window)
+    for platform, (path, _totals, _window) in reports.items():
+        found[f"google_campaign_period_{platform}"] = path
+
+    for kind in ("google_daily_clicks", "google_daily_impr"):
+        best = {}
+        for path in pooled.get(kind, []):
+            scores = {}
+            for platform, (_report_path, totals, window) in reports.items():
+                chart = _google_chart(path, window)
+                shared = [m for m in chart if totals.get(m)]
+                if not shared:
+                    continue
+                scores[platform] = max(abs(chart[m] - totals[m]) / totals[m] for m in shared)
+            ranked = sorted(scores.items(), key=lambda item: item[1])
+            if not ranked or ranked[0][1] > 0.02:
+                rejected.append((path, kind, "matches no campaign report total: older download "
+                                             "or a different campaign filter"))
+                continue
+            if len(ranked) > 1 and ranked[1][1] < 0.10:
+                ambiguous.append((path, kind, "totals match both platforms: which one is it?"))
+                continue
+            platform = ranked[0][0]
+            previous = best.get(platform)
+            if previous is None or path.stat().st_mtime > previous.stat().st_mtime:
+                best[platform] = path
+        for platform, path in best.items():
+            found[f"{kind}_{platform}"] = path
+
+
 def collect(source_dir):
     """Classify every CSV in source_dir. Newest mtime wins when a key repeats."""
     found, unknown, ambiguous, unused, rejected, not_wired = {}, [], [], [], [], []
-    rejected_ad_hoc = []
+    rejected_ad_hoc, pooled = [], {}
     for path in sorted(Path(source_dir).expanduser().glob("*.csv")):
         try:
             key = signature(path)
@@ -238,15 +360,24 @@ def collect(source_dir):
                 bucket = ambiguous if "mixed" in why else rejected_ad_hoc
                 bucket.append((path, "af_raw", why))
                 continue
+        if key in GOOGLE_POOLED:
+            # Google exports one chart per campaign filter, so the same key arrives
+            # several times. Which platform each file is stays undecided until the
+            # campaign reports are read, below.
+            pooled.setdefault(key, []).append(path)
+            continue
         previous = found.get(key)
         if previous is None or path.stat().st_mtime > previous.stat().st_mtime:
             found[key] = path
+    resolve_google(pooled, found, ambiguous, rejected_ad_hoc)
     rejected.extend((key, path, why) for path, key, why in rejected_ad_hoc)
     return found, unknown, ambiguous, unused, rejected, not_wired
 
 
 DATE_COLUMN = {
-    "apple_daily": "Period Start", "google_daily_clicks": "Date", "google_daily_impr": "Date",
+    "apple_daily": "Period Start",
+    "google_daily_clicks_ios": "Date", "google_daily_impr_ios": "Date",
+    "google_daily_clicks_android": "Date", "google_daily_impr_android": "Date",
     "af_daily_installs_ios": "Date", "af_daily_installs_android": "Date",
     "af_daily_purchase_count": "Date", "manual_apple_cost": "date",
     "manual_events": "date", "manual_revenue": "date",
@@ -306,25 +437,32 @@ def coverage(found, date_end):
     return spans, stale
 
 
-def google_vintage_conflict(found):
+def google_vintage_conflict(found, date_end):
     """The two Google chart exports must be the same download vintage.
 
     Google restates cost and conversions: two exports taken days apart disagree on
     the same day, and merging them mixes vintages without any flag downstream.
     """
-    if not {"google_daily_clicks", "google_daily_impr"} <= found.keys():
+    pairs = [(f"google_daily_clicks_{platform}", f"google_daily_impr_{platform}")
+             for platform in ("ios", "android")]
+    pairs = [pair for pair in pairs if set(pair) <= found.keys()]
+    if not pairs:
         return []
     def costs(path):
         with path.open(encoding="utf-8-sig", errors="replace") as handle:
             rows = list(csv.DictReader(handle))
         if not rows or "Cost" not in rows[0]:
             return {}          # a clicks-only export carries no cost to compare
-        return {(row["Date"] or "").strip(): (row.get("Cost") or "").strip() for row in rows}
-    clicks, impr = costs(found["google_daily_clicks"]), costs(found["google_daily_impr"])
-    return sorted(
-        (day, clicks[day], impr[day])
-        for day in clicks.keys() & impr.keys() if clicks[day] != impr[day]
-    )
+        # The day in progress moves between one export and the next; the pipeline drops
+        # it anyway, so comparing it would report a conflict that costs nothing.
+        return {(row["Date"] or "").strip(): (row.get("Cost") or "").strip() for row in rows
+                if (_loose_date(row.get("Date") or "") or "") <= date_end}
+    conflicts = []
+    for clicks_key, impr_key in pairs:
+        clicks, impr = costs(found[clicks_key]), costs(found[impr_key])
+        conflicts.extend((day, clicks[day], impr[day])
+                         for day in clicks.keys() & impr.keys() if clicks[day] != impr[day])
+    return sorted(conflicts)
 
 
 def stage(found, staging_dir, dry_run=False):
@@ -350,8 +488,9 @@ def _timezone_of(path):
 
 
 def build_manifest(staged, found, run_date, date_end, partners_window=None):
-    google_window = window_of("google_campaign_period", found["google_campaign_period"]) \
-        if "google_campaign_period" in found else None
+    google_windows = {platform: window_of("google_campaign_period", found[key])
+                      for platform in ("ios", "android")
+                      for key in [f"google_campaign_period_{platform}"] if key in found}
 
     template = json.loads((PROJECT / "config.example.json").read_text(encoding="utf-8"))
     config = dict(template)
@@ -360,14 +499,18 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
     config["appsflyer_start"] = APPSFLYER_START
     config["sources"] = {
         "apple_daily": {"path": str(staged["apple_daily"])},
-        "google_daily": {
-            "paths": [str(staged["google_daily_clicks"]), str(staged["google_daily_impr"])],
-            "platform": "android",
-        },
-        "google_campaign_period": {
-            "path": str(staged["google_campaign_period"]),
-            "window": google_window,
-        },
+        "google_daily": [
+            {"paths": [str(staged[f"google_daily_clicks_{platform}"]),
+                       str(staged[f"google_daily_impr_{platform}"])],
+             "platform": platform}
+            for platform in ("ios", "android")
+        ],
+        "google_campaign_period": [
+            {"path": str(staged[f"google_campaign_period_{platform}"]),
+             "window": google_windows.get(platform),
+             "platform": platform}
+            for platform in ("ios", "android")
+        ],
         "af_daily_installs": [
             {"path": str(staged["af_daily_installs_ios"]), "platform": "ios", "timezone": "UTC"},
             {"path": str(staged["af_daily_installs_android"]), "platform": "android", "timezone": "UTC"},
@@ -410,6 +553,11 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
     ):
         if key in staged:
             optional[target] = {"path": str(staged[key]), "provenance": provenance}
+    if META_COST_ESTIMATE.exists() and "manual_cost" not in optional:
+        optional["manual_cost"] = {
+            "path": str(META_COST_ESTIMATE),
+            "provenance": "Meta Ads Manager chart estimate supplied by Alessandro on 2026-08-03",
+        }
     return config
 
 
@@ -468,7 +616,7 @@ def main():
     spans, stale = coverage(found, date_end)
     print(report(found, unknown, ambiguous, unused, rejected, not_wired, missing, spans))
 
-    conflicts = google_vintage_conflict(found)
+    conflicts = google_vintage_conflict(found, date_end)
     if stale or conflicts or rejected:
         print("")
     for key, last, name in stale:
@@ -499,15 +647,22 @@ def main():
     print(f"\nstaged in {staging_dir}")
     print(f"manifest  {manifest_path}")
     print(f"run_date {run_date} · date_end {date_end} · exports expected from {EXPORT_START}")
-    windows = {
-        "af_partners_period": manifest["sources"]["af_partners_period"]["window"],
-        "google_campaign_period": manifest["sources"]["google_campaign_period"]["window"],
-    }
+    windows = {}
+    partners = manifest["sources"].get("af_partners_period")
+    if partners:
+        windows["af_partners_period"] = partners["window"]
+    for entry in manifest["sources"].get("google_campaign_period", []):
+        windows[f"google_campaign_period::{entry['platform']}"] = entry["window"]
     for key, window in windows.items():
         print(f"window    {key}: {window[0]} → {window[1]}" if window
               else f"window    {key}: UNKNOWN")
-    if windows["af_partners_period"] and windows["google_campaign_period"] \
-            and windows["af_partners_period"] != windows["google_campaign_period"]:
+    google_windows = {tuple(window) for key, window in windows.items()
+                      if key.startswith("google_campaign_period") and window}
+    if len(google_windows) > 1:
+        print("WARNING   the Google campaign reports cover different windows — iOS and "
+              "Android totals are not comparable")
+    partners_window_value = windows.get("af_partners_period")
+    if partners_window_value and google_windows and tuple(partners_window_value) not in google_windows:
         print("WARNING   the two period tables cover different windows — their totals "
               "are not comparable")
     return 0

@@ -24,14 +24,22 @@ inventa dati: se un export manca, si ferma.
   data: la sua finestra vive solo nel nome del download. Se Alessandro lo rinomina,
   la skill non può recuperarla → chiedere e passare `--partners-window START:END`.
   Mai dedurla da un altro export: sposta silenziosamente `cost_per_credit_used`.
+- **Google esporta per campagna, non per account.** Il grafico time-series non ha
+  colonna campagna: con un filtro attivo esce un file che sembra account-level e copre
+  una campagna sola. Successo il 2026-08-10: un export filtrato su `EDL- IOS` ha fatto
+  sparire `EDL- Playstore` dalla dashboard senza che niente lo dichiarasse. Da qui i sei
+  file Google, tre per piattaforma, con la **stessa finestra**: il classifier abbina i
+  grafici alla piattaforma confrontando i totali col report campagne, e un grafico che
+  non combacia viene rifiutato.
 - **Due coppie di file sono indistinguibili dall'header.** Gli install giornalieri
   iOS/Android e i due raw export condividono lo schema. Li separa il contenuto
   (`Apple Search Ads` vs `googleadwords_int`; `Event Name` = `install` vs eventi).
   Se il contenuto non basta → chiedere, mai tirare a indovinare.
-- **Le tre sorgenti manuali sono obsolete dal 2026-08-03.** L'export Apple raggiunge
-  `date_end` da solo e il partners report giornaliero copre eventi e ricavi. Restano
-  supportate dalla pipeline, ma un run nuovo non deve chiederle: se compaiono in un
-  run, dirlo nel riepilogo.
+- **Eventi e revenue manuali sono obsolete dal 2026-08-03.** L'export Apple raggiunge
+  `date_end` da solo e il partners report giornaliero copre eventi e ricavi. Il solo
+  `manual_cost` attivo è la stima temporanea Meta del 2026-08-03, persistita in
+  `~/paid-daily-exports/meta_daily_estimate.csv`: il classifier la inserisce nel
+  manifest con provenienza esplicita finché non arriva un export reale.
 - **Il partners giornaliero sostituisce in blocco gli altri strati di eventi**, non li
   affianca: sommarlo al raw export o alle trascrizioni conterebbe due volte gli stessi
   utenti e mischierebbe activity date con attribution date.
@@ -47,6 +55,10 @@ inventa dati: se un export manca, si ferma.
   repo. `privacy_scan()` difende gli output, non gli input.
 - **BigQuery è WIP** (deciso 2026-08-03): i CSV del DB prodotto non entrano ancora
   nella pipeline. Restano in `~/paid-daily-exports/bq-wip/`.
+- **La pagina coorte è uno snapshot statico.** `static/cohort.html` è mantenuto a
+  mano e copiato senza trasformazioni in `outputs/cohort.html` durante il render.
+  La data dello snapshot deve restare visibile: non presentarla come aggiornata
+  insieme alla dashboard giornaliera.
 
 ## Runtime Rules
 
@@ -66,13 +78,13 @@ inventa dati: se un export manca, si ferma.
 
 > Ho scaricato tutto, aggiorna la dash paid
 
-Atteso: report di classificazione 8/8, manifest scritto, 37 test verdi, pipeline
-completa, deploy, due `302`, riepilogo col delta contro il run precedente.
+Atteso: report di classificazione 11/11, manifest scritto, test verdi, pipeline
+completa, deploy delle due pagine, quattro `302`, riepilogo col delta contro il run precedente.
 
 ## Input
 
 Gli export in `~/Downloads`, scaricati secondo
-[`references/export-checklist.md`](references/export-checklist.md) — 8 file, nomi
+[`references/export-checklist.md`](references/export-checklist.md) — 11 file, nomi
 originali. Periodo `2026-05-01 → ieri` per Apple e Google, `2026-06-29 → ieri` per
 AppsFlyer (prima non misurava: `appsflyer_start` nel config difende la distinzione).
 
@@ -105,14 +117,17 @@ python3 run_all.py --config .tmp/manifest.local.json
 ```
 
 Test rossi → fermarsi. La pipeline deve arrivare a `stage_render: ok` e produrre
-`outputs/dashboard.html` col badge già dentro (`<p class='updated'>`).
+`outputs/dashboard.html` col badge già dentro (`<p class='updated'>`) e
+`outputs/cohort.html` identico allo snapshot statico versionato.
 
 ### 3. Deploy
 
 ```bash
 mkdir -p .tmp/cloudflare-upload
 cp outputs/dashboard.html .tmp/cloudflare-upload/index.html
+cp outputs/cohort.html .tmp/cloudflare-upload/cohort.html
 diff -q outputs/dashboard.html .tmp/cloudflare-upload/index.html   # deve essere identico
+diff -q outputs/cohort.html .tmp/cloudflare-upload/cohort.html     # deve essere identico
 npx --yes wrangler@latest pages deploy .tmp/cloudflare-upload \
   --project-name paid-daily-edl-fr --branch main
 ```
@@ -124,10 +139,12 @@ diff non è vuoto, qualcosa ha patchato la staging copy — indagare, non deploy
 
 ```bash
 curl -sSI --max-time 15 https://paid-daily-edl-fr.pages.dev/
+curl -sSI --max-time 15 https://paid-daily-edl-fr.pages.dev/cohort.html
 curl -sSI --max-time 15 https://<deployment-id>.paid-daily-edl-fr.pages.dev/
+curl -sSI --max-time 15 https://<deployment-id>.paid-daily-edl-fr.pages.dev/cohort.html
 ```
 
-Entrambi `HTTP 302` con `Location` verso `cloudflareaccess.com`. Un `200` è un
+Tutti e quattro `HTTP 302` con `Location` verso `cloudflareaccess.com`. Un `200` è un
 blocco: non condividere il link.
 
 ### 5. Riepilogo
@@ -145,7 +162,7 @@ delle tre sorgenti manuali obsolete.
 - `~/paid-daily-exports/<oggi>/` — export archiviati coi nomi canonici
 - `.tmp/manifest.local.json` — manifest generato
 - `outputs/dashboard.html`, `daily_latest.csv`, `daily_<run-date>.csv`,
-  `period_campaign.csv`, `daily_latest.json`
+  `period_campaign.csv`, `daily_latest.json`, `cohort.html`
 - deploy live su `https://paid-daily-edl-fr.pages.dev/`
 - riepilogo in chat con il delta
 
@@ -153,13 +170,15 @@ delle tre sorgenti manuali obsolete.
 
 | Gate | Come si verifica |
 |---|---|
-| 8/8 sorgenti richieste | report dello script, nessun `[MISS]` |
+| 11/11 sorgenti richieste | report dello script, nessun `[MISS]` |
+| Google separato per piattaforma | un `google_campaign_period_ios` e un `_android`, con la campagna attesa dentro |
 | Nessuna ambiguità aperta | nessun `[ASK ]` nel report |
 | Finestre allineate | nessun `WARNING` sulle finestre, o riportato |
 | Test verdi | `pytest` esce `0` |
 | Badge nel generatore | `<p class='updated'>` presente in `outputs/dashboard.html` |
-| Upload = output | `diff -q` vuoto |
-| Access attivo | `302` su dominio **e** su URL tecnico |
+| Snapshot coorte esplicito | data visibile + dichiarazione “not refreshed daily” in `outputs/cohort.html` |
+| Upload = output | entrambi i `diff -q` vuoti |
+| Access attivo | `302` su root e `cohort.html`, per dominio stabile e URL tecnico |
 | Repo pulito | `git status --short` senza export, `.tmp/`, `outputs/` |
 
 ## Configurazione Cloudflare da preservare

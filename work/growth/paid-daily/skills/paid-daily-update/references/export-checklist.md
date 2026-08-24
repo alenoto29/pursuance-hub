@@ -1,6 +1,10 @@
 # Checklist export — paid-daily
 
-Cosa scaricare per aggiornare la dashboard. **8 file da 3 tool. Zero CSV scritti a mano.**
+Cosa scaricare per aggiornare la dashboard. **11 file da 3 tool. Zero CSV scritti a mano.**
+
+Revisione 2026-08-10: Google va scaricato **per piattaforma**, tre file per iOS e tre per
+Android — un export non filtrato non separa le due campagne, uno filtrato male ne fa
+sparire una intera senza che nulla lo dichiari.
 
 Revisione 2026-08-03: il partners report giornaliero ha sostituito sei export e tutte e tre
 le sorgenti manuali. La lista precedente ne chiedeva 13, di cui 3 trascritti a mano.
@@ -10,7 +14,7 @@ le sorgenti manuali. La lista precedente ne chiedeva 13, di cui 3 trascritti a m
 1. **Non rinominare niente.** I nomi di download portano finestra, timezone e app id: sono
    l'unico posto dove quelle informazioni esistono.
 2. **Periodo per gruppo** — non è più uno solo:
-   - Apple Ads, Google Ads → `2026-05-01 → ieri`
+   - Apple Ads, Google Ads → `2026-05-01 → ieri` (Google: la stessa finestra su tutti e sei i file)
    - AppsFlyer → `2026-06-29 → ieri` (prima non misurava; chiedere maggio produrrebbe
      giorni a zero finto)
 3. **Scarica in una sessione sola.** Google ristabilisce i costi a posteriori: due export
@@ -29,16 +33,26 @@ Il report di ad group apre con la stessa riga `Campaign:` ma copre un solo ad gr
 skill lo riconosce e lo rifiuta. Apple settla lo spend con qualche giorno di ritardo — ora
 l'export recupera i giorni arretrati da solo, non serve più trascriverli.
 
-## Google Ads — 3 file
+## Google Ads — 6 file (3 per piattaforma)
+
+Filtra su **una campagna alla volta** — `EDL- IOS` per iOS, `EDL- Playstore` per Android —
+e per ciascuna scarica questi tre:
 
 | # | Dove | Come lo riconosco |
 |---|---|---|
-| 2 | Campagne → grafico time-series → export | ha `Clicks`, **non** ha `Impr.` |
-| 3 | Stesso grafico, metriche cambiate → export | ha `Cost` **e** `Impr.` |
-| 4 | Report Campagne → export | riga 1 = `Campaign report` |
+| 2, 5 | Campagne → grafico time-series → export | ha `Clicks`, **non** ha `Impr.` |
+| 3, 6 | Stesso grafico, metriche cambiate → export | ha `Cost` **e** `Impr.` |
+| 4, 7 | Report Campagne → export | riga 1 = `Campaign report`, **una sola campagna** |
 
 Due export dello stesso grafico perché Google non dà click e impression insieme. Le altre
 colonne possono variare liberamente: va bene anche un export con le sole `Date, Clicks`.
+
+**Stessa finestra per tutti e sei.** I due grafici non dicono da soli a quale piattaforma
+appartengono: la skill li abbina confrontando i loro totali con quelli del report campagne.
+Finestre diverse fra grafico e report rompono il confronto e il file viene rifiutato.
+
+Un report che elenca **entrambe** le campagne è account-level: viene rifiutato, perché lo
+spend delle due piattaforme non sarebbe separabile.
 
 ## AppsFlyer — 4 file
 

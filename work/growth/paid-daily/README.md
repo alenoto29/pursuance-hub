@@ -24,6 +24,7 @@ python3 -m pytest tests/                                # 30 test, dalla root de
 | `outputs/period_campaign.csv` | grana campagna sulla finestra del partners report — **l'unico posto dove i costi per credito paid esistono oggi** |
 | `outputs/daily_latest.json` | stesse righe + lineage, counter, coverage, limiti |
 | `outputs/dashboard.html` | pagina standalone e **interattiva**, zero asset esterni: 8 pannelli chart-first + KPI + tabella per media source |
+| `outputs/cohort.html` | copia invariata dello snapshot statico BigQuery `static/cohort.html`, collegata dalla dashboard ma non aggiornata dai dati giornalieri |
 
 Il dashboard è chart-first. Range 7/30/90/All, granularità Day/Week/Month, calendario From/To inclusivo, piattaforma All/iOS/Android e filtro multi-select media source riscalano **tutto** insieme: KPI, grafici e tabella. Le settimane sono ISO lunedì-domenica, i mesi sono di calendario e i periodi incompleti restano visibili come `partial`. Tooltip, legenda toggle e dark mode restano invariati. I colori sono semantici e stabili: una palette per media source, una separata per gli stage del funnel e viola Papernest per i rapporti misti. La tabella visibile aggrega per media source; i CSV restano il livello di dettaglio. Sorgente del runtime: `dashboard.js`, inlinato nell'HTML a build time.
 
@@ -31,7 +32,7 @@ Metriche e visualizzazioni dashboard-only:
 
 - `Paid CPI` sostituisce l'ambiguo `Blended CPI`: è il costo totale delle media source paid attive diviso i loro install nativi. Sotto 3 install resta nascosto.
 - `Users by funnel stage` usa colonne raggruppate per install AppsFlyer, registrazioni, inventory users (`credit_used_users`) e credit purchasers. Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno **zero misurato**; Week/Month mostrano la media giornaliera includendo questi zeri, perché gli utenti unici giornalieri non sono sommabili con sicurezza tra date.
-- `Install → inventory drop` è una linea separata: `1 - inventory unique users / AppsFlyer installs`. Usa utenti unici, quindi due inventory dello stesso utente nello stesso giorno contano uno.
+- `Install → inventory conversion` è una linea separata: `inventory unique users / AppsFlyer installs`. Usa utenti unici, quindi due inventory dello stesso utente nello stesso giorno contano uno.
 - `Cost per inventory` è il costo totale delle media source paid attive diviso gli inventory users di **tutte** le source attive, incluse le inventory Organic gratuite. Le colonne tecniche restano `credit_used_*` e `cost_per_credit_used_eur`.
 - `Spend, revenue & ROI` mostra come barre EUR paid spend, paid revenue e Organic revenue. L'unica linea è `ROI = (paid revenue + Organic revenue - paid spend) / paid spend`: può scendere sotto zero e resta vuota fuori dalla copertura revenue. Il dashboard lo mostra in unità (`3.4`, non `340%`). È activity-date ROI, non cohort ROI.
 - `AppsFlyer attribution coverage` è paid-only e combina barre per install nativi e install attribuiti AppsFlyer con un'unica linea percentuale: `installs_af / installs_native * 100`. Week/Month ricalcolano il rapporto sui totali, non mediano le percentuali; valori oltre 100% non vengono nascosti.
@@ -43,6 +44,7 @@ Metriche e visualizzazioni dashboard-only:
 - `num()` mappa `N/A`, `--`, vuoto → `None`; `num0()` esiste solo per le griglie native dove un vuoto è uno zero misurato.
 - Una riga non-paid ha `spend_eur = None` (non c'è costo ≠ costo zero) e tutte le metriche di costo a `None`.
 - `media_source_raw` è preservato verbatim; `channel_display` è derivato e fonde `seo` + `organic` + vuoto in `Organic` (ADR 2026-07-10: mai falsificare il raw).
+- Le media source AppsFlyer `internal` e `1` sono escluse come righe prima dell'analisi; il valore raw non viene riscritto. `user_referral` resta invece esclusa solo dalla dashboard condivisa.
 - Ogni inferenza lascia un flag: niente accade in silenzio.
 
 ## Grana degli eventi: perché ci sono due tabelle
@@ -57,7 +59,7 @@ Tre sorgenti sono inserite a mano, dichiarate nel manifest con la loro `provenan
 
 | Sorgente | Cosa contiene | Flag sulle righe |
 |---|---|---|
-| `manual_cost` | giorni di spend Apple non ancora coperti dall'export (27-28 lug: 1,32 e 4,65) | — (entra come riga di costo normale, `cost_grain: campaign_day`) |
+| `manual_cost` | costo non esportabile dalla piattaforma; oggi stima Meta da grafico riconciliata al totale iOS + dato Android riportato | `cost_from_manual_source` + flag di stima/provenienza |
 | `manual_events` | utenti unici per giorno/sorgente/evento, **trascritti dai grafici del dashboard AppsFlyer** | `events_transcribed_attribution_date` |
 | `manual_revenue` | ricavi dei giorni successivi alla finestra dell'export raw | `revenue_transcribed` |
 

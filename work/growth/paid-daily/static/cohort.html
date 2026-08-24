@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration → first signed inventory · 3 August 2026</title>
+  <style>
+    :root {
+      --paper: #f3efe4;
+      --paper-2: #fffdf7;
+      --ink: #17201c;
+      --muted: #617069;
+      --line: #cbd1c6;
+      --forest: #164c3b;
+      --mint: #a9d5bf;
+      --signal: #f05a28;
+      --yellow: #f2c84b;
+      --danger: #9b3d2c;
+      --shadow: 0 18px 50px rgba(23, 32, 28, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      line-height: 1.55;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .23;
+      background-image: radial-gradient(rgba(23,32,28,.22) .55px, transparent .55px);
+      background-size: 5px 5px;
+      mask-image: linear-gradient(to bottom, #000, transparent 70%);
+    }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 72px; position: relative; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); padding: 6px 0 14px; gap: 16px; }
+    .brand { font-size: .74rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 800; }
+    .stamp { font-size: .76rem; color: var(--muted); text-align: right; }
+    .hero { display: grid; grid-template-columns: 1.35fr .65fr; gap: 42px; padding: 72px 0 52px; align-items: end; }
+    .eyebrow { color: var(--signal); text-transform: uppercase; letter-spacing: .13em; font-weight: 900; font-size: .78rem; margin: 0 0 14px; }
+    h1, h2, .display { font-family: "Iowan Old Style", Baskerville, "Palatino Linotype", Georgia, serif; }
+    h1 { font-size: clamp(3rem, 7.4vw, 6.8rem); line-height: .87; letter-spacing: -.06em; margin: 0; font-weight: 700; max-width: 840px; }
+    h1 em { color: var(--signal); font-style: italic; font-weight: 400; }
+    .hero-answer { border-left: 4px solid var(--signal); padding: 4px 0 4px 22px; font-size: 1.08rem; }
+    .hero-answer strong { display: block; font-size: 1.45rem; line-height: 1.2; margin-bottom: 9px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .metric { background: var(--paper-2); border: 1px solid var(--line); padding: 20px; min-height: 152px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .metric::after { content: attr(data-index); position: absolute; right: 10px; bottom: -20px; font-family: Georgia, serif; font-size: 5rem; color: rgba(22,76,59,.06); }
+    .metric-label { text-transform: uppercase; letter-spacing: .1em; font-size: .7rem; font-weight: 900; color: var(--muted); }
+    .metric-value { font-family: "Iowan Old Style", Baskerville, Georgia, serif; font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1; margin: 17px 0 9px; letter-spacing: -.04em; }
+    .metric-note { font-size: .78rem; color: var(--muted); }
+    .metric.accent { color: #fff; background: var(--forest); border-color: var(--forest); }
+    .metric.accent .metric-label, .metric.accent .metric-note { color: #cce2d7; }
+    .metric.accent::after { color: rgba(255,255,255,.08); }
+    .interpretation { background: var(--ink); color: #fff; padding: 26px 30px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; margin: 20px 0 58px; }
+    .interpretation .number { color: var(--yellow); font: 700 3.8rem/1 Georgia, serif; }
+    .interpretation p { margin: 0; font-size: 1rem; }
+    section { margin: 62px 0; }
+    .section-head { display: grid; grid-template-columns: 90px 1fr; gap: 18px; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 30px; }
+    .section-no { color: var(--signal); font-weight: 900; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: .98; letter-spacing: -.035em; }
+    .section-intro { max-width: 760px; color: var(--muted); font-size: 1.02rem; margin: 12px 0 0; }
+    .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: start; }
+    .panel { background: var(--paper-2); border: 1px solid var(--line); padding: 26px; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 20px; font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; }
+    .bar-row { display: grid; grid-template-columns: 125px 1fr 58px; gap: 12px; align-items: center; margin: 13px 0; }
+    .bar-label { font-size: .78rem; }
+    .bar-track { height: 14px; background: #e2e3da; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; width: var(--bar-width); background: var(--forest); animation: grow 900ms ease-out both; transform-origin: left; }
+    .bar-value { display: flex; justify-content: space-between; gap: 5px; align-items: baseline; font-size: .8rem; }
+    .bar-value small { color: var(--muted); }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .milestones { position: relative; display: grid; gap: 0; }
+    .milestones::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--mint); }
+    .milestone { display: grid; grid-template-columns: 16px 40px 62px 1fr; gap: 10px; align-items: baseline; padding: 10px 0; position: relative; }
+    .milestone-dot { width: 16px; height: 16px; border: 4px solid var(--paper-2); background: var(--signal); border-radius: 50%; z-index: 1; }
+    .milestone span:nth-of-type(2) { font: 700 1.25rem Georgia, serif; }
+    .milestone small { color: var(--muted); }
+    .callout { border: 1px solid var(--signal); background: #fff3e8; padding: 20px 22px; margin-top: 20px; }
+    .callout strong { color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th { text-align: left; color: var(--muted); font-size: .69rem; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding: 11px 10px; }
+    td { padding: 13px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td:not(:first-child), th:not(:first-child) { text-align: right; }
+    .table-wrap { overflow-x: auto; }
+    .status { display: inline-block; padding: 4px 8px; border-radius: 20px; font-size: .66rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+    .status.ok { background: #dcecdf; color: var(--forest); }
+    .status.wait { background: #f4e7bb; color: #6e5510; }
+    tr.immature { color: #7d817b; }
+    .equation { background: var(--forest); color: white; padding: 34px; position: relative; overflow: hidden; }
+    .equation::before { content: "≈"; position: absolute; right: -12px; bottom: -60px; font: 200 12rem Georgia, serif; color: rgba(255,255,255,.08); }
+    .equation-label { text-transform: uppercase; letter-spacing: .12em; color: var(--mint); font-size: .72rem; font-weight: 900; }
+    .equation-main { font: 700 clamp(2rem, 5vw, 4.5rem)/1 Georgia, serif; letter-spacing: -.04em; margin: 17px 0; }
+    .equation p { max-width: 720px; margin-bottom: 0; color: #dce9e3; }
+    .quality-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .quality-item { border-top: 3px solid var(--forest); background: rgba(255,255,255,.48); padding: 18px; }
+    .quality-item strong { display: block; font: 700 1.8rem Georgia, serif; margin-bottom: 5px; }
+    .quality-item span { color: var(--muted); font-size: .76rem; }
+    .warning { border-left: 6px solid var(--yellow); background: #fff8dd; padding: 24px; margin-top: 22px; }
+    .warning h3 { margin: 0 0 8px; font-size: 1rem; }
+    .warning p { margin: 0; }
+    .source-note { margin-top: 38px; color: var(--muted); font-size: .75rem; border-top: 1px solid var(--line); padding-top: 16px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--ink); padding-top: 15px; margin-top: 74px; color: var(--muted); font-size: .72rem; }
+    @media (max-width: 860px) {
+      .hero, .two-col { grid-template-columns: 1fr; }
+      .metric-grid, .quality-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding-top: 48px; }
+      .hero-answer { max-width: 620px; }
+    }
+    @media (max-width: 540px) {
+      .page { width: min(100% - 20px, 1180px); }
+      .metric-grid, .quality-grid { grid-template-columns: 1fr; }
+      .section-head { grid-template-columns: 1fr; gap: 5px; }
+      .interpretation { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 92px 1fr 52px; gap: 8px; }
+      .panel { padding: 18px; }
+      footer { flex-direction: column; }
+    }
+    @media print {
+      body { background: #fff; }
+      body::before { display: none; }
+      .page { width: 100%; padding: 0; }
+      .metric, .panel { box-shadow: none; }
+      section { break-inside: avoid; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bar-fill { animation: none; } }
+
+    /* Paid Daily dashboard visual language */
+    :root {
+      --paper: #f9f9f7;
+      --paper-2: #fcfcfb;
+      --ink: #0b0b0b;
+      --ink-2: #52514e;
+      --muted: #898781;
+      --line: rgba(11,11,11,.10);
+      --grid: #e1e0d9;
+      --axis: #c3c2b7;
+      --forest: #008c95;
+      --signal: #c04482;
+      --mint: #20aeb6;
+      --yellow: #bc8700;
+      --danger: #b8432f;
+      --mixed: #642f88;
+      --warn: #fff8e2;
+      --warn-line: #e8d59a;
+      --shadow: none;
+    }
+    body {
+      background: var(--paper);
+      font: 15px/1.5 "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+    }
+    body::before { display: none; }
+    .page { width: min(1280px, calc(100% - 40px)); padding: 26px 0 72px; }
+    .masthead { border-color: var(--line); padding: 0 0 14px; }
+    .brand { font-size: 11px; letter-spacing: .05em; color: var(--muted); }
+    .stamp { font-size: 11px; }
+    .page-nav { display: flex; gap: 7px; margin-bottom: 18px; }
+    .page-nav a { color: var(--ink-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12px; text-decoration: none; }
+    .page-nav a:hover { border-color: var(--axis); }
+    .page-nav a[aria-current="page"] { color: var(--paper-2); background: var(--ink); border-color: var(--ink); }
+    .snapshot-badge { display: inline-block; margin-bottom: 3px; padding: 3px 7px; border: 1px solid var(--warn-line); border-radius: 999px; background: var(--warn); color: var(--ink); font-weight: 700; }
+    .hero { display: block; padding: 34px 0 24px; }
+    .eyebrow { color: var(--muted); letter-spacing: .05em; font-size: 11px; margin-bottom: 7px; }
+    h1, h2, .display { font-family: inherit; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -.025em; max-width: none; }
+    h1 em { color: inherit; font-style: normal; font-weight: inherit; }
+    .hero-lede { color: var(--ink-2); max-width: 82ch; margin: 10px 0 0; font-size: 15px; }
+    .metric-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .metric { border-radius: 12px; padding: 14px 15px; min-height: 112px; }
+    .metric::after { display: none; }
+    .metric-label { font-size: 11px; letter-spacing: .05em; }
+    .metric-value { font-family: inherit; font-size: 28px; font-weight: 600; line-height: 1.15; margin: 12px 0 5px; letter-spacing: -.02em; }
+    .metric-note { font-size: 11px; }
+    .metric.accent { color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-top: 3px solid var(--signal); }
+    .metric.accent .metric-label, .metric.accent .metric-note { color: var(--muted); }
+    .interpretation { color: var(--ink); background: var(--warn); border: 1px solid var(--warn-line); border-radius: 12px; padding: 14px 16px; grid-template-columns: 72px 1fr; gap: 14px; margin: 18px 0 38px; }
+    .interpretation .number { color: var(--yellow); font-family: inherit; font-size: 30px; font-weight: 700; line-height: 1; }
+    .interpretation p { font-size: 13px; }
+    .method-note { display: grid; grid-template-columns: 150px 1fr; gap: 16px; margin: -20px 0 38px; padding: 14px 16px; border: 1px solid var(--warn-line); border-left: 4px solid var(--yellow); border-radius: 12px; background: var(--paper-2); }
+    .method-note strong { font-size: 12px; }
+    .method-note p { margin: 0; color: var(--ink-2); font-size: 12px; }
+    section { margin: 38px 0; }
+    .section-head { grid-template-columns: 72px 1fr; gap: 14px; border-color: var(--line); padding-top: 15px; margin-bottom: 16px; }
+    .section-no { color: var(--muted); font-size: 11px; letter-spacing: .05em; }
+    h2 { font-size: 19px; line-height: 1.2; letter-spacing: -.01em; }
+    .section-intro { color: var(--ink-2); font-size: 13px; margin-top: 5px; max-width: 90ch; }
+    .two-col { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .panel { border-radius: 12px; padding: 16px; }
+    .panel + .panel { margin-top: 16px; }
+    .panel.full-span { grid-column: 1 / -1; }
+    .panel h3 { font-size: 14px; letter-spacing: 0; text-transform: none; margin-bottom: 12px; }
+    .bar-track { background: var(--grid); border-radius: 4px; }
+    .bar-fill { background: var(--signal); border-radius: 4px; animation: none; transform: none; }
+    .cohort-chart { display: grid; gap: 9px; }
+    .cohort-chart .bar-row { grid-template-columns: 72px 1fr 50px; margin: 0; }
+    .cohort-chart .bar-fill { background: var(--forest); }
+    .cohort-chart .partial .bar-fill { background: var(--yellow); }
+    .chart-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .milestones::before { background: var(--grid); }
+    .milestone-dot { border-color: var(--paper-2); background: var(--forest); }
+    .milestone span:nth-of-type(2) { font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1; }
+    .callout { background: var(--warn); border-color: var(--warn-line); border-radius: 12px; padding: 14px 16px; }
+    .callout strong { color: var(--ink); }
+    table { font-size: 12px; font-variant-numeric: tabular-nums; }
+    th { font-size: 10px; letter-spacing: .045em; border-color: var(--line); padding: 10px 11px; }
+    td { padding: 10px 11px; }
+    .status.ok { background: color-mix(in srgb, var(--forest) 15%, var(--paper-2)); color: var(--forest); }
+    .status.wait { background: var(--warn); color: var(--yellow); }
+    .equation { color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--mixed); border-radius: 12px; padding: 20px; margin-top: 16px; }
+    .equation::before { display: none; }
+    .equation-label { color: var(--muted); font-size: 11px; letter-spacing: .05em; }
+    .equation-main { color: var(--mixed); font-family: inherit; font-size: clamp(26px, 4vw, 40px); font-weight: 600; line-height: 1.1; margin: 10px 0; }
+    .equation p { color: var(--ink-2); font-size: 13px; margin-top: 0; }
+    .quality-grid { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+    .quality-item { border: 1px solid var(--line); border-top: 3px solid var(--forest); border-radius: 10px; background: var(--paper-2); padding: 13px 15px; }
+    .quality-item strong { font-family: inherit; font-size: 24px; font-weight: 600; line-height: 1.15; }
+    .quality-item span { font-size: 11px; }
+    .warning { border: 1px solid var(--warn-line); border-radius: 12px; background: var(--warn); padding: 14px 16px; }
+    .warning h3 { font-size: 14px; }
+    .warning p { color: var(--ink-2); font-size: 13px; }
+    .source-note { margin-top: 18px; font-size: 11px; border-color: var(--line); }
+    footer { border-color: var(--line); margin-top: 40px; font-size: 11px; }
+    code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--grid); border-radius: 4px; padding: 1px 4px; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0d0d0d;
+        --paper-2: #1a1a19;
+        --ink: #fff;
+        --ink-2: #c3c2b7;
+        --muted: #898781;
+        --grid: #2c2c2a;
+        --axis: #383835;
+        --line: rgba(255,255,255,.10);
+        --forest: #20aeb6;
+        --signal: #d65d99;
+        --mint: #20aeb6;
+        --yellow: #d3a323;
+        --mixed: #b878d5;
+        --warn: #2b2617;
+        --warn-line: #5c4f24;
+      }
+    }
+    @media (max-width: 540px) {
+      .page { width: min(100% - 20px, 1280px); }
+      .section-head { grid-template-columns: 1fr; gap: 4px; }
+      .two-col { grid-template-columns: 1fr; }
+      .method-note { grid-template-columns: 1fr; gap: 5px; }
+      .page-nav { overflow-x: auto; padding-bottom: 2px; }
+      .page-nav a { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="page-nav" aria-label="Paid Daily pages">
+      <a href="index.html">Daily performance</a>
+      <a href="cohort.html" aria-current="page">Registration → first inventory</a>
+      <a href="funnel-by-source.html">Registration → signature, by source</a>
+    </nav>
+    <header class="masthead">
+      <div class="brand">Growth FR · BigQuery cohort analysis</div>
+      <div class="stamp"><span class="snapshot-badge">Static snapshot · not refreshed daily</span><br><strong>3 August 2026 · 07:31 UTC</strong></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Registration → first signed inventory</p>
+        <h1>Time to first signed inventory</h1>
+        <p class="hero-lede">Matured cohort view: internal <code>@papernest.com</code> accounts and registrations from the latest 19.1 days are excluded. For users who convert, the average delay is 9.3 days and the recalculated p90 is 30.9 days.</p>
+      </div>
+    </section>
+
+    <div class="metric-grid" aria-label="Key metrics">
+      <article class="metric accent" data-index="01">
+        <div class="metric-label">Average time</div>
+        <div class="metric-value">9.3 days</div>
+        <div class="metric-note">Average across 62 users who signed</div>
+      </article>
+      <article class="metric" data-index="02">
+        <div class="metric-label">Median</div>
+        <div class="metric-value">1.6 days</div>
+        <div class="metric-note">Half of signers convert within about 38 hours</div>
+      </article>
+      <article class="metric" data-index="03">
+        <div class="metric-label">90th percentile</div>
+        <div class="metric-value">30.9 days</div>
+        <div class="metric-note">The remaining 10% take longer</div>
+      </article>
+      <article class="metric" data-index="04">
+        <div class="metric-label">Observed conversion</div>
+        <div class="metric-value">22.5%</div>
+        <div class="metric-note">62 of 275 eligible registrations</div>
+      </article>
+    </div>
+
+    <aside class="interpretation">
+      <div class="number">p90</div>
+      <p><strong>The 19.1-day exclusion is a fixed maturity filter from the previous analysis.</strong> After applying it and removing internal accounts, the recalculated p90 is 30.9 days. The sample is less censored, but a 19.1-day wait does not produce fully settled p90 data.</p>
+    </aside>
+
+    <aside class="method-note" aria-label="Measurement limitation">
+      <strong>Measurement limitation</strong>
+      <p><code>finalized_at</code> is unavailable, so signature time uses <code>updated_at</code> as a proxy. If <code>created_at</code> were used instead, the average would fall from 9.3 to 5.4 days and p90 from 30.9 to 16.6 days. Treat timing as directional until a true status-change timestamp is available.</p>
+    </aside>
+
+    <section>
+      <div class="section-head">
+        <div class="section-no">01 / TIME</div>
+        <div>
+          <h2>Most signatures happen early, with a long tail.</h2>
+          <p class="section-intro">42% of signers complete their first inventory within 24 hours. A smaller group takes several weeks, lifting the average to 9.3 days.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>Time to first signature</h3>
+
+        <div class="bar-row">
+          <div class="bar-label">Under 1 day</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:41.94%"></span></div>
+          <div class="bar-value"><strong>26</strong><small>41.9%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">1 day</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:11.29%"></span></div>
+          <div class="bar-value"><strong>7</strong><small>11.3%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2–3 days</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:4.84%"></span></div>
+          <div class="bar-value"><strong>3</strong><small>4.8%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">4–7 days</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:9.68%"></span></div>
+          <div class="bar-value"><strong>6</strong><small>9.7%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">8–14 days</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:12.90%"></span></div>
+          <div class="bar-value"><strong>8</strong><small>12.9%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">15–30 days</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:8.06%"></span></div>
+          <div class="bar-value"><strong>5</strong><small>8.1%</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Over 30 days</div>
+          <div class="bar-track"><span class="bar-fill" style="--bar-width:11.29%"></span></div>
+          <div class="bar-value"><strong>7</strong><small>11.3%</small></div>
+        </div>
+        </article>
+        <article class="panel">
+          <h3>Cumulative share of signers</h3>
+          <div class="milestones">
+        <div class="milestone">
+          <span class="milestone-dot"></span>
+          <strong>D1</strong>
+          <span>41.9%</span>
+          <small>26 of 62 signers</small>
+        </div>
+        <div class="milestone">
+          <span class="milestone-dot"></span>
+          <strong>D7</strong>
+          <span>66.1%</span>
+          <small>41 of 62 signers</small>
+        </div>
+        <div class="milestone">
+          <span class="milestone-dot"></span>
+          <strong>D14</strong>
+          <span>79.0%</span>
+          <small>49 of 62 signers</small>
+        </div>
+        <div class="milestone">
+          <span class="milestone-dot"></span>
+          <strong>D21</strong>
+          <span>87.1%</span>
+          <small>54 of 62 signers</small>
+        </div>
+        <div class="milestone">
+          <span class="milestone-dot"></span>
+          <strong>D30</strong>
+          <span>88.7%</span>
+          <small>55 of 62 signers</small>
+        </div>
+        <div class="milestone">
+          <span class="milestone-dot"></span>
+          <strong>D60</strong>
+          <span>96.8%</span>
+          <small>60 of 62 signers</small>
+        </div></div>
+          <div class="callout"><strong>Operational read:</strong> 66.1% of signers convert by D7 and 88.7% by D30. The recalculated p90 falls just beyond D30, at 30.9 days.</div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="section-no">03 / COHORTS</div>
+        <div>
+          <h2>Nine most recent weekly cohorts after filtering.</h2>
+          <p class="section-intro">Observed conversion includes outcomes recorded by 3 August. The week of 13 July is partial because the fixed eligibility cutoff falls on 15 July at 05:07 UTC.</p>
+        </div>
+      </div>
+      <article class="panel" aria-labelledby="cohort-chart-title">
+        <h3 id="cohort-chart-title">Observed conversion by registration week</h3>
+        <div class="cohort-chart">
+          <div class="bar-row"><div class="bar-label">18 May</div><div class="bar-track"><span class="bar-fill" style="--bar-width:58.7%"></span></div><div class="bar-value"><strong>17.6%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">25 May</div><div class="bar-track"><span class="bar-fill" style="--bar-width:89%"></span></div><div class="bar-value"><strong>26.7%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">1 Jun</div><div class="bar-track"><span class="bar-fill" style="--bar-width:83.3%"></span></div><div class="bar-value"><strong>25.0%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">8 Jun</div><div class="bar-track"><span class="bar-fill" style="--bar-width:83.3%"></span></div><div class="bar-value"><strong>25.0%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">15 Jun</div><div class="bar-track"><span class="bar-fill" style="--bar-width:91%"></span></div><div class="bar-value"><strong>27.3%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">22 Jun</div><div class="bar-track"><span class="bar-fill" style="--bar-width:92%"></span></div><div class="bar-value"><strong>27.6%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">29 Jun</div><div class="bar-track"><span class="bar-fill" style="--bar-width:93.7%"></span></div><div class="bar-value"><strong>28.1%</strong></div></div>
+          <div class="bar-row"><div class="bar-label">6 Jul</div><div class="bar-track"><span class="bar-fill" style="--bar-width:50.7%"></span></div><div class="bar-value"><strong>15.2%</strong></div></div>
+          <div class="bar-row partial"><div class="bar-label">13 Jul</div><div class="bar-track"><span class="bar-fill" style="--bar-width:33.3%"></span></div><div class="bar-value"><strong>10.0%</strong></div></div>
+        </div>
+        <p class="chart-note">Scale: 0–30%. The yellow bar is a partial registration week and should not be compared directly with mature cohorts.</p>
+      </article>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Registration week</th><th>Registrations</th><th>Observed signers</th><th>Observed conversion</th><th>D7 conversion</th><th>Status</th></tr></thead>
+          <tbody>
+        <tr class="">
+          <td>2026-05-18</td>
+          <td>34</td>
+          <td>6</td>
+          <td>17.6%</td>
+          <td>2.9%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-05-25</td>
+          <td>30</td>
+          <td>8</td>
+          <td>26.7%</td>
+          <td>20.0%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-06-01</td>
+          <td>24</td>
+          <td>6</td>
+          <td>25.0%</td>
+          <td>16.7%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-06-08</td>
+          <td>20</td>
+          <td>5</td>
+          <td>25.0%</td>
+          <td>15.0%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-06-15</td>
+          <td>22</td>
+          <td>6</td>
+          <td>27.3%</td>
+          <td>18.2%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-06-22</td>
+          <td>29</td>
+          <td>8</td>
+          <td>27.6%</td>
+          <td>17.2%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-06-29</td>
+          <td>32</td>
+          <td>9</td>
+          <td>28.1%</td>
+          <td>25.0%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="">
+          <td>2026-07-06</td>
+          <td>33</td>
+          <td>5</td>
+          <td>15.2%</td>
+          <td>15.2%</td>
+          <td><span class="status ok">D7 mature</span></td>
+        </tr>
+        <tr class="immature">
+          <td>2026-07-13</td>
+          <td>10</td>
+          <td>1</td>
+          <td>10.0%</td>
+          <td>10.0%</td>
+          <td><span class="status wait">Partial week</span></td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="section-no">04 / MIX</div>
+        <div>
+          <h2>Who reaches a first signed inventory.</h2>
+          <p class="section-intro">These segments are descriptive, not causal. Role and inventory type may reflect different cohorts and user behaviour. Role-level time percentiles are calculated among signers only.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel table-wrap">
+          <h3>By user role</h3>
+          <table><thead><tr><th>Role</th><th>Registrations</th><th>Signers</th><th>Observed</th></tr></thead><tbody>
+        <tr>
+          <td>Landlord</td>
+          <td>151</td>
+          <td>38</td>
+          <td>25.2%</td>
+        </tr>
+        <tr>
+          <td>Agent</td>
+          <td>124</td>
+          <td>24</td>
+          <td>19.4%</td>
+        </tr></tbody></table>
+        </div>
+        <div class="panel table-wrap">
+          <h3>First inventory type</h3>
+          <table><thead><tr><th>Type</th><th>Users</th><th>Share</th></tr></thead><tbody>
+        <tr>
+          <td>Check-in</td>
+          <td>50</td>
+          <td>80.6%</td>
+        </tr>
+        <tr>
+          <td>Check-out</td>
+          <td>12</td>
+          <td>19.4%</td>
+        </tr></tbody></table>
+        </div>
+        <div class="panel table-wrap">
+          <h3>Finalized inventories per user</h3>
+          <table><thead><tr><th>Finalized inventories</th><th>Users</th><th>Share of signers</th></tr></thead><tbody>
+        <tr><td>1</td><td>40</td><td>64.5%</td></tr>
+        <tr><td>2</td><td>13</td><td>21.0%</td></tr>
+        <tr><td>3</td><td>5</td><td>8.1%</td></tr>
+        <tr><td>4</td><td>2</td><td>3.2%</td></tr>
+        <tr><td>5</td><td>1</td><td>1.6%</td></tr>
+        <tr><td>6</td><td>1</td><td>1.6%</td></tr>
+        </tbody></table>
+          <p class="section-intro">100 non-deleted finalized inventories across 62 users. Mean: 1.61 per signer; median: 1; maximum: 6.</p>
+        </div>
+        <div class="panel table-wrap full-span">
+          <h3>Time to first signed inventory by role</h3>
+          <table><thead><tr><th>Role</th><th>Signers</th><th>Average</th><th>p50</th><th>p75</th><th>p90</th></tr></thead><tbody>
+        <tr><td>Agent</td><td>24</td><td>15.6 days</td><td>6.2 days</td><td>19.4 days</td><td>52.1 days</td></tr>
+        <tr><td>Landlord</td><td>38</td><td>5.3 days</td><td>1.1 days</td><td>7.2 days</td><td>18.2 days</td></tr>
+        </tbody></table>
+          <p class="section-intro">Percentiles describe conversion speed among users who reached a signed inventory. They do not represent each role’s probability of signing.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="source-note"><strong>Static snapshot — 3 August 2026, 07:31:52 UTC.</strong> This page is maintained manually and is not refreshed by the Paid Daily pipeline. Sources: aggregate BigQuery analysis of <code>users</code> and <code>edl_inspection_reports</code>. Method: latest row per ID → remove deleted users → remove exact <code>@papernest.com</code> email domain → remove registrations after 15 July 2026, 05:07:52 UTC → remove deleted reports → earliest <code>updated_at</code> among current non-deleted <code>finalized</code> reports → subtract <code>users.created_at</code>. Continuous percentiles use linear interpolation. Negative lags excluded: 0.</p>
+
+    <footer>
+      <span>Growth FR · aggregate BigQuery analysis</span>
+      <span>Generated 3 August 2026</span>
+    </footer>
+  </main>
+</body>
+</html>

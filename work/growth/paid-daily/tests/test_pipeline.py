@@ -2,7 +2,9 @@
 
 Run from the project root: python3 -m pytest tests/
 """
+import csv
 import json
+import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -62,6 +64,9 @@ class PrimitiveTests(unittest.TestCase):
         self.assertEqual(pd.channel_display("Apple Search Ads"), ("Apple Ads", True))
         self.assertEqual(pd.channel_display("googleadwords_int"), ("Google App Campaigns", True))
         self.assertEqual(pd.channel_display("user_referral"), ("user_referral", False))
+        self.assertTrue(pd.excluded_media_source("internal"))
+        self.assertTrue(pd.excluded_media_source("1"))
+        self.assertFalse(pd.excluded_media_source("user_referral"))
 
     def test_campaign_alias_folds_id_and_name(self):
         aliases = {"EDL - Search Results": "2143765178", "edl - search results": "2143765178"}
@@ -75,6 +80,14 @@ class PrimitiveTests(unittest.TestCase):
         credits, mismatch = pd.catalogue_credits(9.99, catalogue)
         self.assertIsNone(credits)
         self.assertTrue(mismatch)
+
+    def test_daily_installs_accepts_ssot_metric(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            export = Path(tmp) / "installs.csv"
+            export.write_text("Media source,Date,Installs ssot\nOrganic,2026-08-23,4\n")
+            rows = pd.parse_af_daily_installs(export, "ios")
+        self.assertEqual(rows[0]["installs_af"], 4)
+        self.assertEqual(rows[0]["platform"], "ios")
 
     def test_privacy_scan_blocks_identifiers_and_emails(self):
         with self.assertRaises(pd.InputError):
@@ -145,6 +158,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(row["installs_source"], "appsflyer")
         self.assertEqual(row["installs"], row["installs_af"])
 
+    def test_daily_export_feeds_installs_when_partners_daily_is_absent(self):
+        row = self.row("2026-07-22", "ios", "Organic")
+        self.assertEqual(row["installs_af"], 7)
+        self.assertIn("installs_from_daily_installs", row["flags"])
+
     def test_non_paid_row_has_no_cost_and_no_cost_metrics(self):
         row = self.row("2026-07-22", "ios", "Organic")
         self.assertIsNone(row["spend_eur"])
@@ -179,6 +197,30 @@ class PipelineTests(unittest.TestCase):
         row = self.row("2026-07-27", "unknown", "Google App Campaigns")
         self.assertIn("cost_grain_account_level", row["flags"])
         self.assertIn("platform_ambiguous", row["flags"])
+
+    def test_google_groups_keep_their_declared_platform(self):
+        """Two chart groups, one per platform: the spend must not collapse onto one row."""
+        config = json.loads((FIXTURES / "config.json").read_text())
+        chart = str(FIXTURES / "google_daily.csv")
+        config["sources"]["google_daily"] = [
+            {"paths": [chart], "platform": "ios"},
+            {"paths": [chart], "platform": "android"},
+        ]
+        for entry in [config["sources"]["apple_daily"], config["sources"]["af_partners_period"]]:
+            entry["path"] = str(FIXTURES / entry["path"])
+        for entry in config["sources"]["af_daily_installs"] + config["sources"]["af_raw_events"]:
+            entry["path"] = str(FIXTURES / entry["path"])
+        path = FIXTURES / "config.google_groups.json"
+        path.write_text(json.dumps(config))
+        pd.stage_ingest(str(path))
+        pd.stage_normalize(str(path))
+        result = pd.stage_analyze(str(path))
+        google = [r for r in result["daily_rows"]
+                  if r["channel_display"] == "Google App Campaigns" and r["spend_eur"]]
+        self.assertEqual({r["platform"] for r in google}, {"ios", "android"})
+        # Re-run the shared fixtures so the class-level checkpoints stay consistent.
+        pd.stage_ingest(self.config_path)
+        pd.stage_normalize(self.config_path)
 
     def test_period_table_merges_campaign_variants(self):
         apple = next(r for r in self.result["period_rows"] if r["channel_display"] == "Apple Ads")
@@ -218,6 +260,18 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("(daily[date] ?? 0)", rendered)
         self.assertIn("Cost per inventory", rendered)
         self.assertIn("active paid-source cost", rendered)
+
+    def test_dashboard_keeps_install_as_the_only_inventory_conversion_base(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertNotIn("data-funnel-denominator", rendered)
+        self.assertNotIn("Inventory conversion base", rendered)
+        self.assertIn("Unique inventory users divided by AppsFlyer installs", rendered)
+
+    def test_dashboard_links_the_static_funnel_page(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertIn("href='funnel-by-source.html'", rendered)
+        self.assertIn("Registration → signature, by source", rendered)
+        self.assertNotIn("cohort.html", rendered)
 
     def test_dashboard_applies_edl_feedback_contract(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
@@ -300,14 +354,52 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('install: "var(--event-install)"', rendered)
         self.assertIn('color: "var(--mixed)"', rendered)
 
-    def test_dashboard_funnel_uses_appsflyer_installs_and_unique_inventory_users(self):
+    def test_dashboard_funnel_uses_appsflyer_installs_as_conversion_denominator(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
         self.assertIn("(row) => num(row.installs_af)", rendered)
         self.assertIn('userValue(row, "credit_used")', rendered)
-        self.assertIn("installToInventoryDrop", rendered)
-        self.assertIn("1 - inventory / installs", rendered)
+        self.assertIn("funnelAverages.credit_used.values", rendered)
+        self.assertIn("funnelAverages.install.values", rendered)
+        self.assertNotIn("funnelDenominator", rendered)
+        self.assertNotIn("1 - inventory / installs", rendered)
+        self.assertIn("Install → inventory conversion per day", rendered)
         self.assertIn('drawPanel(\n      "chart-events"', rendered)
         self.assertIn('"grouped"', rendered)
+
+    def test_excluded_media_sources_never_reach_analytical_outputs(self):
+        blocked = pd.EXCLUDED_MEDIA_SOURCES
+        for rows in (self.result["daily_rows"], self.result["period_rows"]):
+            self.assertFalse(any(
+                str(row.get("media_source_raw", "")).strip().casefold() in blocked
+                for row in rows
+            ))
+        self.assertEqual(self.result["counters"]["excluded_media_source_rows"], 4)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            daily_csv = tmp / "daily.csv"
+            period_csv = tmp / "period.csv"
+            result_json = tmp / "daily.json"
+            pd._csv(daily_csv, self.result["daily_rows"], pd.DAILY_FIELDS)
+            pd._csv(period_csv, self.result["period_rows"], pd.PERIOD_FIELDS)
+            pd.write_json(result_json, self.result)
+            for path in (daily_csv, period_csv):
+                with path.open(encoding="utf-8") as handle:
+                    self.assertFalse(any(
+                        row["media_source_raw"].strip().casefold() in blocked
+                        for row in csv.DictReader(handle)
+                    ))
+            parsed = json.loads(result_json.read_text(encoding="utf-8"))
+            self.assertFalse(any(
+                str(row.get("media_source_raw", "")).strip().casefold() in blocked
+                for key in ("daily_rows", "period_rows") for row in parsed[key]
+            ))
+            rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+            payload = rendered.split("window.__PAID_DAILY__ = ", 1)[1].split(";</script>", 1)[0]
+            self.assertFalse(any(
+                str(row.get("media_source_raw", "")).strip().casefold() in blocked
+                for row in json.loads(payload)["daily_rows"]
+            ))
 
     def test_feedback_does_not_delete_referral_from_analytical_rows(self):
         data = {
@@ -348,6 +440,24 @@ class PipelineTests(unittest.TestCase):
         parser.close()
         self.assertEqual(parser.stack, [])
 
+    def test_static_cohort_page_keeps_only_requested_sections_and_limits(self):
+        rendered = (pd.ROOT / "static" / "cohort.html").read_text(encoding="utf-8")
+        pd.privacy_scan(rendered, "cohort.html")
+        self.assertIn("01 / TIME", rendered)
+        self.assertIn("03 / COHORTS", rendered)
+        self.assertIn("04 / MIX", rendered)
+        self.assertNotIn("02 / RATE", rendered)
+        self.assertNotIn("05 / QA", rendered)
+        self.assertNotIn("06 / COST", rendered)
+        self.assertIn("Static snapshot · not refreshed daily", rendered)
+        self.assertIn("updated_at", rendered)
+        self.assertIn("9.3 to 5.4 days", rendered)
+        self.assertIn("Observed conversion by registration week", rendered)
+        parser = BalancedHTMLParser()
+        parser.feed(rendered)
+        parser.close()
+        self.assertEqual(parser.stack, [])
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -367,13 +477,43 @@ class ManualSourceTests(unittest.TestCase):
         return path
 
     def test_manual_cost_keeps_blank_columns_missing(self):
-        path = self.write("cost.csv", "date,channel,platform,campaign_id,campaign_name,spend_eur,impressions,clicks,installs_native\n"
-                                      "2026-07-27,Apple Ads,ios,2143765178,EDL,1.32,,,\n")
+        path = self.write("cost.csv", "date,channel,platform,campaign_id,campaign_name,spend_eur,impressions,clicks,installs_native,flags\n"
+                                      "2026-07-27,Meta,ios,,Meta estimate,1.32,,,,cost_estimated_from_chart;cost_reconciled_to_reported_total\n")
         row = pd.parse_manual_cost(path)[0]
         self.assertEqual(row["spend"], 1.32)
         self.assertIsNone(row["impressions"])
         self.assertIsNone(row["installs_native"])
         self.assertTrue(row["manual"])
+        self.assertEqual(row["source_flags"], [
+            "cost_from_manual_source",
+            "cost_estimated_from_chart",
+            "cost_reconciled_to_reported_total",
+        ])
+
+    def test_manual_meta_estimate_flags_reach_the_daily_output(self):
+        estimate = self.write(
+            "meta_estimate.csv",
+            "date,channel,platform,campaign_id,campaign_name,spend_eur,impressions,clicks,installs_native,flags\n"
+            "2026-07-22,Meta,ios,,Meta aggregate estimated,9.62,,,,cost_estimated_from_chart\n",
+        )
+        config_path = Path(prepare_config(".tmp/config.meta-estimate.json"))
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["sources"]["manual_cost"] = {
+            "path": str(estimate),
+            "provenance": "Meta Ads Manager chart estimate",
+        }
+        config_path.write_text(json.dumps(config), encoding="utf-8")
+        pd.stage_ingest(config_path)
+        pd.stage_normalize(config_path)
+        result = pd.stage_analyze(config_path)
+        row = next(
+            row for row in result["daily_rows"]
+            if row["date"] == "2026-07-22" and row["platform"] == "ios"
+            and row["channel_display"] == "Meta"
+        )
+        self.assertEqual(row["spend_eur"], 9.62)
+        self.assertIn("cost_from_manual_source", row["flags"])
+        self.assertIn("cost_estimated_from_chart", row["flags"])
 
     def test_manual_events_carry_the_attribution_basis(self):
         path = self.write("events.csv", "date,media_source,event,unique_users\n"
@@ -386,6 +526,39 @@ class ManualSourceTests(unittest.TestCase):
         path = self.write("bad.csv", "date,media_source,event,unique_users\n2026-07-28,Organic,af_login,1\n")
         with self.assertRaises(pd.InputError):
             pd.parse_manual_events(path)
+
+
+class PartnersInstallsTests(unittest.TestCase):
+    """The partners report carries installs and events on the same rows: when it is supplied
+    both must come from it, or a Paris-based event count divides a UTC-based install count."""
+
+    @classmethod
+    def setUpClass(cls):
+        path = Path(prepare_config(".tmp/config.partners-daily.json"))
+        config = json.loads(path.read_text(encoding="utf-8"))
+        config["sources"]["af_partners_daily"] = [
+            {"path": str(FIXTURES / "af_partners_daily_ios.csv"), "platform": "ios",
+             "timezone": "Europe/Paris"},
+        ]
+        path.write_text(json.dumps(config), encoding="utf-8")
+        pd.stage_ingest(path)
+        pd.stage_normalize(path)
+        cls.result = pd.stage_analyze(path)
+
+    def row(self, date, channel):
+        return next(r for r in self.result["daily_rows"]
+                    if r["date"] == date and r["platform"] == "ios" and r["channel_display"] == channel)
+
+    def test_installs_come_from_the_partners_report_not_the_daily_export(self):
+        row = self.row("2026-07-22", "Organic")
+        self.assertEqual(row["installs_af"], 9)          # daily export says 7 on the same day
+        self.assertIn("installs_from_partners_daily", row["flags"])
+        self.assertIn("events_from_partners_daily", row["flags"])
+
+    def test_paid_installs_and_events_share_the_partners_row(self):
+        row = self.row("2026-07-22", "Apple Ads")
+        self.assertEqual(row["installs_af"], 6)          # daily export says 5 on the same day
+        self.assertEqual(row["af_complete_registration_users"], 3)
 
 
 class DateEndTests(unittest.TestCase):

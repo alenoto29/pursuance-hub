@@ -8,4 +8,4 @@ if __name__ == "__main__":
         result = stage(config)
         print(f"{stage.__name__}: ok")
     print(f"daily rows: {len(result['daily_rows'])} | period rows: {len(result['period_rows'])}")
-    print("outputs/ -> daily_latest.csv, period_campaign.csv, daily_latest.json, dashboard.html")
+    print("outputs/ -> daily_latest.csv, period_campaign.csv, daily_latest.json, dashboard.html, cohort.html")

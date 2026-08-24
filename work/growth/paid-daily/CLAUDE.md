@@ -35,6 +35,8 @@ non richiede una frase di autorizzazione separata.
   modificato direttamente.
 - `.tmp/cloudflare-upload/index.html` → copia di deploy, **identica** all'output.
   Se diverge, qualcosa l'ha patchata: indagare.
+- `static/cohort.html` → snapshot BigQuery mantenuto manualmente; la pipeline lo
+  copia invariato in `outputs/cohort.html`, ma non ne aggiorna dati o data.
 
 ## Gotchas
 

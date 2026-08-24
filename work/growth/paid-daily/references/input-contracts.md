@@ -5,13 +5,14 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | Sorgente | Chiave manifest | Colonne richieste | Dove si prende |
 |---|---|---|---|
 | Apple Ads, giornaliero per campagna | `apple_daily.path` | preambolo `Campaign: <nome> (ID: <id>)` + header `Period Start, Spend, Impressions, Taps, Installs (Total)` | Apple Ads → Campagna → Report per data (CSV). ID e nome campagna vengono letti dal preambolo, non da una colonna |
-| Google Ads, giornaliero | `google_daily.paths[]` + `platform` | `Date` + almeno una tra `Cost`, `Impr.`, `Clicks`, `Conversions` | grafico time-series della schermata Campagne → export. **Account-level**: nessuna colonna campagna |
-| Google Ads, campagne (periodo) | `google_campaign_period.path` + `window` | `Campaign status, Campaign, Cost, Installs, Conversions` | report Campagne. Le righe `Total: …` vengono scartate |
-| AppsFlyer install giornalieri | `af_daily_installs[].path` + `platform` | `Media source, Date, Installs appsflyer` | dashboard AppsFlyer → widget colonne → export. **Un file per piattaforma**: la piattaforma non è nel file, la dichiari nel manifest |
+| Google Ads, giornaliero | `google_daily[]` = gruppi `paths[]` + `platform` | `Date` + almeno una tra `Cost`, `Impr.`, `Clicks`, `Conversions` | grafico time-series della schermata Campagne → export, **un gruppo per piattaforma**. Nessuna colonna campagna: la piattaforma la dichiara il gruppo |
+| Google Ads, campagne (periodo) | `google_campaign_period[]` = `path` + `window` + `platform` | `Campaign status, Campaign, Cost, Installs, Conversions` | report Campagne, **uno per piattaforma**. Le righe `Total: …` vengono scartate |
+| AppsFlyer install giornalieri | `af_daily_installs[].path` + `platform` | `Media source, Date` + `Installs appsflyer` oppure `Installs ssot` | dashboard AppsFlyer → widget colonne → export. **Un file per piattaforma**: la piattaforma non è nel file, la dichiari nel manifest |
 | AppsFlyer partners report **giornaliero** | `af_partners_daily[].path` + `platform` + `timezone` | `Date, Media Source (pid), Campaign (c), Installs` + `<evento> (Unique users)` / `(Event counter)` + `Total Revenue` | Report → Partners con segmentazione **Giorno**. **Un file per piattaforma**: la piattaforma sta nel manifest, l'app id nel nome del download la dichiara |
 | AppsFlyer partners report (periodo) | `af_partners_period.path` + `window` | `Media Source (pid), Campaign (c), Installs` + `<evento> (Unique users)` / `(Event counter)` / `(Sales in EUR)` | Report → Partners. Totali di periodo, nessuna colonna data. **Superato dal giornaliero**: opzionale |
 | AppsFlyer af_purchase giornaliero | `af_daily_purchase_count.path` | `Date` + una colonna contenente `af_purchase` | dashboard → widget spline. Usato solo come cross-check, non entra nel join |
 | AppsFlyer raw installs / eventi | `af_raw_installs[]`, `af_raw_events[]` | `Install Time, Media Source, Platform, Country Code, AppsFlyer ID` (+ `Event Time, Event Name, Event Revenue EUR` per gli eventi) | export raw. Con i permessi attuali copre **solo organic** |
+| Costo manuale temporaneo | `manual_cost.path` | `date, channel, platform, campaign_id, campaign_name, spend_eur` + `flags` opzionale | Solo quando il costo nativo non è esportabile. La piattaforma è dichiarata riga per riga; le stime devono avere un flag esplicito |
 
 ## Autorità delle fonti
 
@@ -29,9 +30,46 @@ scarti giornalieri di ±1-2 che si alternano di segno — è lo scarto di fuso t
 piattaforma, non una base diversa. Le trascrizioni che sostituisce stavano invece su
 attribution date, quindi con questo cambio `cost_per_credit_used` smette di mescolare basi.
 
-Le tre sorgenti manuali (`manual_cost`, `manual_events`, `manual_revenue`) restano supportate
-ma sono **obsolete**: l'export Apple raggiunge ormai `date_end` da solo, e il partners
-giornaliero copre eventi e ricavi. Nessun run nuovo dovrebbe averne bisogno.
+Le trascrizioni `manual_events` e `manual_revenue` sono **obsolete**: il partners giornaliero
+copre eventi e ricavi. `manual_cost` resta disponibile come eccezione temporanea quando una
+piattaforma non esporta il costo. Dal 2026-08-03 contiene la stima Meta da screenshot,
+riconciliata al totale dichiarato e marcata `cost_estimated_from_chart` /
+`cost_reconciled_to_reported_total`; va sostituita da un export reale appena disponibile.
+
+## Install attribuiti: da quale export (revisione 2026-08-07)
+
+Stessa regola degli eventi. Il partners report giornaliero porta gli install **sulla stessa
+riga** degli eventi e nello stesso fuso, quindi quando è presente è anche lo strato install:
+`installs_af` viene da lì e la riga porta `installs_from_partners_daily`. Senza di lui si usa
+`af_daily_installs` (flag `installs_from_daily_installs`) e sotto ancora il raw organic
+(`installs_from_raw_export`, unico a coprire i giorni prima dell'inizio del partners report).
+
+I totali per sorgente dei due export coincidono; a divergere è la distribuzione giornaliera su
+iOS, dove il partners report è Europe/Paris e l'export dashboard UTC (±1-2 install per settimana,
+segno alternato). Prendendo gli install dal file sbagliato i rapporti install→registrazione
+dividevano un numeratore Paris per un denominatore UTC, e la stessa settimana leggeva due
+numeri diversi a seconda della pagina.
+
+## Google per piattaforma (revisione 2026-08-10)
+
+Il grafico time-series di Google non ha colonna campagna, quindi con un filtro campagna
+attivo esce un file che sembra account-level ma copre una campagna sola. È già successo:
+un export filtrato su `EDL- IOS` ha fatto sparire dalla dashboard tutta `EDL- Playstore`,
+e i totali sembravano corretti perché nessuna colonna dichiarava cosa mancava.
+
+Da qui la forma nuova: **sei file, tre per piattaforma** — due grafici e il report campagne.
+La piattaforma la dichiara il gruppo nel manifest. I due grafici non portano dentro di sé
+niente che dica quale piattaforma sono, quindi il classifier li abbina confrontando i loro
+totali `Cost`, `Clicks` e `Impr.` con quelli del report campagne della stessa finestra:
+è aritmetica verificabile, non una regex sul nome file. Un grafico che non combacia con
+nessun report è un download vecchio e viene rifiutato, mai usato a metà.
+
+Il report campagne finisce nel gruppo della piattaforma dichiarata in `campaign_platform`
+per le campagne che elenca. Un report che ne elenca di entrambe le piattaforme è
+account-level: viene rifiutato, perché lo spend non sarebbe separabile.
+
+Questo supera la dichiarazione del 2026-07-29 «tutto il traffico Google Ads è Android»:
+`EDL- IOS` promuove l'app iOS, `EDL- Playstore` quella Android.
 
 ## `appsflyer_start`
 
@@ -43,10 +81,11 @@ due mesi di zeri veri sulla dashboard.
 
 ## Regole trasversali
 
-- **Piattaforma dichiarata, mai inferita.** Apple è marcata `ios` dal parser; per Google e per gli export AppsFlyer la piattaforma sta nel manifest. Nessuna regex sul nome campagna: una rinomina sposterebbe lo spend in silenzio.
+- **Piattaforma dichiarata, mai inferita.** Apple è marcata `ios` dal parser; per Google e per gli export AppsFlyer la piattaforma sta nel manifest, un gruppo per piattaforma. Nessuna regex sul nome campagna: `campaign_platform` è una mappa dichiarata, e serve solo a capire quale report appartiene a quale gruppo — una rinomina fa fermare il classifier, non sposta lo spend in silenzio.
 - **Alias campagna.** AppsFlyer riporta la stessa campagna Apple sia come ID (`2143765178`) sia come nome (`EDL - Search Results`). L'alias viene costruito automaticamente dal preambolo Apple; `campaign_aliases` nel manifest serve per i casi che restano.
 - **Timezone.** Ogni sorgente dichiara il proprio `timezone` nel manifest a scopo di verità, non di conversione. Se divergono, la pipeline emette `timezone_mismatch` nelle note e lascia le righe dove sono.
 - **Valuta.** Solo EUR; un manifest con un'altra valuta si ferma con `InputError`.
 - **Deduplica.** File con hash identico vengono saltati e contati. I record raw sono deduplicati su `(AppsFlyer ID, Event Time, Event Name, Event Revenue EUR)` — la data da sola scarterebbe eventi legittimi ripetuti nello stesso giorno.
 - **Scope.** `scope.countries` (default `FR`) e `scope.platforms` (`ios`, `android`) filtrano solo i record raw user-level; le righe fuori scope sono contate, non nascoste.
+- **Media source escluse.** Le righe AppsFlyer con `media_source_raw` pari a `internal` o `1` vengono escluse prima dell'analisi e contate in `excluded_media_source_rows`; il valore raw resta preservato e non viene mai riscritto. L'esclusione vale per CSV, JSON e dashboard.
 - **Catalogo acquisti.** EUR 4,99 = 1 credito, 19,99 = 5. Un prezzo fuori catalogo preserva il ricavo, mette i crediti a `None` e alza `catalogue_mismatch`: mai indovinare.
