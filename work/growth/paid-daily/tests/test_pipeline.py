@@ -259,7 +259,9 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("a missing event row is an explicit zero", rendered)
         self.assertIn("(daily[date] ?? 0)", rendered)
         self.assertIn("Cost per inventory", rendered)
-        self.assertIn("active paid-source cost", rendered)
+        self.assertIn("paid cost inside inventory coverage", rendered)
+        self.assertIn("paid.some((row) => row.date < coverage.from", rendered)
+        self.assertIn("const onlyThis = state.sources.size === 1", rendered)
 
     def test_dashboard_keeps_install_as_the_only_inventory_conversion_base(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))

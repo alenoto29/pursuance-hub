@@ -1136,7 +1136,7 @@ PANELS = [
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users by funnel stage per day", "Grouped columns compare AppsFlyer installs, registrations, inventory users and credit purchasers. Inside the measured event window, a missing event row is an explicit zero; Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-credit", "Cost per inventory", "Active paid-source cost divided by inventory unique users from every active source, including Organic inventories that carry no cost."),
+    ("chart-credit", "Cost per inventory", "Paid-source cost inside the measured inventory window divided by observed inventory unique users from the active sources. Spend outside inventory coverage is excluded."),
 ]
 
 STYLE = """

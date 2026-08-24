@@ -11,7 +11,7 @@
   color-scheme:light;
   --paper:#f4f5f3;--surface:#fcfcfb;--surface-2:#eeefec;
   --ink:#0b0b0b;--ink-2:#52514e;--ink-3:#87867f;--line:#dcddd8;--line-2:#c2c3bd;
-  --s-google:#2a78d6;--s-organic:#eb6834;--s-apple:#1baf7a;--s-pooled:#2a78d6;
+  --s-google:#2a78d6;--s-organic:#eb6834;--s-apple:#1baf7a;--s-meta:#5264d9;--s-pooled:#2a78d6;
   --warn:#8a5a00;--warn-bg:#fdf3e0;
   --sans:ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
@@ -20,14 +20,14 @@
   color-scheme:dark;
   --paper:#111110;--surface:#1a1a19;--surface-2:#232322;
   --ink:#fff;--ink-2:#c3c2b7;--ink-3:#8e8d85;--line:#2e2e2c;--line-2:#43423f;
-  --s-google:#3987e5;--s-organic:#d95926;--s-apple:#199e70;--s-pooled:#3987e5;
+  --s-google:#3987e5;--s-organic:#d95926;--s-apple:#199e70;--s-meta:#7783ed;--s-pooled:#3987e5;
   --warn:#e0b566;--warn-bg:#2b2417;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#111110;--surface:#1a1a19;--surface-2:#232322;
   --ink:#fff;--ink-2:#c3c2b7;--ink-3:#8e8d85;--line:#2e2e2c;--line-2:#43423f;
-  --s-google:#3987e5;--s-organic:#d95926;--s-apple:#199e70;--s-pooled:#3987e5;
+  --s-google:#3987e5;--s-organic:#d95926;--s-apple:#199e70;--s-meta:#7783ed;--s-pooled:#3987e5;
   --warn:#e0b566;--warn-bg:#2b2417;
 }
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);
@@ -98,10 +98,10 @@ text.step{font-size:9.5px;text-anchor:end}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:10px;height:10px;border-radius:2px;flex:none}
 .sw.line{height:2px;border-radius:1px;width:14px}
-.dot-google,.dot-organic,.dot-apple{display:inline-block;width:8px;height:8px;border-radius:2px;
+.dot-google,.dot-organic,.dot-apple,.dot-meta{display:inline-block;width:8px;height:8px;border-radius:2px;
   margin-right:7px;vertical-align:baseline}
 .dot-google{background:var(--s-google)}.dot-organic{background:var(--s-organic)}
-.dot-apple{background:var(--s-apple)}
+.dot-apple{background:var(--s-apple)}.dot-meta{background:var(--s-meta)}
 .page-nav{display:flex;gap:7px;margin-bottom:18px;overflow-x:auto;padding-bottom:2px}
 .page-nav a{white-space:nowrap;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
   border-radius:999px;padding:6px 11px;text-decoration:none;font:.72rem var(--sans)}
@@ -261,48 +261,19 @@ text.step{font-size:9.5px;text-anchor:end}
 </section>
 
 <section>
-  <div class="shead"><span class="num">04</span><h2>Cost per credit_used · low reliability</h2></div>
-  <p>This is the least reliable block in the report, which is why it sits at the end. Native daily spend is measured; the
-  denominator is an AppsFlyer <code>credit_used</code> counter — not a finalized inventory — matured on the pooled
-  curve. <strong>Do not compare Apple's figure with Google's</strong>: different platforms, attribution coverage
-  that differs by an unmeasured amount, and denominators of incompatible size (11 events against 2). Comparing a
-  channel with its own previous weeks is fine and is what the table is for. Read the interval column before the
-  point estimate.</p>
+  <div class="shead"><span class="num">04</span><h2>Cost per inventory · observed and aligned</h2></div>
+  <p>The formula is identical to Daily Performance: native spend in the displayed window divided by the sum of
+  AppsFlyer daily unique <code>credit_used</code> users in the same window and source. No maturity adjustment is
+  applied. This is an activity-date operational ratio, not a cohort acquisition cost.</p>
 
   <div class="card">
-    <h3>Apple Ads · weekly, native Apple spend</h3>
+    <h3>Default 30-day window · same values as Daily Performance</h3>
     <div class="scroll"><table>
-      <thead><tr><th>Week</th><th>Spend</th><th>credit_used</th><th>matured</th><th>€ / credit_used</th>
-        <th>€ / matured</th><th>95% CI</th></tr></thead>
-      <tbody><tr><td class="k">13 Jul</td><td>€14.70</td><td>1</td><td>1.1</td><td>€14.70</td><td class="strong">€13.74</td><td class="ci">€2.47–€542.51</td></tr><tr><td class="k">20 Jul</td><td>€15.93</td><td>6</td><td>6.6</td><td>€2.65</td><td class="strong">€2.41</td><td class="ci">€1.11–€6.58</td></tr><tr><td class="k">27 Jul</td><td>€18.73</td><td>12</td><td>13.6</td><td>€1.56</td><td class="strong">€1.38</td><td class="ci">€0.79–€2.67</td></tr><tr><td class="k">3 Aug</td><td>€11.00</td><td>5</td><td>6.0</td><td>€2.20</td><td class="strong">€1.84</td><td class="ci">€0.79–€5.66</td></tr><tr><td class="k">10 Aug</td><td>€11.47</td><td>5</td><td>6.6</td><td>€2.29</td><td class="strong">€1.73</td><td class="ci">€0.74–€5.32</td></tr><tr><td class="k">17 Aug</td><td>€10.47</td><td>2</td><td>3.3</td><td>€5.23</td><td class="strong">€3.21</td><td class="ci">€0.89–€26.49</td></tr></tbody></table></div>
-  </div>
-
-  <div class="card">
-    <h3>Both paid channels over the shared daily window · 2026-07-27 → 2026-08-23</h3>
-    <div class="scroll"><table>
-      <thead><tr><th>Source</th><th>Spend</th><th>Installs (network)</th><th>Installs (AppsFlyer)</th>
-        <th>Registr.</th><th>credit_used</th><th>matured</th><th>€ / matured</th><th>95% CI</th></tr></thead>
-      <tbody>
-        <tr><td class="k"><span class="dot-google"></span>Google Ads</td><td>€1,071.38</td>
-          <td>734</td><td>405</td>
-          <td>84</td><td>5</td>
-          <td>6.2</td>
-          <td class="strong">€173.28</td>
-          <td class="ci">€74.25–€533.65</td></tr>
-        <tr><td class="k"><span class="dot-apple"></span>Apple Ads</td><td>€51.67</td>
-          <td>—</td><td>80</td>
-          <td>64</td><td>24</td>
-          <td>29.7</td>
-          <td class="strong">€1.74</td>
-          <td class="ci">€1.17–€2.72</td></tr>
-      </tbody></table></div>
-    <p class="note">Google spend and native conversions come from the two filtered daily campaign exports, capped
-    at the last complete day. Google reports 734 native conversions against
-    405 attributed in AppsFlyer; the gap is unexplained and both figures are shown
-    rather than reconciled.<br><br>
-    <strong>Which figure to use.</strong> Apple's estimate rests on 24 events and Google's
-    on 5. Treat each point estimate as an order of magnitude whenever its interval is wide;
-    compare a channel with its own history before comparing the two channels.</p>
+      <thead><tr><th>Source</th><th>Measured window</th><th>Spend</th><th>Inventory users</th>
+        <th>Cost / inventory</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="k"><span class="dot-apple"></span>Apple Ads</td><td>2026-07-25 → 2026-08-23</td><td>€56.26</td><td>24</td><td class="strong">€2.34</td><td>Observed</td></tr><tr><td class="k"><span class="dot-google"></span>Google Ads</td><td>2026-07-25 → 2026-08-23</td><td>€1,071.38</td><td>5</td><td class="strong">€214.28</td><td>Observed</td></tr><tr><td class="k"><span class="dot-meta"></span>Meta</td><td>2026-07-25 → 2026-08-23</td><td>€645.31</td><td>0</td><td class="strong">—</td><td>Not available</td></tr></tbody></table></div>
+    <p class="note">Meta remains unavailable because AppsFlyer attributes no inventory users to Meta in this
+    window. A zero denominator is shown as unavailable, never as zero cost.</p>
   </div>
 </section>
 

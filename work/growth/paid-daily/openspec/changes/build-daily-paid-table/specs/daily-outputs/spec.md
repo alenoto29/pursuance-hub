@@ -118,7 +118,9 @@ user consuming two inventories on one day is counted once.
 ### Requirement: Filter-aware cost per inventory explanation
 Cost per inventory SHALL be calculated as total cost from the currently active
 paid sources divided by inventory unique users from all currently active
-sources, including Organic inventories that carry no cost. The definition SHALL
+sources, including Organic inventories that carry no cost, on the same measured
+activity-date window. A selected range extending outside inventory coverage SHALL
+return unavailable rather than mixing uncovered spend with a partial denominator. The definition SHALL
 appear beside the chart and the tooltip SHALL expose cost, inventory users and
 the resulting ratio.
 

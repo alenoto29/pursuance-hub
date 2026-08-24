@@ -659,6 +659,26 @@
     return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null;
   }
 
+  function inventoryCoveredRows(list) {
+    const coverage = eventCoverage(rows);
+    return coverage
+      ? list.filter((row) => row.date >= coverage.from && row.date <= coverage.to)
+      : [];
+  }
+
+  function coveredCostPerInventory(list) {
+    const coverage = eventCoverage(rows);
+    const paid = list.filter((row) => row.is_paid && num(row.spend_eur) !== null);
+    if (!coverage || paid.some((row) => row.date < coverage.from || row.date > coverage.to)) {
+      return { spend: null, inventory: null, value: null };
+    }
+    const covered = inventoryCoveredRows(list);
+    if (!covered.length) return { spend: null, inventory: null, value: null };
+    const spend = sumMeasured(covered.filter((row) => row.is_paid).map((row) => row.spend_eur));
+    const inventory = sumMeasured(covered.map((row) => userValue(row, "credit_used")));
+    return { spend, inventory, value: div(spend, inventory) };
+  }
+
   function ratioMap(numerator, denominator, periods, multiplier = 1) {
     const map = Object.create(null);
     periods.forEach((period) => {
@@ -853,6 +873,7 @@
     const inventory = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const purchasers = sumMeasured(list.map((row) => userValue(row, "af_purchase")));
     const revenue = sumMeasured(list.map((row) => row.revenue_eur));
+    const coveredCost = coveredCostPerInventory(list);
     return {
       label,
       spend,
@@ -862,7 +883,7 @@
       purchasers,
       revenue,
       cpi: paidInstalls !== null && paidInstalls >= 3 ? div(spend, paidInstalls) : null,
-      costPerInventory: div(spend, inventory),
+      costPerInventory: coveredCost.value,
       roi: spend && revenue !== null ? (revenue - spend) / spend : null,
     };
   }
@@ -1094,8 +1115,10 @@
       ],
     });
 
-    const spendAll = byPeriodFor(paidRows, periods, (row) => num(row.spend_eur));
-    const inventoryUsers = byPeriodFor(list, periods, (row) => userValue(row, "credit_used"));
+    const coveredRows = inventoryCoveredRows(list);
+    const coveredPaidRows = coveredRows.filter((row) => row.is_paid);
+    const spendAll = byPeriodFor(coveredPaidRows, periods, (row) => num(row.spend_eur));
+    const inventoryUsers = byPeriodFor(coveredRows, periods, (row) => userValue(row, "credit_used"));
     const costPerInventory = ratioMap(spendAll, inventoryUsers, periods);
     const inventorySeries = [{
       key: "inventory:cost",
@@ -1106,7 +1129,7 @@
     }];
     const inventoryTooltip = [
       {
-        key: "inventory:spend", label: "active paid-source cost", color: "var(--metric-spend)",
+        key: "inventory:spend", label: "paid cost inside inventory coverage", color: "var(--metric-spend)",
         byPeriod: spendAll, format: FORMAT_EUR,
       },
       {
@@ -1206,17 +1229,27 @@
     button.className = "source-toggle on";
     button.dataset.source = source;
     button.setAttribute("aria-pressed", "true");
+    button.title = "Click to isolate; Shift-click to combine sources";
     const swatch = document.createElement("i");
     swatch.style.background = colorOf(source);
     const label = document.createElement("span");
     label.textContent = source;
     button.append(swatch, label);
-    button.addEventListener("click", () => {
-      if (state.sources.has(source)) state.sources.delete(source);
-      else state.sources.add(source);
-      const active = state.sources.has(source);
-      button.classList.toggle("on", active);
-      button.setAttribute("aria-pressed", String(active));
+    button.addEventListener("click", (event) => {
+      if (event.shiftKey) {
+        if (state.sources.has(source) && state.sources.size > 1) state.sources.delete(source);
+        else state.sources.add(source);
+      } else {
+        const onlyThis = state.sources.size === 1 && state.sources.has(source);
+        state.sources.clear();
+        if (onlyThis) availableSources.forEach((item) => state.sources.add(item));
+        else state.sources.add(source);
+      }
+      sourceFilters.querySelectorAll("[data-source]").forEach((item) => {
+        const active = state.sources.has(item.dataset.source);
+        item.classList.toggle("on", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
       render();
     });
     sourceFilters.appendChild(button);
