@@ -1314,10 +1314,10 @@ def _coverage(n, rows, store_impression_rows=None):
                    else "Only organic revenue is available."},
         {"metric": "cost per credit_used", "grain": "period x campaign", "status": "available",
          "detail": "Native spend over the partners-report window divided by credit_used from AppsFlyer."},
-        {"metric": "cost per credit_used", "grain": "day x media source", "status": (
-            "available" if has_paid_daily_events else "blocked"
-         ), "detail": "Paid spend divided by AppsFlyer credit_used events or BigQuery first-time signed owners. Google daily cost remains platform-level, not campaign-level."
-                   if has_paid_daily_events else "Needs a paid daily event source."},
+        {"metric": "dashboard signed inventory costs", "grain": "day", "status": (
+            "available" if has_product_inventories else "blocked"
+         ), "detail": "Paid spend divided by BigQuery signed inventories or first-time signed owners. Denominators are not attributable to source or platform."
+                   if has_product_inventories else "Needs the BigQuery inventory source."},
         {"metric": "inventory created / signed", "grain": "day, product-wide", "status": (
             "available" if has_product_inventories else "not_available"
          ), "detail": "BigQuery inventory snapshots, deduplicated by inventory ID. Created uses earliest created_at; signed uses earliest finalized snapshot updated_at. Not attributable to media source or platform."},
@@ -1423,7 +1423,7 @@ PANELS = [
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-credit", "Cost per inventory unit & first-time signed user", "Paid-source cost divided separately by AppsFlyer credit_used events and BigQuery owners reaching finalized for the first time. Each owner enters the signed-user denominator once across all history."),
+    ("chart-credit", "Cost per signed inventory & first-time signed user", "Paid-source cost divided by BigQuery inventories reaching finalized and owners reaching finalized for the first time. Each inventory is counted once; each owner enters the user denominator once across all history."),
 ]
 
 STYLE = """

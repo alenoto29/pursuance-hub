@@ -666,32 +666,6 @@
     return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null;
   }
 
-  function inventoryCoveredRows(list) {
-    const coverage = eventCoverage(rows);
-    return coverage
-      ? list.filter((row) => row.date >= coverage.from && row.date <= coverage.to)
-      : [];
-  }
-
-  function coveredInventoryCosts(list) {
-    const coverage = eventCoverage(rows);
-    const paid = list.filter((row) => row.is_paid && num(row.spend_eur) !== null);
-    if (!coverage || paid.some((row) => row.date < coverage.from || row.date > coverage.to)) {
-      return { spend: null, units: null, perUnit: null };
-    }
-    const covered = inventoryCoveredRows(list);
-    if (!covered.length) {
-      return { spend: null, units: null, perUnit: null };
-    }
-    const spend = sumMeasured(covered.filter((row) => row.is_paid).map((row) => row.spend_eur));
-    const units = sumMeasured(covered.map((row) => num(row.credit_used_events)));
-    return {
-      spend,
-      units,
-      perUnit: div(spend, units),
-    };
-  }
-
   function productCoverage() {
     const dates = productInventoryRows.map((row) => row.date).sort();
     return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null;
@@ -887,7 +861,12 @@
     );
   }
 
-  function sourceSummary(list, label, firstTimeSignedUsers = null) {
+  function sourceSummary(
+    list,
+    label,
+    signedInventories = null,
+    firstTimeSignedUsers = null,
+  ) {
     const paid = list.filter((row) => row.is_paid);
     const spend = sumMeasured(paid.map((row) => row.spend_eur));
     const paidInstalls = sumMeasured(paid.map((row) => row.installs));
@@ -898,7 +877,9 @@
     const inventory = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const purchasers = sumMeasured(list.map((row) => userValue(row, "af_purchase")));
     const revenue = sumMeasured(list.map((row) => row.revenue_eur));
-    const coveredCost = coveredInventoryCosts(list);
+    const productCoveredSpend = sumMeasured(
+      productCoveredRows(paid).map((row) => row.spend_eur),
+    );
     return {
       label,
       spend,
@@ -908,11 +889,8 @@
       purchasers,
       revenue,
       cpi: paidInstalls !== null && paidInstalls >= 3 ? div(spend, paidInstalls) : null,
-      costPerInventoryUnit: coveredCost.perUnit,
-      costPerFirstTimeSignedUser: div(
-        sumMeasured(productCoveredRows(paid).map((row) => row.spend_eur)),
-        firstTimeSignedUsers,
-      ),
+      costPerSignedInventory: div(productCoveredSpend, signedInventories),
+      costPerFirstTimeSignedUser: div(productCoveredSpend, firstTimeSignedUsers),
       roi: spend && revenue !== null ? (revenue - spend) / spend : null,
     };
   }
@@ -944,7 +922,7 @@
       { label: "Credit purchasers", key: "purchasers", format: int },
       { label: "Revenue", key: "revenue", format: eur },
       { label: "Paid CPI", key: "cpi", format: eur },
-      { label: "Cost / inventory unit", key: "costPerInventoryUnit", format: eur },
+      { label: "Cost / signed inventory", key: "costPerSignedInventory", format: eur },
       { label: "Cost / first-time signed user", key: "costPerFirstTimeSignedUser", format: eur },
       { label: "ROI (unit)", key: "roi", format: FORMAT_ROI_UNIT.value, mixed: true },
     ];
@@ -978,10 +956,13 @@
 
     const foot = document.createElement("tfoot");
     const totalLine = document.createElement("tr");
+    const signedInventories = sumMeasured(
+      productRows.map((row) => num(row.inventories_signed)),
+    );
     const firstTimeSignedUsers = sumMeasured(
       productRows.map((row) => num(row.first_time_signed_users)),
     );
-    const totals = sourceSummary(list, "Total", firstTimeSignedUsers);
+    const totals = sourceSummary(list, "Total", signedInventories, firstTimeSignedUsers);
     columns.forEach((column) => {
       const cell = document.createElement("td");
       if (column.key === "label") cell.appendChild(sourceCell(totals.label));
@@ -1210,28 +1191,29 @@
       ],
     });
 
-    const coveredRows = inventoryCoveredRows(list);
-    const coveredPaidRows = coveredRows.filter((row) => row.is_paid);
-    const spendAll = byPeriodFor(coveredPaidRows, periods, (row) => num(row.spend_eur));
-    const inventoryUnits = byPeriodFor(coveredRows, periods, (row) => num(row.credit_used_events));
+    const signedInventories = byPeriodFor(
+      visibleProductInventories,
+      periods,
+      (row) => num(row.inventories_signed),
+    );
     const firstTimeSignedUsers = byPeriodFor(
       visibleProductInventories,
       periods,
       (row) => num(row.first_time_signed_users),
     );
-    const signedUserSpend = byPeriodFor(
+    const productSpend = byPeriodFor(
       productCoveredRows(paidRows),
       periods,
       (row) => num(row.spend_eur),
     );
-    const costPerInventoryUnit = ratioMap(spendAll, inventoryUnits, periods);
-    const costPerFirstTimeSignedUser = ratioMap(signedUserSpend, firstTimeSignedUsers, periods);
+    const costPerSignedInventory = ratioMap(productSpend, signedInventories, periods);
+    const costPerFirstTimeSignedUser = ratioMap(productSpend, firstTimeSignedUsers, periods);
     const inventorySeries = [
       {
         key: "inventory:cost-unit",
-        label: "cost per inventory unit",
+        label: "cost per signed inventory",
         color: "var(--mixed)",
-        byPeriod: costPerInventoryUnit,
+        byPeriod: costPerSignedInventory,
         format: FORMAT_EUR,
       },
       {
@@ -1244,12 +1226,12 @@
     ];
     const inventoryTooltip = [
       {
-        key: "inventory:spend", label: "paid cost inside inventory coverage", color: "var(--metric-spend)",
-        byPeriod: spendAll, format: FORMAT_EUR,
+        key: "inventory:spend", label: "paid cost inside BigQuery coverage", color: "var(--metric-spend)",
+        byPeriod: productSpend, format: FORMAT_EUR,
       },
       {
-        key: "inventory:units", label: "inventory units (credit_used events)", color: "var(--mixed)",
-        byPeriod: inventoryUnits, format: FORMAT_INT,
+        key: "inventory:units", label: "signed inventories", color: "var(--mixed)",
+        byPeriod: signedInventories, format: FORMAT_INT,
       },
       {
         key: "inventory:users", label: "first-time signed users", color: "var(--event-inventory)",

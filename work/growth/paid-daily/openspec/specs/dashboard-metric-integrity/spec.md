@@ -5,8 +5,9 @@ TBD - created by archiving change audit-inventory-impressions. Update Purpose af
 ## Requirements
 ### Requirement: distinct inventory cost denominators
 
-The first dashboard tab SHALL expose paid cost per inventory event and paid cost per
-first-time signed user as separate metrics. A first-time signed user SHALL be one BigQuery
+The first dashboard tab SHALL expose paid cost per signed inventory and paid cost per
+first-time signed user as separate metrics. A signed inventory SHALL be one BigQuery
+inventory counted on its earliest `finalized` date. A first-time signed user SHALL be one BigQuery
 `owner_id`, counted once on the earliest `updated_at` at which any owned inventory is
 `finalized`.
 
@@ -19,8 +20,8 @@ first-time signed user as separate metrics. A first-time signed user SHALL be on
 
 #### Scenario: inventory event and first-time owner denominators differ
 
-- **GIVEN** paid spend of EUR 10, two `credit_used` events and one first-time signed owner
-- **THEN** cost per inventory unit is EUR 5
+- **GIVEN** paid spend of EUR 10, two signed inventories and one first-time signed owner
+- **THEN** cost per signed inventory is EUR 5
 - **AND** cost per first-time signed user is EUR 10.
 
 ### Requirement: native impression ownership

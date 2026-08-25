@@ -29,8 +29,9 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
   eventi.
 - 56 test verdi dopo l'integrazione impression e inventory Product/BI.
 - Ultimi 30 giorni dell'output: €1.773,01 spend paid, 797 paid install, Paid CPI €2,22,
-  83 inventory unit AppsFlyer e 76 utenti alla prima firma storica BigQuery. I due costi
-  risultano quindi €21,36/unità e €23,33/first-time signed user con tutte le source attive.
+  124 inventory firmati e 76 utenti alla prima firma storica BigQuery. I due costi
+  risultano quindi €14,30/signed inventory e €23,33/first-time signed user con tutte le
+  source attive.
 - Apple Ads, Google Ads e Meta iOS hanno spend, impression e click giornalieri nativi.
   Meta install resta `not_available`; il residuo Android del 29 luglio resta manuale.
 - Google Play `Total impressions` è disponibile dal 27 maggio al 21 agosto. Il totale
@@ -72,17 +73,15 @@ Riferimenti ufficiali per le store impression:
 ## Formule da non confondere
 
 - `Paid CPI = spend paid / install nativi paid`. Sotto 3 install il dashboard lo nasconde.
-- `Cost / inventory unit = spend paid / credit_used_events`.
+- `Cost / signed inventory = spend paid / inventories_signed`.
 - `Cost / first-time signed user = spend paid / first_time_signed_users`.
 - Un `owner_id` entra in `first_time_signed_users` una sola volta sull'intera storia, nel
   giorno del suo primo inventory con `status=finalized`. Firme successive dello stesso
   owner non aumentano mai il denominatore.
-- Le due metriche inventory usano solo la finestra coperta dagli eventi. Se lo spend
-  selezionato esce dalla copertura, il totale è `—`, non un rapporto parziale.
-- Per il costo/unità AppsFlyer, source e platform continuano a filtrare numeratore e
-  denominatore attribuiti. Per il costo/first-time signed user, il numeratore segue le
-  source paid attive ma il denominatore BigQuery non è attribuibile e ignora source/platform;
-  nella tabella per source il rapporto compare quindi solo nella riga Total.
+- Le due metriche costi usano solo la finestra coperta dagli inventory BigQuery.
+- Per entrambi i costi il numeratore segue le source paid attive, mentre i denominatori
+  BigQuery non sono attribuibili e ignorano source/platform. Nella tabella per source i
+  rapporti compaiono quindi solo nella riga Total.
 - `Install → inventory conversion = daily-unique inventory users / AppsFlyer installs`:
   stessa base di attribuzione, non install nativi.
 - `ROI activity = (paid revenue + Organic revenue - paid spend) / paid spend`. Non è ROI
