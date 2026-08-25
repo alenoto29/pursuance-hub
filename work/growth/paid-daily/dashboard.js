@@ -1128,12 +1128,12 @@
     [
       {
         key: "inventory_created",
-        label: "inventories created · product-wide",
+        label: "inventories created",
         field: "inventories_created",
       },
       {
         key: "inventory_signed",
-        label: "inventories signed · product-wide",
+        label: "inventories signed",
         field: "inventories_signed",
       },
     ].forEach((stage) => {

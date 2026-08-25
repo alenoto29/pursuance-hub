@@ -1403,7 +1403,7 @@ PANELS = [
     ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars. ROI is (paid + Organic revenue − spend) / spend and is shown in units: 3.4 means 340%."),
     ("chart-gap", "AppsFlyer attribution coverage", "Native and AppsFlyer paid installs are daily bars; the single line is attributed installs / platform installs. The weighted rate is not capped at 100%."),
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
-    ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with product-wide inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Product counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
+    ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
     ("chart-credit", "Cost per inventory unit & daily-unique user", "Paid-source cost inside the measured inventory window divided separately by credit_used events and daily-unique credit_used users. Spend outside inventory coverage is excluded."),
 ]
