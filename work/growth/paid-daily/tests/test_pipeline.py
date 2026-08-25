@@ -265,6 +265,13 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("const onlyThis = state.sources.size === 1", rendered)
         self.assertIn("Native ad-platform and store-console impressions", rendered)
         self.assertIn('"store_impression_rows": []', rendered)
+        self.assertIn('"product_inventory_rows": []', rendered)
+        self.assertIn("inventories created · product-wide", rendered)
+        self.assertIn("inventories signed · product-wide", rendered)
+        self.assertIn("Product counts come from BigQuery", rendered)
+        self.assertIn("const visibleProductInventories = productInventoryRows.filter", rendered)
+        self.assertIn("periodsIn([...list, ...visibleProductInventories])", rendered)
+        self.assertIn("therefore ignore those two filters", rendered)
         self.assertIn("Data coverage · impression gaps are explicit", rendered)
         self.assertIn("cost per inventory unit", rendered)
         self.assertIn("cost per daily-unique inventory user", rendered)
@@ -355,7 +362,7 @@ class PipelineTests(unittest.TestCase):
         for token in (
             "--source-apple", "--source-google", "--source-organic",
             "--event-install", "--event-registration", "--event-inventory",
-            "--event-purchase", "--mixed",
+            "--event-purchase", "--product-created", "--product-signed", "--mixed",
         ):
             self.assertIn(token, rendered)
         self.assertIn('"Apple Ads": "var(--source-apple)"', rendered)
@@ -565,6 +572,58 @@ class ManualSourceTests(unittest.TestCase):
             "date": "2026-07-27", "source_display": "Google Play Store",
             "platform": "android", "impressions": 1200,
         }])
+
+    def test_google_play_store_impressions_sum_traffic_source_columns(self):
+        path = self.write(
+            "play-split.csv",
+            'Date,"Total impressions (Per interval, Daily): Google Play explore",'
+            '"Total impressions (Per interval, Daily): Paid and direct",Notes\n'
+            '"May 27, 2026",25,2,\n',
+        )
+        rows = pd.parse_store_impressions(path, "Google Play Store", "android")
+        self.assertEqual(rows[0]["impressions"], 27)
+
+    def test_app_store_impressions_accept_export_preamble(self):
+        path = self.write(
+            "app-store.csv",
+            "Name,Etats des lieux by papernest\nStart Date,5/26/26\nEnd Date,5/27/26\n\n"
+            "Date,Impressions\n5/26/26,277.0\n",
+        )
+        rows = pd.parse_store_impressions(path, "App Store", "ios")
+        self.assertEqual(rows[0], {
+            "date": "2026-05-26", "source_display": "App Store",
+            "platform": "ios", "impressions": 277,
+        })
+
+    def test_meta_native_export_aggregates_devices_without_inventing_installs(self):
+        path = self.write(
+            "meta.csv",
+            "Reporting starts,Reporting ends,Campaign name,Impression device,"
+            "Amount spent (EUR),Impressions,Link clicks\n"
+            "2026-08-23,2026-08-23,EDL_ios,iPhone,10.10,3425,11\n"
+            "2026-08-23,2026-08-23,EDL_ios,iPad,21.16,17263,61\n",
+        )
+        row = pd.parse_meta_daily(path, "ios")[0]
+        self.assertEqual(row["spend"], 31.26)
+        self.assertEqual(row["impressions"], 20688)
+        self.assertEqual(row["clicks"], 72)
+        self.assertIsNone(row["installs_native"])
+
+    def test_product_inventory_snapshots_count_created_and_first_finalized_once(self):
+        path = self.write(
+            "inventories.csv",
+            "id,owner_id,status,deleted,created_at,updated_at,processingDate\n"
+            "a,u1,draft,False,2026-07-01T10:00:00,2026-07-01T10:05:00,2026-07-01T12:00:00.000Z\n"
+            "a,u1,finalized,False,2026-07-01T10:00:00,2026-07-02T09:00:00,2026-07-03T12:00:00.000Z\n"
+            "a,u1,finalized,True,2026-07-01T10:00:00,2026-07-02T09:00:00,2026-07-03T12:00:00.000Z\n"
+            "b,u1,draft,False,2026-07-02T11:00:00,2026-07-02T11:00:00,2026-07-03T12:00:00.000Z\n",
+        )
+        rows = pd.parse_product_inventories(path)
+        self.assertEqual(rows, [
+            {"date": "2026-07-01", "inventories_created": 1, "inventories_signed": 0},
+            {"date": "2026-07-02", "inventories_created": 1, "inventories_signed": 1},
+            {"date": "2026-07-03", "inventories_created": 0, "inventories_signed": 0},
+        ])
 
     def test_partners_daily_drops_only_zero_none_sentinels(self):
         path = self.write(

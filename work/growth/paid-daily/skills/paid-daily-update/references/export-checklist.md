@@ -1,7 +1,7 @@
 # Checklist export — paid-daily
 
-Cosa scaricare per aggiornare la dashboard. **11 fonti core obbligatorie** più i report
-impression store/Meta quando disponibili. Zero CSV scritti a mano.
+Cosa scaricare per aggiornare la dashboard. **15 fonti obbligatorie**: 11 acquisition core,
+3 delivery/store-impression e 1 BigQuery inventory. Zero CSV scritti a mano.
 
 Revisione 2026-08-10: Google va scaricato **per piattaforma**, tre file per iOS e tre per
 Android — un export non filtrato non separa le due campagne, uno filtrato male ne fa
@@ -79,17 +79,18 @@ Tre trappole che la skill intercetta:
   e alza `timezone_mismatch`. Costa ~2% del volume che scivola di un giorno. Si chiude
   allineando il fuso dell'app Android nelle settings AppsFlyer.
 
-## Impression aggiuntive — da completare
+## Impression + inventory Product/BI — 4 file
 
 | Fonte | Export corretto | Stato |
 |---|---|---|
-| Google Play Console | Statistics → `Total impressions` → export CSV giornaliero | il ZIP `store-performance-metrics` con `Unique user install clicks` è sbagliato e viene rifiutato |
-| App Store Connect | Analytics → `Impressions` → export giornaliero | esportabile, sample non ancora validato |
-| Meta Ads Manager | export giornaliero con spend + impression + click + install | il file corrente è spend-only |
+| Google Play Console | Statistics → `Total impressions` → export CSV giornaliero | selezionare tutte le traffic source; la pipeline somma `Google Play explore` + `Paid and direct` |
+| App Store Connect | Analytics → `Impressions` → export giornaliero | il preambolo Name/Start/End è accettato |
+| Meta Ads Manager | breakdown giornaliero + `Impression device`, spend, impression, link click | device aggregati a campagna × giorno; `Results` non vale come install senza indicator |
+| BigQuery | export snapshot inventories con `id, owner_id, status, deleted, created_at, updated_at, processingDate` | resta fuori dal repo; ID usati solo per deduplica locale |
 
-Finché i primi sample non sono stati validati, i due store export sono opzionali nel
-classifier e il dashboard li mostra come `not_available`, non zero. Dopo il primo run
-verificato vanno promossi a required.
+I quattro sample sono stati validati il 25 agosto e sono required. Il classifier si ferma
+se ne manca uno. Un file store che termina prima di `date_end` resta `STALE`: la serie
+mostra un gap, non uno zero inventato.
 
 ## Non serve più
 

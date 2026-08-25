@@ -7,13 +7,15 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | Apple Ads, giornaliero per campagna | `apple_daily.path` | preambolo `Campaign: <nome> (ID: <id>)` + header `Period Start, Spend, Impressions, Taps, Installs (Total)` | Apple Ads → Campagna → Report per data (CSV). ID e nome campagna vengono letti dal preambolo, non da una colonna |
 | Google Ads, giornaliero | `google_daily[]` = gruppi `paths[]` + `platform` | `Date` + almeno una tra `Cost`, `Impr.`, `Clicks`, `Installs`, `Cost / Install` | grafico time-series della schermata Campagne → export, **un gruppo per piattaforma**. `Conversions` non è un alias di install: include in-app actions |
 | Google Ads, campagne (periodo) | `google_campaign_period[]` = `path` + `window` + `platform` | `Campaign status, Campaign, Cost, Installs, Conversions` | report Campagne, **uno per piattaforma**. Le righe `Total: …` vengono scartate |
+| Meta Ads, giornaliero | `meta_daily[]` = `path` + `platform` + `timezone` | `Reporting starts, Reporting ends, Campaign name, Impression device, Amount spent (EUR), Impressions, Link clicks` | Ads Manager → export giornaliero. Le righe device vengono aggregate a campagna × giorno; `Results` non è install senza un indicator esplicito |
 | AppsFlyer install giornalieri | `af_daily_installs[].path` + `platform` | `Media source, Date` + `Installs appsflyer` oppure `Installs ssot` | dashboard AppsFlyer → widget colonne → export. **Un file per piattaforma**: la piattaforma non è nel file, la dichiari nel manifest |
 | AppsFlyer partners report **giornaliero** | `af_partners_daily[].path` + `platform` + `timezone` | `Date, Media Source (pid), Campaign (c), Installs` + `<evento> (Unique users)` / `(Event counter)` + `Total Revenue` | Report → Partners con segmentazione **Giorno**. **Un file per piattaforma**: la piattaforma sta nel manifest, l'app id nel nome del download la dichiara |
 | AppsFlyer partners report (periodo) | `af_partners_period.path` + `window` | `Media Source (pid), Campaign (c), Installs` + `<evento> (Unique users)` / `(Event counter)` / `(Sales in EUR)` | Report → Partners. Totali di periodo, nessuna colonna data. **Superato dal giornaliero**: opzionale |
 | AppsFlyer af_purchase giornaliero | `af_daily_purchase_count.path` | `Date` + una colonna contenente `af_purchase` | dashboard → widget spline. Usato solo come cross-check, non entra nel join |
 | AppsFlyer raw installs / eventi | `af_raw_installs[]`, `af_raw_events[]` | `Install Time, Media Source, Platform, Country Code, AppsFlyer ID` (+ `Event Time, Event Name, Event Revenue EUR` per gli eventi) | export raw. Con i permessi attuali copre **solo organic** |
 | Costo manuale temporaneo | `manual_cost.path` | `date, channel, platform, campaign_id, campaign_name, spend_eur` + `flags` opzionale | Solo quando il costo nativo non è esportabile. La piattaforma è dichiarata riga per riga; le stime devono avere un flag esplicito |
-| Impression store, giornaliere | `store_impressions[]` = `path` + `source` + `platform` + `timezone` | `Date` + `Total impressions` o `Impressions`, senza breakdown | Play Console Statistics (`Google Play Store`, Android) / App Store Connect Analytics (`App Store`, iOS). Click, visitor, page view, device/user impression non sono alias accettati |
+| Impression store, giornaliere | `store_impressions[]` = `path` + `source` + `platform` + `timezone` | `Date` + `Total impressions`, componenti `Total impressions (Per interval, Daily): …` o `Impressions` | Play Console Statistics (`Google Play Store`, Android) / App Store Connect Analytics (`App Store`, iOS). Le componenti Play traffic-source vengono sommate; click, visitor e page view non sono alias |
+| Inventory Product/BI | `product_inventories.path` + `timezone` | `id, owner_id, status, deleted, created_at, updated_at, processingDate` | BigQuery export snapshot. Gli ID servono solo alla deduplica locale e non raggiungono output/dashboard |
 
 ## Autorità delle fonti
 
@@ -41,8 +43,16 @@ piattaforma, non una base diversa. Le trascrizioni che sostituisce stavano invec
 attribution date, quindi con questo cambio `cost_per_credit_used` smette di mescolare basi.
 
 Le trascrizioni `manual_events` e `manual_revenue` sono **obsolete**: il partners giornaliero
-copre eventi e ricavi. `manual_cost` porta il CSV giornaliero Meta iOS Ads Manager nella forma
-canonica della pipeline; il residuo Android resta un valore manuale dichiarato.
+copre eventi e ricavi. Meta iOS entra ora dall'export nativo; eventuali righe manuali sulla
+stessa data × piattaforma vengono scartate. Il residuo Android resta un valore manuale dichiarato.
+
+## Inventory Product/BI (revisione 2026-08-25)
+
+L'export BigQuery è una storia di snapshot: uno stesso `id` compare più volte mentre passa
+da `draft` a `signing` a `finalized`. `inventory created` usa il `created_at` più antico per
+ID. `inventory signed` usa il primo snapshot `finalized` e il suo `updated_at`; `signing`
+non è firma completata. Una successiva cancellazione non cancella un evento storico già
+avvenuto. Gli output contengono solo conteggi giornalieri e mai `id`/`owner_id`.
 
 ## Install attribuiti: da quale export (revisione 2026-08-24)
 

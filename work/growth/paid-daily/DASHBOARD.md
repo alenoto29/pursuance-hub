@@ -20,23 +20,24 @@ emette verdetti `scale/test/hold`.
 
 ## Stato verificato
 
-L'ultimo output locale è stato generato il 24 agosto con dati fino al 23 agosto. Al triage
-del 25 agosto è quindi indietro di un giorno chiuso e va aggiornato prima di essere usato
-come fotografia corrente.
+L'ultimo output locale è stato generato il 25 agosto con dati fino al 23 agosto, ultimo
+giorno comune affidabile delle fonti core. Meta e BigQuery contengono anche il 24, ma non
+vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 
 - 279 righe dopo la pulizia di 8 sentinel AppsFlyer; chiave analitica senza duplicati.
 - Nessun valore negativo, click superiore alle impression o utenti unici superiori agli
   eventi.
-- 51 test verdi dopo i fix del triage.
-- Ultimi 30 giorni dell'output: €1.772,95 spend paid, 797 paid install, Paid CPI €2,22,
+- 55 test verdi dopo l'integrazione impression e inventory Product/BI.
+- Ultimi 30 giorni dell'output: €1.773,01 spend paid, 797 paid install, Paid CPI €2,22,
   83 inventory unit e 62 daily-unique inventory users. I due costi risultano quindi
   €21,36/unità e €28,60/daily-unique user con tutte le source attive.
-- Apple Ads e Google Ads hanno spend, impression, click e delivery giornalieri.
-- Meta ha solo spend: impression, click e install nativi sono `not_available`.
-- Google Play: il file presente in Downloads contiene **Unique user install clicks**, non
-  impression. Non entra nel grafico.
-- App Store: le impression sono esportabili da App Store Connect Analytics, ma il file non
-  è stato fornito.
+- Apple Ads, Google Ads e Meta iOS hanno spend, impression e click giornalieri nativi.
+  Meta install resta `not_available`; il residuo Android del 29 luglio resta manuale.
+- Google Play `Total impressions` è disponibile dal 27 maggio al 21 agosto. Il totale
+  giornaliero somma `Google Play explore` + `Paid and direct`; 22–23 agosto restano gap.
+- App Store `Impressions` è disponibile dal 26 maggio al 23 agosto.
+- BigQuery inventory è disponibile fino al 23 agosto nel dashboard: 765 inventory create
+  e 236 signed complessive; negli ultimi 30 giorni sono 295 create e 124 signed.
 - AppsFlyer Partners daily copre eventi e ricavi paid + organic su activity date.
 - Timezone non allineati: Apple/Google/widget AppsFlyer in UTC; Partners iOS in
   Europe/Paris e Android in UTC. La pipeline dichiara il mismatch e non sposta le righe.
@@ -48,12 +49,13 @@ come fotografia corrente.
 | Apple spend, impression, click, install | Apple Ads campaign daily export | disponibile, campagna × giorno |
 | Google spend, impression, click | Google Ads native export | disponibile, piattaforma × giorno; non campagna × giorno |
 | Google install | `Installs` nativo; se assente, intero ricostruito da `Cost / Cost per Install` | riconciliato col totale `Installs` del report campagne; **mai** usare `Conversions` |
-| Meta spend | Meta Ads Manager, file manuale con provenienza | disponibile; Android contiene un residuo manuale dichiarato |
-| Meta impression/click/install | Meta Ads Manager | non disponibile nel file corrente |
-| Google Play impression | Play Console → Statistics → `Total impressions` | non disponibile; install clicks/visitors non sono sostituti |
-| App Store impression | App Store Connect Analytics → Impressions | esportabile, non ancora fornita |
+| Meta spend/impression/click | Meta Ads Manager native daily export | disponibile su iOS dal 29 luglio; righe device aggregate a campagna × giorno; Android contiene un residuo manuale dichiarato |
+| Meta install | Meta Ads Manager | non disponibile: `Results` ha indicator vuoto e non viene interpretato |
+| Google Play impression | Play Console → Statistics → `Total impressions` | disponibile fino al 21 agosto; somma delle componenti traffic-source |
+| App Store impression | App Store Connect Analytics → Impressions | disponibile fino al 23 agosto |
 | Install attribuiti | AppsFlyer widget daily installs | disponibile; Partners daily è fallback esplicito |
 | Registrazioni, inventory, purchase, ricavi | AppsFlyer Partners daily | paid + organic, activity date |
+| Inventory create/signed | BigQuery `bq_inventories` | product-wide, deduplica per inventory ID; nessuna attribution source/platform |
 | Organic | AppsFlyer | nessuna controparte nativa |
 | Crediti Product/BI, origine credito, ruolo | Product/BI | fuori pipeline; AppsFlyer sottostima e non distingue welcome/referral/purchased |
 
@@ -83,6 +85,12 @@ Riferimenti ufficiali per le store impression:
 - `ROI activity = (paid revenue + Organic revenue - paid spend) / paid spend`. Non è ROI
   di coorte né incrementality; revenue è gross e non include fee, refund, tax o costi variabili.
 - `None` significa non misurato; `0` significa misurato zero. Non convertirli mai.
+- `Inventory created` = un ID contato una volta sulla sua data `created_at` più antica.
+- `Inventory signed` = un ID contato una volta sul primo snapshot `status=finalized`,
+  usando il relativo `updated_at`. `signing` non significa firma completata; una successiva
+  cancellazione non elimina l'evento storico.
+- Created/signed sono totali product-wide: rispondono al range e alla grana, ma non ai
+  filtri source/platform perché il file BigQuery non contiene una attribution key.
 
 ## File che contano
 
@@ -115,10 +123,9 @@ freschezza della dashboard giornaliera.
 
 ## Debito aperto, in ordine
 
-1. Scaricare e validare il report **Total impressions** da Google Play Statistics.
-2. Scaricare e validare **Impressions** da App Store Connect Analytics.
-3. Sostituire il Meta spend-only con export giornaliero contenente impression, click e
-   install nativi.
+1. Estendere Google Play `Total impressions` oltre il 21 agosto nel prossimo refresh.
+2. Aggiungere Meta install solo quando l'export espone un result indicator non ambiguo.
+3. Automatizzare l'export BigQuery inventory e confermare il timezone dei timestamp.
 4. Allineare il timezone Partners Android a Europe/Paris.
-5. Collegare Product/BI per inventari reali, origine credito e ruolo; fino ad allora
+5. Collegare Product/BI per origine credito e ruolo; fino ad allora
    `credit_used` AppsFlyer è un osservato parziale.

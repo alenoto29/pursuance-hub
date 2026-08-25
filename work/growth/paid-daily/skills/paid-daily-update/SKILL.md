@@ -60,9 +60,10 @@ inventa dati: se un export manca, si ferma.
   actions. Il parser usa `Installs` o l'intero implicito da `Cost / Install`; il
   classifier riconcilia il totale col report campagne e blocca un mismatch.
 - **Le store impression hanno nomi precisi.** Google Play `Total impressions` e App
-  Store `Impressions` sono accettate; install clicks, visitors, page views e device/user
-  impressions non sono sostituti. Finché i primi sample non sono validati restano
-  opzionali e `not_available`.
+  Store `Impressions` sono accettate; install clicks, visitors e page views non sono
+  sostituti. Dal 2026-08-25 Play, App Store, Meta native e BigQuery inventory sono required.
+- **BigQuery inventory è una snapshot history.** Deduplicare per `id`: created sul primo
+  `created_at`, signed sul primo `status=finalized` usando `updated_at`. Mai esportare ID.
 - **La pagina coorte è uno snapshot statico.** `static/cohort.html` è mantenuto a
   mano e copiato senza trasformazioni in `outputs/cohort.html` durante il render.
   La data dello snapshot deve restare visibile: non presentarla come aggiornata
@@ -86,13 +87,13 @@ inventa dati: se un export manca, si ferma.
 
 > Ho scaricato tutto, aggiorna la dash paid
 
-Atteso: report di classificazione 11/11 fonti core, manifest scritto, test verdi, pipeline
+Atteso: report di classificazione 15/15 fonti core, manifest scritto, test verdi, pipeline
 completa, deploy delle due pagine, quattro `302`, riepilogo col delta contro il run precedente.
 
 ## Input
 
 Gli export in `~/Downloads`, scaricati secondo
-[`references/export-checklist.md`](references/export-checklist.md) — 11 file, nomi
+[`references/export-checklist.md`](references/export-checklist.md) — 15 file, nomi
 originali. Periodo `2026-05-01 → ieri` per Apple e Google, `2026-06-29 → ieri` per
 AppsFlyer (prima non misurava: `appsflyer_start` nel config difende la distinzione).
 
@@ -178,7 +179,7 @@ delle tre sorgenti manuali obsolete.
 
 | Gate | Come si verifica |
 |---|---|
-| 11/11 sorgenti richieste | report dello script, nessun `[MISS]` |
+| 15/15 sorgenti richieste | report dello script, nessun `[MISS]` |
 | Google separato per piattaforma | un `google_campaign_period_ios` e un `_android`, con la campagna attesa dentro |
 | Nessuna ambiguità aperta | nessun `[ASK ]` nel report |
 | Finestre allineate | nessun `WARNING` sulle finestre, o riportato |

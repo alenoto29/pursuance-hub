@@ -15,7 +15,7 @@ import html
 import json
 import re
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -118,7 +118,8 @@ def num0(value, field="value"):
     return 0.0 if parsed is None else parsed
 
 
-DATE_FORMATS = ("%Y-%m-%d", "%b %d, %Y", "%d/%m/%Y", "%Y-%m-%d %H:%M:%S")
+DATE_FORMATS = ("%Y-%m-%d", "%b %d, %Y", "%d/%m/%Y", "%m/%d/%Y", "%m/%d/%y",
+                "%Y-%m-%d %H:%M:%S")
 
 
 def parse_date(value, field="date"):
@@ -387,7 +388,7 @@ def parse_store_impressions(path, source_declared, platform_declared):
         raise InputError(
             f"store_impressions {source_declared} must declare platform {expected_platform}"
         )
-    rows = read_table(path)
+    rows = read_table(path, header_startswith="Date")
     if not rows:
         return []
     columns = set(rows[0])
@@ -398,8 +399,12 @@ def parse_store_impressions(path, source_declared, platform_declared):
     found_wrong = sorted(columns & wrong_metrics)
     metric = next((name for name in ("Total impressions", "Impressions", "impressions")
                    if name in columns), None)
+    split_metrics = sorted(
+        name for name in columns
+        if name.startswith("Total impressions (Per interval, Daily):")
+    )
     date_column = "Date" if "Date" in columns else ("date" if "date" in columns else None)
-    if metric is None:
+    if metric is None and not split_metrics:
         detail = f"; found wrong metric(s): {', '.join(found_wrong)}" if found_wrong else ""
         raise InputError(f"store_impressions requires Total impressions/Impressions{detail}")
     if date_column is None:
@@ -424,9 +429,91 @@ def parse_store_impressions(path, source_declared, platform_declared):
             "date": day,
             "source_display": source_declared,
             "platform": platform_declared,
-            "impressions": num0(row[metric], "store impressions"),
+            "impressions": (
+                num0(row[metric], "store impressions") if metric
+                else sum(num0(row[name], f"store impressions: {name}") for name in split_metrics)
+            ),
         })
     return parsed
+
+
+def parse_meta_daily(path, platform_declared):
+    """Aggregate Meta's device-grain export to campaign × day.
+
+    The platform is declared in the manifest because device labels are not a stable OS
+    contract. Results are deliberately ignored: their indicator is blank in the current
+    export and cannot be treated as installs.
+    """
+    if platform_declared not in ("ios", "android"):
+        raise InputError("meta_daily must declare platform ios or android")
+    rows = read_table(path, header_startswith="Reporting starts")
+    if not rows:
+        return []
+    require(rows[0], ("Reporting starts", "Reporting ends", "Campaign name",
+                      "Amount spent (EUR)", "Impressions", "Link clicks"), "meta_daily")
+    buckets = defaultdict(lambda: {"spend": 0.0, "impressions": 0.0, "clicks": 0.0})
+    for row in rows:
+        start = parse_date(row["Reporting starts"], "Meta reporting date")
+        end = parse_date(row["Reporting ends"], "Meta reporting end")
+        if start != end:
+            raise InputError("meta_daily requires one-day rows")
+        key = (start, row["Campaign name"].strip())
+        buckets[key]["spend"] += num0(row["Amount spent (EUR)"], "Meta spend")
+        buckets[key]["impressions"] += num0(row["Impressions"], "Meta impressions")
+        buckets[key]["clicks"] += num0(row["Link clicks"], "Meta link clicks")
+    return [{
+        "date": day, "platform": platform_declared, "channel": "Meta",
+        "campaign_id": None, "campaign_name": campaign,
+        "spend": round(values["spend"], 6),
+        "impressions": values["impressions"], "clicks": values["clicks"],
+        "installs_native": None, "cost_grain": "campaign_day", "timezone": "account_default",
+        "manual": False, "source_flags": ["delivery_from_meta_native_export"],
+    } for (day, campaign), values in sorted(buckets.items())]
+
+
+def parse_product_inventories(path):
+    """Aggregate BigQuery inventory snapshots without leaking IDs into outputs.
+
+    One inventory is created on its earliest `created_at`. A completed signature is the
+    earliest snapshot whose status is `finalized`, dated by that snapshot's `updated_at`.
+    `signing` is intentionally not a completed signature. Historical events survive a
+    later deletion flag.
+    """
+    rows = read_table(path, header_startswith="id")
+    if not rows:
+        return []
+    require(rows[0], ("id", "owner_id", "status", "deleted", "created_at", "updated_at",
+                      "processingDate"), "product_inventories")
+    by_id = defaultdict(list)
+    for row in rows:
+        if not row["id"].strip():
+            raise InputError("product_inventories contains an empty id")
+        by_id[row["id"]].append(row)
+
+    daily = defaultdict(lambda: {"inventories_created": 0, "inventories_signed": 0})
+    for versions in by_id.values():
+        created_at = min(row["created_at"] for row in versions if row["created_at"])
+        daily[parse_date(created_at.replace("T", " "), "inventory created_at")]["inventories_created"] += 1
+        finalized = [row["updated_at"] for row in versions
+                     if row["status"].strip().casefold() == "finalized" and row["updated_at"]]
+        if finalized:
+            signed_at = min(finalized).replace("T", " ")
+            daily[parse_date(signed_at, "inventory finalized updated_at")]["inventories_signed"] += 1
+    coverage_start = min(daily)
+    processing_dates = [
+        parse_date(row["processingDate"].replace("T", " ").replace("Z", ""),
+                   "inventory processingDate")
+        for row in rows if row["processingDate"]
+    ]
+    coverage_end = max(processing_dates) if processing_dates else max(daily)
+    result = []
+    cursor = datetime.fromisoformat(coverage_start).date()
+    end = datetime.fromisoformat(coverage_end).date()
+    while cursor <= end:
+        day = cursor.isoformat()
+        result.append({"date": day, **daily[day]})
+        cursor += timedelta(days=1)
+    return result
 
 
 def parse_manual_cost(path):
@@ -555,6 +642,17 @@ def stage_ingest(config_path):
         manifest["lineage"]["google_daily"] = {"status": "not_available"}
         manifest["data"]["google_daily"] = []
 
+    meta_daily = []
+    for entry in sources.get("meta_daily", []):
+        records = parse_meta_daily(entry["path"], entry["platform"])
+        meta_daily.extend(records)
+        lineage(f"meta_daily::{entry['platform']}", entry["path"], len(records),
+                {"platform_declared": entry["platform"],
+                 "timezone": entry.get("timezone", "account_default")})
+    manifest["data"]["meta_daily"] = meta_daily
+    if not meta_daily:
+        manifest["lineage"]["meta_daily"] = {"status": "not_available"}
+
     google_period = sources.get("google_campaign_period")
     if google_period:
         entries = google_period if isinstance(google_period, list) else [google_period]
@@ -633,6 +731,18 @@ def stage_ingest(config_path):
     if not store_impressions:
         manifest["lineage"]["store_impressions"] = {"status": "not_available"}
 
+    product = sources.get("product_inventories")
+    if product:
+        records = parse_product_inventories(product["path"])
+        manifest["data"]["product_inventories"] = records
+        lineage("product_inventories", product["path"], len(records), {
+            "timezone": product.get("timezone", "unknown"),
+            "grain": "day; product-wide; aggregated before output",
+        })
+    else:
+        manifest["lineage"]["product_inventories"] = {"status": "not_available"}
+        manifest["data"]["product_inventories"] = []
+
     purchases = sources.get("af_daily_purchase_count")
     if purchases:
         records = parse_af_purchase_daily(purchases["path"])
@@ -685,8 +795,13 @@ def stage_normalize(config_path):
             kept.append(row)
         data[key] = kept
 
+    meta_native_keys = {(row["date"], row["platform"]) for row in data["meta_daily"]}
+    manual_cost = [row for row in data["manual_cost"] if not (
+        row["channel"] == "Meta" and (row["date"], row["platform"]) in meta_native_keys
+    )]
+    counters["manual_meta_rows_replaced_by_native"] = len(data["manual_cost"]) - len(manual_cost)
     cost_daily = []
-    for row in data["apple_daily"] + data["google_daily"] + data["manual_cost"]:
+    for row in data["apple_daily"] + data["google_daily"] + manual_cost + data["meta_daily"]:
         cost_daily.append({**row, "campaign_key": campaign_key(row.get("campaign_id"), row.get("campaign_name"), aliases)})
 
     # The AppsFlyer installs widget is authoritative for attributed installs. The Partners daily
@@ -817,6 +932,7 @@ def stage_normalize(config_path):
         "google_campaign_period": data["google_campaign_period"],
         "purchase_daily_total": data["af_daily_purchase_count"],
         "store_impressions": data.get("store_impressions", []),
+        "product_inventories": data.get("product_inventories", []),
         "counters": dict(counters),
         "lineage": ingest["lineage"],
         "notes": ingest["notes"],
@@ -1013,6 +1129,10 @@ def stage_analyze(config_path):
     if date_end:
         store_impression_rows = [row for row in store_impression_rows if row["date"] <= date_end]
     store_impression_rows.sort(key=lambda row: (row["date"], row["platform"], row["source_display"]))
+    product_inventory_rows = n.get("product_inventories", [])
+    if date_end:
+        product_inventory_rows = [row for row in product_inventory_rows if row["date"] <= date_end]
+    product_inventory_rows.sort(key=lambda row: row["date"])
     result = {
         "run_date": run_date,
         "currency": "EUR",
@@ -1021,6 +1141,7 @@ def stage_analyze(config_path):
         "period_rows": period,
         "daily_totals": daily_totals,
         "store_impression_rows": store_impression_rows,
+        "product_inventory_rows": product_inventory_rows,
         "purchase_daily_total_crosscheck": n["purchase_daily_total"],
         "counters": n["counters"],
         "lineage": n["lineage"],
@@ -1139,11 +1260,18 @@ def _coverage(n, rows, store_impression_rows=None):
     )
     has_paid_daily_revenue = any(row["is_paid"] and row["revenue_eur"] is not None for row in rows)
     impression_sources = {row["source_display"] for row in store_impression_rows}
+    has_meta_native = bool(n.get("cost_daily") and any(
+        row["channel"] == "Meta" and "delivery_from_meta_native_export" in row.get("source_flags", [])
+        for row in n["cost_daily"]
+    ))
+    has_product_inventories = bool(n.get("product_inventories"))
     return [
         {"metric": "spend", "grain": "day x campaign", "status": "partial",
          "detail": "Apple Ads daily per campaign; Google Ads daily only at account level, campaign split only as a period total."},
         {"metric": "impressions / clicks", "grain": "day x campaign", "status": "partial",
-         "detail": "Apple Ads daily by campaign; Google Ads daily by platform. Meta is unavailable in the current spend-only file."},
+         "detail": "Apple Ads and Meta daily by campaign; Google Ads daily by platform."
+                   if has_meta_native else
+                   "Apple Ads daily by campaign; Google Ads daily by platform. Meta is unavailable."},
         {"metric": "store impressions", "grain": "day x store", "status": (
             "available" if impression_sources == set(STORE_IMPRESSION_SOURCES)
             else "partial" if impression_sources else "not_available"
@@ -1172,6 +1300,9 @@ def _coverage(n, rows, store_impression_rows=None):
             "available" if has_paid_daily_events else "blocked"
          ), "detail": "Paid spend divided separately by AppsFlyer credit_used event count and daily-unique users. Google daily cost remains platform-level, not campaign-level."
                    if has_paid_daily_events else "Needs a paid daily event source."},
+        {"metric": "inventory created / signed", "grain": "day, product-wide", "status": (
+            "available" if has_product_inventories else "not_available"
+         ), "detail": "BigQuery inventory snapshots, deduplicated by inventory ID. Created uses earliest created_at; signed uses earliest finalized snapshot updated_at. Not attributable to media source or platform."},
     ]
 
 
@@ -1185,6 +1316,7 @@ LIMITS = [
     "credit_used comes from AppsFlyer, so it covers only attributed users with an active SDK and consent, and carries no credit origin: a welcome or referral credit is indistinguishable from a purchased one.",
     "Sources declare different timezones (Apple and the dashboard exports in UTC, the partners and raw exports in Europe/Paris). Rows are not shifted; the divergence is reported, not silently corrected.",
     "Google Ads spend is daily only at account level and per campaign only as a period total, so no daily campaign CPI exists for Google.",
+    "Product inventory created/signed counts are global product totals from BigQuery. They cannot be filtered or attributed by media source or platform and remain unchanged when acquisition filters move.",
 ]
 
 
@@ -1271,7 +1403,7 @@ PANELS = [
     ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars. ROI is (paid + Organic revenue − spend) / spend and is shown in units: 3.4 means 340%."),
     ("chart-gap", "AppsFlyer attribution coverage", "Native and AppsFlyer paid installs are daily bars; the single line is attributed installs / platform installs. The weighted rate is not capped at 100%."),
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
-    ("chart-events", "Users by funnel stage per day", "Grouped columns compare AppsFlyer installs, registrations, inventory users and credit purchasers. Inside the measured event window, a missing event row is an explicit zero; Week and Month show the daily average."),
+    ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with product-wide inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Product counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
     ("chart-credit", "Cost per inventory unit & daily-unique user", "Paid-source cost inside the measured inventory window divided separately by credit_used events and daily-unique credit_used users. Spend outside inventory coverage is excluded."),
 ]
@@ -1283,6 +1415,7 @@ STYLE = """
   --source-apple:#2a78d6; --source-google:#e86632; --source-meta:#5264d9; --source-organic:#1b9d70;
   --store-play:#34884b; --store-app:#6b7785;
   --event-install:#bc8700; --event-registration:#008c95; --event-inventory:#c04482; --event-purchase:#606875;
+  --product-created:#7552a5; --product-signed:#287a68;
   --mixed:#642f88; --metric-spend:#484b52; --metric-revenue:#c77a1f; --muted-mark:#898781;
   --warn:#fff8e2; --warn-line:#e8d59a;
 }
@@ -1292,6 +1425,7 @@ STYLE = """
   --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
   --store-play:#53ae68; --store-app:#9da7b2;
   --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
+  --product-created:#a986d4; --product-signed:#55af99;
   --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
   --warn:#2b2617; --warn-line:#5c4f24;
 }}
@@ -1301,6 +1435,7 @@ STYLE = """
   --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
   --store-play:#53ae68; --store-app:#9da7b2;
   --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
+  --product-created:#a986d4; --product-signed:#55af99;
   --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
   --warn:#2b2617; --warn-line:#5c4f24;
 }
@@ -1430,6 +1565,7 @@ def build_dashboard(data, config):
     payload = json.dumps({
         "daily_rows": rows,
         "store_impression_rows": data.get("store_impression_rows", []),
+        "product_inventory_rows": data.get("product_inventory_rows", []),
     }, default=str).replace("</", "<\\/")
     runtime = (ROOT / "dashboard.js").read_text(encoding="utf-8")
     panels = "".join(_panel_html(*panel) for panel in PANELS)

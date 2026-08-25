@@ -5,6 +5,7 @@
   const DATA = window.__PAID_DAILY__;
   const rows = DATA.daily_rows;
   const storeImpressionRows = DATA.store_impression_rows || [];
+  const productInventoryRows = DATA.product_inventory_rows || [];
 
   const CHANNEL_COLOR = {
     "Apple Ads": "var(--source-apple)",
@@ -27,6 +28,8 @@
     af_complete_registration: "var(--event-registration)",
     credit_used: "var(--event-inventory)",
     af_purchase: "var(--event-purchase)",
+    inventory_created: "var(--product-created)",
+    inventory_signed: "var(--product-signed)",
   };
   const GRAIN_LABEL = { day: "day", week: "week", month: "month" };
 
@@ -167,7 +170,7 @@
       "chart-spend": `Spend per ${unit}`,
       "chart-impressions": `Impressions per ${unit}`,
       "chart-cpi": `CPI per ${unit}`,
-      "chart-events": `Users by funnel stage per ${unit}`,
+      "chart-events": `Users & inventories by funnel stage per ${unit}`,
       "chart-funnel-drop": `Install → inventory conversion per ${unit}`,
     };
     Object.entries(titles).forEach(([id, title]) => {
@@ -978,7 +981,12 @@
 
   function render() {
     const list = filtered();
-    const periods = periodsIn(list);
+    const productBounds = selectedBounds();
+    const visibleProductInventories = productInventoryRows.filter((row) => (
+      (!productBounds.from || row.date >= productBounds.from)
+      && (!productBounds.to || row.date <= productBounds.to)
+    ));
+    const periods = periodsIn([...list, ...visibleProductInventories]);
     const channels = channelsIn(list);
     const paidRows = list.filter((row) => row.is_paid);
     const organicRows = list.filter((row) => row.channel_display === "Organic");
@@ -1116,6 +1124,34 @@
           ? stage.label
           : `${stage.label} · daily average · ${average.measuredDays[key]}d measured`,
       };
+    });
+    [
+      {
+        key: "inventory_created",
+        label: "inventories created · product-wide",
+        field: "inventories_created",
+      },
+      {
+        key: "inventory_signed",
+        label: "inventories signed · product-wide",
+        field: "inventories_signed",
+      },
+    ].forEach((stage) => {
+      const average = averageDailyByPeriod(
+        visibleProductInventories,
+        periods,
+        (row) => num(row[stage.field]),
+      );
+      eventSeries.push({
+        key: "ev:" + stage.key,
+        label: stage.label,
+        color: FUNNEL_COLOR[stage.key],
+        byPeriod: average.values,
+        format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+        tooltipLabel: (key) => state.grain === "day"
+          ? stage.label
+          : `${stage.label} · daily average · ${average.measuredDays[key]}d measured`,
+      });
     });
     drawPanel(
       "chart-events",

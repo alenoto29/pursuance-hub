@@ -40,6 +40,8 @@ REQUIRED = (
     "google_daily_clicks_android", "google_daily_impr_android", "google_campaign_period_android",
     "af_daily_installs_ios", "af_daily_installs_android",
     "af_partners_daily_ios", "af_partners_daily_android",
+    "google_play_impressions", "app_store_impressions", "meta_daily_ios",
+    "product_inventories",
 )
 GOOGLE_POOLED = ("google_daily_clicks", "google_daily_impr", "google_campaign_period")
 # Read when supplied, absent without drama. The three manual CSVs became obsolete on
@@ -49,7 +51,7 @@ OPTIONAL = (
     "af_partners_period", "af_daily_purchase_count",
     "af_raw_organic_installs", "af_raw_organic_events",
     "manual_apple_cost", "manual_events", "manual_revenue",
-    "google_play_impressions", "app_store_impressions",
+    "meta_daily_android",
 )
 # Exports Alessandro also downloads but the pipeline does not read: named so the
 # report says "not used" instead of crying "unknown file".
@@ -86,7 +88,8 @@ def signature(path):
     `af_daily_installs_*` comes back without a platform: two files share this
     header and only their contents tell them apart (see disambiguate()).
     """
-    first, second, _third = _peek(path)
+    peeked = _peek(path, 8)
+    first, second = peeked[:2]
     if first.startswith("Campaign:") and "(ID:" in first:
         # An ad-group report also opens with `Campaign:`; its rows cover one ad group,
         # not the campaign. The pipeline would read it as campaign-level and undercount.
@@ -95,11 +98,21 @@ def signature(path):
         return "google_campaign_period"
 
     cols = _header_set(first)
-    if {"Date", "Total impressions"} <= cols:
-        return "google_play_impressions"
-    if {"Date", "Impressions"} <= cols and not any(
-            cell.startswith("Media Source") for cell in cols):
-        return "app_store_impressions"
+    if {"id", "owner_id", "status", "created_at", "updated_at", "processingDate"} <= cols:
+        return "product_inventories"
+    if {"Reporting starts", "Reporting ends", "Campaign name", "Impression device",
+            "Amount spent (EUR)", "Impressions"} <= cols:
+        return "meta_daily"
+    for line in peeked:
+        candidate = _header_set(line)
+        if "Date" in candidate and any(
+                cell == "Total impressions" or
+                cell.startswith("Total impressions (Per interval, Daily):")
+                for cell in candidate):
+            return "google_play_impressions"
+        if {"Date", "Impressions"} <= candidate and not any(
+                cell.startswith("Media Source") for cell in candidate):
+            return "app_store_impressions"
     # Partners report first: it also carries Date and Clicks, and would otherwise be
     # mistaken for a Google chart export. A Date column makes it the daily variant.
     if any(cell.startswith("Media Source (pid)") for cell in cols):
@@ -172,6 +185,17 @@ def disambiguate_raw(path):
     if "install" not in events:
         return "af_raw_organic_events", None
     return None, "installs and events mixed in one file"
+
+
+def disambiguate_meta(path):
+    devices = _column_values(path, "Impression device") - {""}
+    ios_devices = {"iphone", "ipad", "ipod"}
+    if devices and devices <= ios_devices:
+        return "ios", None
+    campaigns = _column_values(path, "Campaign name")
+    if campaigns and all(name.endswith("_android") for name in campaigns):
+        return "android", None
+    return None, "Meta export platform cannot be proven from its devices/campaigns"
 
 
 # ---------------------------------------------------------------- windows
@@ -363,6 +387,12 @@ def collect(source_dir):
                 bucket = ambiguous if "mixed" in why else rejected_ad_hoc
                 bucket.append((path, "af_raw", why))
                 continue
+        if key == "meta_daily":
+            platform, why = disambiguate_meta(path)
+            if platform is None:
+                ambiguous.append((path, "meta_daily", why))
+                continue
+            key = f"meta_daily_{platform}"
         if key in GOOGLE_POOLED:
             # Google exports one chart per campaign filter, so the same key arrives
             # several times. Which platform each file is stays undecided until the
@@ -385,6 +415,7 @@ DATE_COLUMN = {
     "af_daily_purchase_count": "Date", "manual_apple_cost": "date",
     "manual_events": "date", "manual_revenue": "date",
     "google_play_impressions": "Date", "app_store_impressions": "Date",
+    "meta_daily_ios": "Reporting starts", "meta_daily_android": "Reporting starts",
 }
 
 
@@ -409,7 +440,8 @@ def _dates_in(path, column):
 
 def _loose_date(text):
     text = text.strip().strip('"')
-    for fmt in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y", "%a, %b %d, %Y", "%a, %B %d, %Y"):
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%b %d, %Y", "%B %d, %Y",
+                "%a, %b %d, %Y", "%a, %B %d, %Y"):
         try:
             return datetime.strptime(text, fmt).date().isoformat()
         except ValueError:
@@ -605,6 +637,21 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
             })
     if store_impressions:
         optional["store_impressions"] = store_impressions
+    meta_daily = []
+    for platform in ("ios", "android"):
+        key = f"meta_daily_{platform}"
+        if key in staged:
+            meta_daily.append({
+                "path": str(staged[key]), "platform": platform,
+                "timezone": "account_default",
+            })
+    if meta_daily:
+        optional["meta_daily"] = meta_daily
+    if "product_inventories" in staged:
+        optional["product_inventories"] = {
+            "path": str(staged["product_inventories"]),
+            "timezone": "source_timestamp_no_offset",
+        }
     return config
 
 

@@ -137,7 +137,18 @@
         "platform": "ios",
         "timezone": "source_default"
       }
-    ]
+    ],
+    "meta_daily": [
+      {
+        "path": "/absolute/path/meta_daily_ios.csv",
+        "platform": "ios",
+        "timezone": "account_default"
+      }
+    ],
+    "product_inventories": {
+      "path": "/absolute/path/bq_inventories.csv",
+      "timezone": "source_timestamp_no_offset"
+    }
   },
   "dashboard_rows": 120,
   "date_end": "2026-07-28",
