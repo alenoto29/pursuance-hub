@@ -24,6 +24,13 @@ inventory counted on its earliest `finalized` date. A first-time signed user SHA
 - **THEN** cost per signed inventory is EUR 5
 - **AND** cost per first-time signed user is EUR 10.
 
+#### Scenario: acquisition source is isolated
+
+- **GIVEN** BigQuery inventory rows have no acquisition attribution key
+- **WHEN** a user isolates one Source or Platform in the first dashboard tab
+- **THEN** both signed-inventory cost series keep total paid spend and total BigQuery denominators
+- **AND** only date and grain filters change those series.
+
 ### Requirement: native impression ownership
 
 Apple Ads, Google Ads and Meta impressions SHALL come from their native platform export.

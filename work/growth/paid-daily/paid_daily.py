@@ -1423,7 +1423,7 @@ PANELS = [
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-credit", "Cost per signed inventory & first-time signed user", "Paid-source cost divided by BigQuery inventories reaching finalized and owners reaching finalized for the first time. Each inventory is counted once; each owner enters the user denominator once across all history."),
+    ("chart-credit", "Cost per signed inventory & first-time signed user", "Total paid cost divided by BigQuery inventories reaching finalized and owners reaching finalized for the first time. Source and Platform filters do not apply because BigQuery has no acquisition attribution; date and grain still apply."),
 ]
 
 STYLE = """

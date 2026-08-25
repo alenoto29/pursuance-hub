@@ -79,9 +79,10 @@ Riferimenti ufficiali per le store impression:
   giorno del suo primo inventory con `status=finalized`. Firme successive dello stesso
   owner non aumentano mai il denominatore.
 - Le due metriche costi usano solo la finestra coperta dagli inventory BigQuery.
-- Per entrambi i costi il numeratore segue le source paid attive, mentre i denominatori
-  BigQuery non sono attribuibili e ignorano source/platform. Nella tabella per source i
-  rapporti compaiono quindi solo nella riga Total.
+- Per entrambi i costi, numeratore e denominatori ignorano i filtri source/platform: senza
+  attribution BigQuery, dividere il costo di un canale per inventory totali sarebbe falso.
+  Restano attivi solo data e grana. Nella tabella per source i rapporti compaiono solo
+  nella riga Total e restano invariati quando si isola un canale o una piattaforma.
 - `Install → inventory conversion = daily-unique inventory users / AppsFlyer installs`:
   stessa base di attribuzione, non install nativi.
 - `ROI activity = (paid revenue + Organic revenue - paid spend) / paid spend`. Non è ROI

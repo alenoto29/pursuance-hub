@@ -41,9 +41,9 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
   finestra coperta da BigQuery. Ogni inventory entra una volta sulla prima data `finalized`.
 - **Cost per first-time signed user:** `somma spend paid / somma first_time_signed_users`.
   BigQuery conta ogni `owner_id` una sola volta, sulla prima data `finalized` tra tutti i
-  suoi inventory. Il denominatore non segue source/platform perché non esiste una chiave
-  di attribution. Entrambi i rapporti BigQuery sono valorizzati solo sulla riga Total
-  della tabella per source.
+  suoi inventory. Poiché non esiste una chiave di attribution, entrambi i rapporti ignorano
+  source/platform sia al numeratore sia al denominatore; seguono solo data e grana. Sono
+  valorizzati solo sulla riga Total della tabella per source.
 - **Impressions:** Apple/Google/Meta vengono dalle righe native paid; Google Play/App Store da `store_impression_rows`, dataset separato perché ha grana store × giorno. Le due componenti traffic-source del Play export vengono sommate in un unico `Total impressions` giornaliero. Una serie assente non viene disegnata.
 - **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-1.0`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI, in unità (`3.4`, non `340%`).
 - **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.

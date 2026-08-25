@@ -85,12 +85,17 @@
     return { from: later(dataMin, addDays(dataMax, -(state.days - 1))), to: dataMax };
   }
 
-  function filtered() {
+  function dateFiltered() {
     const bounds = selectedBounds();
     let out = rows.filter((row) => row.availability !== "not_available");
+    if (bounds.from) out = out.filter((row) => row.date >= bounds.from && row.date <= bounds.to);
+    return out;
+  }
+
+  function filtered() {
+    let out = dateFiltered();
     if (state.platform !== "all") out = out.filter((row) => row.platform === state.platform);
     out = out.filter((row) => state.sources.has(row.channel_display));
-    if (bounds.from) out = out.filter((row) => row.date >= bounds.from && row.date <= bounds.to);
     return out;
   }
 
@@ -866,6 +871,7 @@
     label,
     signedInventories = null,
     firstTimeSignedUsers = null,
+    productCostSpend = null,
   ) {
     const paid = list.filter((row) => row.is_paid);
     const spend = sumMeasured(paid.map((row) => row.spend_eur));
@@ -877,9 +883,6 @@
     const inventory = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const purchasers = sumMeasured(list.map((row) => userValue(row, "af_purchase")));
     const revenue = sumMeasured(list.map((row) => row.revenue_eur));
-    const productCoveredSpend = sumMeasured(
-      productCoveredRows(paid).map((row) => row.spend_eur),
-    );
     return {
       label,
       spend,
@@ -889,8 +892,8 @@
       purchasers,
       revenue,
       cpi: paidInstalls !== null && paidInstalls >= 3 ? div(spend, paidInstalls) : null,
-      costPerSignedInventory: div(productCoveredSpend, signedInventories),
-      costPerFirstTimeSignedUser: div(productCoveredSpend, firstTimeSignedUsers),
+      costPerSignedInventory: div(productCostSpend, signedInventories),
+      costPerFirstTimeSignedUser: div(productCostSpend, firstTimeSignedUsers),
       roi: spend && revenue !== null ? (revenue - spend) / spend : null,
     };
   }
@@ -906,7 +909,7 @@
     return wrapper;
   }
 
-  function summaryTable(list, productRows) {
+  function summaryTable(list, productRows, allPaidRows) {
     const host = document.getElementById("summary-table-host");
     host.textContent = "";
     if (!list.length) {
@@ -962,7 +965,16 @@
     const firstTimeSignedUsers = sumMeasured(
       productRows.map((row) => num(row.first_time_signed_users)),
     );
-    const totals = sourceSummary(list, "Total", signedInventories, firstTimeSignedUsers);
+    const productCostSpend = sumMeasured(
+      productCoveredRows(allPaidRows).map((row) => row.spend_eur),
+    );
+    const totals = sourceSummary(
+      list,
+      "Total",
+      signedInventories,
+      firstTimeSignedUsers,
+      productCostSpend,
+    );
     columns.forEach((column) => {
       const cell = document.createElement("td");
       if (column.key === "label") cell.appendChild(sourceCell(totals.label));
@@ -977,6 +989,8 @@
 
   function render() {
     const list = filtered();
+    const dateRows = dateFiltered();
+    const paidRowsAllSources = dateRows.filter((row) => row.is_paid);
     const productBounds = selectedBounds();
     const visibleProductInventories = productInventoryRows.filter((row) => (
       (!productBounds.from || row.date >= productBounds.from)
@@ -1202,7 +1216,7 @@
       (row) => num(row.first_time_signed_users),
     );
     const productSpend = byPeriodFor(
-      productCoveredRows(paidRows),
+      productCoveredRows(paidRowsAllSources),
       periods,
       (row) => num(row.spend_eur),
     );
@@ -1243,7 +1257,7 @@
       tooltipSeries: inventoryTooltip,
     });
 
-    summaryTable(list, visibleProductInventories);
+    summaryTable(list, visibleProductInventories, paidRowsAllSources);
     const selected = selectedBounds();
     const custom = state.from && state.to ? " · custom range" : "";
     const activeSources = availableSources.filter((source) => state.sources.has(source));
