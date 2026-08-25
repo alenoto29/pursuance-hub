@@ -88,7 +88,7 @@ inventa dati: se un export manca, si ferma.
 > Ho scaricato tutto, aggiorna la dash paid
 
 Atteso: report di classificazione 15/15 fonti core, manifest scritto, test verdi, pipeline
-completa, deploy delle due pagine, quattro `302`, riepilogo col delta contro il run precedente.
+completa, deploy delle tre pagine, sei `302`, riepilogo col delta contro il run precedente.
 
 ## Input
 
@@ -135,8 +135,10 @@ Test rossi → fermarsi. La pipeline deve arrivare a `stage_render: ok` e produr
 mkdir -p .tmp/cloudflare-upload
 cp outputs/dashboard.html .tmp/cloudflare-upload/index.html
 cp outputs/cohort.html .tmp/cloudflare-upload/cohort.html
+cp outputs/funnel-by-source.html .tmp/cloudflare-upload/funnel-by-source.html
 diff -q outputs/dashboard.html .tmp/cloudflare-upload/index.html   # deve essere identico
 diff -q outputs/cohort.html .tmp/cloudflare-upload/cohort.html     # deve essere identico
+diff -q outputs/funnel-by-source.html .tmp/cloudflare-upload/funnel-by-source.html
 npx --yes wrangler@latest pages deploy .tmp/cloudflare-upload \
   --project-name paid-daily-edl-fr --branch main
 ```
@@ -149,11 +151,13 @@ diff non è vuoto, qualcosa ha patchato la staging copy — indagare, non deploy
 ```bash
 curl -sSI --max-time 15 https://paid-daily-edl-fr.pages.dev/
 curl -sSI --max-time 15 https://paid-daily-edl-fr.pages.dev/cohort.html
+curl -sSI --max-time 15 https://paid-daily-edl-fr.pages.dev/funnel-by-source.html
 curl -sSI --max-time 15 https://<deployment-id>.paid-daily-edl-fr.pages.dev/
 curl -sSI --max-time 15 https://<deployment-id>.paid-daily-edl-fr.pages.dev/cohort.html
+curl -sSI --max-time 15 https://<deployment-id>.paid-daily-edl-fr.pages.dev/funnel-by-source.html
 ```
 
-Tutti e quattro `HTTP 302` con `Location` verso `cloudflareaccess.com`. Un `200` è un
+Tutti e sei `HTTP 302` con `Location` verso `cloudflareaccess.com`. Un `200` è un
 blocco: non condividere il link.
 
 ### 5. Riepilogo
@@ -186,8 +190,8 @@ delle tre sorgenti manuali obsolete.
 | Test verdi | `pytest` esce `0` |
 | Badge nel generatore | `<p class='updated'>` presente in `outputs/dashboard.html` |
 | Snapshot coorte esplicito | data visibile + dichiarazione “not refreshed daily” in `outputs/cohort.html` |
-| Upload = output | entrambi i `diff -q` vuoti |
-| Access attivo | `302` su root e `cohort.html`, per dominio stabile e URL tecnico |
+| Upload = output | tutti e tre i `diff -q` vuoti |
+| Access attivo | `302` sulle tre pagine, per dominio stabile e URL tecnico |
 | Repo pulito | `git status --short` senza export, `.tmp/`, `outputs/` |
 
 ## Configurazione Cloudflare da preservare
