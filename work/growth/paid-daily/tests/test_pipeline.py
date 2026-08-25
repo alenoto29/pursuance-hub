@@ -259,7 +259,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Native and AppsFlyer paid installs are daily bars", rendered)
         self.assertIn("a missing event row is an explicit zero", rendered)
         self.assertIn("(daily[date] ?? 0)", rendered)
-        self.assertIn("Cost per inventory unit &amp; daily-unique user", rendered)
+        self.assertIn("Cost per inventory unit &amp; first-time signed user", rendered)
         self.assertIn("paid cost inside inventory coverage", rendered)
         self.assertIn("paid.some((row) => row.date < coverage.from", rendered)
         self.assertIn("const onlyThis = state.sources.size === 1", rendered)
@@ -275,7 +275,9 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("therefore ignore those two filters", rendered)
         self.assertIn("Data coverage · impression gaps are explicit", rendered)
         self.assertIn("cost per inventory unit", rendered)
-        self.assertIn("cost per daily-unique inventory user", rendered)
+        self.assertIn("cost per first-time signed user", rendered)
+        self.assertIn("first_time_signed_users", rendered)
+        self.assertNotIn("cost per daily-unique inventory user", rendered)
 
     def test_dashboard_keeps_install_as_the_only_inventory_conversion_base(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
@@ -610,21 +612,37 @@ class ManualSourceTests(unittest.TestCase):
         self.assertEqual(row["clicks"], 72)
         self.assertIsNone(row["installs_native"])
 
-    def test_product_inventory_snapshots_count_created_and_first_finalized_once(self):
+    def test_product_inventory_snapshots_count_first_signed_owner_once_across_inventories(self):
         path = self.write(
             "inventories.csv",
             "id,owner_id,status,deleted,created_at,updated_at,processingDate\n"
             "a,u1,draft,False,2026-07-01T10:00:00,2026-07-01T10:05:00,2026-07-01T12:00:00.000Z\n"
             "a,u1,finalized,False,2026-07-01T10:00:00,2026-07-02T09:00:00,2026-07-03T12:00:00.000Z\n"
             "a,u1,finalized,True,2026-07-01T10:00:00,2026-07-02T09:00:00,2026-07-03T12:00:00.000Z\n"
-            "b,u1,draft,False,2026-07-02T11:00:00,2026-07-02T11:00:00,2026-07-03T12:00:00.000Z\n",
+            "b,u1,draft,False,2026-07-02T11:00:00,2026-07-02T11:00:00,2026-07-03T12:00:00.000Z\n"
+            "b,u1,finalized,False,2026-07-02T11:00:00,2026-07-03T09:00:00,2026-07-04T12:00:00.000Z\n"
+            "c,u2,finalized,False,2026-07-03T08:00:00,2026-07-03T10:00:00,2026-07-04T12:00:00.000Z\n",
         )
         rows = pd.parse_product_inventories(path)
         self.assertEqual(rows, [
-            {"date": "2026-07-01", "inventories_created": 1, "inventories_signed": 0},
-            {"date": "2026-07-02", "inventories_created": 1, "inventories_signed": 1},
-            {"date": "2026-07-03", "inventories_created": 0, "inventories_signed": 0},
+            {"date": "2026-07-01", "inventories_created": 1, "inventories_signed": 0,
+             "first_time_signed_users": 0},
+            {"date": "2026-07-02", "inventories_created": 1, "inventories_signed": 1,
+             "first_time_signed_users": 1},
+            {"date": "2026-07-03", "inventories_created": 1, "inventories_signed": 2,
+             "first_time_signed_users": 1},
+            {"date": "2026-07-04", "inventories_created": 0, "inventories_signed": 0,
+             "first_time_signed_users": 0},
         ])
+
+    def test_product_inventory_rejects_finalized_inventory_without_owner(self):
+        path = self.write(
+            "inventories-missing-owner.csv",
+            "id,owner_id,status,deleted,created_at,updated_at,processingDate\n"
+            "a,,finalized,False,2026-07-01T10:00:00,2026-07-02T09:00:00,2026-07-03T12:00:00.000Z\n",
+        )
+        with self.assertRaisesRegex(pd.InputError, "without owner_id"):
+            pd.parse_product_inventories(path)
 
     def test_partners_daily_drops_only_zero_none_sentinels(self):
         path = self.write(

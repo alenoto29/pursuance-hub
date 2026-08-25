@@ -38,7 +38,10 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
   includendo gli zeri misurati. Sono product-wide e ignorano filtri source/platform.
 - **Install → inventory drop:** `1 - credit_used_users / installs_af`, espresso in percentuale. Il denominatore resta AppsFlyer per mantenere la stessa base degli eventi; il tooltip mostra entrambi i conteggi.
 - **Cost per inventory unit:** `somma spend paid / somma credit_used_events` sulla finestra coperta.
-- **Cost per daily-unique inventory user:** `somma spend paid / somma credit_used_users`. È una somma di unici giornalieri, non deduplica persone tra giorni. In entrambe le metriche le inventory Organic entrano nel denominatore se la source è attiva; tooltip e tabella mantengono i due denominatori separati.
+- **Cost per first-time signed user:** `somma spend paid / somma first_time_signed_users`.
+  BigQuery conta ogni `owner_id` una sola volta, sulla prima data `finalized` tra tutti i
+  suoi inventory. Il denominatore non segue source/platform perché non esiste una chiave
+  di attribution; nella tabella per source il rapporto è valorizzato solo sulla riga Total.
 - **Impressions:** Apple/Google/Meta vengono dalle righe native paid; Google Play/App Store da `store_impression_rows`, dataset separato perché ha grana store × giorno. Le due componenti traffic-source del Play export vengono sommate in un unico `Total impressions` giornaliero. Una serie assente non viene disegnata.
 - **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-1.0`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI, in unità (`3.4`, non `340%`).
 - **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.
@@ -47,7 +50,8 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
 ## `daily_latest.json`
 
 Le stesse righe più: `store_impression_rows` (giorno × store),
-`product_inventory_rows` (giorno product-wide, soli conteggi created/signed), `coverage`
+`product_inventory_rows` (giorno product-wide, conteggi created/signed e
+`first_time_signed_users`), `coverage`
 (quale metrica è misurabile a quale grana e perché no), `limits` (i vincoli di lettura,
 in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichiarato),
 `counters` (duplicati, righe fuori scope), `notes` (es. `timezone_mismatch`).

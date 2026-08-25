@@ -476,6 +476,7 @@ def parse_product_inventories(path):
 
     One inventory is created on its earliest `created_at`. A completed signature is the
     earliest snapshot whose status is `finalized`, dated by that snapshot's `updated_at`.
+    Each owner is counted once on their earliest completed signature across inventories.
     `signing` is intentionally not a completed signature. Historical events survive a
     later deletion flag.
     """
@@ -490,15 +491,32 @@ def parse_product_inventories(path):
             raise InputError("product_inventories contains an empty id")
         by_id[row["id"]].append(row)
 
-    daily = defaultdict(lambda: {"inventories_created": 0, "inventories_signed": 0})
+    daily = defaultdict(lambda: {
+        "inventories_created": 0,
+        "inventories_signed": 0,
+        "first_time_signed_users": 0,
+    })
+    first_signed_by_owner = {}
     for versions in by_id.values():
         created_at = min(row["created_at"] for row in versions if row["created_at"])
         daily[parse_date(created_at.replace("T", " "), "inventory created_at")]["inventories_created"] += 1
-        finalized = [row["updated_at"] for row in versions
+        finalized = [row for row in versions
                      if row["status"].strip().casefold() == "finalized" and row["updated_at"]]
         if finalized:
-            signed_at = min(finalized).replace("T", " ")
-            daily[parse_date(signed_at, "inventory finalized updated_at")]["inventories_signed"] += 1
+            signed_at = min(row["updated_at"] for row in finalized)
+            signed_date = parse_date(signed_at.replace("T", " "), "inventory finalized updated_at")
+            daily[signed_date]["inventories_signed"] += 1
+            owner_ids = {row["owner_id"].strip() for row in versions if row["owner_id"].strip()}
+            if not owner_ids:
+                raise InputError("product_inventories contains a finalized inventory without owner_id")
+            if len(owner_ids) > 1:
+                raise InputError("product_inventories contains one inventory with multiple owner_id values")
+            owner_id = next(iter(owner_ids))
+            if owner_id not in first_signed_by_owner or signed_at < first_signed_by_owner[owner_id]:
+                first_signed_by_owner[owner_id] = signed_at
+    for signed_at in first_signed_by_owner.values():
+        signed_date = parse_date(signed_at.replace("T", " "), "owner first finalized updated_at")
+        daily[signed_date]["first_time_signed_users"] += 1
     coverage_start = min(daily)
     processing_dates = [
         parse_date(row["processingDate"].replace("T", " ").replace("Z", ""),
@@ -1298,7 +1316,7 @@ def _coverage(n, rows, store_impression_rows=None):
          "detail": "Native spend over the partners-report window divided by credit_used from AppsFlyer."},
         {"metric": "cost per credit_used", "grain": "day x media source", "status": (
             "available" if has_paid_daily_events else "blocked"
-         ), "detail": "Paid spend divided separately by AppsFlyer credit_used event count and daily-unique users. Google daily cost remains platform-level, not campaign-level."
+         ), "detail": "Paid spend divided by AppsFlyer credit_used events or BigQuery first-time signed owners. Google daily cost remains platform-level, not campaign-level."
                    if has_paid_daily_events else "Needs a paid daily event source."},
         {"metric": "inventory created / signed", "grain": "day, product-wide", "status": (
             "available" if has_product_inventories else "not_available"
@@ -1405,7 +1423,7 @@ PANELS = [
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-credit", "Cost per inventory unit & daily-unique user", "Paid-source cost inside the measured inventory window divided separately by credit_used events and daily-unique credit_used users. Spend outside inventory coverage is excluded."),
+    ("chart-credit", "Cost per inventory unit & first-time signed user", "Paid-source cost divided separately by AppsFlyer credit_used events and BigQuery owners reaching finalized for the first time. Each owner enters the signed-user denominator once across all history."),
 ]
 
 STYLE = """

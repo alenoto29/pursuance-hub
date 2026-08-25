@@ -27,17 +27,18 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 - 279 righe dopo la pulizia di 8 sentinel AppsFlyer; chiave analitica senza duplicati.
 - Nessun valore negativo, click superiore alle impression o utenti unici superiori agli
   eventi.
-- 55 test verdi dopo l'integrazione impression e inventory Product/BI.
+- 56 test verdi dopo l'integrazione impression e inventory Product/BI.
 - Ultimi 30 giorni dell'output: €1.773,01 spend paid, 797 paid install, Paid CPI €2,22,
-  83 inventory unit e 62 daily-unique inventory users. I due costi risultano quindi
-  €21,36/unità e €28,60/daily-unique user con tutte le source attive.
+  83 inventory unit AppsFlyer e 76 utenti alla prima firma storica BigQuery. I due costi
+  risultano quindi €21,36/unità e €23,33/first-time signed user con tutte le source attive.
 - Apple Ads, Google Ads e Meta iOS hanno spend, impression e click giornalieri nativi.
   Meta install resta `not_available`; il residuo Android del 29 luglio resta manuale.
 - Google Play `Total impressions` è disponibile dal 27 maggio al 21 agosto. Il totale
   giornaliero somma `Google Play explore` + `Paid and direct`; 22–23 agosto restano gap.
 - App Store `Impressions` è disponibile dal 26 maggio al 23 agosto.
-- BigQuery inventory è disponibile fino al 23 agosto nel dashboard: 765 inventory create
-  e 236 signed complessive; negli ultimi 30 giorni sono 295 create e 124 signed.
+- BigQuery inventory è disponibile fino al 23 agosto nel dashboard: 765 inventory create,
+  236 signed e 150 owner alla prima firma complessivi; negli ultimi 30 giorni sono 295
+  create, 124 signed e 76 owner alla prima firma.
 - AppsFlyer Partners daily copre eventi e ricavi paid + organic su activity date.
 - Timezone non allineati: Apple/Google/widget AppsFlyer in UTC; Partners iOS in
   Europe/Paris e Android in UTC. La pipeline dichiara il mismatch e non sposta le righe.
@@ -55,7 +56,7 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 | App Store impression | App Store Connect Analytics → Impressions | disponibile fino al 23 agosto |
 | Install attribuiti | AppsFlyer widget daily installs | disponibile; Partners daily è fallback esplicito |
 | Registrazioni, inventory, purchase, ricavi | AppsFlyer Partners daily | paid + organic, activity date |
-| Inventory create/signed | BigQuery `bq_inventories` | product-wide, deduplica per inventory ID; nessuna attribution source/platform |
+| Inventory create/signed e first-time signed users | BigQuery `bq_inventories` | inventory deduplicate per ID; owner contato una volta sulla prima firma; nessuna attribution source/platform |
 | Organic | AppsFlyer | nessuna controparte nativa |
 | Crediti Product/BI, origine credito, ruolo | Product/BI | fuori pipeline; AppsFlyer sottostima e non distingue welcome/referral/purchased |
 
@@ -72,14 +73,16 @@ Riferimenti ufficiali per le store impression:
 
 - `Paid CPI = spend paid / install nativi paid`. Sotto 3 install il dashboard lo nasconde.
 - `Cost / inventory unit = spend paid / credit_used_events`.
-- `Cost / daily-unique inventory user = spend paid / credit_used_users`.
-- Gli unique users sono unici **nel singolo giorno**. Su 7/30/90 giorni il denominatore è
-  la somma dei daily uniques, non persone deduplicate sull'intero periodo.
+- `Cost / first-time signed user = spend paid / first_time_signed_users`.
+- Un `owner_id` entra in `first_time_signed_users` una sola volta sull'intera storia, nel
+  giorno del suo primo inventory con `status=finalized`. Firme successive dello stesso
+  owner non aumentano mai il denominatore.
 - Le due metriche inventory usano solo la finestra coperta dagli eventi. Se lo spend
   selezionato esce dalla copertura, il totale è `—`, non un rapporto parziale.
-- Con più source attive, il numeratore è lo spend delle source paid attive e il denominatore
-  include le inventory di tutte le source attive, Organic compreso. Isolare una source dal
-  filtro produce il costo attribuito a quella source.
+- Per il costo/unità AppsFlyer, source e platform continuano a filtrare numeratore e
+  denominatore attribuiti. Per il costo/first-time signed user, il numeratore segue le
+  source paid attive ma il denominatore BigQuery non è attribuibile e ignora source/platform;
+  nella tabella per source il rapporto compare quindi solo nella riga Total.
 - `Install → inventory conversion = daily-unique inventory users / AppsFlyer installs`:
   stessa base di attribuzione, non install nativi.
 - `ROI activity = (paid revenue + Organic revenue - paid spend) / paid spend`. Non è ROI
@@ -89,6 +92,9 @@ Riferimenti ufficiali per le store impression:
 - `Inventory signed` = un ID contato una volta sul primo snapshot `status=finalized`,
   usando il relativo `updated_at`. `signing` non significa firma completata; una successiva
   cancellazione non elimina l'evento storico.
+- `First-time signed user` = un `owner_id` contato una volta sulla più antica firma
+  `finalized` tra tutti i suoi inventory, usando il relativo `updated_at`.
+  Fonte: dialogo diretto con Alessandro, confermato il 2026-08-25.
 - Created/signed sono totali product-wide: rispondono al range e alla grana, ma non ai
   filtri source/platform perché il file BigQuery non contiene una attribution key.
 

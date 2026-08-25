@@ -5,15 +5,23 @@ TBD - created by archiving change audit-inventory-impressions. Update Purpose af
 ## Requirements
 ### Requirement: distinct inventory cost denominators
 
-The dashboard SHALL expose paid cost per inventory event and paid cost per daily-unique
-inventory user as separate metrics. It SHALL NOT label a sum of daily uniques as a
-cross-period unique-user count.
+The first dashboard tab SHALL expose paid cost per inventory event and paid cost per
+first-time signed user as separate metrics. A first-time signed user SHALL be one BigQuery
+`owner_id`, counted once on the earliest `updated_at` at which any owned inventory is
+`finalized`.
 
-#### Scenario: one user consumes two inventories
+#### Scenario: one owner signs two inventories on different days
 
-- **GIVEN** paid spend of EUR 10, two `credit_used` events and one daily-unique user
+- **GIVEN** paid spend of EUR 10 and one owner whose two inventories become `finalized`
+- **WHEN** the dashboard calculates the signed-user denominator
+- **THEN** the owner is counted only on the earlier finalized date
+- **AND** later signatures do not count the owner again.
+
+#### Scenario: inventory event and first-time owner denominators differ
+
+- **GIVEN** paid spend of EUR 10, two `credit_used` events and one first-time signed owner
 - **THEN** cost per inventory unit is EUR 5
-- **AND** cost per daily-unique inventory user is EUR 10.
+- **AND** cost per first-time signed user is EUR 10.
 
 ### Requirement: native impression ownership
 
@@ -74,8 +82,9 @@ present. A manual Meta row for the same date and platform SHALL NOT be added bes
 ### Requirement: product inventory snapshots are deduplicated before display
 
 The pipeline SHALL count each inventory once on its earliest creation date and at most once
-on the earliest `finalized` snapshot date. It SHALL NOT expose inventory or owner IDs in
-analytical output.
+on the earliest `finalized` snapshot date. It SHALL count each owner once on the owner's
+earliest finalized inventory date. It SHALL NOT expose inventory or owner IDs in analytical
+output.
 
 #### Scenario: one inventory has draft and repeated finalized snapshots
 
@@ -84,8 +93,9 @@ analytical output.
 
 ### Requirement: product totals do not inherit acquisition filters
 
-Inventory created/signed series SHALL be labelled product-wide and SHALL remain independent
-of media-source and platform filters because the input provides no attribution join key.
+Inventory created/signed series SHALL remain independent of media-source and platform
+filters because the input provides no attribution join key. Their labels SHALL stay concise;
+the independence rule belongs in the panel explanation rather than the legend.
 
 #### Scenario: Apple Ads is isolated
 
