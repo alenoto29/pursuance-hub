@@ -4,12 +4,15 @@
 (function () {
   const DATA = window.__PAID_DAILY__;
   const rows = DATA.daily_rows;
+  const storeImpressionRows = DATA.store_impression_rows || [];
 
   const CHANNEL_COLOR = {
     "Apple Ads": "var(--source-apple)",
     "Google App Campaigns": "var(--source-google)",
     "Meta": "var(--source-meta)",
     "Organic": "var(--source-organic)",
+    "Google Play Store": "var(--store-play)",
+    "App Store": "var(--store-app)",
   };
   const OTHER = "var(--muted-mark)";
   const colorOf = (channel) => CHANNEL_COLOR[channel] || OTHER;
@@ -162,6 +165,7 @@
     const titles = {
       "chart-installs": `Installs per ${unit}`,
       "chart-spend": `Spend per ${unit}`,
+      "chart-impressions": `Impressions per ${unit}`,
       "chart-cpi": `CPI per ${unit}`,
       "chart-events": `Users by funnel stage per ${unit}`,
       "chart-funnel-drop": `Install → inventory conversion per ${unit}`,
@@ -666,17 +670,26 @@
       : [];
   }
 
-  function coveredCostPerInventory(list) {
+  function coveredInventoryCosts(list) {
     const coverage = eventCoverage(rows);
     const paid = list.filter((row) => row.is_paid && num(row.spend_eur) !== null);
     if (!coverage || paid.some((row) => row.date < coverage.from || row.date > coverage.to)) {
-      return { spend: null, inventory: null, value: null };
+      return { spend: null, units: null, dailyUniqueUsers: null, perUnit: null, perDailyUniqueUser: null };
     }
     const covered = inventoryCoveredRows(list);
-    if (!covered.length) return { spend: null, inventory: null, value: null };
+    if (!covered.length) {
+      return { spend: null, units: null, dailyUniqueUsers: null, perUnit: null, perDailyUniqueUser: null };
+    }
     const spend = sumMeasured(covered.filter((row) => row.is_paid).map((row) => row.spend_eur));
-    const inventory = sumMeasured(covered.map((row) => userValue(row, "credit_used")));
-    return { spend, inventory, value: div(spend, inventory) };
+    const units = sumMeasured(covered.map((row) => num(row.credit_used_events)));
+    const dailyUniqueUsers = sumMeasured(covered.map((row) => userValue(row, "credit_used")));
+    return {
+      spend,
+      units,
+      dailyUniqueUsers,
+      perUnit: div(spend, units),
+      perDailyUniqueUser: div(spend, dailyUniqueUsers),
+    };
   }
 
   function ratioMap(numerator, denominator, periods, multiplier = 1) {
@@ -873,7 +886,7 @@
     const inventory = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const purchasers = sumMeasured(list.map((row) => userValue(row, "af_purchase")));
     const revenue = sumMeasured(list.map((row) => row.revenue_eur));
-    const coveredCost = coveredCostPerInventory(list);
+    const coveredCost = coveredInventoryCosts(list);
     return {
       label,
       spend,
@@ -883,7 +896,8 @@
       purchasers,
       revenue,
       cpi: paidInstalls !== null && paidInstalls >= 3 ? div(spend, paidInstalls) : null,
-      costPerInventory: coveredCost.value,
+      costPerInventoryUnit: coveredCost.perUnit,
+      costPerDailyUniqueInventoryUser: coveredCost.perDailyUniqueUser,
       roi: spend && revenue !== null ? (revenue - spend) / spend : null,
     };
   }
@@ -915,7 +929,8 @@
       { label: "Credit purchasers", key: "purchasers", format: int },
       { label: "Revenue", key: "revenue", format: eur },
       { label: "Paid CPI", key: "cpi", format: eur },
-      { label: "Cost / inventory", key: "costPerInventory", format: eur },
+      { label: "Cost / inventory unit", key: "costPerInventoryUnit", format: eur },
+      { label: "Cost / daily-unique inventory user", key: "costPerDailyUniqueInventoryUser", format: eur },
       { label: "ROI (unit)", key: "roi", format: FORMAT_ROI_UNIT.value, mixed: true },
     ];
     const table = document.createElement("table");
@@ -993,6 +1008,35 @@
       ),
     }));
     drawPanel("chart-spend", periods, spendSeries, FORMAT_EUR, "stacked");
+
+    const impressionSeries = channels.filter((channel) => channel !== "Organic").map((channel) => ({
+      key: "impressions:" + channel,
+      label: channel,
+      color: colorOf(channel),
+      byPeriod: byPeriodFor(
+        list.filter((row) => row.channel_display === channel),
+        periods,
+        (row) => num(row.impressions),
+      ),
+    }));
+    const bounds = selectedBounds();
+    const visibleStoreImpressions = storeImpressionRows.filter((row) => (
+      (state.platform === "all" || row.platform === state.platform)
+      && (!bounds.from || (row.date >= bounds.from && row.date <= bounds.to))
+    ));
+    [...new Set(visibleStoreImpressions.map((row) => row.source_display))].forEach((source) => {
+      impressionSeries.push({
+        key: "impressions:" + source,
+        label: source,
+        color: colorOf(source),
+        byPeriod: byPeriodFor(
+          visibleStoreImpressions.filter((row) => row.source_display === source),
+          periods,
+          (row) => num(row.impressions),
+        ),
+      });
+    });
+    drawPanel("chart-impressions", periods, impressionSeries, FORMAT_INT, "line");
 
     moneyPanel(periods, paidRows, organicRows);
 
@@ -1118,22 +1162,37 @@
     const coveredRows = inventoryCoveredRows(list);
     const coveredPaidRows = coveredRows.filter((row) => row.is_paid);
     const spendAll = byPeriodFor(coveredPaidRows, periods, (row) => num(row.spend_eur));
+    const inventoryUnits = byPeriodFor(coveredRows, periods, (row) => num(row.credit_used_events));
     const inventoryUsers = byPeriodFor(coveredRows, periods, (row) => userValue(row, "credit_used"));
-    const costPerInventory = ratioMap(spendAll, inventoryUsers, periods);
-    const inventorySeries = [{
-      key: "inventory:cost",
-      label: "cost per inventory",
-      color: "var(--mixed)",
-      byPeriod: costPerInventory,
-      format: FORMAT_EUR,
-    }];
+    const costPerInventoryUnit = ratioMap(spendAll, inventoryUnits, periods);
+    const costPerDailyUniqueUser = ratioMap(spendAll, inventoryUsers, periods);
+    const inventorySeries = [
+      {
+        key: "inventory:cost-unit",
+        label: "cost per inventory unit",
+        color: "var(--mixed)",
+        byPeriod: costPerInventoryUnit,
+        format: FORMAT_EUR,
+      },
+      {
+        key: "inventory:cost-user",
+        label: "cost per daily-unique inventory user",
+        color: "var(--event-inventory)",
+        byPeriod: costPerDailyUniqueUser,
+        format: FORMAT_EUR,
+      },
+    ];
     const inventoryTooltip = [
       {
         key: "inventory:spend", label: "paid cost inside inventory coverage", color: "var(--metric-spend)",
         byPeriod: spendAll, format: FORMAT_EUR,
       },
       {
-        key: "inventory:users", label: "inventory unique users (all active sources)", color: "var(--event-inventory)",
+        key: "inventory:units", label: "inventory units (credit_used events)", color: "var(--mixed)",
+        byPeriod: inventoryUnits, format: FORMAT_INT,
+      },
+      {
+        key: "inventory:users", label: "daily-unique inventory users (all active sources)", color: "var(--event-inventory)",
         byPeriod: inventoryUsers, format: FORMAT_INT,
       },
       ...inventorySeries,
@@ -1143,12 +1202,12 @@
     });
 
     summaryTable(list);
-    const bounds = selectedBounds();
+    const selected = selectedBounds();
     const custom = state.from && state.to ? " · custom range" : "";
     const activeSources = availableSources.filter((source) => state.sources.has(source));
     document.getElementById("slice").textContent =
       `${periods.length} ${GRAIN_LABEL[state.grain]}${periods.length === 1 ? "" : "s"} · ` +
-      `${bounds.from || "—"} → ${bounds.to || "—"} · platform: ${state.platform} · ` +
+      `${selected.from || "—"} → ${selected.to || "—"} · platform: ${state.platform} · ` +
       `sources: ${activeSources.length ? activeSources.join(", ") : "none"}${custom}`;
   }
 

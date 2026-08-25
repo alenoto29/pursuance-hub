@@ -9,8 +9,9 @@ Dashboard giornaliera standalone per Paid EDL Francia. La pipeline genera un uni
 HTML interattivo, senza backend e senza asset esterni. La versione condivisibile è
 pubblicata su Cloudflare Pages e protetta con Cloudflare Access + One-time PIN.
 
-Leggere anche `README.md` e `references/input-contracts.md` prima di modificare
-codice o dati.
+Leggere **sempre** `DASHBOARD.md` prima di modificare codice, dati o copy. È la
+memoria canonica richiesta da Alessandro per obiettivi, stato, source of truth,
+formule e limiti. Leggere anche `references/input-contracts.md` per gli schemi.
 
 ## Aggiornare la dashboard
 

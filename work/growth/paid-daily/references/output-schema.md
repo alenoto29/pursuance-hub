@@ -11,7 +11,7 @@
 | Attribuzione | `installs_af`, `install_gap_pct` |
 | Eventi | `<evento>_events` e `<evento>_users` per `af_complete_registration`, `credit_used`, `af_purchase` |
 | Ricavi | `revenue_eur`, `purchased_credits` |
-| Derivate | `cpi_eur` (su `installs`), `cpi_attributed_eur` (su `installs_af`), `cost_per_<evento>_eur`, `revenue_per_install_eur`, `roas_daily_activity` |
+| Derivate | `cpi_eur` (su `installs`), `cpi_attributed_eur` (su `installs_af`), `cost_per_<evento>_eur`, `cost_per_credit_used_user_eur`, `revenue_per_install_eur`, `roas_daily_activity` |
 | Qualità | `flags` (lista separata da `;`) |
 
 `campaign_key` = ID campagna se presente, altrimenti nome normalizzato (casefold + spazi collassati), altrimenti `__no_campaign__`.
@@ -34,14 +34,16 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
 - **Granularità:** Day usa la data; Week usa settimane ISO lunedì-domenica; Month usa mesi di calendario. I bucket ai bordi del range possono essere parziali e vengono dichiarati nel tooltip.
 - **Funnel users:** usa `installs_af` per gli install e le colonne `<evento>_users` per registrazioni, inventory users e credit purchasers. Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno zero misurato: Day mantiene quindi la serie continua e Week/Month calcolano la media giornaliera includendo gli zeri, non un falso totale di periodo. Fuori dalla finestra il valore resta `None`.
 - **Install → inventory drop:** `1 - credit_used_users / installs_af`, espresso in percentuale. Il denominatore resta AppsFlyer per mantenere la stessa base degli eventi; il tooltip mostra entrambi i conteggi.
-- **Cost per inventory:** sul bucket è `somma spend delle source paid attive / somma credit_used_users giornalieri di tutte le source attive`. Le inventory Organic entrano nel denominatore pur avendo costo nullo; il tooltip dichiara cost e denominatore.
+- **Cost per inventory unit:** `somma spend paid / somma credit_used_events` sulla finestra coperta.
+- **Cost per daily-unique inventory user:** `somma spend paid / somma credit_used_users`. È una somma di unici giornalieri, non deduplica persone tra giorni. In entrambe le metriche le inventory Organic entrano nel denominatore se la source è attiva; tooltip e tabella mantengono i due denominatori separati.
+- **Impressions:** Apple/Google/Meta vengono dalle righe native paid; Google Play/App Store da `store_impression_rows`, dataset separato perché ha grana store × giorno. Una serie assente non viene disegnata.
 - **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-1.0`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI, in unità (`3.4`, non `340%`).
 - **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.
 - **Source summary table:** aggrega le stesse righe filtrate per `channel_display`, più un totale. `user_referral` resta nei CSV/JSON ma non viene incluso nel payload del dashboard condiviso finché la source non è definita.
 
 ## `daily_latest.json`
 
-Le stesse righe più: `coverage` (quale metrica è misurabile a quale grana e perché no), `limits` (i vincoli di lettura, in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichiarato), `counters` (duplicati, righe fuori scope), `notes` (es. `timezone_mismatch`).
+Le stesse righe più: `store_impression_rows` (giorno × store, separato dalla fact table paid), `coverage` (quale metrica è misurabile a quale grana e perché no), `limits` (i vincoli di lettura, in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichiarato), `counters` (duplicati, righe fuori scope), `notes` (es. `timezone_mismatch`).
 
 ## Garanzie di privacy
 

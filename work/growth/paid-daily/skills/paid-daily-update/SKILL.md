@@ -56,6 +56,13 @@ inventa dati: se un export manca, si ferma.
   repo. `privacy_scan()` difende gli output, non gli input.
 - **BigQuery è WIP** (deciso 2026-08-03): i CSV del DB prodotto non entrano ancora
   nella pipeline. Restano in `~/paid-daily-exports/bq-wip/`.
+- **Google `Conversions` non sono install.** Su Android includono anche le in-app
+  actions. Il parser usa `Installs` o l'intero implicito da `Cost / Install`; il
+  classifier riconcilia il totale col report campagne e blocca un mismatch.
+- **Le store impression hanno nomi precisi.** Google Play `Total impressions` e App
+  Store `Impressions` sono accettate; install clicks, visitors, page views e device/user
+  impressions non sono sostituti. Finché i primi sample non sono validati restano
+  opzionali e `not_available`.
 - **La pagina coorte è uno snapshot statico.** `static/cohort.html` è mantenuto a
   mano e copiato senza trasformazioni in `outputs/cohort.html` durante il render.
   La data dello snapshot deve restare visibile: non presentarla come aggiornata
@@ -79,7 +86,7 @@ inventa dati: se un export manca, si ferma.
 
 > Ho scaricato tutto, aggiorna la dash paid
 
-Atteso: report di classificazione 11/11, manifest scritto, test verdi, pipeline
+Atteso: report di classificazione 11/11 fonti core, manifest scritto, test verdi, pipeline
 completa, deploy delle due pagine, quattro `302`, riepilogo col delta contro il run precedente.
 
 ## Input

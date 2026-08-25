@@ -123,7 +123,21 @@
     "manual_revenue": {
       "path": "/absolute/path/manual_revenue.csv",
       "provenance": "transcribed from AppsFlyer revenue chart, days after the raw export window"
-    }
+    },
+    "store_impressions": [
+      {
+        "path": "/absolute/path/google_play_total_impressions.csv",
+        "source": "Google Play Store",
+        "platform": "android",
+        "timezone": "source_default"
+      },
+      {
+        "path": "/absolute/path/app_store_impressions.csv",
+        "source": "App Store",
+        "platform": "ios",
+        "timezone": "source_default"
+      }
+    ]
   },
   "dashboard_rows": 120,
   "date_end": "2026-07-28",

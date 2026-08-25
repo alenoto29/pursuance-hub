@@ -27,6 +27,10 @@ FORBIDDEN = ("appsflyer id", "customer user id", "advertising id", "idfa", "idfv
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 EVENTS = ("af_complete_registration", "credit_used", "af_purchase")
 PAID_CHANNELS = ("Apple Ads", "Google App Campaigns", "Meta")
+STORE_IMPRESSION_SOURCES = {
+    "Google Play Store": "android",
+    "App Store": "ios",
+}
 EXCLUDED_MEDIA_SOURCES = frozenset({"internal", "1"})
 NO_CAMPAIGN = "__no_campaign__"
 
@@ -100,7 +104,7 @@ def num(value, field="value"):
     if value is None:
         return None
     text = str(value).strip().replace("€", "").replace("%", "").replace(",", "").replace("\xa0", "").strip()
-    if text in ("", "--", "-", "N/A", "n/a", "None", "null"):
+    if text in ("", "--", "-", "—", "N/A", "n/a", "None", "null"):
         return None
     try:
         return float(text)
@@ -216,14 +220,33 @@ def parse_google_daily(paths, platform_declared):
                 "date": day, "platform": platform_declared, "channel": "Google App Campaigns",
                 "campaign_id": None, "campaign_name": None,
                 "spend": None, "impressions": None, "clicks": None, "installs_native": None,
-                "cost_grain": "account_day", "timezone": "account_default",
+                "cost_per_install": None, "cost_grain": "account_day",
+                "timezone": "account_default", "source_flags": [],
             })
             for column, field in (("Cost", "spend"), ("Impr.", "impressions"),
-                                  ("Clicks", "clicks"), ("Conversions", "installs_native")):
+                                  ("Clicks", "clicks"), ("Installs", "installs_native"),
+                                  ("Cost / Install", "cost_per_install")):
                 if column in row:
                     value = num(row[column], f"google {column}")
                     if value is not None:
                         record[field] = value
+    for record in merged.values():
+        # `Conversions` is not an install metric: on Android it includes in-app
+        # actions. When the daily chart omits Installs, its explicit Cost / Install
+        # metric reconstructs the integer count and is checked against the exact
+        # campaign-period install total by the update workflow.
+        if record["installs_native"] is None:
+            spend = record["spend"]
+            cpi = record.pop("cost_per_install")
+            if spend == 0:
+                record["installs_native"] = 0.0
+            elif spend is not None and cpi:
+                record["installs_native"] = float(round(spend / cpi))
+                record["source_flags"].append("installs_derived_from_cost_per_install")
+            elif spend is not None:
+                record["installs_native"] = 0.0
+        else:
+            record.pop("cost_per_install")
     return sorted(merged.values(), key=lambda r: r["date"])
 
 
@@ -336,8 +359,74 @@ def parse_af_partners_daily(path, platform_declared, aliases, catalogue):
         credits, mismatch = catalogue_credits(purchase_revenue, catalogue) if purchase_revenue else (None, False)
         record["purchased_credits"] = credits
         record["catalogue_mismatch"] = mismatch
+        # AppsFlyer sometimes emits empty sentinel rows with the literal strings
+        # `None`/`None`. They are not an acquisition source and only create a fake
+        # dashboard filter. Preserve any non-zero row for investigation.
+        measured = [record["installs_af"], record["revenue_eur"]]
+        for event in EVENTS:
+            measured.extend((record[f"{event}_users"], record[f"{event}_events"]))
+        if (source.strip().casefold() == "none"
+                and row["Campaign (c)"].strip().casefold() == "none"
+                and all(value in (None, 0) for value in measured)):
+            continue
         records.append(record)
     return records
+
+
+def parse_store_impressions(path, source_declared, platform_declared):
+    """Strict daily-total contract for Google Play/App Store discovery impressions.
+
+    Store exports have a different grain from paid campaign rows, so they stay in a
+    separate dataset. Clicks, visitors and page views are deliberately not accepted as
+    aliases for impressions.
+    """
+    expected_platform = STORE_IMPRESSION_SOURCES.get(source_declared)
+    if expected_platform is None:
+        raise InputError(f"store_impressions unknown source: {source_declared!r}")
+    if platform_declared != expected_platform:
+        raise InputError(
+            f"store_impressions {source_declared} must declare platform {expected_platform}"
+        )
+    rows = read_table(path)
+    if not rows:
+        return []
+    columns = set(rows[0])
+    wrong_metrics = {
+        "Unique user install clicks", "Store listing visitors", "Product Page Views",
+        "Device impressions", "User impressions",
+    }
+    found_wrong = sorted(columns & wrong_metrics)
+    metric = next((name for name in ("Total impressions", "Impressions", "impressions")
+                   if name in columns), None)
+    date_column = "Date" if "Date" in columns else ("date" if "date" in columns else None)
+    if metric is None:
+        detail = f"; found wrong metric(s): {', '.join(found_wrong)}" if found_wrong else ""
+        raise InputError(f"store_impressions requires Total impressions/Impressions{detail}")
+    if date_column is None:
+        raise InputError("store_impressions missing Date column")
+    unsupported_dimensions = columns & {
+        "Traffic source", "Country/region", "Country", "Search term", "UTM source",
+        "UTM campaign", "Page Type", "Source Type",
+    }
+    if unsupported_dimensions:
+        raise InputError(
+            "store_impressions must be a daily total without breakdown columns: "
+            + ", ".join(sorted(unsupported_dimensions))
+        )
+    parsed = []
+    for row in rows:
+        raw_date = row[date_column].strip()
+        try:
+            day = datetime.strptime(raw_date, "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            day = parse_date(raw_date, "store impression date")
+        parsed.append({
+            "date": day,
+            "source_display": source_declared,
+            "platform": platform_declared,
+            "impressions": num0(row[metric], "store impressions"),
+        })
+    return parsed
 
 
 def parse_manual_cost(path):
@@ -529,6 +618,21 @@ def stage_ingest(config_path):
     if not gathered:
         manifest["lineage"]["af_partners_daily"] = {"status": "not_available"}
 
+    store_impressions = []
+    for entry in sources.get("store_impressions", []):
+        records = parse_store_impressions(
+            entry["path"], entry["source"], entry["platform"]
+        )
+        store_impressions.extend(records)
+        lineage(
+            f"store_impressions::{entry['source']}", entry["path"], len(records),
+            {"source_declared": entry["source"], "platform_declared": entry["platform"],
+             "timezone": entry.get("timezone", "unknown")},
+        )
+    manifest["data"]["store_impressions"] = store_impressions
+    if not store_impressions:
+        manifest["lineage"]["store_impressions"] = {"status": "not_available"}
+
     purchases = sources.get("af_daily_purchase_count")
     if purchases:
         records = parse_af_purchase_daily(purchases["path"])
@@ -712,6 +816,7 @@ def stage_normalize(config_path):
         "partners_window": data.get("af_partners_window"),
         "google_campaign_period": data["google_campaign_period"],
         "purchase_daily_total": data["af_daily_purchase_count"],
+        "store_impressions": data.get("store_impressions", []),
         "counters": dict(counters),
         "lineage": ingest["lineage"],
         "notes": ingest["notes"],
@@ -842,7 +947,11 @@ def stage_analyze(config_path):
         for event in EVENTS:
             # event counts where the raw export supplies them, unique users where only the
             # transcribed charts do; `events_basis` says which reading a row carries
-            row[f"cost_per_{event}_eur"] = safe_div(spend, row[f"{event}_events"] or row[f"{event}_users"])
+            denominator = row[f"{event}_events"]
+            if denominator is None and event != "credit_used":
+                denominator = row[f"{event}_users"]
+            row[f"cost_per_{event}_eur"] = safe_div(spend, denominator)
+        row["cost_per_credit_used_user_eur"] = safe_div(spend, row["credit_used_users"])
         row["roas_daily_activity"] = safe_div(row["revenue_eur"], spend)
         row["revenue_per_install_eur"] = safe_div(row["revenue_eur"], row["installs"])
         if row["installs_native"] and row["installs_af"] is not None:
@@ -900,6 +1009,10 @@ def stage_analyze(config_path):
 
     period = _period_table(n, config)
     daily_totals = _daily_totals(finalized)
+    store_impression_rows = n.get("store_impressions", [])
+    if date_end:
+        store_impression_rows = [row for row in store_impression_rows if row["date"] <= date_end]
+    store_impression_rows.sort(key=lambda row: (row["date"], row["platform"], row["source_display"]))
     result = {
         "run_date": run_date,
         "currency": "EUR",
@@ -907,11 +1020,12 @@ def stage_analyze(config_path):
         "daily_rows": finalized,
         "period_rows": period,
         "daily_totals": daily_totals,
+        "store_impression_rows": store_impression_rows,
         "purchase_daily_total_crosscheck": n["purchase_daily_total"],
         "counters": n["counters"],
         "lineage": n["lineage"],
         "notes": n["notes"],
-        "coverage": _coverage(n, finalized),
+        "coverage": _coverage(n, finalized, store_impression_rows),
         "limits": LIMITS,
     }
     write_json(TMP / "02_analyze.json", result)
@@ -1014,29 +1128,50 @@ def _daily_totals(rows):
     return [{"date": date, **values} for date, values in sorted(totals.items())]
 
 
-def _coverage(n, rows):
+def _coverage(n, rows, store_impression_rows=None):
     """What is actually measurable today, per metric and grain. Drives the honest part of the dashboard."""
-    has_paid_daily_events = any(row["is_paid"] and row["af_purchase_events"] is not None for row in rows)
+    store_impression_rows = store_impression_rows or []
+    has_paid_daily_events = any(
+        row["is_paid"] and any(
+            row[f"{event}_events"] is not None or row[f"{event}_users"] is not None
+            for event in EVENTS
+        ) for row in rows
+    )
+    has_paid_daily_revenue = any(row["is_paid"] and row["revenue_eur"] is not None for row in rows)
+    impression_sources = {row["source_display"] for row in store_impression_rows}
     return [
         {"metric": "spend", "grain": "day x campaign", "status": "partial",
          "detail": "Apple Ads daily per campaign; Google Ads daily only at account level, campaign split only as a period total."},
         {"metric": "impressions / clicks", "grain": "day x campaign", "status": "partial",
-         "detail": "Apple daily; Google daily account level."},
+         "detail": "Apple Ads daily by campaign; Google Ads daily by platform. Meta is unavailable in the current spend-only file."},
+        {"metric": "store impressions", "grain": "day x store", "status": (
+            "available" if impression_sources == set(STORE_IMPRESSION_SOURCES)
+            else "partial" if impression_sources else "not_available"
+         ), "detail": "Google Play Store: " + (
+             "available" if "Google Play Store" in impression_sources else "not_available"
+         ) + "; App Store: " + (
+             "available" if "App Store" in impression_sources else "not_available"
+         ) + ". Store clicks, visitors and page views are not substituted."},
         {"metric": "installs (native)", "grain": "day x campaign", "status": "partial",
-         "detail": "Apple Installs (Total) daily; Google reports Conversions, not installs."},
+         "detail": "Apple Installs (Total) daily. Google daily installs use the Installs column when present, otherwise the integer implied by Cost / Install; Conversions are never treated as installs."},
         {"metric": "installs (paid)", "grain": "day x campaign", "status": "available",
          "detail": "Taken from the platform export, which is authoritative for paid delivery. The AppsFlyer count is kept beside it as the attribution view, not as the install count."},
         {"metric": "installs (organic)", "grain": "day x media source", "status": "available",
          "detail": "AppsFlyer only — organic has no native counterpart. The dashboard export carries no campaign dimension."},
         {"metric": "events (registration / credit_used / purchase)", "grain": "day",
          "status": "available_organic_only" if not has_paid_daily_events else "available",
-         "detail": "Raw export permission covers organic only, so paid daily events are unavailable; paid events exist at period grain in the partners report."},
-        {"metric": "revenue", "grain": "day", "status": "available_organic_only",
-         "detail": "Same permission limit as events."},
+         "detail": "AppsFlyer Partners daily supplies paid and organic events on activity dates." if has_paid_daily_events
+                   else "Only organic raw events are available."},
+        {"metric": "revenue", "grain": "day",
+         "status": "available" if has_paid_daily_revenue else "available_organic_only",
+         "detail": "AppsFlyer Partners daily supplies paid and organic gross revenue on activity dates." if has_paid_daily_revenue
+                   else "Only organic revenue is available."},
         {"metric": "cost per credit_used", "grain": "period x campaign", "status": "available",
          "detail": "Native spend over the partners-report window divided by credit_used from AppsFlyer."},
-        {"metric": "cost per credit_used", "grain": "day x campaign", "status": "blocked",
-         "detail": "Needs raw or cohort event export for non-organic traffic."},
+        {"metric": "cost per credit_used", "grain": "day x media source", "status": (
+            "available" if has_paid_daily_events else "blocked"
+         ), "detail": "Paid spend divided separately by AppsFlyer credit_used event count and daily-unique users. Google daily cost remains platform-level, not campaign-level."
+                   if has_paid_daily_events else "Needs a paid daily event source."},
     ]
 
 
@@ -1079,7 +1214,8 @@ DAILY_FIELDS = ["date", "platform", "channel_display", "media_source_raw", "camp
                 "credit_used_events", "credit_used_users", "af_purchase_events", "af_purchase_users",
                 "revenue_eur", "purchased_credits", "events_basis", "cpi_eur", "cpi_attributed_eur",
                 "cost_per_af_complete_registration_eur", "cost_per_credit_used_eur",
-                "cost_per_af_purchase_eur", "revenue_per_install_eur", "roas_daily_activity", "flags"]
+                "cost_per_credit_used_user_eur", "cost_per_af_purchase_eur",
+                "revenue_per_install_eur", "roas_daily_activity", "flags"]
 
 PERIOD_FIELDS = ["channel_display", "media_source_raw", "campaign_key", "campaign_variants", "is_paid",
                  "period_start", "period_end", "cost_grain", "native_spend_eur", "cost_appsflyer_side_eur",
@@ -1131,12 +1267,13 @@ def _fmt(value, digits=2, dash="—"):
 PANELS = [
     ("chart-installs", "Installs per day", "Platform export on paid channels (the source of truth for delivery), AppsFlyer on organic. Stacked by channel."),
     ("chart-spend", "Spend per day", "Native platform spend, stacked by channel. Organic has no cost and is absent by construction."),
+    ("chart-impressions", "Impressions per day", "Native ad-platform and store-console impressions. Missing series stay absent; clicks, visitors and page views are never substituted."),
     ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars. ROI is (paid + Organic revenue − spend) / spend and is shown in units: 3.4 means 340%."),
     ("chart-gap", "AppsFlyer attribution coverage", "Native and AppsFlyer paid installs are daily bars; the single line is attributed installs / platform installs. The weighted rate is not capped at 100%."),
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users by funnel stage per day", "Grouped columns compare AppsFlyer installs, registrations, inventory users and credit purchasers. Inside the measured event window, a missing event row is an explicit zero; Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-credit", "Cost per inventory", "Paid-source cost inside the measured inventory window divided by observed inventory unique users from the active sources. Spend outside inventory coverage is excluded."),
+    ("chart-credit", "Cost per inventory unit & daily-unique user", "Paid-source cost inside the measured inventory window divided separately by credit_used events and daily-unique credit_used users. Spend outside inventory coverage is excluded."),
 ]
 
 STYLE = """
@@ -1144,6 +1281,7 @@ STYLE = """
   --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
   --grid:#e1e0d9; --axis:#c3c2b7; --line:rgba(11,11,11,.10);
   --source-apple:#2a78d6; --source-google:#e86632; --source-meta:#5264d9; --source-organic:#1b9d70;
+  --store-play:#34884b; --store-app:#6b7785;
   --event-install:#bc8700; --event-registration:#008c95; --event-inventory:#c04482; --event-purchase:#606875;
   --mixed:#642f88; --metric-spend:#484b52; --metric-revenue:#c77a1f; --muted-mark:#898781;
   --warn:#fff8e2; --warn-line:#e8d59a;
@@ -1152,6 +1290,7 @@ STYLE = """
   --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
   --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
+  --store-play:#53ae68; --store-app:#9da7b2;
   --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
   --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
   --warn:#2b2617; --warn-line:#5c4f24;
@@ -1160,6 +1299,7 @@ STYLE = """
   --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
   --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
+  --store-play:#53ae68; --store-app:#9da7b2;
   --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
   --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
   --warn:#2b2617; --warn-line:#5c4f24;
@@ -1287,9 +1427,25 @@ def build_dashboard(data, config):
         row for row in data["daily_rows"]
         if str(row.get("channel_display", "")).casefold() != "user_referral"
     ]
-    payload = json.dumps({"daily_rows": rows}, default=str).replace("</", "<\\/")
+    payload = json.dumps({
+        "daily_rows": rows,
+        "store_impression_rows": data.get("store_impression_rows", []),
+    }, default=str).replace("</", "<\\/")
     runtime = (ROOT / "dashboard.js").read_text(encoding="utf-8")
     panels = "".join(_panel_html(*panel) for panel in PANELS)
+    impression_coverage = [
+        item for item in data.get("coverage", [])
+        if item.get("metric") in ("impressions / clicks", "store impressions")
+    ]
+    coverage_items = "".join(
+        f"<li><strong>{html.escape(item['metric'])}:</strong> "
+        f"{html.escape(item['detail'])}</li>"
+        for item in impression_coverage
+    )
+    coverage_note = (
+        "<details class='data-status'><summary>Data coverage · impression gaps are explicit</summary>"
+        f"<ul>{coverage_items}</ul></details>" if coverage_items else ""
+    )
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1302,6 +1458,7 @@ def build_dashboard(data, config):
 <h1>App EDL performances</h1>
 <p class='updated'>Last updated: {html.escape(_long_date(data['run_date']))} · Data through: {html.escape(_long_date(config.get('date_end')))}</p>
 <p class='lede'>Installs and in-app events come from AppsFlyer; paid media costs come from each active ad platform. EUR · France · iOS and Android. Descriptive monitoring only — no verdicts.</p>
+{coverage_note}
 
 <div class='controls'>
   <div class='group'><span class='name'>Range</span>

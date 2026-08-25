@@ -49,6 +49,7 @@ OPTIONAL = (
     "af_partners_period", "af_daily_purchase_count",
     "af_raw_organic_installs", "af_raw_organic_events",
     "manual_apple_cost", "manual_events", "manual_revenue",
+    "google_play_impressions", "app_store_impressions",
 )
 # Exports Alessandro also downloads but the pipeline does not read: named so the
 # report says "not used" instead of crying "unknown file".
@@ -94,6 +95,11 @@ def signature(path):
         return "google_campaign_period"
 
     cols = _header_set(first)
+    if {"Date", "Total impressions"} <= cols:
+        return "google_play_impressions"
+    if {"Date", "Impressions"} <= cols and not any(
+            cell.startswith("Media Source") for cell in cols):
+        return "app_store_impressions"
     # Partners report first: it also carries Date and Clicks, and would otherwise be
     # mistaken for a Google chart export. A Date column makes it the daily variant.
     if any(cell.startswith("Media Source (pid)") for cell in cols):
@@ -378,6 +384,7 @@ DATE_COLUMN = {
     "af_daily_installs_ios": "Date", "af_daily_installs_android": "Date",
     "af_daily_purchase_count": "Date", "manual_apple_cost": "date",
     "manual_events": "date", "manual_revenue": "date",
+    "google_play_impressions": "Date", "app_store_impressions": "Date",
 }
 
 
@@ -460,6 +467,37 @@ def google_vintage_conflict(found, date_end):
         conflicts.extend((day, clicks[day], impr[day])
                          for day in clicks.keys() & impr.keys() if clicks[day] != impr[day])
     return sorted(conflicts)
+
+
+def google_install_reconciliation(found):
+    """Daily Cost / Install-derived counts must equal the period report's Installs."""
+    issues = []
+    for platform in ("ios", "android"):
+        daily_key = f"google_daily_clicks_{platform}"
+        period_key = f"google_campaign_period_{platform}"
+        if daily_key not in found or period_key not in found:
+            continue
+        _names, _totals, window = _google_report(found[period_key])
+        derived = 0
+        with found[daily_key].open(encoding="utf-8-sig", errors="replace") as handle:
+            for row in csv.DictReader(handle):
+                day = _loose_date(row.get("Date") or "")
+                if window and day and not (window[0] <= day <= window[1]):
+                    continue
+                installs = _money(row.get("Installs"))
+                if installs is None:
+                    cost = _money(row.get("Cost"))
+                    cpi = _money(row.get("Cost / Install"))
+                    installs = round(cost / cpi) if cost is not None and cpi else 0
+                derived += installs
+        with found[period_key].open(encoding="utf-8-sig", errors="replace") as handle:
+            rows = list(csv.DictReader(list(handle)[2:]))
+        exact = sum(_money(row.get("Installs")) or 0 for row in rows
+                    if not (row.get("Campaign status") or "").strip().startswith("Total")
+                    and not (row.get("Campaign") or "").startswith("Total"))
+        if derived != exact:
+            issues.append((platform, derived, exact))
+    return issues
 
 
 def stage(found, staging_dir, dry_run=False):
@@ -555,6 +593,18 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
             "path": str(META_COST_ESTIMATE),
             "provenance": "Meta Ads Manager daily export for iOS; Android manual value retained",
         }
+    store_impressions = []
+    for key, source, platform in (
+        ("google_play_impressions", "Google Play Store", "android"),
+        ("app_store_impressions", "App Store", "ios"),
+    ):
+        if key in staged:
+            store_impressions.append({
+                "path": str(staged[key]), "source": source, "platform": platform,
+                "timezone": "source_default",
+            })
+    if store_impressions:
+        optional["store_impressions"] = store_impressions
     return config
 
 
@@ -614,6 +664,7 @@ def main():
     print(report(found, unknown, ambiguous, unused, rejected, not_wired, missing, spans))
 
     conflicts = google_vintage_conflict(found, date_end)
+    install_issues = google_install_reconciliation(found)
     if stale or conflicts or rejected:
         print("")
     for key, last, name in stale:
@@ -624,9 +675,12 @@ def main():
         for day, left, right in conflicts[:5]:
             print(f"            {day}  clicks-export {left}  vs  impr-export {right}")
         print("            Re-export both from the same screen in one go.")
+    for platform, daily, period in install_issues:
+        print(f"CONFLICT  Google {platform} daily installs resolve to {daily}, "
+              f"but the campaign report says {period}.")
     # A rejected file never blocks: it is a download we correctly refuse to use, and if
     # refusing it left a real gap the missing-source check has already fired.
-    if missing or ambiguous or conflicts:
+    if missing or ambiguous or conflicts or install_issues:
         return 1
 
     staging_dir = STAGING_ROOT / run_date

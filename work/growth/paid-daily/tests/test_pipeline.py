@@ -44,6 +44,7 @@ class PrimitiveTests(unittest.TestCase):
     def test_missing_number_is_none_not_zero(self):
         self.assertIsNone(pd.num("N/A"))
         self.assertIsNone(pd.num(" -- "))
+        self.assertIsNone(pd.num("—"))
         self.assertIsNone(pd.num(""))
         self.assertEqual(pd.num("€20.08"), 20.08)
         self.assertEqual(pd.num("1,534"), 1534.0)
@@ -258,10 +259,15 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Native and AppsFlyer paid installs are daily bars", rendered)
         self.assertIn("a missing event row is an explicit zero", rendered)
         self.assertIn("(daily[date] ?? 0)", rendered)
-        self.assertIn("Cost per inventory", rendered)
+        self.assertIn("Cost per inventory unit &amp; daily-unique user", rendered)
         self.assertIn("paid cost inside inventory coverage", rendered)
         self.assertIn("paid.some((row) => row.date < coverage.from", rendered)
         self.assertIn("const onlyThis = state.sources.size === 1", rendered)
+        self.assertIn("Native ad-platform and store-console impressions", rendered)
+        self.assertIn('"store_impression_rows": []', rendered)
+        self.assertIn("Data coverage · impression gaps are explicit", rendered)
+        self.assertIn("cost per inventory unit", rendered)
+        self.assertIn("cost per daily-unique inventory user", rendered)
 
     def test_dashboard_keeps_install_as_the_only_inventory_conversion_base(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
@@ -528,6 +534,48 @@ class ManualSourceTests(unittest.TestCase):
         path = self.write("bad.csv", "date,media_source,event,unique_users\n2026-07-28,Organic,af_login,1\n")
         with self.assertRaises(pd.InputError):
             pd.parse_manual_events(path)
+
+    def test_google_daily_never_treats_conversions_as_installs(self):
+        path = self.write(
+            "google.csv",
+            "Date,Cost,Conversions,Cost / Install,Impr.,Clicks\n"
+            '"Mon, Jul 27, 2026",€20.08,18.00,€1.54,"1,534",112\n',
+        )
+        row = pd.parse_google_daily([path], "android")[0]
+        self.assertEqual(row["installs_native"], 13)
+        self.assertNotEqual(row["installs_native"], 18)
+        self.assertIn("installs_derived_from_cost_per_install", row["source_flags"])
+
+    def test_store_impressions_reject_install_clicks(self):
+        path = self.write(
+            "play-wrong.csv",
+            "Date,Unique user install clicks\n7/27/2026,60\n",
+        )
+        with self.assertRaisesRegex(pd.InputError, "wrong metric"):
+            pd.parse_store_impressions(path, "Google Play Store", "android")
+
+    def test_store_impressions_accept_daily_totals_only(self):
+        path = self.write(
+            "play-impressions.csv",
+            "Date,Total impressions\n7/27/2026,1200\n",
+        )
+        self.assertEqual(pd.parse_store_impressions(
+            path, "Google Play Store", "android"
+        ), [{
+            "date": "2026-07-27", "source_display": "Google Play Store",
+            "platform": "android", "impressions": 1200,
+        }])
+
+    def test_partners_daily_drops_only_zero_none_sentinels(self):
+        path = self.write(
+            "partners-none.csv",
+            "Date,Media Source (pid),Campaign (c),Installs,credit_used (Unique users),credit_used (Event counter),Total Revenue\n"
+            "2026-08-03,None,None,0,0,0,0\n"
+            "2026-08-04,None,None,0,1,1,0\n",
+        )
+        rows = pd.parse_af_partners_daily(path, "ios", {}, {"4.99": 1})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["credit_used_users"], 1)
 
 
 class PartnersInstallsTests(unittest.TestCase):

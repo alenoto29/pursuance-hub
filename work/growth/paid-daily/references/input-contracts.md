@@ -5,7 +5,7 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | Sorgente | Chiave manifest | Colonne richieste | Dove si prende |
 |---|---|---|---|
 | Apple Ads, giornaliero per campagna | `apple_daily.path` | preambolo `Campaign: <nome> (ID: <id>)` + header `Period Start, Spend, Impressions, Taps, Installs (Total)` | Apple Ads → Campagna → Report per data (CSV). ID e nome campagna vengono letti dal preambolo, non da una colonna |
-| Google Ads, giornaliero | `google_daily[]` = gruppi `paths[]` + `platform` | `Date` + almeno una tra `Cost`, `Impr.`, `Clicks`, `Conversions` | grafico time-series della schermata Campagne → export, **un gruppo per piattaforma**. Nessuna colonna campagna: la piattaforma la dichiara il gruppo |
+| Google Ads, giornaliero | `google_daily[]` = gruppi `paths[]` + `platform` | `Date` + almeno una tra `Cost`, `Impr.`, `Clicks`, `Installs`, `Cost / Install` | grafico time-series della schermata Campagne → export, **un gruppo per piattaforma**. `Conversions` non è un alias di install: include in-app actions |
 | Google Ads, campagne (periodo) | `google_campaign_period[]` = `path` + `window` + `platform` | `Campaign status, Campaign, Cost, Installs, Conversions` | report Campagne, **uno per piattaforma**. Le righe `Total: …` vengono scartate |
 | AppsFlyer install giornalieri | `af_daily_installs[].path` + `platform` | `Media source, Date` + `Installs appsflyer` oppure `Installs ssot` | dashboard AppsFlyer → widget colonne → export. **Un file per piattaforma**: la piattaforma non è nel file, la dichiari nel manifest |
 | AppsFlyer partners report **giornaliero** | `af_partners_daily[].path` + `platform` + `timezone` | `Date, Media Source (pid), Campaign (c), Installs` + `<evento> (Unique users)` / `(Event counter)` + `Total Revenue` | Report → Partners con segmentazione **Giorno**. **Un file per piattaforma**: la piattaforma sta nel manifest, l'app id nel nome del download la dichiara |
@@ -13,10 +13,20 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | AppsFlyer af_purchase giornaliero | `af_daily_purchase_count.path` | `Date` + una colonna contenente `af_purchase` | dashboard → widget spline. Usato solo come cross-check, non entra nel join |
 | AppsFlyer raw installs / eventi | `af_raw_installs[]`, `af_raw_events[]` | `Install Time, Media Source, Platform, Country Code, AppsFlyer ID` (+ `Event Time, Event Name, Event Revenue EUR` per gli eventi) | export raw. Con i permessi attuali copre **solo organic** |
 | Costo manuale temporaneo | `manual_cost.path` | `date, channel, platform, campaign_id, campaign_name, spend_eur` + `flags` opzionale | Solo quando il costo nativo non è esportabile. La piattaforma è dichiarata riga per riga; le stime devono avere un flag esplicito |
+| Impression store, giornaliere | `store_impressions[]` = `path` + `source` + `platform` + `timezone` | `Date` + `Total impressions` o `Impressions`, senza breakdown | Play Console Statistics (`Google Play Store`, Android) / App Store Connect Analytics (`App Store`, iOS). Click, visitor, page view, device/user impression non sono alias accettati |
 
 ## Autorità delle fonti
 
 Sui canali paid l'export della piattaforma vince su AppsFlyer per **spend, impression, click e install**: è la fonte che misura la delivery, mentre AppsFlyer misura l'attribuzione e la sotto-conta. AppsFlyer resta l'unica fonte per **eventi, ricavi e crediti**, che la piattaforma non ha, e per l'**organic**, che non ha lato nativo. Ogni riga dichiara `installs_source`; l'interruttore è `native_is_source_of_truth` nel config.
+
+### Google: install non è conversion
+
+Il grafico giornaliero può esporre `Conversions` ma non `Installs`. Su Android il totale
+osservato è 661 conversioni = 605 install + 56 in-app actions: usare `Conversions` come
+install sovrastima la delivery. La pipeline usa `Installs` quando presente; altrimenti
+ricava l'intero implicito da `Cost / Cost per Install`, aggiunge
+`installs_derived_from_cost_per_install` e il classifier lo riconcilia con il totale
+`Installs` del report campagne. Un mismatch blocca l'update.
 
 ## Eventi e ricavi: da dove arrivano (revisione 2026-08-03)
 

@@ -1,0 +1,51 @@
+# Dashboard metric integrity
+
+## ADDED Requirements
+
+### Requirement: distinct inventory cost denominators
+
+The dashboard SHALL expose paid cost per inventory event and paid cost per daily-unique
+inventory user as separate metrics. It SHALL NOT label a sum of daily uniques as a
+cross-period unique-user count.
+
+#### Scenario: one user consumes two inventories
+
+- **GIVEN** paid spend of EUR 10, two `credit_used` events and one daily-unique user
+- **THEN** cost per inventory unit is EUR 5
+- **AND** cost per daily-unique inventory user is EUR 10.
+
+### Requirement: native impression ownership
+
+Apple Ads, Google Ads and Meta impressions SHALL come from their native platform export.
+Google Play and App Store impressions SHALL come from their store-console export. A
+missing source SHALL remain unavailable and SHALL NOT be replaced by clicks, visitors,
+installs or attributed AppsFlyer delivery.
+
+#### Scenario: wrong Google Play metric
+
+- **GIVEN** an export containing `Unique user install clicks`
+- **WHEN** the store-impression parser reads it
+- **THEN** it raises an actionable input error instead of charting the clicks as impressions.
+
+### Requirement: coverage metadata matches active layers
+
+When the daily Partners report supplies paid events or paid revenue, coverage SHALL say
+available at daily media-source grain and SHALL NOT repeat the obsolete raw-export-only
+limitation.
+
+#### Scenario: paid Partners events are supplied
+
+- **GIVEN** at least one paid Partners daily row with a measured funnel event
+- **THEN** daily event coverage is `available`
+- **AND** the detail names Partners daily as the source.
+
+### Requirement: zero-only AppsFlyer sentinel rows do not reach outputs
+
+The pipeline SHALL ignore Partners rows whose media source and campaign are literal
+`None` when every measured value is zero. It SHALL preserve a non-zero row with that raw
+source for investigation.
+
+#### Scenario: empty and non-empty sentinels coexist
+
+- **GIVEN** one zero-only `None`/`None` row and one non-zero `None`/`None` row
+- **THEN** only the non-zero row reaches normalized data.
