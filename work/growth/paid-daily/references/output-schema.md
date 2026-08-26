@@ -44,12 +44,13 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
   suoi inventory. Poiché non esiste una chiave di attribution, entrambi i rapporti ignorano
   source/platform sia al numeratore sia al denominatore; seguono solo data e grana. Sono
   valorizzati solo sulla riga Total della tabella per source.
-- **Cost per estimated credit used:** sulla finestra comune dei due widget AppsFlyer e
-  BigQuery, conserva `credit_used_observed` e aggiunge `credit_used_allocated`. Il residuo
-  positivo `signed BigQuery − observed AppsFlyer` viene distribuito sulle celle
-  giorno × piattaforma × source in proporzione agli install autorevoli. Meta e
-  `user_referral` hanno quota allocata zero. Il rapporto usa lo spend paid e gli estimated
-  credit della slice attiva; risponde a data, grana, Platform e Source.
+- **Cost per modeled credit used:** sulla finestra comune dei due widget AppsFlyer e
+  BigQuery, distribuisce l'intero totale `signed BigQuery` sulle celle giorno × piattaforma
+  × source in proporzione agli install autorevoli. `credit_used_observed` resta nel JSON
+  solo per il controllo di copertura; la source AppsFlyer non influenza
+  `credit_used_estimated`. Meta e `user_referral` hanno stima zero. Il rapporto usa lo
+  spend paid e i credit modellati della slice attiva; risponde a data, grana, Platform e
+  Source. La distribuzione giornaliera segue gli install.
 - **Impressions:** Apple/Google/Meta vengono dalle righe native paid; Google Play/App Store da `store_impression_rows`, dataset separato perché ha grana store × giorno. Le due componenti traffic-source del Play export vengono sommate in un unico `Total impressions` giornaliero. Una serie assente non viene disegnata.
 - **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-1.0`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI, in unità (`3.4`, non `340%`).
 - **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.
@@ -59,8 +60,9 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
 
 Le stesse righe più: `store_impression_rows` (giorno × store),
 `product_inventory_rows` (giorno product-wide, conteggi created/signed e
-`first_time_signed_users`), `estimated_credit_rows` (osservato, allocato e totale stimato
-per giorno × piattaforma × source), `estimated_credit_summary` (finestra e riconciliazione), `coverage`
+`first_time_signed_users`), `estimated_credit_rows` (osservato per audit, install usati
+come peso e totale modellato per giorno × piattaforma × source),
+`estimated_credit_summary` (finestra, copertura e riconciliazione), `coverage`
 (quale metrica è misurabile a quale grana e perché no), `limits` (i vincoli di lettura,
 in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichiarato),
 `counters` (duplicati, righe fuori scope), `notes` (es. `timezone_mismatch`).

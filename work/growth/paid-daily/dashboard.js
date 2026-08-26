@@ -1233,11 +1233,8 @@
     const estimatedSpend = byPeriodFor(
       estimatedCoveredSpendRows, periods, (row) => num(row.spend_eur),
     );
-    const observedCredits = byPeriodFor(
-      visibleEstimatedCredits, periods, (row) => num(row.credit_used_observed),
-    );
-    const allocatedCredits = byPeriodFor(
-      visibleEstimatedCredits, periods, (row) => num(row.credit_used_allocated),
+    const allocationInstalls = byPeriodFor(
+      visibleEstimatedCredits, periods, (row) => num(row.allocation_installs),
     );
     const estimatedCredits = byPeriodFor(
       visibleEstimatedCredits, periods, (row) => num(row.credit_used_estimated),
@@ -1245,7 +1242,7 @@
     const costPerEstimatedCredit = ratioMap(estimatedSpend, estimatedCredits, periods);
     const estimatedCostSeries = [{
       key: "estimated-credit:cost",
-      label: "cost per estimated credit used",
+      label: "cost per modeled credit used",
       color: "var(--mixed)",
       byPeriod: costPerEstimatedCredit,
       format: FORMAT_EUR,
@@ -1257,15 +1254,11 @@
           byPeriod: estimatedSpend, format: FORMAT_EUR,
         },
         {
-          key: "estimated-credit:observed", label: "credit used · AppsFlyer observed",
-          color: "var(--event-inventory)", byPeriod: observedCredits, format: FORMAT_AVG,
+          key: "estimated-credit:installs", label: "install weight · authoritative",
+          color: "var(--event-install)", byPeriod: allocationInstalls, format: FORMAT_AVG,
         },
         {
-          key: "estimated-credit:allocated", label: "credit used · allocated estimate",
-          color: "var(--product-created)", byPeriod: allocatedCredits, format: FORMAT_AVG,
-        },
-        {
-          key: "estimated-credit:total", label: "credit used · estimated total",
+          key: "estimated-credit:total", label: "credit used · modeled from install share",
           color: "var(--product-signed)", byPeriod: estimatedCredits, format: FORMAT_AVG,
         },
         ...estimatedCostSeries,

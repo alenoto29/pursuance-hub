@@ -69,9 +69,10 @@ spend delle due piattaforme non sarebbe separabile.
 I file 7 e 8 sono il cuore del contratto nuovo: `Date × Media Source × Campaign` con
 installs, utenti unici per evento e ricavi. Coprono paid **e** organic.
 
-I file 9 e 10 alimentano esclusivamente il `Cost per estimated credit used`: il conteggio
-osservato resta separato dalla quota stimata. Il residuo contro BigQuery viene allocato per
-quota install; Meta e `user_referral` non ricevono allocazione.
+I file 9 e 10 alimentano il controllo di copertura del `Cost per modeled credit used`:
+il totale osservato resta separato, ma le source AppsFlyer non entrano nell'attribuzione.
+L'intero totale degli inventory signed BigQuery viene ripartito per quota install; Meta e
+`user_referral` ricevono stima zero.
 
 Tre trappole che la skill intercetta:
 

@@ -106,7 +106,7 @@ class PrimitiveTests(unittest.TestCase):
             "credit_used_observed": 4,
         }])
 
-    def test_estimated_credit_residual_uses_install_share_and_excludes_meta(self):
+    def test_estimated_credit_total_uses_install_share_and_excludes_meta(self):
         daily = [
             {"date": "2026-08-23", "platform": "ios", "channel_display": "Apple Ads", "installs": 60},
             {"date": "2026-08-23", "platform": "android", "channel_display": "Google App Campaigns", "installs": 30},
@@ -126,13 +126,13 @@ class PrimitiveTests(unittest.TestCase):
         }]
         rows, summary = pd.estimate_credit_used(daily, observed, product, "2026-08-23")
         by_source = {row["channel_display"]: row for row in rows}
-        self.assertEqual(summary["gap_total"], 6)
+        self.assertEqual(summary["measurement_gap_total"], 6)
         self.assertEqual(summary["eligible_installs"], 100)
-        self.assertAlmostEqual(by_source["Apple Ads"]["credit_used_allocated"], 3.6)
-        self.assertAlmostEqual(by_source["Google App Campaigns"]["credit_used_allocated"], 1.8)
-        self.assertAlmostEqual(by_source["Organic"]["credit_used_allocated"], 0.6)
-        self.assertEqual(by_source["Meta"]["credit_used_allocated"], 0)
-        self.assertEqual(by_source["user_referral"]["credit_used_allocated"], 0)
+        self.assertAlmostEqual(by_source["Apple Ads"]["credit_used_estimated"], 61.2)
+        self.assertAlmostEqual(by_source["Google App Campaigns"]["credit_used_estimated"], 30.6)
+        self.assertAlmostEqual(by_source["Organic"]["credit_used_estimated"], 10.2)
+        self.assertEqual(by_source["Meta"]["credit_used_estimated"], 0)
+        self.assertEqual(by_source["user_referral"]["credit_used_estimated"], 0)
         self.assertAlmostEqual(sum(row["credit_used_estimated"] for row in rows), 102)
 
     def test_privacy_scan_blocks_identifiers_and_emails(self):
@@ -305,9 +305,11 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("a missing event row is an explicit zero", rendered)
         self.assertIn("(daily[date] ?? 0)", rendered)
         self.assertIn("Cost per signed inventory &amp; first-time signed user", rendered)
-        self.assertIn("Cost per estimated credit used", rendered)
-        self.assertIn("credit used · AppsFlyer observed", rendered)
-        self.assertIn("credit used · allocated estimate", rendered)
+        self.assertIn("Cost per modeled credit used", rendered)
+        self.assertIn('label: "cost per modeled credit used"', rendered)
+        self.assertIn("install weight · authoritative", rendered)
+        self.assertIn("credit used · modeled from install share", rendered)
+        self.assertNotIn("credit used · AppsFlyer observed", rendered)
         self.assertIn("visibleEstimatedCredits", rendered)
         self.assertIn("state.sources.has(row.channel_display)", rendered)
         self.assertIn("paid cost inside BigQuery coverage", rendered)

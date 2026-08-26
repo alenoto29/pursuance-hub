@@ -1011,11 +1011,12 @@ def stage_normalize(config_path):
 
 
 def estimate_credit_used(daily_rows, observed_rows, product_rows, date_end=None):
-    """Allocate the positive BigQuery residual by authoritative install share.
+    """Model the full BigQuery signed total by authoritative install share.
 
-    The allocation is fixed over the common measured window so browser filters cannot
-    rewrite history. Meta and user_referral are explicitly ineligible for residual
-    allocation, while their observed counts still contribute to reconciliation.
+    The model is fixed over the common measured window so browser filters cannot rewrite
+    history. AppsFlyer credit-used source labels are retained only for the coverage
+    comparison and never influence attribution. Meta and user_referral are ineligible
+    because they have no authoritative install weight in this model.
     """
     platforms = sorted({row["platform"] for row in observed_rows})
     spans = []
@@ -1025,8 +1026,8 @@ def estimate_credit_used(daily_rows, observed_rows, product_rows, date_end=None)
             spans.append((dates[0], dates[-1]))
     unavailable = {
         "status": "not_available", "window": None, "observed_total": None,
-        "bigquery_signed_total": None, "gap_total": None,
-        "eligible_installs": None, "method": "install_share_excluding_meta_and_referral",
+        "bigquery_signed_total": None, "measurement_gap_total": None,
+        "eligible_installs": None, "method": "full_bigquery_total_by_install_share_excluding_meta_and_referral",
     }
     if not spans or not product_rows:
         return [], unavailable
@@ -1064,14 +1065,14 @@ def estimate_credit_used(daily_rows, observed_rows, product_rows, date_end=None)
     bigquery_total = sum(
         row["inventories_signed"] for row in product_rows if start <= row["date"] <= end
     )
-    gap = max(0, bigquery_total - observed_total)
+    measurement_gap = bigquery_total - observed_total
     eligible_installs = sum(install_weights.values())
     result = []
     for date, platform, channel in sorted(set(observed) | set(install_weights)):
         observed_bucket = observed.get((date, platform, channel))
         observed_count = observed_bucket["count"] if observed_bucket else 0
         weight = install_weights.get((date, platform, channel), 0)
-        allocated = gap * weight / eligible_installs if gap and eligible_installs else 0.0
+        estimated = bigquery_total * weight / eligible_installs if eligible_installs else 0.0
         raw_sources = sorted(observed_bucket["raw_sources"]) if observed_bucket else []
         result.append({
             "date": date,
@@ -1079,18 +1080,17 @@ def estimate_credit_used(daily_rows, observed_rows, product_rows, date_end=None)
             "channel_display": channel,
             "media_source_raw": raw_sources[0] if len(raw_sources) == 1 else None,
             "credit_used_observed": observed_count,
-            "credit_used_allocated": allocated,
-            "credit_used_estimated": observed_count + allocated,
+            "credit_used_estimated": estimated,
             "allocation_installs": weight,
         })
     return result, {
-        "status": "available",
+        "status": "available" if eligible_installs else "blocked",
         "window": [start, end],
         "observed_total": observed_total,
         "bigquery_signed_total": bigquery_total,
-        "gap_total": gap,
+        "measurement_gap_total": measurement_gap,
         "eligible_installs": eligible_installs,
-        "method": "install_share_excluding_meta_and_referral",
+        "method": "full_bigquery_total_by_install_share_excluding_meta_and_referral",
     }
 
 
@@ -1456,7 +1456,7 @@ def _coverage(n, rows, store_impression_rows=None):
          "detail": "Native spend over the partners-report window divided by credit_used from AppsFlyer."},
         {"metric": "estimated cost per credit_used", "grain": "day x platform x media source",
          "status": "available" if n.get("credit_used_observed") and has_product_inventories else "blocked",
-         "detail": "AppsFlyer observed credit_used plus the positive BigQuery residual allocated by authoritative install share. Meta and user_referral receive no allocation."},
+         "detail": "The full BigQuery signed-inventory total is modeled across date, platform and source by authoritative install share. AppsFlyer source labels do not influence the attribution; Meta and user_referral receive no estimate."},
         {"metric": "dashboard signed inventory costs", "grain": "day", "status": (
             "available" if has_product_inventories else "blocked"
          ), "detail": "Paid spend divided by BigQuery signed inventories or first-time signed owners. Denominators are not attributable to source or platform."
@@ -1475,7 +1475,7 @@ LIMITS = [
     "Attributed performance is not incrementality.",
     "roas_daily_activity divides revenue that happened on a day by spend on that day; the buyers were acquired on other days, so it is not a cohort ROAS.",
     "credit_used comes from AppsFlyer, so it covers only attributed users with an active SDK and consent, and carries no credit origin: a welcome or referral credit is indistinguishable from a purchased one.",
-    "Estimated credit_used preserves the AppsFlyer observation and allocates only the positive BigQuery residual by install share. Meta and user_referral receive none of the residual; fractional estimates are intentional.",
+    "Estimated credit_used allocates the full BigQuery signed-inventory total by authoritative install share. AppsFlyer source labels are retained only for coverage comparison and do not influence modeled attribution. Meta and user_referral receive no estimate; fractional values are intentional.",
     "Sources declare different timezones (Apple and the dashboard exports in UTC, the partners and raw exports in Europe/Paris). Rows are not shifted; the divergence is reported, not silently corrected.",
     "Google Ads spend is daily only at account level and per campaign only as a period total, so no daily campaign CPI exists for Google.",
     "Product inventory created/signed counts are global product totals from BigQuery. They cannot be filtered or attributed by media source or platform and remain unchanged when acquisition filters move.",
@@ -1567,7 +1567,7 @@ PANELS = [
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-estimated-credit", "Cost per estimated credit used", "Active paid-source cost divided by AppsFlyer observed credit_used plus the BigQuery residual allocated by install share. Meta receives no allocation. Date, grain, Platform and Source filters apply."),
+    ("chart-estimated-credit", "Cost per modeled credit used", "Active paid-source cost divided by the BigQuery signed-inventory total modeled across date, platform and source by authoritative install share. AppsFlyer source labels are not used. Meta receives no estimate. Date, grain, Platform and Source filters apply."),
     ("chart-credit", "Cost per signed inventory & first-time signed user", "Total paid cost divided by BigQuery inventories reaching finalized and owners reaching finalized for the first time. Source and Platform filters do not apply because BigQuery has no acquisition attribution; date and grain still apply."),
 ]
 
