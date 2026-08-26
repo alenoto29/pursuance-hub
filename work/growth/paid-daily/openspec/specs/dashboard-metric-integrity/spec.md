@@ -144,8 +144,8 @@ AppsFlyer installs. Meta and `user_referral` SHALL receive zero modeled credit u
 
 The dashboard SHALL show a separate cost-per-modeled-credit-used series calculated as
 active paid spend divided by modeled credit used in the active date, platform and source
-slice. It SHALL expose spend, authoritative install weight and modeled credits in the
-tooltip.
+slice. Only paid sources SHALL enter this panel. It SHALL expose spend, authoritative
+install weight and modeled credits in the tooltip.
 
 #### Scenario: Apple Ads is isolated
 

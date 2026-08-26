@@ -113,7 +113,8 @@ Riferimenti ufficiali per le store impression:
   source del `credit_used` AppsFlyer non entra nell'attribuzione: serve solo a misurare la
   copertura complessiva. Meta e `user_referral` ricevono stima zero. Le quote frazionarie
   non vengono arrotondate prima del rapporto; il profilo giornaliero modellato segue gli
-  install, non l'activity date osservata dei credit used.
+  install, non l'activity date osservata dei credit used. Il pannello calcola e mostra il
+  rapporto solo per le source paid; Organic ed email restano fuori dal grafico.
 
 ## File che contano
 

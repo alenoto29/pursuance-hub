@@ -8,6 +8,9 @@
   const productInventoryRows = DATA.product_inventory_rows || [];
   const estimatedCreditRows = DATA.estimated_credit_rows || [];
   const estimatedCreditSummary = DATA.estimated_credit_summary || {};
+  const paidSources = new Set(
+    rows.filter((row) => row.is_paid).map((row) => row.channel_display),
+  );
 
   const CHANNEL_COLOR = {
     "Apple Ads": "var(--source-apple)",
@@ -183,8 +186,6 @@
     Object.entries(titles).forEach(([id, title]) => {
       document.querySelector(`#${id} h3`).textContent = title;
     });
-    document.querySelector("#chart-funnel-drop .sub").textContent =
-      "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once.";
   }
 
   /* ---------------------------------------------------------------- chart core */
@@ -1226,6 +1227,7 @@
       && (!productBounds.to || row.date <= productBounds.to)
       && (state.platform === "all" || row.platform === state.platform)
       && state.sources.has(row.channel_display)
+      && paidSources.has(row.channel_display)
     ));
     const estimatedCoveredSpendRows = paidRows.filter((row) => (
       estimateFrom && estimateTo && row.date >= estimateFrom && row.date <= estimateTo

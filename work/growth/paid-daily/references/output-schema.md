@@ -50,7 +50,8 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
   solo per il controllo di copertura; la source AppsFlyer non influenza
   `credit_used_estimated`. Meta e `user_referral` hanno stima zero. Il rapporto usa lo
   spend paid e i credit modellati della slice attiva; risponde a data, grana, Platform e
-  Source. La distribuzione giornaliera segue gli install.
+  Source, ma solo per i canali paid. Organic ed email non entrano nel pannello. La
+  distribuzione giornaliera segue gli install.
 - **Impressions:** Apple/Google/Meta vengono dalle righe native paid; Google Play/App Store da `store_impression_rows`, dataset separato perché ha grana store × giorno. Le due componenti traffic-source del Play export vengono sommate in un unico `Total impressions` giornaliero. Una serie assente non viene disegnata.
 - **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-1.0`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI, in unità (`3.4`, non `340%`).
 - **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.

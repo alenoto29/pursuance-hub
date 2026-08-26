@@ -1559,16 +1559,16 @@ def _fmt(value, digits=2, dash="—"):
 
 
 PANELS = [
-    ("chart-installs", "Installs per day", "Platform export on paid channels (the source of truth for delivery), AppsFlyer on organic. Stacked by channel."),
-    ("chart-spend", "Spend per day", "Native platform spend, stacked by channel. Organic has no cost and is absent by construction."),
-    ("chart-impressions", "Impressions per day", "Native ad-platform and store-console impressions. Missing series stay absent; clicks, visitors and page views are never substituted."),
-    ("chart-money", "Spend, revenue & ROI", "Paid spend, paid revenue and Organic revenue are bars. ROI is (paid + Organic revenue − spend) / spend and is shown in units: 3.4 means 340%."),
-    ("chart-gap", "AppsFlyer attribution coverage", "Native and AppsFlyer paid installs are daily bars; the single line is attributed installs / platform installs. The weighted rate is not capped at 100%."),
-    ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
-    ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
-    ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
-    ("chart-estimated-credit", "Cost per modeled credit used", "Active paid-source cost divided by the BigQuery signed-inventory total modeled across date, platform and source by authoritative install share. AppsFlyer source labels are not used. Meta receives no estimate. Date, grain, Platform and Source filters apply."),
-    ("chart-credit", "Cost per signed inventory & first-time signed user", "Total paid cost divided by BigQuery inventories reaching finalized and owners reaching finalized for the first time. Source and Platform filters do not apply because BigQuery has no acquisition attribution; date and grain still apply."),
+    ("chart-installs", "Installs per day", "Paid from native platforms; Organic from AppsFlyer."),
+    ("chart-spend", "Spend per day", "Native paid spend by channel."),
+    ("chart-impressions", "Impressions per day", "Native ad-platform and store-console impressions."),
+    ("chart-money", "Spend, revenue & ROI", "Paid spend, revenue and activity ROI."),
+    ("chart-gap", "AppsFlyer attribution coverage", "AppsFlyer attributed installs ÷ native paid installs."),
+    ("chart-cpi", "CPI per day", "Paid spend ÷ native installs."),
+    ("chart-events", "Users & inventories by funnel stage per day", "AppsFlyer users and BigQuery inventories."),
+    ("chart-funnel-drop", "Install → inventory conversion per day", "Inventory users ÷ AppsFlyer installs."),
+    ("chart-estimated-credit", "Cost per modeled credit used", "Paid channels only. Paid spend ÷ BigQuery signatures modeled by install share; Meta unavailable."),
+    ("chart-credit", "Cost per signed inventory & first-time signed user", "Product-wide BigQuery costs; Source and Platform filters do not apply."),
 ]
 
 STYLE = """
