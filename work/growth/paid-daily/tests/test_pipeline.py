@@ -90,6 +90,51 @@ class PrimitiveTests(unittest.TestCase):
         self.assertEqual(rows[0]["installs_af"], 4)
         self.assertEqual(rows[0]["platform"], "ios")
 
+    def test_credit_used_widget_preserves_source_date_platform_and_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            export = Path(tmp) / "credit-used.csv"
+            export.write_text(
+                "Media source,Date,Count activity days appsflyer credit_used\n"
+                "Apple Search Ads,2026-08-23,4\n",
+                encoding="utf-8",
+            )
+            rows = pd.parse_af_credit_used(export, "ios")
+        self.assertEqual(rows, [{
+            "date": "2026-08-23",
+            "platform": "ios",
+            "media_source_raw": "Apple Search Ads",
+            "credit_used_observed": 4,
+        }])
+
+    def test_estimated_credit_residual_uses_install_share_and_excludes_meta(self):
+        daily = [
+            {"date": "2026-08-23", "platform": "ios", "channel_display": "Apple Ads", "installs": 60},
+            {"date": "2026-08-23", "platform": "android", "channel_display": "Google App Campaigns", "installs": 30},
+            {"date": "2026-08-23", "platform": "ios", "channel_display": "Organic", "installs": 10},
+            {"date": "2026-08-23", "platform": "ios", "channel_display": "Meta", "installs": 100},
+        ]
+        observed = [
+            {"date": "2026-08-23", "platform": "ios", "channel": "Apple Ads", "media_source_raw": "Apple Search Ads", "credit_used_observed": 50},
+            {"date": "2026-08-23", "platform": "android", "channel": "Google App Campaigns", "media_source_raw": "googleadwords_int", "credit_used_observed": 20},
+            {"date": "2026-08-23", "platform": "ios", "channel": "Organic", "media_source_raw": "organic", "credit_used_observed": 24},
+            {"date": "2026-08-23", "platform": "ios", "channel": "Meta", "media_source_raw": "Facebook Ads", "credit_used_observed": 1},
+            {"date": "2026-08-23", "platform": "ios", "channel": "user_referral", "media_source_raw": "user_referral", "credit_used_observed": 1},
+        ]
+        product = [{
+            "date": "2026-08-23", "inventories_created": 0,
+            "inventories_signed": 102, "first_time_signed_users": 0,
+        }]
+        rows, summary = pd.estimate_credit_used(daily, observed, product, "2026-08-23")
+        by_source = {row["channel_display"]: row for row in rows}
+        self.assertEqual(summary["gap_total"], 6)
+        self.assertEqual(summary["eligible_installs"], 100)
+        self.assertAlmostEqual(by_source["Apple Ads"]["credit_used_allocated"], 3.6)
+        self.assertAlmostEqual(by_source["Google App Campaigns"]["credit_used_allocated"], 1.8)
+        self.assertAlmostEqual(by_source["Organic"]["credit_used_allocated"], 0.6)
+        self.assertEqual(by_source["Meta"]["credit_used_allocated"], 0)
+        self.assertEqual(by_source["user_referral"]["credit_used_allocated"], 0)
+        self.assertAlmostEqual(sum(row["credit_used_estimated"] for row in rows), 102)
+
     def test_privacy_scan_blocks_identifiers_and_emails(self):
         with self.assertRaises(pd.InputError):
             pd.privacy_scan("column AppsFlyer ID", "test")
@@ -260,6 +305,11 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("a missing event row is an explicit zero", rendered)
         self.assertIn("(daily[date] ?? 0)", rendered)
         self.assertIn("Cost per signed inventory &amp; first-time signed user", rendered)
+        self.assertIn("Cost per estimated credit used", rendered)
+        self.assertIn("credit used · AppsFlyer observed", rendered)
+        self.assertIn("credit used · allocated estimate", rendered)
+        self.assertIn("visibleEstimatedCredits", rendered)
+        self.assertIn("state.sources.has(row.channel_display)", rendered)
         self.assertIn("paid cost inside BigQuery coverage", rendered)
         self.assertIn("const dateRows = dateFiltered()", rendered)
         self.assertIn("productCoveredRows(paidRowsAllSources)", rendered)

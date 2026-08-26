@@ -27,7 +27,7 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 - 279 righe dopo la pulizia di 8 sentinel AppsFlyer; chiave analitica senza duplicati.
 - Nessun valore negativo, click superiore alle impression o utenti unici superiori agli
   eventi.
-- 56 test verdi dopo l'integrazione impression e inventory Product/BI.
+- 58 test verdi dopo l'integrazione degli estimated credit used.
 - Ultimi 30 giorni dell'output: €1.773,01 spend paid, 797 paid install, Paid CPI €2,22,
   124 inventory firmati e 76 utenti alla prima firma storica BigQuery. I due costi
   risultano quindi €14,30/signed inventory e €23,33/first-time signed user con tutte le
@@ -41,6 +41,9 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
   236 signed e 150 owner alla prima firma complessivi; negli ultimi 30 giorni sono 295
   create, 124 signed e 76 owner alla prima firma.
 - AppsFlyer Partners daily copre eventi e ricavi paid + organic su activity date.
+- I due widget `credit_used` coprono 27 luglio–25 agosto. Sulla finestra comune con
+  BigQuery fino al 23 agosto: 111 eventi osservati contro 117 inventory signed; il
+  residuo di 6 viene allocato per quota install, con Meta esclusa.
 - Timezone non allineati: Apple/Google/widget AppsFlyer in UTC; Partners iOS in
   Europe/Paris e Android in UTC. La pipeline dichiara il mismatch e non sposta le righe.
 
@@ -57,6 +60,7 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 | App Store impression | App Store Connect Analytics → Impressions | disponibile fino al 23 agosto |
 | Install attribuiti | AppsFlyer widget daily installs | disponibile; Partners daily è fallback esplicito |
 | Registrazioni, inventory, purchase, ricavi | AppsFlyer Partners daily | paid + organic, activity date |
+| Credit used osservati per la stima | AppsFlyer widget source × activity date | event count, un file iOS e uno Android |
 | Inventory create/signed e first-time signed users | BigQuery `bq_inventories` | inventory deduplicate per ID; owner contato una volta sulla prima firma; nessuna attribution source/platform |
 | Organic | AppsFlyer | nessuna controparte nativa |
 | Crediti Product/BI, origine credito, ruolo | Product/BI | fuori pipeline; AppsFlyer sottostima e non distingue welcome/referral/purchased |
@@ -97,6 +101,11 @@ Riferimenti ufficiali per le store impression:
   Fonte: dialogo diretto con Alessandro, confermato il 2026-08-25.
 - Created/signed sono totali product-wide: rispondono al range e alla grana, ma non ai
   filtri source/platform perché il file BigQuery non contiene una attribution key.
+- `Cost per estimated credit used` è una metrica separata e filtrabile. Conserva i
+  credit used osservati AppsFlyer e alloca soltanto il residuo positivo contro gli signed
+  inventory BigQuery in proporzione agli install autorevoli della stessa finestra. Meta e
+  `user_referral` non ricevono residuo. Le stime frazionarie non vengono arrotondate prima
+  del rapporto.
 
 ## File che contano
 

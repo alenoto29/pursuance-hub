@@ -39,6 +39,7 @@ REQUIRED = (
     "google_daily_clicks_ios", "google_daily_impr_ios", "google_campaign_period_ios",
     "google_daily_clicks_android", "google_daily_impr_android", "google_campaign_period_android",
     "af_daily_installs_ios", "af_daily_installs_android",
+    "af_credit_used_ios", "af_credit_used_android",
     "af_partners_daily_ios", "af_partners_daily_android",
     "google_play_impressions", "app_store_impressions", "meta_daily_ios",
     "product_inventories",
@@ -126,6 +127,10 @@ def signature(path):
     if cols in ({"Media source", "Date", "Installs appsflyer"},
                 {"Media source", "Date", "Installs ssot"}):
         return "af_daily_installs"
+    if ("Media source" in cols and "Date" in cols
+            and len([cell for cell in cols
+                     if "appsflyer credit_used" in cell.casefold()]) == 1):
+        return "af_credit_used"
     if cols == {"Date", "Count activity days appsflyer af_purchase"}:
         return "af_daily_purchase_count"
     if "Date" in cols and any("appsflyer" in cell for cell in cols):
@@ -381,6 +386,12 @@ def collect(source_dir):
                 bucket.append((path, "af_daily_installs", why))
                 continue
             key = f"af_daily_installs_{platform}"
+        if key == "af_credit_used":
+            platform, why = disambiguate_installs(path)
+            if platform is None:
+                ambiguous.append((path, "af_credit_used", why))
+                continue
+            key = f"af_credit_used_{platform}"
         if key == "af_raw":
             key, why = disambiguate_raw(path)
             if key is None:
@@ -412,6 +423,7 @@ DATE_COLUMN = {
     "google_daily_clicks_ios": "Date", "google_daily_impr_ios": "Date",
     "google_daily_clicks_android": "Date", "google_daily_impr_android": "Date",
     "af_daily_installs_ios": "Date", "af_daily_installs_android": "Date",
+    "af_credit_used_ios": "Date", "af_credit_used_android": "Date",
     "af_daily_purchase_count": "Date", "manual_apple_cost": "date",
     "manual_events": "date", "manual_revenue": "date",
     "google_play_impressions": "Date", "app_store_impressions": "Date",
@@ -581,6 +593,10 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
         "af_daily_installs": [
             {"path": str(staged["af_daily_installs_ios"]), "platform": "ios", "timezone": "UTC"},
             {"path": str(staged["af_daily_installs_android"]), "platform": "android", "timezone": "UTC"},
+        ],
+        "af_credit_used": [
+            {"path": str(staged["af_credit_used_ios"]), "platform": "ios", "timezone": "UTC"},
+            {"path": str(staged["af_credit_used_android"]), "platform": "android", "timezone": "UTC"},
         ],
         "af_partners_daily": [
             {"path": str(staged["af_partners_daily_ios"]), "platform": "ios",

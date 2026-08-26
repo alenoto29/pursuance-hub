@@ -1,7 +1,7 @@
 # Checklist export — paid-daily
 
-Cosa scaricare per aggiornare la dashboard. **15 fonti obbligatorie**: 11 acquisition core,
-3 delivery/store-impression e 1 BigQuery inventory. Zero CSV scritti a mano.
+Cosa scaricare per aggiornare la dashboard. **17 fonti obbligatorie**: 13 acquisition/event
+core, 3 delivery/store-impression e 1 BigQuery inventory. Zero CSV scritti a mano.
 
 Revisione 2026-08-10: Google va scaricato **per piattaforma**, tre file per iOS e tre per
 Android — un export non filtrato non separa le due campagne, uno filtrato male ne fa
@@ -55,7 +55,7 @@ Finestre diverse fra grafico e report rompono il confronto e il file viene rifiu
 Un report che elenca **entrambe** le campagne è account-level: viene rifiutato, perché lo
 spend delle due piattaforme non sarebbe separabile.
 
-## AppsFlyer — 4 file
+## AppsFlyer — 6 file
 
 | # | Dove | Nota |
 |---|---|---|
@@ -63,9 +63,15 @@ spend delle due piattaforme non sarebbe separabile.
 | 6 | Stesso widget, filtro **Android** | |
 | 7 | Report → Partners, segmentato per **Giorno**, app **iOS** | |
 | 8 | Report → Partners, segmentato per **Giorno**, app **Android** | |
+| 9 | Dashboard → widget `Media source × Date × credit_used`, metrica **event count**, filtro **iOS** | non unique users |
+| 10 | Stesso widget, filtro **Android** | non unique users |
 
 I file 7 e 8 sono il cuore del contratto nuovo: `Date × Media Source × Campaign` con
 installs, utenti unici per evento e ricavi. Coprono paid **e** organic.
+
+I file 9 e 10 alimentano esclusivamente il `Cost per estimated credit used`: il conteggio
+osservato resta separato dalla quota stimata. Il residuo contro BigQuery viene allocato per
+quota install; Meta e `user_referral` non ricevono allocazione.
 
 Tre trappole che la skill intercetta:
 

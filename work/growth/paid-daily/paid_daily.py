@@ -293,6 +293,41 @@ def parse_af_daily_installs(path, platform_declared):
     return records
 
 
+def parse_af_credit_used(path, platform_declared):
+    """AppsFlyer widget: credit_used event count by activity date and media source."""
+    if platform_declared not in ("ios", "android"):
+        raise InputError(
+            f"af_credit_used platform must be ios or android, got {platform_declared!r}"
+        )
+    rows = read_table(path, header_startswith="Media source")
+    if not rows:
+        return []
+    require(rows[0], ("Media source", "Date"), "af_credit_used")
+    metric_columns = [
+        column for column in rows[0]
+        if "appsflyer credit_used" in column.strip().casefold()
+    ]
+    if len(metric_columns) != 1:
+        raise InputError(
+            "af_credit_used requires exactly one AppsFlyer credit_used count column"
+        )
+    metric = metric_columns[0]
+    records = []
+    for row in rows:
+        count = num(row.get(metric), "AppsFlyer credit_used count")
+        if count is None:
+            continue
+        if count < 0 or not count.is_integer():
+            raise InputError(f"af_credit_used count must be a non-negative integer: {count}")
+        records.append({
+            "date": parse_date(row["Date"], "af_credit_used date"),
+            "platform": platform_declared,
+            "media_source_raw": row["Media source"],
+            "credit_used_observed": int(count),
+        })
+    return records
+
+
 def parse_af_partners(path, aliases, catalogue):
     """AppsFlyer partners report: campaign level, whole-window totals, all three events."""
     rows = read_table(path, header_startswith="Agency/PMD")
@@ -696,6 +731,18 @@ def stage_ingest(config_path):
     if not installs:
         manifest["lineage"]["af_daily_installs"] = {"status": "not_available"}
 
+    credit_used = []
+    for entry in sources.get("af_credit_used", []):
+        records = parse_af_credit_used(entry["path"], entry["platform"])
+        credit_used.extend(records)
+        lineage(f"af_credit_used::{entry['platform']}", entry["path"], len(records),
+                {"platform_declared": entry["platform"],
+                 "timezone": entry.get("timezone", "UTC"),
+                 "grain": "activity day x media source"})
+    manifest["data"]["af_credit_used"] = credit_used
+    if not credit_used:
+        manifest["lineage"]["af_credit_used"] = {"status": "not_available"}
+
     partners = sources.get("af_partners_period")
     if partners:
         records = parse_af_partners(partners["path"], aliases, catalogue)
@@ -951,12 +998,100 @@ def stage_normalize(config_path):
         "purchase_daily_total": data["af_daily_purchase_count"],
         "store_impressions": data.get("store_impressions", []),
         "product_inventories": data.get("product_inventories", []),
+        "credit_used_observed": [{
+            **row,
+            "channel": channel_display(row["media_source_raw"])[0],
+        } for row in data.get("af_credit_used", [])],
         "counters": dict(counters),
         "lineage": ingest["lineage"],
         "notes": ingest["notes"],
     }
     write_json(TMP / "01_normalize.json", normalized)
     return normalized
+
+
+def estimate_credit_used(daily_rows, observed_rows, product_rows, date_end=None):
+    """Allocate the positive BigQuery residual by authoritative install share.
+
+    The allocation is fixed over the common measured window so browser filters cannot
+    rewrite history. Meta and user_referral are explicitly ineligible for residual
+    allocation, while their observed counts still contribute to reconciliation.
+    """
+    platforms = sorted({row["platform"] for row in observed_rows})
+    spans = []
+    for platform in platforms:
+        dates = sorted(row["date"] for row in observed_rows if row["platform"] == platform)
+        if dates:
+            spans.append((dates[0], dates[-1]))
+    unavailable = {
+        "status": "not_available", "window": None, "observed_total": None,
+        "bigquery_signed_total": None, "gap_total": None,
+        "eligible_installs": None, "method": "install_share_excluding_meta_and_referral",
+    }
+    if not spans or not product_rows:
+        return [], unavailable
+
+    start = max(span[0] for span in spans)
+    end = min(span[1] for span in spans)
+    product_dates = sorted(row["date"] for row in product_rows)
+    start = max(start, product_dates[0])
+    end = min(end, product_dates[-1])
+    if date_end:
+        end = min(end, date_end)
+    if start > end:
+        return [], unavailable
+
+    observed = defaultdict(lambda: {"count": 0, "raw_sources": set()})
+    for row in observed_rows:
+        if not (start <= row["date"] <= end):
+            continue
+        key = (row["date"], row["platform"], row["channel"])
+        observed[key]["count"] += row["credit_used_observed"]
+        observed[key]["raw_sources"].add(row["media_source_raw"])
+
+    install_weights = defaultdict(float)
+    excluded = {"meta", "user_referral"}
+    for row in daily_rows:
+        channel = row["channel_display"]
+        if not (start <= row["date"] <= end) or channel.casefold() in excluded:
+            continue
+        installs = row.get("installs")
+        if installs is None or installs <= 0:
+            continue
+        install_weights[(row["date"], row["platform"], channel)] += installs
+
+    observed_total = sum(bucket["count"] for bucket in observed.values())
+    bigquery_total = sum(
+        row["inventories_signed"] for row in product_rows if start <= row["date"] <= end
+    )
+    gap = max(0, bigquery_total - observed_total)
+    eligible_installs = sum(install_weights.values())
+    result = []
+    for date, platform, channel in sorted(set(observed) | set(install_weights)):
+        observed_bucket = observed.get((date, platform, channel))
+        observed_count = observed_bucket["count"] if observed_bucket else 0
+        weight = install_weights.get((date, platform, channel), 0)
+        allocated = gap * weight / eligible_installs if gap and eligible_installs else 0.0
+        raw_sources = sorted(observed_bucket["raw_sources"]) if observed_bucket else []
+        result.append({
+            "date": date,
+            "platform": platform,
+            "channel_display": channel,
+            "media_source_raw": raw_sources[0] if len(raw_sources) == 1 else None,
+            "credit_used_observed": observed_count,
+            "credit_used_allocated": allocated,
+            "credit_used_estimated": observed_count + allocated,
+            "allocation_installs": weight,
+        })
+    return result, {
+        "status": "available",
+        "window": [start, end],
+        "observed_total": observed_total,
+        "bigquery_signed_total": bigquery_total,
+        "gap_total": gap,
+        "eligible_installs": eligible_installs,
+        "method": "install_share_excluding_meta_and_referral",
+    }
 
 
 def _blank_row(date, platform, channel, key, is_paid):
@@ -1151,6 +1286,9 @@ def stage_analyze(config_path):
     if date_end:
         product_inventory_rows = [row for row in product_inventory_rows if row["date"] <= date_end]
     product_inventory_rows.sort(key=lambda row: row["date"])
+    estimated_credit_rows, estimated_credit_summary = estimate_credit_used(
+        finalized, n.get("credit_used_observed", []), product_inventory_rows, date_end
+    )
     result = {
         "run_date": run_date,
         "currency": "EUR",
@@ -1160,6 +1298,8 @@ def stage_analyze(config_path):
         "daily_totals": daily_totals,
         "store_impression_rows": store_impression_rows,
         "product_inventory_rows": product_inventory_rows,
+        "estimated_credit_rows": estimated_credit_rows,
+        "estimated_credit_summary": estimated_credit_summary,
         "purchase_daily_total_crosscheck": n["purchase_daily_total"],
         "counters": n["counters"],
         "lineage": n["lineage"],
@@ -1314,6 +1454,9 @@ def _coverage(n, rows, store_impression_rows=None):
                    else "Only organic revenue is available."},
         {"metric": "cost per credit_used", "grain": "period x campaign", "status": "available",
          "detail": "Native spend over the partners-report window divided by credit_used from AppsFlyer."},
+        {"metric": "estimated cost per credit_used", "grain": "day x platform x media source",
+         "status": "available" if n.get("credit_used_observed") and has_product_inventories else "blocked",
+         "detail": "AppsFlyer observed credit_used plus the positive BigQuery residual allocated by authoritative install share. Meta and user_referral receive no allocation."},
         {"metric": "dashboard signed inventory costs", "grain": "day", "status": (
             "available" if has_product_inventories else "blocked"
          ), "detail": "Paid spend divided by BigQuery signed inventories or first-time signed owners. Denominators are not attributable to source or platform."
@@ -1332,6 +1475,7 @@ LIMITS = [
     "Attributed performance is not incrementality.",
     "roas_daily_activity divides revenue that happened on a day by spend on that day; the buyers were acquired on other days, so it is not a cohort ROAS.",
     "credit_used comes from AppsFlyer, so it covers only attributed users with an active SDK and consent, and carries no credit origin: a welcome or referral credit is indistinguishable from a purchased one.",
+    "Estimated credit_used preserves the AppsFlyer observation and allocates only the positive BigQuery residual by install share. Meta and user_referral receive none of the residual; fractional estimates are intentional.",
     "Sources declare different timezones (Apple and the dashboard exports in UTC, the partners and raw exports in Europe/Paris). Rows are not shifted; the divergence is reported, not silently corrected.",
     "Google Ads spend is daily only at account level and per campaign only as a period total, so no daily campaign CPI exists for Google.",
     "Product inventory created/signed counts are global product totals from BigQuery. They cannot be filtered or attributed by media source or platform and remain unchanged when acquisition filters move.",
@@ -1423,6 +1567,7 @@ PANELS = [
     ("chart-cpi", "CPI per day", "Spend divided by platform installs, per paid channel. A gap in the line means the day is not measurable."),
     ("chart-events", "Users & inventories by funnel stage per day", "Grouped columns compare AppsFlyer users with inventories created and signed. Inside each measured window, a missing event row is an explicit zero. Inventory counts come from BigQuery, are not attributable to source/platform, and therefore ignore those two filters. Week and Month show the daily average."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Unique inventory users divided by AppsFlyer installs. Two inventories by one user count once."),
+    ("chart-estimated-credit", "Cost per estimated credit used", "Active paid-source cost divided by AppsFlyer observed credit_used plus the BigQuery residual allocated by install share. Meta receives no allocation. Date, grain, Platform and Source filters apply."),
     ("chart-credit", "Cost per signed inventory & first-time signed user", "Total paid cost divided by BigQuery inventories reaching finalized and owners reaching finalized for the first time. Source and Platform filters do not apply because BigQuery has no acquisition attribution; date and grain still apply."),
 ]
 
@@ -1584,6 +1729,11 @@ def build_dashboard(data, config):
         "daily_rows": rows,
         "store_impression_rows": data.get("store_impression_rows", []),
         "product_inventory_rows": data.get("product_inventory_rows", []),
+        "estimated_credit_rows": [
+            row for row in data.get("estimated_credit_rows", [])
+            if str(row.get("channel_display", "")).casefold() != "user_referral"
+        ],
+        "estimated_credit_summary": data.get("estimated_credit_summary", {}),
     }, default=str).replace("</", "<\\/")
     runtime = (ROOT / "dashboard.js").read_text(encoding="utf-8")
     panels = "".join(_panel_html(*panel) for panel in PANELS)

@@ -54,8 +54,8 @@ inventa dati: se un export manca, si ferma.
 - **Nel repo solo aggregati.** Qualsiasi export con una colonna identificativa
   (email, nome, indirizzo, AppsFlyer ID) vive in `~/paid-daily-exports/`, mai nel
   repo. `privacy_scan()` difende gli output, non gli input.
-- **BigQuery è WIP** (deciso 2026-08-03): i CSV del DB prodotto non entrano ancora
-  nella pipeline. Restano in `~/paid-daily-exports/bq-wip/`.
+- **BigQuery inventory è required dal 2026-08-25.** Il CSV resta fuori dal repo e
+  alimenta i conteggi product-wide e la riconciliazione degli estimated credit used.
 - **Google `Conversions` non sono install.** Su Android includono anche le in-app
   actions. Il parser usa `Installs` o l'intero implicito da `Cost / Install`; il
   classifier riconcilia il totale col report campagne e blocca un mismatch.
@@ -87,7 +87,7 @@ inventa dati: se un export manca, si ferma.
 
 > Ho scaricato tutto, aggiorna la dash paid
 
-Atteso: report di classificazione 15/15 fonti core, manifest scritto, test verdi, pipeline
+Atteso: report di classificazione 17/17 fonti core, manifest scritto, test verdi, pipeline
 completa, deploy delle tre pagine, sei `302`, riepilogo col delta contro il run precedente.
 
 ## Input
@@ -183,7 +183,7 @@ delle tre sorgenti manuali obsolete.
 
 | Gate | Come si verifica |
 |---|---|
-| 15/15 sorgenti richieste | report dello script, nessun `[MISS]` |
+| 17/17 sorgenti richieste | report dello script, nessun `[MISS]` |
 | Google separato per piattaforma | un `google_campaign_period_ios` e un `_android`, con la campagna attesa dentro |
 | Nessuna ambiguità aperta | nessun `[ASK ]` nel report |
 | Finestre allineate | nessun `WARNING` sulle finestre, o riportato |
