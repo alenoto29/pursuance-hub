@@ -76,6 +76,10 @@ Riferimenti ufficiali per le store impression:
 
 ## Formule da non confondere
 
+- I filtri Source sono multi-select senza modificatori da tastiera: con tutte le source
+  attive, il primo click ne isola una; i click successivi aggiungono o rimuovono source.
+  Ricliccare l'unica source rimasta ripristina tutte.
+
 - `Paid CPI = spend paid / install nativi paid`. Sotto 3 install il dashboard lo nasconde.
 - `Cost / signed inventory = spend paid / inventories_signed`.
 - `Cost / first-time signed user = spend paid / first_time_signed_users`.

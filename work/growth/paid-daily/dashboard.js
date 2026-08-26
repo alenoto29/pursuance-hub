@@ -1401,21 +1401,24 @@
     button.className = "source-toggle on";
     button.dataset.source = source;
     button.setAttribute("aria-pressed", "true");
-    button.title = "Click to isolate; Shift-click to combine sources";
+    button.title = "From All, click to isolate; then click sources to add or remove them";
     const swatch = document.createElement("i");
     swatch.style.background = colorOf(source);
     const label = document.createElement("span");
     label.textContent = source;
     button.append(swatch, label);
-    button.addEventListener("click", (event) => {
-      if (event.shiftKey) {
-        if (state.sources.has(source) && state.sources.size > 1) state.sources.delete(source);
-        else state.sources.add(source);
-      } else {
-        const onlyThis = state.sources.size === 1 && state.sources.has(source);
+    button.addEventListener("click", () => {
+      const allActive = state.sources.size === availableSources.length;
+      const active = state.sources.has(source);
+      if (allActive) {
         state.sources.clear();
-        if (onlyThis) availableSources.forEach((item) => state.sources.add(item));
-        else state.sources.add(source);
+        state.sources.add(source);
+      } else if (active && state.sources.size === 1) {
+        availableSources.forEach((item) => state.sources.add(item));
+      } else if (active) {
+        state.sources.delete(source);
+      } else {
+        state.sources.add(source);
       }
       sourceFilters.querySelectorAll("[data-source]").forEach((item) => {
         const active = state.sources.has(item.dataset.source);
