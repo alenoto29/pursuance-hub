@@ -113,7 +113,28 @@ user consuming two inventories on one day is counted once.
 
 #### Scenario: Weekly funnel
 - **WHEN** grain is Week
-- **THEN** the four columns show daily averages over measured days and the tooltip states the measured-day count
+- **THEN** the four columns show sums over measured days and the tooltip states the measured-day count
+
+### Requirement: Paid cost per registration
+The dashboard SHALL expose paid cost per registration as native paid spend divided
+by AppsFlyer daily-unique registration users attributed to paid sources. The metric
+SHALL follow date, platform and source filters. Week and Month SHALL divide summed
+spend by summed registrations, never average daily ratios.
+
+#### Scenario: Weekly paid registrations
+- **GIVEN** EUR 30 paid spend and 6 paid registration users across one week
+- **WHEN** grain is Week
+- **THEN** cost per registration is EUR 5
+
+### Requirement: Additive count aggregation
+Week and Month views SHALL sum additive delivery, funnel and Product/BI count
+metrics across the visible measured days. Ratio metrics SHALL be recomputed from
+the corresponding period totals.
+
+#### Scenario: Two registration days in one week
+- **GIVEN** 2 registrations on Monday and 3 on Tuesday
+- **WHEN** grain is Week
+- **THEN** the registration column shows 5, not the daily average 2.5
 
 ### Requirement: Filter-aware cost per inventory explanation
 Cost per inventory SHALL be calculated as total cost from the currently active

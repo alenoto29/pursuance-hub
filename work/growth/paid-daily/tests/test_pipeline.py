@@ -343,6 +343,23 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("Inventory conversion base", rendered)
         self.assertIn("Inventory users ÷ AppsFlyer installs", rendered)
 
+    def test_dashboard_week_and_month_count_series_use_sums(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertIn("sumDailyByPeriod", rendered)
+        self.assertIn("funnelTotals", rendered)
+        self.assertIn("· sum ·", rendered)
+        self.assertNotIn("averageDailyByPeriod", rendered)
+        self.assertNotIn("daily average", rendered)
+
+    def test_dashboard_exposes_paid_cost_per_registration(self):
+        rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
+        self.assertIn("Cost per registration", rendered)
+        self.assertIn('tooltipLabel: () => `${channel} · cost per registration`', rendered)
+        self.assertIn("paid spend ÷ paid registrations", rendered)
+        self.assertIn("costPerRegistration", rendered)
+        self.assertIn("paidRegistrations", rendered)
+        self.assertIn("registrationCoveredRows", rendered)
+
     def test_dashboard_links_the_static_funnel_page(self):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
         self.assertIn("href='funnel-by-source.html'", rendered)
@@ -434,8 +451,8 @@ class PipelineTests(unittest.TestCase):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
         self.assertIn("(row) => num(row.installs_af)", rendered)
         self.assertIn('userValue(row, "credit_used")', rendered)
-        self.assertIn("funnelAverages.credit_used.values", rendered)
-        self.assertIn("funnelAverages.install.values", rendered)
+        self.assertIn("funnelTotals.credit_used.values", rendered)
+        self.assertIn("funnelTotals.install.values", rendered)
         self.assertNotIn("funnelDenominator", rendered)
         self.assertNotIn("1 - inventory / installs", rendered)
         self.assertIn("Install → inventory conversion per day", rendered)

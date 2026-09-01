@@ -1565,6 +1565,7 @@ PANELS = [
     ("chart-money", "Spend, revenue & ROI", "Paid spend, revenue and activity ROI."),
     ("chart-gap", "AppsFlyer attribution coverage", "AppsFlyer attributed installs ÷ native paid installs."),
     ("chart-cpi", "CPI per day", "Paid spend ÷ native installs."),
+    ("chart-registration-cost", "Cost per registration", "Paid spend ÷ paid registrations on activity date."),
     ("chart-events", "Users & inventories by funnel stage per day", "AppsFlyer users and BigQuery inventories."),
     ("chart-funnel-drop", "Install → inventory conversion per day", "Inventory users ÷ AppsFlyer installs."),
     ("chart-estimated-credit", "Cost per modeled credit used", "Paid channels only. Paid spend ÷ BigQuery signatures modeled by install share; Meta unavailable."),

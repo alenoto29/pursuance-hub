@@ -32,13 +32,18 @@ Stessa logica, più: `native_spend_eur` (spend nativo sommato sulla finestra), `
 Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità selezionati. Non aggiungono né rinominano colonne nei CSV/JSON.
 
 - **Granularità:** Day usa la data; Week usa settimane ISO lunedì-domenica; Month usa mesi di calendario. I bucket ai bordi del range possono essere parziali e vengono dichiarati nel tooltip.
-- **Funnel users:** usa `installs_af` per gli install e le colonne `<evento>_users` per registrazioni, inventory users e credit purchasers. Dentro la finestra coperta dalla trascrizione manuale, una riga evento assente è uno zero misurato: Day mantiene quindi la serie continua e Week/Month calcolano la media giornaliera includendo gli zeri, non un falso totale di periodo. Fuori dalla finestra il valore resta `None`.
+- **Funnel users:** usa `installs_af` per gli install e le colonne `<evento>_users` per registrazioni, inventory users e credit purchasers. Dentro la finestra misurata, una riga evento assente è uno zero misurato: Day mantiene quindi la serie continua e Week/Month sommano i conteggi giornalieri includendo gli zeri. Gli utenti restano unici nel giorno, non deduplicati tra giorni. Fuori dalla finestra il valore resta `None`.
 - **Inventory Product/BI:** `inventories_created` e `inventories_signed` arrivano da
-  `product_inventory_rows`. Day mostra il conteggio; Week/Month la media giornaliera
-  includendo gli zeri misurati. Sono product-wide e ignorano filtri source/platform.
+  `product_inventory_rows`. Day mostra il conteggio; Week/Month sommano i conteggi
+  giornalieri includendo gli zeri misurati. Sono product-wide e ignorano filtri source/platform.
+- **Cost per registration:** `somma spend paid / somma registration users paid` sulla
+  finestra in cui le registrazioni AppsFlyer sono misurate. Risponde a data, Platform e
+  Source. Week/Month ricalcolano il rapporto sui totali del bucket.
 - **Install → inventory drop:** `1 - credit_used_users / installs_af`, espresso in percentuale. Il denominatore resta AppsFlyer per mantenere la stessa base degli eventi; il tooltip mostra entrambi i conteggi.
 - **Cost per signed inventory:** `somma spend paid / somma inventories_signed` sulla
   finestra coperta da BigQuery. Ogni inventory entra una volta sulla prima data `finalized`.
+  Il rapporto confronta spend e firme nello stesso bucket temporale; non riporta la firma
+  alla data in cui il relativo owner ha installato l'app.
 - **Cost per first-time signed user:** `somma spend paid / somma first_time_signed_users`.
   BigQuery conta ogni `owner_id` una sola volta, sulla prima data `finalized` tra tutti i
   suoi inventory. Poiché non esiste una chiave di attribution, entrambi i rapporti ignorano

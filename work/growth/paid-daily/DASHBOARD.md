@@ -83,6 +83,9 @@ Riferimenti ufficiali per le store impression:
   Ricliccare l'unica source rimasta ripristina tutte.
 
 - `Paid CPI = spend paid / install nativi paid`. Sotto 3 install il dashboard lo nasconde.
+- `Cost / registration = spend paid / registration users paid`, sulla sola finestra in
+  cui le registrazioni AppsFlyer sono misurate. Risponde ai filtri data, source e platform;
+  Week/Month dividono le somme del periodo, non medie giornaliere.
 - `Cost / signed inventory = spend paid / inventories_signed`.
 - `Cost / first-time signed user = spend paid / first_time_signed_users`.
 - Un `owner_id` entra in `first_time_signed_users` una sola volta sull'intera storia, nel
@@ -107,6 +110,9 @@ Riferimenti ufficiali per le store impression:
   Fonte: dialogo diretto con Alessandro, confermato il 2026-08-25.
 - Created/signed sono totali product-wide: rispondono al range e alla grana, ma non ai
   filtri source/platform perché il file BigQuery non contiene una attribution key.
+- Nel grafico costi inventory non esiste un join utente→install: una firma entra nel
+  giorno del primo snapshot `finalized` (`updated_at`) e viene confrontata con lo spend
+  dello stesso bucket Day/Week/Month. Non viene riportata alla data di installazione.
 - `Cost per modeled credit used` è una metrica separata e filtrabile. Sulla finestra
   comune AppsFlyer–BigQuery, ripartisce l'intero totale degli inventory signed BigQuery
   sulle celle giorno × piattaforma × source in proporzione agli install autorevoli. La

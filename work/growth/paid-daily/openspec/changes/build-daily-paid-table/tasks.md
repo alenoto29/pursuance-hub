@@ -81,3 +81,7 @@
 - [x] 8.8 Add a visible AppsFlyer-style media-source summary table
 - [x] 8.9 Add regression tests and verify desktop/mobile interactions
 - [x] 8.10 Regenerate, deploy to the existing protected Pages project and verify both production URLs
+- [x] 8.11 Add paid cost per registration to the KPI strip, time-series panel and source summary table
+- [x] 8.12 Change Week and Month funnel and Product/BI count series from daily averages to sums
+- [x] 8.13 Add regression tests for the new cost formula and aggregation semantics
+- [x] 8.14 Regenerate the dashboard and visually verify Day, Week and Month

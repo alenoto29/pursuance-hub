@@ -31,6 +31,31 @@ inventory counted on its earliest `finalized` date. A first-time signed user SHA
 - **THEN** both signed-inventory cost series keep total paid spend and total BigQuery denominators
 - **AND** only date and grain filters change those series.
 
+### Requirement: paid cost per registration follows acquisition filters
+
+The dashboard SHALL calculate cost per registration as native paid spend divided by
+AppsFlyer daily-unique registration users attributed to paid sources. The metric SHALL
+follow date, platform and source filters and SHALL remain unavailable when registrations
+are zero or unmeasured.
+
+#### Scenario: paid source is isolated
+
+- **GIVEN** Apple Ads has EUR 20 spend and 4 registration users
+- **WHEN** Apple Ads is the only active source
+- **THEN** cost per registration is EUR 5.
+
+### Requirement: weekly and monthly additive metrics are totals
+
+The dashboard SHALL sum additive delivery, funnel and Product/BI count metrics in Week
+and Month views. It SHALL recompute CPI, ROI, conversion and cost metrics from the summed
+period numerator and denominator rather than averaging daily values or ratios.
+
+#### Scenario: registrations span two days
+
+- **GIVEN** 2 registration users on one day and 3 on the next day
+- **WHEN** the dashboard uses Week grain
+- **THEN** it displays 5 registrations for the week.
+
 ### Requirement: native impression ownership
 
 Apple Ads, Google Ads and Meta impressions SHALL come from their native platform export.

@@ -43,3 +43,10 @@ changing the fact-table grain or source-of-truth rules. The round adds
 media-source toggles, clearer source provenance, stable semantic colours, ROI in
 unit form, an AppsFlyer-style source table, and a unique-user funnel view with
 both grouped columns and install-to-inventory drop.
+
+## Dashboard aggregation fix — 2026-09-01
+
+The shared dashboard SHALL add paid cost per registration, calculated from native
+paid spend and AppsFlyer paid registration users on activity date. Week and Month
+views SHALL show sums for additive count metrics; ratios SHALL continue to be
+recalculated from the summed numerator and denominator rather than averaged.

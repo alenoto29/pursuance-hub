@@ -645,7 +645,7 @@
     return map;
   }
 
-  function averageDailyByPeriod(list, periods, pick, coverage = null) {
+  function sumDailyByPeriod(list, periods, pick, coverage = null) {
     const daily = dailyValues(list, pick);
     const values = Object.create(null);
     const measuredDays = Object.create(null);
@@ -661,7 +661,7 @@
       }
       measuredDays[period.key] = days.length;
       values[period.key] = days.length
-        ? days.reduce((total, date) => total + (daily[date] ?? 0), 0) / days.length
+        ? days.reduce((total, date) => total + (daily[date] ?? 0), 0)
         : null;
     });
     return { values, measuredDays };
@@ -672,6 +672,16 @@
       Object.keys(EVENT_LABEL).some((event) => userValue(row, event) !== null)
     )).map((row) => row.date).sort();
     return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null;
+  }
+
+  function registrationCoveredRows(list) {
+    const dates = list.filter((row) => (
+      userValue(row, "af_complete_registration") !== null
+    )).map((row) => row.date).sort();
+    if (!dates.length) return [];
+    const from = dates[0];
+    const to = dates[dates.length - 1];
+    return list.filter((row) => row.date >= from && row.date <= to);
   }
 
   function productCoverage() {
@@ -762,7 +772,7 @@
     value: eur,
   };
   const FORMAT_INT = { axis: (value) => String(Math.round(value)), value: int };
-  const FORMAT_AVG = { axis: (value) => decimal(value, 1), value: (value) => decimal(value, 1) };
+  const FORMAT_DECIMAL = { axis: (value) => decimal(value, 1), value: (value) => decimal(value, 1) };
   const FORMAT_PCT = {
     axis: (value) => `${Math.round(value)}%`,
     value: pct,
@@ -774,11 +784,16 @@
 
   function kpis(list) {
     const paid = list.filter((row) => row.is_paid);
+    const registrationPaid = registrationCoveredRows(paid);
     const spend = sumMeasured(paid.map((row) => row.spend_eur));
     const installs = sumMeasured(paid.map((row) => row.installs));
     const revenue = sumMeasured(list.map((row) => row.revenue_eur));
     const credits = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const registrations = sumMeasured(list.map((row) => userValue(row, "af_complete_registration")));
+    const paidRegistrations = sumMeasured(
+      registrationPaid.map((row) => userValue(row, "af_complete_registration")),
+    );
+    const registrationSpend = sumMeasured(registrationPaid.map((row) => row.spend_eur));
     const tiles = [
       { label: "Paid spend", value: eur(spend), note: "native exports" },
       { label: "Paid installs", value: int(installs), note: "platform export (native)" },
@@ -790,6 +805,11 @@
       { label: "Revenue", value: eur(revenue), note: "gross, on activity date" },
       { label: "Inventory users", value: int(credits), note: "sum of daily unique users, activity date" },
       { label: "Registrations", value: int(registrations), note: "sum of daily unique users, activity date" },
+      {
+        label: "Cost / registration",
+        value: eur(div(registrationSpend, paidRegistrations)),
+        note: "paid spend ÷ paid registrations",
+      },
     ];
     const host = document.getElementById("kpis");
     host.textContent = "";
@@ -877,12 +897,17 @@
     productCostSpend = null,
   ) {
     const paid = list.filter((row) => row.is_paid);
+    const registrationPaid = registrationCoveredRows(paid);
     const spend = sumMeasured(paid.map((row) => row.spend_eur));
     const paidInstalls = sumMeasured(paid.map((row) => row.installs));
     const installs = sumMeasured(list.map((row) => row.installs));
     const registrations = sumMeasured(
       list.map((row) => userValue(row, "af_complete_registration")),
     );
+    const paidRegistrations = sumMeasured(
+      registrationPaid.map((row) => userValue(row, "af_complete_registration")),
+    );
+    const registrationSpend = sumMeasured(registrationPaid.map((row) => row.spend_eur));
     const inventory = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const purchasers = sumMeasured(list.map((row) => userValue(row, "af_purchase")));
     const revenue = sumMeasured(list.map((row) => row.revenue_eur));
@@ -895,6 +920,7 @@
       purchasers,
       revenue,
       cpi: paidInstalls !== null && paidInstalls >= 3 ? div(spend, paidInstalls) : null,
+      costPerRegistration: div(registrationSpend, paidRegistrations),
       costPerSignedInventory: div(productCostSpend, signedInventories),
       costPerFirstTimeSignedUser: div(productCostSpend, firstTimeSignedUsers),
       roi: spend && revenue !== null ? (revenue - spend) / spend : null,
@@ -928,6 +954,7 @@
       { label: "Credit purchasers", key: "purchasers", format: int },
       { label: "Revenue", key: "revenue", format: eur },
       { label: "Paid CPI", key: "cpi", format: eur },
+      { label: "Cost / registration", key: "costPerRegistration", format: eur },
       { label: "Cost / signed inventory", key: "costPerSignedInventory", format: eur },
       { label: "Cost / first-time signed user", key: "costPerFirstTimeSignedUser", format: eur },
       { label: "ROI (unit)", key: "roi", format: FORMAT_ROI_UNIT.value, mixed: true },
@@ -1104,6 +1131,32 @@
     });
     drawPanel("chart-cpi", periods, cpiSeries, FORMAT_EUR, "line");
 
+    const registrationCostSeries = channels.filter((channel) => paidSources.has(channel)).map((channel) => {
+      const channelRows = registrationCoveredRows(
+        paidRows.filter((row) => row.channel_display === channel),
+      );
+      const spend = byPeriodFor(channelRows, periods, (row) => num(row.spend_eur));
+      const registrations = byPeriodFor(
+        channelRows,
+        periods,
+        (row) => userValue(row, "af_complete_registration"),
+      );
+      return {
+        key: "registration-cost:" + channel,
+        label: channel,
+        color: colorOf(channel),
+        byPeriod: ratioMap(spend, registrations, periods),
+        tooltipLabel: () => `${channel} · cost per registration`,
+      };
+    });
+    drawPanel(
+      "chart-registration-cost",
+      periods,
+      registrationCostSeries,
+      FORMAT_EUR,
+      "line",
+    );
+
     const eventWindow = eventCoverage(list);
     const funnelStages = [
       { key: "install", label: "AppsFlyer installs", pick: (row) => num(row.installs_af) },
@@ -1123,19 +1176,19 @@
         pick: (row) => userValue(row, "af_purchase"),
       },
     ];
-    const funnelAverages = Object.create(null);
+    const funnelTotals = Object.create(null);
     const eventSeries = funnelStages.map((stage) => {
-      const average = averageDailyByPeriod(list, periods, stage.pick, eventWindow);
-      funnelAverages[stage.key] = average;
+      const total = sumDailyByPeriod(list, periods, stage.pick, eventWindow);
+      funnelTotals[stage.key] = total;
       return {
         key: "ev:" + stage.key,
         label: stage.label,
         color: FUNNEL_COLOR[stage.key],
-        byPeriod: average.values,
-        format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+        byPeriod: total.values,
+        format: FORMAT_INT,
         tooltipLabel: (key) => state.grain === "day"
           ? stage.label
-          : `${stage.label} · daily average · ${average.measuredDays[key]}d measured`,
+          : `${stage.label} · sum · ${total.measuredDays[key]}d measured`,
       };
     });
     [
@@ -1150,7 +1203,7 @@
         field: "inventories_signed",
       },
     ].forEach((stage) => {
-      const average = averageDailyByPeriod(
+      const total = sumDailyByPeriod(
         visibleProductInventories,
         periods,
         (row) => num(row[stage.field]),
@@ -1159,24 +1212,24 @@
         key: "ev:" + stage.key,
         label: stage.label,
         color: FUNNEL_COLOR[stage.key],
-        byPeriod: average.values,
-        format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+        byPeriod: total.values,
+        format: FORMAT_INT,
         tooltipLabel: (key) => state.grain === "day"
           ? stage.label
-          : `${stage.label} · daily average · ${average.measuredDays[key]}d measured`,
+          : `${stage.label} · sum · ${total.measuredDays[key]}d measured`,
       });
     });
     drawPanel(
       "chart-events",
       periods,
       eventSeries,
-      state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+      FORMAT_INT,
       "grouped",
     );
 
     const conversionByPeriod = ratioMap(
-      funnelAverages.credit_used.values,
-      funnelAverages.install.values,
+      funnelTotals.credit_used.values,
+      funnelTotals.install.values,
       periods,
       100,
     );
@@ -1192,17 +1245,17 @@
       tooltipSeries: [
         {
           key: "funnel:install",
-          label: state.grain === "day" ? "AppsFlyer installs" : "AppsFlyer installs · daily average",
+          label: state.grain === "day" ? "AppsFlyer installs" : "AppsFlyer installs · sum",
           color: FUNNEL_COLOR.install,
-          byPeriod: funnelAverages.install.values,
-          format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+          byPeriod: funnelTotals.install.values,
+          format: FORMAT_INT,
         },
         {
           key: "funnel:inventory",
-          label: state.grain === "day" ? "inventory unique users" : "inventory users · daily average",
+          label: state.grain === "day" ? "inventory unique users" : "inventory users · sum",
           color: FUNNEL_COLOR.credit_used,
-          byPeriod: funnelAverages.credit_used.values,
-          format: state.grain === "day" ? FORMAT_INT : FORMAT_AVG,
+          byPeriod: funnelTotals.credit_used.values,
+          format: FORMAT_INT,
         },
         ...conversionSeries,
       ],
@@ -1257,11 +1310,11 @@
         },
         {
           key: "estimated-credit:installs", label: "install weight · authoritative",
-          color: "var(--event-install)", byPeriod: allocationInstalls, format: FORMAT_AVG,
+          color: "var(--event-install)", byPeriod: allocationInstalls, format: FORMAT_DECIMAL,
         },
         {
           key: "estimated-credit:total", label: "credit used · modeled from install share",
-          color: "var(--product-signed)", byPeriod: estimatedCredits, format: FORMAT_AVG,
+          color: "var(--product-signed)", byPeriod: estimatedCredits, format: FORMAT_DECIMAL,
         },
         ...estimatedCostSeries,
       ],
