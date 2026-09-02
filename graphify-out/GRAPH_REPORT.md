@@ -1,12 +1,12 @@
-# Graph Report - .  (2026-06-15)
+# Graph Report - .  (2026-08-24)
 
 ## Corpus Check
-- 753 files · ~18,267,048 words
+- 1042 files · ~20,616,785 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 6505 nodes · 9212 edges · 1110 communities detected
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 66 edges (avg confidence: 0.57)
+- 15339 nodes · 33475 edges · 1437 communities detected
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 84 edges (avg confidence: 0.56)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -1120,30 +1120,357 @@
 - [[_COMMUNITY_Community 1107|Community 1107]]
 - [[_COMMUNITY_Community 1108|Community 1108]]
 - [[_COMMUNITY_Community 1109|Community 1109]]
+- [[_COMMUNITY_Community 1110|Community 1110]]
+- [[_COMMUNITY_Community 1111|Community 1111]]
+- [[_COMMUNITY_Community 1112|Community 1112]]
+- [[_COMMUNITY_Community 1113|Community 1113]]
+- [[_COMMUNITY_Community 1114|Community 1114]]
+- [[_COMMUNITY_Community 1115|Community 1115]]
+- [[_COMMUNITY_Community 1116|Community 1116]]
+- [[_COMMUNITY_Community 1117|Community 1117]]
+- [[_COMMUNITY_Community 1118|Community 1118]]
+- [[_COMMUNITY_Community 1119|Community 1119]]
+- [[_COMMUNITY_Community 1120|Community 1120]]
+- [[_COMMUNITY_Community 1121|Community 1121]]
+- [[_COMMUNITY_Community 1122|Community 1122]]
+- [[_COMMUNITY_Community 1123|Community 1123]]
+- [[_COMMUNITY_Community 1124|Community 1124]]
+- [[_COMMUNITY_Community 1125|Community 1125]]
+- [[_COMMUNITY_Community 1126|Community 1126]]
+- [[_COMMUNITY_Community 1127|Community 1127]]
+- [[_COMMUNITY_Community 1128|Community 1128]]
+- [[_COMMUNITY_Community 1129|Community 1129]]
+- [[_COMMUNITY_Community 1130|Community 1130]]
+- [[_COMMUNITY_Community 1131|Community 1131]]
+- [[_COMMUNITY_Community 1132|Community 1132]]
+- [[_COMMUNITY_Community 1133|Community 1133]]
+- [[_COMMUNITY_Community 1134|Community 1134]]
+- [[_COMMUNITY_Community 1135|Community 1135]]
+- [[_COMMUNITY_Community 1136|Community 1136]]
+- [[_COMMUNITY_Community 1137|Community 1137]]
+- [[_COMMUNITY_Community 1138|Community 1138]]
+- [[_COMMUNITY_Community 1139|Community 1139]]
+- [[_COMMUNITY_Community 1140|Community 1140]]
+- [[_COMMUNITY_Community 1141|Community 1141]]
+- [[_COMMUNITY_Community 1142|Community 1142]]
+- [[_COMMUNITY_Community 1143|Community 1143]]
+- [[_COMMUNITY_Community 1144|Community 1144]]
+- [[_COMMUNITY_Community 1145|Community 1145]]
+- [[_COMMUNITY_Community 1146|Community 1146]]
+- [[_COMMUNITY_Community 1147|Community 1147]]
+- [[_COMMUNITY_Community 1148|Community 1148]]
+- [[_COMMUNITY_Community 1149|Community 1149]]
+- [[_COMMUNITY_Community 1150|Community 1150]]
+- [[_COMMUNITY_Community 1151|Community 1151]]
+- [[_COMMUNITY_Community 1152|Community 1152]]
+- [[_COMMUNITY_Community 1153|Community 1153]]
+- [[_COMMUNITY_Community 1154|Community 1154]]
+- [[_COMMUNITY_Community 1155|Community 1155]]
+- [[_COMMUNITY_Community 1156|Community 1156]]
+- [[_COMMUNITY_Community 1157|Community 1157]]
+- [[_COMMUNITY_Community 1158|Community 1158]]
+- [[_COMMUNITY_Community 1159|Community 1159]]
+- [[_COMMUNITY_Community 1160|Community 1160]]
+- [[_COMMUNITY_Community 1161|Community 1161]]
+- [[_COMMUNITY_Community 1162|Community 1162]]
+- [[_COMMUNITY_Community 1163|Community 1163]]
+- [[_COMMUNITY_Community 1164|Community 1164]]
+- [[_COMMUNITY_Community 1165|Community 1165]]
+- [[_COMMUNITY_Community 1166|Community 1166]]
+- [[_COMMUNITY_Community 1167|Community 1167]]
+- [[_COMMUNITY_Community 1168|Community 1168]]
+- [[_COMMUNITY_Community 1169|Community 1169]]
+- [[_COMMUNITY_Community 1170|Community 1170]]
+- [[_COMMUNITY_Community 1171|Community 1171]]
+- [[_COMMUNITY_Community 1172|Community 1172]]
+- [[_COMMUNITY_Community 1173|Community 1173]]
+- [[_COMMUNITY_Community 1174|Community 1174]]
+- [[_COMMUNITY_Community 1175|Community 1175]]
+- [[_COMMUNITY_Community 1176|Community 1176]]
+- [[_COMMUNITY_Community 1177|Community 1177]]
+- [[_COMMUNITY_Community 1178|Community 1178]]
+- [[_COMMUNITY_Community 1179|Community 1179]]
+- [[_COMMUNITY_Community 1180|Community 1180]]
+- [[_COMMUNITY_Community 1181|Community 1181]]
+- [[_COMMUNITY_Community 1182|Community 1182]]
+- [[_COMMUNITY_Community 1183|Community 1183]]
+- [[_COMMUNITY_Community 1184|Community 1184]]
+- [[_COMMUNITY_Community 1185|Community 1185]]
+- [[_COMMUNITY_Community 1186|Community 1186]]
+- [[_COMMUNITY_Community 1187|Community 1187]]
+- [[_COMMUNITY_Community 1188|Community 1188]]
+- [[_COMMUNITY_Community 1189|Community 1189]]
+- [[_COMMUNITY_Community 1190|Community 1190]]
+- [[_COMMUNITY_Community 1191|Community 1191]]
+- [[_COMMUNITY_Community 1192|Community 1192]]
+- [[_COMMUNITY_Community 1193|Community 1193]]
+- [[_COMMUNITY_Community 1194|Community 1194]]
+- [[_COMMUNITY_Community 1195|Community 1195]]
+- [[_COMMUNITY_Community 1196|Community 1196]]
+- [[_COMMUNITY_Community 1197|Community 1197]]
+- [[_COMMUNITY_Community 1198|Community 1198]]
+- [[_COMMUNITY_Community 1199|Community 1199]]
+- [[_COMMUNITY_Community 1200|Community 1200]]
+- [[_COMMUNITY_Community 1201|Community 1201]]
+- [[_COMMUNITY_Community 1202|Community 1202]]
+- [[_COMMUNITY_Community 1203|Community 1203]]
+- [[_COMMUNITY_Community 1204|Community 1204]]
+- [[_COMMUNITY_Community 1205|Community 1205]]
+- [[_COMMUNITY_Community 1206|Community 1206]]
+- [[_COMMUNITY_Community 1207|Community 1207]]
+- [[_COMMUNITY_Community 1208|Community 1208]]
+- [[_COMMUNITY_Community 1209|Community 1209]]
+- [[_COMMUNITY_Community 1210|Community 1210]]
+- [[_COMMUNITY_Community 1211|Community 1211]]
+- [[_COMMUNITY_Community 1212|Community 1212]]
+- [[_COMMUNITY_Community 1213|Community 1213]]
+- [[_COMMUNITY_Community 1214|Community 1214]]
+- [[_COMMUNITY_Community 1215|Community 1215]]
+- [[_COMMUNITY_Community 1216|Community 1216]]
+- [[_COMMUNITY_Community 1217|Community 1217]]
+- [[_COMMUNITY_Community 1218|Community 1218]]
+- [[_COMMUNITY_Community 1219|Community 1219]]
+- [[_COMMUNITY_Community 1220|Community 1220]]
+- [[_COMMUNITY_Community 1221|Community 1221]]
+- [[_COMMUNITY_Community 1222|Community 1222]]
+- [[_COMMUNITY_Community 1223|Community 1223]]
+- [[_COMMUNITY_Community 1224|Community 1224]]
+- [[_COMMUNITY_Community 1225|Community 1225]]
+- [[_COMMUNITY_Community 1226|Community 1226]]
+- [[_COMMUNITY_Community 1227|Community 1227]]
+- [[_COMMUNITY_Community 1228|Community 1228]]
+- [[_COMMUNITY_Community 1229|Community 1229]]
+- [[_COMMUNITY_Community 1230|Community 1230]]
+- [[_COMMUNITY_Community 1231|Community 1231]]
+- [[_COMMUNITY_Community 1232|Community 1232]]
+- [[_COMMUNITY_Community 1233|Community 1233]]
+- [[_COMMUNITY_Community 1234|Community 1234]]
+- [[_COMMUNITY_Community 1235|Community 1235]]
+- [[_COMMUNITY_Community 1236|Community 1236]]
+- [[_COMMUNITY_Community 1237|Community 1237]]
+- [[_COMMUNITY_Community 1238|Community 1238]]
+- [[_COMMUNITY_Community 1239|Community 1239]]
+- [[_COMMUNITY_Community 1240|Community 1240]]
+- [[_COMMUNITY_Community 1241|Community 1241]]
+- [[_COMMUNITY_Community 1242|Community 1242]]
+- [[_COMMUNITY_Community 1243|Community 1243]]
+- [[_COMMUNITY_Community 1244|Community 1244]]
+- [[_COMMUNITY_Community 1245|Community 1245]]
+- [[_COMMUNITY_Community 1246|Community 1246]]
+- [[_COMMUNITY_Community 1247|Community 1247]]
+- [[_COMMUNITY_Community 1248|Community 1248]]
+- [[_COMMUNITY_Community 1249|Community 1249]]
+- [[_COMMUNITY_Community 1250|Community 1250]]
+- [[_COMMUNITY_Community 1251|Community 1251]]
+- [[_COMMUNITY_Community 1252|Community 1252]]
+- [[_COMMUNITY_Community 1253|Community 1253]]
+- [[_COMMUNITY_Community 1254|Community 1254]]
+- [[_COMMUNITY_Community 1255|Community 1255]]
+- [[_COMMUNITY_Community 1256|Community 1256]]
+- [[_COMMUNITY_Community 1257|Community 1257]]
+- [[_COMMUNITY_Community 1258|Community 1258]]
+- [[_COMMUNITY_Community 1259|Community 1259]]
+- [[_COMMUNITY_Community 1260|Community 1260]]
+- [[_COMMUNITY_Community 1261|Community 1261]]
+- [[_COMMUNITY_Community 1262|Community 1262]]
+- [[_COMMUNITY_Community 1263|Community 1263]]
+- [[_COMMUNITY_Community 1264|Community 1264]]
+- [[_COMMUNITY_Community 1265|Community 1265]]
+- [[_COMMUNITY_Community 1266|Community 1266]]
+- [[_COMMUNITY_Community 1267|Community 1267]]
+- [[_COMMUNITY_Community 1268|Community 1268]]
+- [[_COMMUNITY_Community 1269|Community 1269]]
+- [[_COMMUNITY_Community 1270|Community 1270]]
+- [[_COMMUNITY_Community 1271|Community 1271]]
+- [[_COMMUNITY_Community 1272|Community 1272]]
+- [[_COMMUNITY_Community 1273|Community 1273]]
+- [[_COMMUNITY_Community 1274|Community 1274]]
+- [[_COMMUNITY_Community 1275|Community 1275]]
+- [[_COMMUNITY_Community 1276|Community 1276]]
+- [[_COMMUNITY_Community 1277|Community 1277]]
+- [[_COMMUNITY_Community 1278|Community 1278]]
+- [[_COMMUNITY_Community 1279|Community 1279]]
+- [[_COMMUNITY_Community 1280|Community 1280]]
+- [[_COMMUNITY_Community 1281|Community 1281]]
+- [[_COMMUNITY_Community 1282|Community 1282]]
+- [[_COMMUNITY_Community 1283|Community 1283]]
+- [[_COMMUNITY_Community 1284|Community 1284]]
+- [[_COMMUNITY_Community 1285|Community 1285]]
+- [[_COMMUNITY_Community 1286|Community 1286]]
+- [[_COMMUNITY_Community 1287|Community 1287]]
+- [[_COMMUNITY_Community 1288|Community 1288]]
+- [[_COMMUNITY_Community 1289|Community 1289]]
+- [[_COMMUNITY_Community 1290|Community 1290]]
+- [[_COMMUNITY_Community 1291|Community 1291]]
+- [[_COMMUNITY_Community 1292|Community 1292]]
+- [[_COMMUNITY_Community 1293|Community 1293]]
+- [[_COMMUNITY_Community 1294|Community 1294]]
+- [[_COMMUNITY_Community 1295|Community 1295]]
+- [[_COMMUNITY_Community 1296|Community 1296]]
+- [[_COMMUNITY_Community 1297|Community 1297]]
+- [[_COMMUNITY_Community 1298|Community 1298]]
+- [[_COMMUNITY_Community 1299|Community 1299]]
+- [[_COMMUNITY_Community 1300|Community 1300]]
+- [[_COMMUNITY_Community 1301|Community 1301]]
+- [[_COMMUNITY_Community 1302|Community 1302]]
+- [[_COMMUNITY_Community 1303|Community 1303]]
+- [[_COMMUNITY_Community 1304|Community 1304]]
+- [[_COMMUNITY_Community 1305|Community 1305]]
+- [[_COMMUNITY_Community 1306|Community 1306]]
+- [[_COMMUNITY_Community 1307|Community 1307]]
+- [[_COMMUNITY_Community 1308|Community 1308]]
+- [[_COMMUNITY_Community 1309|Community 1309]]
+- [[_COMMUNITY_Community 1310|Community 1310]]
+- [[_COMMUNITY_Community 1311|Community 1311]]
+- [[_COMMUNITY_Community 1312|Community 1312]]
+- [[_COMMUNITY_Community 1313|Community 1313]]
+- [[_COMMUNITY_Community 1314|Community 1314]]
+- [[_COMMUNITY_Community 1315|Community 1315]]
+- [[_COMMUNITY_Community 1316|Community 1316]]
+- [[_COMMUNITY_Community 1317|Community 1317]]
+- [[_COMMUNITY_Community 1318|Community 1318]]
+- [[_COMMUNITY_Community 1319|Community 1319]]
+- [[_COMMUNITY_Community 1320|Community 1320]]
+- [[_COMMUNITY_Community 1321|Community 1321]]
+- [[_COMMUNITY_Community 1322|Community 1322]]
+- [[_COMMUNITY_Community 1323|Community 1323]]
+- [[_COMMUNITY_Community 1324|Community 1324]]
+- [[_COMMUNITY_Community 1325|Community 1325]]
+- [[_COMMUNITY_Community 1326|Community 1326]]
+- [[_COMMUNITY_Community 1327|Community 1327]]
+- [[_COMMUNITY_Community 1328|Community 1328]]
+- [[_COMMUNITY_Community 1329|Community 1329]]
+- [[_COMMUNITY_Community 1330|Community 1330]]
+- [[_COMMUNITY_Community 1331|Community 1331]]
+- [[_COMMUNITY_Community 1332|Community 1332]]
+- [[_COMMUNITY_Community 1333|Community 1333]]
+- [[_COMMUNITY_Community 1334|Community 1334]]
+- [[_COMMUNITY_Community 1335|Community 1335]]
+- [[_COMMUNITY_Community 1336|Community 1336]]
+- [[_COMMUNITY_Community 1337|Community 1337]]
+- [[_COMMUNITY_Community 1338|Community 1338]]
+- [[_COMMUNITY_Community 1339|Community 1339]]
+- [[_COMMUNITY_Community 1340|Community 1340]]
+- [[_COMMUNITY_Community 1341|Community 1341]]
+- [[_COMMUNITY_Community 1342|Community 1342]]
+- [[_COMMUNITY_Community 1343|Community 1343]]
+- [[_COMMUNITY_Community 1344|Community 1344]]
+- [[_COMMUNITY_Community 1345|Community 1345]]
+- [[_COMMUNITY_Community 1346|Community 1346]]
+- [[_COMMUNITY_Community 1347|Community 1347]]
+- [[_COMMUNITY_Community 1348|Community 1348]]
+- [[_COMMUNITY_Community 1349|Community 1349]]
+- [[_COMMUNITY_Community 1350|Community 1350]]
+- [[_COMMUNITY_Community 1351|Community 1351]]
+- [[_COMMUNITY_Community 1352|Community 1352]]
+- [[_COMMUNITY_Community 1353|Community 1353]]
+- [[_COMMUNITY_Community 1354|Community 1354]]
+- [[_COMMUNITY_Community 1355|Community 1355]]
+- [[_COMMUNITY_Community 1356|Community 1356]]
+- [[_COMMUNITY_Community 1357|Community 1357]]
+- [[_COMMUNITY_Community 1358|Community 1358]]
+- [[_COMMUNITY_Community 1359|Community 1359]]
+- [[_COMMUNITY_Community 1360|Community 1360]]
+- [[_COMMUNITY_Community 1361|Community 1361]]
+- [[_COMMUNITY_Community 1362|Community 1362]]
+- [[_COMMUNITY_Community 1363|Community 1363]]
+- [[_COMMUNITY_Community 1364|Community 1364]]
+- [[_COMMUNITY_Community 1365|Community 1365]]
+- [[_COMMUNITY_Community 1366|Community 1366]]
+- [[_COMMUNITY_Community 1367|Community 1367]]
+- [[_COMMUNITY_Community 1368|Community 1368]]
+- [[_COMMUNITY_Community 1369|Community 1369]]
+- [[_COMMUNITY_Community 1370|Community 1370]]
+- [[_COMMUNITY_Community 1371|Community 1371]]
+- [[_COMMUNITY_Community 1372|Community 1372]]
+- [[_COMMUNITY_Community 1373|Community 1373]]
+- [[_COMMUNITY_Community 1374|Community 1374]]
+- [[_COMMUNITY_Community 1375|Community 1375]]
+- [[_COMMUNITY_Community 1376|Community 1376]]
+- [[_COMMUNITY_Community 1377|Community 1377]]
+- [[_COMMUNITY_Community 1378|Community 1378]]
+- [[_COMMUNITY_Community 1379|Community 1379]]
+- [[_COMMUNITY_Community 1380|Community 1380]]
+- [[_COMMUNITY_Community 1381|Community 1381]]
+- [[_COMMUNITY_Community 1382|Community 1382]]
+- [[_COMMUNITY_Community 1383|Community 1383]]
+- [[_COMMUNITY_Community 1384|Community 1384]]
+- [[_COMMUNITY_Community 1385|Community 1385]]
+- [[_COMMUNITY_Community 1386|Community 1386]]
+- [[_COMMUNITY_Community 1387|Community 1387]]
+- [[_COMMUNITY_Community 1388|Community 1388]]
+- [[_COMMUNITY_Community 1389|Community 1389]]
+- [[_COMMUNITY_Community 1390|Community 1390]]
+- [[_COMMUNITY_Community 1391|Community 1391]]
+- [[_COMMUNITY_Community 1392|Community 1392]]
+- [[_COMMUNITY_Community 1393|Community 1393]]
+- [[_COMMUNITY_Community 1394|Community 1394]]
+- [[_COMMUNITY_Community 1395|Community 1395]]
+- [[_COMMUNITY_Community 1396|Community 1396]]
+- [[_COMMUNITY_Community 1397|Community 1397]]
+- [[_COMMUNITY_Community 1398|Community 1398]]
+- [[_COMMUNITY_Community 1399|Community 1399]]
+- [[_COMMUNITY_Community 1400|Community 1400]]
+- [[_COMMUNITY_Community 1401|Community 1401]]
+- [[_COMMUNITY_Community 1402|Community 1402]]
+- [[_COMMUNITY_Community 1403|Community 1403]]
+- [[_COMMUNITY_Community 1404|Community 1404]]
+- [[_COMMUNITY_Community 1405|Community 1405]]
+- [[_COMMUNITY_Community 1406|Community 1406]]
+- [[_COMMUNITY_Community 1407|Community 1407]]
+- [[_COMMUNITY_Community 1408|Community 1408]]
+- [[_COMMUNITY_Community 1409|Community 1409]]
+- [[_COMMUNITY_Community 1410|Community 1410]]
+- [[_COMMUNITY_Community 1411|Community 1411]]
+- [[_COMMUNITY_Community 1412|Community 1412]]
+- [[_COMMUNITY_Community 1413|Community 1413]]
+- [[_COMMUNITY_Community 1414|Community 1414]]
+- [[_COMMUNITY_Community 1415|Community 1415]]
+- [[_COMMUNITY_Community 1416|Community 1416]]
+- [[_COMMUNITY_Community 1417|Community 1417]]
+- [[_COMMUNITY_Community 1418|Community 1418]]
+- [[_COMMUNITY_Community 1419|Community 1419]]
+- [[_COMMUNITY_Community 1420|Community 1420]]
+- [[_COMMUNITY_Community 1421|Community 1421]]
+- [[_COMMUNITY_Community 1422|Community 1422]]
+- [[_COMMUNITY_Community 1423|Community 1423]]
+- [[_COMMUNITY_Community 1424|Community 1424]]
+- [[_COMMUNITY_Community 1425|Community 1425]]
+- [[_COMMUNITY_Community 1426|Community 1426]]
+- [[_COMMUNITY_Community 1427|Community 1427]]
+- [[_COMMUNITY_Community 1428|Community 1428]]
+- [[_COMMUNITY_Community 1429|Community 1429]]
+- [[_COMMUNITY_Community 1430|Community 1430]]
+- [[_COMMUNITY_Community 1431|Community 1431]]
+- [[_COMMUNITY_Community 1432|Community 1432]]
+- [[_COMMUNITY_Community 1433|Community 1433]]
+- [[_COMMUNITY_Community 1434|Community 1434]]
+- [[_COMMUNITY_Community 1435|Community 1435]]
+- [[_COMMUNITY_Community 1436|Community 1436]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `put()` - 36 edges
-2. `main()` - 33 edges
-3. `WordingPicker` - 31 edges
-4. `_get()` - 28 edges
-5. `attribution()` - 23 edges
-6. `main()` - 23 edges
-7. `transform_codice_testo()` - 23 edges
-8. `run_pipeline()` - 22 edges
-9. `scheda-offerta CLAUDE.md` - 22 edges
-10. `run_pipeline()` - 21 edges
+1. `t()` - 839 edges
+2. `e()` - 643 edges
+3. `o()` - 150 edges
+4. `C_()` - 128 edges
+5. `forEach()` - 128 edges
+6. `s()` - 124 edges
+7. `kb()` - 120 edges
+8. `ge()` - 91 edges
+9. `set()` - 83 edges
+10. `constructor()` - 81 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Generates design system recommendations from aggregated searches.` --rationale_for--> `DesignSystemGenerator`  [EXTRACTED]
-  work/team-kit/skills/ui-ux-pro-max/scripts/design_system.py → personal/skills/ui-ux-pro-max/scripts/design_system.py
-- `Format design system as Unicode box with ANSI color swatches.` --rationale_for--> `format_ascii_box()`  [EXTRACTED]
-  work/team-kit/skills/ui-ux-pro-max/scripts/design_system.py → personal/skills/ui-ux-pro-max/scripts/design_system.py
-- `Main entry point for design system generation.      Args:         query: Search` --rationale_for--> `generate_design_system()`  [EXTRACTED]
-  work/team-kit/skills/ui-ux-pro-max/scripts/design_system.py → personal/skills/ui-ux-pro-max/scripts/design_system.py
-- `Persist design system to design-system/<project>/ folder using Master + Override` --rationale_for--> `persist_design_system()`  [EXTRACTED]
-  work/team-kit/skills/ui-ux-pro-max/scripts/design_system.py → personal/skills/ui-ux-pro-max/scripts/design_system.py
-- `BM25 ranking algorithm for text search` --rationale_for--> `BM25`  [EXTRACTED]
-  work/team-kit/skills/ui-ux-pro-max/scripts/core.py → personal/skills/ui-ux-pro-max/scripts/core.py
+- `Extract significant keywords from title (lowercase, no stopwords, len >= 3).` --rationale_for--> `fingerprint()`  [EXTRACTED]
+  work/seo/team-kit/page-checker/Script pyton/preprocess_link_pool.py → page-checker/Script pyton/preprocess_link_pool.py
+- `main()` --calls--> `write_pool()`  [EXTRACTED]
+  page-checker/Script pyton/preprocess_link_pool.py → work/seo/team-kit/page-checker/Script pyton/preprocess_link_pool.py
+- `Apify (scraping platform)` --runs_on--> `Apify actor apify/facebook-groups-scraper`  [EXTRACTED]
+  work/recensioni-sentiment/CLAUDE.md → work/recensioni-sentiment/scripts/04b_scrape_fb_group.py
+- `main()` --calls--> `_safe_model_id()`  [EXTRACTED]
+  work/seo/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/tests/eval/run_eval.py → personal/evals/model-routing/harness/run_eval.py
+- `main()` --calls--> `_write_stub_raw()`  [EXTRACTED]
+  work/seo/new-off-page/OFFPAGE-SKILLS/PR/skills/report-outreach/tests/eval/run_eval.py → personal/evals/model-routing/harness/run_eval.py
 
 ## Hyperedges (group relationships)
 - **Pipeline 1 fornitori-vert (decide_pages.py): kw filter -> map -> score -> anti-overlap -> anti-cannib -> report** —  [EXTRACTED 1.00]
@@ -1156,3144 +1483,3144 @@
 ## Communities
 
 ### Community 0 - "Community 0"
-Cohesion: 0.03
-Nodes (135): apply_commodity_rewrites(), apply_tariffa_rewrites(), apply_variable_pricing(), build_block_05_gas(), build_block_05_gas_chart_svg(), build_carousel(), build_cluster_markup(), build_comparativa_fisso_variabile() (+127 more)
+Cohesion: 0.0
+Nodes (1242): $_(), _0(), _1(), _2(), _3(), _5(), $7(), $8() (+1234 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.03
-Nodes (90): buildWorkspaceOpenCommandForState(), buildWorkspaceOpenLaunchCommand(), isCodexCliOpener(), initiativeDiagnosticToWorkspaceStatus(), initiativeHasKnownWorkspace(), listOpenableInitiatives(), readKnownWorkspaceContexts(), selectWorkspaceOpenTarget() (+82 more)
+Cohesion: 0.0
+Nodes (829): _$(), $1(), _2(), _6(), _8(), a(), a1(), a2() (+821 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.03
-Nodes (70): visible_text(), VisibleTextParser, analyze_pages(), normalize_text(), PLiTextParser, discover_files(), EditorialParser, load_units() (+62 more)
+Nodes (298): a(), adaptFontSizeVars(), b(), c(), changeAssistLang(), d(), dispatchConfigInitEvent(), e() (+290 more)
 
 ### Community 3 - "Community 3"
+Cohesion: 0.02
+Nodes (62): a(), ae(), an(), be, c(), ce, d(), de() (+54 more)
+
+### Community 4 - "Community 4"
+Cohesion: 0.02
+Nodes (183): createContextStoreBindingFromSelected(), createPathContextStoreBinding(), createRegisteredContextStoreBinding(), formatContextStoreBinding(), formatContextStoreBindingSelector(), normalizeContextStoreBinding(), requireContextStoreSelector(), resolveContextStoreBinding() (+175 more)
+
+### Community 5 - "Community 5"
+Cohesion: 0.03
+Nodes (116): _(), a(), aS(), B(), C(), e(), ef(), el() (+108 more)
+
+### Community 6 - "Community 6"
+Cohesion: 0.02
+Nodes (33): $, A(), ae, c(), ce, de, e(), ee (+25 more)
+
+### Community 7 - "Community 7"
+Cohesion: 0.04
+Nodes (149): $(), $a(), aa(), ab(), ac(), Ad(), Ae(), ag() (+141 more)
+
+### Community 8 - "Community 8"
+Cohesion: 0.02
+Nodes (120): all_scores(), build_group(), discover_files(), discover_pages(), group_payload(), GroupResult, is_skipped(), is_text() (+112 more)
+
+### Community 9 - "Community 9"
+Cohesion: 0.08
+Nodes (148): A(), ab(), ad(), ai(), al(), ar(), As(), _b() (+140 more)
+
+### Community 10 - "Community 10"
+Cohesion: 0.03
+Nodes (135): apply_commodity_rewrites(), apply_tariffa_rewrites(), apply_variable_pricing(), build_block_05_gas(), build_block_05_gas_chart_svg(), build_carousel(), build_cluster_markup(), build_comparativa_fisso_variabile() (+127 more)
+
+### Community 11 - "Community 11"
+Cohesion: 0.06
+Nodes (135): _(), A(), aa(), ae(), An(), Ao(), Ar(), at() (+127 more)
+
+### Community 12 - "Community 12"
+Cohesion: 0.03
+Nodes (90): buildWorkspaceOpenCommandForState(), buildWorkspaceOpenLaunchCommand(), isCodexCliOpener(), initiativeDiagnosticToWorkspaceStatus(), initiativeHasKnownWorkspace(), listOpenableInitiatives(), readKnownWorkspaceContexts(), selectWorkspaceOpenTarget() (+82 more)
+
+### Community 13 - "Community 13"
+Cohesion: 0.05
+Nodes (125): $(), Ae(), ar(), at(), B(), be(), Bn(), br() (+117 more)
+
+### Community 14 - "Community 14"
+Cohesion: 0.07
+Nodes (124): _a(), aa(), ai(), An(), ao(), ar(), ba(), bi() (+116 more)
+
+### Community 15 - "Community 15"
+Cohesion: 0.04
+Nodes (9): BashGenerator, BashInstaller, CompletionFactory, FishGenerator, FishInstaller, PowerShellGenerator, PowerShellInstaller, ZshGenerator (+1 more)
+
+### Community 16 - "Community 16"
+Cohesion: 0.04
+Nodes (63): accessor(), An(), at(), Be(), bn(), br(), c(), cancel() (+55 more)
+
+### Community 17 - "Community 17"
+Cohesion: 0.05
+Nodes (80): build_dashboard(), campaign_key(), catalogue_credits(), channel_display(), _coverage(), _csv(), _daily_totals(), excluded_media_source() (+72 more)
+
+### Community 18 - "Community 18"
+Cohesion: 0.06
+Nodes (70): _(), a(), ae(), ai(), At(), b(), bt(), c() (+62 more)
+
+### Community 19 - "Community 19"
+Cohesion: 0.06
+Nodes (62): $a(), ab(), b(), bb(), C(), cb(), d(), db() (+54 more)
+
+### Community 20 - "Community 20"
 Cohesion: 0.03
 Nodes (88): Apify actor apify/facebook-comments-scraper, Apify actor apify/facebook-groups-scraper, Apify actor apify/instagram-comment-scraper, Apify actor trudax/reddit-scraper-lite, Append-only contract (MAIN xlsx), Cloudflare block on X (twscrape), DeepSeek 4 Pro LLM, Gate QA umana (regola d'oro) (+80 more)
 
-### Community 4 - "Community 4"
+### Community 21 - "Community 21"
 Cohesion: 0.04
 Nodes (33): getGlobalConfig(), getGlobalConfigDir(), getGlobalConfigPath(), getGlobalDataDir(), joinGlobalDataPath(), saveGlobalConfig(), InitCommand, buildRemovalsList() (+25 more)
 
-### Community 5 - "Community 5"
+### Community 22 - "Community 22"
 Cohesion: 0.04
-Nodes (8): BashGenerator, BashInstaller, CompletionFactory, FishGenerator, FishInstaller, PowerShellGenerator, PowerShellInstaller, ZshGenerator
+Nodes (67): build_manifest(), ClassifyError, collect(), _column_values(), coverage(), _dates_in(), disambiguate_installs(), disambiguate_raw() (+59 more)
 
-### Community 6 - "Community 6"
-Cohesion: 0.05
-Nodes (72): acquireContextStoreRegistryLock(), assertValidContextStoreIds(), assertValidMapKeys(), contextStoreStateDiagnostic(), createWorkspaceInitiativeContext(), formatSupportedOpenerValues(), formatZodIssues(), getContextStoreMetadataDir() (+64 more)
+### Community 23 - "Community 23"
+Cohesion: 0.08
+Nodes (65): Ae(), At(), bt(), Ce(), componentWillLoad(), _createTooltipContent(), Ct(), De() (+57 more)
 
-### Community 7 - "Community 7"
+### Community 24 - "Community 24"
+Cohesion: 0.04
+Nodes (62): load_inputs(), main(), Train quantile model, walk-forward backtest, emit the weekly forecast.  Flow (de, apply_blend(), baselines_daily(), blend_alphas(), crossfit_blend(), evaluate() (+54 more)
+
+### Community 25 - "Community 25"
+Cohesion: 0.11
+Nodes (63): A(), attribution(), autosize(), B(), banner(), cell(), dash_formula(), F() (+55 more)
+
+### Community 26 - "Community 26"
+Cohesion: 0.03
+Nodes (17): BalancedHTMLParser, check(), DateEndTests, main(), ManualSourceTests, PartnersInstallsTests, PipelineTests, prepare_config() (+9 more)
+
+### Community 27 - "Community 27"
+Cohesion: 0.1
+Nodes (74): advance(), advanceLexer(), any(), delimitedMany(), expectKeyword(), expectOptionalKeyword(), expectOptionalToken(), expectToken() (+66 more)
+
+### Community 28 - "Community 28"
 Cohesion: 0.06
 Nodes (43): benchmark_pair(), count_tokens(), main(), print_table(), main(), print_usage(), build_compress_prompt(), build_fix_prompt() (+35 more)
 
-### Community 8 - "Community 8"
-Cohesion: 0.11
-Nodes (58): A(), attribution(), autosize(), B(), banner(), cell(), dash_formula(), F() (+50 more)
+### Community 29 - "Community 29"
+Cohesion: 0.07
+Nodes (66): a(), b(), c(), d(), e(), et_addEvent(), et_addMousedownEvent(), et_cc() (+58 more)
 
-### Community 9 - "Community 9"
+### Community 30 - "Community 30"
 Cohesion: 0.05
 Nodes (51): api_error_exhausts_budget(), ascii_lower(), BudgetExhausted, cascade_replace(), compose_from_pattern(), HunterClient, is_transient_api_error(), main() (+43 more)
 
-### Community 10 - "Community 10"
+### Community 31 - "Community 31"
 Cohesion: 0.05
 Nodes (61): build_extraction_prompt(), call_deepseek_struct(), extract_one(), main(), build_extraction_prompt(), call_minimax_struct(), _coerce_list_fields(), extract_one() (+53 more)
 
-### Community 11 - "Community 11"
-Cohesion: 0.07
-Nodes (51): createContextStoreBindingFromSelected(), createPathContextStoreBinding(), createRegisteredContextStoreBinding(), formatContextStoreBinding(), formatContextStoreBindingSelector(), normalizeContextStoreBinding(), requireContextStoreSelector(), resolveContextStoreBinding() (+43 more)
+### Community 32 - "Community 32"
+Cohesion: 0.05
+Nodes (35): At(), Bt(), ci(), clientHeightKey(), e, ei(), Ft(), Gt() (+27 more)
 
-### Community 12 - "Community 12"
+### Community 33 - "Community 33"
+Cohesion: 0.05
+Nodes (35): addId(), bindBlurTracking(), cp(), createTiqLoaderConfig(), filterAttributesWithLists(), findConfigForElement(), fireDelayedCollectTagEvent(), forEach() (+27 more)
+
+### Community 34 - "Community 34"
 Cohesion: 0.04
 Nodes (56): atomic_write_json(), atomic_write_text(), blended_price(), call_deepseek_json(), call_model(), _call_ollama(), _call_openrouter(), check_budget() (+48 more)
 
-### Community 13 - "Community 13"
+### Community 35 - "Community 35"
+Cohesion: 0.06
+Nodes (44): _applyPartialAliases(), _bindSubscriptions(), _closeList(), componentDidLoad(), componentWillLoad(), connectedCallback(), _convertPartialAliases(), _escapeStringRegexp() (+36 more)
+
+### Community 36 - "Community 36"
 Cohesion: 0.07
 Nodes (52): createInitiativesCollectionRegistry(), mountInitiativesCollection(), assertInitiativesCollection(), cleanupCreatedInitiative(), createInitiative(), errorMessage(), getFileSystem(), isFileNotFoundError() (+44 more)
 
-### Community 14 - "Community 14"
+### Community 37 - "Community 37"
+Cohesion: 0.06
+Nodes (43): c(), connectedCallback(), constructor(), _createDaysList(), dt(), ee(), _formatNumber(), _generateDays() (+35 more)
+
+### Community 38 - "Community 38"
 Cohesion: 0.06
 Nodes (48): _delete(), _get(), _patch(), _post(), Black-box API tests. Run from backend/: python3 -m pytest tests/test_api.py -v, test_500_no_traceback_leak(), test_add_journalists_to_campaign(), test_audit_admin_only() (+40 more)
 
-### Community 15 - "Community 15"
-Cohesion: 0.06
-Nodes (44): load_inputs(), main(), Train quantile model, walk-forward backtest, emit the weekly forecast.  Flow (de, apply_blend(), baselines_daily(), blend_alphas(), crossfit_blend(), evaluate() (+36 more)
-
-### Community 16 - "Community 16"
-Cohesion: 0.05
-Nodes (51): classify_method(), cooling_kwh(), cooling_load(), correlation(), cross_country(), degree_day_cost(), descriptive(), efficiency_savings() (+43 more)
-
-### Community 17 - "Community 17"
-Cohesion: 0.06
-Nodes (25): ArtifactGraph, generateInstructions(), getDependencyInfo(), getUnlockedArtifacts(), loadTemplate(), TemplateLoadError, artifactOutputExists(), isGlobPattern() (+17 more)
-
-### Community 18 - "Community 18"
-Cohesion: 0.08
-Nodes (41): assertValidMapKeys(), formatZodIssues(), getWorkspaceLegacyLocalStatePath(), getWorkspaceLegacySharedStatePath(), isPlainObject(), joinWorkspacePath(), normalizeLegacyWorkspaceContext(), parseWorkspaceLocalState() (+33 more)
-
-### Community 19 - "Community 19"
-Cohesion: 0.08
-Nodes (20): ArchiveCommand, copyDirRecursive(), moveDirectory(), extractRequirementsSection(), getSectionCaseInsensitive(), normalizeLineEndings(), normalizeRequirementName(), parseDeltaSpec() (+12 more)
-
-### Community 20 - "Community 20"
-Cohesion: 0.04
-Nodes (1): CommandAdapterRegistry
-
-### Community 21 - "Community 21"
-Cohesion: 0.13
-Nodes (42): $(), barChart(), buildTabs(), cellHTML(), cellText(), colTemplate(), debounce(), emptyHTML() (+34 more)
-
-### Community 22 - "Community 22"
-Cohesion: 0.09
-Nodes (29): build_pattern_specs(), _clean_md_line(), CMODecisionMaker, convert_txt_to_pdf(), derive_strengths_weaknesses(), _escape_pdf_text(), extract_snippet(), generate_styled_pdf_from_markdown() (+21 more)
-
-### Community 23 - "Community 23"
-Cohesion: 0.06
-Nodes (41): Codice intro/testo gas mercato libero, Codice intro/testo gas PLACET, Codice intro/testo luce mercato libero (papernest WP), Codice luce mercato libero UPDATED (HTML), L'Edizione — Comparatore Bollette / SS26 (fashion concept), ARERA — Autorita di Regolazione Energia Reti Ambiente, Top competitors fissi: tariffe.segugio.it + facile.it, Papernest design system (#5A51FF + ppn-* components) (+33 more)
-
-### Community 24 - "Community 24"
-Cohesion: 0.07
-Nodes (31): ansi_ljust(), DesignSystemGenerator, _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system() (+23 more)
-
-### Community 25 - "Community 25"
-Cohesion: 0.09
-Nodes (28): build_patterns(), _clean_md_line(), CMODecisionMaker, derive_strengths_weaknesses(), _escape_pdf_text(), extract_snippet(), generate_styled_pdf_from_markdown(), IVRPatternSpec (+20 more)
-
-### Community 26 - "Community 26"
-Cohesion: 0.07
-Nodes (37): best_price(), duplicate_mobile_as_desktop(), fix_iren_ratings(), fmt_price_kwh(), fmt_price_smc(), fmt_stima(), get_estimate_from_html(), get_fisso_price() (+29 more)
-
-### Community 27 - "Community 27"
-Cohesion: 0.12
-Nodes (35): _check(), check_banlist(), check_blocco_10_absent(), check_font_inherit(), check_h2_weight(), check_hex_palette(), check_inline_handlers(), check_inline_style() (+27 more)
-
-### Community 28 - "Community 28"
-Cohesion: 0.08
-Nodes (21): applyInstructionsCommand(), generateApplyInstructions(), instructionsCommand(), parseTasksFile(), printApplyInstructionsText(), printInstructionsText(), newChangeCommand(), outputForCreatedChange() (+13 more)
-
-### Community 29 - "Community 29"
-Cohesion: 0.1
-Nodes (26): download_zip(), fetch_history(), fetch_year_cached(), GmeAuthError, Programmatic GME zip download (MGP electric + MGP-GAS), shared downloader.  Endp, Download one zip for `market` ('MGP'|'MGPGAS'), start/end = 'YYYYMMDD'.      Ret, One zip per (market, year) in zips_dir, incremental.      Past years: cached for, Fetch/refresh all yearly zips start_year..today, incremental. Returns paths. (+18 more)
-
-### Community 30 - "Community 30"
-Cohesion: 0.14
-Nodes (33): $(), bindControls(), data(), debounce(), ensureData(), esc(), exportFilteredCsv(), fillSelect() (+25 more)
-
-### Community 31 - "Community 31"
-Cohesion: 0.09
-Nodes (6): ChangeParser, formatRelativeTime(), getLastModified(), ListCommand, MarkdownParser, ViewCommand
-
-### Community 32 - "Community 32"
-Cohesion: 0.13
-Nodes (27): appendStatus(), asErrorMessage(), asStatus(), confirmRemove(), confirmSetup(), ContextStoreCommand, formatDoctorGitHuman(), formatMetadataHuman() (+19 more)
-
-### Community 33 - "Community 33"
-Cohesion: 0.11
-Nodes (35): clean(), compute_stats(), deduplicate(), _detect_header_row(), _detect_market(), _extract_campaign(), infer_scope(), load_scope_overrides() (+27 more)
-
-### Community 34 - "Community 34"
-Cohesion: 0.11
-Nodes (30): appliance_comparison(), bnb_profile(), city_profile(), compute(), cooling(), device_match_analysis(), eu_comparison(), eur() (+22 more)
-
-### Community 35 - "Community 35"
-Cohesion: 0.12
-Nodes (31): build_piva_map(), build_report1(), build_report2(), build_timelines(), detect_changes(), e(), fmt_date(), fmt_price() (+23 more)
-
-### Community 36 - "Community 36"
-Cohesion: 0.09
-Nodes (26): _node(), Madre hub-linkata + 0 sottopagine violazioni → green., Madre hub-linkata + >50% figlie linkate (<100%) → yellow., Madre hub-linkata + ≤50% figlie linkate → orange., Edge lookup deve normalizzare URL: trailing slash, host variants., Se hub ha 0 edge in uscita, fallback madri determina i colori., build_cluster_map deve funzionare per qualsiasi prefix (operazioni, ...)., Minimal monkeypatch shim for standalone run (no pytest). (+18 more)
-
-### Community 37 - "Community 37"
-Cohesion: 0.14
-Nodes (30): apply(), axis_pages(), backup_page(), _candidate_max_sim(), _forbidden_ngrams(), fornitore_builds_dir(), _init_state(), load_config() (+22 more)
-
-### Community 38 - "Community 38"
-Cohesion: 0.14
-Nodes (28): build(), build_by_family_model(), build_chart_scatter(), build_recommendations(), clusters(), git(), git_stats(), inactive_projects() (+20 more)
-
 ### Community 39 - "Community 39"
-Cohesion: 0.11
-Nodes (11): ChangeMetadataError, readChangeMetadata(), resolveSchemaForChange(), validateSchemaName(), writeChangeMetadata(), createChange(), validateChangeName(), FileSystemUtils (+3 more)
+Cohesion: 0.07
+Nodes (50): $(), d(), da(), dc(), dn(), dr(), du(), e() (+42 more)
 
 ### Community 40 - "Community 40"
-Cohesion: 0.17
-Nodes (28): add_charts_section(), add_markdown(), add_md_paragraph(), add_table(), add_title_block(), build_docx(), chart_equivalences(), chart_match_cost() (+20 more)
+Cohesion: 0.08
+Nodes (49): addDays(), averageDailyByPeriod(), byPeriodFor(), channelsIn(), clearDateError(), colorOf(), comboChart(), compactRange() (+41 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.1
-Nodes (27): apply_rebrand_alias(), _commodity(), load_rebrand_map(), load_snapshot(), parse_csv_placet(), parse_xml_mlibero(), ARERA Portale Offerte parsers (PLACET CSV + MLIBERO XML).  Estratto da work/arer, Parse an ARERA MLIBERO XML file. `source` is e.g. "E_MLIBERO". (+19 more)
+Cohesion: 0.07
+Nodes (51): classify_method(), cooling_kwh(), cooling_load(), correlation(), cross_country(), degree_day_cost(), descriptive(), efficiency_savings() (+43 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.14
-Nodes (19): addContextStoreSelectorOptions(), appendDiagnostic(), InitiativeCliError, InitiativeCommand, initiativeDiagnosticFromError(), initiativeReferenceToShowOutput(), printCreateHuman(), printDiagnosticMatches() (+11 more)
+Nodes (50): _(), a(), ae(), B(), be(), c(), ce(), D() (+42 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.12
-Nodes (27): apply_anti_cannibalization(), apply_anti_overlap(), assign_kw_to_urls(), build_kw_dataset(), build_motivazione(), compute_url_scores(), _detect_delimiter(), generate_report() (+19 more)
+Cohesion: 0.06
+Nodes (25): ArtifactGraph, generateInstructions(), getDependencyInfo(), getUnlockedArtifacts(), loadTemplate(), TemplateLoadError, artifactOutputExists(), isGlobPattern() (+17 more)
 
 ### Community 44 - "Community 44"
-Cohesion: 0.13
-Nodes (21): all_scores(), as_json(), build_group(), discover_files(), discover_pages(), group_payload(), GroupResult, is_skipped() (+13 more)
+Cohesion: 0.08
+Nodes (20): ArchiveCommand, copyDirRecursive(), moveDirectory(), extractRequirementsSection(), getSectionCaseInsensitive(), normalizeLineEndings(), normalizeRequirementName(), parseDeltaSpec() (+12 more)
 
 ### Community 45 - "Community 45"
-Cohesion: 0.13
-Nodes (21): all_scores(), build_group(), discover_files(), discover_pages(), group_payload(), GroupResult, is_skipped(), is_text() (+13 more)
+Cohesion: 0.04
+Nodes (1): CommandAdapterRegistry
 
 ### Community 46 - "Community 46"
-Cohesion: 0.12
-Nodes (7): ChangeCommand, ShowCommand, filterSpec(), parseSpecFromFile(), printSpecTextRaw(), SpecCommand, validateRequirementIndex()
+Cohesion: 0.08
+Nodes (41): build_standalone(), call_api(), collect_keyword(), compute_stats(), domain_of(), dry_run(), fetch_page(), format_prompt_label() (+33 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.12
-Nodes (6): _post_j(), _post_p(), Fuzz tests. Run from backend/: python3 -m pytest tests/test_fuzz.py -v, TestJournalistFuzz, TestPublisherFuzz, TestSearchFuzz
+Cohesion: 0.13
+Nodes (42): $(), barChart(), buildTabs(), cellHTML(), cellText(), colTemplate(), debounce(), emptyHTML() (+34 more)
 
 ### Community 48 - "Community 48"
-Cohesion: 0.15
-Nodes (21): build_group(), discover_page_dirs(), discover_units(), EditorialParser, group_payload(), GroupResult, is_skipped(), main() (+13 more)
+Cohesion: 0.09
+Nodes (29): build_pattern_specs(), _clean_md_line(), CMODecisionMaker, convert_txt_to_pdf(), derive_strengths_weaknesses(), _escape_pdf_text(), extract_snippet(), generate_styled_pdf_from_markdown() (+21 more)
 
 ### Community 49 - "Community 49"
-Cohesion: 0.14
-Nodes (24): _brand_proper(), discover(), _load_master(), main(), page_info(), rewrite_nonsense_italian.py — riscrive paragrafi templated con italiano corretto, Rimuove tail formula spam. Conserva la frase principale chiudendo con punto., Sostituisce <h4>Passaggio X axis: VERB prima di procedere</h4>     con label tim (+16 more)
+Cohesion: 0.08
+Nodes (31): ansi_ljust(), DesignSystemGenerator, _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system() (+23 more)
 
 ### Community 50 - "Community 50"
-Cohesion: 0.11
-Nodes (14): make_blend_inputs(), Model clearly beats naive everywhere except fail_horizon., Records y of each training set; predicts constants., Daily preds + baselines where the model is better (or worse) than naive., 03_train_forecast's final fit must use the same windowing as the     walk-forwar, SpyModel, synth_eval_inputs(), test_blend_alpha_one_keeps_pure_model() (+6 more)
+Cohesion: 0.06
+Nodes (41): Codice intro/testo gas mercato libero, Codice intro/testo gas PLACET, Codice intro/testo luce mercato libero (papernest WP), Codice luce mercato libero UPDATED (HTML), L'Edizione — Comparatore Bollette / SS26 (fashion concept), ARERA — Autorita di Regolazione Energia Reti Ambiente, Top competitors fissi: tariffe.segugio.it + facile.it, Papernest design system (#5A51FF + ppn-* components) (+33 more)
 
 ### Community 51 - "Community 51"
-Cohesion: 0.15
-Nodes (22): make_canon(), make_entsoe_da(), make_entsoe_res(), make_entsoe_wa(), Synthetic canonical hourly series: pun encodes its own timestamp,     so any lea, Same target hour at horizons 1 vs 2 = origin shifted one day back:     every lag, 2026-06-02 (Tue) = Festa della Repubblica -> Mon 2026-06-01 is a ponte., test_early_history_lags_nan_rows_retained() (+14 more)
+Cohesion: 0.09
+Nodes (28): build_patterns(), _clean_md_line(), CMODecisionMaker, derive_strengths_weaknesses(), _escape_pdf_text(), extract_snippet(), generate_styled_pdf_from_markdown(), IVRPatternSpec (+20 more)
 
 ### Community 52 - "Community 52"
-Cohesion: 0.13
-Nodes (23): build_email_index(), check_cooldown(), check_emails(), check_identity(), check_loyal(), check_scope(), check_uniqueness(), load_cooldown_policy() (+15 more)
+Cohesion: 0.07
+Nodes (37): best_price(), duplicate_mobile_as_desktop(), fix_iren_ratings(), fmt_price_kwh(), fmt_price_smc(), fmt_stima(), get_estimate_from_html(), get_fisso_price() (+29 more)
 
 ### Community 53 - "Community 53"
-Cohesion: 0.13
-Nodes (22): assert_eq(), Regression tests for the outreach-planner validator.  Each test builds a minimal, Roberta contacted 2w ago, exclusivity requires >=8w → must be flagged., Roberta contacted 2w ago, new topic is different → exclusivity override=4w is NO, Build a fake recent contact with weeks=5 and different topic → exclusivity overr, Alessio Dell'Anna is on Euronews (european). Topic scope=national should exclude, Fausta Chiesa is Loyal → must be excluded from any non-loyal-boost batch., Antonio Ruggiero with made-up email antonio.ruggiero@qualenergia.it must fail. (+14 more)
+Cohesion: 0.07
+Nodes (37): _cache_complete(), _cached_rows(), covered_local_dates(), d1_completeness(), _fetch_chunk(), _fetch_price_chunk(), fetch_price_year_cached(), fetch_year_cached() (+29 more)
 
 ### Community 54 - "Community 54"
-Cohesion: 0.13
-Nodes (23): apply_skip_rules(), build_costanti_map(), build_portale_index(), candidates_for_entry(), classify(), components_by_fascia(), extract_quota_fissa(), load_config() (+15 more)
+Cohesion: 0.12
+Nodes (35): _check(), check_banlist(), check_blocco_10_absent(), check_font_inherit(), check_h2_weight(), check_hex_palette(), check_inline_handlers(), check_inline_style() (+27 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.14
-Nodes (22): collect_arera_files(), compare_snapshots(), delta_html(), detect_price_type_text(), e(), extract_date(), fmt_price(), generate_html() (+14 more)
+Cohesion: 0.08
+Nodes (21): applyInstructionsCommand(), generateApplyInstructions(), instructionsCommand(), parseTasksFile(), printApplyInstructionsText(), printInstructionsText(), newChangeCommand(), outputForCreatedChange() (+13 more)
 
 ### Community 56 - "Community 56"
-Cohesion: 0.15
-Nodes (15): _delete(), _get(), _patch(), _post(), Regression tests for fixes applied on 2026-04-22., If _sync_topics crashes, the journalist INSERT must not persist., Simulate a concurrent INSERT: first call sees empty, second sees UNIQUE violatio, test_article_canonical_dedup() (+7 more)
+Cohesion: 0.14
+Nodes (33): $(), bindControls(), data(), debounce(), ensureData(), esc(), exportFilteredCsv(), fillSelect() (+25 more)
 
 ### Community 57 - "Community 57"
 Cohesion: 0.09
-Nodes (5): Test _lib.py utilities., TestAtomicWrite, TestFornitoreDisplay, TestParseFornitore, TestRowId
+Nodes (6): ChangeParser, formatRelativeTime(), getLastModified(), ListCommand, MarkdownParser, ViewCommand
 
 ### Community 58 - "Community 58"
-Cohesion: 0.15
-Nodes (13): countPathSegments(), findNearestAncestor(), findRepoPlanningRootSync(), findWorkspacePlanningRootSync(), formatChangeLocation(), getChangeDir(), getSearchStartDirectory(), isSameOrDescendant() (+5 more)
+Cohesion: 0.13
+Nodes (27): appendStatus(), asErrorMessage(), asStatus(), confirmRemove(), confirmSetup(), ContextStoreCommand, formatDoctorGitHuman(), formatMetadataHuman() (+19 more)
 
 ### Community 59 - "Community 59"
-Cohesion: 0.15
-Nodes (21): build_all_entities(), extract_articles_generic(), extract_bio(), extract_topics_from_articles(), fetch_page(), load_entity_file(), main(), merge_enrichment_into_data() (+13 more)
+Cohesion: 0.19
+Nodes (30): _(), a(), b(), c(), d(), e(), f(), g() (+22 more)
 
 ### Community 60 - "Community 60"
-Cohesion: 0.24
-Nodes (19): add_source_footer(), chart_01(), chart_01_curva_ore(), chart_01_grouped_bar(), chart_02(), chart_02_costo_apparecchio(), chart_02_paradox_ranking(), chart_03() (+11 more)
+Cohesion: 0.11
+Nodes (35): clean(), compute_stats(), deduplicate(), _detect_header_row(), _detect_market(), _extract_campaign(), infer_scope(), load_scope_overrides() (+27 more)
 
 ### Community 61 - "Community 61"
-Cohesion: 0.23
-Nodes (18): Ensure-Node(), Has-Cmd(), Install-Claude(), Install-Gemini(), Install-ViaSkills(), Note(), Record-Failed(), Record-Installed() (+10 more)
+Cohesion: 0.12
+Nodes (30): appliance_comparison(), bnb_profile(), city_profile(), compute(), cooling(), device_match_analysis(), eu_comparison(), eur() (+22 more)
 
 ### Community 62 - "Community 62"
-Cohesion: 0.19
-Nodes (17): getConfigDir(), getConfigPath(), getLegacyConfigPath(), getTelemetryConfig(), hasMissingTelemetryFields(), mergeLegacyTelemetry(), migrateLegacyTelemetryConfig(), readConfig() (+9 more)
+Cohesion: 0.09
+Nodes (23): object, allcap_differential(), _amplify_ep(), _amplify_qm(), _but_check(), negated(), _negation_check(), normalize() (+15 more)
 
 ### Community 63 - "Community 63"
-Cohesion: 0.18
-Nodes (19): build_supplier_slug_map(), compare_by_supplier(), delta_html(), detect_price_type_text(), e(), fmt_price(), generate_html(), main() (+11 more)
+Cohesion: 0.11
+Nodes (24): _areCheckboxValuesDifferent(), _bindForSubscriptions(), _checkDefaultCheckedvalues(), _checkDefaultValues(), componentDidLoad(), componentWillLoad(), connectedCallback(), _getButtonGroupElements() (+16 more)
 
 ### Community 64 - "Community 64"
-Cohesion: 0.15
-Nodes (15): BM25, detect_domain(), _load_csv(), BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query, Load CSV and return list of dicts (+7 more)
+Cohesion: 0.1
+Nodes (24): componentDidLoad(), componentWillLoad(), connectedCallback(), _handleButtonClick(), handleCurrentChange(), handleInteractiveChange(), _handleStepElementChange(), _handleStepLock() (+16 more)
 
 ### Community 65 - "Community 65"
-Cohesion: 0.23
-Nodes (19): arraysEqual(), createWorkspaceSkillSkippedReport(), generateWorkspaceAgentSkills(), getCurrentWorkspaceSkillProfileSelection(), getManagedWorkspaceSkillEntries(), getWorkspaceSkillCapableTools(), getWorkspaceSkillDirectory(), getWorkspaceSkillDirectoryForTool() (+11 more)
+Cohesion: 0.1
+Nodes (17): Ae(), Be(), e, et(), Ie(), Je(), Ke(), Le() (+9 more)
 
 ### Community 66 - "Community 66"
-Cohesion: 0.13
-Nodes (19): _cached_rows(), _fetch_chunk(), fetch_year_cached(), load_da_hourly(), load_res_hourly(), load_token(), load_wa_daily(), _localname() (+11 more)
+Cohesion: 0.12
+Nodes (31): build_piva_map(), build_report1(), build_report2(), build_timelines(), detect_changes(), e(), fmt_date(), fmt_price() (+23 more)
 
 ### Community 67 - "Community 67"
-Cohesion: 0.17
-Nodes (19): enrich_batch(), extract_articles(), extract_bio(), fetch_page(), infer_topics(), _load_or_create_entity(), main(), Journalist enrichment — discovers author pages + scrapes recent articles.  For e (+11 more)
+Cohesion: 0.14
+Nodes (31): build_body(), build_controller(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), default_page_total() (+23 more)
 
 ### Community 68 - "Community 68"
-Cohesion: 0.24
-Nodes (19): add_callout(), add_chart(), add_markdown_runs(), add_table(), add_title_block(), build_docx(), clean_inline(), extract_between() (+11 more)
+Cohesion: 0.13
+Nodes (31): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), default_page_comments_total(), distribute_display_counts() (+23 more)
 
 ### Community 69 - "Community 69"
-Cohesion: 0.15
-Nodes (19): build_alias_index(), build_concetto_entities(), build_fornitore_entities(), build_link_edges(), build_mention_edges(), count_mentions(), html_to_text(), main() (+11 more)
+Cohesion: 0.13
+Nodes (26): analyzeBill(), bytesToLatin(), collectPages(), countMatches(), daysBetween(), decodeString(), detectAnnualConsumption(), detectCurrentPrices() (+18 more)
 
 ### Community 70 - "Community 70"
-Cohesion: 0.19
-Nodes (18): build_section_toc(), build_supplier_slug_map(), compare_by_supplier(), delta_html(), e(), extract_expiring(), fmt_price(), generate_html() (+10 more)
+Cohesion: 0.12
+Nodes (24): at(), Ct(), dt(), _e(), Fe(), Ft(), gt(), ht() (+16 more)
 
 ### Community 71 - "Community 71"
-Cohesion: 0.12
-Nodes (19): build_ambiguous_providers(), build_provider_map(), build_title(), build_title_lookup(), load(), max_id(), max_progressivo(), parse_title() (+11 more)
+Cohesion: 0.09
+Nodes (26): _node(), Madre hub-linkata + 0 sottopagine violazioni → green., Madre hub-linkata + >50% figlie linkate (<100%) → yellow., Madre hub-linkata + ≤50% figlie linkate → orange., Edge lookup deve normalizzare URL: trailing slash, host variants., Se hub ha 0 edge in uscita, fallback madri determina i colori., build_cluster_map deve funzionare per qualsiasi prefix (operazioni, ...)., Minimal monkeypatch shim for standalone run (no pytest). (+18 more)
 
 ### Community 72 - "Community 72"
-Cohesion: 0.19
-Nodes (19): assign_cluster(), check_inputs(), classify_intent(), load_ahrefs_gap(), load_ahrefs_kw(), load_gsc(), load_papernest_organic(), merge_keywords() (+11 more)
+Cohesion: 0.14
+Nodes (28): build(), build_by_family_model(), build_chart_scatter(), build_recommendations(), clusters(), git(), git_stats(), inactive_projects() (+20 more)
 
 ### Community 73 - "Community 73"
-Cohesion: 0.16
-Nodes (19): detect_tariff_type(), is_biorario(), is_biorario_from_prices(), is_plenitude_fixa_time(), merge_records(), parse_csv_arera(), parse_xml_arera(), Return True if the CSV row belongs to Plenitude Fixa Time. (+11 more)
+Cohesion: 0.17
+Nodes (27): ae(), Be(), ce(), changeQrCodeDarkColor(), changeQrCodeLightColor(), changeQrCodeValue(), componentWillLoad(), de() (+19 more)
 
 ### Community 74 - "Community 74"
-Cohesion: 0.19
-Nodes (19): col_index(), find_file(), find_subdir_file(), normalize_ahrefs_keywords(), normalize_content_gap(), normalize_gsc(), normalize_papernest_organic(), Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD (+11 more)
+Cohesion: 0.09
+Nodes (15): componentWillLoad(), elementFocus(), _getValidationMessage(), handleHideTooltip(), handlePlacement(), handleResizeWindow(), handleTooltipClick(), handleValidationTooltip() (+7 more)
 
 ### Community 75 - "Community 75"
-Cohesion: 0.22
-Nodes (17): assertNoNul(), createCollectionRegistry(), createMountedCollection(), getMountRoot(), isRelativePathAbsolute(), isSameOrDescendant(), isUncPath(), isWindowsDrivePath() (+9 more)
+Cohesion: 0.11
+Nodes (17): _counting_fetch(), _hour_row(), A 13:30 cache exists but lacks the D+1 delivery day (A71/A69 publish in     the, wa_load is not a day-ahead source: its cache stays filename-addressed     (no re, test_covered_local_dates_maps_utc_to_rome_calendar(), test_current_year_cache_missing_d1_is_refetched(), test_current_year_cache_with_d1_is_complete_no_http(), test_d1_completeness_reports_each_day_ahead_source() (+9 more)
 
 ### Community 76 - "Community 76"
-Cohesion: 0.15
-Nodes (18): clean(), extract_pro_con_from_comments(), infer_sentiment(), load_raw(), main(), pick_quotes(), process_provider(), Process raw social comments → structured review JSON per provider.  Reads .tmp/s (+10 more)
+Cohesion: 0.14
+Nodes (29): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+21 more)
 
 ### Community 77 - "Community 77"
-Cohesion: 0.25
-Nodes (18): apiBase(), apiFetch(), bootDashboard(), clearCreds(), computeSignature(), getToken(), getUser(), hideLoginModal() (+10 more)
+Cohesion: 0.14
+Nodes (29): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), default_page_total(), distribute_display_counts() (+21 more)
 
 ### Community 78 - "Community 78"
 Cohesion: 0.11
-Nodes (10): dedup_key(), fetch_dr_free(), load_env_key(), normalize_domain(), normalize_name(), Legge KEY=value da un file .env (gitignored). Mai loggare il valore., Dominio canonico per match (blacklist, cap per giornale): lowercase, no 'www.'., Endpoint pubblico Ahrefs GRATUITO (no API key). None su qualsiasi errore. MAI in (+2 more)
+Nodes (11): ChangeMetadataError, readChangeMetadata(), resolveSchemaForChange(), validateSchemaName(), writeChangeMetadata(), createChange(), validateChangeName(), FileSystemUtils (+3 more)
 
 ### Community 79 - "Community 79"
-Cohesion: 0.21
-Nodes (18): energy_score(), has_external_link(), has_profanity(), is_attack_rant(), is_italian(), is_low_substance(), is_question(), load_main_existing() (+10 more)
+Cohesion: 0.11
+Nodes (11): a(), c(), d(), i(), init(), l(), n, o (+3 more)
 
 ### Community 80 - "Community 80"
-Cohesion: 0.18
-Nodes (18): build_breadcrumb(), build_faq_page(), build_offer_luce(), build_organization_papernest(), build_organization_plenitude(), build_product_gas(), build_product_luce(), build_webpage() (+10 more)
+Cohesion: 0.17
+Nodes (28): add_charts_section(), add_markdown(), add_md_paragraph(), add_table(), add_title_block(), build_docx(), chart_equivalences(), chart_match_cost() (+20 more)
 
 ### Community 81 - "Community 81"
-Cohesion: 0.16
-Nodes (18): build_content_sections(), build_h3_suggestions(), build_htag_architecture(), build_internal_linking_map(), check_entity_coverage(), extract_faq_questions(), generate_answer_hint(), get_top_keywords_for_section() (+10 more)
+Cohesion: 0.1
+Nodes (27): apply_rebrand_alias(), _commodity(), load_rebrand_map(), load_snapshot(), parse_csv_placet(), parse_xml_mlibero(), ARERA Portale Offerte parsers (PLACET CSV + MLIBERO XML).  Estratto da work/arer, Parse an ARERA MLIBERO XML file. `source` is e.g. "E_MLIBERO". (+19 more)
 
 ### Community 82 - "Community 82"
-Cohesion: 0.18
-Nodes (18): classify_email(), extract_emails(), fetch(), main(), method_dns_mx_check(), method_inference(), method_rescrape(), method_wayback() (+10 more)
+Cohesion: 0.14
+Nodes (28): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+20 more)
 
 ### Community 83 - "Community 83"
-Cohesion: 0.19
-Nodes (17): build_origin_matrix(), build_training_matrix(), _entsoe_features(), _frame_for_horizon(), _gas_series(), _holiday_ext(), _holidays_for(), _production_meteo_getter() (+9 more)
+Cohesion: 0.14
+Nodes (28): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+20 more)
 
 ### Community 84 - "Community 84"
-Cohesion: 0.37
-Nodes (17): as_int(), as_iso(), as_number(), build_campaigns(), build_payload(), clean(), compute_meta(), domain_from_url() (+9 more)
+Cohesion: 0.15
+Nodes (28): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+20 more)
 
 ### Community 85 - "Community 85"
-Cohesion: 0.16
-Nodes (17): build_graph(), build_inventory(), derive_path_meta(), extract_links(), main(), _matches_disallow(), parse_records(), parse_robots_disallow() (+9 more)
+Cohesion: 0.15
+Nodes (28): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+20 more)
 
 ### Community 86 - "Community 86"
-Cohesion: 0.14
-Nodes (1): High_Energy_Funnel
+Cohesion: 0.15
+Nodes (28): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+20 more)
 
 ### Community 87 - "Community 87"
-Cohesion: 0.17
-Nodes (17): apply_changed(), apply_unchanged_ccv(), build_added_rows(), load_config(), main(), propagate_ccv_to_duplicate_titles(), Fill CCV for unchanged entries where original CSV had empty CCV but ARERA has a, Generate new rows for `added` entries.      Returns (new_rows, added_info, new_m (+9 more)
+Cohesion: 0.14
+Nodes (19): addContextStoreSelectorOptions(), appendDiagnostic(), InitiativeCliError, InitiativeCommand, initiativeDiagnosticFromError(), initiativeReferenceToShowOutput(), printCreateHuman(), printDiagnosticMatches() (+11 more)
 
 ### Community 88 - "Community 88"
-Cohesion: 0.2
-Nodes (13): check_p_li_duplicates(), collect_pages(), detect_cluster(), group_summary(), main(), parse_args(), PLiTextParser, Walk root and return {relative_path: content}. Skip technical dirs. (+5 more)
+Cohesion: 0.15
+Nodes (27): arera_offer_ccv_month(), arera_offer_volumetric_price(), build_arera_offers(), build_partner_offers(), curated_ranges(), derive_radar(), detect_snapshot(), estimate_annual() (+19 more)
 
 ### Community 89 - "Community 89"
-Cohesion: 0.12
-Nodes (5): health(), _litestream_age_seconds(), OrjsonProvider, Return seconds since newest Litestream artifact was touched, or None if replicat, DefaultJSONProvider
+Cohesion: 0.13
+Nodes (26): make_canon(), make_entsoe_da(), make_entsoe_res(), make_entsoe_wa(), Synthetic canonical hourly series: pun encodes its own timestamp,     so any lea, The 13:30 production reality: ENTSO-E day-ahead absent, meteo present., Disabled feature groups say nothing about data quality., Same target hour at horizons 1 vs 2 = origin shifted one day back:     every lag (+18 more)
 
 ### Community 90 - "Community 90"
 Cohesion: 0.12
-Nodes (13): energy_score(), has_profanity(), is_attack_rant(), is_low_substance(), is_question(), mentions_supplier(), normalize_text(), 06_clean.py Pulisce e filtra i commenti raw per produrre cleaned.json per fornit (+5 more)
+Nodes (27): apply_anti_cannibalization(), apply_anti_overlap(), assign_kw_to_urls(), build_kw_dataset(), build_motivazione(), compute_url_scores(), _detect_delimiter(), generate_report() (+19 more)
 
 ### Community 91 - "Community 91"
-Cohesion: 0.17
-Nodes (15): _body(), _default_memory_dir(), _load_memories(), memory_search(), _parse_frontmatter(), MCP Memory Search Server — read-only keyword search over Claude Code memories., Infer the Claude Code project memory folder for this repo., Extract YAML-like frontmatter fields without pyyaml. (+7 more)
+Cohesion: 0.15
+Nodes (27): build_body(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), distribute_display_counts(), extract_body_style() (+19 more)
 
 ### Community 92 - "Community 92"
-Cohesion: 0.26
-Nodes (1): ZshInstaller
+Cohesion: 0.15
+Nodes (27): build_body(), build_controller(), build_intro(), cluster_section(), comment_card(), compact_text(), cta_label(), extract_body_style() (+19 more)
 
 ### Community 93 - "Community 93"
-Cohesion: 0.29
-Nodes (13): chDone(), chPct(), chState(), escapeHtml(), isUnlocked(), load(), refreshHeader(), renderChapNav() (+5 more)
+Cohesion: 0.13
+Nodes (18): _allValid(), _checkValidation(), componentDidUpdate(), componentWillLoad(), _elementsValue(), _getValidationMessage(), handleDisabledChange(), handleValueChange() (+10 more)
 
 ### Community 94 - "Community 94"
-Cohesion: 0.18
-Nodes (15): build_graph(), export_json(), find_connections(), find_path(), main(), Knowledge Graph builder — transforms journalist/publisher data into a NetworkX g, Find shortest path between two entities by label., Find all connections within N hops of a journalist. (+7 more)
+Cohesion: 0.12
+Nodes (7): ChangeCommand, ShowCommand, filterSpec(), parseSpecFromFile(), printSpecTextRaw(), SpecCommand, validateRequirementIndex()
 
 ### Community 95 - "Community 95"
-Cohesion: 0.18
-Nodes (13): derive_madri(), descape(), extract_outlinks(), fetch_url(), is_cache_fresh(), main(), RateLimiter, Step 09b — Fetch HTML live for each madre URL + extract body_outlinks.  Input: (+5 more)
+Cohesion: 0.24
+Nodes (22): A(), b(), d(), E(), f(), g(), h(), I() (+14 more)
 
 ### Community 96 - "Community 96"
-Cohesion: 0.2
-Nodes (6): _load_module(), Test 02_extract_painpoints.py schema + parsing., TestPromptBuilder, TestSchema, TestSkipExisting, TestTruncateTranscript
+Cohesion: 0.09
+Nodes (8): _checkPasswordStrength(), componentWillLoad(), componentWillRender(), _getValidationMessage(), _handleInput(), render(), _renderPasswordStrength(), resetMaxProgress()
 
 ### Community 97 - "Community 97"
-Cohesion: 0.16
-Nodes (15): add_posts(), ensure_dirs(), load_posts(), load_registry(), Storage and file I/O utilities for the sentiment pipeline., Create all required directories if they don't exist., Load posts from posts.json., Save posts list back to posts.json. (+7 more)
+Cohesion: 0.24
+Nodes (22): A(), b(), d(), E(), f(), g(), h(), I() (+14 more)
 
 ### Community 98 - "Community 98"
-Cohesion: 0.25
-Nodes (3): normalizeConcurrency(), summarizeType(), ValidateCommand
+Cohesion: 0.13
+Nodes (16): _bindForSubscriptions(), _cleanupObserver(), componentDidLoad(), componentWillLoad(), connectedCallback(), _determineOrientation(), disconnectedCallback(), _getRadios() (+8 more)
 
 ### Community 99 - "Community 99"
-Cohesion: 0.25
-Nodes (13): displayFormattedFeedback(), FeedbackCommand, formatBody(), formatTitle(), generateManualSubmissionUrl(), generateMetadata(), getPlatform(), getTimestamp() (+5 more)
+Cohesion: 0.24
+Nodes (22): A(), b(), d(), E(), f(), g(), h(), I() (+14 more)
 
 ### Community 100 - "Community 100"
-Cohesion: 0.3
-Nodes (14): body_variants(), clean_html(), extract_suppliers(), intro_text(), main(), methodology_blocks(), pair_angle(), pick_page_files() (+6 more)
+Cohesion: 0.09
+Nodes (9): _(), constructor(), e, fetch(), h(), set(), t(), toPromise() (+1 more)
 
 ### Community 101 - "Community 101"
-Cohesion: 0.18
-Nodes (6): test_load_da_hourly_aggregates_pt15m(), test_load_res_hourly_ignores_legacy_rows_without_psr(), test_load_res_hourly_maps_solar_and_sums_wind(), test_load_res_hourly_night_solar_zero_not_nan(), test_load_wa_daily_pivots_min_max(), _write_cache()
+Cohesion: 0.12
+Nodes (6): _post_j(), _post_p(), Fuzz tests. Run from backend/: python3 -m pytest tests/test_fuzz.py -v, TestJournalistFuzz, TestPublisherFuzz, TestSearchFuzz
 
 ### Community 102 - "Community 102"
-Cohesion: 0.31
-Nodes (14): _build_journalist(), compute_tier(), create_journalist(), delete_journalist(), enrich_journalists(), get_journalist(), list_journalists(), _log_audit() (+6 more)
+Cohesion: 0.21
+Nodes (21): add_source_footer(), chart_01(), chart_01_curva_ore(), chart_01_grouped_bar(), chart_02(), chart_02_costo_apparecchio(), chart_02_paradox_ranking(), chart_03() (+13 more)
 
 ### Community 103 - "Community 103"
-Cohesion: 0.15
-Nodes (6): eur(), kwh_for_duration(), Generate FoglioDiCalcolo_ChampionsB2026_Papernest.xlsx.  Angolo B, Finale Champi, Return kWh / EUR flat / EUR F2 for one duration.      Existing model outputs are, _side(), tborder()
+Cohesion: 0.14
+Nodes (24): _brand_proper(), discover(), _load_master(), main(), page_info(), rewrite_nonsense_italian.py — riscrive paragrafi templated con italiano corretto, Rimuove tail formula spam. Conserva la frase principale chiudendo con punto., Sostituisce <h4>Passaggio X axis: VERB prima di procedere</h4>     con label tim (+16 more)
 
 ### Community 104 - "Community 104"
 Cohesion: 0.19
-Nodes (8): closeSuggestions(), escapeHtml(), findMatches(), normalize(), operatorMarkup(), renderSuggestions(), selectPlace(), serviceMarkup()
+Nodes (23): collect_arera_files(), compare_snapshots(), delta_html(), detect_category(), detect_price_type_text(), e(), extract_date(), fmt_price() (+15 more)
 
 ### Community 105 - "Community 105"
-Cohesion: 0.3
-Nodes (14): aggregateHistory(), deriveSavings(), findCompressedPairs(), findRecentSession(), formatHistory(), formatShare(), formatStats(), formatUsd() (+6 more)
+Cohesion: 0.11
+Nodes (14): make_blend_inputs(), Model clearly beats naive everywhere except fail_horizon., Records y of each training set; predicts constants., Daily preds + baselines where the model is better (or worse) than naive., 03_train_forecast's final fit must use the same windowing as the     walk-forwar, SpyModel, synth_eval_inputs(), test_blend_alpha_one_keeps_pure_model() (+6 more)
 
 ### Community 106 - "Community 106"
-Cohesion: 0.29
-Nodes (13): blend(), derive_row(), derive_ui_reasoning(), h2r(), is_dark(), lum(), on_color(), r2h() (+5 more)
+Cohesion: 0.13
+Nodes (23): build_email_index(), check_cooldown(), check_emails(), check_identity(), check_loyal(), check_scope(), check_uniqueness(), load_cooldown_policy() (+15 more)
 
 ### Community 107 - "Community 107"
-Cohesion: 0.24
-Nodes (11): assertCommandShape(), assertPositionalParity(), assertRegistryParity(), commandAliases(), normalizeName(), registryChildren(), sortedFlags(), toCommanderFlagShape() (+3 more)
+Cohesion: 0.13
+Nodes (22): assert_eq(), Regression tests for the outreach-planner validator.  Each test builds a minimal, Roberta contacted 2w ago, exclusivity requires >=8w → must be flagged., Roberta contacted 2w ago, new topic is different → exclusivity override=4w is NO, Build a fake recent contact with weeks=5 and different topic → exclusivity overr, Alessio Dell'Anna is on Euronews (european). Topic scope=national should exclude, Fausta Chiesa is Loyal → must be excluded from any non-loyal-boost batch., Antonio Ruggiero with made-up email antonio.ruggiero@qualenergia.it must fail. (+14 more)
 
 ### Community 108 - "Community 108"
-Cohesion: 0.24
-Nodes (13): build_carousel(), build_intro(), build_testo(), cta_block(), label_xy(), methodology_block(), radar_points(), radar_svg() (+5 more)
+Cohesion: 0.13
+Nodes (23): apply_skip_rules(), build_costanti_map(), build_portale_index(), candidates_for_entry(), classify(), components_by_fascia(), extract_quota_fissa(), load_config() (+15 more)
 
 ### Community 109 - "Community 109"
-Cohesion: 0.21
-Nodes (13): api_get(), deduplicate_colors(), extract_styles(), generate_css_variables(), main(), Deduplicate colors by hex value, keep most descriptive name., Generate CSS custom properties from extracted tokens., GET request to Figma API. (+5 more)
+Cohesion: 0.12
+Nodes (4): e, ee(), K(), oe()
 
 ### Community 110 - "Community 110"
-Cohesion: 0.2
-Nodes (13): get_client(), main(), Apify social scraper — X/Twitter, Reddit, YouTube.  Fetches user opinions about, Fetch YouTube video titles + descriptions (comments require separate actor)., Scrape all platforms for one provider. Returns {platform: [comments]}., Generic actor runner — returns list of dataset items., Fetch tweets mentioning the provider., Fetch Reddit posts/comments mentioning the provider. (+5 more)
+Cohesion: 0.15
+Nodes (15): _delete(), _get(), _patch(), _post(), Regression tests for fixes applied on 2026-04-22., If _sync_topics crashes, the journalist INSERT must not persist., Simulate a concurrent INSERT: first call sees empty, second sees UNIQUE violatio, test_article_canonical_dedup() (+7 more)
 
 ### Community 111 - "Community 111"
-Cohesion: 0.3
-Nodes (13): boot(), buildCampaignForm(), buildCampaignManager(), buildForm(), buildPublisherForm(), chipInput(), el(), injectCSS() (+5 more)
+Cohesion: 0.09
+Nodes (5): Test _lib.py utilities., TestAtomicWrite, TestFornitoreDisplay, TestParseFornitore, TestRowId
 
 ### Community 112 - "Community 112"
-Cohesion: 0.16
-Nodes (3): hborder(), _side(), tborder()
+Cohesion: 0.15
+Nodes (13): countPathSegments(), findNearestAncestor(), findRepoPlanningRootSync(), findWorkspacePlanningRootSync(), formatChangeLocation(), getChangeDir(), getSearchStartDirectory(), isSameOrDescendant() (+5 more)
 
 ### Community 113 - "Community 113"
-Cohesion: 0.14
-Nodes (12): cache_raw(), flag_result(), Feed adapter framework — the contract every open-data adapter follows.  An adapt, A successful series. points = list of [x, value] (x = date str or category)., A fail-soft flag — the analysis using this feed becomes [DA CALCOLARE]., Save raw feed bytes/text under <TOPIC>/.tmp/feeds/<feed>/ for traceability., Convenience: extract the y-values from a series_result for compute.py., series_result() (+4 more)
+Cohesion: 0.12
+Nodes (10): componentWillLoad(), _getValidationMessage(), onFileDataChanged(), onModalConfirm(), _removeFileOnConfirm(), render(), _renderDeleteModal(), _renderFileLimitModal() (+2 more)
 
 ### Community 114 - "Community 114"
-Cohesion: 0.25
-Nodes (12): cooldown_excluded(), dedup_candidates(), is_blacklisted(), is_positive_response(), main(), Giornali blacklistati (config) -> fuori dal pool, mai scorati. Match su dominio, Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la sto, score_authority() (+4 more)
+Cohesion: 0.15
+Nodes (21): build_origin_matrix(), build_training_matrix(), d1_feature_completeness(), _entsoe_features(), _frame_for_horizon(), _gas_series(), _holiday_ext(), _holidays_for() (+13 more)
 
 ### Community 115 - "Community 115"
-Cohesion: 0.19
-Nodes (5): currentChatContext(), fallbackReply(), formatCurrency(), renderOffers(), sendChat()
+Cohesion: 0.15
+Nodes (21): build_all_entities(), extract_articles_generic(), extract_bio(), extract_topics_from_articles(), fetch_page(), load_entity_file(), main(), merge_enrichment_into_data() (+13 more)
 
 ### Community 116 - "Community 116"
-Cohesion: 0.22
-Nodes (13): build_dim(), col_index(), delta_cell(), main(), num(), pct(), period_of(), Parser US-format GSC: '50.52%' -> 50.52, '1,234' -> 1234, '1.67' -> 1.67 (+5 more)
+Cohesion: 0.19
+Nodes (21): aggregate_clusters(), aggregate_domains(), aggregate_groups(), aggregate_types(), aggregate_urls(), analyze(), ctr(), ctr_shape() (+13 more)
 
 ### Community 117 - "Community 117"
 Cohesion: 0.23
-Nodes (10): closeSuggestions(), escapeHtml(), notifyHeight(), operatorMarkup(), renderSuggestions(), requestSuggestions(), reset(), selectPlace() (+2 more)
+Nodes (18): Ensure-Node(), Has-Cmd(), Install-Claude(), Install-Gemini(), Install-ViaSkills(), Note(), Record-Failed(), Record-Installed() (+10 more)
 
 ### Community 118 - "Community 118"
-Cohesion: 0.21
-Nodes (11): contains_negative(), filter_and_normalize(), has_experience_signal(), is_pure_question(), normalize(), parse_date(), 01_scrape_reddit.py Scrapa Reddit su energia elettrica fisso/variabile via Apify, Ricerca Reddit per keyword. (+3 more)
+Cohesion: 0.16
+Nodes (15): BM25, detect_domain(), _load_csv(), BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query, Load CSV and return list of dicts (+7 more)
 
 ### Community 119 - "Community 119"
-Cohesion: 0.27
-Nodes (13): find_matches(), format_components(), load_all_arera(), load_csv_papernest(), main(), norm(), parse_csv_placet(), parse_xml_mlibero() (+5 more)
+Cohesion: 0.19
+Nodes (17): getConfigDir(), getConfigPath(), getLegacyConfigPath(), getTelemetryConfig(), hasMissingTelemetryFields(), mergeLegacyTelemetry(), migrateLegacyTelemetryConfig(), readConfig() (+9 more)
 
 ### Community 120 - "Community 120"
-Cohesion: 0.15
-Nodes (13): format_ccv_annual(), format_ccv_monthly(), format_price_k(), format_price_lmn(), parse_price(), prices_equal(), Price parsing and formatting.  Conversione tra formato italiano (virgola) e floa, Format a price for colonne L, M, N of the costanti CSV.      Regole:         fis (+5 more)
+Cohesion: 0.3
+Nodes (20): appshot(), badge(), brief_slide(), bullets(), callout(), card(), execution_slide(), para() (+12 more)
 
 ### Community 121 - "Community 121"
-Cohesion: 0.22
-Nodes (11): collect_cross_page_ngrams(), extract_ngrams(), _is_noise_ngram(), LexiconEntry, load_lexicon(), _match_lexicon(), Return {ngram: [page_path, ...]} (page paths can repeat for multiple occurrences, Load lexicon entries from MD files. Format: `term -> alt1, alt2, alt3`.      Ret (+3 more)
+Cohesion: 0.25
+Nodes (19): add_callout(), add_degree_table(), add_efficiency_table(), add_heading(), add_paradox_table(), add_paragraph(), add_small_caps(), add_temperature_table() (+11 more)
 
 ### Community 122 - "Community 122"
-Cohesion: 0.27
-Nodes (12): build_intro(), build_metadata(), build_testo(), cta_block(), deal_card(), main(), radar_svg(), Generate carousel slides for a supplier from reviews.json. (+4 more)
+Cohesion: 0.18
+Nodes (19): build_supplier_slug_map(), compare_by_supplier(), delta_html(), detect_price_type_text(), e(), fmt_price(), generate_html(), main() (+11 more)
 
 ### Community 123 - "Community 123"
-Cohesion: 0.26
-Nodes (12): avg(), get_ccv(), get_f0(), main(), parse_xml(), xml_extractor.py — Estrae prezzi medi per fornitore dagli XML Arera (Portale Off, Legge l'XML Arera e restituisce dict:         {piva: {             'n_offerte':, Legge testo di un tag XML (con namespace), None se non trovato. (+4 more)
+Cohesion: 0.28
+Nodes (18): badge(), bullets(), callout(), card(), concept(), para(), placeholder(), Pink and loud when the gap blocks the deck; grey and quiet when it is optional. (+10 more)
 
 ### Community 124 - "Community 124"
-Cohesion: 0.29
-Nodes (12): _angle_name(), fail(), _field(), main(), parse_analyses(), parse_angle(), parse_recommended(), Validate a Consultant brief + resolve Alessandro's pick (stage 3 pre-flight).  R (+4 more)
+Cohesion: 0.17
+Nodes (19): enrich_batch(), extract_articles(), extract_bio(), fetch_page(), infer_topics(), _load_or_create_entity(), main(), Journalist enrichment — discovers author pages + scrapes recent articles.  For e (+11 more)
 
 ### Community 125 - "Community 125"
-Cohesion: 0.28
-Nodes (12): align(), col_n(), fill(), font(), hborder(), load_numbers(), main(), pct_diff() (+4 more)
+Cohesion: 0.24
+Nodes (19): add_callout(), add_chart(), add_markdown_runs(), add_table(), add_title_block(), build_docx(), clean_inline(), extract_between() (+11 more)
 
 ### Community 126 - "Community 126"
-Cohesion: 0.29
-Nodes (12): call_api(), compute_stats(), dry_run(), format_prompt_label(), format_table(), load_caveman_system(), load_prompts(), main() (+4 more)
+Cohesion: 0.35
+Nodes (19): attribution(), headrow(), kpi_card(), main(), put(), R(), build_xlsx.py — condizionatori-spagna: modelo VIVO en .xlsx (formulas, what-if)., Absolute cross-sheet reference: 'Sheet'!$C$R. (+11 more)
 
 ### Community 127 - "Community 127"
-Cohesion: 0.29
-Nodes (1): CompletionCommand
+Cohesion: 0.15
+Nodes (19): build_alias_index(), build_concetto_entities(), build_fornitore_entities(), build_link_edges(), build_mention_edges(), count_mentions(), html_to_text(), main() (+11 more)
 
 ### Community 128 - "Community 128"
-Cohesion: 0.21
-Nodes (5): diffProfileState(), maybeWarnConfigDrift(), maybeWarnProjectConfigDrift(), resolveWorkspaceConfigProfileContext(), stableWorkflowOrder()
+Cohesion: 0.28
+Nodes (18): energy_score(), has_external_link(), has_profanity(), is_attack_rant(), is_italian(), is_low_substance(), is_question(), load_main_existing() (+10 more)
 
 ### Community 129 - "Community 129"
-Cohesion: 0.21
-Nodes (9): _authenticate(), _extract_token(), get_role(), get_user(), _parse_user_tokens(), USER_TOKENS env format: 'alice:tok1,bob:tok2'. Empty dict = legacy shared-token, Populate g._auth_user, g._auth_role. Returns True if request is authenticated., Back-compat helper for endpoints that accept token without user name (e.g. /api/ (+1 more)
+Cohesion: 0.19
+Nodes (18): build_section_toc(), build_supplier_slug_map(), compare_by_supplier(), delta_html(), e(), extract_expiring(), fmt_price(), generate_html() (+10 more)
 
 ### Community 130 - "Community 130"
-Cohesion: 0.32
-Nodes (11): extract_placeholders(), fail(), load_report_keys(), main(), ok(), validate_briefs.py — pre-flight sui brief di writer/grapher/compose.  Verifica c, Warn on likely analytical numbers written as literals., Returns (resolved, orphans, heuristic_warnings). (+3 more)
+Cohesion: 0.12
+Nodes (19): build_ambiguous_providers(), build_provider_map(), build_title(), build_title_lookup(), load(), max_id(), max_progressivo(), parse_title() (+11 more)
 
 ### Community 131 - "Community 131"
-Cohesion: 0.42
-Nodes (11): add_value_labels(), generate_charts(), load_numbers(), main(), profile_label(), Generate Angolo A Champions charts.  Data rule: all plotted values are read from, render_eu_finale(), render_match_flat_vs_f2() (+3 more)
+Cohesion: 0.19
+Nodes (19): assign_cluster(), check_inputs(), classify_intent(), load_ahrefs_gap(), load_ahrefs_kw(), load_gsc(), load_papernest_organic(), merge_keywords() (+11 more)
 
 ### Community 132 - "Community 132"
-Cohesion: 0.33
-Nodes (9): build_docx(), _emit_runs(), main(), parse_report(), parse_report_text(), build_draft_docx.py — compose-and-review passo 1 (condizionatori-spagna).  Assem, Ritorna (title, standfirst, lede[list], sections[list of dict])., Paragrafo con grassetti **...** resi bold. (+1 more)
+Cohesion: 0.16
+Nodes (19): detect_tariff_type(), is_biorario(), is_biorario_from_prices(), is_plenitude_fixa_time(), merge_records(), parse_csv_arera(), parse_xml_arera(), Return True if the CSV row belongs to Plenitude Fixa Time. (+11 more)
 
 ### Community 133 - "Community 133"
-Cohesion: 0.26
-Nodes (11): apply_merge(), build_proposal(), _clean_streaming(), filter_aliases(), main(), parse_output(), Step 01d — morning-after: parsa output DeepSeek + merge in overrides yaml.  Legg, Filtra: stop-list, noise keyword, garbage pattern, alias di altri fornitori, ded (+3 more)
+Cohesion: 0.19
+Nodes (19): col_index(), find_file(), find_subdir_file(), normalize_ahrefs_keywords(), normalize_content_gap(), normalize_gsc(), normalize_papernest_organic(), Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD (+11 more)
 
 ### Community 134 - "Community 134"
-Cohesion: 0.29
-Nodes (11): build_column_map(), extract(), extract_xml(), main(), normalize_supplier_slug(), normalize_tipo(), Extract the seller energy component and annual fixed charge., ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical for (+3 more)
+Cohesion: 0.22
+Nodes (17): assertNoNul(), createCollectionRegistry(), createMountedCollection(), getMountRoot(), isRelativePathAbsolute(), isSameOrDescendant(), isUncPath(), isWindowsDrivePath() (+9 more)
 
 ### Community 135 - "Community 135"
-Cohesion: 0.32
-Nodes (11): discover_batch(), fail(), main(), measure(), parse_check_output(), precheck(), run_pipeline.py — orchestratore end-to-end content-dedup-batch.  Pipeline: 1. pr, Return list of paths in scope based on args. (+3 more)
+Cohesion: 0.15
+Nodes (18): clean(), extract_pro_con_from_comments(), infer_sentiment(), load_raw(), main(), pick_quotes(), process_provider(), Process raw social comments → structured review JSON per provider.  Reads .tmp/s (+10 more)
 
 ### Community 136 - "Community 136"
-Cohesion: 0.23
-Nodes (10): discover_files(), extract_offer_dur(), main(), page_key(), rewrite_p_diversify.py — diversifica i <p> editoriali per allontanare ogni    pa, class_name = literal class string. variants = list of templates.        ctx_fn(m, Return (offer, dur or None) from a conditions paragraph, estrai brand + axis + family + slot da path (+2 more)
+Cohesion: 0.12
+Nodes (2): i, Ne()
 
 ### Community 137 - "Community 137"
-Cohesion: 0.33
-Nodes (11): build_dataset(), column_index(), compact_dataset(), distributor_from_row(), main(), normalize(), normalize_phones(), normalize_url() (+3 more)
+Cohesion: 0.16
+Nodes (13): a(), componentDidLoad(), componentWillLoad(), h(), _handleDescriptionFields(), _onTabClick(), render(), _renderScrollNavBarButtons() (+5 more)
 
 ### Community 138 - "Community 138"
-Cohesion: 0.2
-Nodes (7): assign_action(), load_gsc(), norm_url(), parse_pct(), Step 1 — SEO × Biz analysis on 407 URLs from cluster report Input:   - input2/ct, Return (action_code, quadrant, priority). Lower priority number = higher urgency, Normalize URL for cross-dataset matching (GSC has www+https, KPI has no proto/ww
+Cohesion: 0.15
+Nodes (9): dt(), fe(), get(), i(), j(), je(), n(), set() (+1 more)
 
 ### Community 139 - "Community 139"
-Cohesion: 0.2
-Nodes (5): _apply_sql_migrations(), db_file(), fuzz_db(), Pytest fixtures comuni., Apply 001_initial + any later *.sql migrations in order (skips .py seeders).
+Cohesion: 0.13
+Nodes (9): _clampValue(), componentWillLoad(), disconnectedCallback(), _getThumb(), _getValidationMessage(), render(), _validateProps(), valueMax() (+1 more)
 
 ### Community 140 - "Community 140"
-Cohesion: 0.24
-Nodes (11): check_injection(), main(), Sanitize CSV content. Returns (cleaned, removals)., Sanitize a single file. Returns report dict., Check text for potential prompt injection patterns. Returns list of warnings., Sanitize HTML content. Returns (cleaned, removals)., Sanitize XML content. Returns (cleaned, removals)., sanitize_csv() (+3 more)
+Cohesion: 0.25
+Nodes (18): apiBase(), apiFetch(), bootDashboard(), clearCreds(), computeSignature(), getToken(), getUser(), hideLoginModal() (+10 more)
 
 ### Community 141 - "Community 141"
-Cohesion: 0.24
-Nodes (11): count_words(), extract_headings(), extract_jsonld(), extract_links(), fetch_page(), Extract internal and external link anchors., Count words in visible text content (exclude scripts/styles)., Fetch URL using httpx. Returns raw bytes or None if blocked. (+3 more)
+Cohesion: 0.11
+Nodes (10): dedup_key(), fetch_dr_free(), load_env_key(), normalize_domain(), normalize_name(), Legge KEY=value da un file .env (gitignored). Mai loggare il valore., Dominio canonico per match (blacklist, cap per giornale): lowercase, no 'www.'., Endpoint pubblico Ahrefs GRATUITO (no API key). None su qualsiasi errore. MAI in (+2 more)
 
 ### Community 142 - "Community 142"
-Cohesion: 0.29
-Nodes (9): evaluate(), main(), run_eval.py — run one or all cases against one or all models.  Usage:   python3, Replace characters invalid for filenames (none currently, but be safe)., Write a DRY stub raw JSON (quality fields null, no real call made)., Write a real raw JSON after a live call.     result = {text, input_tokens, outpu, _safe_model_id(), _write_real_raw() (+1 more)
+Cohesion: 0.18
+Nodes (18): build_breadcrumb(), build_faq_page(), build_offer_luce(), build_organization_papernest(), build_organization_plenitude(), build_product_gas(), build_product_luce(), build_webpage() (+10 more)
 
 ### Community 143 - "Community 143"
-Cohesion: 0.29
-Nodes (8): canonicalPath(), changeDir(), expectSameExistingPath(), expectStoredLinkOnly(), metadataPath(), mkdir(), setupRegisteredStore(), setupUnregisteredStore()
+Cohesion: 0.16
+Nodes (18): build_content_sections(), build_h3_suggestions(), build_htag_architecture(), build_internal_linking_map(), check_entity_coverage(), extract_faq_questions(), generate_answer_hint(), get_top_keywords_for_section() (+10 more)
 
 ### Community 144 - "Community 144"
 Cohesion: 0.2
-Nodes (2): parseJson(), setupWorkspace()
+Nodes (17): build_carousel(), build_intro(), build_testo(), cta_block(), deal_card(), label_xy(), legal_note(), methodology_block() (+9 more)
 
 ### Community 145 - "Community 145"
-Cohesion: 0.2
-Nodes (10): fetch_previous_runs_year(), fetch_production_forecast(), load_production_forecast(), load_training_meteo(), _prev_run_columns(), Open-Meteo fetch: Previous Runs (training, honest lead time) + Forecast (product, forecast_latest.json -> (DataFrame indexed ts_utc with <var>_<city>, fetched_utc, Cache one JSON per (city, year) in meteo_dir, incremental like GME zips.      Pa (+2 more)
+Cohesion: 0.16
+Nodes (11): activate(), close(), componentDidLoad(), deactivate(), h(), _handleCancel(), L(), onClickOutside() (+3 more)
 
 ### Community 146 - "Community 146"
-Cohesion: 0.25
-Nodes (10): _april_fallback(), harvest_socials(), main(), Scrape author pages for every target (free, no API cost).  Per target: use known, Free DuckDuckGo search for the journalist across the whole web.     Returns [{ti, Pull a linkedin/twitter URL out of web results if present., Index April-scraped articles/bio from entities/*.json by journalist id     (emai, scrape_one() (+2 more)
+Cohesion: 0.14
+Nodes (7): componentDidLoad(), _getInput(), _getValidationMessage(), _handleChange(), handleDisabled(), _handleKeyUp(), render()
 
 ### Community 147 - "Community 147"
-Cohesion: 0.31
-Nodes (9): _get(), _post(), Tests for POST /api/journalists/enrich (auto-add da discovery). Dedup email OR n, test_enrich_creates_new_and_marks_source(), test_enrich_idempotent_rerun(), test_enrich_reports_bad_rows_without_insert(), test_enrich_requires_list(), test_enrich_skips_existing_email() (+1 more)
+Cohesion: 0.37
+Nodes (17): as_int(), as_iso(), as_number(), build_campaigns(), build_payload(), clean(), compute_meta(), domain_from_url() (+9 more)
 
 ### Community 148 - "Community 148"
-Cohesion: 0.44
-Nodes (10): build_numbers(), build_pdf(), compact_data_table(), euro(), kpi_table(), para(), parse_csv(), pct() (+2 more)
+Cohesion: 0.16
+Nodes (17): build_graph(), build_inventory(), derive_path_meta(), extract_links(), main(), _matches_disallow(), parse_records(), parse_robots_disallow() (+9 more)
 
 ### Community 149 - "Community 149"
-Cohesion: 0.38
-Nodes (10): dedup(), fetch_arxiv(), fetch_openalex(), fetch_s2(), _get(), main(), _norm_title(), _openalex_abstract() (+2 more)
+Cohesion: 0.14
+Nodes (1): High_Energy_Funnel
 
 ### Community 150 - "Community 150"
-Cohesion: 0.22
-Nodes (4): dec1(), psv(), pun(), Build draft1.docx for guerra-prezzi-cinque-anni.  Numbers are read from the upst
+Cohesion: 0.18
+Nodes (16): energy_score(), has_external_link(), has_profanity(), is_attack_rant(), is_italian(), is_low_substance(), is_question(), mentions_supplier() (+8 more)
 
 ### Community 151 - "Community 151"
-Cohesion: 0.31
-Nodes (10): build_link_edges(), build_mention_edges(), compile_entity_patterns(), main(), normalize_url(), Step 2.2 — KG Entity v3 Input:  entity/data/entity_catalog_v3.json         entit, Return list of (entity_id, compiled_re) with aliases sorted longest-first., anchor_set: {normalized_url -> entity_id}. Content links only — excludes Footer/ (+2 more)
+Cohesion: 0.17
+Nodes (17): apply_changed(), apply_unchanged_ccv(), build_added_rows(), load_config(), main(), propagate_ccv_to_duplicate_titles(), Fill CCV for unchanged entries where original CSV had empty CCV but ARERA has a, Generate new rows for `added` entries.      Returns (new_rows, added_info, new_m (+9 more)
 
 ### Community 152 - "Community 152"
-Cohesion: 0.24
-Nodes (10): build_cluster_map(), build_fornitori_map(), classify_compara_type(), main(), Step 01 — subset cluster + metriche per il viz.  Filtra un cluster (prefix-based, Ritorna {"meta", "fornitori", "nodes", "edges"} per il cluster a `prefix`., Wrapper back-compat per il cluster fornitori-energia-elettrica., Sotto-tipo per madri /compara/ (vedi CONTEXT.md § Pagina compara).      - xy: (+2 more)
+Cohesion: 0.31
+Nodes (16): badge(), bullets(), callout(), card(), para(), placeholder(), items: str | (str, bold) | ("--", sub-bullet text)., **bold** segments inside a string. (+8 more)
 
 ### Community 153 - "Community 153"
-Cohesion: 0.18
-Nodes (2): Le 4 classi CSS per madri L1 devono esistere nello stylesheet cytoscape., test_viz_l1_state_classes_present()
+Cohesion: 0.13
+Nodes (4): componentWillLoad(), _getValidationMessage(), handleTextMaskChange(), render()
 
 ### Community 154 - "Community 154"
-Cohesion: 0.27
-Nodes (10): aggregate_by_name(), main(), _norm_name(), parse_snap_xml(), pick_canonical_price(), Normalize offerta name for grouping: lowercase, strip, collapse whitespace., Group rows by (nome_offerta, commodity, tipo) since cod_offerta changes     per, Return list of {cod, nome, tipo, commodity, fascia, prezzo, um, date} (+2 more)
+Cohesion: 0.18
+Nodes (15): _ignored(), git check-ignore, rooted at the project dir so the pathspec cannot drift     wit, A hard day must stay in the record: dropping it is selection bias., The pre-schema-2 snapshots (incl. the stranded 2026-07-08/09 pair) are     not r, test_degraded_forecast_is_archived_not_dropped(), test_gitignore_exception_forecasts_tracked(), test_idempotent_rerun_overwrites_same_origin_only(), test_mixed_schema_versions_read() (+7 more)
 
 ### Community 155 - "Community 155"
-Cohesion: 0.25
-Nodes (10): build_prompt(), call_deepseek(), main(), process_one(), Run DeepSeek V4 Flash cleaning loop via Ollama subprocess.  Sostituisce il bash, Replace `{TRANSCRIPT}` placeholder. Python str.replace = newline-safe., Chiama Ollama via Python client (temperature controllabile via options dict)., Applica guardrails. Ritorna (ok, error_class_if_bad). (+2 more)
+Cohesion: 0.12
+Nodes (5): health(), _litestream_age_seconds(), OrjsonProvider, Return seconds since newest Litestream artifact was touched, or None if replicat, DefaultJSONProvider
 
 ### Community 156 - "Community 156"
-Cohesion: 0.27
-Nodes (10): clean_text(), detect_language(), is_emoji_only(), is_spam(), main(), process_raw_files(), Detect language, return 'fr'/'en' or None., Check if comment matches spam patterns. (+2 more)
+Cohesion: 0.24
+Nodes (16): clean_url(), extract_anchor_text(), find_best_permalink(), is_asset_url(), load_broken_urls(), load_export(), load_overrides(), main() (+8 more)
 
 ### Community 157 - "Community 157"
-Cohesion: 0.36
-Nodes (10): build_keyword_research(), build_operational_report(), classify_cluster(), classify_intent(), compute_priority_score(), get_action(), load_keywords(), main() (+2 more)
+Cohesion: 0.24
+Nodes (16): cluster_confidence(), cluster_reason(), contains_any(), infer_cluster(), label_from_score(), main(), norm_text(), parse_legacy_clusters() (+8 more)
 
 ### Community 158 - "Community 158"
 Cohesion: 0.24
-Nodes (5): Response identical to task nodes => files unchanged, sim unchanged, advances ite, _reset_tmp(), test_apply_dryrun_identity_keeps_files_and_scores(), test_apply_rejects_response_dropping_protected_token(), test_prepare_creates_task_with_nodes_and_anchor_ref()
+Nodes (16): annotate_plenitude(), annotate_sorgenia(), band(), build_row(), compute_final(), compute_weight(), contains_any(), label() (+8 more)
 
 ### Community 159 - "Community 159"
+Cohesion: 0.17
+Nodes (15): _body(), _default_memory_dir(), _load_memories(), memory_search(), _parse_frontmatter(), MCP Memory Search Server — read-only keyword search over Claude Code memories., Infer the Claude Code project memory folder for this repo., Extract YAML-like frontmatter fields without pyyaml. (+7 more)
+
+### Community 160 - "Community 160"
+Cohesion: 0.18
+Nodes (15): build_graph(), export_json(), find_connections(), find_path(), main(), Knowledge Graph builder — transforms journalist/publisher data into a NetworkX g, Find shortest path between two entities by label., Find all connections within N hops of a journalist. (+7 more)
+
+### Community 161 - "Community 161"
+Cohesion: 0.17
+Nodes (12): cache_raw(), flag_result(), Feed adapter framework — the contract every open-data adapter follows.  An adapt, A successful series. points = list of [x, value] (x = date str or category)., A fail-soft flag — the analysis using this feed becomes [DA CALCOLARE]., Save raw feed bytes/text under <TOPIC>/.tmp/feeds/<feed>/ for traceability., Convenience: extract the y-values from a series_result for compute.py., series_result() (+4 more)
+
+### Community 162 - "Community 162"
+Cohesion: 0.2
+Nodes (14): build_candidates(), _cache_path(), _clean(), domain_of(), extract_fields(), _fetch_all(), harvest_extracted(), main() (+6 more)
+
+### Community 163 - "Community 163"
+Cohesion: 0.18
+Nodes (13): derive_madri(), descape(), extract_outlinks(), fetch_url(), is_cache_fresh(), main(), RateLimiter, Step 09b — Fetch HTML live for each madre URL + extract body_outlinks.  Input: (+5 more)
+
+### Community 164 - "Community 164"
+Cohesion: 0.18
+Nodes (10): closeSuggestions(), ensureData(), escapeHtml(), findMatches(), loadData(), normalize(), operatorMarkup(), renderSuggestions() (+2 more)
+
+### Community 165 - "Community 165"
+Cohesion: 0.2
+Nodes (6): _load_module(), Test 02_extract_painpoints.py schema + parsing., TestPromptBuilder, TestSchema, TestSkipExisting, TestTruncateTranscript
+
+### Community 166 - "Community 166"
+Cohesion: 0.16
+Nodes (15): add_posts(), ensure_dirs(), load_posts(), load_registry(), Storage and file I/O utilities for the sentiment pipeline., Create all required directories if they don't exist., Load posts from posts.json., Save posts list back to posts.json. (+7 more)
+
+### Community 167 - "Community 167"
+Cohesion: 0.28
+Nodes (15): build_rows(), find_sentiment(), label_sentiment(), load_existing_annotations(), load_raw_rows(), main(), norm_text(), quality_dimensions() (+7 more)
+
+### Community 168 - "Community 168"
+Cohesion: 0.35
+Nodes (13): blend(), derive_row(), derive_ui_reasoning(), h2r(), is_dark(), lum(), on_color(), r2h() (+5 more)
+
+### Community 169 - "Community 169"
+Cohesion: 0.25
+Nodes (3): normalizeConcurrency(), summarizeType(), ValidateCommand
+
+### Community 170 - "Community 170"
+Cohesion: 0.25
+Nodes (13): displayFormattedFeedback(), FeedbackCommand, formatBody(), formatTitle(), generateManualSubmissionUrl(), generateMetadata(), getPlatform(), getTimestamp() (+5 more)
+
+### Community 171 - "Community 171"
+Cohesion: 0.3
+Nodes (14): body_variants(), clean_html(), extract_suppliers(), intro_text(), main(), methodology_blocks(), pair_angle(), pick_page_files() (+6 more)
+
+### Community 172 - "Community 172"
+Cohesion: 0.18
+Nodes (7): _checkAutoHide(), componentWillLoad(), _getVariantIcon(), _isCustomIconCase(), onAlertOpened(), onAutoHideAlert(), render()
+
+### Community 173 - "Community 173"
+Cohesion: 0.19
+Nodes (7): _adjustValue(), componentWillLoad(), _handleKeyDown(), l(), _onInputValueChange(), _validate(), watchValue()
+
+### Community 174 - "Community 174"
+Cohesion: 0.31
+Nodes (14): _build_journalist(), compute_tier(), create_journalist(), delete_journalist(), enrich_journalists(), get_journalist(), list_journalists(), _log_audit() (+6 more)
+
+### Community 175 - "Community 175"
+Cohesion: 0.15
+Nodes (6): eur(), kwh_for_duration(), Generate FoglioDiCalcolo_ChampionsB2026_Papernest.xlsx.  Angolo B, Finale Champi, Return kWh / EUR flat / EUR F2 for one duration.      Existing model outputs are, _side(), tborder()
+
+### Community 176 - "Community 176"
+Cohesion: 0.31
+Nodes (10): build_docx(), _emit_runs(), main(), parse_report(), parse_report_text(), build_draft_docx.py — compose-and-review passo 1 (condizionatori-spagna).  Assem, Parses markdown and returns (title, standfirst, lede, sections)., Ritorna (title, standfirst, lede[list], sections[list of dict]). (+2 more)
+
+### Community 177 - "Community 177"
+Cohesion: 0.25
+Nodes (12): contains_negative(), filter_and_normalize(), has_experience_signal(), is_pure_question(), normalize(), parse_date(), 01_scrape_reddit.py Scrapa Reddit su energia elettrica fisso/variabile via Apify, Ricerca Reddit per keyword. (+4 more)
+
+### Community 178 - "Community 178"
+Cohesion: 0.28
+Nodes (14): build_html(), build_prompt(), escape_html(), escape_js_string(), group_by_cluster(), load_components(), main(), png_to_data_url() (+6 more)
+
+### Community 179 - "Community 179"
+Cohesion: 0.3
+Nodes (14): aggregateHistory(), deriveSavings(), findCompressedPairs(), findRecentSession(), formatHistory(), formatShare(), formatStats(), formatUsd() (+6 more)
+
+### Community 180 - "Community 180"
+Cohesion: 0.28
+Nodes (14): as_float(), cluster_confidence(), cluster_reason(), exclusion_reason(), label_from_score(), main(), norm_text(), q_indicators() (+6 more)
+
+### Community 181 - "Community 181"
+Cohesion: 0.24
+Nodes (11): assertCommandShape(), assertPositionalParity(), assertRegistryParity(), commandAliases(), normalizeName(), registryChildren(), sortedFlags(), toCommanderFlagShape() (+3 more)
+
+### Community 182 - "Community 182"
+Cohesion: 0.21
+Nodes (13): api_get(), deduplicate_colors(), extract_styles(), generate_css_variables(), main(), Deduplicate colors by hex value, keep most descriptive name., Generate CSS custom properties from extracted tokens., GET request to Figma API. (+5 more)
+
+### Community 183 - "Community 183"
+Cohesion: 0.2
+Nodes (13): get_client(), main(), Apify social scraper — X/Twitter, Reddit, YouTube.  Fetches user opinions about, Fetch YouTube video titles + descriptions (comments require separate actor)., Scrape all platforms for one provider. Returns {platform: [comments]}., Generic actor runner — returns list of dataset items., Fetch tweets mentioning the provider., Fetch Reddit posts/comments mentioning the provider. (+5 more)
+
+### Community 184 - "Community 184"
+Cohesion: 0.2
+Nodes (8): componentDidLoad(), componentWillLoad(), disconnectedCallback(), f(), g(), p(), _setDefaultValue(), valueChanged()
+
+### Community 185 - "Community 185"
+Cohesion: 0.14
+Nodes (1): i
+
+### Community 186 - "Community 186"
+Cohesion: 0.19
+Nodes (6): componentWillLoad(), _getCollapsibleChildren(), _handleClick(), _infoIcon(), onAccordionOpened(), render()
+
+### Community 187 - "Community 187"
+Cohesion: 0.2
+Nodes (7): componentDidLoad(), componentWillLoad(), _handleAttributeForwarding(), handleDisabled(), _handleGroupElements(), handleKeyDown(), _handleSelection()
+
+### Community 188 - "Community 188"
+Cohesion: 0.3
+Nodes (13): boot(), buildCampaignForm(), buildCampaignManager(), buildForm(), buildPublisherForm(), chipInput(), el(), injectCSS() (+5 more)
+
+### Community 189 - "Community 189"
+Cohesion: 0.16
+Nodes (3): hborder(), _side(), tborder()
+
+### Community 190 - "Community 190"
+Cohesion: 0.25
+Nodes (12): cooldown_excluded(), dedup_candidates(), is_blacklisted(), is_positive_response(), main(), Giornali blacklistati (config) -> fuori dal pool, mai scorati. Match su dominio, Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la sto, score_authority() (+4 more)
+
+### Community 191 - "Community 191"
+Cohesion: 0.19
+Nodes (5): currentChatContext(), fallbackReply(), formatCurrency(), renderOffers(), sendChat()
+
+### Community 192 - "Community 192"
+Cohesion: 0.22
+Nodes (13): build_dim(), col_index(), delta_cell(), main(), num(), pct(), period_of(), Parser US-format GSC: '50.52%' -> 50.52, '1,234' -> 1234, '1.67' -> 1.67 (+5 more)
+
+### Community 193 - "Community 193"
+Cohesion: 0.23
+Nodes (10): closeSuggestions(), escapeHtml(), notifyHeight(), operatorMarkup(), renderSuggestions(), requestSuggestions(), reset(), selectPlace() (+2 more)
+
+### Community 194 - "Community 194"
+Cohesion: 0.27
+Nodes (13): applies_to_profile(), build_rows(), dec(), esc(), estimate(), eur(), in_range(), main() (+5 more)
+
+### Community 195 - "Community 195"
+Cohesion: 0.27
+Nodes (13): find_matches(), format_components(), load_all_arera(), load_csv_papernest(), main(), norm(), parse_csv_placet(), parse_xml_mlibero() (+5 more)
+
+### Community 196 - "Community 196"
+Cohesion: 0.15
+Nodes (13): format_ccv_annual(), format_ccv_monthly(), format_price_k(), format_price_lmn(), parse_price(), prices_equal(), Price parsing and formatting.  Conversione tra formato italiano (virgola) e floa, Format a price for colonne L, M, N of the costanti CSV.      Regole:         fis (+5 more)
+
+### Community 197 - "Community 197"
+Cohesion: 0.27
+Nodes (13): build_rows(), compute_scores(), label_for(), latest_provider_scores(), load_raw_rows(), main(), normalize(), recency_from_age() (+5 more)
+
+### Community 198 - "Community 198"
+Cohesion: 0.3
+Nodes (13): build_hypothetical_ranking(), build_records(), calculate_scores(), label_sentiment(), main(), md_escape(), norm_text(), read_rows() (+5 more)
+
+### Community 199 - "Community 199"
+Cohesion: 0.33
+Nodes (13): calculate_scores(), enrich_rows(), ensure_dirs(), escape_md(), label_for(), main(), read_rows(), recency_for() (+5 more)
+
+### Community 200 - "Community 200"
+Cohesion: 0.27
+Nodes (12): build_intro(), build_metadata(), build_testo(), cta_block(), deal_card(), main(), radar_svg(), Generate carousel slides for a supplier from reviews.json. (+4 more)
+
+### Community 201 - "Community 201"
+Cohesion: 0.29
+Nodes (12): build_commercial_summary(), build_recommendation(), compatible_offer(), confidence_gate(), load_json(), load_offers(), main(), normalize_offer() (+4 more)
+
+### Community 202 - "Community 202"
+Cohesion: 0.35
+Nodes (12): build_dual_offers(), commercial_priority(), cta_url(), main(), map_service_type(), normalize_ops_offers(), normalize_row(), parse_decimal() (+4 more)
+
+### Community 203 - "Community 203"
+Cohesion: 0.26
+Nodes (12): avg(), get_ccv(), get_f0(), main(), parse_xml(), xml_extractor.py — Estrae prezzi medi per fornitore dagli XML Arera (Portale Off, Legge l'XML Arera e restituisce dict:         {piva: {             'n_offerte':, Legge testo di un tag XML (con namespace), None se non trovato. (+4 more)
+
+### Community 204 - "Community 204"
+Cohesion: 0.19
+Nodes (4): _extractSvgName(), _getAriaLabel(), render(), _renderDots()
+
+### Community 205 - "Community 205"
+Cohesion: 0.29
+Nodes (12): _angle_name(), fail(), _field(), main(), parse_analyses(), parse_angle(), parse_recommended(), Validate a Consultant brief + resolve Alessandro's pick (stage 3 pre-flight).  R (+4 more)
+
+### Community 206 - "Community 206"
+Cohesion: 0.38
+Nodes (11): extract_placeholders(), fail(), load_report_keys(), main(), ok(), validate_briefs.py — pre-flight sui brief di writer/grapher/compose.  Verifica c, Warn on likely analytical numbers written as literals., Returns (resolved, orphans, heuristic_warnings). (+3 more)
+
+### Community 207 - "Community 207"
+Cohesion: 0.28
+Nodes (12): align(), col_n(), fill(), font(), hborder(), load_numbers(), main(), pct_diff() (+4 more)
+
+### Community 208 - "Community 208"
+Cohesion: 0.29
+Nodes (12): build_records(), calculate_scores(), label_sentiment(), main(), md_escape(), read_rows(), recency_from_text(), safe_cell() (+4 more)
+
+### Community 209 - "Community 209"
+Cohesion: 0.29
+Nodes (1): CompletionCommand
+
+### Community 210 - "Community 210"
+Cohesion: 0.21
+Nodes (5): diffProfileState(), maybeWarnConfigDrift(), maybeWarnProjectConfigDrift(), resolveWorkspaceConfigProfileContext(), stableWorkflowOrder()
+
+### Community 211 - "Community 211"
+Cohesion: 0.27
+Nodes (9): bodyPara(), bodyRun(), boldInline(), bullet(), glossaryEntry(), h2(), h4(), hStep() (+1 more)
+
+### Community 212 - "Community 212"
+Cohesion: 0.18
+Nodes (3): M(), Q(), t
+
+### Community 213 - "Community 213"
+Cohesion: 0.2
+Nodes (4): handleResizeWindow(), _maxHeightChange(), render(), _renderReadmoreLabel()
+
+### Community 214 - "Community 214"
+Cohesion: 0.18
+Nodes (2): componentWillLoad(), _handleSlotContentChange()
+
+### Community 215 - "Community 215"
+Cohesion: 0.18
+Nodes (2): _clearActive(), onOptionMultipleChange()
+
+### Community 216 - "Community 216"
+Cohesion: 0.17
+Nodes (9): build_track_record(), live_status(), Forecast archive: data/forecasts/<origin>.json, schema_version 1 (design D6).  A, Join archived forecasts with realized daily PUN.      pun_daily: DataFrame[date(, champion only when the live D+1 information set is whole., Write <origin>.json. daily: DataFrame[date, horizon, p10, p50, p90]     with exa, All committed forecasts, every schema_version ever written.      Returns list of, read_archive() (+1 more)
+
+### Community 217 - "Community 217"
+Cohesion: 0.21
+Nodes (9): _authenticate(), _extract_token(), get_role(), get_user(), _parse_user_tokens(), USER_TOKENS env format: 'alice:tok1,bob:tok2'. Empty dict = legacy shared-token, Populate g._auth_user, g._auth_role. Returns True if request is authenticated., Back-compat helper for endpoints that accept token without user name (e.g. /api/ (+1 more)
+
+### Community 218 - "Community 218"
+Cohesion: 0.47
+Nodes (10): dedup(), fetch_arxiv(), fetch_openalex(), fetch_s2(), _get(), main(), _norm_title(), _openalex_abstract() (+2 more)
+
+### Community 219 - "Community 219"
+Cohesion: 0.42
+Nodes (11): add_value_labels(), generate_charts(), load_numbers(), main(), profile_label(), Generate Angolo A Champions charts.  Data rule: all plotted values are read from, render_eu_finale(), render_match_flat_vs_f2() (+3 more)
+
+### Community 220 - "Community 220"
+Cohesion: 0.26
+Nodes (11): apply_merge(), build_proposal(), _clean_streaming(), filter_aliases(), main(), parse_output(), Step 01d — morning-after: parsa output DeepSeek + merge in overrides yaml.  Legg, Filtra: stop-list, noise keyword, garbage pattern, alias di altri fornitori, ded (+3 more)
+
+### Community 221 - "Community 221"
+Cohesion: 0.29
+Nodes (11): build_column_map(), extract(), extract_xml(), main(), normalize_supplier_slug(), normalize_tipo(), Extract the seller energy component and annual fixed charge., ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical for (+3 more)
+
+### Community 222 - "Community 222"
+Cohesion: 0.32
+Nodes (11): discover_batch(), fail(), main(), measure(), parse_check_output(), precheck(), run_pipeline.py — orchestratore end-to-end content-dedup-batch.  Pipeline: 1. pr, Return list of paths in scope based on args. (+3 more)
+
+### Community 223 - "Community 223"
+Cohesion: 0.23
+Nodes (10): discover_files(), extract_offer_dur(), main(), page_key(), rewrite_p_diversify.py — diversifica i <p> editoriali per allontanare ogni    pa, class_name = literal class string. variants = list of templates.        ctx_fn(m, Return (offer, dur or None) from a conditions paragraph, estrai brand + axis + family + slot da path (+2 more)
+
+### Community 224 - "Community 224"
+Cohesion: 0.33
+Nodes (11): build_dataset(), column_index(), compact_dataset(), distributor_from_row(), main(), normalize(), normalize_phones(), normalize_url() (+3 more)
+
+### Community 225 - "Community 225"
+Cohesion: 0.2
+Nodes (7): assign_action(), load_gsc(), norm_url(), parse_pct(), Step 1 — SEO × Biz analysis on 407 URLs from cluster report Input:   - input2/ct, Return (action_code, quadrant, priority). Lower priority number = higher urgency, Normalize URL for cross-dataset matching (GSC has www+https, KPI has no proto/ww
+
+### Community 226 - "Community 226"
+Cohesion: 0.2
+Nodes (5): _apply_sql_migrations(), db_file(), fuzz_db(), Pytest fixtures comuni., Apply 001_initial + any later *.sql migrations in order (skips .py seeders).
+
+### Community 227 - "Community 227"
+Cohesion: 0.24
+Nodes (11): check_injection(), main(), Sanitize CSV content. Returns (cleaned, removals)., Sanitize a single file. Returns report dict., Check text for potential prompt injection patterns. Returns list of warnings., Sanitize HTML content. Returns (cleaned, removals)., Sanitize XML content. Returns (cleaned, removals)., sanitize_csv() (+3 more)
+
+### Community 228 - "Community 228"
+Cohesion: 0.24
+Nodes (11): count_words(), extract_headings(), extract_jsonld(), extract_links(), fetch_page(), Extract internal and external link anchors., Count words in visible text content (exclude scripts/styles)., Fetch URL using httpx. Returns raw bytes or None if blocked. (+3 more)
+
+### Community 229 - "Community 229"
+Cohesion: 0.32
+Nodes (11): calc_scores(), enrich_rows(), label_for(), main(), md_cell(), read_raw(), recency_score(), write_csv() (+3 more)
+
+### Community 230 - "Community 230"
+Cohesion: 0.32
+Nodes (11): label_from_score(), main(), norm_text(), q_indicators(), read_raw_rows(), recency_from_note(), replace_marked_section(), style_sheet() (+3 more)
+
+### Community 231 - "Community 231"
+Cohesion: 0.29
+Nodes (9): evaluate(), main(), run_eval.py — run one or all cases against one or all models.  Usage:   python3, Replace characters invalid for filenames (none currently, but be safe)., Write a DRY stub raw JSON (quality fields null, no real call made)., Write a real raw JSON after a live call.     result = {text, input_tokens, outpu, _safe_model_id(), _write_real_raw() (+1 more)
+
+### Community 232 - "Community 232"
+Cohesion: 0.29
+Nodes (8): canonicalPath(), changeDir(), expectSameExistingPath(), expectStoredLinkOnly(), metadataPath(), mkdir(), setupRegisteredStore(), setupUnregisteredStore()
+
+### Community 233 - "Community 233"
+Cohesion: 0.2
+Nodes (2): parseJson(), setupWorkspace()
+
+### Community 234 - "Community 234"
+Cohesion: 0.29
+Nodes (8): bodyPara(), bodyRun(), boldInline(), bullet(), glossaryEntry(), h2(), h3(), tagRun()
+
+### Community 235 - "Community 235"
+Cohesion: 0.24
+Nodes (3): C(), f(), r
+
+### Community 236 - "Community 236"
+Cohesion: 0.18
+Nodes (1): t
+
+### Community 237 - "Community 237"
+Cohesion: 0.25
+Nodes (5): _isCookieSet(), _isCookieTrue(), _setCookie(), startScrollDepth(), startScrollDepthTracking()
+
+### Community 238 - "Community 238"
+Cohesion: 0.2
+Nodes (10): fetch_previous_runs_year(), fetch_production_forecast(), load_production_forecast(), load_training_meteo(), _prev_run_columns(), Open-Meteo fetch: Previous Runs (training, honest lead time) + Forecast (product, forecast_latest.json -> (DataFrame indexed ts_utc with <var>_<city>, fetched_utc, Cache one JSON per (city, year) in meteo_dir, incremental like GME zips.      Pa (+2 more)
+
+### Community 239 - "Community 239"
+Cohesion: 0.25
+Nodes (10): _april_fallback(), harvest_socials(), main(), Scrape author pages for every target (free, no API cost).  Per target: use known, Free DuckDuckGo search for the journalist across the whole web.     Returns [{ti, Pull a linkedin/twitter URL out of web results if present., Index April-scraped articles/bio from entities/*.json by journalist id     (emai, scrape_one() (+2 more)
+
+### Community 240 - "Community 240"
+Cohesion: 0.31
+Nodes (9): _get(), _post(), Tests for POST /api/journalists/enrich (auto-add da discovery). Dedup email OR n, test_enrich_creates_new_and_marks_source(), test_enrich_idempotent_rerun(), test_enrich_reports_bad_rows_without_insert(), test_enrich_requires_list(), test_enrich_skips_existing_email() (+1 more)
+
+### Community 241 - "Community 241"
+Cohesion: 0.44
+Nodes (10): build_numbers(), build_pdf(), compact_data_table(), euro(), kpi_table(), para(), parse_csv(), pct() (+2 more)
+
+### Community 242 - "Community 242"
+Cohesion: 0.31
+Nodes (6): as_float(), cell(), chk(), main(), build_xlsx_verify.py — prueba de que el libro VIVO reproduce numbers.json.  Carg, value()
+
+### Community 243 - "Community 243"
+Cohesion: 0.22
+Nodes (4): dec1(), psv(), pun(), Build draft1.docx for guerra-prezzi-cinque-anni.  Numbers are read from the upst
+
+### Community 244 - "Community 244"
+Cohesion: 0.31
+Nodes (10): build_link_edges(), build_mention_edges(), compile_entity_patterns(), main(), normalize_url(), Step 2.2 — KG Entity v3 Input:  entity/data/entity_catalog_v3.json         entit, Return list of (entity_id, compiled_re) with aliases sorted longest-first., anchor_set: {normalized_url -> entity_id}. Content links only — excludes Footer/ (+2 more)
+
+### Community 245 - "Community 245"
+Cohesion: 0.24
+Nodes (10): build_cluster_map(), build_fornitori_map(), classify_compara_type(), main(), Step 01 — subset cluster + metriche per il viz.  Filtra un cluster (prefix-based, Ritorna {"meta", "fornitori", "nodes", "edges"} per il cluster a `prefix`., Wrapper back-compat per il cluster fornitori-energia-elettrica., Sotto-tipo per madri /compara/ (vedi CONTEXT.md § Pagina compara).      - xy: (+2 more)
+
+### Community 246 - "Community 246"
+Cohesion: 0.18
+Nodes (2): Le 4 classi CSS per madri L1 devono esistere nello stylesheet cytoscape., test_viz_l1_state_classes_present()
+
+### Community 247 - "Community 247"
+Cohesion: 0.27
+Nodes (10): aggregate_by_name(), main(), _norm_name(), parse_snap_xml(), pick_canonical_price(), Normalize offerta name for grouping: lowercase, strip, collapse whitespace., Group rows by (nome_offerta, commodity, tipo) since cod_offerta changes     per, Return list of {cod, nome, tipo, commodity, fascia, prezzo, um, date} (+2 more)
+
+### Community 248 - "Community 248"
+Cohesion: 0.42
+Nodes (9): build_keyword_set(), fetch_items(), filter_posts(), group_slug(), main(), 04b_scrape_fb_group.py Scrapa post da gruppi Facebook pubblici via apify/faceboo, Costruisce mapping supplier → regex compilata (match case-insensitive)., run_scrape() (+1 more)
+
+### Community 249 - "Community 249"
+Cohesion: 0.42
+Nodes (9): load_curation_rows(), main(), normalize_reddit(), normalize_yt(), parse_iso(), 12_scrape_curated_urls.py Scrapa Reddit + YouTube partendo da URL curati (CSV da, Merge tutti i CSV url_curation_*.csv (kimi, deepseek, ecc.). Dedup su url., scrape_reddit_urls() (+1 more)
+
+### Community 250 - "Community 250"
+Cohesion: 0.25
+Nodes (10): build_prompt(), call_deepseek(), main(), process_one(), Run DeepSeek V4 Flash cleaning loop via Ollama subprocess.  Sostituisce il bash, Replace `{TRANSCRIPT}` placeholder. Python str.replace = newline-safe., Chiama Ollama via Python client (temperature controllabile via options dict)., Applica guardrails. Ritorna (ok, error_class_if_bad). (+2 more)
+
+### Community 251 - "Community 251"
+Cohesion: 0.27
+Nodes (10): clean_text(), detect_language(), is_emoji_only(), is_spam(), main(), process_raw_files(), Detect language, return 'fr'/'en' or None., Check if comment matches spam patterns. (+2 more)
+
+### Community 252 - "Community 252"
+Cohesion: 0.36
+Nodes (10): build_keyword_research(), build_operational_report(), classify_cluster(), classify_intent(), compute_priority_score(), get_action(), load_keywords(), main() (+2 more)
+
+### Community 253 - "Community 253"
+Cohesion: 0.36
+Nodes (10): label_from_score(), main(), norm_text(), q_indicators(), recency_from_relative(), replace_marked_section(), style_sheet(), write_csv() (+2 more)
+
+### Community 254 - "Community 254"
+Cohesion: 0.36
+Nodes (10): label_from_score(), main(), norm_text(), q_indicators(), read_raw_rows(), recency_from_relative(), style_sheet(), write_csv() (+2 more)
+
+### Community 255 - "Community 255"
+Cohesion: 0.36
+Nodes (10): label_from_score(), main(), norm_text(), q_indicators(), recency_from_raw(), replace_marked_section(), style_sheet(), write_csv() (+2 more)
+
+### Community 256 - "Community 256"
 Cohesion: 0.24
 Nodes (4): rerender(), resetState(), setter(), setup()
 
-### Community 160 - "Community 160"
+### Community 257 - "Community 257"
 Cohesion: 0.31
 Nodes (8): expectedExistingPath(), expectSameExistingPath(), initiativeRoot(), mkdir(), readInitiativeState(), setupRegisteredStore(), setupUnregisteredStore(), writeInvalidInitiative()
 
-### Community 161 - "Community 161"
+### Community 258 - "Community 258"
 Cohesion: 0.33
 Nodes (6): build_spec(), classify_color(), DesignSystemCollector, main(), Classify a hex color into a semantic group., rgba_to_hex()
 
-### Community 162 - "Community 162"
-Cohesion: 0.36
-Nodes (9): hours_for_day(), mgp_day_xml(), Synthetic GME day XML, Italian comma decimals, positional Ora 1..n., synth_2024_rows(), test_daily_is_mean_of_hourly(), test_dst_day_row_counts(), test_full_2024_continuity(), test_market_glob_excludes_gas_zips() (+1 more)
-
-### Community 163 - "Community 163"
-Cohesion: 0.2
-Nodes (9): daily_from_hourly(), hourly_rows_from_zips(), Canonical hourly UTC PUN series from raw GME rows.  Recipe verified in the 2026-, Parse hourly rows from cached <market>_*.zip files.      Only members named *MGP, Raw rows -> DataFrame[ts_utc (tz-aware UTC), pun], hourly, sorted., Return (gaps, dups) over the series span; both must be 0., Local-day (Europe/Rome) mean -> DataFrame[date (str YYYY-MM-DD), pun]., to_canonical_utc() (+1 more)
-
-### Community 164 - "Community 164"
-Cohesion: 0.2
-Nodes (7): build_track_record(), Forecast archive: data/forecasts/<origin>.json, schema_version 1 (design D6).  A, Write <origin>.json. daily: DataFrame[date, horizon, p10, p50, p90]     with exa, All committed forecasts, every schema_version ever written.      Returns list of, Join archived forecasts with realized daily PUN.      pun_daily: DataFrame[date(, read_archive(), write_forecast()
-
-### Community 165 - "Community 165"
-Cohesion: 0.33
-Nodes (6): execute(), executemany(), get_conn(), query(), Single-connection transactional block. Commits on success, rolls back on excepti, transaction()
-
-### Community 166 - "Community 166"
-Cohesion: 0.44
-Nodes (9): apply_schema(), clean(), int_or_none(), int_or_zero(), log(), main(), seed(), valid_email() (+1 more)
-
-### Community 167 - "Community 167"
-Cohesion: 0.22
-Nodes (8): annual_bill(), guerra_tax(), pct_change(), Prezzo retail stimato (€/MWh) = PUN + componenti fisse.     Fonte struttura: ARE, Bolletta annuale stimata (€) per cliente tipo 2700 kWh/anno., Extra-costo vs baseline 2019 (€/anno per famiglia tipo)., Variazione percentuale., retail_price()
-
-### Community 168 - "Community 168"
-Cohesion: 0.2
-Nodes (0): 
-
-### Community 169 - "Community 169"
-Cohesion: 0.2
-Nodes (7): Test P3 pick_reviews.py — filter multi-sheet xlsx by fornitore, balance per plat, A2A fixture has 5 reddit + 3 youtube + 2 x + 2 facebook = 12 → max 10 should pul, Trailing blank rows in fixture must be skipped., Unknown fornitore = empty result, not crash., test_platform_diversity(), test_skip_blank_rows(), test_unknown_fornitore()
-
-### Community 170 - "Community 170"
-Cohesion: 0.36
-Nodes (9): _add_months(), _build_offer_node(), _f(), inject_into_html(), _iso_date(), main(), populate_schema(), Fill placeholders in schema variant with real values + enriched Offer nodes. (+1 more)
-
-### Community 171 - "Community 171"
-Cohesion: 0.31
-Nodes (9): load_state(), main(), parse_db(), pick(), Delegate to shared internal-linking module instead of local duplicate parser., Score entry relevance vs commodity+tariffa. Higher = more relevant., Pick >=min_count entries, sorted by score, with overlap <=max_overlap_ratio., save_state() (+1 more)
-
-### Community 172 - "Community 172"
-Cohesion: 0.38
-Nodes (9): check_url_reachable(), cross_checks(), err(), load_json(), main(), _manual_check(), normalize(), Lightweight fallback if jsonschema not installed.     Covers required fields, en (+1 more)
-
-### Community 173 - "Community 173"
-Cohesion: 0.33
-Nodes (9): build_keyword_set(), fetch_items(), filter_posts(), group_slug(), main(), 04b_scrape_fb_group.py Scrapa post da gruppi Facebook pubblici via apify/faceboo, Costruisce mapping supplier → regex compilata (match case-insensitive)., run_scrape() (+1 more)
-
-### Community 174 - "Community 174"
-Cohesion: 0.33
-Nodes (9): load_curation_rows(), main(), normalize_reddit(), normalize_yt(), parse_iso(), 12_scrape_curated_urls.py Scrapa Reddit + YouTube partendo da URL curati (CSV da, Merge tutti i CSV url_curation_*.csv (kimi, deepseek, ecc.). Dedup su url., scrape_reddit_urls() (+1 more)
-
-### Community 175 - "Community 175"
-Cohesion: 0.27
-Nodes (9): extract_shortcode(), get_client(), Apify API tools for Instagram comment scraping., Initialize Apify client with token from .env., Extract Instagram post shortcode from URL., Scrape comments from a single Instagram post via Apify.      Returns list of com, Scrape comments for all posts, skipping already scraped ones.      Args:, scrape_comments() (+1 more)
-
-### Community 176 - "Community 176"
-Cohesion: 0.33
-Nodes (9): add_hyperlink(), add_run(), bullet(), h2(), h3(), img_placeholder(), para(), Add paragraph with mixed segments: ('text', 'text'), ('text', 'bold'), ('text', (+1 more)
-
-### Community 177 - "Community 177"
-Cohesion: 0.31
-Nodes (9): build_forecast(), build_tech_seo_checks(), get_ctr(), load_json(), Build 30/60/90 day forecast from GSC baseline + CTR curve model., Return estimated CTR for a given ranking position., Build list of technical SEO checks with recommended values., run() (+1 more)
-
-### Community 178 - "Community 178"
-Cohesion: 0.38
-Nodes (9): append_markdown_qa(), emit_stderr_summary(), iter_visible_lines(), loaded_reference_names(), markdown_section(), mask_code(), proofread_text(), ProofreadingFinding (+1 more)
-
-### Community 179 - "Community 179"
-Cohesion: 0.4
-Nodes (9): iter_jsonl(), last_user_line(), latest_transcript(), line_count(), main(), message_usage(), project_slug(), role_of() (+1 more)
-
-### Community 180 - "Community 180"
-Cohesion: 0.33
-Nodes (8): build_judge_prompt(), _fake_verdict(), judge_raw_file(), main(), parse_judge_response(), judge.py — run the judge panel over raw eval results.  Usage:   python3 judge.py, Return a plausible fake verdict for dry-run pipeline testing., Extract JSON from judge response. The judge should return only JSON,     but may
-
-### Community 181 - "Community 181"
-Cohesion: 0.28
-Nodes (4): expectedExistingPath(), expectSameExistingPath(), mkdir(), setupInitiative()
-
-### Community 182 - "Community 182"
-Cohesion: 0.28
-Nodes (1): CompletionProvider
-
-### Community 183 - "Community 183"
-Cohesion: 0.28
-Nodes (3): checkAllLocations(), getAllSchemasWithResolution(), getSchemaResolution()
-
-### Community 184 - "Community 184"
-Cohesion: 0.42
-Nodes (8): build_carousel_html(), build_slide(), esc(), fix_deal_links(), main(), process_page(), Replace old deal CTAs with single link to /fornitori-energia-elettrica/{slug}/of, rtf_to_text()
-
-### Community 185 - "Community 185"
-Cohesion: 0.36
-Nodes (8): esc(), main(), pick_quota_annua(), pick_volumetric(), Prezzo volumetrico totale (EUR/kWh luce, EUR/Smc gas) per la fascia migliore., Corrispettivo fisso commercializzazione in EUR/anno (€/mese -> *12)., render_html(), stima_mensile()
-
-### Community 186 - "Community 186"
-Cohesion: 0.33
-Nodes (6): cal_frame(), make_xy(), test_conformal_offsets_differ_per_horizon_and_fix_coverage(), test_fallback_marks_degraded_name_and_imputes(), test_lgbm_three_artifacts_nan_training_and_name(), test_sample_weight_changes_fit_none_keeps_it()
-
-### Community 187 - "Community 187"
-Cohesion: 0.39
-Nodes (7): test_idempotent_rerun_overwrites_same_origin_only(), test_mixed_schema_versions_read(), test_rejects_bad_triplets(), test_schema_valid_seven_entries_no_actuals(), test_track_record_joins_actuals_without_touching_files(), triplets(), write()
-
-### Community 188 - "Community 188"
-Cohesion: 0.28
-Nodes (4): gas_df(), make_prev_json(), test_gas_lag_rule_normal_and_stale(), test_meteo_gaps_load_as_nan()
-
-### Community 189 - "Community 189"
-Cohesion: 0.28
-Nodes (8): gas_daily_from_zips(), gas_value_for_origin(), _localname(), parse_gas_xml(), MGP-GAS day-ahead price: download (shared GME downloader) + dedicated parser.  F, Parse one MGPGASSintesiScambio XML.      Returns list of {"session": YYYY-MM-DD,, All MGPGAS_*.zip -> one day-ahead price per session.      Per session keeps the, Latest day-ahead gas price with session <= origin - min_lag_days.      `origin`
-
-### Community 190 - "Community 190"
-Cohesion: 0.44
-Nodes (8): _build_publisher(), compute_tier(), create_publisher(), delete_publisher(), get_publisher(), list_publishers(), _log_audit(), update_publisher()
-
-### Community 191 - "Community 191"
-Cohesion: 0.25
-Nodes (3): get(), Caveman compress scripts.  This package provides tools to compress natural langu, Return the fetch callable for a feed, or None if not yet implemented.
-
-### Community 192 - "Community 192"
-Cohesion: 0.31
-Nodes (5): as_float(), cell(), main(), build_xlsx_verify.py — prueba de que el libro VIVO reproduce numbers.json.  Carg, value()
-
-### Community 193 - "Community 193"
-Cohesion: 0.39
-Nodes (8): build_diff(), build_entries(), get_cluster(), load_overrides(), main(), parse_old_md(), Returns {url: [anchors]}., render_md()
-
-### Community 194 - "Community 194"
-Cohesion: 0.31
-Nodes (8): build_overview(), cluster_of(), main(), Step 02b — overview aggregata dei problemi su tutti i Cluster del Grafo-sito.  A, Markdown: tabella per-Cluster + top liste per categoria., Ritorna la cluster key il cui prefix è prefisso di url, o OTHER., Aggrega i 4 segnali per Cluster + totali. Funzione pura.      cluster_maps: dict, render_overview_md()
-
-### Community 195 - "Community 195"
-Cohesion: 0.22
-Nodes (0): 
-
-### Community 196 - "Community 196"
-Cohesion: 0.36
-Nodes (8): append_to_sheet(), find_sum_row(), load_existing_keys(), main(), normalize_text(), 14_append_to_master.py Append righe da to_append.xlsx (post-QA umana) a MAIN SCR, Carica (text_norm[:120], author_lower) da sheet MAIN del fornitore., Trova la riga con la formula =SUM(...) in colonna F. Ritorna None se non c'è.
-
-### Community 197 - "Community 197"
-Cohesion: 0.25
-Nodes (6): find_offers(), fmt(), main_price(), page_has_luce(), Return matched offers ranked best-first., Check if the page has a luce section (look at codice_intro.html).
-
-### Community 198 - "Community 198"
-Cohesion: 0.33
-Nodes (7): build_price_index(), extract_prices(), parse_dual(), Stream-parse to extract prices for codes in target_codes only., Parse D file → list of dual offers., Extract prices unit-based (more robust than MACROAREA-based):     - ccv: any Com, t()
-
-### Community 199 - "Community 199"
-Cohesion: 0.22
-Nodes (8): check_collision(), next_nn(), Naming pattern per nuove costanti WP.  Pattern: IT_[provider]_[NRJ|GAS]_[NN]_[fa, Return True if `provider` is already used by a DIFFERENT display name.      Call, # NOTE: "gas", "luce", "power", "italia" are INTENTIONALLY kept — they, Derive simplified supplier name for use in Title.      Logic:         1. If `kno, Return next NN for (provider, commodity), 2-digit zero-padded.      Mutates `pro, simplify_supplier()
-
-### Community 200 - "Community 200"
-Cohesion: 0.42
-Nodes (8): _as_list(), _build_content_opportunities(), build_pivots(), _call_brief_fields(), _content_fields(), _content_item(), main(), Step 04: build pivots for dashboard consumption.
-
-### Community 201 - "Community 201"
-Cohesion: 0.36
-Nodes (8): cluster(), collect_painpoint_texts(), embed(), label_cluster_with_llm(), load_painpoints(), main(), Step 03: embed painpoints + HDBSCAN cluster + LLM cluster labeling., Sintesi label cluster via DeepSeek V4 Flash. Fallback se errore.
-
-### Community 202 - "Community 202"
-Cohesion: 0.39
-Nodes (7): add_hyperlink(), bullets(), h2(), h3(), img(), para(), r()
-
-### Community 203 - "Community 203"
-Cohesion: 0.47
-Nodes (8): _anchor_bonus(), canonicalize(), get_anchors(), _keyword_match(), load(), Internal linking API. Consumed by skills that generate papernest.it content.  So, suggest_links(), url_exists()
-
-### Community 204 - "Community 204"
-Cohesion: 0.31
-Nodes (8): check(), looks_like_path(), parse_routes(), Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro, Yield (route_id, primary_path, extra_paths) for each real row.      primary_path, Return None if OK, error message otherwise., Return None if OK, error message otherwise., verify_path()
-
-### Community 205 - "Community 205"
-Cohesion: 0.22
-Nodes (0): 
-
-### Community 206 - "Community 206"
-Cohesion: 0.33
-Nodes (8): extract_emails(), _fetch(), is_real_email(), main(), pick_best_email(), Pura: tutte le email RFC-like nel DOM (mailto + testo). Lista dedup, ordine d'ap, Pura: validazione RFC-like minima (un solo @, dominio con punto, no spazi)., Pura: personale > generica. None se lista vuota.
-
-### Community 207 - "Community 207"
-Cohesion: 0.36
-Nodes (2): CompressSafetyTests, Tests for the data-loss guards in `compress_file` (issue #237).  The compress or
-
-### Community 208 - "Community 208"
-Cohesion: 0.25
-Nodes (0): 
-
-### Community 209 - "Community 209"
-Cohesion: 0.39
-Nodes (6): extractGeneratedByVersion(), getAllToolVersionStatus(), getConfiguredTools(), getToolSkillStatus(), getToolStates(), getToolVersionStatus()
-
-### Community 210 - "Community 210"
-Cohesion: 0.39
-Nodes (7): api_get(), collect_from_node(), fetch_nodes_batch(), main(), Recursively extract tokens from a node tree., Fetch multiple nodes in one API call., rgba_to_hex()
-
-### Community 211 - "Community 211"
-Cohesion: 0.39
-Nodes (7): badge(), build_rv_pc(), build_rv_q(), main(), Patch the accordion .rv-pc and .rv-q sections in codice_testo.html.  Reads .tmp/, Replace .rv-pc and .rv-q inside the provider's <details> block.      Returns (ne, replace_rv_block()
-
-### Community 212 - "Community 212"
-Cohesion: 0.36
-Nodes (4): create_campaign(), delete_campaign(), _log_audit(), update_campaign()
-
-### Community 213 - "Community 213"
-Cohesion: 0.39
-Nodes (7): build_summary(), extract_insights(), fmt(), main(), build_analysis_summary.py — genera analysis_summary.md da numbers.json.  Tool de, Format a numeric value for display., Derive factual pattern insights from report_keys (no LLM).
-
-### Community 214 - "Community 214"
-Cohesion: 0.25
-Nodes (3): annual_row(), Build an Angle B analysis workbook from deterministic numbers_guerra.json., Return the 1-based Excel row for a year in the Annual Series sheet.
-
-### Community 215 - "Community 215"
-Cohesion: 0.36
-Nodes (4): cand(), check(), load(), srow()
-
-### Community 216 - "Community 216"
-Cohesion: 0.39
-Nodes (7): build_shortlist(), check_unrecorded_sends(), main(), Conta i term hit nei campi tag del DB. Pre-filtro, non score finale., Run precedenti con CSV consegnato ma mai marcato sent → email senza last_contact, tag_match_score(), to_candidate()
-
-### Community 217 - "Community 217"
-Cohesion: 0.36
-Nodes (7): build_viz_data(), main(), precompute_kg_graph(), Step 12b — Viz v3: Cytoscape dashboard (V2 rewrite).  Layout: L1 cluster nodes +, Count non-empty path segments., Build Cytoscape nodes/edges for luce-gas viz., url_path_depth()
-
-### Community 218 - "Community 218"
-Cohesion: 0.29
-Nodes (6): expected_hub_url(), load_cms_outlinks(), make_cluster_file(), Step 10b — Cluster map v3 (crawl-based, full domain).  Changes vs original: - hu, Parse WP xlsx export → {canonical_permalink: set(canonical_linked_urls)}., Derive canonical hub URL from cluster id (path-based, not crawl_depth heuristic)
-
-### Community 219 - "Community 219"
-Cohesion: 0.39
-Nodes (7): build_concetti(), build_fornitori(), main(), Step 2.1 — Entity Catalog v3 Input:  entity/data/fornitori_aliases_overrides.yam, Returns (fornitori_list, warnings)., Returns (concetti_list, warnings)., title_case_slug()
-
-### Community 220 - "Community 220"
-Cohesion: 0.43
-Nodes (7): Test P4 propose_schemas.py — generate 2 JSON-LD variants per axis., _run(), test_axis_prezzo_fisso(), test_entities_carried_to_meta(), test_organization_node_present(), test_propose_2_variants_luce(), test_url_pattern()
-
-### Community 221 - "Community 221"
-Cohesion: 0.32
-Nodes (5): get_comments(), 02_scrape_youtube.py Cerca video italiani su energia elettrica e scarica i comme, Cerca video YouTube per keyword, ritorna lista di {url, title, channel}., Scarica commenti top-level di un video via yt-dlp., search_videos()
-
-### Community 222 - "Community 222"
-Cohesion: 0.43
-Nodes (7): _load_module(), Test 02b_extract_call_briefs_minimax.py schema + prompt helpers., test_call_brief_schema_valid(), test_coerce_call_brief_fills_missing_values(), test_confidence_required_enum(), test_prompt_separates_reason_from_stop(), test_transcript_window_keeps_start_and_end()
-
-### Community 223 - "Community 223"
-Cohesion: 0.39
-Nodes (7): fmt_val(), get_action(), load_json(), Determine recommended action based on priority score and intent., Format value for Excel — None becomes empty string., run(), write_xlsx()
-
-### Community 224 - "Community 224"
-Cohesion: 0.5
-Nodes (7): build_content_brief(), build_copy_suggestions(), fmt_kw_table_row(), get_primary_kw(), get_top_secondary(), load_json(), run()
-
-### Community 225 - "Community 225"
-Cohesion: 0.39
-Nodes (6): check_text(), _classify(), _line_column(), LTFinding, Run LanguageTool on text. Returns dict with status + findings.      Status value, _strip_html()
-
-### Community 226 - "Community 226"
-Cohesion: 0.46
-Nodes (7): _append_bootstrap_section(), _existing_terms(), _frequent_terms(), main(), _scan_files(), _strip_html(), _tokenize()
-
-### Community 227 - "Community 227"
-Cohesion: 0.32
-Nodes (3): getConfigDir(), getConfigPath(), getDefaultMode()
-
-### Community 228 - "Community 228"
-Cohesion: 0.32
-Nodes (8): cmo-onboarding CLAUDE.md (entry point), Day 2 — Setup interfaccia + simulatore walkthrough, Day 3 — Progetto da zero (4 fasi), Framework COMEX (Problema→Approccio→Risultato→Scala), template-CLAUDE.md (portable hub template), Problem Solver (cmo-onboarding copy), Prompt Optimizer (cmo-onboarding copy), Skill Builder (cmo-onboarding copy)
-
-### Community 229 - "Community 229"
-Cohesion: 0.38
-Nodes (3): ensureCliBuilt(), runCLI(), runCommand()
-
-### Community 230 - "Community 230"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 231 - "Community 231"
-Cohesion: 0.33
-Nodes (2): mkdir(), setupInitiative()
-
-### Community 232 - "Community 232"
-Cohesion: 0.48
-Nodes (5): canAnimate(), getWelcomeText(), renderFrame(), showWelcomeScreen(), waitForEnter()
-
-### Community 233 - "Community 233"
-Cohesion: 0.52
-Nodes (6): build_carousel(), build_page(), build_slide(), esc(), main(), Escape text for safe HTML embedding, preserving accented chars as entities.
-
-### Community 234 - "Community 234"
-Cohesion: 0.48
-Nodes (5): fix_generated_links(), li(), main(), page_config(), write_audit()
-
-### Community 235 - "Community 235"
-Cohesion: 0.48
-Nodes (6): fetch(), load_token(), localname(), main(), SPIKE (throwaway): validate ENTSO-E Transparency API fetch for IT.  Checks, on a, summarize()
-
-### Community 236 - "Community 236"
-Cohesion: 0.29
-Nodes (1): Genera l'Excel "Workflow Library" per il team SEO Papernest. Catalogo platform-a
-
-### Community 237 - "Community 237"
-Cohesion: 0.38
-Nodes (5): add_articles(), _canonical_url(), dedup_articles(), Mirror dashboard normalizeArticleKey: strip protocol, www., query, hash, trailin, Merge articles with same canonical URL. Admin only.      Query params:       dry
-
-### Community 238 - "Community 238"
-Cohesion: 0.33
-Nodes (6): build_report(), has_appendix(), Build the report .docx from a report model (python-docx).  The model is plain da, True if the .docx contains the gate appendix (used to assert final is clean)., Render `model` to a .docx at out_path. Returns the Path., _rgb()
-
-### Community 239 - "Community 239"
-Cohesion: 0.48
-Nodes (6): build_prompts(), html_to_text(), main(), parse_records(), Step 01c — prepara prompt DeepSeek per arricchimento alias fornitori.  Per ogni, write_nightrun()
-
-### Community 240 - "Community 240"
-Cohesion: 0.38
-Nodes (6): build_viz_html(), main(), Step 03 — viz dagre 2 livelli del grafo cluster.  L1: HP pseudo-root -> hub -> m, Ritorna l'HTML (single file) viz multi-cluster + tab KG + tab Overview.      Acc, Avvia http.server e apre il browser. Incrementa porta se occupata., _serve()
-
-### Community 241 - "Community 241"
-Cohesion: 0.48
-Nodes (6): import_external(), import_inlinks(), import_outlinks(), import_pages(), main(), Import Screaming Frog CSV exports into SQLite.  Usage: python3 scripts/04_sf_imp
-
-### Community 242 - "Community 242"
-Cohesion: 0.38
-Nodes (5): main(), Esegue tutti i test della pipeline IA fornitori v2. Output pass/fail., Run sanitize.py on a single sample, cleaned copy goes to out_dir., run_sanitize(), test_case()
-
-### Community 243 - "Community 243"
-Cohesion: 0.29
-Nodes (1): BuildDataTests
-
-### Community 244 - "Community 244"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 245 - "Community 245"
-Cohesion: 0.29
-Nodes (1): Step 0 — Classify pages by intent + score + assign CTA pattern + select top 150
-
-### Community 246 - "Community 246"
-Cohesion: 0.48
-Nodes (6): _load_module(), Test 04_aggregate.py pivot integrity., test_call_briefs_are_embedded_by_row_id(), test_content_opportunities_preserve_call_needs(), test_meta_counts(), test_pivot_topic_x_esito_integrity()
-
-### Community 247 - "Community 247"
-Cohesion: 0.48
-Nodes (6): _approx_match(), evidence_match_status(), main(), _norm_text(), Step 05: genera dashboard.html standalone, embed pivot JSON., _tokens()
-
-### Community 248 - "Community 248"
-Cohesion: 0.38
-Nodes (6): add_hyperlink(), add_mixed_paragraph(), add_run(), Add a hyperlink to a paragraph., Add a run to a paragraph., Add a paragraph with mixed bold/normal/hyperlink segments.     segments: list of
-
-### Community 249 - "Community 249"
-Cohesion: 0.38
-Nodes (5): add_hyperlink(), Build DOCX for off-page article: bonus condizionatori 2026., segments: list of tuples (kind, text, [url])     kind: 'plain', 'bold', 'link',, run_bold(), write_segments()
-
-### Community 250 - "Community 250"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 251 - "Community 251"
-Cohesion: 0.52
-Nodes (6): compute_score(), find_output_file(), load_json(), load_text(), run(), run_checks()
-
-### Community 252 - "Community 252"
-Cohesion: 0.33
-Nodes (6): add_offer_arg(), load_offer(), OfferPaths, Offer config loader for the multi-offer scheda-offerta pipeline.  Each offer liv, Load the offer config and resolve per-offer paths.      If offer_folder is None,, Add the standard --offer argument to an argparse parser.
-
-### Community 253 - "Community 253"
-Cohesion: 0.43
-Nodes (6): carried_styles_for(), extract_balanced(), fingerprint(), main(), Return the nth balanced <tag ...>...</tag> block, verbatim., Resolve classes used in snippet against donor <style> blocks.      Returns (clas
-
-### Community 254 - "Community 254"
-Cohesion: 0.48
-Nodes (1): HookScriptTests
-
-### Community 255 - "Community 255"
-Cohesion: 0.43
-Nodes (6): build_prompt(), main(), ollama_generate(), Separa findings e claims dai delimitatori. Robusto a json mancante., Chiama l'API HTTP di ollama (testo pulito, niente artefatti TTY)., split_output()
-
-### Community 256 - "Community 256"
-Cohesion: 0.62
-Nodes (6): main(), _norm(), score_heading(), score_page(), _verdict(), _word_count()
-
-### Community 257 - "Community 257"
-Cohesion: 0.6
-Nodes (5): _center(), _contains(), fix_canvas(), _group_for_node(), main()
-
-### Community 258 - "Community 258"
-Cohesion: 0.33
-Nodes (0): 
-
 ### Community 259 - "Community 259"
-Cohesion: 0.67
-Nodes (5): pathEnvKey(), prependPathValue(), prependProcessPathEnv(), setProcessPathEnv(), withPrependedPathEnv()
+Cohesion: 0.24
+Nodes (3): componentDidLoad(), _handleStepElements(), onTypeChange()
 
 ### Community 260 - "Community 260"
-Cohesion: 0.4
-Nodes (3): add_hyperlink(), para(), runs: (text, bold) | (text, 'link', url). bold_para=True -> tutta riga grassetto
+Cohesion: 0.31
+Nodes (5): a(), componentDidLoad(), _createSvgAndModifyHref(), _fetchSvg(), handleNameChange()
 
 ### Community 261 - "Community 261"
-Cohesion: 0.53
-Nodes (5): main(), Use the latest local ARERA snapshot (2026-06-01)., update_current_offers(), write_audit(), write_page()
+Cohesion: 0.36
+Nodes (2): $, A()
 
 ### Community 262 - "Community 262"
 Cohesion: 0.33
-Nodes (0): 
+Nodes (7): _getRemarkIconName(), _getRemarkStyleByIconType(), _iconName(), _iconStyle(), render(), _renderSeal(), _renderSealImg()
 
 ### Community 263 - "Community 263"
-Cohesion: 0.47
-Nodes (5): main(), no_nan(), Export dashboard.json for the weekly product dashboard.  Sections (spec forecast, NaN/Inf -> None recursively: browsers reject NaN literals in JSON     (older .tm, weekly_view()
+Cohesion: 0.22
+Nodes (2): t, Y()
 
 ### Community 264 - "Community 264"
-Cohesion: 0.33
-Nodes (1): Genera il file Excel interattivo con la roadmap completa del progetto Outreach.
+Cohesion: 0.4
+Nodes (1): i
 
 ### Community 265 - "Community 265"
-Cohesion: 0.6
-Nodes (5): add_hyperlink(), add_run(), build_docx(), plain(), Genera DOCX outreach Step 4 — Meta abbonamenti AI WHALE Offpage SEO
+Cohesion: 0.24
+Nodes (3): componentWillLoad(), onTypeChange(), _setIconName()
 
 ### Community 266 - "Community 266"
-Cohesion: 0.47
-Nodes (5): add_hyperlink(), add_run_with_format(), build_docx(), Genera DOCX articolo: Meta abbonamenti AI + angolo energia WHALE Offpage SEO — B, Add clickable hyperlink to paragraph.
+Cohesion: 0.29
+Nodes (6): a(), b(), e(), f(), m(), t()
 
 ### Community 267 - "Community 267"
-Cohesion: 0.4
-Nodes (5): Branded matplotlib charts for the report (stage 4).  Renders PNG from a chart sp, Render `spec` to PNG at out_path (brand-styled). Returns the PNG Path.     If si, Emit chart data as CSV + JSON for Flourish/web reuse., render_chart(), _write_sidecar()
+Cohesion: 0.36
+Nodes (9): hours_for_day(), mgp_day_xml(), Synthetic GME day XML, Italian comma decimals, positional Ora 1..n., synth_2024_rows(), test_daily_is_mean_of_hourly(), test_dst_day_row_counts(), test_full_2024_continuity(), test_market_glob_excludes_gas_zips() (+1 more)
 
 ### Community 268 - "Community 268"
-Cohesion: 0.53
-Nodes (5): generate(), main(), _norm(), Ritorna lista di candidati tier B. Vuota se input insufficiente., valid()
+Cohesion: 0.2
+Nodes (9): daily_from_hourly(), hourly_rows_from_zips(), Canonical hourly UTC PUN series from raw GME rows.  Recipe verified in the 2026-, Parse hourly rows from cached <market>_*.zip files.      Only members named *MGP, Raw rows -> DataFrame[ts_utc (tz-aware UTC), pun], hourly, sorted., Return (gaps, dups) over the series span; both must be 0., Local-day (Europe/Rome) mean -> DataFrame[date (str YYYY-MM-DD), pun]., to_canonical_utc() (+1 more)
 
 ### Community 269 - "Community 269"
-Cohesion: 0.6
-Nodes (5): best_article(), best_email(), conf_label(), main(), row_key()
+Cohesion: 0.33
+Nodes (6): execute(), executemany(), get_conn(), query(), Single-connection transactional block. Commits on success, rolls back on excepti, transaction()
 
 ### Community 270 - "Community 270"
-Cohesion: 0.6
-Nodes (5): compute(), cost_usd(), find_transcript(), main(), sum_usage()
+Cohesion: 0.44
+Nodes (9): apply_schema(), clean(), int_or_none(), int_or_zero(), log(), main(), seed(), valid_email() (+1 more)
 
 ### Community 271 - "Community 271"
-Cohesion: 0.53
-Nodes (5): build_flow_matrix(), load_maps(), main(), Step 12 — Overview v3 (crawl-based, full domain).  Aggrega per cluster e totali, render_md()
+Cohesion: 0.22
+Nodes (8): annual_bill(), guerra_tax(), pct_change(), Prezzo retail stimato (€/MWh) = PUN + componenti fisse.     Fonte struttura: ARE, Bolletta annuale stimata (€) per cliente tipo 2700 kWh/anno., Extra-costo vs baseline 2019 (€/anno per famiglia tipo)., Variazione percentuale., retail_price()
 
 ### Community 272 - "Community 272"
-Cohesion: 0.47
-Nodes (5): _flag_section(), main(), Step 02 — report markdown dei findings IA fornitori (v2).  Input:  data/fornitor, Ritorna la stringa markdown del report., render_report()
+Cohesion: 0.29
+Nodes (4): available(), get(), Caveman compress scripts.  This package provides tools to compress natural langu, Return the fetch callable for a feed, or None if not yet implemented.
 
 ### Community 273 - "Community 273"
-Cohesion: 0.47
-Nodes (5): build_anchor_map(), edge_to_row(), main(), Step 14 — KG validation sample (50 rows, seed=42) Output: entity/data/kg_validat, entity_id -> first anchor_page
+Cohesion: 0.2
+Nodes (0): 
 
 ### Community 274 - "Community 274"
-Cohesion: 0.33
-Nodes (1): Shared utilities for Screaming Frog import pipeline.
+Cohesion: 0.31
+Nodes (9): crawl(), _domain(), _extract_links(), _fetch(), main(), 00 — bounded incremental crawl of the 3 approved UX sources.  Seed -> 1-hop same, Return (text, raw_html) or (None, None) on failure., Return (text, html). Serve text from cache; html only when freshly fetched. (+1 more)
 
 ### Community 275 - "Community 275"
-Cohesion: 0.73
-Nodes (5): build_single_file(), build_zip(), data_files(), data_js(), load_manifest()
+Cohesion: 0.2
+Nodes (7): Test P3 pick_reviews.py — filter multi-sheet xlsx by fornitore, balance per plat, A2A fixture has 5 reddit + 3 youtube + 2 x + 2 facebook = 12 → max 10 should pul, Trailing blank rows in fixture must be skipped., Unknown fornitore = empty result, not crash., test_platform_diversity(), test_skip_blank_rows(), test_unknown_fornitore()
 
 ### Community 276 - "Community 276"
-Cohesion: 0.6
-Nodes (5): _find_sheet(), _load_sheet_rows(), main(), _norm(), pick()
+Cohesion: 0.36
+Nodes (9): _add_months(), _build_offer_node(), _f(), inject_into_html(), _iso_date(), main(), populate_schema(), Fill placeholders in schema variant with real values + enriched Offer nodes. (+1 more)
 
 ### Community 277 - "Community 277"
-Cohesion: 0.6
-Nodes (4): brand_from_url(), extract_prices(), parse(), t()
+Cohesion: 0.31
+Nodes (9): load_state(), main(), parse_db(), pick(), Delegate to shared internal-linking module instead of local duplicate parser., Score entry relevance vs commodity+tariffa. Higher = more relevant., Pick >=min_count entries, sorted by score, with overlap <=max_overlap_ratio., save_state() (+1 more)
 
 ### Community 278 - "Community 278"
-Cohesion: 0.47
-Nodes (5): _load_module(), Test 03_cluster_topics.py sanity., Mock test: dato 5 painpoint, sum(cluster.size) == 5., test_cluster_size_sum_matches(), test_collect_painpoint_texts()
+Cohesion: 0.38
+Nodes (9): check_url_reachable(), cross_checks(), err(), load_json(), main(), _manual_check(), normalize(), Lightweight fallback if jsonschema not installed.     Covers required fields, en (+1 more)
 
 ### Community 279 - "Community 279"
-Cohesion: 0.33
-Nodes (3): is_relevant(), 04_clean.py Pulisce e normalizza i raw data da Reddit, YouTube e X. Output: proc, Restituisce True se il testo menziona almeno un termine della scelta energetica.
+Cohesion: 0.42
+Nodes (8): append_to_sheet(), find_sum_row(), load_existing_keys(), main(), normalize_text(), 14_append_to_master.py Append righe da to_append.xlsx (post-QA umana) a MAIN SCR, Carica (text_norm[:120], author_lower) da sheet MAIN del fornitore., Trova la riga con la formula =SUM(...) in colonna F. Ritorna None se non c'è.
 
 ### Community 280 - "Community 280"
-Cohesion: 0.6
-Nodes (5): add_h2(), add_hyperlink(), add_mixed_paragraph(), add_placeholder(), add_run()
+Cohesion: 0.27
+Nodes (9): extract_shortcode(), get_client(), Apify API tools for Instagram comment scraping., Initialize Apify client with token from .env., Extract Instagram post shortcode from URL., Scrape comments from a single Instagram post via Apify.      Returns list of com, Scrape comments for all posts, skipping already scraped ones.      Args:, scrape_comments() (+1 more)
 
 ### Community 281 - "Community 281"
-Cohesion: 0.53
-Nodes (5): add_hyperlink(), add_mixed(), add_run(), h2(), segments: list of (text, 'text'|'bold'|'link', url_if_link)
+Cohesion: 0.33
+Nodes (9): add_hyperlink(), add_run(), bullet(), h2(), h3(), img_placeholder(), para(), Add paragraph with mixed segments: ('text', 'text'), ('text', 'bold'), ('text', (+1 more)
 
 ### Community 282 - "Community 282"
-Cohesion: 0.73
-Nodes (5): clip(), main(), print_general(), print_numero_verde(), row_dict()
+Cohesion: 0.31
+Nodes (9): build_forecast(), build_tech_seo_checks(), get_ctr(), load_json(), Build 30/60/90 day forecast from GSC baseline + CTR curve model., Return estimated CTR for a given ranking position., Build list of technical SEO checks with recommended values., run() (+1 more)
 
 ### Community 283 - "Community 283"
-Cohesion: 0.47
-Nodes (5): extract_author_from_html(), main(), _newspaper_extract(), Pura: estrae {author_name, author_page_url} da HTML grezzo. None se assenti., newspaper4k: ritorna (author_name, date, html) o (None, None, html) on partial.
+Cohesion: 0.38
+Nodes (9): append_markdown_qa(), emit_stderr_summary(), iter_visible_lines(), loaded_reference_names(), markdown_section(), mask_code(), proofread_text(), ProofreadingFinding (+1 more)
 
 ### Community 284 - "Community 284"
-Cohesion: 0.47
-Nodes (5): dedup_journalists(), main(), qa_gates(), Pura: 1 riga per author_name+publisher (tiene la prima occorrenza)., Pura: (ok, errors). Non scrive niente.
+Cohesion: 0.38
+Nodes (9): label_from_score(), main(), norm_text(), q_indicators(), replace_marked_section(), style_sheet(), write_csv(), write_markdown_table() (+1 more)
 
 ### Community 285 - "Community 285"
-Cohesion: 0.53
-Nodes (5): count(), fmt_pct(), main(), Read evals/snapshots/results.json (produced by llm_run.py) and report real token, stats()
+Cohesion: 0.4
+Nodes (9): iter_jsonl(), last_user_line(), latest_transcript(), line_count(), main(), message_usage(), project_slug(), role_of() (+1 more)
 
 ### Community 286 - "Community 286"
-Cohesion: 0.6
-Nodes (5): help(), loadRuleBody(), main(), parseArgs(), processAgent()
+Cohesion: 0.33
+Nodes (8): build_judge_prompt(), _fake_verdict(), judge_raw_file(), main(), parse_judge_response(), judge.py — run the judge panel over raw eval results.  Usage:   python3 judge.py, Return a plausible fake verdict for dry-run pipeline testing., Extract JSON from judge response. The judge should return only JSON,     but may
 
 ### Community 287 - "Community 287"
-Cohesion: 0.4
-Nodes (0): 
+Cohesion: 0.28
+Nodes (4): expectedExistingPath(), expectSameExistingPath(), mkdir(), setupInitiative()
 
 ### Community 288 - "Community 288"
-Cohesion: 0.6
-Nodes (4): setupCoreCommands(), setupCoreSkills(), writeCommand(), writeSkill()
+Cohesion: 0.28
+Nodes (1): CompletionProvider
 
 ### Community 289 - "Community 289"
-Cohesion: 0.6
-Nodes (2): expectedExistingPath(), expectSameExistingPath()
+Cohesion: 0.28
+Nodes (3): checkAllLocations(), getAllSchemasWithResolution(), getSchemaResolution()
 
 ### Community 290 - "Community 290"
-Cohesion: 0.4
-Nodes (0): 
+Cohesion: 0.42
+Nodes (8): compare(), fmt(), load(), main(), num(), Compare the run just produced against the previous dated snapshot.  Two things m, snapshots(), totals()
 
 ### Community 291 - "Community 291"
-Cohesion: 0.6
-Nodes (1): JsonConverter
+Cohesion: 0.33
+Nodes (5): bodyPara(), bodyRun(), boldInline(), bullet(), glossaryEntry()
 
 ### Community 292 - "Community 292"
-Cohesion: 0.5
-Nodes (2): getCommandContents(), getCommandTemplates()
+Cohesion: 0.28
+Nodes (3): bodyPara(), bodyRun(), bullet()
 
 ### Community 293 - "Community 293"
-Cohesion: 0.7
-Nodes (4): li(), main(), page_config(), write_audit()
+Cohesion: 0.42
+Nodes (8): build_carousel_html(), build_slide(), esc(), fix_deal_links(), main(), process_page(), Replace old deal CTAs with single link to /fornitori-energia-elettrica/{slug}/of, rtf_to_text()
 
 ### Community 294 - "Community 294"
-Cohesion: 0.6
-Nodes (3): build(), mother_match(), vol()
+Cohesion: 0.31
+Nodes (4): _addAnimations(), _checkTopPosition(), createSnackbar(), _processAlertElem()
 
 ### Community 295 - "Community 295"
-Cohesion: 0.4
-Nodes (0): 
+Cohesion: 0.25
+Nodes (3): N(), t, X()
 
 ### Community 296 - "Community 296"
-Cohesion: 0.4
-Nodes (0): 
+Cohesion: 0.36
+Nodes (8): esc(), main(), pick_quota_annua(), pick_volumetric(), Prezzo volumetrico totale (EUR/kWh luce, EUR/Smc gas) per la fascia migliore., Corrispettivo fisso commercializzazione in EUR/anno (€/mese -> *12)., render_html(), stima_mensile()
 
 ### Community 297 - "Community 297"
-Cohesion: 0.6
-Nodes (4): forecast_model_a(), _forecast_prophet(), _forecast_sarimax(), Primary forecaster with uncertainty band.      Tries Prophet; falls back to SARI
+Cohesion: 0.28
+Nodes (4): gas_df(), make_prev_json(), test_gas_lag_rule_normal_and_stale(), test_meteo_gaps_load_as_nan()
 
 ### Community 298 - "Community 298"
-Cohesion: 0.6
-Nodes (4): _localname(), parse_mgp_xml(), Parse one GME MGP price XML into hourly PUN rows.      Returns list of {"date":, _to_float()
+Cohesion: 0.28
+Nodes (8): gas_daily_from_zips(), gas_value_for_origin(), _localname(), parse_gas_xml(), MGP-GAS day-ahead price: download (shared GME downloader) + dedicated parser.  F, Parse one MGPGASSintesiScambio XML.      Returns list of {"session": YYYY-MM-DD,, All MGPGAS_*.zip -> one day-ahead price per session.      Per session keeps the, Latest day-ahead gas price with session <= origin - min_lag_days.      `origin`
 
 ### Community 299 - "Community 299"
-Cohesion: 0.5
-Nodes (4): build_graph(), normalize_topic(), Costruisce il topic_graph.json iniziale dal DB giornalisti italiano.  Nodi:   -, Normalizza topic: lowercase, strip, unifica varianti.
+Cohesion: 0.44
+Nodes (8): _build_publisher(), compute_tier(), create_publisher(), delete_publisher(), get_publisher(), list_publishers(), _log_audit(), update_publisher()
 
 ### Community 300 - "Community 300"
-Cohesion: 0.6
-Nodes (4): _article_stats(), _hdr(), main(), Write DeepSeek profiles back to the PROD backend (run AFTER reviewing a sample).
+Cohesion: 0.44
+Nodes (7): build_summary(), extract_insights(), fmt(), main(), build_analysis_summary.py — genera analysis_summary.md da numbers.json.  Tool de, Format a numeric value for display., Derive factual pattern insights from report_keys (no LLM).
 
 ### Community 301 - "Community 301"
-Cohesion: 0.5
-Nodes (3): build_prompt(), profile_one(), Deep-profile each scraped journalist with DeepSeek V4 Flash (Ollama, $0).  Feeds
+Cohesion: 0.39
+Nodes (8): combo(), _draw_table(), eur(), Stage 4 visuals for condizionatori-spagna (report-visual-draft).  Renders, ONLY, One styled table on `ax`. Cols: Temp + one per dwelling. Rows: setpoints.     Fu, render_class_diff(), render_scenario_tables(), sweep_by_temp()
 
 ### Community 302 - "Community 302"
-Cohesion: 0.5
-Nodes (2): _compute_export_etag(), export_json()
+Cohesion: 0.42
+Nodes (8): base_constants(), build(), combo_record(), dwelling_geometry(), main(), recompute_it.py — rigenera numbers.json per il mercato ITALIANO (deterministico), seer_of(), selftest()
 
 ### Community 303 - "Community 303"
-Cohesion: 0.4
-Nodes (0): 
+Cohesion: 0.39
+Nodes (8): build_diff(), build_entries(), get_cluster(), load_overrides(), main(), parse_old_md(), Returns {url: [anchors]}., render_md()
 
 ### Community 304 - "Community 304"
-Cohesion: 0.6
-Nodes (4): add_hyperlink(), add_segment(), build_docx(), Genera DOCX articolo: DDL Nucleare approvato alla Camera WHALE Offpage SEO — Blo
+Cohesion: 0.31
+Nodes (8): build_overview(), cluster_of(), main(), Step 02b — overview aggregata dei problemi su tutti i Cluster del Grafo-sito.  A, Markdown: tabella per-Cluster + top liste per categoria., Ritorna la cluster key il cui prefix è prefisso di url, o OTHER., Aggrega i 4 segnali per Cluster + totali. Funzione pura.      cluster_maps: dict, render_overview_md()
 
 ### Community 305 - "Community 305"
-Cohesion: 0.4
-Nodes (1): Export del modello di analisi in forma LEGGIBILE:   - modello_analisi.md   : mod
-
-### Community 306 - "Community 306"
-Cohesion: 0.7
-Nodes (4): build_why_picked(), main(), slugify(), write_csv()
-
-### Community 307 - "Community 307"
-Cohesion: 0.6
-Nodes (4): load_csv(), load_runs(), main(), Read the run's output CSV (OUTPUT/*.csv) into {file, header, rows} for the popup
-
-### Community 308 - "Community 308"
-Cohesion: 0.6
-Nodes (4): get_cluster(), group_by_cluster(), main(), G1: Orphan + underlinked detection from SF crawl.  Usage: python3 scripts/06_sf_
-
-### Community 309 - "Community 309"
-Cohesion: 0.6
-Nodes (4): classify(), main(), parse_linking_db(), G4: Validate internal-linking-database.md URLs against SF crawl.  Usage: python3
-
-### Community 310 - "Community 310"
-Cohesion: 0.4
+Cohesion: 0.22
 Nodes (0): 
 
+### Community 306 - "Community 306"
+Cohesion: 0.36
+Nodes (6): contains_negative(), get_comments(), 02_scrape_youtube.py Cerca video italiani su energia elettrica e scarica i comme, Cerca video YouTube per keyword, ritorna lista di {url, title, channel}., Scarica commenti top-level di un video via yt-dlp., search_videos()
+
+### Community 307 - "Community 307"
+Cohesion: 0.25
+Nodes (6): find_offers(), fmt(), main_price(), page_has_luce(), Return matched offers ranked best-first., Check if the page has a luce section (look at codice_intro.html).
+
+### Community 308 - "Community 308"
+Cohesion: 0.33
+Nodes (7): build_price_index(), extract_prices(), parse_dual(), Stream-parse to extract prices for codes in target_codes only., Parse D file → list of dual offers., Extract prices unit-based (more robust than MACROAREA-based):     - ccv: any Com, t()
+
+### Community 309 - "Community 309"
+Cohesion: 0.22
+Nodes (8): check_collision(), next_nn(), Naming pattern per nuove costanti WP.  Pattern: IT_[provider]_[NRJ|GAS]_[NN]_[fa, Return True if `provider` is already used by a DIFFERENT display name.      Call, # NOTE: "gas", "luce", "power", "italia" are INTENTIONALLY kept — they, Derive simplified supplier name for use in Title.      Logic:         1. If `kno, Return next NN for (provider, commodity), 2-digit zero-padded.      Mutates `pro, simplify_supplier()
+
+### Community 310 - "Community 310"
+Cohesion: 0.42
+Nodes (8): _as_list(), _build_content_opportunities(), build_pivots(), _call_brief_fields(), _content_fields(), _content_item(), main(), Step 04: build pivots for dashboard consumption.
+
 ### Community 311 - "Community 311"
-Cohesion: 0.5
-Nodes (4): from_internal_linking(), main(), pick(), Vista salute crawl derivata da internal-linking.json (output SF gia digerito).
+Cohesion: 0.36
+Nodes (8): cluster(), collect_painpoint_texts(), embed(), label_cluster_with_llm(), load_painpoints(), main(), Step 03: embed painpoints + HDBSCAN cluster + LLM cluster labeling., Sintesi label cluster via DeepSeek V4 Flash. Fallback se errore.
 
 ### Community 312 - "Community 312"
-Cohesion: 0.8
-Nodes (4): main(), _page_url(), variant_A(), variant_B()
+Cohesion: 0.39
+Nodes (7): add_hyperlink(), bullets(), h2(), h3(), img(), para(), r()
 
 ### Community 313 - "Community 313"
-Cohesion: 0.6
-Nodes (4): main(), parse_xml_sconti(), Return {cod_offerta: [sconto_dict, ...]}, _t()
+Cohesion: 0.47
+Nodes (8): _anchor_bonus(), canonicalize(), get_anchors(), _keyword_match(), load(), Internal linking API. Consumed by skills that generate papernest.it content.  So, suggest_links(), url_exists()
 
 ### Community 314 - "Community 314"
-Cohesion: 0.7
-Nodes (4): extract_visible_text(), load_patterns(), main(), search_matches()
+Cohesion: 0.31
+Nodes (8): check(), looks_like_path(), parse_routes(), Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro, Yield (route_id, primary_path, extra_paths) for each real row.      primary_path, Return None if OK, error message otherwise., Return None if OK, error message otherwise., verify_path()
 
 ### Community 315 - "Community 315"
-Cohesion: 0.4
-Nodes (1): 02b_scrape_youtube_positive.py Booster commenti YouTube con query positive-bias
+Cohesion: 0.42
+Nodes (8): cta_pair(), main(), render_block(), render_correlati(), render_heatmap(), render_help(), render_notabene(), render_table()
 
 ### Community 316 - "Community 316"
-Cohesion: 0.5
-Nodes (3): main(), 03_scrape_x.py Scrapa tweet italiani su energia elettrica fisso/variabile via Ap, scrape_supplier()
+Cohesion: 0.33
+Nodes (7): fingerprint(), get_cluster(), main(), Extract significant keywords from title (lowercase, no stopwords, len >= 3)., Extract significant keywords from title (lowercase, no stopwords, len >= 3)., Return first path segment after /luce-gas/, or 'other'., write_pool()
 
 ### Community 317 - "Community 317"
-Cohesion: 0.5
-Nodes (4): _load_module(), Test 00_load_split.py., Run script on sample, verify manifest counts + raw transcripts written., test_load_split_on_sample()
+Cohesion: 0.36
+Nodes (2): CompressSafetyTests, Tests for the data-loss guards in `compress_file` (issue #237).  The compress or
 
 ### Community 318 - "Community 318"
-Cohesion: 0.6
-Nodes (4): coverage(), errors_summary(), main(), Report coverage step 01/02 + errori accumulati in errors.jsonl.
+Cohesion: 0.42
+Nodes (8): calc_scores(), enrich_rows(), main(), read_old_annotations(), read_raw(), write_csv(), write_markdown(), write_xlsx()
 
 ### Community 319 - "Community 319"
-Cohesion: 0.6
-Nodes (4): blocker_order(), build_calls(), main(), Step 08: render output/nv_reader.html from per-call data.  Reader-first dashboar
+Cohesion: 0.25
+Nodes (0): 
 
 ### Community 320 - "Community 320"
-Cohesion: 0.5
-Nodes (4): main(), Load CSV + split convert/no_convert + dump raw transcripts file-per-row_id., Esegue load + split. Ritorna stats dict., run()
+Cohesion: 0.39
+Nodes (6): extractGeneratedByVersion(), getAllToolVersionStatus(), getConfiguredTools(), getToolSkillStatus(), getToolStates(), getToolVersionStatus()
 
 ### Community 321 - "Community 321"
-Cohesion: 0.5
-Nodes (3): add_hyperlink(), Build DOCX for off-page article: stangata bollette carrello 2026., write_segments()
+Cohesion: 0.39
+Nodes (5): bodyPara(), bodyRun(), boldInline(), bullet(), glossaryEntry()
 
 ### Community 322 - "Community 322"
-Cohesion: 0.5
-Nodes (3): add_hyperlink(), Build DOCX for off-page article: bollette + Hormuz + povertà energetica 2026., write_segments()
+Cohesion: 0.39
+Nodes (7): api_get(), collect_from_node(), fetch_nodes_batch(), main(), Recursively extract tokens from a node tree., Fetch multiple nodes in one API call., rgba_to_hex()
 
 ### Community 323 - "Community 323"
-Cohesion: 0.6
-Nodes (4): add_hyperlink(), Build DOCX for off-page article: nucleare Italia 2026., run_bold(), write_segments()
+Cohesion: 0.39
+Nodes (7): badge(), build_rv_pc(), build_rv_q(), main(), Patch the accordion .rv-pc and .rv-q sections in codice_testo.html.  Reads .tmp/, Replace .rv-pc and .rv-q inside the provider's <details> block.      Returns (ne, replace_rv_block()
 
 ### Community 324 - "Community 324"
-Cohesion: 0.6
-Nodes (4): add_hyperlink(), Build DOCX for off-page article: Gnl Europa - dipendenza Usa 2026., run_bold(), write_segments()
+Cohesion: 0.39
+Nodes (7): apply_variant(), check_dollars(), inject(), load_dataset(), main(), Guard '$' per contesto: assoluto in script/style, whitelist $IT_*$ nel markup., Strip i blocchi marcati non pertinenti alla variante richiesta (D7).
 
 ### Community 325 - "Community 325"
-Cohesion: 0.6
-Nodes (4): claude_version(), main(), Run each prompt through Claude Code in three conditions and snapshot the real LL, run_claude()
+Cohesion: 0.29
+Nodes (2): quote(), str()
 
 ### Community 326 - "Community 326"
-Cohesion: 0.6
-Nodes (3): compress(), compressDescriptionsInPlace(), withProtectedSegments()
+Cohesion: 0.32
+Nodes (3): n(), s(), t()
 
 ### Community 327 - "Community 327"
-Cohesion: 0.67
-Nodes (2): canonicalPath(), expectSameExistingPath()
+Cohesion: 0.36
+Nodes (5): componentWillLoad(), render(), _renderHostElem(), _renderTextElem(), _setHostStyles()
 
 ### Community 328 - "Community 328"
-Cohesion: 0.5
+Cohesion: 0.25
 Nodes (0): 
 
 ### Community 329 - "Community 329"
-Cohesion: 0.5
-Nodes (0): 
+Cohesion: 0.36
+Nodes (4): _generateMaskPatterns(), handleTextMaskChange(), _setTextMaskConfig(), setUpMask()
 
 ### Community 330 - "Community 330"
-Cohesion: 0.67
-Nodes (2): defaultConfigDir(), defaultConfigPath()
+Cohesion: 0.29
+Nodes (2): componentWillLoad(), onNavigationChanged()
 
 ### Community 331 - "Community 331"
-Cohesion: 0.83
-Nodes (3): distExists(), main(), shouldSkipInstallation()
+Cohesion: 0.36
+Nodes (4): create_campaign(), delete_campaign(), _log_audit(), update_campaign()
 
 ### Community 332 - "Community 332"
-Cohesion: 0.83
-Nodes (3): getOnboardInstructions(), getOnboardSkillTemplate(), getOpsxOnboardCommandTemplate()
+Cohesion: 0.39
+Nodes (6): build_report(), has_appendix(), Build the report .docx from a report model (python-docx).  The model is plain da, True if the .docx contains the gate appendix (used to assert final is clean)., Render `model` to a .docx at out_path. Returns the Path., _rgb()
 
 ### Community 333 - "Community 333"
-Cohesion: 0.5
-Nodes (0): 
+Cohesion: 0.25
+Nodes (3): annual_row(), Build an Angle B analysis workbook from deterministic numbers_guerra.json., Return the 1-based Excel row for a year in the Annual Series sheet.
 
 ### Community 334 - "Community 334"
-Cohesion: 0.67
-Nodes (2): countTasksFromContent(), getTaskProgressForChange()
+Cohesion: 0.39
+Nodes (7): build_shortlist(), check_unrecorded_sends(), main(), Conta i term hit nei campi tag del DB. Pre-filtro, non score finale., Run precedenti con CSV consegnato ma mai marcato sent → email senza last_contact, tag_match_score(), to_candidate()
 
 ### Community 335 - "Community 335"
-Cohesion: 0.5
-Nodes (1): Spike (throwaway, add-pun-entsoe-renewables task 1.1-1.2): verify A69+A01 (day-a
+Cohesion: 0.36
+Nodes (7): build_viz_data(), main(), precompute_kg_graph(), Step 12b — Viz v3: Cytoscape dashboard (V2 rewrite).  Layout: L1 cluster nodes +, Count non-empty path segments., Build Cytoscape nodes/edges for luce-gas viz., url_path_depth()
 
 ### Community 336 - "Community 336"
-Cohesion: 0.5
-Nodes (3): apply_style(), Papernest brand palette + matplotlib styling for report charts.  Colors sourced, Apply papernest brand rcParams to matplotlib. Call once before plotting.
+Cohesion: 0.29
+Nodes (6): expected_hub_url(), load_cms_outlinks(), make_cluster_file(), Step 10b — Cluster map v3 (crawl-based, full domain).  Changes vs original: - hu, Parse WP xlsx export → {canonical_permalink: set(canonical_linked_urls)}., Derive canonical hub URL from cluster id (path-based, not crawl_depth heuristic)
 
 ### Community 337 - "Community 337"
-Cohesion: 1.0
-Nodes (3): main(), _parse_date(), score_candidate()
+Cohesion: 0.39
+Nodes (7): build_concetti(), build_fornitori(), main(), Step 2.1 — Entity Catalog v3 Input:  entity/data/fornitori_aliases_overrides.yam, Returns (fornitori_list, warnings)., Returns (concetti_list, warnings)., title_case_slug()
 
 ### Community 338 - "Community 338"
-Cohesion: 0.83
-Nodes (3): _label(), main(), select()
+Cohesion: 0.43
+Nodes (7): Test P4 propose_schemas.py — generate 2 JSON-LD variants per axis., _run(), test_axis_prezzo_fisso(), test_entities_carried_to_meta(), test_organization_node_present(), test_propose_2_variants_luce(), test_url_pattern()
 
 ### Community 339 - "Community 339"
-Cohesion: 0.83
-Nodes (3): find_journalist(), get_or_create_campaign(), main()
+Cohesion: 0.43
+Nodes (7): _load_module(), Test 02b_extract_call_briefs_minimax.py schema + prompt helpers., test_call_brief_schema_valid(), test_coerce_call_brief_fills_missing_values(), test_confidence_required_enum(), test_prompt_separates_reason_from_stop(), test_transcript_window_keeps_start_and_end()
 
 ### Community 340 - "Community 340"
-Cohesion: 0.83
-Nodes (3): check_csv(), _csv_dr(), main()
+Cohesion: 0.39
+Nodes (7): fmt_val(), get_action(), load_json(), Determine recommended action based on priority score and intent., Format value for Excel — None becomes empty string., run(), write_xlsx()
 
 ### Community 341 - "Community 341"
-Cohesion: 0.67
-Nodes (3): main(), passes_dr_gate(), DR None -> True (esente, tenuto). Altrimenti gate inclusivo per tipo.
+Cohesion: 0.5
+Nodes (7): build_content_brief(), build_copy_suggestions(), fmt_kw_table_row(), get_primary_kw(), get_top_secondary(), load_json(), run()
 
 ### Community 342 - "Community 342"
-Cohesion: 0.67
-Nodes (3): main(), parse_linking_db(), G3: Anchor drift — compare real inlink anchors vs prescribed anchors from linkin
+Cohesion: 0.46
+Nodes (7): fingerprint(), fix_mojibake(), get_cluster(), is_valid_permalink(), main(), parse_args(), write_pool()
 
 ### Community 343 - "Community 343"
-Cohesion: 0.83
-Nodes (3): build_texts(), load_pages(), main()
+Cohesion: 0.68
+Nodes (6): main(), _norm(), score_heading(), score_page(), _verdict(), _word_count()
 
 ### Community 344 - "Community 344"
-Cohesion: 0.5
-Nodes (3): parent_url(), V2 shared helpers — parent path and related utilities., Return immediate parent path URL. Removes last non-empty slug.      Examples:
+Cohesion: 0.32
+Nodes (3): getConfigDir(), getConfigPath(), getDefaultMode()
 
 ### Community 345 - "Community 345"
-Cohesion: 0.5
-Nodes (2): GzipHandler, SimpleHTTPRequestHandler
+Cohesion: 0.46
+Nodes (7): compute(), label_for(), load_rows(), main(), recency_score(), write_csv(), write_markdown_table()
 
 ### Community 346 - "Community 346"
-Cohesion: 0.5
-Nodes (2): Real ARERA file has rows with 6 cells (mono-fascia: date+F1+CCV+scadenza+durata+, test_extract_offers_variable_columns()
+Cohesion: 0.25
+Nodes (6): append_to_file(), get_list_from_file(), append a line of text to a file, removes extra white space, read the lines from a file into a list, squeeze_whitespace()
 
 ### Community 347 - "Community 347"
-Cohesion: 0.83
-Nodes (3): main(), scoped_css(), widget_markup()
+Cohesion: 0.32
+Nodes (8): cmo-onboarding CLAUDE.md (entry point), Day 2 — Setup interfaccia + simulatore walkthrough, Day 3 — Progetto da zero (4 fasi), Framework COMEX (Problema→Approccio→Risultato→Scala), template-CLAUDE.md (portable hub template), Problem Solver (cmo-onboarding copy), Prompt Optimizer (cmo-onboarding copy), Skill Builder (cmo-onboarding copy)
 
 ### Community 348 - "Community 348"
-Cohesion: 0.83
-Nodes (3): css(), main(), markup()
+Cohesion: 0.38
+Nodes (3): ensureCliBuilt(), runCLI(), runCommand()
 
 ### Community 349 - "Community 349"
-Cohesion: 0.67
-Nodes (3): build_xlsx(), main(), 13_build_candidate_xlsx.py Costruisce to_append.xlsx per ogni fornitore Fase 2:
+Cohesion: 0.29
+Nodes (0): 
 
 ### Community 350 - "Community 350"
-Cohesion: 0.5
-Nodes (1): 01b_scrape_reddit_iren.py Reddit boost per Iren con subreddit territoriali (Iren
+Cohesion: 0.33
+Nodes (2): mkdir(), setupInitiative()
 
 ### Community 351 - "Community 351"
-Cohesion: 0.5
-Nodes (0): 
+Cohesion: 0.48
+Nodes (5): canAnimate(), getWelcomeText(), renderFrame(), showWelcomeScreen(), waitForEnter()
 
 ### Community 352 - "Community 352"
-Cohesion: 0.5
-Nodes (0): 
+Cohesion: 0.48
+Nodes (6): build(), fill_cell(), para(), parts = [(text, bold, color), ...] rendered in one paragraph., rich(), textbox()
 
 ### Community 353 - "Community 353"
-Cohesion: 0.67
-Nodes (3): build_calls(), main(), Step 07: render output/nv_dashboard.html from data/06_nv_pivot.json.  Determinis
+Cohesion: 0.43
+Nodes (4): bodyPara(), bodyRun(), bullet(), para()
 
 ### Community 354 - "Community 354"
-Cohesion: 0.67
-Nodes (3): is_nv_target(), main(), Step 06: aggregate numero-verde analysis (02c) into data/06_nv_pivot.json.  Dete
+Cohesion: 0.38
+Nodes (3): bodyPara(), bodyRun(), bullet()
 
 ### Community 355 - "Community 355"
-Cohesion: 0.67
-Nodes (3): parse(), Parser for work/internal-linking-database.md. Returns dict[canonical_url, {title, _strip_emoji()
+Cohesion: 0.38
+Nodes (3): bodyPara(), bodyRun(), bullet()
 
 ### Community 356 - "Community 356"
-Cohesion: 0.5
-Nodes (1): Run all contract checks. Exit 0 if all pass, exit 1 if any fail.
+Cohesion: 0.38
+Nodes (3): bodyPara(), bodyRun(), bullet()
 
 ### Community 357 - "Community 357"
-Cohesion: 0.83
-Nodes (3): count_words_md(), main(), run_checks()
+Cohesion: 0.38
+Nodes (3): bodyPara(), bodyRun(), bullet()
 
 ### Community 358 - "Community 358"
-Cohesion: 0.67
-Nodes (3): count(), main(), Generate a boxplot showing the distribution of token compression per skill, comp
+Cohesion: 0.38
+Nodes (3): bodyPara(), bodyRun(), bullet()
 
 ### Community 359 - "Community 359"
-Cohesion: 0.83
-Nodes (3): count_sev(), main(), verdict()
+Cohesion: 0.52
+Nodes (6): build_carousel(), build_page(), build_slide(), esc(), main(), Escape text for safe HTML embedding, preserving accented chars as entities.
 
 ### Community 360 - "Community 360"
-Cohesion: 0.83
-Nodes (3): extract(), main(), normalize_space()
+Cohesion: 0.48
+Nodes (5): fix_generated_links(), li(), main(), page_config(), write_audit()
 
 ### Community 361 - "Community 361"
-Cohesion: 0.67
-Nodes (3): fingerprint(), main(), Extract significant keywords from title (lowercase, no stopwords, len >= 3).
+Cohesion: 0.38
+Nodes (3): l(), q(), t()
 
 ### Community 362 - "Community 362"
-Cohesion: 0.67
-Nodes (4): ARERA snapshot (PO_Offerte_{E,G}_{PLACET,MLIBERO}.{csv,xml}), CSV Costanti WP (20 colonne A-T, fuori repo), costanti CLAUDE.md (pipeline ARERA → CSV WP), costanti config.yaml (paths + thresholds)
+Cohesion: 0.38
+Nodes (3): componentWillLoad(), onHanldeKeymetrics(), onHanldeSeals()
 
 ### Community 363 - "Community 363"
-Cohesion: 0.67
-Nodes (2): format_output(), Format results for Claude consumption (token-optimized)
+Cohesion: 0.29
+Nodes (0): 
 
 ### Community 364 - "Community 364"
-Cohesion: 0.67
+Cohesion: 0.29
 Nodes (0): 
 
 ### Community 365 - "Community 365"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.43
+Nodes (5): main(), no_nan(), Export dashboard.json for the weekly product dashboard.  Sections (spec forecast, NaN/Inf -> None recursively: browsers reject NaN literals in JSON     (older .tm, weekly_view()
 
 ### Community 366 - "Community 366"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.48
+Nodes (6): fetch(), load_token(), localname(), main(), SPIKE (throwaway): validate ENTSO-E Transparency API fetch for IT.  Checks, on a, summarize()
 
 ### Community 367 - "Community 367"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.29
+Nodes (1): Genera l'Excel "Workflow Library" per il team SEO Papernest. Catalogo platform-a
 
 ### Community 368 - "Community 368"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.38
+Nodes (5): add_articles(), _canonical_url(), dedup_articles(), Mirror dashboard normalizeArticleKey: strip protocol, www., query, hash, trailin, Merge articles with same canonical URL. Admin only.      Query params:       dry
 
 ### Community 369 - "Community 369"
-Cohesion: 1.0
-Nodes (2): directoryExists(), parseWorkspaceSetupLinkInput()
+Cohesion: 0.43
+Nodes (5): Branded matplotlib charts for the report (stage 4).  Renders PNG from a chart sp, Render `spec` to PNG at out_path (brand-styled). Returns the PNG Path.     If si, Emit chart data as CSV + JSON for Flourish/web reuse., render_chart(), _write_sidecar()
 
 ### Community 370 - "Community 370"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.38
+Nodes (4): cand(), check(), _load(), srow()
 
 ### Community 371 - "Community 371"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.43
+Nodes (6): _csv_in(), main(), overlap_at_25(), _persons(), Insieme persone (nome-normalizzato, dominio) da un CSV outreach., overlap = |run ∩ golden_A| / |golden_A|. Golden = runs/<golden_scenario>/<slug>.
 
 ### Community 372 - "Community 372"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.48
+Nodes (6): build_prompts(), html_to_text(), main(), parse_records(), Step 01c — prepara prompt DeepSeek per arricchimento alias fornitori.  Per ogni, write_nightrun()
 
 ### Community 373 - "Community 373"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.38
+Nodes (6): build_viz_html(), main(), Step 03 — viz dagre 2 livelli del grafo cluster.  L1: HP pseudo-root -> hub -> m, Ritorna l'HTML (single file) viz multi-cluster + tab KG + tab Overview.      Acc, Avvia http.server e apre il browser. Incrementa porta se occupata., _serve()
 
 ### Community 374 - "Community 374"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.48
+Nodes (6): import_external(), import_inlinks(), import_outlinks(), import_pages(), main(), Import Screaming Frog CSV exports into SQLite.  Usage: python3 scripts/04_sf_imp
 
 ### Community 375 - "Community 375"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.38
+Nodes (5): main(), Esegue tutti i test della pipeline IA fornitori v2. Output pass/fail., Run sanitize.py on a single sample, cleaned copy goes to out_dir., run_sanitize(), test_case()
 
 ### Community 376 - "Community 376"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.33
+Nodes (5): cache_path(), load_vocab_tags(), Shared config + cache paths for the ux-guidelines pipeline.  growth.design is in, Parse controlled tags from component-vocab.md (first backtick token per table ro, url_hash()
 
 ### Community 377 - "Community 377"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.38
+Nodes (5): _iter_crawl(), mode_ingest(), mode_queue(), 01 — content-hash-gated distill (deterministic halves around a Sonnet subagent s, _validate_rule()
 
 ### Community 378 - "Community 378"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.29
+Nodes (1): BuildDataTests
 
 ### Community 379 - "Community 379"
-Cohesion: 0.67
+Cohesion: 0.29
 Nodes (0): 
 
 ### Community 380 - "Community 380"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.29
+Nodes (1): Step 0 — Classify pages by intent + score + assign CTA pattern + select top 150
 
 ### Community 381 - "Community 381"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.48
+Nodes (6): _load_module(), Test 04_aggregate.py pivot integrity., test_call_briefs_are_embedded_by_row_id(), test_content_opportunities_preserve_call_needs(), test_meta_counts(), test_pivot_topic_x_esito_integrity()
 
 ### Community 382 - "Community 382"
-Cohesion: 1.0
-Nodes (2): isInteractive(), resolveNoInteractive()
+Cohesion: 0.48
+Nodes (6): _approx_match(), evidence_match_status(), main(), _norm_text(), Step 05: genera dashboard.html standalone, embed pivot JSON., _tokens()
 
 ### Community 383 - "Community 383"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.38
+Nodes (6): add_hyperlink(), add_mixed_paragraph(), add_run(), Add a hyperlink to a paragraph., Add a run to a paragraph., Add a paragraph with mixed bold/normal/hyperlink segments.     segments: list of
 
 ### Community 384 - "Community 384"
-Cohesion: 1.0
-Nodes (2): createSearchableMultiSelect(), searchableMultiSelect()
+Cohesion: 0.38
+Nodes (5): add_hyperlink(), Build DOCX for off-page article: bonus condizionatori 2026., segments: list of tuples (kind, text, [url])     kind: 'plain', 'bold', 'link',, run_bold(), write_segments()
 
 ### Community 385 - "Community 385"
-Cohesion: 0.67
-Nodes (2): fetch_transcript(), Try manual Italian, then auto-generated Italian.
-
-### Community 386 - "Community 386"
-Cohesion: 0.67
-Nodes (1): Build the v2 training matrix (direct horizon strategy, lib/matrix.py).  Inputs (
-
-### Community 387 - "Community 387"
-Cohesion: 0.67
-Nodes (1): Fetch exogenous data: MGP-GAS price + Open-Meteo forecasts + ENTSO-E (tier 2).
-
-### Community 388 - "Community 388"
-Cohesion: 0.67
-Nodes (1): Build daily-average PUN CSV from GME MGP yearly XML zips.  Manual data acquisiti
-
-### Community 389 - "Community 389"
-Cohesion: 1.0
-Nodes (2): _daily(), test_forecast_a_shape_and_band_order()
-
-### Community 390 - "Community 390"
-Cohesion: 0.67
-Nodes (1): Build the target list from dashboard/data.json.  Selects journalists with first_
-
-### Community 391 - "Community 391"
-Cohesion: 0.67
+Cohesion: 0.29
 Nodes (0): 
 
+### Community 386 - "Community 386"
+Cohesion: 0.76
+Nodes (5): clip(), main(), print_general(), print_numero_verde(), row_dict()
+
+### Community 387 - "Community 387"
+Cohesion: 0.52
+Nodes (6): compute_score(), find_output_file(), load_json(), load_text(), run(), run_checks()
+
+### Community 388 - "Community 388"
+Cohesion: 0.33
+Nodes (6): add_offer_arg(), load_offer(), OfferPaths, Offer config loader for the multi-offer scheda-offerta pipeline.  Each offer liv, Load the offer config and resolve per-offer paths.      If offer_folder is None,, Add the standard --offer argument to an argparse parser.
+
+### Community 389 - "Community 389"
+Cohesion: 0.43
+Nodes (6): carried_styles_for(), extract_balanced(), fingerprint(), main(), Return the nth balanced <tag ...>...</tag> block, verbatim.      id_attr: match, Resolve classes used in snippet against donor <style> blocks.      Returns (clas
+
+### Community 390 - "Community 390"
+Cohesion: 0.52
+Nodes (6): group_summary(), main(), parse_args(), run_cluster(), run_json(), write_report()
+
+### Community 391 - "Community 391"
+Cohesion: 0.48
+Nodes (1): HookScriptTests
+
 ### Community 392 - "Community 392"
-Cohesion: 0.67
-Nodes (1): Merge cand_a1/a2/a3 -> candidates.json, generate tier-B pattern emails for those
+Cohesion: 0.52
+Nodes (6): compute(), main(), parse_labeled(), parse_octopus(), quality_score(), sentiment_octopus()
 
 ### Community 393 - "Community 393"
-Cohesion: 0.67
-Nodes (1): Stage 5 — build report-final.docx: deliverable pulito.  Apply feedback/draft2.md
+Cohesion: 0.52
+Nodes (6): normalize_section(), parse_comments(), quality_score(), recency_score(), run(), sentiment_score()
 
 ### Community 394 - "Community 394"
-Cohesion: 0.67
-Nodes (1): Stage 4 — build draft2.docx: apply feedback/draft1.md, add 3 branded charts, pro
+Cohesion: 0.43
+Nodes (5): compute(), load_enel(), load_octopus(), main(), quality_score()
 
 ### Community 395 - "Community 395"
-Cohesion: 1.0
-Nodes (2): build(), main()
+Cohesion: 0.43
+Nodes (6): build_prompt(), main(), ollama_generate(), Separa findings e claims dai delimitatori. Robusto a json mancante., Chiama l'API HTTP di ollama (testo pulito, niente artefatti TTY)., split_output()
 
 ### Community 396 - "Community 396"
-Cohesion: 1.0
-Nodes (2): candidates_from_csv(), main()
+Cohesion: 0.6
+Nodes (5): _center(), _contains(), fix_canvas(), _group_for_node(), main()
 
 ### Community 397 - "Community 397"
-Cohesion: 0.67
+Cohesion: 0.33
 Nodes (0): 
 
 ### Community 398 - "Community 398"
-Cohesion: 1.0
-Nodes (2): main(), report()
+Cohesion: 0.67
+Nodes (5): pathEnvKey(), prependPathValue(), prependProcessPathEnv(), setProcessPathEnv(), withPrependedPathEnv()
 
 ### Community 399 - "Community 399"
-Cohesion: 0.67
-Nodes (1): Step 09 — BFS hop_from_hp: shortest-path hops from HP via inlinks SF.  Input:  e
+Cohesion: 0.53
+Nodes (5): build(), para(), parts = [(text, bold, color), ...] rendered in one paragraph., rich(), textbox()
 
 ### Community 400 - "Community 400"
-Cohesion: 1.0
-Nodes (2): main(), top_keywords()
+Cohesion: 0.33
+Nodes (2): main(), Run all contract checks. Exit 0 if all pass, exit 1 if any fail.
 
 ### Community 401 - "Community 401"
-Cohesion: 0.67
-Nodes (1): Step 14b — Aggregate KG validation results.  Input:  work/entity/data/kg_validat
+Cohesion: 0.53
+Nodes (5): main(), Use the latest local ARERA snapshot (2026-06-01)., update_current_offers(), write_audit(), write_page()
 
 ### Community 402 - "Community 402"
-Cohesion: 1.0
-Nodes (2): load(), main()
+Cohesion: 0.33
+Nodes (1): HarnessTest
 
 ### Community 403 - "Community 403"
-Cohesion: 1.0
-Nodes (2): clean(), main()
+Cohesion: 0.33
+Nodes (0): 
 
 ### Community 404 - "Community 404"
-Cohesion: 0.67
-Nodes (1): Generate mock_reviews.xlsx fixture matching real fornitori_recensioni.xlsx schem
+Cohesion: 0.4
+Nodes (2): render(), _renderIcons()
 
 ### Community 405 - "Community 405"
-Cohesion: 1.0
-Nodes (2): run(), select_location()
+Cohesion: 0.33
+Nodes (0): 
 
 ### Community 406 - "Community 406"
-Cohesion: 0.67
-Nodes (1): 07_cluster.py Clusterizza i commenti cleaned.json per fornitore.  Cluster:   PRE
+Cohesion: 0.33
+Nodes (0): 
 
 ### Community 407 - "Community 407"
-Cohesion: 0.67
-Nodes (1): 04d_scrape_fb_pages_public.py Scrape pagine FB pubbliche ufficiali fornitori SEN
+Cohesion: 0.47
+Nodes (5): build_heatmap(), it_date(), main(), Re-embed the hardcoded data arrays in docs/pun-story.html from the current dashb, Last n complete local-IT days x 24h from UTC hourly series.
 
 ### Community 408 - "Community 408"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.33
+Nodes (1): Genera il file Excel interattivo con la roadmap completa del progetto Outreach.
 
 ### Community 409 - "Community 409"
-Cohesion: 0.67
-Nodes (1): End-to-end smoke test su fixture 30 sample.  Lancia 00 → 02 → 03 → 04 → 05 seque
+Cohesion: 0.6
+Nodes (5): add_hyperlink(), add_run(), build_docx(), plain(), Genera DOCX outreach Step 4 — Meta abbonamenti AI WHALE Offpage SEO
 
 ### Community 410 - "Community 410"
-Cohesion: 0.67
-Nodes (1): Genera INSTRUCTIONS_FOR_DEEPSEEK.md + prompt template deterministico per cleanin
+Cohesion: 0.47
+Nodes (5): add_hyperlink(), add_run_with_format(), build_docx(), Genera DOCX articolo: Meta abbonamenti AI + angolo energia WHALE Offpage SEO — B, Add clickable hyperlink to paragraph.
 
 ### Community 411 - "Community 411"
-Cohesion: 0.67
-Nodes (1): 06_report.py Genera il report finale: summary, verbatim e insight per Papernest.
+Cohesion: 0.53
+Nodes (5): add_caption(), add_image(), build(), eur(), build_report_it.py — report finale ITALIANO, struttura IDENTICA al PDF spagnolo.
 
 ### Community 412 - "Community 412"
-Cohesion: 0.67
-Nodes (1): Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before
+Cohesion: 0.53
+Nodes (5): generate(), main(), _norm(), Ritorna lista di candidati tier B. Vuota se input insufficiente., valid()
 
 ### Community 413 - "Community 413"
-Cohesion: 0.67
-Nodes (1): Contract check: outreach data.json — used by outreach-planner and outreach-engin
+Cohesion: 0.6
+Nodes (5): best_article(), best_email(), conf_label(), main(), row_key()
 
 ### Community 414 - "Community 414"
-Cohesion: 0.67
-Nodes (1): Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag
+Cohesion: 0.6
+Nodes (5): compute(), cost_usd(), find_transcript(), main(), sum_usage()
 
 ### Community 415 - "Community 415"
-Cohesion: 1.0
-Nodes (2): compute_priority(), run()
+Cohesion: 0.53
+Nodes (5): build_flow_matrix(), load_maps(), main(), Step 12 — Overview v3 (crawl-based, full domain).  Aggrega per cluster e totali, render_md()
 
 ### Community 416 - "Community 416"
-Cohesion: 0.67
-Nodes (2): build_instructions(), Genera le istruzioni audit per una singola offerta.
+Cohesion: 0.47
+Nodes (5): _flag_section(), main(), Step 02 — report markdown dei findings IA fornitori (v2).  Input:  data/fornitor, Ritorna la stringa markdown del report., render_report()
 
 ### Community 417 - "Community 417"
-Cohesion: 1.0
-Nodes (2): main(), slug_from_permalink()
+Cohesion: 0.47
+Nodes (5): build_anchor_map(), edge_to_row(), main(), Step 14 — KG validation sample (50 rows, seed=42) Output: entity/data/kg_validat, entity_id -> first anchor_page
 
 ### Community 418 - "Community 418"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.33
+Nodes (1): Shared utilities for Screaming Frog import pipeline.
 
 ### Community 419 - "Community 419"
-Cohesion: 0.67
-Nodes (0): 
+Cohesion: 0.73
+Nodes (5): build_single_file(), build_zip(), data_files(), data_js(), load_manifest()
 
 ### Community 420 - "Community 420"
-Cohesion: 1.0
-Nodes (2): main(), normalize_space()
+Cohesion: 0.6
+Nodes (5): _find_sheet(), _load_sheet_rows(), main(), _norm(), pick()
 
 ### Community 421 - "Community 421"
-Cohesion: 1.0
-Nodes (2): gulpease(), main()
+Cohesion: 0.53
+Nodes (4): contains_negative(), get_comments(), 02b_scrape_youtube_positive.py Booster commenti YouTube con query positive-bias, search_videos()
 
 ### Community 422 - "Community 422"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.53
+Nodes (3): main(), 03_scrape_x.py Scrapa tweet italiani su energia elettrica fisso/variabile via Ap, scrape_supplier()
 
 ### Community 423 - "Community 423"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (5): build_rows(), esc(), main(), render_html(), render_table()
 
 ### Community 424 - "Community 424"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): brand_from_url(), extract_prices(), parse(), t()
 
 ### Community 425 - "Community 425"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.47
+Nodes (5): _load_module(), Test 03_cluster_topics.py sanity., Mock test: dato 5 painpoint, sum(cluster.size) == 5., test_cluster_size_sum_matches(), test_collect_painpoint_texts()
 
 ### Community 426 - "Community 426"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.33
+Nodes (3): is_relevant(), 04_clean.py Pulisce e normalizza i raw data da Reddit, YouTube e X. Output: proc, Restituisce True se il testo menziona almeno un termine della scelta energetica.
 
 ### Community 427 - "Community 427"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (5): add_h2(), add_hyperlink(), add_mixed_paragraph(), add_placeholder(), add_run()
 
 ### Community 428 - "Community 428"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.53
+Nodes (5): add_hyperlink(), add_mixed(), add_run(), h2(), segments: list of (text, 'text'|'bold'|'link', url_if_link)
 
 ### Community 429 - "Community 429"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.53
+Nodes (5): build_desktop_index(), main(), md5(), 04_add_mobile_photos.py — copy matching mobile screenshot to components/<id>/pho, hash → (pc_dir, sorted_index)
 
 ### Community 430 - "Community 430"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.53
+Nodes (5): count(), fmt_pct(), main(), Read evals/snapshots/results.json (produced by llm_run.py) and report real token, stats()
 
 ### Community 431 - "Community 431"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (5): help(), loadRuleBody(), main(), parseArgs(), processAgent()
 
 ### Community 432 - "Community 432"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (5): normalized_section(), parse_comments(), quality_q(), run(), sentiment_s()
 
 ### Community 433 - "Community 433"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.53
+Nodes (4): latest_clustering_csv(), load_rows(), normalize_bool(), pick()
 
 ### Community 434 - "Community 434"
-Cohesion: 1.0
+Cohesion: 0.4
 Nodes (0): 
 
 ### Community 435 - "Community 435"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): setupCoreCommands(), setupCoreSkills(), writeCommand(), writeSkill()
 
 ### Community 436 - "Community 436"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (2): expectedExistingPath(), expectSameExistingPath()
 
 ### Community 437 - "Community 437"
-Cohesion: 1.0
+Cohesion: 0.4
 Nodes (0): 
 
 ### Community 438 - "Community 438"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (1): JsonConverter
 
 ### Community 439 - "Community 439"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): getCommandContents(), getCommandTemplates()
 
 ### Community 440 - "Community 440"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.7
+Nodes (4): li(), main(), page_config(), write_audit()
 
 ### Community 441 - "Community 441"
-Cohesion: 1.0
-Nodes (1): Comparison run (add-pun-recency-weights task 4.1): walk-forward with vs without
+Cohesion: 0.4
+Nodes (1): NormalizeOpsOffersTest
 
 ### Community 442 - "Community 442"
-Cohesion: 1.0
-Nodes (1): Comparison run (add-pun-entsoe-exog task 4.3): walk-forward with vs without ENTS
+Cohesion: 0.6
+Nodes (4): canon(), extract_from_file(), main(), One-shot extraction of ppn-radar-compare scores from work/seo/x or Y/*/{INTRO,TE
 
 ### Community 443 - "Community 443"
-Cohesion: 1.0
-Nodes (1): Comparison run (add-pun-entsoe-renewables task 5.1): walk-forward with vs withou
+Cohesion: 0.5
+Nodes (2): _handleIcon(), render()
 
 ### Community 444 - "Community 444"
-Cohesion: 1.0
-Nodes (1): Comparison run (add-pun-holiday-features task 4.1): walk-forward with vs without
+Cohesion: 0.5
+Nodes (2): i(), o()
 
 ### Community 445 - "Community 445"
-Cohesion: 1.0
-Nodes (1): Comparison run (add-pun-naive-blend task 4.1): ONE walk-forward with the adopted
+Cohesion: 0.4
+Nodes (0): 
 
 ### Community 446 - "Community 446"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.8
+Nodes (4): D(), E(), N(), P()
 
 ### Community 447 - "Community 447"
-Cohesion: 1.0
-Nodes (1): Gunicorn config: strip query string from access log so ?k=<token> never lands in
+Cohesion: 0.4
+Nodes (0): 
 
 ### Community 448 - "Community 448"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): e
 
 ### Community 449 - "Community 449"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (2): r, U()
 
 ### Community 450 - "Community 450"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (3): build(), mother_match(), vol()
 
 ### Community 451 - "Community 451"
-Cohesion: 1.0
+Cohesion: 0.4
 Nodes (0): 
 
 ### Community 452 - "Community 452"
-Cohesion: 1.0
+Cohesion: 0.4
 Nodes (0): 
 
 ### Community 453 - "Community 453"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (3): _hourly(), NEIGHBOR_PRICE_COLS legality: lag features must equal the neighbor price of day, test_neighbor_lag_is_origin_minus_one()
 
 ### Community 454 - "Community 454"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): forecast_model_a(), _forecast_prophet(), _forecast_sarimax(), Primary forecaster with uncertainty band.      Tries Prophet; falls back to SARI
 
 ### Community 455 - "Community 455"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): _localname(), parse_mgp_xml(), Parse one GME MGP price XML into hourly PUN rows.      Returns list of {"date":, _to_float()
 
 ### Community 456 - "Community 456"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (4): build_graph(), normalize_topic(), Costruisce il topic_graph.json iniziale dal DB giornalisti italiano.  Nodi:   -, Normalizza topic: lowercase, strip, unifica varianti.
 
 ### Community 457 - "Community 457"
-Cohesion: 1.0
-Nodes (1): Fallback list of madri linkate dal body del hub /fornitori-energia-elettrica/.
+Cohesion: 0.6
+Nodes (4): _article_stats(), _hdr(), main(), Write DeepSeek profiles back to the PROD backend (run AFTER reviewing a sample).
 
 ### Community 458 - "Community 458"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (3): build_prompt(), profile_one(), Deep-profile each scraped journalist with DeepSeek V4 Flash (Ollama, $0).  Feeds
 
 ### Community 459 - "Community 459"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): _compute_export_etag(), export_json()
 
 ### Community 460 - "Community 460"
-Cohesion: 1.0
+Cohesion: 0.4
 Nodes (0): 
 
 ### Community 461 - "Community 461"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): add_hyperlink(), add_segment(), build_docx(), Genera DOCX articolo: DDL Nucleare approvato alla Camera WHALE Offpage SEO — Blo
 
 ### Community 462 - "Community 462"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.4
+Nodes (1): Export del modello di analisi in forma LEGGIBILE:   - modello_analisi.md   : mod
 
 ### Community 463 - "Community 463"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (3): apply_style(), Papernest brand palette + matplotlib styling for report charts.  Colors sourced, Apply papernest brand rcParams to matplotlib. Call once before plotting.
 
 ### Community 464 - "Community 464"
-Cohesion: 1.0
-Nodes (1): 04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt
+Cohesion: 0.5
+Nodes (4): format_it(), main(), run_writer.py — Resolves placeholders in brief_write.md using numbers.json repor, Format values using Italian decimal (comma) and thousands (dot) separators.
 
 ### Community 465 - "Community 465"
-Cohesion: 1.0
-Nodes (1): 04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo
+Cohesion: 0.7
+Nodes (4): build_why_picked(), main(), slugify(), write_csv()
 
 ### Community 466 - "Community 466"
-Cohesion: 1.0
-Nodes (1): 05_analyze.py Prepara i commenti in batch da classificare in conversazione con C
+Cohesion: 0.6
+Nodes (4): load_csv(), load_runs(), main(), Read the run's output CSV (OUTPUT/*.csv) into {file, header, rows} for the popup
 
 ### Community 467 - "Community 467"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): get_cluster(), group_by_cluster(), main(), G1: Orphan + underlinked detection from SF crawl.  Usage: python3 scripts/06_sf_
 
 ### Community 468 - "Community 468"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): classify(), main(), parse_linking_db(), G4: Validate internal-linking-database.md URLs against SF crawl.  Usage: python3
 
 ### Community 469 - "Community 469"
-Cohesion: 1.0
+Cohesion: 0.4
 Nodes (0): 
 
 ### Community 470 - "Community 470"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (4): from_internal_linking(), main(), pick(), Vista salute crawl derivata da internal-linking.json (output SF gia digerito).
 
 ### Community 471 - "Community 471"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.8
+Nodes (4): main(), _page_url(), variant_A(), variant_B()
 
 ### Community 472 - "Community 472"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): main(), parse_xml_sconti(), Return {cod_offerta: [sconto_dict, ...]}, _t()
 
 ### Community 473 - "Community 473"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.7
+Nodes (4): extract_visible_text(), load_patterns(), main(), search_matches()
 
 ### Community 474 - "Community 474"
-Cohesion: 1.0
-Nodes (2): recensioni-sentiment README, work/sentiment-energia (sibling project)
+Cohesion: 0.7
+Nodes (3): build_xlsx(), main(), 13_build_candidate_xlsx.py Costruisce to_append.xlsx per ogni fornitore Fase 2:
 
 ### Community 475 - "Community 475"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (3): contains_negative(), parse_date(), 01b_scrape_reddit_iren.py Reddit boost per Iren con subreddit territoriali (Iren
 
 ### Community 476 - "Community 476"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (4): _load_module(), Test 00_load_split.py., Run script on sample, verify manifest counts + raw transcripts written., test_load_split_on_sample()
 
 ### Community 477 - "Community 477"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): coverage(), errors_summary(), main(), Report coverage step 01/02 + errori accumulati in errors.jsonl.
 
 ### Community 478 - "Community 478"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): blocker_order(), build_calls(), main(), Step 08: render output/nv_reader.html from per-call data.  Reader-first dashboar
 
 ### Community 479 - "Community 479"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (4): main(), Load CSV + split convert/no_convert + dump raw transcripts file-per-row_id., Esegue load + split. Ritorna stats dict., run()
 
 ### Community 480 - "Community 480"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (3): add_hyperlink(), Build DOCX for off-page article: stangata bollette carrello 2026., write_segments()
 
 ### Community 481 - "Community 481"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (3): add_hyperlink(), Build DOCX for off-page article: bollette + Hormuz + povertà energetica 2026., write_segments()
 
 ### Community 482 - "Community 482"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): add_hyperlink(), Build DOCX for off-page article: nucleare Italia 2026., run_bold(), write_segments()
 
 ### Community 483 - "Community 483"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): add_hyperlink(), Build DOCX for off-page article: Gnl Europa - dipendenza Usa 2026., run_bold(), write_segments()
 
 ### Community 484 - "Community 484"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.7
+Nodes (4): main(), normalize(), normalize_token(), lowercase, rimuove accenti, splitta in token alfanumerici len>=3, no stopword.
 
 ### Community 485 - "Community 485"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (4): claude_version(), main(), Run each prompt through Claude Code in three conditions and snapshot the real LL, run_claude()
 
 ### Community 486 - "Community 486"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.6
+Nodes (3): compress(), compressDescriptionsInPlace(), withProtectedSegments()
 
 ### Community 487 - "Community 487"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.7
+Nodes (4): compute_brand(), main(), parse_comments(), quality_score()
 
 ### Community 488 - "Community 488"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): fill_stub(), main(), One-off: fill glm-5.2 stubs with judge scores, then rebuild results/index.json o
 
 ### Community 489 - "Community 489"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): counts(), main(), Build SCHEMA-2 run stubs for the page-checker-engie-voltura case from the Stage-
 
 ### Community 490 - "Community 490"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): main(), page_block(), Self-contained GPT judge prompt for the page-checker-engie-voltura eval. Embeds:
 
 ### Community 491 - "Community 491"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): main(), Streaming Stage-A runner for the engie/voltura page-checker eval.  Reuses page-c, stream_generate()
 
 ### Community 492 - "Community 492"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): format_output(), Format results for Claude consumption (token-optimized)
 
 ### Community 493 - "Community 493"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (2): canonicalPath(), expectSameExistingPath()
 
 ### Community 494 - "Community 494"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 495 - "Community 495"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 496 - "Community 496"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (2): defaultConfigDir(), defaultConfigPath()
 
 ### Community 497 - "Community 497"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): distExists(), main(), shouldSkipInstallation()
 
 ### Community 498 - "Community 498"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): getOnboardInstructions(), getOnboardSkillTemplate(), getOpsxOnboardCommandTemplate()
 
 ### Community 499 - "Community 499"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 500 - "Community 500"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (2): countTasksFromContent(), getTaskProgressForChange()
 
 ### Community 501 - "Community 501"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): inject(), load_offers(), main()
 
 ### Community 502 - "Community 502"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): c(), g(), l()
 
 ### Community 503 - "Community 503"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 504 - "Community 504"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): a
 
 ### Community 505 - "Community 505"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): e
 
 ### Community 506 - "Community 506"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 507 - "Community 507"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): t
 
 ### Community 508 - "Community 508"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): e(), o(), t()
 
 ### Community 509 - "Community 509"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): e
 
 ### Community 510 - "Community 510"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): _n(), On(), qn()
 
 ### Community 511 - "Community 511"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 512 - "Community 512"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): Spike (throwaway, add-pun-entsoe-renewables task 1.1-1.2): verify A69+A01 (day-a
 
 ### Community 513 - "Community 513"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (1): build_xlsx_verify.py — prueba de que el libro VIVO reproduce numbers.json.  Carg
 
 ### Community 514 - "Community 514"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (3): main(), _parse_date(), score_candidate()
 
 ### Community 515 - "Community 515"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): _label(), main(), select()
 
 ### Community 516 - "Community 516"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): find_journalist(), get_or_create_campaign(), main()
 
 ### Community 517 - "Community 517"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): check_csv(), _csv_dr(), main()
 
 ### Community 518 - "Community 518"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): main(), passes_dr_gate(), DR None -> True (esente, tenuto). Altrimenti gate inclusivo per tipo.
 
 ### Community 519 - "Community 519"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): main(), parse_linking_db(), G3: Anchor drift — compare real inlink anchors vs prescribed anchors from linkin
 
 ### Community 520 - "Community 520"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): build_texts(), load_pages(), main()
 
 ### Community 521 - "Community 521"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (3): parent_url(), V2 shared helpers — parent path and related utilities., Return immediate parent path URL. Removes last non-empty slug.      Examples:
 
 ### Community 522 - "Community 522"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): main(), 03 — render the corpus into a graph-buildable markdown.  The graph is a DERIVED, render_md()
 
 ### Community 523 - "Community 523"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): GzipHandler, SimpleHTTPRequestHandler
 
 ### Community 524 - "Community 524"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.5
+Nodes (2): Real ARERA file has rows with 6 cells (mono-fascia: date+F1+CCV+scadenza+durata+, test_extract_offers_variable_columns()
 
 ### Community 525 - "Community 525"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): main(), scoped_css(), widget_markup()
 
 ### Community 526 - "Community 526"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): css(), main(), markup()
 
 ### Community 527 - "Community 527"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 528 - "Community 528"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (2): classify(), 07_cluster.py Clusterizza i commenti cleaned.json per fornitore.  Cluster:   PRE
 
 ### Community 529 - "Community 529"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (2): 04d_scrape_fb_pages_public.py Scrape pagine FB pubbliche ufficiali fornitori SEN, scrape_page()
 
 ### Community 530 - "Community 530"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 531 - "Community 531"
-Cohesion: 1.0
+Cohesion: 0.5
 Nodes (0): 
 
 ### Community 532 - "Community 532"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): build_calls(), main(), Step 07: render output/nv_dashboard.html from data/06_nv_pivot.json.  Determinis
 
 ### Community 533 - "Community 533"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): is_nv_target(), main(), Step 06: aggregate numero-verde analysis (02c) into data/06_nv_pivot.json.  Dete
 
 ### Community 534 - "Community 534"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): parse(), Parser for work/internal-linking-database.md. Returns dict[canonical_url, {title, _strip_emoji()
 
 ### Community 535 - "Community 535"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): count_words_md(), main(), run_checks()
 
 ### Community 536 - "Community 536"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): js_guard_from_slug(), main(), normalized_review_url()
 
 ### Community 537 - "Community 537"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (2): gulpease(), main()
 
 ### Community 538 - "Community 538"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): count(), main(), Generate a boxplot showing the distribution of token compression per skill, comp
 
 ### Community 539 - "Community 539"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): parse_comments(), quality_score(), run()
 
 ### Community 540 - "Community 540"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): count_sev(), main(), verdict()
 
 ### Community 541 - "Community 541"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.83
+Nodes (3): extract(), main(), normalize_space()
 
 ### Community 542 - "Community 542"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (4): ARERA snapshot (PO_Offerte_{E,G}_{PLACET,MLIBERO}.{csv,xml}), CSV Costanti WP (20 colonne A-T, fuori repo), costanti CLAUDE.md (pipeline ARERA → CSV WP), costanti config.yaml (paths + thresholds)
 
 ### Community 543 - "Community 543"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): Assemble a self-contained GPT judge prompt for the 11 glm-5.2 outputs. Embeds: j
 
 ### Community 544 - "Community 544"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): Merge GPT-5 judge scores into the glm-5.2 panel, then rebuild index.json.  Input
 
 ### Community 545 - "Community 545"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): Merge GPT page-checker judge scores into the panel, then rebuild index.json. Inp
 
 ### Community 546 - "Community 546"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 547 - "Community 547"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 548 - "Community 548"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 549 - "Community 549"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 550 - "Community 550"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 551 - "Community 551"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (2): directoryExists(), parseWorkspaceSetupLinkInput()
 
 ### Community 552 - "Community 552"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 553 - "Community 553"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 554 - "Community 554"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 555 - "Community 555"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 556 - "Community 556"
-Cohesion: 1.0
-Nodes (1): Convert Exa SDK response to plain dict.
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 557 - "Community 557"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 558 - "Community 558"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 559 - "Community 559"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 560 - "Community 560"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 561 - "Community 561"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 562 - "Community 562"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 563 - "Community 563"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 564 - "Community 564"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (2): isInteractive(), resolveNoInteractive()
 
 ### Community 565 - "Community 565"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 566 - "Community 566"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (2): createSearchableMultiSelect(), searchableMultiSelect()
 
 ### Community 567 - "Community 567"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (2): fetch_transcript(), Try manual Italian, then auto-generated Italian.
 
 ### Community 568 - "Community 568"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (2): preloadResource(), preloadResources()
 
 ### Community 569 - "Community 569"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): e
 
 ### Community 570 - "Community 570"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 571 - "Community 571"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 572 - "Community 572"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 573 - "Community 573"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 574 - "Community 574"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): Build the v2 training matrix (direct horizon strategy, lib/matrix.py).  Inputs (
 
 ### Community 575 - "Community 575"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): Fetch exogenous data: MGP-GAS price + Open-Meteo forecasts + ENTSO-E (tier 2).
 
 ### Community 576 - "Community 576"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (1): Build daily-average PUN CSV from GME MGP yearly XML zips.  Manual data acquisiti
 
 ### Community 577 - "Community 577"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (2): _daily(), test_forecast_a_shape_and_band_order()
 
 ### Community 578 - "Community 578"
-Cohesion: 1.0
-Nodes (1): Legge KEY=value da un file .env (gitignored). Mai loggare il valore.
+Cohesion: 0.67
+Nodes (1): Build the target list from dashboard/data.json.  Selects journalists with first_
 
 ### Community 579 - "Community 579"
-Cohesion: 1.0
-Nodes (1): -> (dr|None, from_api: bool). Funzione pura se fetcher è iniettato.
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 580 - "Community 580"
-Cohesion: 1.0
-Nodes (1): Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la sto
+Cohesion: 0.67
+Nodes (1): Merge cand_a1/a2/a3 -> candidates.json, generate tier-B pattern emails for those
 
 ### Community 581 - "Community 581"
-Cohesion: 1.0
-Nodes (1): Pattern Hunter tipo '{first}.{last}' / '{f}{last}' -> email. None se pattern ign
+Cohesion: 0.67
+Nodes (1): Stage 5 — build report-final.docx: deliverable pulito.  Apply feedback/draft2.md
 
 ### Community 582 - "Community 582"
-Cohesion: 1.0
-Nodes (1): Cerca la persona tra le email ritornate dal domain-search.
+Cohesion: 0.67
+Nodes (1): Stage 4 — build draft2.docx: apply feedback/draft1.md, add 3 branded charts, pro
 
 ### Community 583 - "Community 583"
 Cohesion: 1.0
-Nodes (1): -> (tier_label, confirmed, keep). MAI inventare: invalid = fuori.
+Nodes (2): build(), main()
 
 ### Community 584 - "Community 584"
 Cohesion: 1.0
-Nodes (1): no_email -> rimpiazzo col prossimo alternate della stessa sorgente (deterministi
+Nodes (2): candidates_from_csv(), main()
 
 ### Community 585 - "Community 585"
-Cohesion: 1.0
-Nodes (1): Walk-forward: for each window, train on data up to a cutoff, forecast     `horiz
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 586 - "Community 586"
 Cohesion: 1.0
-Nodes (1): Produce live forecasts (A+B) on full history + backtest metrics.
+Nodes (2): main(), report()
 
 ### Community 587 - "Community 587"
-Cohesion: 1.0
-Nodes (1): Read all GME yearly zips, parse XML members, return daily-mean PUN.      Returns
+Cohesion: 0.67
+Nodes (1): Step 09 — BFS hop_from_hp: shortest-path hops from HP via inlinks SF.  Input:  e
 
 ### Community 588 - "Community 588"
 Cohesion: 1.0
-Nodes (1): Build feature rows for the next `horizon` days.      lag_30/lag_365/roll_30 for
+Nodes (2): main(), top_keywords()
 
 ### Community 589 - "Community 589"
-Cohesion: 1.0
-Nodes (1): Train GradientBoosting on feature rows, predict next `horizon` days.      featur
+Cohesion: 0.67
+Nodes (1): Step 14b — Aggregate KG validation results.  Input:  work/entity/data/kg_validat
 
 ### Community 590 - "Community 590"
-Cohesion: 1.0
-Nodes (1): Add calendar + lag(>=horizon) + rolling features to daily PUN.      daily: DataF
+Cohesion: 0.67
+Nodes (1): 02 — merge distilled rules into ux-principles.json (the source of truth).  Reads
 
 ### Community 591 - "Community 591"
 Cohesion: 1.0
-Nodes (1): Write the 5-sheet xlsx and dashboard.json from a run_all_models result.
+Nodes (2): load(), main()
 
 ### Community 592 - "Community 592"
 Cohesion: 1.0
-Nodes (1): RMSE, MAE, MAPE (%) for two equal-length arrays.
+Nodes (2): clean(), main()
 
 ### Community 593 - "Community 593"
-Cohesion: 1.0
-Nodes (1): Convert string to float, handling comma decimals. Returns None if empty.
+Cohesion: 0.67
+Nodes (1): Generate mock_reviews.xlsx fixture matching real fornitori_recensioni.xlsx schem
 
 ### Community 594 - "Community 594"
 Cohesion: 1.0
-Nodes (1): Detect if offer is fixed (fissa) or variable (variabile) price.
+Nodes (2): run(), select_location()
 
 ### Community 595 - "Community 595"
-Cohesion: 1.0
-Nodes (1): Return True if prices dict has a non-zero F91 different from F1.
+Cohesion: 0.67
+Nodes (1): 04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt
 
 ### Community 596 - "Community 596"
-Cohesion: 1.0
-Nodes (1): Return a namespaced tag string.
+Cohesion: 0.67
+Nodes (1): 04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo
 
 ### Community 597 - "Community 597"
-Cohesion: 1.0
-Nodes (1): Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.
+Cohesion: 0.67
+Nodes (1): End-to-end smoke test su fixture 30 sample.  Lancia 00 → 02 → 03 → 04 → 05 seque
 
 ### Community 598 - "Community 598"
-Cohesion: 1.0
-Nodes (1): Return True if the CSV row belongs to Plenitude Fixa Time.
+Cohesion: 0.67
+Nodes (1): Genera INSTRUCTIONS_FOR_DEEPSEEK.md + prompt template deterministico per cleanin
 
 ### Community 599 - "Community 599"
-Cohesion: 1.0
-Nodes (1): Return True if CSV offer has F91 band (biorario).
+Cohesion: 0.67
+Nodes (1): 06_report.py Genera il report finale: summary, verbatim e insight per Papernest.
 
 ### Community 600 - "Community 600"
-Cohesion: 1.0
-Nodes (1): Parse the ARERA CSV and extract Plenitude Fixa Time offers.
+Cohesion: 0.67
+Nodes (1): Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before
 
 ### Community 601 - "Community 601"
-Cohesion: 1.0
-Nodes (1): Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n
+Cohesion: 0.67
+Nodes (1): Contract check: outreach data.json — used by outreach-planner and outreach-engin
 
 ### Community 602 - "Community 602"
-Cohesion: 1.0
-Nodes (1): Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).
+Cohesion: 0.67
+Nodes (1): Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag
 
 ### Community 603 - "Community 603"
 Cohesion: 1.0
-Nodes (1): Write rows as comma-separated UTF-8 CSV.
+Nodes (2): compute_priority(), run()
 
 ### Community 604 - "Community 604"
-Cohesion: 1.0
-Nodes (1): Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent
+Cohesion: 0.67
+Nodes (2): build_instructions(), Genera le istruzioni audit per una singola offerta.
 
 ### Community 605 - "Community 605"
 Cohesion: 1.0
-Nodes (1): Find a file inside a subdirectory matching a pattern.
+Nodes (2): main(), slug_from_permalink()
 
 ### Community 606 - "Community 606"
 Cohesion: 1.0
-Nodes (1): Find the first column index whose lowercased name contains all given keywords.
+Nodes (2): fail(), main()
 
 ### Community 607 - "Community 607"
-Cohesion: 1.0
-Nodes (1): Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 608 - "Community 608"
-Cohesion: 1.0
-Nodes (1): Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 609 - "Community 609"
-Cohesion: 1.0
-Nodes (1): Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 610 - "Community 610"
-Cohesion: 1.0
-Nodes (1): Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 611 - "Community 611"
-Cohesion: 1.0
-Nodes (1): Ritorna (categoria, label).
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 612 - "Community 612"
-Cohesion: 1.0
-Nodes (1): Ritorna lista finding (severity, msg).
+Cohesion: 0.67
+Nodes (0): 
 
 ### Community 613 - "Community 613"
-Cohesion: 1.0
-Nodes (1): cfg dict with all page-specific strings.
+Cohesion: 0.67
+Nodes (2): Build an absolute path from *parts* and and return the contents of the     resul, read()
 
 ### Community 614 - "Community 614"
 Cohesion: 1.0
-Nodes (1): Involucro + apporti: dipendono SOLO dalla geometria (SEER-independent).
+Nodes (2): main(), normalize_space()
 
 ### Community 615 - "Community 615"
 Cohesion: 1.0
-Nodes (1): Tabella completa al variare del setpoint (26->20). base = 26°C.     Mirror colon
+Nodes (1): Rebuild results/index.json over the curated set = models in the current canonica
 
 ### Community 616 - "Community 616"
 Cohesion: 1.0
-Nodes (1): Stage 5 report-final for condizionatori-spagna (report-final-draft).  Consumes d
+Nodes (1): Fill the page-checker run stubs with Opus 4.8 judge scores (panel step 1). Same
 
 ### Community 617 - "Community 617"
 Cohesion: 1.0
-Nodes (1): Stage 4 visuals for condizionatori-spagna (report-visual-draft).  Renders, ONLY
+Nodes (0): 
 
 ### Community 618 - "Community 618"
 Cohesion: 1.0
-Nodes (1): One styled table on `ax`. Cols: Temp + one per dwelling. Rows: setpoints.     Fu
+Nodes (0): 
 
 ### Community 619 - "Community 619"
 Cohesion: 1.0
-Nodes (1): Stage 4 draft2 for condizionatori-spagna (report-visual-draft).  Reuses the draf
+Nodes (0): 
 
 ### Community 620 - "Community 620"
 Cohesion: 1.0
-Nodes (1): Shared report body (title -> Metodología). `final=True` drops the     'segundo d
+Nodes (0): 
 
 ### Community 621 - "Community 621"
 Cohesion: 1.0
-Nodes (1): ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical for
+Nodes (0): 
 
 ### Community 622 - "Community 622"
 Cohesion: 1.0
-Nodes (1): Map column index -> normalized field name from <th> row. Skip 'Data snap' col.
+Nodes (0): 
 
 ### Community 623 - "Community 623"
 Cohesion: 1.0
-Nodes (1): 5-axis pentagon radar polygon points string.
+Nodes (0): 
 
 ### Community 624 - "Community 624"
 Cohesion: 1.0
-Nodes (1): Label position outside the axis endpoint.
+Nodes (0): 
 
 ### Community 625 - "Community 625"
 Cohesion: 1.0
-Nodes (1): cfg dict with all page-specific strings.
+Nodes (0): 
 
 ### Community 626 - "Community 626"
 Cohesion: 1.0
-Nodes (1): Map raw fornitore string to target name, or None.
+Nodes (0): 
 
 ### Community 627 - "Community 627"
 Cohesion: 1.0
-Nodes (1): Return actual directory path for a snapshot date string.
+Nodes (0): 
 
 ### Community 628 - "Community 628"
 Cohesion: 1.0
-Nodes (1): Build PIVA→denominazione map from all CSV PLACET files.
+Nodes (0): 
 
 ### Community 629 - "Community 629"
 Cohesion: 1.0
-Nodes (1): Parse XML MLIBERO file → list of offer dicts.
+Nodes (0): 
 
 ### Community 630 - "Community 630"
 Cohesion: 1.0
-Nodes (1): Parse CSV PLACET file → list of offer dicts.
+Nodes (0): 
 
 ### Community 631 - "Community 631"
 Cohesion: 1.0
-Nodes (1): Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis
+Nodes (0): 
 
 ### Community 632 - "Community 632"
 Cohesion: 1.0
-Nodes (1): Given list of offer snapshots (sorted by date), detect which fields changed.
+Nodes (0): 
 
 ### Community 633 - "Community 633"
 Cohesion: 1.0
-Nodes (1): Render timeline table for one offer.
+Nodes (0): 
 
 ### Community 634 - "Community 634"
 Cohesion: 1.0
-Nodes (1): Render single offer card HTML.
+Nodes (0): 
 
 ### Community 635 - "Community 635"
 Cohesion: 1.0
-Nodes (1): changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp
+Nodes (1): Stage 00 — validate, fingerprint and load the immutable exports.
 
 ### Community 636 - "Community 636"
 Cohesion: 1.0
-Nodes (1): Group changed offers by fornitori target list.
+Nodes (1): Stage 01 — map sources onto the shared daily/period vocabulary.
 
 ### Community 637 - "Community 637"
 Cohesion: 1.0
-Nodes (1): Map raw fornitore string to target name, or None.
+Nodes (1): Stage 02 — join cost with attribution, derive metrics and flags.
 
 ### Community 638 - "Community 638"
 Cohesion: 1.0
-Nodes (1): Return actual directory path for a snapshot date string.
+Nodes (1): Stage 03 — write CSV, JSON and the standalone dashboard.
 
 ### Community 639 - "Community 639"
 Cohesion: 1.0
-Nodes (1): Build PIVA→denominazione map from all CSV PLACET files.
+Nodes (0): 
 
 ### Community 640 - "Community 640"
 Cohesion: 1.0
-Nodes (1): Parse XML MLIBERO file → list of offer dicts.
+Nodes (0): 
 
 ### Community 641 - "Community 641"
 Cohesion: 1.0
-Nodes (1): Parse CSV PLACET file → list of offer dicts.
+Nodes (0): 
 
 ### Community 642 - "Community 642"
 Cohesion: 1.0
-Nodes (1): Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis
+Nodes (1): n
 
 ### Community 643 - "Community 643"
 Cohesion: 1.0
-Nodes (1): Given list of offer snapshots (sorted by date), detect which fields changed.
+Nodes (0): 
 
 ### Community 644 - "Community 644"
 Cohesion: 1.0
-Nodes (1): Render timeline table for one offer.
+Nodes (0): 
 
 ### Community 645 - "Community 645"
 Cohesion: 1.0
-Nodes (1): Render single offer card HTML.
+Nodes (0): 
 
 ### Community 646 - "Community 646"
 Cohesion: 1.0
-Nodes (1): changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp
+Nodes (1): Comparison run (add-pun-neighbor-prices): walk-forward on the SAME matrix and or
 
 ### Community 647 - "Community 647"
 Cohesion: 1.0
-Nodes (1): Group changed offers by fornitori target list.
+Nodes (1): Comparison run (add-pun-recency-weights task 4.1): walk-forward with vs without
 
 ### Community 648 - "Community 648"
 Cohesion: 1.0
-Nodes (1): Applica guardrails. Ritorna (ok, error_class_if_bad).
+Nodes (1): Comparison run (add-pun-lgbm-tuning): walk-forward on the SAME matrix and origin
 
 ### Community 649 - "Community 649"
 Cohesion: 1.0
-Nodes (1): Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,
+Nodes (1): Comparison run (add-pun-entsoe-exog task 4.3): walk-forward with vs without ENTS
 
 ### Community 650 - "Community 650"
 Cohesion: 1.0
-Nodes (1): row_id → painpoint extraction dict.
+Nodes (1): Comparison run (add-pun-entsoe-renewables task 5.1): walk-forward with vs withou
 
 ### Community 651 - "Community 651"
 Cohesion: 1.0
-Nodes (1): Estrae tutti i painpoint.text + questions_asked + info_missing come stringhe.
+Nodes (1): Comparison run (add-pun-holiday-features task 4.1): walk-forward with vs without
 
 ### Community 652 - "Community 652"
 Cohesion: 1.0
-Nodes (1): Sintesi cluster label da top-5 painpoint esempi.
+Nodes (1): Comparison run (add-pun-naive-blend task 4.1): ONE walk-forward with the adopted
 
 ### Community 653 - "Community 653"
 Cohesion: 1.0
-Nodes (1): Applica guardrails. Ritorna (ok, error_class_if_bad).
+Nodes (1): Comparison run (add-pun-per-horizon-models): walk-forward on the SAME matrix and
 
 ### Community 654 - "Community 654"
 Cohesion: 1.0
-Nodes (1): Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,
+Nodes (0): 
 
 ### Community 655 - "Community 655"
 Cohesion: 1.0
-Nodes (1): Generates design system recommendations from aggregated searches.
+Nodes (1): Gunicorn config: strip query string from access log so ?k=<token> never lands in
 
 ### Community 656 - "Community 656"
 Cohesion: 1.0
-Nodes (1): Load reasoning rules from CSV.
+Nodes (0): 
 
 ### Community 657 - "Community 657"
 Cohesion: 1.0
-Nodes (1): Execute searches across multiple domains.
+Nodes (0): 
 
 ### Community 658 - "Community 658"
 Cohesion: 1.0
-Nodes (1): Find matching reasoning rule for a category.
+Nodes (0): 
 
 ### Community 659 - "Community 659"
 Cohesion: 1.0
-Nodes (1): Apply reasoning rules to search results.
+Nodes (0): 
 
 ### Community 660 - "Community 660"
 Cohesion: 1.0
-Nodes (1): Select best matching result based on priority keywords.
+Nodes (0): 
 
 ### Community 661 - "Community 661"
 Cohesion: 1.0
-Nodes (1): Extract results list from search result dict.
+Nodes (0): 
 
 ### Community 662 - "Community 662"
 Cohesion: 1.0
-Nodes (1): Generate complete design system recommendation.
+Nodes (0): 
 
 ### Community 663 - "Community 663"
 Cohesion: 1.0
-Nodes (1): Convert hex color to ANSI True Color swatch (██) with fallback.
+Nodes (0): 
 
 ### Community 664 - "Community 664"
 Cohesion: 1.0
-Nodes (1): Like str.ljust but accounts for zero-width ANSI escape sequences.
+Nodes (1): Fallback list of madri linkate dal body del hub /fornitori-energia-elettrica/.
 
 ### Community 665 - "Community 665"
 Cohesion: 1.0
-Nodes (1): Create a Unicode section separator: ├─── NAME ───...┤
+Nodes (0): 
 
 ### Community 666 - "Community 666"
 Cohesion: 1.0
-Nodes (1): Format design system as Unicode box with ANSI color swatches.
+Nodes (0): 
 
 ### Community 667 - "Community 667"
 Cohesion: 1.0
-Nodes (1): Format design system as markdown.
+Nodes (0): 
 
 ### Community 668 - "Community 668"
 Cohesion: 1.0
-Nodes (1): Main entry point for design system generation.      Args:         query: Search
+Nodes (0): 
 
 ### Community 669 - "Community 669"
 Cohesion: 1.0
-Nodes (1): Persist design system to design-system/<project>/ folder using Master + Override
+Nodes (0): 
 
 ### Community 670 - "Community 670"
 Cohesion: 1.0
-Nodes (1): Format design system as MASTER.md with hierarchical override logic.
+Nodes (0): 
 
 ### Community 671 - "Community 671"
 Cohesion: 1.0
-Nodes (1): Format a page-specific override file with intelligent AI-generated content.
+Nodes (1): 05_analyze.py Prepara i commenti in batch da classificare in conversazione con C
 
 ### Community 672 - "Community 672"
 Cohesion: 1.0
-Nodes (1): Generate intelligent overrides based on page type using layered search.
+Nodes (0): 
 
 ### Community 673 - "Community 673"
 Cohesion: 1.0
-Nodes (1): Detect page type from context and search results.
+Nodes (0): 
 
 ### Community 674 - "Community 674"
 Cohesion: 1.0
-Nodes (1): BM25 ranking algorithm for text search
+Nodes (0): 
 
 ### Community 675 - "Community 675"
 Cohesion: 1.0
-Nodes (1): Lowercase, split, remove punctuation, filter short words
+Nodes (0): 
 
 ### Community 676 - "Community 676"
 Cohesion: 1.0
-Nodes (1): Build BM25 index from documents
+Nodes (0): 
 
 ### Community 677 - "Community 677"
 Cohesion: 1.0
-Nodes (1): Score all documents against query
+Nodes (0): 
 
 ### Community 678 - "Community 678"
 Cohesion: 1.0
-Nodes (1): Load CSV and return list of dicts
+Nodes (0): 
 
 ### Community 679 - "Community 679"
 Cohesion: 1.0
-Nodes (1): Core search function using BM25
+Nodes (0): 
 
 ### Community 680 - "Community 680"
 Cohesion: 1.0
-Nodes (1): Auto-detect the most relevant domain from query
+Nodes (0): 
 
 ### Community 681 - "Community 681"
 Cohesion: 1.0
-Nodes (1): Main search function with auto-domain detection
+Nodes (2): recensioni-sentiment README, work/sentiment-energia (sibling project)
 
 ### Community 682 - "Community 682"
 Cohesion: 1.0
-Nodes (1): Search stack-specific guidelines
+Nodes (0): 
 
 ### Community 683 - "Community 683"
 Cohesion: 1.0
-Nodes (1): Format results for Claude consumption (token-optimized)
+Nodes (0): 
 
 ### Community 684 - "Community 684"
 Cohesion: 1.0
-Nodes (1): Generate full 16-token color row from 4 base colors.
+Nodes (0): 
 
 ### Community 685 - "Community 685"
 Cohesion: 1.0
-Nodes (1): Generate ui-reasoning row from products.csv row.
+Nodes (0): 
 
 ### Community 686 - "Community 686"
 Cohesion: 1.0
-Nodes (1): Run a git command and return stdout.
+Nodes (0): 
 
 ### Community 687 - "Community 687"
 Cohesion: 1.0
-Nodes (1): Get git log entries for the last N days.
+Nodes (0): 
 
 ### Community 688 - "Community 688"
 Cohesion: 1.0
-Nodes (1): Get files modified in the last N hours (from git diff).
+Nodes (0): 
 
 ### Community 689 - "Community 689"
 Cohesion: 1.0
-Nodes (1): Calculate days since last git activity for each project.
+Nodes (0): 
 
 ### Community 690 - "Community 690"
 Cohesion: 1.0
-Nodes (1): Calculate commit distribution across projects in the last N days.
+Nodes (0): 
 
 ### Community 691 - "Community 691"
 Cohesion: 1.0
-Nodes (1): Get what changed in the current session (last few hours).
+Nodes (0): 
 
 ### Community 692 - "Community 692"
 Cohesion: 1.0
-Nodes (1): Check for open decisions in the decision log.
+Nodes (0): 
 
 ### Community 693 - "Community 693"
 Cohesion: 1.0
-Nodes (1): Scan mode: project status, freshness, pending items.
+Nodes (0): 
 
 ### Community 694 - "Community 694"
 Cohesion: 1.0
-Nodes (1): Wrap mode: session diff, what was done, decisions to extract.
+Nodes (0): 
 
 ### Community 695 - "Community 695"
 Cohesion: 1.0
-Nodes (1): Review mode: weekly synthesis, focus distribution, trends.
+Nodes (0): 
 
 ### Community 696 - "Community 696"
 Cohesion: 1.0
-Nodes (1): Generate SVG radar chart with 5 values (0-100 scale).
+Nodes (0): 
 
 ### Community 697 - "Community 697"
 Cohesion: 1.0
-Nodes (1): Generate carousel slides for a supplier from reviews.json.
+Nodes (0): 
 
 ### Community 698 - "Community 698"
 Cohesion: 1.0
-Nodes (1): Replace old deal CTAs with single link to /fornitori-energia-elettrica/{slug}/of
+Nodes (0): 
 
 ### Community 699 - "Community 699"
 Cohesion: 1.0
-Nodes (1): Escape text for safe HTML embedding, preserving accented chars as entities.
+Nodes (0): 
 
 ### Community 700 - "Community 700"
 Cohesion: 1.0
-Nodes (1): 5-axis pentagon radar polygon points string.
+Nodes (0): 
 
 ### Community 701 - "Community 701"
 Cohesion: 1.0
-Nodes (1): Label position outside the axis endpoint.
+Nodes (0): 
 
 ### Community 702 - "Community 702"
 Cohesion: 1.0
-Nodes (1): cfg dict with all page-specific strings.
+Nodes (0): 
 
 ### Community 703 - "Community 703"
 Cohesion: 1.0
-Nodes (1): Process raw social comments → structured review JSON per provider.  Reads .tmp/s
+Nodes (0): 
 
 ### Community 704 - "Community 704"
 Cohesion: 1.0
-Nodes (1): Load all raw comments for a provider from .tmp/social_raw/.
+Nodes (0): 
 
 ### Community 705 - "Community 705"
 Cohesion: 1.0
-Nodes (1): Basic cleanup: collapse whitespace, strip.
+Nodes (0): 
 
 ### Community 706 - "Community 706"
 Cohesion: 1.0
-Nodes (1): Score a comment by engagement + length + signal richness.
+Nodes (0): 
 
 ### Community 707 - "Community 707"
 Cohesion: 1.0
-Nodes (1): Return 'positive', 'negative', or 'neutral'.
+Nodes (0): 
 
 ### Community 708 - "Community 708"
 Cohesion: 1.0
-Nodes (1): Derive pro/con bullet points from the comment corpus.      Strategy: collect the
+Nodes (0): 
 
 ### Community 709 - "Community 709"
 Cohesion: 1.0
-Nodes (1): Pick n best quotes: diverse platforms, meaningful length, high score.
+Nodes (0): 
 
 ### Community 710 - "Community 710"
 Cohesion: 1.0
-Nodes (1): Process one provider → structured dict.
+Nodes (0): 
 
 ### Community 711 - "Community 711"
 Cohesion: 1.0
-Nodes (1): Render the .rv card HTML for the accordion.
+Nodes (0): 
 
 ### Community 712 - "Community 712"
 Cohesion: 1.0
-Nodes (1): Recursively extract tokens from a node tree.
+Nodes (0): 
 
 ### Community 713 - "Community 713"
 Cohesion: 1.0
-Nodes (1): Fetch multiple nodes in one API call.
+Nodes (0): 
 
 ### Community 714 - "Community 714"
 Cohesion: 1.0
-Nodes (1): GET request to Figma API.
+Nodes (0): 
 
 ### Community 715 - "Community 715"
 Cohesion: 1.0
-Nodes (1): Convert Figma RGBA (0-1 floats) to hex string.
+Nodes (0): 
 
 ### Community 716 - "Community 716"
 Cohesion: 1.0
-Nodes (1): Extract published styles (colors, text, effects) from file metadata.
+Nodes (0): 
 
 ### Community 717 - "Community 717"
 Cohesion: 1.0
-Nodes (1): Recursively walk the node tree collecting design tokens.
+Nodes (0): 
 
 ### Community 718 - "Community 718"
 Cohesion: 1.0
-Nodes (1): Deduplicate colors by hex value, keep most descriptive name.
+Nodes (0): 
 
 ### Community 719 - "Community 719"
 Cohesion: 1.0
-Nodes (1): Generate CSS custom properties from extracted tokens.
+Nodes (0): 
 
 ### Community 720 - "Community 720"
 Cohesion: 1.0
-Nodes (1): Classify a hex color into a semantic group.
+Nodes (0): 
 
 ### Community 721 - "Community 721"
 Cohesion: 1.0
-Nodes (1): Patch the accordion .rv-pc and .rv-q sections in codice_testo.html.  Reads .tmp/
+Nodes (0): 
 
 ### Community 722 - "Community 722"
 Cohesion: 1.0
-Nodes (1): Replace .rv-pc and .rv-q inside the provider's <details> block.      Returns (ne
+Nodes (0): 
 
 ### Community 723 - "Community 723"
 Cohesion: 1.0
-Nodes (1): Apify social scraper — X/Twitter, Reddit, YouTube.  Fetches user opinions about
+Nodes (0): 
 
 ### Community 724 - "Community 724"
 Cohesion: 1.0
-Nodes (1): Generic actor runner — returns list of dataset items.
+Nodes (0): 
 
 ### Community 725 - "Community 725"
 Cohesion: 1.0
-Nodes (1): Fetch tweets mentioning the provider.
+Nodes (0): 
 
 ### Community 726 - "Community 726"
 Cohesion: 1.0
-Nodes (1): Fetch Reddit posts/comments mentioning the provider.
+Nodes (0): 
 
 ### Community 727 - "Community 727"
 Cohesion: 1.0
-Nodes (1): Fetch YouTube video titles + descriptions (comments require separate actor).
+Nodes (0): 
 
 ### Community 728 - "Community 728"
 Cohesion: 1.0
-Nodes (1): Scrape all platforms for one provider. Returns {platform: [comments]}.
+Nodes (0): 
 
 ### Community 729 - "Community 729"
 Cohesion: 1.0
-Nodes (1): xml_extractor.py — Estrae prezzi medi per fornitore dagli XML Arera (Portale Off
+Nodes (0): 
 
 ### Community 730 - "Community 730"
 Cohesion: 1.0
-Nodes (1): Legge testo di un tag XML (con namespace), None se non trovato.
+Nodes (0): 
 
 ### Community 731 - "Community 731"
 Cohesion: 1.0
-Nodes (1): Restituisce la quota fissa annua (CCV) dall'offerta.     Cerca ComponenteImpresa
+Nodes (0): 
 
 ### Community 732 - "Community 732"
 Cohesion: 1.0
-Nodes (1): Restituisce il prezzo f0 rilevante per l'offerta.      Per offerte FISSE:     -
+Nodes (0): 
 
 ### Community 733 - "Community 733"
 Cohesion: 1.0
-Nodes (1): Legge l'XML Arera e restituisce dict:         {piva: {             'n_offerte':
+Nodes (0): 
 
 ### Community 734 - "Community 734"
 Cohesion: 1.0
-Nodes (1): Restituisce lista di offerte domestiche per PIVA.
+Nodes (0): 
 
 ### Community 735 - "Community 735"
 Cohesion: 1.0
-Nodes (1): Cerca la prima offerta del tipo richiesto (01=fisso, 02=variabile).     Ritorna
+Nodes (0): 
 
 ### Community 736 - "Community 736"
 Cohesion: 1.0
-Nodes (1): Ottieni prezzo fisso (kWh o Smc), con preferenza su nome_hint.
+Nodes (0): 
 
 ### Community 737 - "Community 737"
 Cohesion: 1.0
-Nodes (1): Ottieni spread variabile.
+Nodes (0): 
 
 ### Community 738 - "Community 738"
 Cohesion: 1.0
-Nodes (1): Stima mensile offerta dual (luce + gas).
+Nodes (0): 
 
 ### Community 739 - "Community 739"
 Cohesion: 1.0
-Nodes (1): Formatta prezzo €/kWh: 0.138 → '0,138 €/kWh
+Nodes (0): 
 
 ### Community 740 - "Community 740"
 Cohesion: 1.0
-Nodes (1): Formatta prezzo €/Smc: 0.42 → '0,420 €/Smc
+Nodes (0): 
 
 ### Community 741 - "Community 741"
 Cohesion: 1.0
-Nodes (1): Formatta stima mensile: 76.43 → '76,43€
+Nodes (0): 
 
 ### Community 742 - "Community 742"
 Cohesion: 1.0
-Nodes (1): Sostituisce TUTTE le occorrenze di un placeholder con value.
+Nodes (0): 
 
 ### Community 743 - "Community 743"
 Cohesion: 1.0
-Nodes (1): Sostituisce TUTTE le occorrenze di una stima mensile hardcoded.     Pattern: fon
+Nodes (0): 
 
 ### Community 744 - "Community 744"
 Cohesion: 1.0
-Nodes (1): Sostituisce TUTTE le stime mensili (qualsiasi valore) nell'HTML con new_val_str.
+Nodes (0): 
 
 ### Community 745 - "Community 745"
 Cohesion: 1.0
-Nodes (1): Estrae il primo valore di stima dall'HTML.
+Nodes (0): 
 
 ### Community 746 - "Community 746"
 Cohesion: 1.0
-Nodes (1): Rimuove blocco desktop (commento + div.desktop-card) per comment_name.
+Nodes (0): 
 
 ### Community 747 - "Community 747"
 Cohesion: 1.0
-Nodes (1): Rimuove blocco mobile (commento + div.mobile-card) per comment_name.
+Nodes (0): 
 
 ### Community 748 - "Community 748"
 Cohesion: 1.0
-Nodes (1): Rimuove sia desktop che mobile card.
+Nodes (0): 
 
 ### Community 749 - "Community 749"
 Cohesion: 1.0
-Nodes (1): Duplica il blocco mobile-card come desktop-card con display:flex.     Inserisce
+Nodes (0): 
 
 ### Community 750 - "Community 750"
 Cohesion: 1.0
-Nodes (1): Uniforma i rating Iren: usa valore desktop anche nel mobile per ogni card.
+Nodes (0): 
 
 ### Community 751 - "Community 751"
 Cohesion: 1.0
-Nodes (1): Genera il file Excel interattivo con la roadmap completa del progetto Outreach.
+Nodes (0): 
 
 ### Community 752 - "Community 752"
 Cohesion: 1.0
-Nodes (1): Costruisce il topic_graph.json iniziale dal DB giornalisti italiano.  Nodi:   -
+Nodes (0): 
 
 ### Community 753 - "Community 753"
 Cohesion: 1.0
-Nodes (1): Normalizza topic: lowercase, strip, unifica varianti.
+Nodes (0): 
 
 ### Community 754 - "Community 754"
 Cohesion: 1.0
-Nodes (1): Exa enrichment pipeline — populates journalist + publisher fields via Exa API.
+Nodes (0): 
 
 ### Community 755 - "Community 755"
 Cohesion: 1.0
-Nodes (1): Top-N per market by DR desc, with first_name+last_name+domain required, skipping
+Nodes (0): 
 
 ### Community 756 - "Community 756"
 Cohesion: 1.0
-Nodes (1): Return {publisher_id: publisher_ref} dedup'd by id, publisher_id fetched from jo
+Nodes (0): 
 
 ### Community 757 - "Community 757"
 Cohesion: 1.0
-Nodes (1): Run Exa searches for journalist. Returns (patch_dict, articles_list).      If ar
+Nodes (0): 
 
 ### Community 758 - "Community 758"
 Cohesion: 1.0
-Nodes (1): Run 1 Exa search for publisher, return dict of fields to PATCH.
+Nodes (0): 
 
 ### Community 759 - "Community 759"
 Cohesion: 1.0
-Nodes (1): POST article list. Returns (created, skipped_dupe).
+Nodes (0): 
 
 ### Community 760 - "Community 760"
 Cohesion: 1.0
-Nodes (1): Scraper entità giornalisti — author page enrichment.  Per ogni giornalista con a
+Nodes (0): 
 
 ### Community 761 - "Community 761"
 Cohesion: 1.0
-Nodes (1): Convert text to filesystem-safe slug.
+Nodes (0): 
 
 ### Community 762 - "Community 762"
 Cohesion: 1.0
-Nodes (1): Load existing entity file or return empty structure.
+Nodes (0): 
 
 ### Community 763 - "Community 763"
 Cohesion: 1.0
-Nodes (1): Fetch a URL and return parsed BeautifulSoup, or None on failure.
+Nodes (0): 
 
 ### Community 764 - "Community 764"
 Cohesion: 1.0
-Nodes (1): Generic article extractor — works on most author pages.     Looks for article-li
+Nodes (0): 
 
 ### Community 765 - "Community 765"
 Cohesion: 1.0
-Nodes (1): Try to extract a bio/description from author page.
+Nodes (0): 
 
 ### Community 766 - "Community 766"
 Cohesion: 1.0
-Nodes (1): Infer topics from article titles using keyword matching.
+Nodes (0): 
 
 ### Community 767 - "Community 767"
 Cohesion: 1.0
-Nodes (1): Scrape a journalist's author page and return enrichment data.
+Nodes (0): 
 
 ### Community 768 - "Community 768"
 Cohesion: 1.0
-Nodes (1): Main loop: scrape author pages, build entity files per publisher.
+Nodes (0): 
 
 ### Community 769 - "Community 769"
 Cohesion: 1.0
-Nodes (1): Merge entity enrichment data back into the main data.json.
+Nodes (0): 
 
 ### Community 770 - "Community 770"
 Cohesion: 1.0
-Nodes (1): Deterministic QA gate for outreach-planner output.  Validates planner_results.js
+Nodes (0): 
 
 ### Community 771 - "Community 771"
 Cohesion: 1.0
-Nodes (1): Extract window.PLANNER_RESULTS = {...}; from a JS file.
+Nodes (0): 
 
 ### Community 772 - "Community 772"
 Cohesion: 1.0
-Nodes (1): Map lowercase email → journalist record.
+Nodes (0): 
 
 ### Community 773 - "Community 773"
 Cohesion: 1.0
-Nodes (1): Return list of violations. Each = dict with name, email_planner, email_real, rea
+Nodes (0): 
 
 ### Community 774 - "Community 774"
 Cohesion: 1.0
-Nodes (1): For every email that exists in data.json, verify first+last name match.
+Nodes (0): 
 
 ### Community 775 - "Community 775"
 Cohesion: 1.0
-Nodes (1): Verify each contact respects cooldown_policy[strategy].
+Nodes (0): 
 
 ### Community 776 - "Community 776"
 Cohesion: 1.0
-Nodes (1): Verify each journalist's publisher_scope is compatible with topic_scope.
+Nodes (0): 
 
 ### Community 777 - "Community 777"
 Cohesion: 1.0
-Nodes (1): In any strategy except 'loyal-boost', journalists with response_status='Loyal' a
+Nodes (0): 
 
 ### Community 778 - "Community 778"
 Cohesion: 1.0
-Nodes (1): Exclusivity/discovery: max 1 journalist per publisher.
+Nodes (0): 
 
 ### Community 779 - "Community 779"
 Cohesion: 1.0
-Nodes (1): Exa API wrapper for enrich_exa.py pipeline.  Features: - search_and_contents neu
+Nodes (0): 
 
 ### Community 780 - "Community 780"
 Cohesion: 1.0
-Nodes (1): Retry Exa API call with exp backoff on transient errors.
+Nodes (0): 
 
 ### Community 781 - "Community 781"
 Cohesion: 1.0
-Nodes (1): Extract cost from Exa response + update total. Abort if budget exceeded.
+Nodes (0): 
 
 ### Community 782 - "Community 782"
 Cohesion: 1.0
-Nodes (1): Search for journalist profile info (linkedin, twitter, bio).
+Nodes (0): 
 
 ### Community 783 - "Community 783"
 Cohesion: 1.0
-Nodes (1): Search recent articles on publisher domain (last 6 months).
+Nodes (0): 
 
 ### Community 784 - "Community 784"
 Cohesion: 1.0
-Nodes (1): Search publisher editorial team page + social handles.
+Nodes (0): 
 
 ### Community 785 - "Community 785"
 Cohesion: 1.0
@@ -4301,2694 +4628,4270 @@ Nodes (1): Convert Exa SDK response to plain dict.
 
 ### Community 786 - "Community 786"
 Cohesion: 1.0
-Nodes (1): Pick best bio snippet (longest text that mentions the journalist name).
+Nodes (0): 
 
 ### Community 787 - "Community 787"
 Cohesion: 1.0
-Nodes (1): Return (last_article_date, articles_count_6m). Date ISO format.
+Nodes (0): 
 
 ### Community 788 - "Community 788"
 Cohesion: 1.0
-Nodes (1): Find URL matching editorial/team patterns on publisher domain.
+Nodes (0): 
 
 ### Community 789 - "Community 789"
 Cohesion: 1.0
-Nodes (1): Normalizes all market CSVs (IT, ES, FR) into a single unified JSON for the dashb
+Nodes (0): 
 
 ### Community 790 - "Community 790"
 Cohesion: 1.0
-Nodes (1): Load european/global domain suffix overrides. Missing file → empty.
+Nodes (0): 
 
 ### Community 791 - "Community 791"
 Cohesion: 1.0
-Nodes (1): Return 'global' | 'european' | 'national' based on domain suffix.      'global'
+Nodes (0): 
 
 ### Community 792 - "Community 792"
 Cohesion: 1.0
-Nodes (1): Strip whitespace, collapse internal whitespace, normalize dashes.
+Nodes (0): 
 
 ### Community 793 - "Community 793"
 Cohesion: 1.0
-Nodes (1): Parse DD/MM/YYYY → YYYY-MM-DD. Returns empty string on failure.
+Nodes (0): 
 
 ### Community 794 - "Community 794"
 Cohesion: 1.0
-Nodes (1): Parse string to int, return 0 on failure.
+Nodes (0): 
 
 ### Community 795 - "Community 795"
 Cohesion: 1.0
-Nodes (1): Split comma-separated topics, clean each, deduplicate preserving order.
+Nodes (0): 
 
 ### Community 796 - "Community 796"
 Cohesion: 1.0
-Nodes (1): Normalize a column header: first line, lowercase, strip.
+Nodes (0): 
 
 ### Community 797 - "Community 797"
 Cohesion: 1.0
-Nodes (1): Find the row with the most mappable columns (within first 3 rows).
+Nodes (0): 
 
 ### Community 798 - "Community 798"
 Cohesion: 1.0
-Nodes (1): Extract market from filename flag emoji.
+Nodes (0): 
 
 ### Community 799 - "Community 799"
 Cohesion: 1.0
-Nodes (1): Extract campaign name from filename (part after flag).      'DB Journalists - 🇪🇸
+Nodes (0): 
 
 ### Community 800 - "Community 800"
 Cohesion: 1.0
-Nodes (1): Parse a campaign CSV using header-based column detection.
+Nodes (0): 
 
 ### Community 801 - "Community 801"
 Cohesion: 1.0
-Nodes (1): Parse all campaign CSVs (non-General DB files).
+Nodes (0): 
 
 ### Community 802 - "Community 802"
 Cohesion: 1.0
-Nodes (1): Merge General DB + campaign entries. Dedup by email, General DB wins.      - Gen
+Nodes (0): 
 
 ### Community 803 - "Community 803"
 Cohesion: 1.0
-Nodes (1): Read entities/*.json and merge enrichment data back into journalist entries.
+Nodes (0): 
 
 ### Community 804 - "Community 804"
 Cohesion: 1.0
-Nodes (1): Compute dashboard KPI stats from journalist list.
+Nodes (0): 
 
 ### Community 805 - "Community 805"
 Cohesion: 1.0
-Nodes (1): Knowledge Graph builder — transforms journalist/publisher data into a NetworkX g
+Nodes (0): 
 
 ### Community 806 - "Community 806"
 Cohesion: 1.0
-Nodes (1): Build a NetworkX graph from journalist data.
+Nodes (0): 
 
 ### Community 807 - "Community 807"
 Cohesion: 1.0
-Nodes (1): Find shortest path between two entities by label.
+Nodes (0): 
 
 ### Community 808 - "Community 808"
 Cohesion: 1.0
-Nodes (1): Find all connections within N hops of a journalist.
+Nodes (1): Removes all trailing and leading punctuation         If the resulting string has
 
 ### Community 809 - "Community 809"
 Cohesion: 1.0
-Nodes (1): Show most connected nodes of a type.
+Nodes (0): 
 
 ### Community 810 - "Community 810"
 Cohesion: 1.0
-Nodes (1): Generate interactive pyvis HTML visualization.
+Nodes (0): 
 
 ### Community 811 - "Community 811"
 Cohesion: 1.0
-Nodes (1): Export graph as node-link JSON + JS for dashboard.
+Nodes (1): Campaign-level table over the partners-report window: the only grain where event
 
 ### Community 812 - "Community 812"
 Cohesion: 1.0
-Nodes (1): Journalist enrichment — discovers author pages + scrapes recent articles.  For e
+Nodes (1): What is actually measurable today, per metric and grain. Drives the honest part
 
 ### Community 813 - "Community 813"
 Cohesion: 1.0
-Nodes (1): Try common author URL patterns to find the journalist's page.
+Nodes (1): `2026-07-29` -> `29 July 2026`. Anything unparseable is returned verbatim.
 
 ### Community 814 - "Community 814"
 Cohesion: 1.0
-Nodes (1): Extract articles from an author page.
+Nodes (1): The two raw exports share one schema; only Event Name separates them.      Retur
 
 ### Community 815 - "Community 815"
 Cohesion: 1.0
-Nodes (1): Select top journalists by DR for a market. Skip already enriched unless force.
+Nodes (1): Google writes `July 27, 2026`, Apple writes `Jul 26, 2026`.
 
 ### Community 816 - "Community 816"
 Cohesion: 1.0
-Nodes (1): Enrich a batch of journalists. Returns stats.
+Nodes (1): Read a period window from the file, else from the download name. Never inferred.
 
 ### Community 817 - "Community 817"
 Cohesion: 1.0
-Nodes (1): Write updated data.json + data.js.
+Nodes (1): Google writes 20.57 as `€20.57` and 5274 as `"5,274"`.
 
 ### Community 818 - "Community 818"
 Cohesion: 1.0
-Nodes (1): Regression tests for the outreach-planner validator.  Each test builds a minimal
+Nodes (1): Campaign names, totals and window of a Google campaign report.
 
 ### Community 819 - "Community 819"
 Cohesion: 1.0
-Nodes (1): Roberta contacted 2w ago, exclusivity requires >=8w → must be flagged.
+Nodes (1): Totals of a time-series export, restricted to the campaign report window.
 
 ### Community 820 - "Community 820"
 Cohesion: 1.0
-Nodes (1): Roberta contacted 2w ago, new topic is different → exclusivity override=4w is NO
+Nodes (1): Declared, never inferred: the mapping lives in config.example.json.
 
 ### Community 821 - "Community 821"
 Cohesion: 1.0
-Nodes (1): Build a fake recent contact with weeks=5 and different topic → exclusivity overr
+Nodes (1): Assign each Google export to a platform: reports by declared campaign, charts by
 
 ### Community 822 - "Community 822"
 Cohesion: 1.0
-Nodes (1): Alessio Dell'Anna is on Euronews (european). Topic scope=national should exclude
+Nodes (1): Classify every CSV in source_dir. Newest mtime wins when a key repeats.
 
 ### Community 823 - "Community 823"
 Cohesion: 1.0
-Nodes (1): Fausta Chiesa is Loyal → must be excluded from any non-loyal-boost batch.
+Nodes (1): Last date a file actually covers. Formats differ per tool, so parse loosely.
 
 ### Community 824 - "Community 824"
 Cohesion: 1.0
-Nodes (1): Antonio Ruggiero with made-up email antonio.ruggiero@qualenergia.it must fail.
+Nodes (1): Which sources stop before date_end — a stale download mixed in with fresh ones.
 
 ### Community 825 - "Community 825"
 Cohesion: 1.0
-Nodes (1): Email belongs to Roberta but planner wrote it under a different name → flagged.
+Nodes (1): The two Google chart exports must be the same download vintage.      Google rest
 
 ### Community 826 - "Community 826"
 Cohesion: 1.0
-Nodes (1): Two journalists from La Repubblica in exclusivity batch → second is a violation.
+Nodes (1): Copy the recognised files into a dated folder under canonical names.
 
 ### Community 827 - "Community 827"
 Cohesion: 1.0
-Nodes (1): Genera l'Excel "Workflow Library" per il team SEO Papernest. Catalogo platform-a
+Nodes (1): The partners export writes its timezone into the download name.
 
 ### Community 828 - "Community 828"
 Cohesion: 1.0
-Nodes (1): USER_TOKENS env format: 'alice:tok1,bob:tok2'. Empty dict = legacy shared-token
+Nodes (1): AppsFlyer partners report: campaign level, whole-window totals, all three events
 
 ### Community 829 - "Community 829"
 Cohesion: 1.0
-Nodes (1): Populate g._auth_user, g._auth_role. Returns True if request is authenticated.
+Nodes (1): Partners report WITH a Date column: day x media source x campaign, one file per
 
 ### Community 830 - "Community 830"
 Cohesion: 1.0
-Nodes (1): Back-compat helper for endpoints that accept token without user name (e.g. /api/
+Nodes (1): Hand-entered cost rows for days the platform export does not cover yet.
 
 ### Community 831 - "Community 831"
 Cohesion: 1.0
-Nodes (1): Single-connection transactional block. Commits on success, rolls back on excepti
+Nodes (1): Unique users per day/source/event, transcribed from the AppsFlyer dashboard char
 
 ### Community 832 - "Community 832"
 Cohesion: 1.0
-Nodes (1): Gunicorn config: strip query string from access log so ?k=<token> never lands in
+Nodes (1): Raw user-level AppsFlyer export (organic only in the current permission set).
 
 ### Community 833 - "Community 833"
 Cohesion: 1.0
-Nodes (1): Return seconds since newest Litestream artifact was touched, or None if replicat
+Nodes (1): Campaign-level table over the partners-report window: the only grain where event
 
 ### Community 834 - "Community 834"
 Cohesion: 1.0
-Nodes (1): Shared fixtures for API tests.
+Nodes (1): What is actually measurable today, per metric and grain. Drives the honest part
 
 ### Community 835 - "Community 835"
 Cohesion: 1.0
-Nodes (1): Apply 001_initial + any later *.sql migrations in order (skips .py seeders).
+Nodes (1): `2026-07-29` -> `29 July 2026`. Anything unparseable is returned verbatim.
 
 ### Community 836 - "Community 836"
 Cohesion: 1.0
-Nodes (1): Regression tests for fixes applied on 2026-04-22.
+Nodes (1): Fixture manifest with absolute paths, written next to the fixtures.
 
 ### Community 837 - "Community 837"
 Cohesion: 1.0
-Nodes (1): If _sync_topics crashes, the journalist INSERT must not persist.
+Nodes (1): End-to-end run on tiny fixtures, asserting the join and the flags.
 
 ### Community 838 - "Community 838"
 Cohesion: 1.0
-Nodes (1): Simulate a concurrent INSERT: first call sees empty, second sees UNIQUE violatio
+Nodes (1): The hand-entered sources carry their provenance and their date basis.
 
 ### Community 839 - "Community 839"
 Cohesion: 1.0
-Nodes (1): Black-box API tests. Run from backend/: python3 -m pytest tests/test_api.py -v
+Nodes (1): Return the canonical source key for a CSV, or None when unrecognised.      `af_d
 
 ### Community 840 - "Community 840"
 Cohesion: 1.0
-Nodes (1): Fuzz tests. Run from backend/: python3 -m pytest tests/test_fuzz.py -v
+Nodes (1): iOS vs Android for the two install widgets: decided by the paid source present.
 
 ### Community 841 - "Community 841"
 Cohesion: 1.0
-Nodes (1): Mirror dashboard normalizeArticleKey: strip protocol, www., query, hash, trailin
+Nodes (1): The two raw exports share one schema; only Event Name separates them.      Retur
 
 ### Community 842 - "Community 842"
 Cohesion: 1.0
-Nodes (1): Merge articles with same canonical URL. Admin only.      Query params:       dry
+Nodes (1): Google writes `July 27, 2026`, Apple writes `Jul 26, 2026`.
 
 ### Community 843 - "Community 843"
 Cohesion: 1.0
-Nodes (1): Real ARERA file has rows with 6 cells (mono-fascia: date+F1+CCV+scadenza+durata+
+Nodes (1): Read a period window from the file, else from the download name. Never inferred.
 
 ### Community 844 - "Community 844"
 Cohesion: 1.0
-Nodes (1): a2aenergiaspa -> a2a, eniplenitudespa -> eni
+Nodes (1): Classify every CSV in source_dir. Newest mtime wins when a key repeats.
 
 ### Community 845 - "Community 845"
 Cohesion: 1.0
-Nodes (1): Map column index -> normalized field name from <th> row. Skip 'Data snap' col.
+Nodes (1): Last date a file actually covers. Formats differ per tool, so parse loosely.
 
 ### Community 846 - "Community 846"
 Cohesion: 1.0
-Nodes (1): Parse internal-linking-database.md into list of {url, title, anchors}.
+Nodes (1): Which sources stop before date_end — a stale download mixed in with fresh ones.
 
 ### Community 847 - "Community 847"
 Cohesion: 1.0
-Nodes (1): Score entry relevance vs commodity+tariffa. Higher = more relevant.
+Nodes (1): The two Google chart exports must be the same download vintage.      Google rest
 
 ### Community 848 - "Community 848"
 Cohesion: 1.0
-Nodes (1): Pick >=min_count entries, sorted by score, with overlap <=max_overlap_ratio.
+Nodes (1): Copy the recognised files into a dated folder under canonical names.
 
 ### Community 849 - "Community 849"
 Cohesion: 1.0
-Nodes (1): ((F1 + index) * consumo_annuo + CCV) / 12      - f1 = spread fornitore (€/unità,
+Nodes (1): The partners export writes its timezone into the download name.
 
 ### Community 850 - "Community 850"
 Cohesion: 1.0
-Nodes (1): Compute stima_mensile/prezzo for variable-tariffa items.      In-place mutation
+Nodes (1): runs: (text, bold) | (text, 'link', url). bold_para=True -> tutta riga grassetto
 
 ### Community 851 - "Community 851"
 Cohesion: 1.0
-Nodes (1): Pick variant for section_id (e.g. '05-luce-variabile') via deterministic hash.
+Nodes (1): 5-axis pentagon radar polygon points string.
 
 ### Community 852 - "Community 852"
 Cohesion: 1.0
-Nodes (1): Return (start, end) char offsets of `<!-- Block NN ... -->` comment     and the
+Nodes (1): Label position outside the axis endpoint.
 
 ### Community 853 - "Community 853"
 Cohesion: 1.0
-Nodes (1): Colored rectangle placeholder replacing provider logo. Lookup by name.
+Nodes (1): cfg dict with all page-specific strings.
 
 ### Community 854 - "Community 854"
 Cohesion: 1.0
-Nodes (1): Two-column tabella comparativa fisso vs variabile — matches gold     standard pa
+Nodes (1): NaN/Inf -> None recursively: browsers reject NaN literals in JSON     (older .tm
 
 ### Community 855 - "Community 855"
 Cohesion: 1.0
-Nodes (1): Inject comparativa markup dentro Block 05 prima di `.pvo-chart-wrap`.
+Nodes (1): Extended calendar-event features for a sequence of datetime.date.      Daily loo
 
 ### Community 856 - "Community 856"
 Cohesion: 1.0
-Nodes (1): Chart SVG for gas €/Smc — same structure of luce chart but gas Y-axis labels.
+Nodes (1): Forward-filled daily series: value at date D = latest session <= D.
 
 ### Community 857 - "Community 857"
 Cohesion: 1.0
-Nodes (1): Block 05 per gas (fisso/variabile). Niente H3 esuberanti: solo H2 + intro     +
+Nodes (1): ENTSO-E columns with availability enforced per row (honest by     construction):
 
 ### Community 858 - "Community 858"
 Cohesion: 1.0
-Nodes (1): Replace entire Block 05 content with gas-specific markup (post-preserve).     Mu
+Nodes (1): Features for all target hours in ts_index at horizon h. No y column.
 
 ### Community 859 - "Community 859"
 Cohesion: 1.0
-Nodes (1): Override Block 03 H2 with marketing-friendly variant per commodity/tariffa.
+Nodes (1): canon[ts_utc, pun] (+ exog) -> matrix with origin_date, ts_utc, y, FEATURE_COLS.
 
 ### Community 860 - "Community 860"
 Cohesion: 1.0
-Nodes (1): Rewrite tabella footnote per gas — chiarire che 80 Smc/mese è profilo     modera
+Nodes (1): Feature matrix for a live origin: targets = all local hours of     origin+1 .. o
 
 ### Community 861 - "Community 861"
 Cohesion: 1.0
-Nodes (1): Insert $IT_NRJ0_simulatore_bolletta_fullwidth$ shortcode inside .pvo-testo     b
+Nodes (1): Hourly predictions -> daily product triplets.      pred_df: ts_utc (tz-aware), h
 
 ### Community 862 - "Community 862"
 Cohesion: 1.0
-Nodes (1): Override Block 03 intro paragraph with commodity-specific copy, differentiating
+Nodes (1): Per-horizon CQR offsets from out-of-sample daily triplets with y.      score = m
 
 ### Community 863 - "Community 863"
 Cohesion: 1.0
-Nodes (1): Accordion fornitori <details>/<summary> stile luce_variabile.      Outside summa
+Nodes (1): Widen/narrow the band per horizon, then re-enforce anti-crossing.
 
 ### Community 864 - "Community 864"
 Cohesion: 1.0
-Nodes (1): Replace Block 09 (carousel marquee) with fornitori accordion.
+Nodes (1): Empirical band coverage per horizon on rows with y; flags out-of-target.
 
 ### Community 865 - "Community 865"
 Cohesion: 1.0
-Nodes (1): FAQ block as H2 + H3 + P (no accordion). Matches gold standard.
+Nodes (1): Honest coverage: 2-fold by origin — offsets fit on one fold, applied to     the
 
 ### Community 866 - "Community 866"
 Cohesion: 1.0
-Nodes (1): Insert FAQ markup where Block 10 was (between Block 09 end and Final CTA).
+Nodes (1): Token from the env file, or None (caller warn-skips). Never printed.
 
 ### Community 867 - "Community 867"
 Cohesion: 1.0
-Nodes (1): Replace Block 08 (orari) with 3-card layout. Skipped for commodity=gas.
+Nodes (1): GL_MarketDocument -> row dicts; Acknowledgement -> [] (no data, no error).
 
 ### Community 868 - "Community 868"
 Cohesion: 1.0
-Nodes (1): Replace first H2 + next <p class="pvo-intro-p"> inside block.      Fallback: if
+Nodes (1): One API call (throttle + single retry on 429/5xx) -> parsed rows.
 
 ### Community 869 - "Community 869"
 Cohesion: 1.0
-Nodes (1): Block 04 — cluster accordion-per-card. Prima card data-open=true, altre chiuse.
+Nodes (1): Cache one JSON per (kind, year), incremental like the meteo cache.      Past yea
 
 ### Community 870 - "Community 870"
 Cohesion: 1.0
-Nodes (1): Replace Block 04 placeholder with:     - H2 cluster "Offerte {commodity} a prezz
+Nodes (1): Cached day-ahead rows -> DataFrame indexed hourly ts_utc with     [entsoe_load_d
 
 ### Community 871 - "Community 871"
 Cohesion: 1.0
-Nodes (1): Produce marquee structure identical to template (track + duplicate cards).
+Nodes (1): Cached A69 rows -> DataFrame indexed hourly ts_utc with     [entsoe_solar_da, en
 
 ### Community 872 - "Community 872"
 Cohesion: 1.0
-Nodes (1): Wrap first occurrence of each anchor inside a <p class="pvo-intro-p">.     Toler
+Nodes (1): Cached week-ahead rows -> DataFrame indexed by local date (Timestamp)     with [
 
 ### Community 873 - "Community 873"
 Cohesion: 1.0
-Nodes (1): Insert cluster-accordion JS inside the existing <script> block, before     the `
+Nodes (1): Write <origin>.json. daily: DataFrame[date, horizon, p10, p50, p90]     with exa
 
 ### Community 874 - "Community 874"
 Cohesion: 1.0
-Nodes (1): Remove blank lines inside <style> and <script> blocks (wpautop trap).      wpaut
+Nodes (1): All committed forecasts, every schema_version ever written.      Returns list of
 
 ### Community 875 - "Community 875"
 Cohesion: 1.0
-Nodes (1): Template base = pages/luce_testo.html (luce-fisso validated WP deploy).     Stra
+Nodes (1): Join archived forecasts with realized daily PUN.      pun_daily: DataFrame[date(
 
 ### Community 876 - "Community 876"
 Cohesion: 1.0
-Nodes (1): Rebuild mobile podium markup from data. Layout:     - highlighted card (full-wid
+Nodes (1): Return the nth balanced <tag ...>...</tag> block, verbatim.
 
 ### Community 877 - "Community 877"
 Cohesion: 1.0
-Nodes (1): Desktop badge row (overlay sibling di ppn-podium). Ordine visuale     post-reord
+Nodes (1): Resolve classes used in snippet against donor <style> blocks.      Returns (clas
 
 ### Community 878 - "Community 878"
 Cohesion: 1.0
-Nodes (1): Rewrite broken/hardcoded links inside <ppn-intro> for gas combos.      Replace `
+Nodes (1): Response identical to task nodes => files unchanged, sim unchanged, advances ite
 
 ### Community 879 - "Community 879"
 Cohesion: 1.0
-Nodes (1): Ensure .pvo-testo typographic rule enforces font-family:inherit !important.
+Nodes (1): A rewritable prose node. `start`/`end` are CHARACTER offsets into the     same `
 
 ### Community 880 - "Community 880"
 Cohesion: 1.0
-Nodes (1): Check hex colours inside <style> blocks only, excluding <svg> regions.      Hex
+Nodes (1): Return `raw` with each node's inner span replaced by replacements[node.id].
 
 ### Community 881 - "Community 881"
 Cohesion: 1.0
-Nodes (1): FAQ accordion (blocco 10) must NOT be in codice_testo.
+Nodes (1): Run LanguageTool on text. Returns dict with status + findings.      Status value
 
 ### Community 882 - "Community 882"
 Cohesion: 1.0
-Nodes (1): Lightweight fallback if jsonschema not installed.     Covers required fields, en
+Nodes (1): Walk root and return {relative_path: content}. Skip technical dirs.
 
 ### Community 883 - "Community 883"
 Cohesion: 1.0
-Nodes (1): 02b_scrape_youtube_positive.py Booster commenti YouTube con query positive-bias
+Nodes (1): Load lexicon entries from MD files. Format: `term -> alt1, alt2, alt3`.      Ret
 
 ### Community 884 - "Community 884"
 Cohesion: 1.0
-Nodes (1): 04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt
+Nodes (1): Return {ngram: [page_path, ...]} (page paths can repeat for multiple occurrences
 
 ### Community 885 - "Community 885"
 Cohesion: 1.0
-Nodes (1): 02_scrape_youtube.py Cerca video italiani su energia elettrica e scarica i comme
+Nodes (1): Walk up until we find the repo root (contains 'work/pag-verticali-offerte').
 
 ### Community 886 - "Community 886"
 Cohesion: 1.0
-Nodes (1): Cerca video YouTube per keyword, ritorna lista di {url, title, channel}.
+Nodes (1): Return {axis: (intro_path, testo_path)} for every axis with both files.
 
 ### Community 887 - "Community 887"
 Cohesion: 1.0
-Nodes (1): Scarica commenti top-level di un video via yt-dlp.
+Nodes (1): Jaccard 4-gram similarity of the combined intro+testo of two pages.
 
 ### Community 888 - "Community 888"
 Cohesion: 1.0
-Nodes (1): 01_scrape_reddit.py Scrapa Reddit su energia elettrica fisso/variabile via Apify
+Nodes (1): Cross-page 4-grams shared between target and anchor = exactly what to break.
 
 ### Community 889 - "Community 889"
 Cohesion: 1.0
-Nodes (1): 10_clean_external.py Pulisce i CSV prodotti da scraper esterni (Kimi/DeepSeek) i
+Nodes (1): Keep only replacements that preserve protected tokens. Return (accepted, warning
 
 ### Community 890 - "Community 890"
 Cohesion: 1.0
-Nodes (1): Carica (text_norm[:120], author) dal sheet MAIN del fornitore.
+Nodes (1): Max similarity of the candidate target vs anchor and already-done pages.
 
 ### Community 891 - "Community 891"
 Cohesion: 1.0
-Nodes (1): 04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo
+Nodes (1): Pura: estrae {author_name, author_page_url} da HTML grezzo. None se assenti.
 
 ### Community 892 - "Community 892"
 Cohesion: 1.0
-Nodes (1): 06_clean.py Pulisce e filtra i commenti raw per produrre cleaned.json per fornit
+Nodes (1): newspaper4k: ritorna (author_name, date, html) o (None, None, html) on partial.
 
 ### Community 893 - "Community 893"
 Cohesion: 1.0
-Nodes (1): Conta quante keyword energia compaiono nel testo (case-insensitive).
+Nodes (1): Pura: tutte le email RFC-like nel DOM (mailto + testo). Lista dedup, ordine d'ap
 
 ### Community 894 - "Community 894"
 Cohesion: 1.0
-Nodes (1): True se il commento è prevalentemente domanda (più ? che . e !).
+Nodes (1): Pura: validazione RFC-like minima (un solo @, dominio con punto, no spazi).
 
 ### Community 895 - "Community 895"
 Cohesion: 1.0
-Nodes (1): True se commento è aggressivo/rant senza contenuto costruttivo.
+Nodes (1): Pura: personale > generica. None se lista vuota.
 
 ### Community 896 - "Community 896"
 Cohesion: 1.0
-Nodes (1): True se commento è opinione breve senza dettaglio utile per landing.
+Nodes (1): Pura: 1 riga per author_name+publisher (tiene la prima occorrenza).
 
 ### Community 897 - "Community 897"
 Cohesion: 1.0
-Nodes (1): Check supplier mention in text OR source context (e.g. video title).
+Nodes (1): Pura: (ok, errors). Non scrive niente.
 
 ### Community 898 - "Community 898"
 Cohesion: 1.0
-Nodes (1): 13_build_candidate_xlsx.py Costruisce to_append.xlsx per ogni fornitore Fase 2:
+Nodes (1): Classifica email: redazionale, neutra, tecnica/blacklist.
 
 ### Community 899 - "Community 899"
 Cohesion: 1.0
-Nodes (1): 07_cluster.py Clusterizza i commenti cleaned.json per fornitore.  Cluster:   PRE
+Nodes (1): Da lista di email candidate, scegli la migliore.      Priorità: redazionale > ne
 
 ### Community 900 - "Community 900"
 Cohesion: 1.0
-Nodes (1): 01b_scrape_reddit_iren.py Reddit boost per Iren con subreddit territoriali (Iren
+Nodes (1): Re-scrape sito con path estesi e UA realistico.
 
 ### Community 901 - "Community 901"
 Cohesion: 1.0
-Nodes (1): 14_append_to_master.py Append righe da to_append.xlsx (post-QA umana) a MAIN SCR
+Nodes (1): Cerca snapshot Wayback Machine di pagina contatti.
 
 ### Community 902 - "Community 902"
 Cohesion: 1.0
-Nodes (1): Carica (text_norm[:120], author_lower) da sheet MAIN del fornitore.
+Nodes (1): Estrai email da WHOIS record.
 
 ### Community 903 - "Community 903"
 Cohesion: 1.0
-Nodes (1): Trova la riga con la formula =SUM(...) in colonna F. Ritorna None se non c'è.
+Nodes (1): Verifica MX record per validare che dominio possa ricevere email.
 
 ### Community 904 - "Community 904"
 Cohesion: 1.0
-Nodes (1): 04b_scrape_fb_group.py Scrapa post da gruppi Facebook pubblici via apify/faceboo
+Nodes (1): Genera email pattern comuni + valida MX.
 
 ### Community 905 - "Community 905"
 Cohesion: 1.0
-Nodes (1): Costruisce mapping supplier → regex compilata (match case-insensitive).
+Nodes (1): Legge KEY=value da un file .env (gitignored). Mai loggare il valore.
 
 ### Community 906 - "Community 906"
 Cohesion: 1.0
-Nodes (1): 04d_scrape_fb_pages_public.py Scrape pagine FB pubbliche ufficiali fornitori SEN
+Nodes (1): -> (dr|None, from_api: bool). Funzione pura se fetcher è iniettato.
 
 ### Community 907 - "Community 907"
 Cohesion: 1.0
-Nodes (1): 12_scrape_curated_urls.py Scrapa Reddit + YouTube partendo da URL curati (CSV da
+Nodes (1): Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la sto
 
 ### Community 908 - "Community 908"
 Cohesion: 1.0
-Nodes (1): Merge tutti i CSV url_curation_*.csv (kimi, deepseek, ecc.). Dedup su url.
+Nodes (1): Pattern Hunter tipo '{first}.{last}' / '{f}{last}' -> email. None se pattern ign
 
 ### Community 909 - "Community 909"
 Cohesion: 1.0
-Nodes (1): 03_scrape_x.py Scrapa tweet italiani su energia elettrica fisso/variabile via Ap
+Nodes (1): Cerca la persona tra le email ritornate dal domain-search.
 
 ### Community 910 - "Community 910"
 Cohesion: 1.0
-Nodes (1): Map raw fornitore string to target name, or None.
+Nodes (1): -> (tier_label, confirmed, keep). MAI inventare: invalid = fuori.
 
 ### Community 911 - "Community 911"
 Cohesion: 1.0
-Nodes (1): Build PIVA→denominazione map from all CSV PLACET files.
+Nodes (1): no_email -> rimpiazzo col prossimo alternate della stessa sorgente (deterministi
 
 ### Community 912 - "Community 912"
 Cohesion: 1.0
-Nodes (1): Parse XML MLIBERO file → list of offer dicts.
+Nodes (1): Walk-forward: for each window, train on data up to a cutoff, forecast     `horiz
 
 ### Community 913 - "Community 913"
 Cohesion: 1.0
-Nodes (1): Parse CSV PLACET file → list of offer dicts.
+Nodes (1): Produce live forecasts (A+B) on full history + backtest metrics.
 
 ### Community 914 - "Community 914"
 Cohesion: 1.0
-Nodes (1): Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis
+Nodes (1): Read all GME yearly zips, parse XML members, return daily-mean PUN.      Returns
 
 ### Community 915 - "Community 915"
 Cohesion: 1.0
-Nodes (1): Given list of offer snapshots (sorted by date), detect which fields changed.
+Nodes (1): Build feature rows for the next `horizon` days.      lag_30/lag_365/roll_30 for
 
 ### Community 916 - "Community 916"
 Cohesion: 1.0
-Nodes (1): Render timeline table for one offer.
+Nodes (1): Train GradientBoosting on feature rows, predict next `horizon` days.      featur
 
 ### Community 917 - "Community 917"
 Cohesion: 1.0
-Nodes (1): Render single offer card HTML.
+Nodes (1): Add calendar + lag(>=horizon) + rolling features to daily PUN.      daily: DataF
 
 ### Community 918 - "Community 918"
 Cohesion: 1.0
-Nodes (1): changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp
+Nodes (1): Write the 5-sheet xlsx and dashboard.json from a run_all_models result.
 
 ### Community 919 - "Community 919"
 Cohesion: 1.0
-Nodes (1): Group changed offers by fornitori target list.
+Nodes (1): RMSE, MAE, MAPE (%) for two equal-length arrays.
 
 ### Community 920 - "Community 920"
 Cohesion: 1.0
-Nodes (1): Normalize text to slug-like form for matching.
+Nodes (1): Convert string to float, handling comma decimals. Returns None if empty.
 
 ### Community 921 - "Community 921"
 Cohesion: 1.0
-Nodes (1): Build mapping from slug → canonical supplier name.
+Nodes (1): Detect if offer is fixed (fissa) or variable (variabile) price.
 
 ### Community 922 - "Community 922"
 Cohesion: 1.0
-Nodes (1): Match a URL slug to a supplier name. Returns best match or None.
+Nodes (1): Return True if prices dict has a non-zero F91 different from F1.
 
 ### Community 923 - "Community 923"
 Cohesion: 1.0
-Nodes (1): Compare offers for a single supplier across both snapshots.
+Nodes (1): Return a namespaced tag string.
 
 ### Community 924 - "Community 924"
 Cohesion: 1.0
-Nodes (1): Generate per-supplier HTML report.
+Nodes (1): Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.
 
 ### Community 925 - "Community 925"
 Cohesion: 1.0
-Nodes (1): Return matched offers ranked best-first.
+Nodes (1): Return True if the CSV row belongs to Plenitude Fixa Time.
 
 ### Community 926 - "Community 926"
 Cohesion: 1.0
-Nodes (1): Check if the page has a luce section (look at codice_intro.html).
+Nodes (1): Return True if CSV offer has F91 band (biorario).
 
 ### Community 927 - "Community 927"
 Cohesion: 1.0
-Nodes (1): Parse D file → list of dual offers.
+Nodes (1): Parse the ARERA CSV and extract Plenitude Fixa Time offers.
 
 ### Community 928 - "Community 928"
 Cohesion: 1.0
-Nodes (1): Extract prices unit-based (more robust than MACROAREA-based):     - ccv: any Com
+Nodes (1): Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n
 
 ### Community 929 - "Community 929"
 Cohesion: 1.0
-Nodes (1): Stream-parse to extract prices for codes in target_codes only.
+Nodes (1): Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).
 
 ### Community 930 - "Community 930"
 Cohesion: 1.0
-Nodes (1): Parse E/G mlibero XML. Returns list of offer dicts with full components.
+Nodes (1): Write rows as comma-separated UTF-8 CSV.
 
 ### Community 931 - "Community 931"
 Cohesion: 1.0
-Nodes (1): Parse E/G PLACET CSV. Returns offers + piva→denominazione map.
+Nodes (1): Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent
 
 ### Community 932 - "Community 932"
 Cohesion: 1.0
-Nodes (1): Score an ARERA offer against a papernest query. Higher = better.
+Nodes (1): Find a file inside a subdirectory matching a pattern.
 
 ### Community 933 - "Community 933"
 Cohesion: 1.0
-Nodes (1): Step 0 — Classify pages by intent + score + assign CTA pattern + select top 150
+Nodes (1): Find the first column index whose lowercased name contains all given keywords.
 
 ### Community 934 - "Community 934"
 Cohesion: 1.0
-Nodes (1): Step 1 — SEO × Biz analysis on 407 URLs from cluster report Input:   - input2/ct
+Nodes (1): Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.
 
 ### Community 935 - "Community 935"
 Cohesion: 1.0
-Nodes (1): Normalize URL for cross-dataset matching (GSC has www+https, KPI has no proto/ww
+Nodes (1): Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD
 
 ### Community 936 - "Community 936"
 Cohesion: 1.0
-Nodes (1): Return (action_code, quadrant, priority). Lower priority number = higher urgency
+Nodes (1): Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,
 
 ### Community 937 - "Community 937"
 Cohesion: 1.0
-Nodes (1): Open CSV con encoding auto: UTF-16 (Ahrefs) o UTF-8 (GSC).
+Nodes (1): Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write
 
 ### Community 938 - "Community 938"
 Cohesion: 1.0
-Nodes (1): True se kw passa stop-list e ha almeno un keep pattern.
+Nodes (1): Ritorna (categoria, label).
 
 ### Community 939 - "Community 939"
 Cohesion: 1.0
-Nodes (1): Mappa kw → candidate URL slug.     Ritorna chiave URL (es. 'luce_fisso') o None
+Nodes (1): Ritorna lista finding (severity, msg).
 
 ### Community 940 - "Community 940"
 Cohesion: 1.0
-Nodes (1): Per ogni keyword unica → dict con:       volume, kd, ppn_pos, ppn_traffic,
+Nodes (1): cfg dict with all page-specific strings.
 
 ### Community 941 - "Community 941"
 Cohesion: 1.0
-Nodes (1): Opportunity score di una singola kw.
+Nodes (1): Involucro + apporti: dipendono SOLO dalla geometria (SEER-independent).
 
 ### Community 942 - "Community 942"
 Cohesion: 1.0
-Nodes (1): Mappa ogni kw all'URL key. Ritorna {url_key: [(kw, data, score), ...]}.
+Nodes (1): Tabella completa al variare del setpoint (26->20). base = 26°C.     Mirror colon
 
 ### Community 943 - "Community 943"
 Cohesion: 1.0
-Nodes (1): Per ogni URL key → dict con score totale + intent bonus + dati aggregati.
+Nodes (1): Stage 5 report-final for condizionatori-spagna (report-final-draft).  Consumes d
 
 ### Community 944 - "Community 944"
 Cohesion: 1.0
-Nodes (1): Rimuove URL con overlap orizzontale > threshold.     Tieni quella con score più
+Nodes (1): Stage 4 visuals for condizionatori-spagna (report-visual-draft).  Renders, ONLY
 
 ### Community 945 - "Community 945"
 Cohesion: 1.0
-Nodes (1): Regola parent/child verticale:       - parent_score > sum(children) → solo paren
+Nodes (1): One styled table on `ax`. Cols: Temp + one per dwelling. Rows: setpoints.     Fu
 
 ### Community 946 - "Community 946"
 Cohesion: 1.0
-Nodes (1): Minimal YAML loader (no PyYAML dependency). Handles only our config.
+Nodes (1): Stage 4 draft2 for condizionatori-spagna (report-visual-draft).  Reuses the draf
 
 ### Community 947 - "Community 947"
 Cohesion: 1.0
-Nodes (1): Pick snapshot date: CLI > config default > latest dir in arera_dir.
+Nodes (1): Shared report body (title -> Metodología). `final=True` drops the     'segundo d
 
 ### Community 948 - "Community 948"
 Cohesion: 1.0
-Nodes (1): Return the 'main' volumetric component (kWh/Smc) from an ARERA offer.      Per M
+Nodes (1): ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical for
 
 ### Community 949 - "Community 949"
 Cohesion: 1.0
-Nodes (1): Group offer components by fascia key. Only volumetric (€/kWh or €/Smc).      For
+Nodes (1): Map column index -> normalized field name from <th> row. Skip 'Data snap' col.
 
 ### Community 950 - "Community 950"
 Cohesion: 1.0
-Nodes (1): Return €/anno quota fissa from offer components, or None.
+Nodes (1): 5-axis pentagon radar polygon points string.
 
 ### Community 951 - "Community 951"
 Cohesion: 1.0
-Nodes (1): Build {(provider_simplified, commodity, nn): entry} from CSV WP rows.      entry
+Nodes (1): Label position outside the axis endpoint.
 
 ### Community 952 - "Community 952"
 Cohesion: 1.0
-Nodes (1): Index ARERA offers by (commodity, supplier_token) for fast filtered lookup.
+Nodes (1): cfg dict with all page-specific strings.
 
 ### Community 953 - "Community 953"
 Cohesion: 1.0
-Nodes (1): Return ARERA offers matching the entry's supplier (any shared sig token).      D
+Nodes (1): Map raw fornitore string to target name, or None.
 
 ### Community 954 - "Community 954"
 Cohesion: 1.0
-Nodes (1): Run fuzzy matching and classify every costanti entry.      Returns a dict with k
+Nodes (1): Return actual directory path for a snapshot date string.
 
 ### Community 955 - "Community 955"
 Cohesion: 1.0
-Nodes (1): Minimal YAML loader (same as 01_build_report.py).
+Nodes (1): Build PIVA→denominazione map from all CSV PLACET files.
 
 ### Community 956 - "Community 956"
 Cohesion: 1.0
-Nodes (1): Apply `changed` entries to rows in-place (rows is already a deep copy).      Ret
+Nodes (1): Parse XML MLIBERO file → list of offer dicts.
 
 ### Community 957 - "Community 957"
 Cohesion: 1.0
-Nodes (1): Generate new rows for `added` entries.      Returns (new_rows, added_info, new_m
+Nodes (1): Parse CSV PLACET file → list of offer dicts.
 
 ### Community 958 - "Community 958"
 Cohesion: 1.0
-Nodes (1): Write a CSV with only the updated rows + extra 'old_k' column for diff.
+Nodes (1): Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis
 
 ### Community 959 - "Community 959"
 Cohesion: 1.0
-Nodes (1): Run 5 self-check criteria. Returns list of (name, pass, detail).
+Nodes (1): Given list of offer snapshots (sorted by date), detect which fields changed.
 
 ### Community 960 - "Community 960"
 Cohesion: 1.0
-Nodes (1): Naming pattern per nuove costanti WP.  Pattern: IT_[provider]_[NRJ|GAS]_[NN]_[fa
+Nodes (1): Render timeline table for one offer.
 
 ### Community 961 - "Community 961"
 Cohesion: 1.0
-Nodes (1): Derive simplified supplier name for use in Title.      Logic:         1. If `kno
+Nodes (1): Render single offer card HTML.
 
 ### Community 962 - "Community 962"
 Cohesion: 1.0
-Nodes (1): Return next NN for (provider, commodity), 2-digit zero-padded.      Mutates `pro
+Nodes (1): changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp
 
 ### Community 963 - "Community 963"
 Cohesion: 1.0
-Nodes (1): Return True if `provider` is already used by a DIFFERENT display name.      Call
+Nodes (1): Group changed offers by fornitori target list.
 
 ### Community 964 - "Community 964"
 Cohesion: 1.0
-Nodes (1): # NOTE: "gas", "luce", "power", "italia" are INTENTIONALLY kept — they
+Nodes (1): Map raw fornitore string to target name, or None.
 
 ### Community 965 - "Community 965"
 Cohesion: 1.0
-Nodes (1): Text normalization + fuzzy matching for offer names.  Estratto da work/arera/202
+Nodes (1): Return actual directory path for a snapshot date string.
 
 ### Community 966 - "Community 966"
 Cohesion: 1.0
-Nodes (1): Normalize: NFKD, lowercase, alphanumeric only, collapsed whitespace.
+Nodes (1): Build PIVA→denominazione map from all CSV PLACET files.
 
 ### Community 967 - "Community 967"
 Cohesion: 1.0
-Nodes (1): Tokenize a normalized string, dropping stopwords.
+Nodes (1): Parse XML MLIBERO file → list of offer dicts.
 
 ### Community 968 - "Community 968"
 Cohesion: 1.0
-Nodes (1): Score an offer name against a query. Higher = better.      Combines:       - Jac
+Nodes (1): Parse CSV PLACET file → list of offer dicts.
 
 ### Community 969 - "Community 969"
 Cohesion: 1.0
-Nodes (1): Return (score, offer) for the best candidate above min_score, or None.      Each
+Nodes (1): Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis
 
 ### Community 970 - "Community 970"
 Cohesion: 1.0
-Nodes (1): Return cached fields for a name+supplier pair (used in fast scoring loops).
+Nodes (1): Given list of offer snapshots (sorted by date), detect which fields changed.
 
 ### Community 971 - "Community 971"
 Cohesion: 1.0
-Nodes (1): Fast version of score_match using pre-computed token sets/squashes.      q_cache
+Nodes (1): Render timeline table for one offer.
 
 ### Community 972 - "Community 972"
 Cohesion: 1.0
-Nodes (1): CSV WP costanti I/O: load/save + Title parsing.  CSV ha 20 colonne (A-T):     0=
+Nodes (1): Render single offer card HTML.
 
 ### Community 973 - "Community 973"
 Cohesion: 1.0
-Nodes (1): Parse a Title string. Returns None if pattern doesn't match.      Example:
+Nodes (1): changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp
 
 ### Community 974 - "Community 974"
 Cohesion: 1.0
-Nodes (1): Build a Title string from components.      fascia="unica" (for gas) → no fascia
+Nodes (1): Group changed offers by fornitori target list.
 
 ### Community 975 - "Community 975"
 Cohesion: 1.0
-Nodes (1): Load the costanti CSV. Returns (header, rows).
+Nodes (1): Applica guardrails. Ritorna (ok, error_class_if_bad).
 
 ### Community 976 - "Community 976"
 Cohesion: 1.0
-Nodes (1): Save rows to CSV with standard quoting.
+Nodes (1): Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,
 
 ### Community 977 - "Community 977"
 Cohesion: 1.0
-Nodes (1): Build dict: Title_price → list of row indices.      Una stessa Title può apparir
+Nodes (1): row_id → painpoint extraction dict.
 
 ### Community 978 - "Community 978"
 Cohesion: 1.0
-Nodes (1): Build (provider_display→provider_simplified, simplified→display) maps.      Deri
+Nodes (1): Estrae tutti i painpoint.text + questions_asked + info_missing come stringhe.
 
 ### Community 979 - "Community 979"
 Cohesion: 1.0
-Nodes (1): Return the set of simplified provider names used by MULTIPLE DISTINCT     suppli
+Nodes (1): Sintesi cluster label da top-5 painpoint esempi.
 
 ### Community 980 - "Community 980"
 Cohesion: 1.0
-Nodes (1): For each (provider_simplified, commodity), return max NN seen.
+Nodes (1): Applica guardrails. Ritorna (ok, error_class_if_bad).
 
 ### Community 981 - "Community 981"
 Cohesion: 1.0
-Nodes (1): Return max numeric ID in a column (B or H), ignoring empty/non-numeric cells.
+Nodes (1): Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,
 
 ### Community 982 - "Community 982"
 Cohesion: 1.0
-Nodes (1): ARERA Portale Offerte parsers (PLACET CSV + MLIBERO XML).  Estratto da work/arer
+Nodes (1): Generates design system recommendations from aggregated searches.
 
 ### Community 983 - "Community 983"
 Cohesion: 1.0
-Nodes (1): Derive a supplier display name from a website URL.      Returns empty string if
+Nodes (1): Load reasoning rules from CSV.
 
 ### Community 984 - "Community 984"
 Cohesion: 1.0
-Nodes (1): Parse an ARERA MLIBERO XML file. `source` is e.g. "E_MLIBERO".
+Nodes (1): Execute searches across multiple domains.
 
 ### Community 985 - "Community 985"
 Cohesion: 1.0
-Nodes (1): Parse an ARERA PLACET CSV. Returns (offers, piva_to_denominazione).
+Nodes (1): Find matching reasoning rule for a category.
 
 ### Community 986 - "Community 986"
 Cohesion: 1.0
-Nodes (1): Load all 4 ARERA files from a snapshot directory and return a flat list.
+Nodes (1): Apply reasoning rules to search results.
 
 ### Community 987 - "Community 987"
 Cohesion: 1.0
-Nodes (1): Price parsing and formatting.  Conversione tra formato italiano (virgola) e floa
+Nodes (1): Select best matching result based on priority keywords.
 
 ### Community 988 - "Community 988"
 Cohesion: 1.0
-Nodes (1): Parse a price string into (value, kind, unit).      Returns:         value: floa
+Nodes (1): Extract results list from search result dict.
 
 ### Community 989 - "Community 989"
 Cohesion: 1.0
-Nodes (1): Format a price for colonna K of the costanti CSV (italian format).      commodit
+Nodes (1): Generate complete design system recommendation.
 
 ### Community 990 - "Community 990"
 Cohesion: 1.0
-Nodes (1): Format a price for colonne L, M, N of the costanti CSV.      Regole:         fis
+Nodes (1): Convert hex color to ANSI True Color swatch (██) with fallback.
 
 ### Community 991 - "Community 991"
 Cohesion: 1.0
-Nodes (1): Format a CCV annuale value for colonna Q. Returns '0 €' if None.
+Nodes (1): Like str.ljust but accounts for zero-width ANSI escape sequences.
 
 ### Community 992 - "Community 992"
 Cohesion: 1.0
-Nodes (1): Format a CCV mensile value for colonna R (annual / 12).
+Nodes (1): Create a Unicode section separator: ├─── NAME ───...┤
 
 ### Community 993 - "Community 993"
 Cohesion: 1.0
-Nodes (1): Float comparison with tolerance. None == None, None != number.
+Nodes (1): Format design system as Unicode box with ANSI color swatches.
 
 ### Community 994 - "Community 994"
 Cohesion: 1.0
-Nodes (1): 04_clean.py Pulisce e normalizza i raw data da Reddit, YouTube e X. Output: proc
+Nodes (1): Format design system as markdown.
 
 ### Community 995 - "Community 995"
 Cohesion: 1.0
-Nodes (1): Restituisce True se il testo menziona almeno un termine della scelta energetica.
+Nodes (1): Main entry point for design system generation.      Args:         query: Search
 
 ### Community 996 - "Community 996"
 Cohesion: 1.0
-Nodes (1): Ricerca Reddit per keyword.
+Nodes (1): Persist design system to design-system/<project>/ folder using Master + Override
 
 ### Community 997 - "Community 997"
 Cohesion: 1.0
-Nodes (1): Scrapa i post più recenti di un subreddit direttamente.
+Nodes (1): Format design system as MASTER.md with hierarchical override logic.
 
 ### Community 998 - "Community 998"
 Cohesion: 1.0
-Nodes (1): 05_analyze.py Prepara i commenti in batch da classificare in conversazione con C
+Nodes (1): Format a page-specific override file with intelligent AI-generated content.
 
 ### Community 999 - "Community 999"
 Cohesion: 1.0
-Nodes (1): 06_report.py Genera il report finale: summary, verbatim e insight per Papernest.
+Nodes (1): Generate intelligent overrides based on page type using layered search.
 
 ### Community 1000 - "Community 1000"
 Cohesion: 1.0
-Nodes (1): Storage and file I/O utilities for the sentiment pipeline.
+Nodes (1): Detect page type from context and search results.
 
 ### Community 1001 - "Community 1001"
 Cohesion: 1.0
-Nodes (1): Create all required directories if they don't exist.
+Nodes (1): BM25 ranking algorithm for text search
 
 ### Community 1002 - "Community 1002"
 Cohesion: 1.0
-Nodes (1): Load posts from posts.json.
+Nodes (1): Lowercase, split, remove punctuation, filter short words
 
 ### Community 1003 - "Community 1003"
 Cohesion: 1.0
-Nodes (1): Save posts list back to posts.json.
+Nodes (1): Build BM25 index from documents
 
 ### Community 1004 - "Community 1004"
 Cohesion: 1.0
-Nodes (1): Add new URLs to posts.json, skipping duplicates. Returns updated list.
+Nodes (1): Score all documents against query
 
 ### Community 1005 - "Community 1005"
 Cohesion: 1.0
-Nodes (1): Load processing registry.
+Nodes (1): Load CSV and return list of dicts
 
 ### Community 1006 - "Community 1006"
 Cohesion: 1.0
-Nodes (1): Add an entry to the processing registry.
+Nodes (1): Core search function using BM25
 
 ### Community 1007 - "Community 1007"
 Cohesion: 1.0
-Nodes (1): Configure logging to file and console.
+Nodes (1): Auto-detect the most relevant domain from query
 
 ### Community 1008 - "Community 1008"
 Cohesion: 1.0
-Nodes (1): Apify API tools for Instagram comment scraping.
+Nodes (1): Main search function with auto-domain detection
 
 ### Community 1009 - "Community 1009"
 Cohesion: 1.0
-Nodes (1): Initialize Apify client with token from .env.
+Nodes (1): Search stack-specific guidelines
 
 ### Community 1010 - "Community 1010"
 Cohesion: 1.0
-Nodes (1): Extract Instagram post shortcode from URL.
+Nodes (1): Format results for Claude consumption (token-optimized)
 
 ### Community 1011 - "Community 1011"
 Cohesion: 1.0
-Nodes (1): Scrape comments from a single Instagram post via Apify.      Returns list of com
+Nodes (1): Generate full 16-token color row from 4 base colors.
 
 ### Community 1012 - "Community 1012"
 Cohesion: 1.0
-Nodes (1): Scrape comments for all posts, skipping already scraped ones.      Args:
+Nodes (1): Generate ui-reasoning row from products.csv row.
 
 ### Community 1013 - "Community 1013"
 Cohesion: 1.0
-Nodes (1): Detect language, return 'fr'/'en' or None.
+Nodes (1): Run a git command and return stdout.
 
 ### Community 1014 - "Community 1014"
 Cohesion: 1.0
-Nodes (1): Check if comment matches spam patterns.
+Nodes (1): Get git log entries for the last N days.
 
 ### Community 1015 - "Community 1015"
 Cohesion: 1.0
-Nodes (1): Check if comment is only emojis/symbols.
+Nodes (1): Get files modified in the last N hours (from git diff).
 
 ### Community 1016 - "Community 1016"
 Cohesion: 1.0
-Nodes (1): Process all raw JSON files into a cleaned DataFrame.
+Nodes (1): Calculate days since last git activity for each project.
 
 ### Community 1017 - "Community 1017"
 Cohesion: 1.0
-Nodes (1): Add a hyperlink to a paragraph.
+Nodes (1): Calculate commit distribution across projects in the last N days.
 
 ### Community 1018 - "Community 1018"
 Cohesion: 1.0
-Nodes (1): Add a run to a paragraph.
+Nodes (1): Get what changed in the current session (last few hours).
 
 ### Community 1019 - "Community 1019"
 Cohesion: 1.0
-Nodes (1): Add a paragraph with mixed bold/normal/hyperlink segments.     segments: list of
+Nodes (1): Check for open decisions in the decision log.
 
 ### Community 1020 - "Community 1020"
 Cohesion: 1.0
-Nodes (1): Build DOCX for off-page article: bonus condizionatori 2026.
+Nodes (1): Scan mode: project status, freshness, pending items.
 
 ### Community 1021 - "Community 1021"
 Cohesion: 1.0
-Nodes (1): segments: list of tuples (kind, text, [url])     kind: 'plain', 'bold', 'link',
+Nodes (1): Wrap mode: session diff, what was done, decisions to extract.
 
 ### Community 1022 - "Community 1022"
 Cohesion: 1.0
-Nodes (1): Add paragraph with mixed segments: ('text', 'text'), ('text', 'bold'), ('text',
+Nodes (1): Review mode: weekly synthesis, focus distribution, trends.
 
 ### Community 1023 - "Community 1023"
 Cohesion: 1.0
-Nodes (1): Add bullet list items
+Nodes (1): Generate SVG radar chart with 5 values (0-100 scale).
 
 ### Community 1024 - "Community 1024"
 Cohesion: 1.0
-Nodes (1): segments: list of (text, 'text'|'bold'|'link', url_if_link)
+Nodes (1): Generate carousel slides for a supplier from reviews.json.
 
 ### Community 1025 - "Community 1025"
 Cohesion: 1.0
-Nodes (1): Check text for potential prompt injection patterns. Returns list of warnings.
+Nodes (1): Replace old deal CTAs with single link to /fornitori-energia-elettrica/{slug}/of
 
 ### Community 1026 - "Community 1026"
 Cohesion: 1.0
-Nodes (1): Sanitize HTML content. Returns (cleaned, removals).
+Nodes (1): Escape text for safe HTML embedding, preserving accented chars as entities.
 
 ### Community 1027 - "Community 1027"
 Cohesion: 1.0
-Nodes (1): Sanitize XML content. Returns (cleaned, removals).
+Nodes (1): 5-axis pentagon radar polygon points string.
 
 ### Community 1028 - "Community 1028"
 Cohesion: 1.0
-Nodes (1): Sanitize CSV content. Returns (cleaned, removals).
+Nodes (1): Label position outside the axis endpoint.
 
 ### Community 1029 - "Community 1029"
 Cohesion: 1.0
-Nodes (1): Sanitize a single file. Returns report dict.
+Nodes (1): cfg dict with all page-specific strings.
 
 ### Community 1030 - "Community 1030"
 Cohesion: 1.0
-Nodes (1): Run sanitize.py on a single sample, cleaned copy goes to out_dir.
+Nodes (1): Process raw social comments → structured review JSON per provider.  Reads .tmp/s
 
 ### Community 1031 - "Community 1031"
 Cohesion: 1.0
-Nodes (1): Extract the primary price for sorting. Lower = cheaper.
+Nodes (1): Load all raw comments for a provider from .tmp/social_raw/.
 
 ### Community 1032 - "Community 1032"
 Cohesion: 1.0
-Nodes (1): Parse E_PLACET or G_PLACET CSV. Returns list of offer dicts + piva_map entries.
+Nodes (1): Basic cleanup: collapse whitespace, strip.
 
 ### Community 1033 - "Community 1033"
 Cohesion: 1.0
-Nodes (1): Parse E_MLIBERO or G_MLIBERO XML. Returns list of offer dicts.
+Nodes (1): Score a comment by engagement + length + signal richness.
 
 ### Community 1034 - "Community 1034"
 Cohesion: 1.0
-Nodes (1): Format prices dict as HTML table cells.
+Nodes (1): Return 'positive', 'negative', or 'neutral'.
 
 ### Community 1035 - "Community 1035"
 Cohesion: 1.0
-Nodes (1): Format price deltas as HTML.
+Nodes (1): Derive pro/con bullet points from the comment corpus.      Strategy: collect the
 
 ### Community 1036 - "Community 1036"
 Cohesion: 1.0
-Nodes (1): Generate complete HTML report.
+Nodes (1): Pick n best quotes: diverse platforms, meaningful length, high score.
 
 ### Community 1037 - "Community 1037"
 Cohesion: 1.0
-Nodes (1): Collect .csv and .xml files from a directory.
+Nodes (1): Process one provider → structured dict.
 
 ### Community 1038 - "Community 1038"
 Cohesion: 1.0
-Nodes (1): Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro
+Nodes (1): Render the .rv card HTML for the accordion.
 
 ### Community 1039 - "Community 1039"
 Cohesion: 1.0
-Nodes (1): Yield (route_id, primary_path, extra_paths) for each real row.      primary_path
+Nodes (1): Recursively extract tokens from a node tree.
 
 ### Community 1040 - "Community 1040"
 Cohesion: 1.0
-Nodes (1): Return None if OK, error message otherwise.
+Nodes (1): Fetch multiple nodes in one API call.
 
 ### Community 1041 - "Community 1041"
 Cohesion: 1.0
-Nodes (1): Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before
+Nodes (1): GET request to Figma API.
 
 ### Community 1042 - "Community 1042"
 Cohesion: 1.0
-Nodes (1): Contract check: outreach data.json — used by outreach-planner and outreach-engin
+Nodes (1): Convert Figma RGBA (0-1 floats) to hex string.
 
 ### Community 1043 - "Community 1043"
 Cohesion: 1.0
-Nodes (1): Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag
+Nodes (1): Extract published styles (colors, text, effects) from file metadata.
 
 ### Community 1044 - "Community 1044"
 Cohesion: 1.0
-Nodes (1): Run all contract checks. Exit 0 if all pass, exit 1 if any fail.
+Nodes (1): Recursively walk the node tree collecting design tokens.
 
 ### Community 1045 - "Community 1045"
 Cohesion: 1.0
-Nodes (1): Determine recommended action based on priority score and intent.
+Nodes (1): Deduplicate colors by hex value, keep most descriptive name.
 
 ### Community 1046 - "Community 1046"
 Cohesion: 1.0
-Nodes (1): Format value for Excel — None becomes empty string.
+Nodes (1): Generate CSS custom properties from extracted tokens.
 
 ### Community 1047 - "Community 1047"
 Cohesion: 1.0
-Nodes (1): Priority score 0-100 based on volume, KD, position, intent, CPC.
+Nodes (1): Classify a hex color into a semantic group.
 
 ### Community 1048 - "Community 1048"
 Cohesion: 1.0
-Nodes (1): Check required input files exist.
+Nodes (1): Patch the accordion .rv-pc and .rv-q sections in codice_testo.html.  Reads .tmp/
 
 ### Community 1049 - "Community 1049"
 Cohesion: 1.0
-Nodes (1): Load GSC export CSV. Returns list of keyword dicts.
+Nodes (1): Replace .rv-pc and .rv-q inside the provider's <details> block.      Returns (ne
 
 ### Community 1050 - "Community 1050"
 Cohesion: 1.0
-Nodes (1): Load Ahrefs Keyword Explorer export.
+Nodes (1): Apify social scraper — X/Twitter, Reddit, YouTube.  Fetches user opinions about
 
 ### Community 1051 - "Community 1051"
 Cohesion: 1.0
-Nodes (1): Load Ahrefs Content Gap export. Marks as content_gap=True.
+Nodes (1): Generic actor runner — returns list of dataset items.
 
 ### Community 1052 - "Community 1052"
 Cohesion: 1.0
-Nodes (1): Load papernest.it organic keywords (Fixa Time filtered). Optional source.
+Nodes (1): Fetch tweets mentioning the provider.
 
 ### Community 1053 - "Community 1053"
 Cohesion: 1.0
-Nodes (1): Merge all sources, deduplicate by keyword, enrich fields.
+Nodes (1): Fetch Reddit posts/comments mentioning the provider.
 
 ### Community 1054 - "Community 1054"
 Cohesion: 1.0
-Nodes (1): Return estimated CTR for a given ranking position.
+Nodes (1): Fetch YouTube video titles + descriptions (comments require separate actor).
 
 ### Community 1055 - "Community 1055"
 Cohesion: 1.0
-Nodes (1): Build list of technical SEO checks with recommended values.
+Nodes (1): Scrape all platforms for one provider. Returns {platform: [comments]}.
 
 ### Community 1056 - "Community 1056"
 Cohesion: 1.0
-Nodes (1): Build 30/60/90 day forecast from GSC baseline + CTR curve model.
+Nodes (1): xml_extractor.py — Estrae prezzi medi per fornitore dagli XML Arera (Portale Off
 
 ### Community 1057 - "Community 1057"
 Cohesion: 1.0
-Nodes (1): Fetch URL using httpx. Returns raw bytes or None if blocked.
+Nodes (1): Legge testo di un tag XML (con namespace), None se non trovato.
 
 ### Community 1058 - "Community 1058"
 Cohesion: 1.0
-Nodes (1): Extract all heading tags in document order with tag + text.
+Nodes (1): Restituisce la quota fissa annua (CCV) dall'offerta.     Cerca ComponenteImpresa
 
 ### Community 1059 - "Community 1059"
 Cohesion: 1.0
-Nodes (1): Extract all JSON-LD script blocks and parse them.
+Nodes (1): Restituisce il prezzo f0 rilevante per l'offerta.      Per offerte FISSE:     -
 
 ### Community 1060 - "Community 1060"
 Cohesion: 1.0
-Nodes (1): Extract internal and external link anchors.
+Nodes (1): Legge l'XML Arera e restituisce dict:         {piva: {             'n_offerte':
 
 ### Community 1061 - "Community 1061"
 Cohesion: 1.0
-Nodes (1): Count words in visible text content (exclude scripts/styles).
+Nodes (1): Restituisce lista di offerte domestiche per PIVA.
 
 ### Community 1062 - "Community 1062"
 Cohesion: 1.0
-Nodes (1): Convert string to float, handling comma decimals. Returns None if empty.
+Nodes (1): Cerca la prima offerta del tipo richiesto (01=fisso, 02=variabile).     Ritorna
 
 ### Community 1063 - "Community 1063"
 Cohesion: 1.0
-Nodes (1): Detect if offer is fixed (fissa) or variable (variabile) price.
+Nodes (1): Ottieni prezzo fisso (kWh o Smc), con preferenza su nome_hint.
 
 ### Community 1064 - "Community 1064"
 Cohesion: 1.0
-Nodes (1): Return True if prices dict has a non-zero F91 different from F1.
+Nodes (1): Ottieni spread variabile.
 
 ### Community 1065 - "Community 1065"
 Cohesion: 1.0
-Nodes (1): Return a namespaced tag string.
+Nodes (1): Stima mensile offerta dual (luce + gas).
 
 ### Community 1066 - "Community 1066"
 Cohesion: 1.0
-Nodes (1): Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.
+Nodes (1): Formatta prezzo €/kWh: 0.138 → '0,138 €/kWh
 
 ### Community 1067 - "Community 1067"
 Cohesion: 1.0
-Nodes (1): Return True if the CSV row belongs to Plenitude Fixa Time.
+Nodes (1): Formatta prezzo €/Smc: 0.42 → '0,420 €/Smc
 
 ### Community 1068 - "Community 1068"
 Cohesion: 1.0
-Nodes (1): Return True if CSV offer has F91 band (biorario).
+Nodes (1): Formatta stima mensile: 76.43 → '76,43€
 
 ### Community 1069 - "Community 1069"
 Cohesion: 1.0
-Nodes (1): Parse the ARERA CSV and extract Plenitude Fixa Time offers.
+Nodes (1): Sostituisce TUTTE le occorrenze di un placeholder con value.
 
 ### Community 1070 - "Community 1070"
 Cohesion: 1.0
-Nodes (1): Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n
+Nodes (1): Sostituisce TUTTE le occorrenze di una stima mensile hardcoded.     Pattern: fon
 
 ### Community 1071 - "Community 1071"
 Cohesion: 1.0
-Nodes (1): Converte DD/MM/YYYY in YYYY-MM-DD per schema.org priceValidUntil.
+Nodes (1): Sostituisce TUTTE le stime mensili (qualsiasi valore) nell'HTML con new_val_str.
 
 ### Community 1072 - "Community 1072"
 Cohesion: 1.0
-Nodes (1): Genera un nodo Offer per una singola variante luce (bioraria o monoraria).
+Nodes (1): Estrae il primo valore di stima dall'HTML.
 
 ### Community 1073 - "Community 1073"
 Cohesion: 1.0
-Nodes (1): Genera il nodo Product per Plenitude Fixa Time Luce con array di Offer (bio + mo
+Nodes (1): Rimuove blocco desktop (commento + div.desktop-card) per comment_name.
 
 ### Community 1074 - "Community 1074"
 Cohesion: 1.0
-Nodes (1): Genera il nodo Product per Plenitude Fixa Time Gas (prezzo fornito manualmente).
+Nodes (1): Rimuove blocco mobile (commento + div.mobile-card) per comment_name.
 
 ### Community 1075 - "Community 1075"
 Cohesion: 1.0
-Nodes (1): Build FAQPage schema. Aggiunge FAQ su gas se non già presenti.
+Nodes (1): Rimuove sia desktop che mobile card.
 
 ### Community 1076 - "Community 1076"
 Cohesion: 1.0
-Nodes (1): Controlli di base sullo schema generato.
+Nodes (1): Duplica il blocco mobile-card come desktop-card con display:flex.     Inserisce
 
 ### Community 1077 - "Community 1077"
 Cohesion: 1.0
-Nodes (1): Extract FAQ questions from informational keywords.
+Nodes (1): Uniforma i rating Iren: usa valore desktop anche nel mobile per ogni card.
 
 ### Community 1078 - "Community 1078"
 Cohesion: 1.0
-Nodes (1): Generate a brief answer hint for the content writer.
+Nodes (1): Genera il file Excel interattivo con la roadmap completa del progetto Outreach.
 
 ### Community 1079 - "Community 1079"
 Cohesion: 1.0
-Nodes (1): Get top-N keywords for a specific cluster.
+Nodes (1): Costruisce il topic_graph.json iniziale dal DB giornalisti italiano.  Nodi:   -
 
 ### Community 1080 - "Community 1080"
 Cohesion: 1.0
-Nodes (1): Build recommended content section structure.
+Nodes (1): Normalizza topic: lowercase, strip, unifica varianti.
 
 ### Community 1081 - "Community 1081"
 Cohesion: 1.0
-Nodes (1): Build the recommended H-tag hierarchy.
+Nodes (1): Exa enrichment pipeline — populates journalist + publisher fields via Exa API.
 
 ### Community 1082 - "Community 1082"
 Cohesion: 1.0
-Nodes (1): Generate H3 subsection suggestions for a given H2 section.
+Nodes (1): Top-N per market by DR desc, with first_name+last_name+domain required, skipping
 
 ### Community 1083 - "Community 1083"
 Cohesion: 1.0
-Nodes (1): Check which required entities are covered in content plan.
+Nodes (1): Return {publisher_id: publisher_ref} dedup'd by id, publisher_id fetched from jo
 
 ### Community 1084 - "Community 1084"
 Cohesion: 1.0
-Nodes (1): Suggest internal link opportunities.
+Nodes (1): Run Exa searches for journalist. Returns (patch_dict, articles_list).      If ar
 
 ### Community 1085 - "Community 1085"
 Cohesion: 1.0
-Nodes (1): Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).
+Nodes (1): Run 1 Exa search for publisher, return dict of fields to PATCH.
 
 ### Community 1086 - "Community 1086"
 Cohesion: 1.0
-Nodes (1): Write rows as comma-separated UTF-8 CSV.
+Nodes (1): POST article list. Returns (created, skipped_dupe).
 
 ### Community 1087 - "Community 1087"
 Cohesion: 1.0
-Nodes (1): Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent
+Nodes (1): Scraper entità giornalisti — author page enrichment.  Per ogni giornalista con a
 
 ### Community 1088 - "Community 1088"
 Cohesion: 1.0
-Nodes (1): Find a file inside a subdirectory matching a pattern.
+Nodes (1): Convert text to filesystem-safe slug.
 
 ### Community 1089 - "Community 1089"
 Cohesion: 1.0
-Nodes (1): Find the first column index whose lowercased name contains all given keywords.
+Nodes (1): Load existing entity file or return empty structure.
 
 ### Community 1090 - "Community 1090"
 Cohesion: 1.0
-Nodes (1): Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.
+Nodes (1): Fetch a URL and return parsed BeautifulSoup, or None on failure.
 
 ### Community 1091 - "Community 1091"
 Cohesion: 1.0
-Nodes (1): Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD
+Nodes (1): Generic article extractor — works on most author pages.     Looks for article-li
 
 ### Community 1092 - "Community 1092"
 Cohesion: 1.0
-Nodes (1): Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,
+Nodes (1): Try to extract a bio/description from author page.
 
 ### Community 1093 - "Community 1093"
 Cohesion: 1.0
-Nodes (1): Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write
+Nodes (1): Infer topics from article titles using keyword matching.
 
 ### Community 1094 - "Community 1094"
 Cohesion: 1.0
-Nodes (1): Offer config loader for the multi-offer scheda-offerta pipeline.  Each offer liv
+Nodes (1): Scrape a journalist's author page and return enrichment data.
 
 ### Community 1095 - "Community 1095"
 Cohesion: 1.0
-Nodes (1): Load the offer config and resolve per-offer paths.      If offer_folder is None,
+Nodes (1): Main loop: scrape author pages, build entity files per publisher.
 
 ### Community 1096 - "Community 1096"
 Cohesion: 1.0
-Nodes (1): Add the standard --offer argument to an argparse parser.
+Nodes (1): Merge entity enrichment data back into the main data.json.
 
 ### Community 1097 - "Community 1097"
 Cohesion: 1.0
-Nodes (1): Shared utilities for the scheda-offerta pipeline.
+Nodes (1): Deterministic QA gate for outreach-planner output.  Validates planner_results.js
 
 ### Community 1098 - "Community 1098"
 Cohesion: 1.0
-Nodes (1): Genera le istruzioni audit per una singola offerta.
+Nodes (1): Extract window.PLANNER_RESULTS = {...}; from a JS file.
 
 ### Community 1099 - "Community 1099"
 Cohesion: 1.0
-Nodes (1): Extract significant keywords from title (lowercase, no stopwords, len >= 3).
+Nodes (1): Map lowercase email → journalist record.
 
 ### Community 1100 - "Community 1100"
 Cohesion: 1.0
-Nodes (1): migliori gas.html (raw export)
+Nodes (1): Return list of violations. Each = dict with name, email_planner, email_real, rea
 
 ### Community 1101 - "Community 1101"
 Cohesion: 1.0
-Nodes (1): Jaccard horizontal anti-overlap rule (>30% threshold)
+Nodes (1): For every email that exists in data.json, verify first+last name match.
 
 ### Community 1102 - "Community 1102"
 Cohesion: 1.0
-Nodes (1): Anti-cannibalization parent/child verticale rule
+Nodes (1): Verify each contact respects cooldown_policy[strategy].
 
 ### Community 1103 - "Community 1103"
 Cohesion: 1.0
-Nodes (1): SUMMARY_external cleaning
+Nodes (1): Verify each journalist's publisher_scope is compatible with topic_scope.
 
 ### Community 1104 - "Community 1104"
 Cohesion: 1.0
-Nodes (1): Pipeline SUMMARY 2026-04-28
+Nodes (1): In any strategy except 'loyal-boost', journalists with response_status='Loyal' a
 
 ### Community 1105 - "Community 1105"
 Cohesion: 1.0
-Nodes (1): ALL_COMMENTS aggregati
+Nodes (1): Exclusivity/discovery: max 1 journalist per publisher.
 
 ### Community 1106 - "Community 1106"
 Cohesion: 1.0
-Nodes (1): recensioni-sentiment config.json
+Nodes (1): Exa API wrapper for enrich_exa.py pipeline.  Features: - search_and_contents neu
 
 ### Community 1107 - "Community 1107"
 Cohesion: 1.0
-Nodes (1): Instagram (platform)
+Nodes (1): Retry Exa API call with exp backoff on transient errors.
 
 ### Community 1108 - "Community 1108"
 Cohesion: 1.0
-Nodes (1): twscrape (X scraper)
+Nodes (1): Extract cost from Exa response + update total. Abort if budget exceeded.
 
 ### Community 1109 - "Community 1109"
+Cohesion: 1.0
+Nodes (1): Search for journalist profile info (linkedin, twitter, bio).
+
+### Community 1110 - "Community 1110"
+Cohesion: 1.0
+Nodes (1): Search recent articles on publisher domain (last 6 months).
+
+### Community 1111 - "Community 1111"
+Cohesion: 1.0
+Nodes (1): Search publisher editorial team page + social handles.
+
+### Community 1112 - "Community 1112"
+Cohesion: 1.0
+Nodes (1): Convert Exa SDK response to plain dict.
+
+### Community 1113 - "Community 1113"
+Cohesion: 1.0
+Nodes (1): Pick best bio snippet (longest text that mentions the journalist name).
+
+### Community 1114 - "Community 1114"
+Cohesion: 1.0
+Nodes (1): Return (last_article_date, articles_count_6m). Date ISO format.
+
+### Community 1115 - "Community 1115"
+Cohesion: 1.0
+Nodes (1): Find URL matching editorial/team patterns on publisher domain.
+
+### Community 1116 - "Community 1116"
+Cohesion: 1.0
+Nodes (1): Normalizes all market CSVs (IT, ES, FR) into a single unified JSON for the dashb
+
+### Community 1117 - "Community 1117"
+Cohesion: 1.0
+Nodes (1): Load european/global domain suffix overrides. Missing file → empty.
+
+### Community 1118 - "Community 1118"
+Cohesion: 1.0
+Nodes (1): Return 'global' | 'european' | 'national' based on domain suffix.      'global'
+
+### Community 1119 - "Community 1119"
+Cohesion: 1.0
+Nodes (1): Strip whitespace, collapse internal whitespace, normalize dashes.
+
+### Community 1120 - "Community 1120"
+Cohesion: 1.0
+Nodes (1): Parse DD/MM/YYYY → YYYY-MM-DD. Returns empty string on failure.
+
+### Community 1121 - "Community 1121"
+Cohesion: 1.0
+Nodes (1): Parse string to int, return 0 on failure.
+
+### Community 1122 - "Community 1122"
+Cohesion: 1.0
+Nodes (1): Split comma-separated topics, clean each, deduplicate preserving order.
+
+### Community 1123 - "Community 1123"
+Cohesion: 1.0
+Nodes (1): Normalize a column header: first line, lowercase, strip.
+
+### Community 1124 - "Community 1124"
+Cohesion: 1.0
+Nodes (1): Find the row with the most mappable columns (within first 3 rows).
+
+### Community 1125 - "Community 1125"
+Cohesion: 1.0
+Nodes (1): Extract market from filename flag emoji.
+
+### Community 1126 - "Community 1126"
+Cohesion: 1.0
+Nodes (1): Extract campaign name from filename (part after flag).      'DB Journalists - 🇪🇸
+
+### Community 1127 - "Community 1127"
+Cohesion: 1.0
+Nodes (1): Parse a campaign CSV using header-based column detection.
+
+### Community 1128 - "Community 1128"
+Cohesion: 1.0
+Nodes (1): Parse all campaign CSVs (non-General DB files).
+
+### Community 1129 - "Community 1129"
+Cohesion: 1.0
+Nodes (1): Merge General DB + campaign entries. Dedup by email, General DB wins.      - Gen
+
+### Community 1130 - "Community 1130"
+Cohesion: 1.0
+Nodes (1): Read entities/*.json and merge enrichment data back into journalist entries.
+
+### Community 1131 - "Community 1131"
+Cohesion: 1.0
+Nodes (1): Compute dashboard KPI stats from journalist list.
+
+### Community 1132 - "Community 1132"
+Cohesion: 1.0
+Nodes (1): Knowledge Graph builder — transforms journalist/publisher data into a NetworkX g
+
+### Community 1133 - "Community 1133"
+Cohesion: 1.0
+Nodes (1): Build a NetworkX graph from journalist data.
+
+### Community 1134 - "Community 1134"
+Cohesion: 1.0
+Nodes (1): Find shortest path between two entities by label.
+
+### Community 1135 - "Community 1135"
+Cohesion: 1.0
+Nodes (1): Find all connections within N hops of a journalist.
+
+### Community 1136 - "Community 1136"
+Cohesion: 1.0
+Nodes (1): Show most connected nodes of a type.
+
+### Community 1137 - "Community 1137"
+Cohesion: 1.0
+Nodes (1): Generate interactive pyvis HTML visualization.
+
+### Community 1138 - "Community 1138"
+Cohesion: 1.0
+Nodes (1): Export graph as node-link JSON + JS for dashboard.
+
+### Community 1139 - "Community 1139"
+Cohesion: 1.0
+Nodes (1): Journalist enrichment — discovers author pages + scrapes recent articles.  For e
+
+### Community 1140 - "Community 1140"
+Cohesion: 1.0
+Nodes (1): Try common author URL patterns to find the journalist's page.
+
+### Community 1141 - "Community 1141"
+Cohesion: 1.0
+Nodes (1): Extract articles from an author page.
+
+### Community 1142 - "Community 1142"
+Cohesion: 1.0
+Nodes (1): Select top journalists by DR for a market. Skip already enriched unless force.
+
+### Community 1143 - "Community 1143"
+Cohesion: 1.0
+Nodes (1): Enrich a batch of journalists. Returns stats.
+
+### Community 1144 - "Community 1144"
+Cohesion: 1.0
+Nodes (1): Write updated data.json + data.js.
+
+### Community 1145 - "Community 1145"
+Cohesion: 1.0
+Nodes (1): Regression tests for the outreach-planner validator.  Each test builds a minimal
+
+### Community 1146 - "Community 1146"
+Cohesion: 1.0
+Nodes (1): Roberta contacted 2w ago, exclusivity requires >=8w → must be flagged.
+
+### Community 1147 - "Community 1147"
+Cohesion: 1.0
+Nodes (1): Roberta contacted 2w ago, new topic is different → exclusivity override=4w is NO
+
+### Community 1148 - "Community 1148"
+Cohesion: 1.0
+Nodes (1): Build a fake recent contact with weeks=5 and different topic → exclusivity overr
+
+### Community 1149 - "Community 1149"
+Cohesion: 1.0
+Nodes (1): Alessio Dell'Anna is on Euronews (european). Topic scope=national should exclude
+
+### Community 1150 - "Community 1150"
+Cohesion: 1.0
+Nodes (1): Fausta Chiesa is Loyal → must be excluded from any non-loyal-boost batch.
+
+### Community 1151 - "Community 1151"
+Cohesion: 1.0
+Nodes (1): Antonio Ruggiero with made-up email antonio.ruggiero@qualenergia.it must fail.
+
+### Community 1152 - "Community 1152"
+Cohesion: 1.0
+Nodes (1): Email belongs to Roberta but planner wrote it under a different name → flagged.
+
+### Community 1153 - "Community 1153"
+Cohesion: 1.0
+Nodes (1): Two journalists from La Repubblica in exclusivity batch → second is a violation.
+
+### Community 1154 - "Community 1154"
+Cohesion: 1.0
+Nodes (1): Genera l'Excel "Workflow Library" per il team SEO Papernest. Catalogo platform-a
+
+### Community 1155 - "Community 1155"
+Cohesion: 1.0
+Nodes (1): USER_TOKENS env format: 'alice:tok1,bob:tok2'. Empty dict = legacy shared-token
+
+### Community 1156 - "Community 1156"
+Cohesion: 1.0
+Nodes (1): Populate g._auth_user, g._auth_role. Returns True if request is authenticated.
+
+### Community 1157 - "Community 1157"
+Cohesion: 1.0
+Nodes (1): Back-compat helper for endpoints that accept token without user name (e.g. /api/
+
+### Community 1158 - "Community 1158"
+Cohesion: 1.0
+Nodes (1): Single-connection transactional block. Commits on success, rolls back on excepti
+
+### Community 1159 - "Community 1159"
+Cohesion: 1.0
+Nodes (1): Gunicorn config: strip query string from access log so ?k=<token> never lands in
+
+### Community 1160 - "Community 1160"
+Cohesion: 1.0
+Nodes (1): Return seconds since newest Litestream artifact was touched, or None if replicat
+
+### Community 1161 - "Community 1161"
+Cohesion: 1.0
+Nodes (1): Shared fixtures for API tests.
+
+### Community 1162 - "Community 1162"
+Cohesion: 1.0
+Nodes (1): Apply 001_initial + any later *.sql migrations in order (skips .py seeders).
+
+### Community 1163 - "Community 1163"
+Cohesion: 1.0
+Nodes (1): Regression tests for fixes applied on 2026-04-22.
+
+### Community 1164 - "Community 1164"
+Cohesion: 1.0
+Nodes (1): If _sync_topics crashes, the journalist INSERT must not persist.
+
+### Community 1165 - "Community 1165"
+Cohesion: 1.0
+Nodes (1): Simulate a concurrent INSERT: first call sees empty, second sees UNIQUE violatio
+
+### Community 1166 - "Community 1166"
+Cohesion: 1.0
+Nodes (1): Black-box API tests. Run from backend/: python3 -m pytest tests/test_api.py -v
+
+### Community 1167 - "Community 1167"
+Cohesion: 1.0
+Nodes (1): Fuzz tests. Run from backend/: python3 -m pytest tests/test_fuzz.py -v
+
+### Community 1168 - "Community 1168"
+Cohesion: 1.0
+Nodes (1): Mirror dashboard normalizeArticleKey: strip protocol, www., query, hash, trailin
+
+### Community 1169 - "Community 1169"
+Cohesion: 1.0
+Nodes (1): Merge articles with same canonical URL. Admin only.      Query params:       dry
+
+### Community 1170 - "Community 1170"
+Cohesion: 1.0
+Nodes (1): Real ARERA file has rows with 6 cells (mono-fascia: date+F1+CCV+scadenza+durata+
+
+### Community 1171 - "Community 1171"
+Cohesion: 1.0
+Nodes (1): a2aenergiaspa -> a2a, eniplenitudespa -> eni
+
+### Community 1172 - "Community 1172"
+Cohesion: 1.0
+Nodes (1): Map column index -> normalized field name from <th> row. Skip 'Data snap' col.
+
+### Community 1173 - "Community 1173"
+Cohesion: 1.0
+Nodes (1): Parse internal-linking-database.md into list of {url, title, anchors}.
+
+### Community 1174 - "Community 1174"
+Cohesion: 1.0
+Nodes (1): Score entry relevance vs commodity+tariffa. Higher = more relevant.
+
+### Community 1175 - "Community 1175"
+Cohesion: 1.0
+Nodes (1): Pick >=min_count entries, sorted by score, with overlap <=max_overlap_ratio.
+
+### Community 1176 - "Community 1176"
+Cohesion: 1.0
+Nodes (1): ((F1 + index) * consumo_annuo + CCV) / 12      - f1 = spread fornitore (€/unità,
+
+### Community 1177 - "Community 1177"
+Cohesion: 1.0
+Nodes (1): Compute stima_mensile/prezzo for variable-tariffa items.      In-place mutation
+
+### Community 1178 - "Community 1178"
+Cohesion: 1.0
+Nodes (1): Pick variant for section_id (e.g. '05-luce-variabile') via deterministic hash.
+
+### Community 1179 - "Community 1179"
+Cohesion: 1.0
+Nodes (1): Return (start, end) char offsets of `<!-- Block NN ... -->` comment     and the
+
+### Community 1180 - "Community 1180"
+Cohesion: 1.0
+Nodes (1): Colored rectangle placeholder replacing provider logo. Lookup by name.
+
+### Community 1181 - "Community 1181"
+Cohesion: 1.0
+Nodes (1): Two-column tabella comparativa fisso vs variabile — matches gold     standard pa
+
+### Community 1182 - "Community 1182"
+Cohesion: 1.0
+Nodes (1): Inject comparativa markup dentro Block 05 prima di `.pvo-chart-wrap`.
+
+### Community 1183 - "Community 1183"
+Cohesion: 1.0
+Nodes (1): Chart SVG for gas €/Smc — same structure of luce chart but gas Y-axis labels.
+
+### Community 1184 - "Community 1184"
+Cohesion: 1.0
+Nodes (1): Block 05 per gas (fisso/variabile). Niente H3 esuberanti: solo H2 + intro     +
+
+### Community 1185 - "Community 1185"
+Cohesion: 1.0
+Nodes (1): Replace entire Block 05 content with gas-specific markup (post-preserve).     Mu
+
+### Community 1186 - "Community 1186"
+Cohesion: 1.0
+Nodes (1): Override Block 03 H2 with marketing-friendly variant per commodity/tariffa.
+
+### Community 1187 - "Community 1187"
+Cohesion: 1.0
+Nodes (1): Rewrite tabella footnote per gas — chiarire che 80 Smc/mese è profilo     modera
+
+### Community 1188 - "Community 1188"
+Cohesion: 1.0
+Nodes (1): Insert $IT_NRJ0_simulatore_bolletta_fullwidth$ shortcode inside .pvo-testo     b
+
+### Community 1189 - "Community 1189"
+Cohesion: 1.0
+Nodes (1): Override Block 03 intro paragraph with commodity-specific copy, differentiating
+
+### Community 1190 - "Community 1190"
+Cohesion: 1.0
+Nodes (1): Accordion fornitori <details>/<summary> stile luce_variabile.      Outside summa
+
+### Community 1191 - "Community 1191"
+Cohesion: 1.0
+Nodes (1): Replace Block 09 (carousel marquee) with fornitori accordion.
+
+### Community 1192 - "Community 1192"
+Cohesion: 1.0
+Nodes (1): FAQ block as H2 + H3 + P (no accordion). Matches gold standard.
+
+### Community 1193 - "Community 1193"
+Cohesion: 1.0
+Nodes (1): Insert FAQ markup where Block 10 was (between Block 09 end and Final CTA).
+
+### Community 1194 - "Community 1194"
+Cohesion: 1.0
+Nodes (1): Replace Block 08 (orari) with 3-card layout. Skipped for commodity=gas.
+
+### Community 1195 - "Community 1195"
+Cohesion: 1.0
+Nodes (1): Replace first H2 + next <p class="pvo-intro-p"> inside block.      Fallback: if
+
+### Community 1196 - "Community 1196"
+Cohesion: 1.0
+Nodes (1): Block 04 — cluster accordion-per-card. Prima card data-open=true, altre chiuse.
+
+### Community 1197 - "Community 1197"
+Cohesion: 1.0
+Nodes (1): Replace Block 04 placeholder with:     - H2 cluster "Offerte {commodity} a prezz
+
+### Community 1198 - "Community 1198"
+Cohesion: 1.0
+Nodes (1): Produce marquee structure identical to template (track + duplicate cards).
+
+### Community 1199 - "Community 1199"
+Cohesion: 1.0
+Nodes (1): Wrap first occurrence of each anchor inside a <p class="pvo-intro-p">.     Toler
+
+### Community 1200 - "Community 1200"
+Cohesion: 1.0
+Nodes (1): Insert cluster-accordion JS inside the existing <script> block, before     the `
+
+### Community 1201 - "Community 1201"
+Cohesion: 1.0
+Nodes (1): Remove blank lines inside <style> and <script> blocks (wpautop trap).      wpaut
+
+### Community 1202 - "Community 1202"
+Cohesion: 1.0
+Nodes (1): Template base = pages/luce_testo.html (luce-fisso validated WP deploy).     Stra
+
+### Community 1203 - "Community 1203"
+Cohesion: 1.0
+Nodes (1): Rebuild mobile podium markup from data. Layout:     - highlighted card (full-wid
+
+### Community 1204 - "Community 1204"
+Cohesion: 1.0
+Nodes (1): Desktop badge row (overlay sibling di ppn-podium). Ordine visuale     post-reord
+
+### Community 1205 - "Community 1205"
+Cohesion: 1.0
+Nodes (1): Rewrite broken/hardcoded links inside <ppn-intro> for gas combos.      Replace `
+
+### Community 1206 - "Community 1206"
+Cohesion: 1.0
+Nodes (1): Ensure .pvo-testo typographic rule enforces font-family:inherit !important.
+
+### Community 1207 - "Community 1207"
+Cohesion: 1.0
+Nodes (1): Check hex colours inside <style> blocks only, excluding <svg> regions.      Hex
+
+### Community 1208 - "Community 1208"
+Cohesion: 1.0
+Nodes (1): FAQ accordion (blocco 10) must NOT be in codice_testo.
+
+### Community 1209 - "Community 1209"
+Cohesion: 1.0
+Nodes (1): Lightweight fallback if jsonschema not installed.     Covers required fields, en
+
+### Community 1210 - "Community 1210"
+Cohesion: 1.0
+Nodes (1): 02b_scrape_youtube_positive.py Booster commenti YouTube con query positive-bias
+
+### Community 1211 - "Community 1211"
+Cohesion: 1.0
+Nodes (1): 04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt
+
+### Community 1212 - "Community 1212"
+Cohesion: 1.0
+Nodes (1): 02_scrape_youtube.py Cerca video italiani su energia elettrica e scarica i comme
+
+### Community 1213 - "Community 1213"
+Cohesion: 1.0
+Nodes (1): Cerca video YouTube per keyword, ritorna lista di {url, title, channel}.
+
+### Community 1214 - "Community 1214"
+Cohesion: 1.0
+Nodes (1): Scarica commenti top-level di un video via yt-dlp.
+
+### Community 1215 - "Community 1215"
+Cohesion: 1.0
+Nodes (1): 01_scrape_reddit.py Scrapa Reddit su energia elettrica fisso/variabile via Apify
+
+### Community 1216 - "Community 1216"
+Cohesion: 1.0
+Nodes (1): 10_clean_external.py Pulisce i CSV prodotti da scraper esterni (Kimi/DeepSeek) i
+
+### Community 1217 - "Community 1217"
+Cohesion: 1.0
+Nodes (1): Carica (text_norm[:120], author) dal sheet MAIN del fornitore.
+
+### Community 1218 - "Community 1218"
+Cohesion: 1.0
+Nodes (1): 04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo
+
+### Community 1219 - "Community 1219"
+Cohesion: 1.0
+Nodes (1): 06_clean.py Pulisce e filtra i commenti raw per produrre cleaned.json per fornit
+
+### Community 1220 - "Community 1220"
+Cohesion: 1.0
+Nodes (1): Conta quante keyword energia compaiono nel testo (case-insensitive).
+
+### Community 1221 - "Community 1221"
+Cohesion: 1.0
+Nodes (1): True se il commento è prevalentemente domanda (più ? che . e !).
+
+### Community 1222 - "Community 1222"
+Cohesion: 1.0
+Nodes (1): True se commento è aggressivo/rant senza contenuto costruttivo.
+
+### Community 1223 - "Community 1223"
+Cohesion: 1.0
+Nodes (1): True se commento è opinione breve senza dettaglio utile per landing.
+
+### Community 1224 - "Community 1224"
+Cohesion: 1.0
+Nodes (1): Check supplier mention in text OR source context (e.g. video title).
+
+### Community 1225 - "Community 1225"
+Cohesion: 1.0
+Nodes (1): 13_build_candidate_xlsx.py Costruisce to_append.xlsx per ogni fornitore Fase 2:
+
+### Community 1226 - "Community 1226"
+Cohesion: 1.0
+Nodes (1): 07_cluster.py Clusterizza i commenti cleaned.json per fornitore.  Cluster:   PRE
+
+### Community 1227 - "Community 1227"
+Cohesion: 1.0
+Nodes (1): 01b_scrape_reddit_iren.py Reddit boost per Iren con subreddit territoriali (Iren
+
+### Community 1228 - "Community 1228"
+Cohesion: 1.0
+Nodes (1): 14_append_to_master.py Append righe da to_append.xlsx (post-QA umana) a MAIN SCR
+
+### Community 1229 - "Community 1229"
+Cohesion: 1.0
+Nodes (1): Carica (text_norm[:120], author_lower) da sheet MAIN del fornitore.
+
+### Community 1230 - "Community 1230"
+Cohesion: 1.0
+Nodes (1): Trova la riga con la formula =SUM(...) in colonna F. Ritorna None se non c'è.
+
+### Community 1231 - "Community 1231"
+Cohesion: 1.0
+Nodes (1): 04b_scrape_fb_group.py Scrapa post da gruppi Facebook pubblici via apify/faceboo
+
+### Community 1232 - "Community 1232"
+Cohesion: 1.0
+Nodes (1): Costruisce mapping supplier → regex compilata (match case-insensitive).
+
+### Community 1233 - "Community 1233"
+Cohesion: 1.0
+Nodes (1): 04d_scrape_fb_pages_public.py Scrape pagine FB pubbliche ufficiali fornitori SEN
+
+### Community 1234 - "Community 1234"
+Cohesion: 1.0
+Nodes (1): 12_scrape_curated_urls.py Scrapa Reddit + YouTube partendo da URL curati (CSV da
+
+### Community 1235 - "Community 1235"
+Cohesion: 1.0
+Nodes (1): Merge tutti i CSV url_curation_*.csv (kimi, deepseek, ecc.). Dedup su url.
+
+### Community 1236 - "Community 1236"
+Cohesion: 1.0
+Nodes (1): 03_scrape_x.py Scrapa tweet italiani su energia elettrica fisso/variabile via Ap
+
+### Community 1237 - "Community 1237"
+Cohesion: 1.0
+Nodes (1): Map raw fornitore string to target name, or None.
+
+### Community 1238 - "Community 1238"
+Cohesion: 1.0
+Nodes (1): Build PIVA→denominazione map from all CSV PLACET files.
+
+### Community 1239 - "Community 1239"
+Cohesion: 1.0
+Nodes (1): Parse XML MLIBERO file → list of offer dicts.
+
+### Community 1240 - "Community 1240"
+Cohesion: 1.0
+Nodes (1): Parse CSV PLACET file → list of offer dicts.
+
+### Community 1241 - "Community 1241"
+Cohesion: 1.0
+Nodes (1): Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis
+
+### Community 1242 - "Community 1242"
+Cohesion: 1.0
+Nodes (1): Given list of offer snapshots (sorted by date), detect which fields changed.
+
+### Community 1243 - "Community 1243"
+Cohesion: 1.0
+Nodes (1): Render timeline table for one offer.
+
+### Community 1244 - "Community 1244"
+Cohesion: 1.0
+Nodes (1): Render single offer card HTML.
+
+### Community 1245 - "Community 1245"
+Cohesion: 1.0
+Nodes (1): changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp
+
+### Community 1246 - "Community 1246"
+Cohesion: 1.0
+Nodes (1): Group changed offers by fornitori target list.
+
+### Community 1247 - "Community 1247"
+Cohesion: 1.0
+Nodes (1): Normalize text to slug-like form for matching.
+
+### Community 1248 - "Community 1248"
+Cohesion: 1.0
+Nodes (1): Build mapping from slug → canonical supplier name.
+
+### Community 1249 - "Community 1249"
+Cohesion: 1.0
+Nodes (1): Match a URL slug to a supplier name. Returns best match or None.
+
+### Community 1250 - "Community 1250"
+Cohesion: 1.0
+Nodes (1): Compare offers for a single supplier across both snapshots.
+
+### Community 1251 - "Community 1251"
+Cohesion: 1.0
+Nodes (1): Generate per-supplier HTML report.
+
+### Community 1252 - "Community 1252"
+Cohesion: 1.0
+Nodes (1): Return matched offers ranked best-first.
+
+### Community 1253 - "Community 1253"
+Cohesion: 1.0
+Nodes (1): Check if the page has a luce section (look at codice_intro.html).
+
+### Community 1254 - "Community 1254"
+Cohesion: 1.0
+Nodes (1): Parse D file → list of dual offers.
+
+### Community 1255 - "Community 1255"
+Cohesion: 1.0
+Nodes (1): Extract prices unit-based (more robust than MACROAREA-based):     - ccv: any Com
+
+### Community 1256 - "Community 1256"
+Cohesion: 1.0
+Nodes (1): Stream-parse to extract prices for codes in target_codes only.
+
+### Community 1257 - "Community 1257"
+Cohesion: 1.0
+Nodes (1): Parse E/G mlibero XML. Returns list of offer dicts with full components.
+
+### Community 1258 - "Community 1258"
+Cohesion: 1.0
+Nodes (1): Parse E/G PLACET CSV. Returns offers + piva→denominazione map.
+
+### Community 1259 - "Community 1259"
+Cohesion: 1.0
+Nodes (1): Score an ARERA offer against a papernest query. Higher = better.
+
+### Community 1260 - "Community 1260"
+Cohesion: 1.0
+Nodes (1): Step 0 — Classify pages by intent + score + assign CTA pattern + select top 150
+
+### Community 1261 - "Community 1261"
+Cohesion: 1.0
+Nodes (1): Step 1 — SEO × Biz analysis on 407 URLs from cluster report Input:   - input2/ct
+
+### Community 1262 - "Community 1262"
+Cohesion: 1.0
+Nodes (1): Normalize URL for cross-dataset matching (GSC has www+https, KPI has no proto/ww
+
+### Community 1263 - "Community 1263"
+Cohesion: 1.0
+Nodes (1): Return (action_code, quadrant, priority). Lower priority number = higher urgency
+
+### Community 1264 - "Community 1264"
+Cohesion: 1.0
+Nodes (1): Open CSV con encoding auto: UTF-16 (Ahrefs) o UTF-8 (GSC).
+
+### Community 1265 - "Community 1265"
+Cohesion: 1.0
+Nodes (1): True se kw passa stop-list e ha almeno un keep pattern.
+
+### Community 1266 - "Community 1266"
+Cohesion: 1.0
+Nodes (1): Mappa kw → candidate URL slug.     Ritorna chiave URL (es. 'luce_fisso') o None
+
+### Community 1267 - "Community 1267"
+Cohesion: 1.0
+Nodes (1): Per ogni keyword unica → dict con:       volume, kd, ppn_pos, ppn_traffic,
+
+### Community 1268 - "Community 1268"
+Cohesion: 1.0
+Nodes (1): Opportunity score di una singola kw.
+
+### Community 1269 - "Community 1269"
+Cohesion: 1.0
+Nodes (1): Mappa ogni kw all'URL key. Ritorna {url_key: [(kw, data, score), ...]}.
+
+### Community 1270 - "Community 1270"
+Cohesion: 1.0
+Nodes (1): Per ogni URL key → dict con score totale + intent bonus + dati aggregati.
+
+### Community 1271 - "Community 1271"
+Cohesion: 1.0
+Nodes (1): Rimuove URL con overlap orizzontale > threshold.     Tieni quella con score più
+
+### Community 1272 - "Community 1272"
+Cohesion: 1.0
+Nodes (1): Regola parent/child verticale:       - parent_score > sum(children) → solo paren
+
+### Community 1273 - "Community 1273"
+Cohesion: 1.0
+Nodes (1): Minimal YAML loader (no PyYAML dependency). Handles only our config.
+
+### Community 1274 - "Community 1274"
+Cohesion: 1.0
+Nodes (1): Pick snapshot date: CLI > config default > latest dir in arera_dir.
+
+### Community 1275 - "Community 1275"
+Cohesion: 1.0
+Nodes (1): Return the 'main' volumetric component (kWh/Smc) from an ARERA offer.      Per M
+
+### Community 1276 - "Community 1276"
+Cohesion: 1.0
+Nodes (1): Group offer components by fascia key. Only volumetric (€/kWh or €/Smc).      For
+
+### Community 1277 - "Community 1277"
+Cohesion: 1.0
+Nodes (1): Return €/anno quota fissa from offer components, or None.
+
+### Community 1278 - "Community 1278"
+Cohesion: 1.0
+Nodes (1): Build {(provider_simplified, commodity, nn): entry} from CSV WP rows.      entry
+
+### Community 1279 - "Community 1279"
+Cohesion: 1.0
+Nodes (1): Index ARERA offers by (commodity, supplier_token) for fast filtered lookup.
+
+### Community 1280 - "Community 1280"
+Cohesion: 1.0
+Nodes (1): Return ARERA offers matching the entry's supplier (any shared sig token).      D
+
+### Community 1281 - "Community 1281"
+Cohesion: 1.0
+Nodes (1): Run fuzzy matching and classify every costanti entry.      Returns a dict with k
+
+### Community 1282 - "Community 1282"
+Cohesion: 1.0
+Nodes (1): Minimal YAML loader (same as 01_build_report.py).
+
+### Community 1283 - "Community 1283"
+Cohesion: 1.0
+Nodes (1): Apply `changed` entries to rows in-place (rows is already a deep copy).      Ret
+
+### Community 1284 - "Community 1284"
+Cohesion: 1.0
+Nodes (1): Generate new rows for `added` entries.      Returns (new_rows, added_info, new_m
+
+### Community 1285 - "Community 1285"
+Cohesion: 1.0
+Nodes (1): Write a CSV with only the updated rows + extra 'old_k' column for diff.
+
+### Community 1286 - "Community 1286"
+Cohesion: 1.0
+Nodes (1): Run 5 self-check criteria. Returns list of (name, pass, detail).
+
+### Community 1287 - "Community 1287"
+Cohesion: 1.0
+Nodes (1): Naming pattern per nuove costanti WP.  Pattern: IT_[provider]_[NRJ|GAS]_[NN]_[fa
+
+### Community 1288 - "Community 1288"
+Cohesion: 1.0
+Nodes (1): Derive simplified supplier name for use in Title.      Logic:         1. If `kno
+
+### Community 1289 - "Community 1289"
+Cohesion: 1.0
+Nodes (1): Return next NN for (provider, commodity), 2-digit zero-padded.      Mutates `pro
+
+### Community 1290 - "Community 1290"
+Cohesion: 1.0
+Nodes (1): Return True if `provider` is already used by a DIFFERENT display name.      Call
+
+### Community 1291 - "Community 1291"
+Cohesion: 1.0
+Nodes (1): # NOTE: "gas", "luce", "power", "italia" are INTENTIONALLY kept — they
+
+### Community 1292 - "Community 1292"
+Cohesion: 1.0
+Nodes (1): Text normalization + fuzzy matching for offer names.  Estratto da work/arera/202
+
+### Community 1293 - "Community 1293"
+Cohesion: 1.0
+Nodes (1): Normalize: NFKD, lowercase, alphanumeric only, collapsed whitespace.
+
+### Community 1294 - "Community 1294"
+Cohesion: 1.0
+Nodes (1): Tokenize a normalized string, dropping stopwords.
+
+### Community 1295 - "Community 1295"
+Cohesion: 1.0
+Nodes (1): Score an offer name against a query. Higher = better.      Combines:       - Jac
+
+### Community 1296 - "Community 1296"
+Cohesion: 1.0
+Nodes (1): Return (score, offer) for the best candidate above min_score, or None.      Each
+
+### Community 1297 - "Community 1297"
+Cohesion: 1.0
+Nodes (1): Return cached fields for a name+supplier pair (used in fast scoring loops).
+
+### Community 1298 - "Community 1298"
+Cohesion: 1.0
+Nodes (1): Fast version of score_match using pre-computed token sets/squashes.      q_cache
+
+### Community 1299 - "Community 1299"
+Cohesion: 1.0
+Nodes (1): CSV WP costanti I/O: load/save + Title parsing.  CSV ha 20 colonne (A-T):     0=
+
+### Community 1300 - "Community 1300"
+Cohesion: 1.0
+Nodes (1): Parse a Title string. Returns None if pattern doesn't match.      Example:
+
+### Community 1301 - "Community 1301"
+Cohesion: 1.0
+Nodes (1): Build a Title string from components.      fascia="unica" (for gas) → no fascia
+
+### Community 1302 - "Community 1302"
+Cohesion: 1.0
+Nodes (1): Load the costanti CSV. Returns (header, rows).
+
+### Community 1303 - "Community 1303"
+Cohesion: 1.0
+Nodes (1): Save rows to CSV with standard quoting.
+
+### Community 1304 - "Community 1304"
+Cohesion: 1.0
+Nodes (1): Build dict: Title_price → list of row indices.      Una stessa Title può apparir
+
+### Community 1305 - "Community 1305"
+Cohesion: 1.0
+Nodes (1): Build (provider_display→provider_simplified, simplified→display) maps.      Deri
+
+### Community 1306 - "Community 1306"
+Cohesion: 1.0
+Nodes (1): Return the set of simplified provider names used by MULTIPLE DISTINCT     suppli
+
+### Community 1307 - "Community 1307"
+Cohesion: 1.0
+Nodes (1): For each (provider_simplified, commodity), return max NN seen.
+
+### Community 1308 - "Community 1308"
+Cohesion: 1.0
+Nodes (1): Return max numeric ID in a column (B or H), ignoring empty/non-numeric cells.
+
+### Community 1309 - "Community 1309"
+Cohesion: 1.0
+Nodes (1): ARERA Portale Offerte parsers (PLACET CSV + MLIBERO XML).  Estratto da work/arer
+
+### Community 1310 - "Community 1310"
+Cohesion: 1.0
+Nodes (1): Derive a supplier display name from a website URL.      Returns empty string if
+
+### Community 1311 - "Community 1311"
+Cohesion: 1.0
+Nodes (1): Parse an ARERA MLIBERO XML file. `source` is e.g. "E_MLIBERO".
+
+### Community 1312 - "Community 1312"
+Cohesion: 1.0
+Nodes (1): Parse an ARERA PLACET CSV. Returns (offers, piva_to_denominazione).
+
+### Community 1313 - "Community 1313"
+Cohesion: 1.0
+Nodes (1): Load all 4 ARERA files from a snapshot directory and return a flat list.
+
+### Community 1314 - "Community 1314"
+Cohesion: 1.0
+Nodes (1): Price parsing and formatting.  Conversione tra formato italiano (virgola) e floa
+
+### Community 1315 - "Community 1315"
+Cohesion: 1.0
+Nodes (1): Parse a price string into (value, kind, unit).      Returns:         value: floa
+
+### Community 1316 - "Community 1316"
+Cohesion: 1.0
+Nodes (1): Format a price for colonna K of the costanti CSV (italian format).      commodit
+
+### Community 1317 - "Community 1317"
+Cohesion: 1.0
+Nodes (1): Format a price for colonne L, M, N of the costanti CSV.      Regole:         fis
+
+### Community 1318 - "Community 1318"
+Cohesion: 1.0
+Nodes (1): Format a CCV annuale value for colonna Q. Returns '0 €' if None.
+
+### Community 1319 - "Community 1319"
+Cohesion: 1.0
+Nodes (1): Format a CCV mensile value for colonna R (annual / 12).
+
+### Community 1320 - "Community 1320"
+Cohesion: 1.0
+Nodes (1): Float comparison with tolerance. None == None, None != number.
+
+### Community 1321 - "Community 1321"
+Cohesion: 1.0
+Nodes (1): 04_clean.py Pulisce e normalizza i raw data da Reddit, YouTube e X. Output: proc
+
+### Community 1322 - "Community 1322"
+Cohesion: 1.0
+Nodes (1): Restituisce True se il testo menziona almeno un termine della scelta energetica.
+
+### Community 1323 - "Community 1323"
+Cohesion: 1.0
+Nodes (1): Ricerca Reddit per keyword.
+
+### Community 1324 - "Community 1324"
+Cohesion: 1.0
+Nodes (1): Scrapa i post più recenti di un subreddit direttamente.
+
+### Community 1325 - "Community 1325"
+Cohesion: 1.0
+Nodes (1): 05_analyze.py Prepara i commenti in batch da classificare in conversazione con C
+
+### Community 1326 - "Community 1326"
+Cohesion: 1.0
+Nodes (1): 06_report.py Genera il report finale: summary, verbatim e insight per Papernest.
+
+### Community 1327 - "Community 1327"
+Cohesion: 1.0
+Nodes (1): Storage and file I/O utilities for the sentiment pipeline.
+
+### Community 1328 - "Community 1328"
+Cohesion: 1.0
+Nodes (1): Create all required directories if they don't exist.
+
+### Community 1329 - "Community 1329"
+Cohesion: 1.0
+Nodes (1): Load posts from posts.json.
+
+### Community 1330 - "Community 1330"
+Cohesion: 1.0
+Nodes (1): Save posts list back to posts.json.
+
+### Community 1331 - "Community 1331"
+Cohesion: 1.0
+Nodes (1): Add new URLs to posts.json, skipping duplicates. Returns updated list.
+
+### Community 1332 - "Community 1332"
+Cohesion: 1.0
+Nodes (1): Load processing registry.
+
+### Community 1333 - "Community 1333"
+Cohesion: 1.0
+Nodes (1): Add an entry to the processing registry.
+
+### Community 1334 - "Community 1334"
+Cohesion: 1.0
+Nodes (1): Configure logging to file and console.
+
+### Community 1335 - "Community 1335"
+Cohesion: 1.0
+Nodes (1): Apify API tools for Instagram comment scraping.
+
+### Community 1336 - "Community 1336"
+Cohesion: 1.0
+Nodes (1): Initialize Apify client with token from .env.
+
+### Community 1337 - "Community 1337"
+Cohesion: 1.0
+Nodes (1): Extract Instagram post shortcode from URL.
+
+### Community 1338 - "Community 1338"
+Cohesion: 1.0
+Nodes (1): Scrape comments from a single Instagram post via Apify.      Returns list of com
+
+### Community 1339 - "Community 1339"
+Cohesion: 1.0
+Nodes (1): Scrape comments for all posts, skipping already scraped ones.      Args:
+
+### Community 1340 - "Community 1340"
+Cohesion: 1.0
+Nodes (1): Detect language, return 'fr'/'en' or None.
+
+### Community 1341 - "Community 1341"
+Cohesion: 1.0
+Nodes (1): Check if comment matches spam patterns.
+
+### Community 1342 - "Community 1342"
+Cohesion: 1.0
+Nodes (1): Check if comment is only emojis/symbols.
+
+### Community 1343 - "Community 1343"
+Cohesion: 1.0
+Nodes (1): Process all raw JSON files into a cleaned DataFrame.
+
+### Community 1344 - "Community 1344"
+Cohesion: 1.0
+Nodes (1): Add a hyperlink to a paragraph.
+
+### Community 1345 - "Community 1345"
+Cohesion: 1.0
+Nodes (1): Add a run to a paragraph.
+
+### Community 1346 - "Community 1346"
+Cohesion: 1.0
+Nodes (1): Add a paragraph with mixed bold/normal/hyperlink segments.     segments: list of
+
+### Community 1347 - "Community 1347"
+Cohesion: 1.0
+Nodes (1): Build DOCX for off-page article: bonus condizionatori 2026.
+
+### Community 1348 - "Community 1348"
+Cohesion: 1.0
+Nodes (1): segments: list of tuples (kind, text, [url])     kind: 'plain', 'bold', 'link',
+
+### Community 1349 - "Community 1349"
+Cohesion: 1.0
+Nodes (1): Add paragraph with mixed segments: ('text', 'text'), ('text', 'bold'), ('text',
+
+### Community 1350 - "Community 1350"
+Cohesion: 1.0
+Nodes (1): Add bullet list items
+
+### Community 1351 - "Community 1351"
+Cohesion: 1.0
+Nodes (1): segments: list of (text, 'text'|'bold'|'link', url_if_link)
+
+### Community 1352 - "Community 1352"
+Cohesion: 1.0
+Nodes (1): Check text for potential prompt injection patterns. Returns list of warnings.
+
+### Community 1353 - "Community 1353"
+Cohesion: 1.0
+Nodes (1): Sanitize HTML content. Returns (cleaned, removals).
+
+### Community 1354 - "Community 1354"
+Cohesion: 1.0
+Nodes (1): Sanitize XML content. Returns (cleaned, removals).
+
+### Community 1355 - "Community 1355"
+Cohesion: 1.0
+Nodes (1): Sanitize CSV content. Returns (cleaned, removals).
+
+### Community 1356 - "Community 1356"
+Cohesion: 1.0
+Nodes (1): Sanitize a single file. Returns report dict.
+
+### Community 1357 - "Community 1357"
+Cohesion: 1.0
+Nodes (1): Run sanitize.py on a single sample, cleaned copy goes to out_dir.
+
+### Community 1358 - "Community 1358"
+Cohesion: 1.0
+Nodes (1): Extract the primary price for sorting. Lower = cheaper.
+
+### Community 1359 - "Community 1359"
+Cohesion: 1.0
+Nodes (1): Parse E_PLACET or G_PLACET CSV. Returns list of offer dicts + piva_map entries.
+
+### Community 1360 - "Community 1360"
+Cohesion: 1.0
+Nodes (1): Parse E_MLIBERO or G_MLIBERO XML. Returns list of offer dicts.
+
+### Community 1361 - "Community 1361"
+Cohesion: 1.0
+Nodes (1): Format prices dict as HTML table cells.
+
+### Community 1362 - "Community 1362"
+Cohesion: 1.0
+Nodes (1): Format price deltas as HTML.
+
+### Community 1363 - "Community 1363"
+Cohesion: 1.0
+Nodes (1): Generate complete HTML report.
+
+### Community 1364 - "Community 1364"
+Cohesion: 1.0
+Nodes (1): Collect .csv and .xml files from a directory.
+
+### Community 1365 - "Community 1365"
+Cohesion: 1.0
+Nodes (1): Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro
+
+### Community 1366 - "Community 1366"
+Cohesion: 1.0
+Nodes (1): Yield (route_id, primary_path, extra_paths) for each real row.      primary_path
+
+### Community 1367 - "Community 1367"
+Cohesion: 1.0
+Nodes (1): Return None if OK, error message otherwise.
+
+### Community 1368 - "Community 1368"
+Cohesion: 1.0
+Nodes (1): Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before
+
+### Community 1369 - "Community 1369"
+Cohesion: 1.0
+Nodes (1): Contract check: outreach data.json — used by outreach-planner and outreach-engin
+
+### Community 1370 - "Community 1370"
+Cohesion: 1.0
+Nodes (1): Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag
+
+### Community 1371 - "Community 1371"
+Cohesion: 1.0
+Nodes (1): Run all contract checks. Exit 0 if all pass, exit 1 if any fail.
+
+### Community 1372 - "Community 1372"
+Cohesion: 1.0
+Nodes (1): Determine recommended action based on priority score and intent.
+
+### Community 1373 - "Community 1373"
+Cohesion: 1.0
+Nodes (1): Format value for Excel — None becomes empty string.
+
+### Community 1374 - "Community 1374"
+Cohesion: 1.0
+Nodes (1): Priority score 0-100 based on volume, KD, position, intent, CPC.
+
+### Community 1375 - "Community 1375"
+Cohesion: 1.0
+Nodes (1): Check required input files exist.
+
+### Community 1376 - "Community 1376"
+Cohesion: 1.0
+Nodes (1): Load GSC export CSV. Returns list of keyword dicts.
+
+### Community 1377 - "Community 1377"
+Cohesion: 1.0
+Nodes (1): Load Ahrefs Keyword Explorer export.
+
+### Community 1378 - "Community 1378"
+Cohesion: 1.0
+Nodes (1): Load Ahrefs Content Gap export. Marks as content_gap=True.
+
+### Community 1379 - "Community 1379"
+Cohesion: 1.0
+Nodes (1): Load papernest.it organic keywords (Fixa Time filtered). Optional source.
+
+### Community 1380 - "Community 1380"
+Cohesion: 1.0
+Nodes (1): Merge all sources, deduplicate by keyword, enrich fields.
+
+### Community 1381 - "Community 1381"
+Cohesion: 1.0
+Nodes (1): Return estimated CTR for a given ranking position.
+
+### Community 1382 - "Community 1382"
+Cohesion: 1.0
+Nodes (1): Build list of technical SEO checks with recommended values.
+
+### Community 1383 - "Community 1383"
+Cohesion: 1.0
+Nodes (1): Build 30/60/90 day forecast from GSC baseline + CTR curve model.
+
+### Community 1384 - "Community 1384"
+Cohesion: 1.0
+Nodes (1): Fetch URL using httpx. Returns raw bytes or None if blocked.
+
+### Community 1385 - "Community 1385"
+Cohesion: 1.0
+Nodes (1): Extract all heading tags in document order with tag + text.
+
+### Community 1386 - "Community 1386"
+Cohesion: 1.0
+Nodes (1): Extract all JSON-LD script blocks and parse them.
+
+### Community 1387 - "Community 1387"
+Cohesion: 1.0
+Nodes (1): Extract internal and external link anchors.
+
+### Community 1388 - "Community 1388"
+Cohesion: 1.0
+Nodes (1): Count words in visible text content (exclude scripts/styles).
+
+### Community 1389 - "Community 1389"
+Cohesion: 1.0
+Nodes (1): Convert string to float, handling comma decimals. Returns None if empty.
+
+### Community 1390 - "Community 1390"
+Cohesion: 1.0
+Nodes (1): Detect if offer is fixed (fissa) or variable (variabile) price.
+
+### Community 1391 - "Community 1391"
+Cohesion: 1.0
+Nodes (1): Return True if prices dict has a non-zero F91 different from F1.
+
+### Community 1392 - "Community 1392"
+Cohesion: 1.0
+Nodes (1): Return a namespaced tag string.
+
+### Community 1393 - "Community 1393"
+Cohesion: 1.0
+Nodes (1): Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.
+
+### Community 1394 - "Community 1394"
+Cohesion: 1.0
+Nodes (1): Return True if the CSV row belongs to Plenitude Fixa Time.
+
+### Community 1395 - "Community 1395"
+Cohesion: 1.0
+Nodes (1): Return True if CSV offer has F91 band (biorario).
+
+### Community 1396 - "Community 1396"
+Cohesion: 1.0
+Nodes (1): Parse the ARERA CSV and extract Plenitude Fixa Time offers.
+
+### Community 1397 - "Community 1397"
+Cohesion: 1.0
+Nodes (1): Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n
+
+### Community 1398 - "Community 1398"
+Cohesion: 1.0
+Nodes (1): Converte DD/MM/YYYY in YYYY-MM-DD per schema.org priceValidUntil.
+
+### Community 1399 - "Community 1399"
+Cohesion: 1.0
+Nodes (1): Genera un nodo Offer per una singola variante luce (bioraria o monoraria).
+
+### Community 1400 - "Community 1400"
+Cohesion: 1.0
+Nodes (1): Genera il nodo Product per Plenitude Fixa Time Luce con array di Offer (bio + mo
+
+### Community 1401 - "Community 1401"
+Cohesion: 1.0
+Nodes (1): Genera il nodo Product per Plenitude Fixa Time Gas (prezzo fornito manualmente).
+
+### Community 1402 - "Community 1402"
+Cohesion: 1.0
+Nodes (1): Build FAQPage schema. Aggiunge FAQ su gas se non già presenti.
+
+### Community 1403 - "Community 1403"
+Cohesion: 1.0
+Nodes (1): Controlli di base sullo schema generato.
+
+### Community 1404 - "Community 1404"
+Cohesion: 1.0
+Nodes (1): Extract FAQ questions from informational keywords.
+
+### Community 1405 - "Community 1405"
+Cohesion: 1.0
+Nodes (1): Generate a brief answer hint for the content writer.
+
+### Community 1406 - "Community 1406"
+Cohesion: 1.0
+Nodes (1): Get top-N keywords for a specific cluster.
+
+### Community 1407 - "Community 1407"
+Cohesion: 1.0
+Nodes (1): Build recommended content section structure.
+
+### Community 1408 - "Community 1408"
+Cohesion: 1.0
+Nodes (1): Build the recommended H-tag hierarchy.
+
+### Community 1409 - "Community 1409"
+Cohesion: 1.0
+Nodes (1): Generate H3 subsection suggestions for a given H2 section.
+
+### Community 1410 - "Community 1410"
+Cohesion: 1.0
+Nodes (1): Check which required entities are covered in content plan.
+
+### Community 1411 - "Community 1411"
+Cohesion: 1.0
+Nodes (1): Suggest internal link opportunities.
+
+### Community 1412 - "Community 1412"
+Cohesion: 1.0
+Nodes (1): Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).
+
+### Community 1413 - "Community 1413"
+Cohesion: 1.0
+Nodes (1): Write rows as comma-separated UTF-8 CSV.
+
+### Community 1414 - "Community 1414"
+Cohesion: 1.0
+Nodes (1): Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent
+
+### Community 1415 - "Community 1415"
+Cohesion: 1.0
+Nodes (1): Find a file inside a subdirectory matching a pattern.
+
+### Community 1416 - "Community 1416"
+Cohesion: 1.0
+Nodes (1): Find the first column index whose lowercased name contains all given keywords.
+
+### Community 1417 - "Community 1417"
+Cohesion: 1.0
+Nodes (1): Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.
+
+### Community 1418 - "Community 1418"
+Cohesion: 1.0
+Nodes (1): Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD
+
+### Community 1419 - "Community 1419"
+Cohesion: 1.0
+Nodes (1): Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,
+
+### Community 1420 - "Community 1420"
+Cohesion: 1.0
+Nodes (1): Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write
+
+### Community 1421 - "Community 1421"
+Cohesion: 1.0
+Nodes (1): Offer config loader for the multi-offer scheda-offerta pipeline.  Each offer liv
+
+### Community 1422 - "Community 1422"
+Cohesion: 1.0
+Nodes (1): Load the offer config and resolve per-offer paths.      If offer_folder is None,
+
+### Community 1423 - "Community 1423"
+Cohesion: 1.0
+Nodes (1): Add the standard --offer argument to an argparse parser.
+
+### Community 1424 - "Community 1424"
+Cohesion: 1.0
+Nodes (1): Shared utilities for the scheda-offerta pipeline.
+
+### Community 1425 - "Community 1425"
+Cohesion: 1.0
+Nodes (1): Genera le istruzioni audit per una singola offerta.
+
+### Community 1426 - "Community 1426"
+Cohesion: 1.0
+Nodes (1): Extract significant keywords from title (lowercase, no stopwords, len >= 3).
+
+### Community 1427 - "Community 1427"
+Cohesion: 1.0
+Nodes (1): migliori gas.html (raw export)
+
+### Community 1428 - "Community 1428"
+Cohesion: 1.0
+Nodes (1): Jaccard horizontal anti-overlap rule (>30% threshold)
+
+### Community 1429 - "Community 1429"
+Cohesion: 1.0
+Nodes (1): Anti-cannibalization parent/child verticale rule
+
+### Community 1430 - "Community 1430"
+Cohesion: 1.0
+Nodes (1): SUMMARY_external cleaning
+
+### Community 1431 - "Community 1431"
+Cohesion: 1.0
+Nodes (1): Pipeline SUMMARY 2026-04-28
+
+### Community 1432 - "Community 1432"
+Cohesion: 1.0
+Nodes (1): ALL_COMMENTS aggregati
+
+### Community 1433 - "Community 1433"
+Cohesion: 1.0
+Nodes (1): recensioni-sentiment config.json
+
+### Community 1434 - "Community 1434"
+Cohesion: 1.0
+Nodes (1): Instagram (platform)
+
+### Community 1435 - "Community 1435"
+Cohesion: 1.0
+Nodes (1): twscrape (X scraper)
+
+### Community 1436 - "Community 1436"
 Cohesion: 1.0
 Nodes (1): openpyxl
 
 ## Knowledge Gaps
-- **1469 isolated node(s):** `run_eval.py — run one or all cases against one or all models.  Usage:   python3`, `Replace characters invalid for filenames (none currently, but be safe).`, `Write a DRY stub raw JSON (quality fields null, no real call made).`, `Write a real raw JSON after a live call.     result = {text, input_tokens, outpu`, `build_dashboard_data.py — compile results/raw/*.json into results/index.json.  U` (+1464 more)
+- **1707 isolated node(s):** `Rebuild results/index.json over the curated set = models in the current canonica`, `One-off: fill glm-5.2 stubs with judge scores, then rebuild results/index.json o`, `Assemble a self-contained GPT judge prompt for the 11 glm-5.2 outputs. Embeds: j`, `Merge GPT-5 judge scores into the glm-5.2 panel, then rebuild index.json.  Input`, `Build SCHEMA-2 run stubs for the page-checker-engie-voltura case from the Stage-` (+1702 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 422`** (2 nodes): `runTsc()`, `build.js`
+- **Thin community `Community 615`** (2 nodes): `_rebuild_index.py`, `Rebuild results/index.json over the curated set = models in the current canonica`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 423`** (2 nodes): `vitest.config.ts`, `resolveMaxWorkers()`
+- **Thin community `Community 616`** (2 nodes): `Fill the page-checker run stubs with Opus 4.8 judge scores (panel step 1). Same`, `_apply_judge_pc.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 424`** (2 nodes): `view.test.ts`, `stripAnsi()`
+- **Thin community `Community 617`** (2 nodes): `runTsc()`, `build.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 425`** (2 nodes): `withTempDir()`, `change-parser.test.ts`
+- **Thin community `Community 618`** (2 nodes): `vitest.config.ts`, `resolveMaxWorkers()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 426`** (2 nodes): `skills.test.ts`, `withDefaultGlobalConfig()`
+- **Thin community `Community 619`** (2 nodes): `view.test.ts`, `stripAnsi()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 427`** (2 nodes): `createWorkspaceRoot()`, `legacy-state.test.ts`
+- **Thin community `Community 620`** (2 nodes): `withTempDir()`, `change-parser.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 428`** (2 nodes): `canonical()`, `outputs.test.ts`
+- **Thin community `Community 621`** (2 nodes): `skills.test.ts`, `withDefaultGlobalConfig()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 429`** (2 nodes): `createSchema()`, `graph.test.ts`
+- **Thin community `Community 622`** (2 nodes): `createWorkspaceRoot()`, `legacy-state.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 430`** (2 nodes): `state.test.ts`, `createSchema()`
+- **Thin community `Community 623`** (2 nodes): `canonical()`, `outputs.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 431`** (2 nodes): `workflow.integration.test.ts`, `normalizeBlocked()`
+- **Thin community `Community 624`** (2 nodes): `createSchema()`, `graph.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 432`** (2 nodes): `source-specs-normalization.test.ts`, `getSpecFiles()`
+- **Thin community `Community 625`** (2 nodes): `state.test.ts`, `createSchema()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 433`** (2 nodes): `schema.test.ts`, `isValidSchemaName()`
+- **Thin community `Community 626`** (2 nodes): `workflow.integration.test.ts`, `normalizeBlocked()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 434`** (2 nodes): `validate.test.ts`, `toCrlf()`
+- **Thin community `Community 627`** (2 nodes): `source-specs-normalization.test.ts`, `getSpecFiles()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 435`** (2 nodes): `schema.ts`, `KebabIdentifierSchema()`
+- **Thin community `Community 628`** (2 nodes): `schema.test.ts`, `isValidSchemaName()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 436`** (2 nodes): `getFeedbackSkillTemplate()`, `feedback.ts`
+- **Thin community `Community 629`** (2 nodes): `validate.test.ts`, `toCrlf()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 437`** (2 nodes): `transformToHyphenCommands()`, `command-references.ts`
+- **Thin community `Community 630`** (2 nodes): `schema.ts`, `KebabIdentifierSchema()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 438`** (2 nodes): `shell-detection.ts`, `detectShell()`
+- **Thin community `Community 631`** (2 nodes): `getFeedbackSkillTemplate()`, `feedback.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 439`** (2 nodes): `schemas.ts`, `schemasCommand()`
+- **Thin community `Community 632`** (2 nodes): `transformToHyphenCommands()`, `command-references.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 440`** (2 nodes): `ppn_hero_split_chars()`, `render.php`
+- **Thin community `Community 633`** (2 nodes): `shell-detection.ts`, `detectShell()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 441`** (2 nodes): `Comparison run (add-pun-recency-weights task 4.1): walk-forward with vs without`, `compare_recency.py`
+- **Thin community `Community 634`** (2 nodes): `schemas.ts`, `schemasCommand()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 442`** (2 nodes): `Comparison run (add-pun-entsoe-exog task 4.3): walk-forward with vs without ENTS`, `compare_entsoe.py`
+- **Thin community `Community 635`** (2 nodes): `Stage 00 — validate, fingerprint and load the immutable exports.`, `00_ingest.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 443`** (2 nodes): `Comparison run (add-pun-entsoe-renewables task 5.1): walk-forward with vs withou`, `compare_entsoe_a69.py`
+- **Thin community `Community 636`** (2 nodes): `Stage 01 — map sources onto the shared daily/period vocabulary.`, `01_normalize.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 444`** (2 nodes): `Comparison run (add-pun-holiday-features task 4.1): walk-forward with vs without`, `compare_holiday.py`
+- **Thin community `Community 637`** (2 nodes): `Stage 02 — join cost with attribution, derive metrics and flags.`, `02_analyze.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 445`** (2 nodes): `Comparison run (add-pun-naive-blend task 4.1): ONE walk-forward with the adopted`, `compare_blend.py`
+- **Thin community `Community 638`** (2 nodes): `Stage 03 — write CSV, JSON and the standalone dashboard.`, `03_render.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 446`** (2 nodes): `main()`, `backfill_article_canonical.py`
+- **Thin community `Community 639`** (2 nodes): `main()`, `build_extractor.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 447`** (2 nodes): `Gunicorn config: strip query string from access log so ?k=<token> never lands in`, `gunicorn.conf.py`
+- **Thin community `Community 640`** (2 nodes): `UET()`, `bat.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 448`** (2 nodes): `get_audit()`, `audit.py`
+- **Thin community `Community 641`** (2 nodes): `n()`, `bundle.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 449`** (2 nodes): `main()`, `04_qa_gate.py`
+- **Thin community `Community 642`** (2 nodes): `n`, `chunk-PUU3MDQS.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 450`** (2 nodes): `main()`, `07_push_dashboard.py`
+- **Thin community `Community 643`** (2 nodes): `s()`, `chunk-D5M4AEGZ.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 451`** (2 nodes): `main()`, `04_resolve_dr.py`
+- **Thin community `Community 644`** (2 nodes): `o()`, `chunk-CUFT24QE.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 452`** (2 nodes): `main()`, `mock_dr_gate.py`
+- **Thin community `Community 645`** (2 nodes): `ppn_hero_split_chars()`, `render.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 453`** (2 nodes): `main()`, `record_cost.py`
+- **Thin community `Community 646`** (2 nodes): `Comparison run (add-pun-neighbor-prices): walk-forward on the SAME matrix and or`, `compare_neighbor_prices.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 454`** (2 nodes): `main()`, `run_tail.py`
+- **Thin community `Community 647`** (2 nodes): `Comparison run (add-pun-recency-weights task 4.1): walk-forward with vs without`, `compare_recency.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 455`** (2 nodes): `get_cluster()`, `10_discover_clusters.py`
+- **Thin community `Community 648`** (2 nodes): `Comparison run (add-pun-lgbm-tuning): walk-forward on the SAME matrix and origin`, `compare_tuning.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 456`** (2 nodes): `main()`, `13c_annotate_topic.py`
+- **Thin community `Community 649`** (2 nodes): `Comparison run (add-pun-entsoe-exog task 4.3): walk-forward with vs without ENTS`, `compare_entsoe.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 457`** (2 nodes): `Fallback list of madri linkate dal body del hub /fornitori-energia-elettrica/.`, `hub_links_fallback.py`
+- **Thin community `Community 650`** (2 nodes): `Comparison run (add-pun-entsoe-renewables task 5.1): walk-forward with vs withou`, `compare_entsoe_a69.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 458`** (2 nodes): `normalize()`, `lib_urls.py`
+- **Thin community `Community 651`** (2 nodes): `Comparison run (add-pun-holiday-features task 4.1): walk-forward with vs without`, `compare_holiday.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 459`** (2 nodes): `doGet()`, `apps-script.js`
+- **Thin community `Community 652`** (2 nodes): `Comparison run (add-pun-naive-blend task 4.1): ONE walk-forward with the adopted`, `compare_blend.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 460`** (2 nodes): `replaceConstants()`, `sheet-loader.js`
+- **Thin community `Community 653`** (2 nodes): `Comparison run (add-pun-per-horizon-models): walk-forward on the SAME matrix and`, `compare_per_horizon.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 461`** (2 nodes): `test_generate_research_a2a()`, `test_generate_research.py`
+- **Thin community `Community 654`** (2 nodes): `main()`, `backfill_article_canonical.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 462`** (2 nodes): `main()`, `generate_research.py`
+- **Thin community `Community 655`** (2 nodes): `Gunicorn config: strip query string from access log so ?k=<token> never lands in`, `gunicorn.conf.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 463`** (2 nodes): `main()`, `build_preview.py`
+- **Thin community `Community 656`** (2 nodes): `get_audit()`, `audit.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 464`** (2 nodes): `04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt`, `04c_scrape_fb_comments.py`
+- **Thin community `Community 657`** (2 nodes): `main()`, `04_qa_gate.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 465`** (2 nodes): `04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo`, `04_scrape_facebook.py`
+- **Thin community `Community 658`** (2 nodes): `main()`, `07_push_dashboard.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 466`** (2 nodes): `05_analyze.py Prepara i commenti in batch da classificare in conversazione con C`, `05_analyze.py`
+- **Thin community `Community 659`** (2 nodes): `main()`, `04_resolve_dr.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 467`** (2 nodes): `main()`, `scraper_agent.py`
+- **Thin community `Community 660`** (2 nodes): `main()`, `mock_dr_gate.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 468`** (2 nodes): `main()`, `01_scan_candidates.py`
+- **Thin community `Community 661`** (2 nodes): `main()`, `run_tail.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 469`** (2 nodes): `main()`, `03_preview.py`
+- **Thin community `Community 662`** (2 nodes): `get_cluster()`, `10_discover_clusters.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 470`** (2 nodes): `main()`, `build_team_kit.py`
+- **Thin community `Community 663`** (2 nodes): `main()`, `13c_annotate_topic.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 471`** (2 nodes): `test()`, `test_symlink_flag.js`
+- **Thin community `Community 664`** (2 nodes): `Fallback list of madri linkate dal body del hub /fornitori-energia-elettrica/.`, `hub_links_fallback.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 472`** (2 nodes): `test()`, `test_mcp_shrink.js`
+- **Thin community `Community 665`** (2 nodes): `normalize()`, `lib_urls.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 473`** (2 nodes): `test()`, `test_caveman_init.js`
+- **Thin community `Community 666`** (2 nodes): `doGet()`, `apps-script.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 474`** (2 nodes): `recensioni-sentiment README`, `work/sentiment-energia (sibling project)`
+- **Thin community `Community 667`** (2 nodes): `replaceConstants()`, `sheet-loader.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 475`** (1 nodes): `eslint.config.js`
+- **Thin community `Community 668`** (2 nodes): `test_generate_research_a2a()`, `test_generate_research.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 476`** (1 nodes): `archive.test.ts`
+- **Thin community `Community 669`** (2 nodes): `main()`, `generate_research.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 477`** (1 nodes): `available-tools.test.ts`
+- **Thin community `Community 670`** (2 nodes): `main()`, `build_preview.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 478`** (1 nodes): `project-config.test.ts`
+- **Thin community `Community 671`** (2 nodes): `05_analyze.py Prepara i commenti in batch da classificare in conversazione con C`, `05_analyze.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 479`** (1 nodes): `config-schema.test.ts`
+- **Thin community `Community 672`** (2 nodes): `main()`, `scraper_agent.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 480`** (1 nodes): `planning-home.test.ts`
+- **Thin community `Community 673`** (2 nodes): `main()`, `01_scan_candidates.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 481`** (1 nodes): `profiles.test.ts`
+- **Thin community `Community 674`** (2 nodes): `main()`, `03_preview.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 482`** (1 nodes): `validation.enriched-messages.test.ts`
+- **Thin community `Community 675`** (2 nodes): `main()`, `extract_facts.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 483`** (1 nodes): `legacy-cleanup.test.ts`
+- **Thin community `Community 676`** (2 nodes): `test()`, `test_symlink_flag.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 484`** (1 nodes): `global-config.test.ts`
+- **Thin community `Community 677`** (2 nodes): `test()`, `test_mcp_shrink.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 485`** (1 nodes): `list.test.ts`
+- **Thin community `Community 678`** (2 nodes): `test()`, `test_caveman_init.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 486`** (1 nodes): `validation.test.ts`
+- **Thin community `Community 679`** (2 nodes): `parse()`, `parse_provider_comments.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 487`** (1 nodes): `requirement-blocks.test.ts`
+- **Thin community `Community 680`** (2 nodes): `field()`, `parse_enel_comments.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 488`** (1 nodes): `markdown-parser.test.ts`
+- **Thin community `Community 681`** (2 nodes): `recensioni-sentiment README`, `work/sentiment-energia (sibling project)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 489`** (1 nodes): `completion-provider.test.ts`
+- **Thin community `Community 682`** (1 nodes): `eslint.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 490`** (1 nodes): `bash-generator.test.ts`
+- **Thin community `Community 683`** (1 nodes): `archive.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 491`** (1 nodes): `fish-generator.test.ts`
+- **Thin community `Community 684`** (1 nodes): `available-tools.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 492`** (1 nodes): `powershell-generator.test.ts`
+- **Thin community `Community 685`** (1 nodes): `project-config.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 493`** (1 nodes): `zsh-generator.test.ts`
+- **Thin community `Community 686`** (1 nodes): `config-schema.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 494`** (1 nodes): `fish-installer.test.ts`
+- **Thin community `Community 687`** (1 nodes): `planning-home.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 495`** (1 nodes): `bash-installer.test.ts`
+- **Thin community `Community 688`** (1 nodes): `profiles.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 496`** (1 nodes): `zsh-installer.test.ts`
+- **Thin community `Community 689`** (1 nodes): `validation.enriched-messages.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 497`** (1 nodes): `json-converter.test.ts`
+- **Thin community `Community 690`** (1 nodes): `legacy-cleanup.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 498`** (1 nodes): `tool-detection.test.ts`
+- **Thin community `Community 691`** (1 nodes): `global-config.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 499`** (1 nodes): `change-command.list.test.ts`
+- **Thin community `Community 692`** (1 nodes): `list.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 500`** (1 nodes): `change-command.show-validate.test.ts`
+- **Thin community `Community 693`** (1 nodes): `validation.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 501`** (1 nodes): `runtime.test.ts`
+- **Thin community `Community 694`** (1 nodes): `requirement-blocks.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 502`** (1 nodes): `schema.test.ts`
+- **Thin community `Community 695`** (1 nodes): `markdown-parser.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 503`** (1 nodes): `templates.test.ts`
+- **Thin community `Community 696`** (1 nodes): `completion-provider.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 504`** (1 nodes): `resolution.test.ts`
+- **Thin community `Community 697`** (1 nodes): `bash-generator.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 505`** (1 nodes): `types.test.ts`
+- **Thin community `Community 698`** (1 nodes): `fish-generator.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 506`** (1 nodes): `adapters.test.ts`
+- **Thin community `Community 699`** (1 nodes): `powershell-generator.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 507`** (1 nodes): `registry.test.ts`
+- **Thin community `Community 700`** (1 nodes): `zsh-generator.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 508`** (1 nodes): `generator.test.ts`
+- **Thin community `Community 701`** (1 nodes): `fish-installer.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 509`** (1 nodes): `schema.test.ts`
+- **Thin community `Community 702`** (1 nodes): `bash-installer.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 510`** (1 nodes): `resolver.test.ts`
+- **Thin community `Community 703`** (1 nodes): `zsh-installer.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 511`** (1 nodes): `instruction-loader.test.ts`
+- **Thin community `Community 704`** (1 nodes): `json-converter.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 512`** (1 nodes): `command-references.test.ts`
+- **Thin community `Community 705`** (1 nodes): `tool-detection.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 513`** (1 nodes): `change-metadata.test.ts`
+- **Thin community `Community 706`** (1 nodes): `change-command.list.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 514`** (1 nodes): `file-system.test.ts`
+- **Thin community `Community 707`** (1 nodes): `change-command.show-validate.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 515`** (1 nodes): `interactive.test.ts`
+- **Thin community `Community 708`** (1 nodes): `runtime.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 516`** (1 nodes): `change-utils.test.ts`
+- **Thin community `Community 709`** (1 nodes): `schema.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 517`** (1 nodes): `marker-updates.test.ts`
+- **Thin community `Community 710`** (1 nodes): `templates.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 518`** (1 nodes): `shell-detection.test.ts`
+- **Thin community `Community 711`** (1 nodes): `resolution.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 519`** (1 nodes): `workspace-open.test.ts`
+- **Thin community `Community 712`** (1 nodes): `types.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 520`** (1 nodes): `feedback.test.ts`
+- **Thin community `Community 713`** (1 nodes): `adapters.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 521`** (1 nodes): `completion.test.ts`
+- **Thin community `Community 714`** (1 nodes): `registry.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 522`** (1 nodes): `change.interactive-validate.test.ts`
+- **Thin community `Community 715`** (1 nodes): `generator.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 523`** (1 nodes): `spec.interactive-validate.test.ts`
+- **Thin community `Community 716`** (1 nodes): `schema.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 524`** (1 nodes): `validate.enriched-output.test.ts`
+- **Thin community `Community 717`** (1 nodes): `resolver.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 525`** (1 nodes): `change.interactive-show.test.ts`
+- **Thin community `Community 718`** (1 nodes): `instruction-loader.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 526`** (1 nodes): `show.test.ts`
+- **Thin community `Community 719`** (1 nodes): `command-references.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 527`** (1 nodes): `spec.interactive-show.test.ts`
+- **Thin community `Community 720`** (1 nodes): `change-metadata.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 528`** (1 nodes): `config.test.ts`
+- **Thin community `Community 721`** (1 nodes): `file-system.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 529`** (1 nodes): `spec.test.ts`
+- **Thin community `Community 722`** (1 nodes): `interactive.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 530`** (1 nodes): `index.test.ts`
+- **Thin community `Community 723`** (1 nodes): `change-utils.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 531`** (1 nodes): `openspec.js`
+- **Thin community `Community 724`** (1 nodes): `marker-updates.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 532`** (1 nodes): `index.ts`
+- **Thin community `Community 725`** (1 nodes): `shell-detection.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 533`** (1 nodes): `index.ts`
+- **Thin community `Community 726`** (1 nodes): `workspace-open.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 534`** (1 nodes): `index.ts`
+- **Thin community `Community 727`** (1 nodes): `feedback.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 535`** (1 nodes): `bash-templates.ts`
+- **Thin community `Community 728`** (1 nodes): `completion.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 536`** (1 nodes): `zsh-templates.ts`
+- **Thin community `Community 729`** (1 nodes): `change.interactive-validate.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 537`** (1 nodes): `powershell-templates.ts`
+- **Thin community `Community 730`** (1 nodes): `spec.interactive-validate.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 538`** (1 nodes): `fish-templates.ts`
+- **Thin community `Community 731`** (1 nodes): `validate.enriched-output.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 539`** (1 nodes): `index.ts`
+- **Thin community `Community 732`** (1 nodes): `change.interactive-show.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 540`** (1 nodes): `types.ts`
+- **Thin community `Community 733`** (1 nodes): `show.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 541`** (1 nodes): `skill-templates.ts`
+- **Thin community `Community 734`** (1 nodes): `spec.interactive-show.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 542`** (1 nodes): `index.ts`
+- **Thin community `Community 735`** (1 nodes): `config.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 543`** (1 nodes): `index.ts`
+- **Thin community `Community 736`** (1 nodes): `spec.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 544`** (1 nodes): `index.ts`
+- **Thin community `Community 737`** (1 nodes): `index.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 545`** (1 nodes): `index.ts`
+- **Thin community `Community 738`** (1 nodes): `openspec.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 546`** (1 nodes): `index.ts`
+- **Thin community `Community 739`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 547`** (1 nodes): `index.ts`
+- **Thin community `Community 740`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 548`** (1 nodes): `index.ts`
+- **Thin community `Community 741`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 549`** (1 nodes): `build_octopus.py`
+- **Thin community `Community 742`** (1 nodes): `bash-templates.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 550`** (1 nodes): `papernest-blocks.php`
+- **Thin community `Community 743`** (1 nodes): `zsh-templates.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 551`** (1 nodes): `view.js`
+- **Thin community `Community 744`** (1 nodes): `powershell-templates.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 552`** (1 nodes): `view.js`
+- **Thin community `Community 745`** (1 nodes): `fish-templates.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 553`** (1 nodes): `render.php`
+- **Thin community `Community 746`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 554`** (1 nodes): `build_sheet_collega.py`
+- **Thin community `Community 747`** (1 nodes): `types.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 555`** (1 nodes): `__init__.py`
+- **Thin community `Community 748`** (1 nodes): `skill-templates.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 556`** (1 nodes): `Convert Exa SDK response to plain dict.`
+- **Thin community `Community 749`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 557`** (1 nodes): `__init__.py`
+- **Thin community `Community 750`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 558`** (1 nodes): `__init__.py`
+- **Thin community `Community 751`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 559`** (1 nodes): `graph.js`
+- **Thin community `Community 752`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 560`** (1 nodes): `outreach_history.js`
+- **Thin community `Community 753`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 561`** (1 nodes): `planner_results.js`
+- **Thin community `Community 754`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 562`** (1 nodes): `data.js`
+- **Thin community `Community 755`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 563`** (1 nodes): `whale_data.js`
+- **Thin community `Community 756`** (1 nodes): `00_ingest.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 564`** (1 nodes): `distributori-data.js`
+- **Thin community `Community 757`** (1 nodes): `01_normalize.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 565`** (1 nodes): `__init__.py`
+- **Thin community `Community 758`** (1 nodes): `02_analyze.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 566`** (1 nodes): `__init__.py`
+- **Thin community `Community 759`** (1 nodes): `03_render.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 567`** (1 nodes): `__init__.py`
+- **Thin community `Community 760`** (1 nodes): `build_octopus.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 568`** (1 nodes): `conftest.py`
+- **Thin community `Community 761`** (1 nodes): `chunk-5AZZYBFS.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 569`** (1 nodes): `__init__.py`
+- **Thin community `Community 762`** (1 nodes): `verivox.de.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 570`** (1 nodes): `run_tests.py`
+- **Thin community `Community 763`** (1 nodes): `geo4.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 571`** (1 nodes): `smoke_e2e.py`
+- **Thin community `Community 764`** (1 nodes): `utag.335.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 572`** (1 nodes): `uninstall.ps1`
+- **Thin community `Community 765`** (1 nodes): `eyeAble_lang_en.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 573`** (1 nodes): `install.ps1`
+- **Thin community `Community 766`** (1 nodes): `utag.72.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 574`** (1 nodes): `caveman-activate.js`
+- **Thin community `Community 767`** (1 nodes): `chunk-X5ANZGJ7.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 575`** (1 nodes): `caveman-mode-tracker.js`
+- **Thin community `Community 768`** (1 nodes): `chunk-USGQUSZQ.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 576`** (1 nodes): `caveman-statusline.ps1`
+- **Thin community `Community 769`** (1 nodes): `utag.334.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 577`** (1 nodes): `dashboard-data.js`
+- **Thin community `Community 770`** (1 nodes): `utag.324.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 578`** (1 nodes): `Legge KEY=value da un file .env (gitignored). Mai loggare il valore.`
+- **Thin community `Community 771`** (1 nodes): `chunk-PU6PICSP.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 579`** (1 nodes): `-> (dr|None, from_api: bool). Funzione pura se fetcher è iniettato.`
+- **Thin community `Community 772`** (1 nodes): `utag.31.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 580`** (1 nodes): `Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la sto`
+- **Thin community `Community 773`** (1 nodes): `prefetcher-config-ECEGHFBA.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 581`** (1 nodes): `Pattern Hunter tipo '{first}.{last}' / '{f}{last}' -> email. None se pattern ign`
+- **Thin community `Community 774`** (1 nodes): `utag.110.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 582`** (1 nodes): `Cerca la persona tra le email ritornate dal domain-search.`
+- **Thin community `Community 775`** (1 nodes): `chunk-ROTQFYGD.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 583`** (1 nodes): `-> (tier_label, confirmed, keep). MAI inventare: invalid = fuori.`
+- **Thin community `Community 776`** (1 nodes): `www.verivox.de.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 584`** (1 nodes): `no_email -> rimpiazzo col prossimo alternate della stessa sorgente (deterministi`
+- **Thin community `Community 777`** (1 nodes): `4019422.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 585`** (1 nodes): `Walk-forward: for each window, train on data up to a cutoff, forecast     `horiz`
+- **Thin community `Community 778`** (1 nodes): `network.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 586`** (1 nodes): `Produce live forecasts (A+B) on full history + backtest metrics.`
+- **Thin community `Community 779`** (1 nodes): `papernest-blocks.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 587`** (1 nodes): `Read all GME yearly zips, parse XML members, return daily-mean PUN.      Returns`
+- **Thin community `Community 780`** (1 nodes): `view.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 588`** (1 nodes): `Build feature rows for the next `horizon` days.      lag_30/lag_365/roll_30 for`
+- **Thin community `Community 781`** (1 nodes): `view.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 589`** (1 nodes): `Train GradientBoosting on feature rows, predict next `horizon` days.      featur`
+- **Thin community `Community 782`** (1 nodes): `render.php`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 590`** (1 nodes): `Add calendar + lag(>=horizon) + rolling features to daily PUN.      daily: DataF`
+- **Thin community `Community 783`** (1 nodes): `build_sheet_collega.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 591`** (1 nodes): `Write the 5-sheet xlsx and dashboard.json from a run_all_models result.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 592`** (1 nodes): `RMSE, MAE, MAPE (%) for two equal-length arrays.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 593`** (1 nodes): `Convert string to float, handling comma decimals. Returns None if empty.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 594`** (1 nodes): `Detect if offer is fixed (fissa) or variable (variabile) price.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 595`** (1 nodes): `Return True if prices dict has a non-zero F91 different from F1.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 596`** (1 nodes): `Return a namespaced tag string.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 597`** (1 nodes): `Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 598`** (1 nodes): `Return True if the CSV row belongs to Plenitude Fixa Time.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 599`** (1 nodes): `Return True if CSV offer has F91 band (biorario).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 600`** (1 nodes): `Parse the ARERA CSV and extract Plenitude Fixa Time offers.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 601`** (1 nodes): `Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 602`** (1 nodes): `Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 603`** (1 nodes): `Write rows as comma-separated UTF-8 CSV.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 604`** (1 nodes): `Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 605`** (1 nodes): `Find a file inside a subdirectory matching a pattern.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 606`** (1 nodes): `Find the first column index whose lowercased name contains all given keywords.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 607`** (1 nodes): `Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 608`** (1 nodes): `Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 609`** (1 nodes): `Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 610`** (1 nodes): `Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 611`** (1 nodes): `Ritorna (categoria, label).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 612`** (1 nodes): `Ritorna lista finding (severity, msg).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 613`** (1 nodes): `cfg dict with all page-specific strings.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 614`** (1 nodes): `Involucro + apporti: dipendono SOLO dalla geometria (SEER-independent).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 615`** (1 nodes): `Tabella completa al variare del setpoint (26->20). base = 26°C.     Mirror colon`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 616`** (1 nodes): `Stage 5 report-final for condizionatori-spagna (report-final-draft).  Consumes d`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 617`** (1 nodes): `Stage 4 visuals for condizionatori-spagna (report-visual-draft).  Renders, ONLY`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 618`** (1 nodes): `One styled table on `ax`. Cols: Temp + one per dwelling. Rows: setpoints.     Fu`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 619`** (1 nodes): `Stage 4 draft2 for condizionatori-spagna (report-visual-draft).  Reuses the draf`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 620`** (1 nodes): `Shared report body (title -> Metodología). `final=True` drops the     'segundo d`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 621`** (1 nodes): `ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical for`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 622`** (1 nodes): `Map column index -> normalized field name from <th> row. Skip 'Data snap' col.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 623`** (1 nodes): `5-axis pentagon radar polygon points string.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 624`** (1 nodes): `Label position outside the axis endpoint.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 625`** (1 nodes): `cfg dict with all page-specific strings.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 626`** (1 nodes): `Map raw fornitore string to target name, or None.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 627`** (1 nodes): `Return actual directory path for a snapshot date string.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 628`** (1 nodes): `Build PIVA→denominazione map from all CSV PLACET files.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 629`** (1 nodes): `Parse XML MLIBERO file → list of offer dicts.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 630`** (1 nodes): `Parse CSV PLACET file → list of offer dicts.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 631`** (1 nodes): `Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 632`** (1 nodes): `Given list of offer snapshots (sorted by date), detect which fields changed.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 633`** (1 nodes): `Render timeline table for one offer.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 634`** (1 nodes): `Render single offer card HTML.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 635`** (1 nodes): `changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 636`** (1 nodes): `Group changed offers by fornitori target list.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 637`** (1 nodes): `Map raw fornitore string to target name, or None.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 638`** (1 nodes): `Return actual directory path for a snapshot date string.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 639`** (1 nodes): `Build PIVA→denominazione map from all CSV PLACET files.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 640`** (1 nodes): `Parse XML MLIBERO file → list of offer dicts.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 641`** (1 nodes): `Parse CSV PLACET file → list of offer dicts.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 642`** (1 nodes): `Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 643`** (1 nodes): `Given list of offer snapshots (sorted by date), detect which fields changed.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 644`** (1 nodes): `Render timeline table for one offer.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 645`** (1 nodes): `Render single offer card HTML.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 646`** (1 nodes): `changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 647`** (1 nodes): `Group changed offers by fornitori target list.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 648`** (1 nodes): `Applica guardrails. Ritorna (ok, error_class_if_bad).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 649`** (1 nodes): `Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 650`** (1 nodes): `row_id → painpoint extraction dict.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 651`** (1 nodes): `Estrae tutti i painpoint.text + questions_asked + info_missing come stringhe.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 652`** (1 nodes): `Sintesi cluster label da top-5 painpoint esempi.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 653`** (1 nodes): `Applica guardrails. Ritorna (ok, error_class_if_bad).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 654`** (1 nodes): `Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 655`** (1 nodes): `Generates design system recommendations from aggregated searches.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 656`** (1 nodes): `Load reasoning rules from CSV.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 657`** (1 nodes): `Execute searches across multiple domains.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 658`** (1 nodes): `Find matching reasoning rule for a category.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 659`** (1 nodes): `Apply reasoning rules to search results.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 660`** (1 nodes): `Select best matching result based on priority keywords.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 661`** (1 nodes): `Extract results list from search result dict.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 662`** (1 nodes): `Generate complete design system recommendation.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 663`** (1 nodes): `Convert hex color to ANSI True Color swatch (██) with fallback.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 664`** (1 nodes): `Like str.ljust but accounts for zero-width ANSI escape sequences.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 665`** (1 nodes): `Create a Unicode section separator: ├─── NAME ───...┤`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 666`** (1 nodes): `Format design system as Unicode box with ANSI color swatches.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 667`** (1 nodes): `Format design system as markdown.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 668`** (1 nodes): `Main entry point for design system generation.      Args:         query: Search`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 669`** (1 nodes): `Persist design system to design-system/<project>/ folder using Master + Override`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 670`** (1 nodes): `Format design system as MASTER.md with hierarchical override logic.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 671`** (1 nodes): `Format a page-specific override file with intelligent AI-generated content.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 672`** (1 nodes): `Generate intelligent overrides based on page type using layered search.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 673`** (1 nodes): `Detect page type from context and search results.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 674`** (1 nodes): `BM25 ranking algorithm for text search`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 675`** (1 nodes): `Lowercase, split, remove punctuation, filter short words`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 676`** (1 nodes): `Build BM25 index from documents`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 677`** (1 nodes): `Score all documents against query`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 678`** (1 nodes): `Load CSV and return list of dicts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 679`** (1 nodes): `Core search function using BM25`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 680`** (1 nodes): `Auto-detect the most relevant domain from query`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 681`** (1 nodes): `Main search function with auto-domain detection`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 682`** (1 nodes): `Search stack-specific guidelines`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 683`** (1 nodes): `Format results for Claude consumption (token-optimized)`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 684`** (1 nodes): `Generate full 16-token color row from 4 base colors.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 685`** (1 nodes): `Generate ui-reasoning row from products.csv row.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 686`** (1 nodes): `Run a git command and return stdout.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 687`** (1 nodes): `Get git log entries for the last N days.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 688`** (1 nodes): `Get files modified in the last N hours (from git diff).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 689`** (1 nodes): `Calculate days since last git activity for each project.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 690`** (1 nodes): `Calculate commit distribution across projects in the last N days.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 691`** (1 nodes): `Get what changed in the current session (last few hours).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 692`** (1 nodes): `Check for open decisions in the decision log.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 693`** (1 nodes): `Scan mode: project status, freshness, pending items.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 694`** (1 nodes): `Wrap mode: session diff, what was done, decisions to extract.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 695`** (1 nodes): `Review mode: weekly synthesis, focus distribution, trends.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 696`** (1 nodes): `Generate SVG radar chart with 5 values (0-100 scale).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 697`** (1 nodes): `Generate carousel slides for a supplier from reviews.json.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 698`** (1 nodes): `Replace old deal CTAs with single link to /fornitori-energia-elettrica/{slug}/of`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 699`** (1 nodes): `Escape text for safe HTML embedding, preserving accented chars as entities.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 700`** (1 nodes): `5-axis pentagon radar polygon points string.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 701`** (1 nodes): `Label position outside the axis endpoint.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 702`** (1 nodes): `cfg dict with all page-specific strings.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 703`** (1 nodes): `Process raw social comments → structured review JSON per provider.  Reads .tmp/s`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 704`** (1 nodes): `Load all raw comments for a provider from .tmp/social_raw/.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 705`** (1 nodes): `Basic cleanup: collapse whitespace, strip.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 706`** (1 nodes): `Score a comment by engagement + length + signal richness.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 707`** (1 nodes): `Return 'positive', 'negative', or 'neutral'.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 708`** (1 nodes): `Derive pro/con bullet points from the comment corpus.      Strategy: collect the`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 709`** (1 nodes): `Pick n best quotes: diverse platforms, meaningful length, high score.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 710`** (1 nodes): `Process one provider → structured dict.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 711`** (1 nodes): `Render the .rv card HTML for the accordion.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 712`** (1 nodes): `Recursively extract tokens from a node tree.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 713`** (1 nodes): `Fetch multiple nodes in one API call.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 714`** (1 nodes): `GET request to Figma API.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 715`** (1 nodes): `Convert Figma RGBA (0-1 floats) to hex string.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 716`** (1 nodes): `Extract published styles (colors, text, effects) from file metadata.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 717`** (1 nodes): `Recursively walk the node tree collecting design tokens.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 718`** (1 nodes): `Deduplicate colors by hex value, keep most descriptive name.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 719`** (1 nodes): `Generate CSS custom properties from extracted tokens.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 720`** (1 nodes): `Classify a hex color into a semantic group.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 721`** (1 nodes): `Patch the accordion .rv-pc and .rv-q sections in codice_testo.html.  Reads .tmp/`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 722`** (1 nodes): `Replace .rv-pc and .rv-q inside the provider's <details> block.      Returns (ne`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 723`** (1 nodes): `Apify social scraper — X/Twitter, Reddit, YouTube.  Fetches user opinions about`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 724`** (1 nodes): `Generic actor runner — returns list of dataset items.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 725`** (1 nodes): `Fetch tweets mentioning the provider.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 726`** (1 nodes): `Fetch Reddit posts/comments mentioning the provider.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 727`** (1 nodes): `Fetch YouTube video titles + descriptions (comments require separate actor).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 728`** (1 nodes): `Scrape all platforms for one provider. Returns {platform: [comments]}.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 729`** (1 nodes): `xml_extractor.py — Estrae prezzi medi per fornitore dagli XML Arera (Portale Off`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 730`** (1 nodes): `Legge testo di un tag XML (con namespace), None se non trovato.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 731`** (1 nodes): `Restituisce la quota fissa annua (CCV) dall'offerta.     Cerca ComponenteImpresa`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 732`** (1 nodes): `Restituisce il prezzo f0 rilevante per l'offerta.      Per offerte FISSE:     -`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 733`** (1 nodes): `Legge l'XML Arera e restituisce dict:         {piva: {             'n_offerte':`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 734`** (1 nodes): `Restituisce lista di offerte domestiche per PIVA.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 735`** (1 nodes): `Cerca la prima offerta del tipo richiesto (01=fisso, 02=variabile).     Ritorna`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 736`** (1 nodes): `Ottieni prezzo fisso (kWh o Smc), con preferenza su nome_hint.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 737`** (1 nodes): `Ottieni spread variabile.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 738`** (1 nodes): `Stima mensile offerta dual (luce + gas).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 739`** (1 nodes): `Formatta prezzo €/kWh: 0.138 → '0,138 €/kWh`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 740`** (1 nodes): `Formatta prezzo €/Smc: 0.42 → '0,420 €/Smc`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 741`** (1 nodes): `Formatta stima mensile: 76.43 → '76,43€`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 742`** (1 nodes): `Sostituisce TUTTE le occorrenze di un placeholder con value.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 743`** (1 nodes): `Sostituisce TUTTE le occorrenze di una stima mensile hardcoded.     Pattern: fon`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 744`** (1 nodes): `Sostituisce TUTTE le stime mensili (qualsiasi valore) nell'HTML con new_val_str.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 745`** (1 nodes): `Estrae il primo valore di stima dall'HTML.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 746`** (1 nodes): `Rimuove blocco desktop (commento + div.desktop-card) per comment_name.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 747`** (1 nodes): `Rimuove blocco mobile (commento + div.mobile-card) per comment_name.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 748`** (1 nodes): `Rimuove sia desktop che mobile card.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 749`** (1 nodes): `Duplica il blocco mobile-card come desktop-card con display:flex.     Inserisce`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 750`** (1 nodes): `Uniforma i rating Iren: usa valore desktop anche nel mobile per ogni card.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 751`** (1 nodes): `Genera il file Excel interattivo con la roadmap completa del progetto Outreach.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 752`** (1 nodes): `Costruisce il topic_graph.json iniziale dal DB giornalisti italiano.  Nodi:   -`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 753`** (1 nodes): `Normalizza topic: lowercase, strip, unifica varianti.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 754`** (1 nodes): `Exa enrichment pipeline — populates journalist + publisher fields via Exa API.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 755`** (1 nodes): `Top-N per market by DR desc, with first_name+last_name+domain required, skipping`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 756`** (1 nodes): `Return {publisher_id: publisher_ref} dedup'd by id, publisher_id fetched from jo`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 757`** (1 nodes): `Run Exa searches for journalist. Returns (patch_dict, articles_list).      If ar`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 758`** (1 nodes): `Run 1 Exa search for publisher, return dict of fields to PATCH.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 759`** (1 nodes): `POST article list. Returns (created, skipped_dupe).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 760`** (1 nodes): `Scraper entità giornalisti — author page enrichment.  Per ogni giornalista con a`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 761`** (1 nodes): `Convert text to filesystem-safe slug.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 762`** (1 nodes): `Load existing entity file or return empty structure.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 763`** (1 nodes): `Fetch a URL and return parsed BeautifulSoup, or None on failure.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 764`** (1 nodes): `Generic article extractor — works on most author pages.     Looks for article-li`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 765`** (1 nodes): `Try to extract a bio/description from author page.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 766`** (1 nodes): `Infer topics from article titles using keyword matching.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 767`** (1 nodes): `Scrape a journalist's author page and return enrichment data.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 768`** (1 nodes): `Main loop: scrape author pages, build entity files per publisher.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 769`** (1 nodes): `Merge entity enrichment data back into the main data.json.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 770`** (1 nodes): `Deterministic QA gate for outreach-planner output.  Validates planner_results.js`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 771`** (1 nodes): `Extract window.PLANNER_RESULTS = {...}; from a JS file.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 772`** (1 nodes): `Map lowercase email → journalist record.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 773`** (1 nodes): `Return list of violations. Each = dict with name, email_planner, email_real, rea`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 774`** (1 nodes): `For every email that exists in data.json, verify first+last name match.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 775`** (1 nodes): `Verify each contact respects cooldown_policy[strategy].`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 776`** (1 nodes): `Verify each journalist's publisher_scope is compatible with topic_scope.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 777`** (1 nodes): `In any strategy except 'loyal-boost', journalists with response_status='Loyal' a`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 778`** (1 nodes): `Exclusivity/discovery: max 1 journalist per publisher.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 779`** (1 nodes): `Exa API wrapper for enrich_exa.py pipeline.  Features: - search_and_contents neu`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 780`** (1 nodes): `Retry Exa API call with exp backoff on transient errors.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 781`** (1 nodes): `Extract cost from Exa response + update total. Abort if budget exceeded.`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 782`** (1 nodes): `Search for journalist profile info (linkedin, twitter, bio).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 783`** (1 nodes): `Search recent articles on publisher domain (last 6 months).`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 784`** (1 nodes): `Search publisher editorial team page + social handles.`
+- **Thin community `Community 784`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 785`** (1 nodes): `Convert Exa SDK response to plain dict.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 786`** (1 nodes): `Pick best bio snippet (longest text that mentions the journalist name).`
+- **Thin community `Community 786`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 787`** (1 nodes): `Return (last_article_date, articles_count_6m). Date ISO format.`
+- **Thin community `Community 787`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 788`** (1 nodes): `Find URL matching editorial/team patterns on publisher domain.`
+- **Thin community `Community 788`** (1 nodes): `graph.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 789`** (1 nodes): `Normalizes all market CSVs (IT, ES, FR) into a single unified JSON for the dashb`
+- **Thin community `Community 789`** (1 nodes): `outreach_history.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 790`** (1 nodes): `Load european/global domain suffix overrides. Missing file → empty.`
+- **Thin community `Community 790`** (1 nodes): `planner_results.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 791`** (1 nodes): `Return 'global' | 'european' | 'national' based on domain suffix.      'global'`
+- **Thin community `Community 791`** (1 nodes): `data.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 792`** (1 nodes): `Strip whitespace, collapse internal whitespace, normalize dashes.`
+- **Thin community `Community 792`** (1 nodes): `whale_data.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 793`** (1 nodes): `Parse DD/MM/YYYY → YYYY-MM-DD. Returns empty string on failure.`
+- **Thin community `Community 793`** (1 nodes): `distributori-data.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 794`** (1 nodes): `Parse string to int, return 0 on failure.`
+- **Thin community `Community 794`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 795`** (1 nodes): `Split comma-separated topics, clean each, deduplicate preserving order.`
+- **Thin community `Community 795`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 796`** (1 nodes): `Normalize a column header: first line, lowercase, strip.`
+- **Thin community `Community 796`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 797`** (1 nodes): `Find the row with the most mappable columns (within first 3 rows).`
+- **Thin community `Community 797`** (1 nodes): `conftest.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 798`** (1 nodes): `Extract market from filename flag emoji.`
+- **Thin community `Community 798`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 799`** (1 nodes): `Extract campaign name from filename (part after flag).      'DB Journalists - 🇪🇸`
+- **Thin community `Community 799`** (1 nodes): `dashboard_data.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 800`** (1 nodes): `Parse a campaign CSV using header-based column detection.`
+- **Thin community `Community 800`** (1 nodes): `parse_html.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 801`** (1 nodes): `Parse all campaign CSVs (non-General DB files).`
+- **Thin community `Community 801`** (1 nodes): `uninstall.ps1`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 802`** (1 nodes): `Merge General DB + campaign entries. Dedup by email, General DB wins.      - Gen`
+- **Thin community `Community 802`** (1 nodes): `install.ps1`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 803`** (1 nodes): `Read entities/*.json and merge enrichment data back into journalist entries.`
+- **Thin community `Community 803`** (1 nodes): `caveman-activate.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 804`** (1 nodes): `Compute dashboard KPI stats from journalist list.`
+- **Thin community `Community 804`** (1 nodes): `caveman-mode-tracker.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 805`** (1 nodes): `Knowledge Graph builder — transforms journalist/publisher data into a NetworkX g`
+- **Thin community `Community 805`** (1 nodes): `caveman-statusline.ps1`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 806`** (1 nodes): `Build a NetworkX graph from journalist data.`
+- **Thin community `Community 806`** (1 nodes): `create_octopus_clustering_export_v1.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 807`** (1 nodes): `Find shortest path between two entities by label.`
+- **Thin community `Community 807`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 808`** (1 nodes): `Find all connections within N hops of a journalist.`
+- **Thin community `Community 808`** (1 nodes): `Removes all trailing and leading punctuation         If the resulting string has`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 809`** (1 nodes): `Show most connected nodes of a type.`
+- **Thin community `Community 809`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 810`** (1 nodes): `Generate interactive pyvis HTML visualization.`
+- **Thin community `Community 810`** (1 nodes): `dashboard-data.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 811`** (1 nodes): `Export graph as node-link JSON + JS for dashboard.`
+- **Thin community `Community 811`** (1 nodes): `Campaign-level table over the partners-report window: the only grain where event`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 812`** (1 nodes): `Journalist enrichment — discovers author pages + scrapes recent articles.  For e`
+- **Thin community `Community 812`** (1 nodes): `What is actually measurable today, per metric and grain. Drives the honest part`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 813`** (1 nodes): `Try common author URL patterns to find the journalist's page.`
+- **Thin community `Community 813`** (1 nodes): ``2026-07-29` -> `29 July 2026`. Anything unparseable is returned verbatim.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 814`** (1 nodes): `Extract articles from an author page.`
+- **Thin community `Community 814`** (1 nodes): `The two raw exports share one schema; only Event Name separates them.      Retur`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 815`** (1 nodes): `Select top journalists by DR for a market. Skip already enriched unless force.`
+- **Thin community `Community 815`** (1 nodes): `Google writes `July 27, 2026`, Apple writes `Jul 26, 2026`.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 816`** (1 nodes): `Enrich a batch of journalists. Returns stats.`
+- **Thin community `Community 816`** (1 nodes): `Read a period window from the file, else from the download name. Never inferred.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 817`** (1 nodes): `Write updated data.json + data.js.`
+- **Thin community `Community 817`** (1 nodes): `Google writes 20.57 as `€20.57` and 5274 as `"5,274"`.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 818`** (1 nodes): `Regression tests for the outreach-planner validator.  Each test builds a minimal`
+- **Thin community `Community 818`** (1 nodes): `Campaign names, totals and window of a Google campaign report.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 819`** (1 nodes): `Roberta contacted 2w ago, exclusivity requires >=8w → must be flagged.`
+- **Thin community `Community 819`** (1 nodes): `Totals of a time-series export, restricted to the campaign report window.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 820`** (1 nodes): `Roberta contacted 2w ago, new topic is different → exclusivity override=4w is NO`
+- **Thin community `Community 820`** (1 nodes): `Declared, never inferred: the mapping lives in config.example.json.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 821`** (1 nodes): `Build a fake recent contact with weeks=5 and different topic → exclusivity overr`
+- **Thin community `Community 821`** (1 nodes): `Assign each Google export to a platform: reports by declared campaign, charts by`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 822`** (1 nodes): `Alessio Dell'Anna is on Euronews (european). Topic scope=national should exclude`
+- **Thin community `Community 822`** (1 nodes): `Classify every CSV in source_dir. Newest mtime wins when a key repeats.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 823`** (1 nodes): `Fausta Chiesa is Loyal → must be excluded from any non-loyal-boost batch.`
+- **Thin community `Community 823`** (1 nodes): `Last date a file actually covers. Formats differ per tool, so parse loosely.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 824`** (1 nodes): `Antonio Ruggiero with made-up email antonio.ruggiero@qualenergia.it must fail.`
+- **Thin community `Community 824`** (1 nodes): `Which sources stop before date_end — a stale download mixed in with fresh ones.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 825`** (1 nodes): `Email belongs to Roberta but planner wrote it under a different name → flagged.`
+- **Thin community `Community 825`** (1 nodes): `The two Google chart exports must be the same download vintage.      Google rest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 826`** (1 nodes): `Two journalists from La Repubblica in exclusivity batch → second is a violation.`
+- **Thin community `Community 826`** (1 nodes): `Copy the recognised files into a dated folder under canonical names.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 827`** (1 nodes): `Genera l'Excel "Workflow Library" per il team SEO Papernest. Catalogo platform-a`
+- **Thin community `Community 827`** (1 nodes): `The partners export writes its timezone into the download name.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 828`** (1 nodes): `USER_TOKENS env format: 'alice:tok1,bob:tok2'. Empty dict = legacy shared-token`
+- **Thin community `Community 828`** (1 nodes): `AppsFlyer partners report: campaign level, whole-window totals, all three events`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 829`** (1 nodes): `Populate g._auth_user, g._auth_role. Returns True if request is authenticated.`
+- **Thin community `Community 829`** (1 nodes): `Partners report WITH a Date column: day x media source x campaign, one file per`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 830`** (1 nodes): `Back-compat helper for endpoints that accept token without user name (e.g. /api/`
+- **Thin community `Community 830`** (1 nodes): `Hand-entered cost rows for days the platform export does not cover yet.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 831`** (1 nodes): `Single-connection transactional block. Commits on success, rolls back on excepti`
+- **Thin community `Community 831`** (1 nodes): `Unique users per day/source/event, transcribed from the AppsFlyer dashboard char`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 832`** (1 nodes): `Gunicorn config: strip query string from access log so ?k=<token> never lands in`
+- **Thin community `Community 832`** (1 nodes): `Raw user-level AppsFlyer export (organic only in the current permission set).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 833`** (1 nodes): `Return seconds since newest Litestream artifact was touched, or None if replicat`
+- **Thin community `Community 833`** (1 nodes): `Campaign-level table over the partners-report window: the only grain where event`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 834`** (1 nodes): `Shared fixtures for API tests.`
+- **Thin community `Community 834`** (1 nodes): `What is actually measurable today, per metric and grain. Drives the honest part`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 835`** (1 nodes): `Apply 001_initial + any later *.sql migrations in order (skips .py seeders).`
+- **Thin community `Community 835`** (1 nodes): ``2026-07-29` -> `29 July 2026`. Anything unparseable is returned verbatim.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 836`** (1 nodes): `Regression tests for fixes applied on 2026-04-22.`
+- **Thin community `Community 836`** (1 nodes): `Fixture manifest with absolute paths, written next to the fixtures.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 837`** (1 nodes): `If _sync_topics crashes, the journalist INSERT must not persist.`
+- **Thin community `Community 837`** (1 nodes): `End-to-end run on tiny fixtures, asserting the join and the flags.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 838`** (1 nodes): `Simulate a concurrent INSERT: first call sees empty, second sees UNIQUE violatio`
+- **Thin community `Community 838`** (1 nodes): `The hand-entered sources carry their provenance and their date basis.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 839`** (1 nodes): `Black-box API tests. Run from backend/: python3 -m pytest tests/test_api.py -v`
+- **Thin community `Community 839`** (1 nodes): `Return the canonical source key for a CSV, or None when unrecognised.      `af_d`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 840`** (1 nodes): `Fuzz tests. Run from backend/: python3 -m pytest tests/test_fuzz.py -v`
+- **Thin community `Community 840`** (1 nodes): `iOS vs Android for the two install widgets: decided by the paid source present.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 841`** (1 nodes): `Mirror dashboard normalizeArticleKey: strip protocol, www., query, hash, trailin`
+- **Thin community `Community 841`** (1 nodes): `The two raw exports share one schema; only Event Name separates them.      Retur`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 842`** (1 nodes): `Merge articles with same canonical URL. Admin only.      Query params:       dry`
+- **Thin community `Community 842`** (1 nodes): `Google writes `July 27, 2026`, Apple writes `Jul 26, 2026`.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 843`** (1 nodes): `Real ARERA file has rows with 6 cells (mono-fascia: date+F1+CCV+scadenza+durata+`
+- **Thin community `Community 843`** (1 nodes): `Read a period window from the file, else from the download name. Never inferred.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 844`** (1 nodes): `a2aenergiaspa -> a2a, eniplenitudespa -> eni`
+- **Thin community `Community 844`** (1 nodes): `Classify every CSV in source_dir. Newest mtime wins when a key repeats.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 845`** (1 nodes): `Map column index -> normalized field name from <th> row. Skip 'Data snap' col.`
+- **Thin community `Community 845`** (1 nodes): `Last date a file actually covers. Formats differ per tool, so parse loosely.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 846`** (1 nodes): `Parse internal-linking-database.md into list of {url, title, anchors}.`
+- **Thin community `Community 846`** (1 nodes): `Which sources stop before date_end — a stale download mixed in with fresh ones.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 847`** (1 nodes): `Score entry relevance vs commodity+tariffa. Higher = more relevant.`
+- **Thin community `Community 847`** (1 nodes): `The two Google chart exports must be the same download vintage.      Google rest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 848`** (1 nodes): `Pick >=min_count entries, sorted by score, with overlap <=max_overlap_ratio.`
+- **Thin community `Community 848`** (1 nodes): `Copy the recognised files into a dated folder under canonical names.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 849`** (1 nodes): `((F1 + index) * consumo_annuo + CCV) / 12      - f1 = spread fornitore (€/unità,`
+- **Thin community `Community 849`** (1 nodes): `The partners export writes its timezone into the download name.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 850`** (1 nodes): `Compute stima_mensile/prezzo for variable-tariffa items.      In-place mutation`
+- **Thin community `Community 850`** (1 nodes): `runs: (text, bold) | (text, 'link', url). bold_para=True -> tutta riga grassetto`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 851`** (1 nodes): `Pick variant for section_id (e.g. '05-luce-variabile') via deterministic hash.`
+- **Thin community `Community 851`** (1 nodes): `5-axis pentagon radar polygon points string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 852`** (1 nodes): `Return (start, end) char offsets of `<!-- Block NN ... -->` comment     and the`
+- **Thin community `Community 852`** (1 nodes): `Label position outside the axis endpoint.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 853`** (1 nodes): `Colored rectangle placeholder replacing provider logo. Lookup by name.`
+- **Thin community `Community 853`** (1 nodes): `cfg dict with all page-specific strings.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 854`** (1 nodes): `Two-column tabella comparativa fisso vs variabile — matches gold     standard pa`
+- **Thin community `Community 854`** (1 nodes): `NaN/Inf -> None recursively: browsers reject NaN literals in JSON     (older .tm`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 855`** (1 nodes): `Inject comparativa markup dentro Block 05 prima di `.pvo-chart-wrap`.`
+- **Thin community `Community 855`** (1 nodes): `Extended calendar-event features for a sequence of datetime.date.      Daily loo`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 856`** (1 nodes): `Chart SVG for gas €/Smc — same structure of luce chart but gas Y-axis labels.`
+- **Thin community `Community 856`** (1 nodes): `Forward-filled daily series: value at date D = latest session <= D.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 857`** (1 nodes): `Block 05 per gas (fisso/variabile). Niente H3 esuberanti: solo H2 + intro     +`
+- **Thin community `Community 857`** (1 nodes): `ENTSO-E columns with availability enforced per row (honest by     construction):`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 858`** (1 nodes): `Replace entire Block 05 content with gas-specific markup (post-preserve).     Mu`
+- **Thin community `Community 858`** (1 nodes): `Features for all target hours in ts_index at horizon h. No y column.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 859`** (1 nodes): `Override Block 03 H2 with marketing-friendly variant per commodity/tariffa.`
+- **Thin community `Community 859`** (1 nodes): `canon[ts_utc, pun] (+ exog) -> matrix with origin_date, ts_utc, y, FEATURE_COLS.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 860`** (1 nodes): `Rewrite tabella footnote per gas — chiarire che 80 Smc/mese è profilo     modera`
+- **Thin community `Community 860`** (1 nodes): `Feature matrix for a live origin: targets = all local hours of     origin+1 .. o`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 861`** (1 nodes): `Insert $IT_NRJ0_simulatore_bolletta_fullwidth$ shortcode inside .pvo-testo     b`
+- **Thin community `Community 861`** (1 nodes): `Hourly predictions -> daily product triplets.      pred_df: ts_utc (tz-aware), h`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 862`** (1 nodes): `Override Block 03 intro paragraph with commodity-specific copy, differentiating`
+- **Thin community `Community 862`** (1 nodes): `Per-horizon CQR offsets from out-of-sample daily triplets with y.      score = m`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 863`** (1 nodes): `Accordion fornitori <details>/<summary> stile luce_variabile.      Outside summa`
+- **Thin community `Community 863`** (1 nodes): `Widen/narrow the band per horizon, then re-enforce anti-crossing.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 864`** (1 nodes): `Replace Block 09 (carousel marquee) with fornitori accordion.`
+- **Thin community `Community 864`** (1 nodes): `Empirical band coverage per horizon on rows with y; flags out-of-target.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 865`** (1 nodes): `FAQ block as H2 + H3 + P (no accordion). Matches gold standard.`
+- **Thin community `Community 865`** (1 nodes): `Honest coverage: 2-fold by origin — offsets fit on one fold, applied to     the`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 866`** (1 nodes): `Insert FAQ markup where Block 10 was (between Block 09 end and Final CTA).`
+- **Thin community `Community 866`** (1 nodes): `Token from the env file, or None (caller warn-skips). Never printed.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 867`** (1 nodes): `Replace Block 08 (orari) with 3-card layout. Skipped for commodity=gas.`
+- **Thin community `Community 867`** (1 nodes): `GL_MarketDocument -> row dicts; Acknowledgement -> [] (no data, no error).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 868`** (1 nodes): `Replace first H2 + next <p class="pvo-intro-p"> inside block.      Fallback: if`
+- **Thin community `Community 868`** (1 nodes): `One API call (throttle + single retry on 429/5xx) -> parsed rows.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 869`** (1 nodes): `Block 04 — cluster accordion-per-card. Prima card data-open=true, altre chiuse.`
+- **Thin community `Community 869`** (1 nodes): `Cache one JSON per (kind, year), incremental like the meteo cache.      Past yea`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 870`** (1 nodes): `Replace Block 04 placeholder with:     - H2 cluster "Offerte {commodity} a prezz`
+- **Thin community `Community 870`** (1 nodes): `Cached day-ahead rows -> DataFrame indexed hourly ts_utc with     [entsoe_load_d`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 871`** (1 nodes): `Produce marquee structure identical to template (track + duplicate cards).`
+- **Thin community `Community 871`** (1 nodes): `Cached A69 rows -> DataFrame indexed hourly ts_utc with     [entsoe_solar_da, en`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 872`** (1 nodes): `Wrap first occurrence of each anchor inside a <p class="pvo-intro-p">.     Toler`
+- **Thin community `Community 872`** (1 nodes): `Cached week-ahead rows -> DataFrame indexed by local date (Timestamp)     with [`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 873`** (1 nodes): `Insert cluster-accordion JS inside the existing <script> block, before     the ``
+- **Thin community `Community 873`** (1 nodes): `Write <origin>.json. daily: DataFrame[date, horizon, p10, p50, p90]     with exa`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 874`** (1 nodes): `Remove blank lines inside <style> and <script> blocks (wpautop trap).      wpaut`
+- **Thin community `Community 874`** (1 nodes): `All committed forecasts, every schema_version ever written.      Returns list of`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 875`** (1 nodes): `Template base = pages/luce_testo.html (luce-fisso validated WP deploy).     Stra`
+- **Thin community `Community 875`** (1 nodes): `Join archived forecasts with realized daily PUN.      pun_daily: DataFrame[date(`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 876`** (1 nodes): `Rebuild mobile podium markup from data. Layout:     - highlighted card (full-wid`
+- **Thin community `Community 876`** (1 nodes): `Return the nth balanced <tag ...>...</tag> block, verbatim.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 877`** (1 nodes): `Desktop badge row (overlay sibling di ppn-podium). Ordine visuale     post-reord`
+- **Thin community `Community 877`** (1 nodes): `Resolve classes used in snippet against donor <style> blocks.      Returns (clas`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 878`** (1 nodes): `Rewrite broken/hardcoded links inside <ppn-intro> for gas combos.      Replace ``
+- **Thin community `Community 878`** (1 nodes): `Response identical to task nodes => files unchanged, sim unchanged, advances ite`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 879`** (1 nodes): `Ensure .pvo-testo typographic rule enforces font-family:inherit !important.`
+- **Thin community `Community 879`** (1 nodes): `A rewritable prose node. `start`/`end` are CHARACTER offsets into the     same ``
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 880`** (1 nodes): `Check hex colours inside <style> blocks only, excluding <svg> regions.      Hex`
+- **Thin community `Community 880`** (1 nodes): `Return `raw` with each node's inner span replaced by replacements[node.id].`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 881`** (1 nodes): `FAQ accordion (blocco 10) must NOT be in codice_testo.`
+- **Thin community `Community 881`** (1 nodes): `Run LanguageTool on text. Returns dict with status + findings.      Status value`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 882`** (1 nodes): `Lightweight fallback if jsonschema not installed.     Covers required fields, en`
+- **Thin community `Community 882`** (1 nodes): `Walk root and return {relative_path: content}. Skip technical dirs.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 883`** (1 nodes): `02b_scrape_youtube_positive.py Booster commenti YouTube con query positive-bias`
+- **Thin community `Community 883`** (1 nodes): `Load lexicon entries from MD files. Format: `term -> alt1, alt2, alt3`.      Ret`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 884`** (1 nodes): `04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt`
+- **Thin community `Community 884`** (1 nodes): `Return {ngram: [page_path, ...]} (page paths can repeat for multiple occurrences`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 885`** (1 nodes): `02_scrape_youtube.py Cerca video italiani su energia elettrica e scarica i comme`
+- **Thin community `Community 885`** (1 nodes): `Walk up until we find the repo root (contains 'work/pag-verticali-offerte').`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 886`** (1 nodes): `Cerca video YouTube per keyword, ritorna lista di {url, title, channel}.`
+- **Thin community `Community 886`** (1 nodes): `Return {axis: (intro_path, testo_path)} for every axis with both files.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 887`** (1 nodes): `Scarica commenti top-level di un video via yt-dlp.`
+- **Thin community `Community 887`** (1 nodes): `Jaccard 4-gram similarity of the combined intro+testo of two pages.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 888`** (1 nodes): `01_scrape_reddit.py Scrapa Reddit su energia elettrica fisso/variabile via Apify`
+- **Thin community `Community 888`** (1 nodes): `Cross-page 4-grams shared between target and anchor = exactly what to break.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 889`** (1 nodes): `10_clean_external.py Pulisce i CSV prodotti da scraper esterni (Kimi/DeepSeek) i`
+- **Thin community `Community 889`** (1 nodes): `Keep only replacements that preserve protected tokens. Return (accepted, warning`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 890`** (1 nodes): `Carica (text_norm[:120], author) dal sheet MAIN del fornitore.`
+- **Thin community `Community 890`** (1 nodes): `Max similarity of the candidate target vs anchor and already-done pages.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 891`** (1 nodes): `04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo`
+- **Thin community `Community 891`** (1 nodes): `Pura: estrae {author_name, author_page_url} da HTML grezzo. None se assenti.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 892`** (1 nodes): `06_clean.py Pulisce e filtra i commenti raw per produrre cleaned.json per fornit`
+- **Thin community `Community 892`** (1 nodes): `newspaper4k: ritorna (author_name, date, html) o (None, None, html) on partial.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 893`** (1 nodes): `Conta quante keyword energia compaiono nel testo (case-insensitive).`
+- **Thin community `Community 893`** (1 nodes): `Pura: tutte le email RFC-like nel DOM (mailto + testo). Lista dedup, ordine d'ap`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 894`** (1 nodes): `True se il commento è prevalentemente domanda (più ? che . e !).`
+- **Thin community `Community 894`** (1 nodes): `Pura: validazione RFC-like minima (un solo @, dominio con punto, no spazi).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 895`** (1 nodes): `True se commento è aggressivo/rant senza contenuto costruttivo.`
+- **Thin community `Community 895`** (1 nodes): `Pura: personale > generica. None se lista vuota.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 896`** (1 nodes): `True se commento è opinione breve senza dettaglio utile per landing.`
+- **Thin community `Community 896`** (1 nodes): `Pura: 1 riga per author_name+publisher (tiene la prima occorrenza).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 897`** (1 nodes): `Check supplier mention in text OR source context (e.g. video title).`
+- **Thin community `Community 897`** (1 nodes): `Pura: (ok, errors). Non scrive niente.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 898`** (1 nodes): `13_build_candidate_xlsx.py Costruisce to_append.xlsx per ogni fornitore Fase 2:`
+- **Thin community `Community 898`** (1 nodes): `Classifica email: redazionale, neutra, tecnica/blacklist.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 899`** (1 nodes): `07_cluster.py Clusterizza i commenti cleaned.json per fornitore.  Cluster:   PRE`
+- **Thin community `Community 899`** (1 nodes): `Da lista di email candidate, scegli la migliore.      Priorità: redazionale > ne`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 900`** (1 nodes): `01b_scrape_reddit_iren.py Reddit boost per Iren con subreddit territoriali (Iren`
+- **Thin community `Community 900`** (1 nodes): `Re-scrape sito con path estesi e UA realistico.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 901`** (1 nodes): `14_append_to_master.py Append righe da to_append.xlsx (post-QA umana) a MAIN SCR`
+- **Thin community `Community 901`** (1 nodes): `Cerca snapshot Wayback Machine di pagina contatti.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 902`** (1 nodes): `Carica (text_norm[:120], author_lower) da sheet MAIN del fornitore.`
+- **Thin community `Community 902`** (1 nodes): `Estrai email da WHOIS record.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 903`** (1 nodes): `Trova la riga con la formula =SUM(...) in colonna F. Ritorna None se non c'è.`
+- **Thin community `Community 903`** (1 nodes): `Verifica MX record per validare che dominio possa ricevere email.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 904`** (1 nodes): `04b_scrape_fb_group.py Scrapa post da gruppi Facebook pubblici via apify/faceboo`
+- **Thin community `Community 904`** (1 nodes): `Genera email pattern comuni + valida MX.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 905`** (1 nodes): `Costruisce mapping supplier → regex compilata (match case-insensitive).`
+- **Thin community `Community 905`** (1 nodes): `Legge KEY=value da un file .env (gitignored). Mai loggare il valore.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 906`** (1 nodes): `04d_scrape_fb_pages_public.py Scrape pagine FB pubbliche ufficiali fornitori SEN`
+- **Thin community `Community 906`** (1 nodes): `-> (dr|None, from_api: bool). Funzione pura se fetcher è iniettato.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 907`** (1 nodes): `12_scrape_curated_urls.py Scrapa Reddit + YouTube partendo da URL curati (CSV da`
+- **Thin community `Community 907`** (1 nodes): `Stessa persona in entrambe le sorgenti -> vince la versione dashboard (ha la sto`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 908`** (1 nodes): `Merge tutti i CSV url_curation_*.csv (kimi, deepseek, ecc.). Dedup su url.`
+- **Thin community `Community 908`** (1 nodes): `Pattern Hunter tipo '{first}.{last}' / '{f}{last}' -> email. None se pattern ign`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 909`** (1 nodes): `03_scrape_x.py Scrapa tweet italiani su energia elettrica fisso/variabile via Ap`
+- **Thin community `Community 909`** (1 nodes): `Cerca la persona tra le email ritornate dal domain-search.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 910`** (1 nodes): `Map raw fornitore string to target name, or None.`
+- **Thin community `Community 910`** (1 nodes): `-> (tier_label, confirmed, keep). MAI inventare: invalid = fuori.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 911`** (1 nodes): `Build PIVA→denominazione map from all CSV PLACET files.`
+- **Thin community `Community 911`** (1 nodes): `no_email -> rimpiazzo col prossimo alternate della stessa sorgente (deterministi`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 912`** (1 nodes): `Parse XML MLIBERO file → list of offer dicts.`
+- **Thin community `Community 912`** (1 nodes): `Walk-forward: for each window, train on data up to a cutoff, forecast     `horiz`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 913`** (1 nodes): `Parse CSV PLACET file → list of offer dicts.`
+- **Thin community `Community 913`** (1 nodes): `Produce live forecasts (A+B) on full history + backtest metrics.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 914`** (1 nodes): `Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis`
+- **Thin community `Community 914`** (1 nodes): `Read all GME yearly zips, parse XML members, return daily-mean PUN.      Returns`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 915`** (1 nodes): `Given list of offer snapshots (sorted by date), detect which fields changed.`
+- **Thin community `Community 915`** (1 nodes): `Build feature rows for the next `horizon` days.      lag_30/lag_365/roll_30 for`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 916`** (1 nodes): `Render timeline table for one offer.`
+- **Thin community `Community 916`** (1 nodes): `Train GradientBoosting on feature rows, predict next `horizon` days.      featur`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 917`** (1 nodes): `Render single offer card HTML.`
+- **Thin community `Community 917`** (1 nodes): `Add calendar + lag(>=horizon) + rolling features to daily PUN.      daily: DataF`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 918`** (1 nodes): `changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp`
+- **Thin community `Community 918`** (1 nodes): `Write the 5-sheet xlsx and dashboard.json from a run_all_models result.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 919`** (1 nodes): `Group changed offers by fornitori target list.`
+- **Thin community `Community 919`** (1 nodes): `RMSE, MAE, MAPE (%) for two equal-length arrays.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 920`** (1 nodes): `Normalize text to slug-like form for matching.`
+- **Thin community `Community 920`** (1 nodes): `Convert string to float, handling comma decimals. Returns None if empty.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 921`** (1 nodes): `Build mapping from slug → canonical supplier name.`
+- **Thin community `Community 921`** (1 nodes): `Detect if offer is fixed (fissa) or variable (variabile) price.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 922`** (1 nodes): `Match a URL slug to a supplier name. Returns best match or None.`
+- **Thin community `Community 922`** (1 nodes): `Return True if prices dict has a non-zero F91 different from F1.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 923`** (1 nodes): `Compare offers for a single supplier across both snapshots.`
+- **Thin community `Community 923`** (1 nodes): `Return a namespaced tag string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 924`** (1 nodes): `Generate per-supplier HTML report.`
+- **Thin community `Community 924`** (1 nodes): `Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 925`** (1 nodes): `Return matched offers ranked best-first.`
+- **Thin community `Community 925`** (1 nodes): `Return True if the CSV row belongs to Plenitude Fixa Time.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 926`** (1 nodes): `Check if the page has a luce section (look at codice_intro.html).`
+- **Thin community `Community 926`** (1 nodes): `Return True if CSV offer has F91 band (biorario).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 927`** (1 nodes): `Parse D file → list of dual offers.`
+- **Thin community `Community 927`** (1 nodes): `Parse the ARERA CSV and extract Plenitude Fixa Time offers.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 928`** (1 nodes): `Extract prices unit-based (more robust than MACROAREA-based):     - ccv: any Com`
+- **Thin community `Community 928`** (1 nodes): `Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 929`** (1 nodes): `Stream-parse to extract prices for codes in target_codes only.`
+- **Thin community `Community 929`** (1 nodes): `Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 930`** (1 nodes): `Parse E/G mlibero XML. Returns list of offer dicts with full components.`
+- **Thin community `Community 930`** (1 nodes): `Write rows as comma-separated UTF-8 CSV.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 931`** (1 nodes): `Parse E/G PLACET CSV. Returns offers + piva→denominazione map.`
+- **Thin community `Community 931`** (1 nodes): `Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 932`** (1 nodes): `Score an ARERA offer against a papernest query. Higher = better.`
+- **Thin community `Community 932`** (1 nodes): `Find a file inside a subdirectory matching a pattern.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 933`** (1 nodes): `Step 0 — Classify pages by intent + score + assign CTA pattern + select top 150`
+- **Thin community `Community 933`** (1 nodes): `Find the first column index whose lowercased name contains all given keywords.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 934`** (1 nodes): `Step 1 — SEO × Biz analysis on 407 URLs from cluster report Input:   - input2/ct`
+- **Thin community `Community 934`** (1 nodes): `Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 935`** (1 nodes): `Normalize URL for cross-dataset matching (GSC has www+https, KPI has no proto/ww`
+- **Thin community `Community 935`** (1 nodes): `Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 936`** (1 nodes): `Return (action_code, quadrant, priority). Lower priority number = higher urgency`
+- **Thin community `Community 936`** (1 nodes): `Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 937`** (1 nodes): `Open CSV con encoding auto: UTF-16 (Ahrefs) o UTF-8 (GSC).`
+- **Thin community `Community 937`** (1 nodes): `Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 938`** (1 nodes): `True se kw passa stop-list e ha almeno un keep pattern.`
+- **Thin community `Community 938`** (1 nodes): `Ritorna (categoria, label).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 939`** (1 nodes): `Mappa kw → candidate URL slug.     Ritorna chiave URL (es. 'luce_fisso') o None`
+- **Thin community `Community 939`** (1 nodes): `Ritorna lista finding (severity, msg).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 940`** (1 nodes): `Per ogni keyword unica → dict con:       volume, kd, ppn_pos, ppn_traffic,`
+- **Thin community `Community 940`** (1 nodes): `cfg dict with all page-specific strings.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 941`** (1 nodes): `Opportunity score di una singola kw.`
+- **Thin community `Community 941`** (1 nodes): `Involucro + apporti: dipendono SOLO dalla geometria (SEER-independent).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 942`** (1 nodes): `Mappa ogni kw all'URL key. Ritorna {url_key: [(kw, data, score), ...]}.`
+- **Thin community `Community 942`** (1 nodes): `Tabella completa al variare del setpoint (26->20). base = 26°C.     Mirror colon`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 943`** (1 nodes): `Per ogni URL key → dict con score totale + intent bonus + dati aggregati.`
+- **Thin community `Community 943`** (1 nodes): `Stage 5 report-final for condizionatori-spagna (report-final-draft).  Consumes d`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 944`** (1 nodes): `Rimuove URL con overlap orizzontale > threshold.     Tieni quella con score più`
+- **Thin community `Community 944`** (1 nodes): `Stage 4 visuals for condizionatori-spagna (report-visual-draft).  Renders, ONLY`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 945`** (1 nodes): `Regola parent/child verticale:       - parent_score > sum(children) → solo paren`
+- **Thin community `Community 945`** (1 nodes): `One styled table on `ax`. Cols: Temp + one per dwelling. Rows: setpoints.     Fu`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 946`** (1 nodes): `Minimal YAML loader (no PyYAML dependency). Handles only our config.`
+- **Thin community `Community 946`** (1 nodes): `Stage 4 draft2 for condizionatori-spagna (report-visual-draft).  Reuses the draf`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 947`** (1 nodes): `Pick snapshot date: CLI > config default > latest dir in arera_dir.`
+- **Thin community `Community 947`** (1 nodes): `Shared report body (title -> Metodología). `final=True` drops the     'segundo d`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 948`** (1 nodes): `Return the 'main' volumetric component (kWh/Smc) from an ARERA offer.      Per M`
+- **Thin community `Community 948`** (1 nodes): `ARERA data-supplier blob (lowercase, no spaces, suffix-stripped) → canonical for`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 949`** (1 nodes): `Group offer components by fascia key. Only volumetric (€/kWh or €/Smc).      For`
+- **Thin community `Community 949`** (1 nodes): `Map column index -> normalized field name from <th> row. Skip 'Data snap' col.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 950`** (1 nodes): `Return €/anno quota fissa from offer components, or None.`
+- **Thin community `Community 950`** (1 nodes): `5-axis pentagon radar polygon points string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 951`** (1 nodes): `Build {(provider_simplified, commodity, nn): entry} from CSV WP rows.      entry`
+- **Thin community `Community 951`** (1 nodes): `Label position outside the axis endpoint.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 952`** (1 nodes): `Index ARERA offers by (commodity, supplier_token) for fast filtered lookup.`
+- **Thin community `Community 952`** (1 nodes): `cfg dict with all page-specific strings.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 953`** (1 nodes): `Return ARERA offers matching the entry's supplier (any shared sig token).      D`
+- **Thin community `Community 953`** (1 nodes): `Map raw fornitore string to target name, or None.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 954`** (1 nodes): `Run fuzzy matching and classify every costanti entry.      Returns a dict with k`
+- **Thin community `Community 954`** (1 nodes): `Return actual directory path for a snapshot date string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 955`** (1 nodes): `Minimal YAML loader (same as 01_build_report.py).`
+- **Thin community `Community 955`** (1 nodes): `Build PIVA→denominazione map from all CSV PLACET files.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 956`** (1 nodes): `Apply `changed` entries to rows in-place (rows is already a deep copy).      Ret`
+- **Thin community `Community 956`** (1 nodes): `Parse XML MLIBERO file → list of offer dicts.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 957`** (1 nodes): `Generate new rows for `added` entries.      Returns (new_rows, added_info, new_m`
+- **Thin community `Community 957`** (1 nodes): `Parse CSV PLACET file → list of offer dicts.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 958`** (1 nodes): `Write a CSV with only the updated rows + extra 'old_k' column for diff.`
+- **Thin community `Community 958`** (1 nodes): `Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 959`** (1 nodes): `Run 5 self-check criteria. Returns list of (name, pass, detail).`
+- **Thin community `Community 959`** (1 nodes): `Given list of offer snapshots (sorted by date), detect which fields changed.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 960`** (1 nodes): `Naming pattern per nuove costanti WP.  Pattern: IT_[provider]_[NRJ|GAS]_[NN]_[fa`
+- **Thin community `Community 960`** (1 nodes): `Render timeline table for one offer.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 961`** (1 nodes): `Derive simplified supplier name for use in Title.      Logic:         1. If `kno`
+- **Thin community `Community 961`** (1 nodes): `Render single offer card HTML.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 962`** (1 nodes): `Return next NN for (provider, commodity), 2-digit zero-padded.      Mutates `pro`
+- **Thin community `Community 962`** (1 nodes): `changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 963`** (1 nodes): `Return True if `provider` is already used by a DIFFERENT display name.      Call`
+- **Thin community `Community 963`** (1 nodes): `Group changed offers by fornitori target list.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 964`** (1 nodes): `# NOTE: "gas", "luce", "power", "italia" are INTENTIONALLY kept — they`
+- **Thin community `Community 964`** (1 nodes): `Map raw fornitore string to target name, or None.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 965`** (1 nodes): `Text normalization + fuzzy matching for offer names.  Estratto da work/arera/202`
+- **Thin community `Community 965`** (1 nodes): `Return actual directory path for a snapshot date string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 966`** (1 nodes): `Normalize: NFKD, lowercase, alphanumeric only, collapsed whitespace.`
+- **Thin community `Community 966`** (1 nodes): `Build PIVA→denominazione map from all CSV PLACET files.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 967`** (1 nodes): `Tokenize a normalized string, dropping stopwords.`
+- **Thin community `Community 967`** (1 nodes): `Parse XML MLIBERO file → list of offer dicts.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 968`** (1 nodes): `Score an offer name against a query. Higher = better.      Combines:       - Jac`
+- **Thin community `Community 968`** (1 nodes): `Parse CSV PLACET file → list of offer dicts.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 969`** (1 nodes): `Return (score, offer) for the best candidate above min_score, or None.      Each`
+- **Thin community `Community 969`** (1 nodes): `Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 970`** (1 nodes): `Return cached fields for a name+supplier pair (used in fast scoring loops).`
+- **Thin community `Community 970`** (1 nodes): `Given list of offer snapshots (sorted by date), detect which fields changed.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 971`** (1 nodes): `Fast version of score_match using pre-computed token sets/squashes.      q_cache`
+- **Thin community `Community 971`** (1 nodes): `Render timeline table for one offer.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 972`** (1 nodes): `CSV WP costanti I/O: load/save + Title parsing.  CSV ha 20 colonne (A-T):     0=`
+- **Thin community `Community 972`** (1 nodes): `Render single offer card HTML.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 973`** (1 nodes): `Parse a Title string. Returns None if pattern doesn't match.      Example:`
+- **Thin community `Community 973`** (1 nodes): `changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 974`** (1 nodes): `Build a Title string from components.      fascia="unica" (for gas) → no fascia`
+- **Thin community `Community 974`** (1 nodes): `Group changed offers by fornitori target list.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 975`** (1 nodes): `Load the costanti CSV. Returns (header, rows).`
+- **Thin community `Community 975`** (1 nodes): `Applica guardrails. Ritorna (ok, error_class_if_bad).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 976`** (1 nodes): `Save rows to CSV with standard quoting.`
+- **Thin community `Community 976`** (1 nodes): `Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 977`** (1 nodes): `Build dict: Title_price → list of row indices.      Una stessa Title può apparir`
+- **Thin community `Community 977`** (1 nodes): `row_id → painpoint extraction dict.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 978`** (1 nodes): `Build (provider_display→provider_simplified, simplified→display) maps.      Deri`
+- **Thin community `Community 978`** (1 nodes): `Estrae tutti i painpoint.text + questions_asked + info_missing come stringhe.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 979`** (1 nodes): `Return the set of simplified provider names used by MULTIPLE DISTINCT     suppli`
+- **Thin community `Community 979`** (1 nodes): `Sintesi cluster label da top-5 painpoint esempi.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 980`** (1 nodes): `For each (provider_simplified, commodity), return max NN seen.`
+- **Thin community `Community 980`** (1 nodes): `Applica guardrails. Ritorna (ok, error_class_if_bad).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 981`** (1 nodes): `Return max numeric ID in a column (B or H), ignoring empty/non-numeric cells.`
+- **Thin community `Community 981`** (1 nodes): `Processa singolo transcript. Ritorna (status, row_id) dove status in {ok, skip,`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 982`** (1 nodes): `ARERA Portale Offerte parsers (PLACET CSV + MLIBERO XML).  Estratto da work/arer`
+- **Thin community `Community 982`** (1 nodes): `Generates design system recommendations from aggregated searches.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 983`** (1 nodes): `Derive a supplier display name from a website URL.      Returns empty string if`
+- **Thin community `Community 983`** (1 nodes): `Load reasoning rules from CSV.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 984`** (1 nodes): `Parse an ARERA MLIBERO XML file. `source` is e.g. "E_MLIBERO".`
+- **Thin community `Community 984`** (1 nodes): `Execute searches across multiple domains.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 985`** (1 nodes): `Parse an ARERA PLACET CSV. Returns (offers, piva_to_denominazione).`
+- **Thin community `Community 985`** (1 nodes): `Find matching reasoning rule for a category.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 986`** (1 nodes): `Load all 4 ARERA files from a snapshot directory and return a flat list.`
+- **Thin community `Community 986`** (1 nodes): `Apply reasoning rules to search results.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 987`** (1 nodes): `Price parsing and formatting.  Conversione tra formato italiano (virgola) e floa`
+- **Thin community `Community 987`** (1 nodes): `Select best matching result based on priority keywords.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 988`** (1 nodes): `Parse a price string into (value, kind, unit).      Returns:         value: floa`
+- **Thin community `Community 988`** (1 nodes): `Extract results list from search result dict.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 989`** (1 nodes): `Format a price for colonna K of the costanti CSV (italian format).      commodit`
+- **Thin community `Community 989`** (1 nodes): `Generate complete design system recommendation.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 990`** (1 nodes): `Format a price for colonne L, M, N of the costanti CSV.      Regole:         fis`
+- **Thin community `Community 990`** (1 nodes): `Convert hex color to ANSI True Color swatch (██) with fallback.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 991`** (1 nodes): `Format a CCV annuale value for colonna Q. Returns '0 €' if None.`
+- **Thin community `Community 991`** (1 nodes): `Like str.ljust but accounts for zero-width ANSI escape sequences.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 992`** (1 nodes): `Format a CCV mensile value for colonna R (annual / 12).`
+- **Thin community `Community 992`** (1 nodes): `Create a Unicode section separator: ├─── NAME ───...┤`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 993`** (1 nodes): `Float comparison with tolerance. None == None, None != number.`
+- **Thin community `Community 993`** (1 nodes): `Format design system as Unicode box with ANSI color swatches.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 994`** (1 nodes): `04_clean.py Pulisce e normalizza i raw data da Reddit, YouTube e X. Output: proc`
+- **Thin community `Community 994`** (1 nodes): `Format design system as markdown.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 995`** (1 nodes): `Restituisce True se il testo menziona almeno un termine della scelta energetica.`
+- **Thin community `Community 995`** (1 nodes): `Main entry point for design system generation.      Args:         query: Search`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 996`** (1 nodes): `Ricerca Reddit per keyword.`
+- **Thin community `Community 996`** (1 nodes): `Persist design system to design-system/<project>/ folder using Master + Override`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 997`** (1 nodes): `Scrapa i post più recenti di un subreddit direttamente.`
+- **Thin community `Community 997`** (1 nodes): `Format design system as MASTER.md with hierarchical override logic.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 998`** (1 nodes): `05_analyze.py Prepara i commenti in batch da classificare in conversazione con C`
+- **Thin community `Community 998`** (1 nodes): `Format a page-specific override file with intelligent AI-generated content.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 999`** (1 nodes): `06_report.py Genera il report finale: summary, verbatim e insight per Papernest.`
+- **Thin community `Community 999`** (1 nodes): `Generate intelligent overrides based on page type using layered search.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1000`** (1 nodes): `Storage and file I/O utilities for the sentiment pipeline.`
+- **Thin community `Community 1000`** (1 nodes): `Detect page type from context and search results.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1001`** (1 nodes): `Create all required directories if they don't exist.`
+- **Thin community `Community 1001`** (1 nodes): `BM25 ranking algorithm for text search`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1002`** (1 nodes): `Load posts from posts.json.`
+- **Thin community `Community 1002`** (1 nodes): `Lowercase, split, remove punctuation, filter short words`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1003`** (1 nodes): `Save posts list back to posts.json.`
+- **Thin community `Community 1003`** (1 nodes): `Build BM25 index from documents`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1004`** (1 nodes): `Add new URLs to posts.json, skipping duplicates. Returns updated list.`
+- **Thin community `Community 1004`** (1 nodes): `Score all documents against query`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1005`** (1 nodes): `Load processing registry.`
+- **Thin community `Community 1005`** (1 nodes): `Load CSV and return list of dicts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1006`** (1 nodes): `Add an entry to the processing registry.`
+- **Thin community `Community 1006`** (1 nodes): `Core search function using BM25`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1007`** (1 nodes): `Configure logging to file and console.`
+- **Thin community `Community 1007`** (1 nodes): `Auto-detect the most relevant domain from query`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1008`** (1 nodes): `Apify API tools for Instagram comment scraping.`
+- **Thin community `Community 1008`** (1 nodes): `Main search function with auto-domain detection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1009`** (1 nodes): `Initialize Apify client with token from .env.`
+- **Thin community `Community 1009`** (1 nodes): `Search stack-specific guidelines`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1010`** (1 nodes): `Extract Instagram post shortcode from URL.`
+- **Thin community `Community 1010`** (1 nodes): `Format results for Claude consumption (token-optimized)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1011`** (1 nodes): `Scrape comments from a single Instagram post via Apify.      Returns list of com`
+- **Thin community `Community 1011`** (1 nodes): `Generate full 16-token color row from 4 base colors.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1012`** (1 nodes): `Scrape comments for all posts, skipping already scraped ones.      Args:`
+- **Thin community `Community 1012`** (1 nodes): `Generate ui-reasoning row from products.csv row.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1013`** (1 nodes): `Detect language, return 'fr'/'en' or None.`
+- **Thin community `Community 1013`** (1 nodes): `Run a git command and return stdout.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1014`** (1 nodes): `Check if comment matches spam patterns.`
+- **Thin community `Community 1014`** (1 nodes): `Get git log entries for the last N days.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1015`** (1 nodes): `Check if comment is only emojis/symbols.`
+- **Thin community `Community 1015`** (1 nodes): `Get files modified in the last N hours (from git diff).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1016`** (1 nodes): `Process all raw JSON files into a cleaned DataFrame.`
+- **Thin community `Community 1016`** (1 nodes): `Calculate days since last git activity for each project.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1017`** (1 nodes): `Add a hyperlink to a paragraph.`
+- **Thin community `Community 1017`** (1 nodes): `Calculate commit distribution across projects in the last N days.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1018`** (1 nodes): `Add a run to a paragraph.`
+- **Thin community `Community 1018`** (1 nodes): `Get what changed in the current session (last few hours).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1019`** (1 nodes): `Add a paragraph with mixed bold/normal/hyperlink segments.     segments: list of`
+- **Thin community `Community 1019`** (1 nodes): `Check for open decisions in the decision log.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1020`** (1 nodes): `Build DOCX for off-page article: bonus condizionatori 2026.`
+- **Thin community `Community 1020`** (1 nodes): `Scan mode: project status, freshness, pending items.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1021`** (1 nodes): `segments: list of tuples (kind, text, [url])     kind: 'plain', 'bold', 'link',`
+- **Thin community `Community 1021`** (1 nodes): `Wrap mode: session diff, what was done, decisions to extract.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1022`** (1 nodes): `Add paragraph with mixed segments: ('text', 'text'), ('text', 'bold'), ('text',`
+- **Thin community `Community 1022`** (1 nodes): `Review mode: weekly synthesis, focus distribution, trends.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1023`** (1 nodes): `Add bullet list items`
+- **Thin community `Community 1023`** (1 nodes): `Generate SVG radar chart with 5 values (0-100 scale).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1024`** (1 nodes): `segments: list of (text, 'text'|'bold'|'link', url_if_link)`
+- **Thin community `Community 1024`** (1 nodes): `Generate carousel slides for a supplier from reviews.json.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1025`** (1 nodes): `Check text for potential prompt injection patterns. Returns list of warnings.`
+- **Thin community `Community 1025`** (1 nodes): `Replace old deal CTAs with single link to /fornitori-energia-elettrica/{slug}/of`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1026`** (1 nodes): `Sanitize HTML content. Returns (cleaned, removals).`
+- **Thin community `Community 1026`** (1 nodes): `Escape text for safe HTML embedding, preserving accented chars as entities.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1027`** (1 nodes): `Sanitize XML content. Returns (cleaned, removals).`
+- **Thin community `Community 1027`** (1 nodes): `5-axis pentagon radar polygon points string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1028`** (1 nodes): `Sanitize CSV content. Returns (cleaned, removals).`
+- **Thin community `Community 1028`** (1 nodes): `Label position outside the axis endpoint.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1029`** (1 nodes): `Sanitize a single file. Returns report dict.`
+- **Thin community `Community 1029`** (1 nodes): `cfg dict with all page-specific strings.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1030`** (1 nodes): `Run sanitize.py on a single sample, cleaned copy goes to out_dir.`
+- **Thin community `Community 1030`** (1 nodes): `Process raw social comments → structured review JSON per provider.  Reads .tmp/s`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1031`** (1 nodes): `Extract the primary price for sorting. Lower = cheaper.`
+- **Thin community `Community 1031`** (1 nodes): `Load all raw comments for a provider from .tmp/social_raw/.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1032`** (1 nodes): `Parse E_PLACET or G_PLACET CSV. Returns list of offer dicts + piva_map entries.`
+- **Thin community `Community 1032`** (1 nodes): `Basic cleanup: collapse whitespace, strip.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1033`** (1 nodes): `Parse E_MLIBERO or G_MLIBERO XML. Returns list of offer dicts.`
+- **Thin community `Community 1033`** (1 nodes): `Score a comment by engagement + length + signal richness.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1034`** (1 nodes): `Format prices dict as HTML table cells.`
+- **Thin community `Community 1034`** (1 nodes): `Return 'positive', 'negative', or 'neutral'.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1035`** (1 nodes): `Format price deltas as HTML.`
+- **Thin community `Community 1035`** (1 nodes): `Derive pro/con bullet points from the comment corpus.      Strategy: collect the`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1036`** (1 nodes): `Generate complete HTML report.`
+- **Thin community `Community 1036`** (1 nodes): `Pick n best quotes: diverse platforms, meaningful length, high score.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1037`** (1 nodes): `Collect .csv and .xml files from a directory.`
+- **Thin community `Community 1037`** (1 nodes): `Process one provider → structured dict.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1038`** (1 nodes): `Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro`
+- **Thin community `Community 1038`** (1 nodes): `Render the .rv card HTML for the accordion.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1039`** (1 nodes): `Yield (route_id, primary_path, extra_paths) for each real row.      primary_path`
+- **Thin community `Community 1039`** (1 nodes): `Recursively extract tokens from a node tree.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1040`** (1 nodes): `Return None if OK, error message otherwise.`
+- **Thin community `Community 1040`** (1 nodes): `Fetch multiple nodes in one API call.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1041`** (1 nodes): `Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before`
+- **Thin community `Community 1041`** (1 nodes): `GET request to Figma API.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1042`** (1 nodes): `Contract check: outreach data.json — used by outreach-planner and outreach-engin`
+- **Thin community `Community 1042`** (1 nodes): `Convert Figma RGBA (0-1 floats) to hex string.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1043`** (1 nodes): `Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag`
+- **Thin community `Community 1043`** (1 nodes): `Extract published styles (colors, text, effects) from file metadata.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1044`** (1 nodes): `Run all contract checks. Exit 0 if all pass, exit 1 if any fail.`
+- **Thin community `Community 1044`** (1 nodes): `Recursively walk the node tree collecting design tokens.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1045`** (1 nodes): `Determine recommended action based on priority score and intent.`
+- **Thin community `Community 1045`** (1 nodes): `Deduplicate colors by hex value, keep most descriptive name.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1046`** (1 nodes): `Format value for Excel — None becomes empty string.`
+- **Thin community `Community 1046`** (1 nodes): `Generate CSS custom properties from extracted tokens.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1047`** (1 nodes): `Priority score 0-100 based on volume, KD, position, intent, CPC.`
+- **Thin community `Community 1047`** (1 nodes): `Classify a hex color into a semantic group.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1048`** (1 nodes): `Check required input files exist.`
+- **Thin community `Community 1048`** (1 nodes): `Patch the accordion .rv-pc and .rv-q sections in codice_testo.html.  Reads .tmp/`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1049`** (1 nodes): `Load GSC export CSV. Returns list of keyword dicts.`
+- **Thin community `Community 1049`** (1 nodes): `Replace .rv-pc and .rv-q inside the provider's <details> block.      Returns (ne`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1050`** (1 nodes): `Load Ahrefs Keyword Explorer export.`
+- **Thin community `Community 1050`** (1 nodes): `Apify social scraper — X/Twitter, Reddit, YouTube.  Fetches user opinions about`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1051`** (1 nodes): `Load Ahrefs Content Gap export. Marks as content_gap=True.`
+- **Thin community `Community 1051`** (1 nodes): `Generic actor runner — returns list of dataset items.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1052`** (1 nodes): `Load papernest.it organic keywords (Fixa Time filtered). Optional source.`
+- **Thin community `Community 1052`** (1 nodes): `Fetch tweets mentioning the provider.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1053`** (1 nodes): `Merge all sources, deduplicate by keyword, enrich fields.`
+- **Thin community `Community 1053`** (1 nodes): `Fetch Reddit posts/comments mentioning the provider.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1054`** (1 nodes): `Return estimated CTR for a given ranking position.`
+- **Thin community `Community 1054`** (1 nodes): `Fetch YouTube video titles + descriptions (comments require separate actor).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1055`** (1 nodes): `Build list of technical SEO checks with recommended values.`
+- **Thin community `Community 1055`** (1 nodes): `Scrape all platforms for one provider. Returns {platform: [comments]}.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1056`** (1 nodes): `Build 30/60/90 day forecast from GSC baseline + CTR curve model.`
+- **Thin community `Community 1056`** (1 nodes): `xml_extractor.py — Estrae prezzi medi per fornitore dagli XML Arera (Portale Off`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1057`** (1 nodes): `Fetch URL using httpx. Returns raw bytes or None if blocked.`
+- **Thin community `Community 1057`** (1 nodes): `Legge testo di un tag XML (con namespace), None se non trovato.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1058`** (1 nodes): `Extract all heading tags in document order with tag + text.`
+- **Thin community `Community 1058`** (1 nodes): `Restituisce la quota fissa annua (CCV) dall'offerta.     Cerca ComponenteImpresa`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1059`** (1 nodes): `Extract all JSON-LD script blocks and parse them.`
+- **Thin community `Community 1059`** (1 nodes): `Restituisce il prezzo f0 rilevante per l'offerta.      Per offerte FISSE:     -`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1060`** (1 nodes): `Extract internal and external link anchors.`
+- **Thin community `Community 1060`** (1 nodes): `Legge l'XML Arera e restituisce dict:         {piva: {             'n_offerte':`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1061`** (1 nodes): `Count words in visible text content (exclude scripts/styles).`
+- **Thin community `Community 1061`** (1 nodes): `Restituisce lista di offerte domestiche per PIVA.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1062`** (1 nodes): `Convert string to float, handling comma decimals. Returns None if empty.`
+- **Thin community `Community 1062`** (1 nodes): `Cerca la prima offerta del tipo richiesto (01=fisso, 02=variabile).     Ritorna`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1063`** (1 nodes): `Detect if offer is fixed (fissa) or variable (variabile) price.`
+- **Thin community `Community 1063`** (1 nodes): `Ottieni prezzo fisso (kWh o Smc), con preferenza su nome_hint.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1064`** (1 nodes): `Return True if prices dict has a non-zero F91 different from F1.`
+- **Thin community `Community 1064`** (1 nodes): `Ottieni spread variabile.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1065`** (1 nodes): `Return a namespaced tag string.`
+- **Thin community `Community 1065`** (1 nodes): `Stima mensile offerta dual (luce + gas).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1066`** (1 nodes): `Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.`
+- **Thin community `Community 1066`** (1 nodes): `Formatta prezzo €/kWh: 0.138 → '0,138 €/kWh`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1067`** (1 nodes): `Return True if the CSV row belongs to Plenitude Fixa Time.`
+- **Thin community `Community 1067`** (1 nodes): `Formatta prezzo €/Smc: 0.42 → '0,420 €/Smc`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1068`** (1 nodes): `Return True if CSV offer has F91 band (biorario).`
+- **Thin community `Community 1068`** (1 nodes): `Formatta stima mensile: 76.43 → '76,43€`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1069`** (1 nodes): `Parse the ARERA CSV and extract Plenitude Fixa Time offers.`
+- **Thin community `Community 1069`** (1 nodes): `Sostituisce TUTTE le occorrenze di un placeholder con value.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1070`** (1 nodes): `Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n`
+- **Thin community `Community 1070`** (1 nodes): `Sostituisce TUTTE le occorrenze di una stima mensile hardcoded.     Pattern: fon`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1071`** (1 nodes): `Converte DD/MM/YYYY in YYYY-MM-DD per schema.org priceValidUntil.`
+- **Thin community `Community 1071`** (1 nodes): `Sostituisce TUTTE le stime mensili (qualsiasi valore) nell'HTML con new_val_str.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1072`** (1 nodes): `Genera un nodo Offer per una singola variante luce (bioraria o monoraria).`
+- **Thin community `Community 1072`** (1 nodes): `Estrae il primo valore di stima dall'HTML.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1073`** (1 nodes): `Genera il nodo Product per Plenitude Fixa Time Luce con array di Offer (bio + mo`
+- **Thin community `Community 1073`** (1 nodes): `Rimuove blocco desktop (commento + div.desktop-card) per comment_name.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1074`** (1 nodes): `Genera il nodo Product per Plenitude Fixa Time Gas (prezzo fornito manualmente).`
+- **Thin community `Community 1074`** (1 nodes): `Rimuove blocco mobile (commento + div.mobile-card) per comment_name.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1075`** (1 nodes): `Build FAQPage schema. Aggiunge FAQ su gas se non già presenti.`
+- **Thin community `Community 1075`** (1 nodes): `Rimuove sia desktop che mobile card.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1076`** (1 nodes): `Controlli di base sullo schema generato.`
+- **Thin community `Community 1076`** (1 nodes): `Duplica il blocco mobile-card come desktop-card con display:flex.     Inserisce`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1077`** (1 nodes): `Extract FAQ questions from informational keywords.`
+- **Thin community `Community 1077`** (1 nodes): `Uniforma i rating Iren: usa valore desktop anche nel mobile per ogni card.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1078`** (1 nodes): `Generate a brief answer hint for the content writer.`
+- **Thin community `Community 1078`** (1 nodes): `Genera il file Excel interattivo con la roadmap completa del progetto Outreach.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1079`** (1 nodes): `Get top-N keywords for a specific cluster.`
+- **Thin community `Community 1079`** (1 nodes): `Costruisce il topic_graph.json iniziale dal DB giornalisti italiano.  Nodi:   -`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1080`** (1 nodes): `Build recommended content section structure.`
+- **Thin community `Community 1080`** (1 nodes): `Normalizza topic: lowercase, strip, unifica varianti.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1081`** (1 nodes): `Build the recommended H-tag hierarchy.`
+- **Thin community `Community 1081`** (1 nodes): `Exa enrichment pipeline — populates journalist + publisher fields via Exa API.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1082`** (1 nodes): `Generate H3 subsection suggestions for a given H2 section.`
+- **Thin community `Community 1082`** (1 nodes): `Top-N per market by DR desc, with first_name+last_name+domain required, skipping`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1083`** (1 nodes): `Check which required entities are covered in content plan.`
+- **Thin community `Community 1083`** (1 nodes): `Return {publisher_id: publisher_ref} dedup'd by id, publisher_id fetched from jo`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1084`** (1 nodes): `Suggest internal link opportunities.`
+- **Thin community `Community 1084`** (1 nodes): `Run Exa searches for journalist. Returns (patch_dict, articles_list).      If ar`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1085`** (1 nodes): `Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).`
+- **Thin community `Community 1085`** (1 nodes): `Run 1 Exa search for publisher, return dict of fields to PATCH.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1086`** (1 nodes): `Write rows as comma-separated UTF-8 CSV.`
+- **Thin community `Community 1086`** (1 nodes): `POST article list. Returns (created, skipped_dupe).`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1087`** (1 nodes): `Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent`
+- **Thin community `Community 1087`** (1 nodes): `Scraper entità giornalisti — author page enrichment.  Per ogni giornalista con a`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1088`** (1 nodes): `Find a file inside a subdirectory matching a pattern.`
+- **Thin community `Community 1088`** (1 nodes): `Convert text to filesystem-safe slug.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1089`** (1 nodes): `Find the first column index whose lowercased name contains all given keywords.`
+- **Thin community `Community 1089`** (1 nodes): `Load existing entity file or return empty structure.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1090`** (1 nodes): `Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.`
+- **Thin community `Community 1090`** (1 nodes): `Fetch a URL and return parsed BeautifulSoup, or None on failure.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1091`** (1 nodes): `Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD`
+- **Thin community `Community 1091`** (1 nodes): `Generic article extractor — works on most author pages.     Looks for article-li`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1092`** (1 nodes): `Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,`
+- **Thin community `Community 1092`** (1 nodes): `Try to extract a bio/description from author page.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1093`** (1 nodes): `Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write`
+- **Thin community `Community 1093`** (1 nodes): `Infer topics from article titles using keyword matching.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1094`** (1 nodes): `Offer config loader for the multi-offer scheda-offerta pipeline.  Each offer liv`
+- **Thin community `Community 1094`** (1 nodes): `Scrape a journalist's author page and return enrichment data.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1095`** (1 nodes): `Load the offer config and resolve per-offer paths.      If offer_folder is None,`
+- **Thin community `Community 1095`** (1 nodes): `Main loop: scrape author pages, build entity files per publisher.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1096`** (1 nodes): `Add the standard --offer argument to an argparse parser.`
+- **Thin community `Community 1096`** (1 nodes): `Merge entity enrichment data back into the main data.json.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1097`** (1 nodes): `Shared utilities for the scheda-offerta pipeline.`
+- **Thin community `Community 1097`** (1 nodes): `Deterministic QA gate for outreach-planner output.  Validates planner_results.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1098`** (1 nodes): `Genera le istruzioni audit per una singola offerta.`
+- **Thin community `Community 1098`** (1 nodes): `Extract window.PLANNER_RESULTS = {...}; from a JS file.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1099`** (1 nodes): `Extract significant keywords from title (lowercase, no stopwords, len >= 3).`
+- **Thin community `Community 1099`** (1 nodes): `Map lowercase email → journalist record.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1100`** (1 nodes): `migliori gas.html (raw export)`
+- **Thin community `Community 1100`** (1 nodes): `Return list of violations. Each = dict with name, email_planner, email_real, rea`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1101`** (1 nodes): `Jaccard horizontal anti-overlap rule (>30% threshold)`
+- **Thin community `Community 1101`** (1 nodes): `For every email that exists in data.json, verify first+last name match.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1102`** (1 nodes): `Anti-cannibalization parent/child verticale rule`
+- **Thin community `Community 1102`** (1 nodes): `Verify each contact respects cooldown_policy[strategy].`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1103`** (1 nodes): `SUMMARY_external cleaning`
+- **Thin community `Community 1103`** (1 nodes): `Verify each journalist's publisher_scope is compatible with topic_scope.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1104`** (1 nodes): `Pipeline SUMMARY 2026-04-28`
+- **Thin community `Community 1104`** (1 nodes): `In any strategy except 'loyal-boost', journalists with response_status='Loyal' a`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1105`** (1 nodes): `ALL_COMMENTS aggregati`
+- **Thin community `Community 1105`** (1 nodes): `Exclusivity/discovery: max 1 journalist per publisher.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1106`** (1 nodes): `recensioni-sentiment config.json`
+- **Thin community `Community 1106`** (1 nodes): `Exa API wrapper for enrich_exa.py pipeline.  Features: - search_and_contents neu`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1107`** (1 nodes): `Instagram (platform)`
+- **Thin community `Community 1107`** (1 nodes): `Retry Exa API call with exp backoff on transient errors.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1108`** (1 nodes): `twscrape (X scraper)`
+- **Thin community `Community 1108`** (1 nodes): `Extract cost from Exa response + update total. Abort if budget exceeded.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 1109`** (1 nodes): `openpyxl`
+- **Thin community `Community 1109`** (1 nodes): `Search for journalist profile info (linkedin, twitter, bio).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1110`** (1 nodes): `Search recent articles on publisher domain (last 6 months).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1111`** (1 nodes): `Search publisher editorial team page + social handles.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1112`** (1 nodes): `Convert Exa SDK response to plain dict.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1113`** (1 nodes): `Pick best bio snippet (longest text that mentions the journalist name).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1114`** (1 nodes): `Return (last_article_date, articles_count_6m). Date ISO format.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1115`** (1 nodes): `Find URL matching editorial/team patterns on publisher domain.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1116`** (1 nodes): `Normalizes all market CSVs (IT, ES, FR) into a single unified JSON for the dashb`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1117`** (1 nodes): `Load european/global domain suffix overrides. Missing file → empty.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1118`** (1 nodes): `Return 'global' | 'european' | 'national' based on domain suffix.      'global'`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1119`** (1 nodes): `Strip whitespace, collapse internal whitespace, normalize dashes.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1120`** (1 nodes): `Parse DD/MM/YYYY → YYYY-MM-DD. Returns empty string on failure.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1121`** (1 nodes): `Parse string to int, return 0 on failure.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1122`** (1 nodes): `Split comma-separated topics, clean each, deduplicate preserving order.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1123`** (1 nodes): `Normalize a column header: first line, lowercase, strip.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1124`** (1 nodes): `Find the row with the most mappable columns (within first 3 rows).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1125`** (1 nodes): `Extract market from filename flag emoji.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1126`** (1 nodes): `Extract campaign name from filename (part after flag).      'DB Journalists - 🇪🇸`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1127`** (1 nodes): `Parse a campaign CSV using header-based column detection.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1128`** (1 nodes): `Parse all campaign CSVs (non-General DB files).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1129`** (1 nodes): `Merge General DB + campaign entries. Dedup by email, General DB wins.      - Gen`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1130`** (1 nodes): `Read entities/*.json and merge enrichment data back into journalist entries.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1131`** (1 nodes): `Compute dashboard KPI stats from journalist list.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1132`** (1 nodes): `Knowledge Graph builder — transforms journalist/publisher data into a NetworkX g`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1133`** (1 nodes): `Build a NetworkX graph from journalist data.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1134`** (1 nodes): `Find shortest path between two entities by label.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1135`** (1 nodes): `Find all connections within N hops of a journalist.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1136`** (1 nodes): `Show most connected nodes of a type.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1137`** (1 nodes): `Generate interactive pyvis HTML visualization.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1138`** (1 nodes): `Export graph as node-link JSON + JS for dashboard.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1139`** (1 nodes): `Journalist enrichment — discovers author pages + scrapes recent articles.  For e`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1140`** (1 nodes): `Try common author URL patterns to find the journalist's page.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1141`** (1 nodes): `Extract articles from an author page.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1142`** (1 nodes): `Select top journalists by DR for a market. Skip already enriched unless force.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1143`** (1 nodes): `Enrich a batch of journalists. Returns stats.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1144`** (1 nodes): `Write updated data.json + data.js.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1145`** (1 nodes): `Regression tests for the outreach-planner validator.  Each test builds a minimal`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1146`** (1 nodes): `Roberta contacted 2w ago, exclusivity requires >=8w → must be flagged.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1147`** (1 nodes): `Roberta contacted 2w ago, new topic is different → exclusivity override=4w is NO`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1148`** (1 nodes): `Build a fake recent contact with weeks=5 and different topic → exclusivity overr`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1149`** (1 nodes): `Alessio Dell'Anna is on Euronews (european). Topic scope=national should exclude`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1150`** (1 nodes): `Fausta Chiesa is Loyal → must be excluded from any non-loyal-boost batch.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1151`** (1 nodes): `Antonio Ruggiero with made-up email antonio.ruggiero@qualenergia.it must fail.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1152`** (1 nodes): `Email belongs to Roberta but planner wrote it under a different name → flagged.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1153`** (1 nodes): `Two journalists from La Repubblica in exclusivity batch → second is a violation.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1154`** (1 nodes): `Genera l'Excel "Workflow Library" per il team SEO Papernest. Catalogo platform-a`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1155`** (1 nodes): `USER_TOKENS env format: 'alice:tok1,bob:tok2'. Empty dict = legacy shared-token`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1156`** (1 nodes): `Populate g._auth_user, g._auth_role. Returns True if request is authenticated.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1157`** (1 nodes): `Back-compat helper for endpoints that accept token without user name (e.g. /api/`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1158`** (1 nodes): `Single-connection transactional block. Commits on success, rolls back on excepti`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1159`** (1 nodes): `Gunicorn config: strip query string from access log so ?k=<token> never lands in`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1160`** (1 nodes): `Return seconds since newest Litestream artifact was touched, or None if replicat`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1161`** (1 nodes): `Shared fixtures for API tests.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1162`** (1 nodes): `Apply 001_initial + any later *.sql migrations in order (skips .py seeders).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1163`** (1 nodes): `Regression tests for fixes applied on 2026-04-22.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1164`** (1 nodes): `If _sync_topics crashes, the journalist INSERT must not persist.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1165`** (1 nodes): `Simulate a concurrent INSERT: first call sees empty, second sees UNIQUE violatio`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1166`** (1 nodes): `Black-box API tests. Run from backend/: python3 -m pytest tests/test_api.py -v`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1167`** (1 nodes): `Fuzz tests. Run from backend/: python3 -m pytest tests/test_fuzz.py -v`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1168`** (1 nodes): `Mirror dashboard normalizeArticleKey: strip protocol, www., query, hash, trailin`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1169`** (1 nodes): `Merge articles with same canonical URL. Admin only.      Query params:       dry`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1170`** (1 nodes): `Real ARERA file has rows with 6 cells (mono-fascia: date+F1+CCV+scadenza+durata+`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1171`** (1 nodes): `a2aenergiaspa -> a2a, eniplenitudespa -> eni`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1172`** (1 nodes): `Map column index -> normalized field name from <th> row. Skip 'Data snap' col.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1173`** (1 nodes): `Parse internal-linking-database.md into list of {url, title, anchors}.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1174`** (1 nodes): `Score entry relevance vs commodity+tariffa. Higher = more relevant.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1175`** (1 nodes): `Pick >=min_count entries, sorted by score, with overlap <=max_overlap_ratio.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1176`** (1 nodes): `((F1 + index) * consumo_annuo + CCV) / 12      - f1 = spread fornitore (€/unità,`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1177`** (1 nodes): `Compute stima_mensile/prezzo for variable-tariffa items.      In-place mutation`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1178`** (1 nodes): `Pick variant for section_id (e.g. '05-luce-variabile') via deterministic hash.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1179`** (1 nodes): `Return (start, end) char offsets of `<!-- Block NN ... -->` comment     and the`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1180`** (1 nodes): `Colored rectangle placeholder replacing provider logo. Lookup by name.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1181`** (1 nodes): `Two-column tabella comparativa fisso vs variabile — matches gold     standard pa`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1182`** (1 nodes): `Inject comparativa markup dentro Block 05 prima di `.pvo-chart-wrap`.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1183`** (1 nodes): `Chart SVG for gas €/Smc — same structure of luce chart but gas Y-axis labels.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1184`** (1 nodes): `Block 05 per gas (fisso/variabile). Niente H3 esuberanti: solo H2 + intro     +`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1185`** (1 nodes): `Replace entire Block 05 content with gas-specific markup (post-preserve).     Mu`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1186`** (1 nodes): `Override Block 03 H2 with marketing-friendly variant per commodity/tariffa.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1187`** (1 nodes): `Rewrite tabella footnote per gas — chiarire che 80 Smc/mese è profilo     modera`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1188`** (1 nodes): `Insert $IT_NRJ0_simulatore_bolletta_fullwidth$ shortcode inside .pvo-testo     b`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1189`** (1 nodes): `Override Block 03 intro paragraph with commodity-specific copy, differentiating`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1190`** (1 nodes): `Accordion fornitori <details>/<summary> stile luce_variabile.      Outside summa`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1191`** (1 nodes): `Replace Block 09 (carousel marquee) with fornitori accordion.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1192`** (1 nodes): `FAQ block as H2 + H3 + P (no accordion). Matches gold standard.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1193`** (1 nodes): `Insert FAQ markup where Block 10 was (between Block 09 end and Final CTA).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1194`** (1 nodes): `Replace Block 08 (orari) with 3-card layout. Skipped for commodity=gas.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1195`** (1 nodes): `Replace first H2 + next <p class="pvo-intro-p"> inside block.      Fallback: if`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1196`** (1 nodes): `Block 04 — cluster accordion-per-card. Prima card data-open=true, altre chiuse.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1197`** (1 nodes): `Replace Block 04 placeholder with:     - H2 cluster "Offerte {commodity} a prezz`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1198`** (1 nodes): `Produce marquee structure identical to template (track + duplicate cards).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1199`** (1 nodes): `Wrap first occurrence of each anchor inside a <p class="pvo-intro-p">.     Toler`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1200`** (1 nodes): `Insert cluster-accordion JS inside the existing <script> block, before     the ``
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1201`** (1 nodes): `Remove blank lines inside <style> and <script> blocks (wpautop trap).      wpaut`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1202`** (1 nodes): `Template base = pages/luce_testo.html (luce-fisso validated WP deploy).     Stra`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1203`** (1 nodes): `Rebuild mobile podium markup from data. Layout:     - highlighted card (full-wid`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1204`** (1 nodes): `Desktop badge row (overlay sibling di ppn-podium). Ordine visuale     post-reord`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1205`** (1 nodes): `Rewrite broken/hardcoded links inside <ppn-intro> for gas combos.      Replace ``
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1206`** (1 nodes): `Ensure .pvo-testo typographic rule enforces font-family:inherit !important.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1207`** (1 nodes): `Check hex colours inside <style> blocks only, excluding <svg> regions.      Hex`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1208`** (1 nodes): `FAQ accordion (blocco 10) must NOT be in codice_testo.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1209`** (1 nodes): `Lightweight fallback if jsonschema not installed.     Covers required fields, en`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1210`** (1 nodes): `02b_scrape_youtube_positive.py Booster commenti YouTube con query positive-bias`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1211`** (1 nodes): `04c_scrape_fb_comments.py Feed apify/facebook-comments-scraper con URL post filt`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1212`** (1 nodes): `02_scrape_youtube.py Cerca video italiani su energia elettrica e scarica i comme`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1213`** (1 nodes): `Cerca video YouTube per keyword, ritorna lista di {url, title, channel}.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1214`** (1 nodes): `Scarica commenti top-level di un video via yt-dlp.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1215`** (1 nodes): `01_scrape_reddit.py Scrapa Reddit su energia elettrica fisso/variabile via Apify`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1216`** (1 nodes): `10_clean_external.py Pulisce i CSV prodotti da scraper esterni (Kimi/DeepSeek) i`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1217`** (1 nodes): `Carica (text_norm[:120], author) dal sheet MAIN del fornitore.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1218`** (1 nodes): `04_scrape_facebook.py Scrapa commenti Facebook dalla pagina ufficiale di ogni fo`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1219`** (1 nodes): `06_clean.py Pulisce e filtra i commenti raw per produrre cleaned.json per fornit`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1220`** (1 nodes): `Conta quante keyword energia compaiono nel testo (case-insensitive).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1221`** (1 nodes): `True se il commento è prevalentemente domanda (più ? che . e !).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1222`** (1 nodes): `True se commento è aggressivo/rant senza contenuto costruttivo.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1223`** (1 nodes): `True se commento è opinione breve senza dettaglio utile per landing.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1224`** (1 nodes): `Check supplier mention in text OR source context (e.g. video title).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1225`** (1 nodes): `13_build_candidate_xlsx.py Costruisce to_append.xlsx per ogni fornitore Fase 2:`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1226`** (1 nodes): `07_cluster.py Clusterizza i commenti cleaned.json per fornitore.  Cluster:   PRE`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1227`** (1 nodes): `01b_scrape_reddit_iren.py Reddit boost per Iren con subreddit territoriali (Iren`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1228`** (1 nodes): `14_append_to_master.py Append righe da to_append.xlsx (post-QA umana) a MAIN SCR`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1229`** (1 nodes): `Carica (text_norm[:120], author_lower) da sheet MAIN del fornitore.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1230`** (1 nodes): `Trova la riga con la formula =SUM(...) in colonna F. Ritorna None se non c'è.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1231`** (1 nodes): `04b_scrape_fb_group.py Scrapa post da gruppi Facebook pubblici via apify/faceboo`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1232`** (1 nodes): `Costruisce mapping supplier → regex compilata (match case-insensitive).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1233`** (1 nodes): `04d_scrape_fb_pages_public.py Scrape pagine FB pubbliche ufficiali fornitori SEN`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1234`** (1 nodes): `12_scrape_curated_urls.py Scrapa Reddit + YouTube partendo da URL curati (CSV da`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1235`** (1 nodes): `Merge tutti i CSV url_curation_*.csv (kimi, deepseek, ecc.). Dedup su url.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1236`** (1 nodes): `03_scrape_x.py Scrapa tweet italiani su energia elettrica fisso/variabile via Ap`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1237`** (1 nodes): `Map raw fornitore string to target name, or None.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1238`** (1 nodes): `Build PIVA→denominazione map from all CSV PLACET files.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1239`** (1 nodes): `Parse XML MLIBERO file → list of offer dicts.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1240`** (1 nodes): `Parse CSV PLACET file → list of offer dicts.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1241`** (1 nodes): `Group offers by (nome_norm, supplier_norm).     For each group, build sorted lis`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1242`** (1 nodes): `Given list of offer snapshots (sorted by date), detect which fields changed.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1243`** (1 nodes): `Render timeline table for one offer.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1244`** (1 nodes): `Render single offer card HTML.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1245`** (1 nodes): `changed_data: list of (nome, supplier, cat, timeline, records)     Group by supp`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1246`** (1 nodes): `Group changed offers by fornitori target list.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1247`** (1 nodes): `Normalize text to slug-like form for matching.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1248`** (1 nodes): `Build mapping from slug → canonical supplier name.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1249`** (1 nodes): `Match a URL slug to a supplier name. Returns best match or None.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1250`** (1 nodes): `Compare offers for a single supplier across both snapshots.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1251`** (1 nodes): `Generate per-supplier HTML report.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1252`** (1 nodes): `Return matched offers ranked best-first.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1253`** (1 nodes): `Check if the page has a luce section (look at codice_intro.html).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1254`** (1 nodes): `Parse D file → list of dual offers.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1255`** (1 nodes): `Extract prices unit-based (more robust than MACROAREA-based):     - ccv: any Com`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1256`** (1 nodes): `Stream-parse to extract prices for codes in target_codes only.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1257`** (1 nodes): `Parse E/G mlibero XML. Returns list of offer dicts with full components.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1258`** (1 nodes): `Parse E/G PLACET CSV. Returns offers + piva→denominazione map.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1259`** (1 nodes): `Score an ARERA offer against a papernest query. Higher = better.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1260`** (1 nodes): `Step 0 — Classify pages by intent + score + assign CTA pattern + select top 150`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1261`** (1 nodes): `Step 1 — SEO × Biz analysis on 407 URLs from cluster report Input:   - input2/ct`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1262`** (1 nodes): `Normalize URL for cross-dataset matching (GSC has www+https, KPI has no proto/ww`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1263`** (1 nodes): `Return (action_code, quadrant, priority). Lower priority number = higher urgency`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1264`** (1 nodes): `Open CSV con encoding auto: UTF-16 (Ahrefs) o UTF-8 (GSC).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1265`** (1 nodes): `True se kw passa stop-list e ha almeno un keep pattern.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1266`** (1 nodes): `Mappa kw → candidate URL slug.     Ritorna chiave URL (es. 'luce_fisso') o None`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1267`** (1 nodes): `Per ogni keyword unica → dict con:       volume, kd, ppn_pos, ppn_traffic,`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1268`** (1 nodes): `Opportunity score di una singola kw.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1269`** (1 nodes): `Mappa ogni kw all'URL key. Ritorna {url_key: [(kw, data, score), ...]}.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1270`** (1 nodes): `Per ogni URL key → dict con score totale + intent bonus + dati aggregati.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1271`** (1 nodes): `Rimuove URL con overlap orizzontale > threshold.     Tieni quella con score più`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1272`** (1 nodes): `Regola parent/child verticale:       - parent_score > sum(children) → solo paren`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1273`** (1 nodes): `Minimal YAML loader (no PyYAML dependency). Handles only our config.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1274`** (1 nodes): `Pick snapshot date: CLI > config default > latest dir in arera_dir.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1275`** (1 nodes): `Return the 'main' volumetric component (kWh/Smc) from an ARERA offer.      Per M`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1276`** (1 nodes): `Group offer components by fascia key. Only volumetric (€/kWh or €/Smc).      For`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1277`** (1 nodes): `Return €/anno quota fissa from offer components, or None.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1278`** (1 nodes): `Build {(provider_simplified, commodity, nn): entry} from CSV WP rows.      entry`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1279`** (1 nodes): `Index ARERA offers by (commodity, supplier_token) for fast filtered lookup.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1280`** (1 nodes): `Return ARERA offers matching the entry's supplier (any shared sig token).      D`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1281`** (1 nodes): `Run fuzzy matching and classify every costanti entry.      Returns a dict with k`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1282`** (1 nodes): `Minimal YAML loader (same as 01_build_report.py).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1283`** (1 nodes): `Apply `changed` entries to rows in-place (rows is already a deep copy).      Ret`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1284`** (1 nodes): `Generate new rows for `added` entries.      Returns (new_rows, added_info, new_m`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1285`** (1 nodes): `Write a CSV with only the updated rows + extra 'old_k' column for diff.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1286`** (1 nodes): `Run 5 self-check criteria. Returns list of (name, pass, detail).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1287`** (1 nodes): `Naming pattern per nuove costanti WP.  Pattern: IT_[provider]_[NRJ|GAS]_[NN]_[fa`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1288`** (1 nodes): `Derive simplified supplier name for use in Title.      Logic:         1. If `kno`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1289`** (1 nodes): `Return next NN for (provider, commodity), 2-digit zero-padded.      Mutates `pro`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1290`** (1 nodes): `Return True if `provider` is already used by a DIFFERENT display name.      Call`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1291`** (1 nodes): `# NOTE: "gas", "luce", "power", "italia" are INTENTIONALLY kept — they`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1292`** (1 nodes): `Text normalization + fuzzy matching for offer names.  Estratto da work/arera/202`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1293`** (1 nodes): `Normalize: NFKD, lowercase, alphanumeric only, collapsed whitespace.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1294`** (1 nodes): `Tokenize a normalized string, dropping stopwords.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1295`** (1 nodes): `Score an offer name against a query. Higher = better.      Combines:       - Jac`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1296`** (1 nodes): `Return (score, offer) for the best candidate above min_score, or None.      Each`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1297`** (1 nodes): `Return cached fields for a name+supplier pair (used in fast scoring loops).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1298`** (1 nodes): `Fast version of score_match using pre-computed token sets/squashes.      q_cache`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1299`** (1 nodes): `CSV WP costanti I/O: load/save + Title parsing.  CSV ha 20 colonne (A-T):     0=`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1300`** (1 nodes): `Parse a Title string. Returns None if pattern doesn't match.      Example:`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1301`** (1 nodes): `Build a Title string from components.      fascia="unica" (for gas) → no fascia`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1302`** (1 nodes): `Load the costanti CSV. Returns (header, rows).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1303`** (1 nodes): `Save rows to CSV with standard quoting.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1304`** (1 nodes): `Build dict: Title_price → list of row indices.      Una stessa Title può apparir`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1305`** (1 nodes): `Build (provider_display→provider_simplified, simplified→display) maps.      Deri`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1306`** (1 nodes): `Return the set of simplified provider names used by MULTIPLE DISTINCT     suppli`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1307`** (1 nodes): `For each (provider_simplified, commodity), return max NN seen.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1308`** (1 nodes): `Return max numeric ID in a column (B or H), ignoring empty/non-numeric cells.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1309`** (1 nodes): `ARERA Portale Offerte parsers (PLACET CSV + MLIBERO XML).  Estratto da work/arer`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1310`** (1 nodes): `Derive a supplier display name from a website URL.      Returns empty string if`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1311`** (1 nodes): `Parse an ARERA MLIBERO XML file. `source` is e.g. "E_MLIBERO".`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1312`** (1 nodes): `Parse an ARERA PLACET CSV. Returns (offers, piva_to_denominazione).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1313`** (1 nodes): `Load all 4 ARERA files from a snapshot directory and return a flat list.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1314`** (1 nodes): `Price parsing and formatting.  Conversione tra formato italiano (virgola) e floa`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1315`** (1 nodes): `Parse a price string into (value, kind, unit).      Returns:         value: floa`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1316`** (1 nodes): `Format a price for colonna K of the costanti CSV (italian format).      commodit`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1317`** (1 nodes): `Format a price for colonne L, M, N of the costanti CSV.      Regole:         fis`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1318`** (1 nodes): `Format a CCV annuale value for colonna Q. Returns '0 €' if None.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1319`** (1 nodes): `Format a CCV mensile value for colonna R (annual / 12).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1320`** (1 nodes): `Float comparison with tolerance. None == None, None != number.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1321`** (1 nodes): `04_clean.py Pulisce e normalizza i raw data da Reddit, YouTube e X. Output: proc`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1322`** (1 nodes): `Restituisce True se il testo menziona almeno un termine della scelta energetica.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1323`** (1 nodes): `Ricerca Reddit per keyword.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1324`** (1 nodes): `Scrapa i post più recenti di un subreddit direttamente.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1325`** (1 nodes): `05_analyze.py Prepara i commenti in batch da classificare in conversazione con C`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1326`** (1 nodes): `06_report.py Genera il report finale: summary, verbatim e insight per Papernest.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1327`** (1 nodes): `Storage and file I/O utilities for the sentiment pipeline.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1328`** (1 nodes): `Create all required directories if they don't exist.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1329`** (1 nodes): `Load posts from posts.json.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1330`** (1 nodes): `Save posts list back to posts.json.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1331`** (1 nodes): `Add new URLs to posts.json, skipping duplicates. Returns updated list.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1332`** (1 nodes): `Load processing registry.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1333`** (1 nodes): `Add an entry to the processing registry.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1334`** (1 nodes): `Configure logging to file and console.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1335`** (1 nodes): `Apify API tools for Instagram comment scraping.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1336`** (1 nodes): `Initialize Apify client with token from .env.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1337`** (1 nodes): `Extract Instagram post shortcode from URL.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1338`** (1 nodes): `Scrape comments from a single Instagram post via Apify.      Returns list of com`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1339`** (1 nodes): `Scrape comments for all posts, skipping already scraped ones.      Args:`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1340`** (1 nodes): `Detect language, return 'fr'/'en' or None.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1341`** (1 nodes): `Check if comment matches spam patterns.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1342`** (1 nodes): `Check if comment is only emojis/symbols.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1343`** (1 nodes): `Process all raw JSON files into a cleaned DataFrame.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1344`** (1 nodes): `Add a hyperlink to a paragraph.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1345`** (1 nodes): `Add a run to a paragraph.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1346`** (1 nodes): `Add a paragraph with mixed bold/normal/hyperlink segments.     segments: list of`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1347`** (1 nodes): `Build DOCX for off-page article: bonus condizionatori 2026.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1348`** (1 nodes): `segments: list of tuples (kind, text, [url])     kind: 'plain', 'bold', 'link',`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1349`** (1 nodes): `Add paragraph with mixed segments: ('text', 'text'), ('text', 'bold'), ('text',`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1350`** (1 nodes): `Add bullet list items`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1351`** (1 nodes): `segments: list of (text, 'text'|'bold'|'link', url_if_link)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1352`** (1 nodes): `Check text for potential prompt injection patterns. Returns list of warnings.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1353`** (1 nodes): `Sanitize HTML content. Returns (cleaned, removals).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1354`** (1 nodes): `Sanitize XML content. Returns (cleaned, removals).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1355`** (1 nodes): `Sanitize CSV content. Returns (cleaned, removals).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1356`** (1 nodes): `Sanitize a single file. Returns report dict.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1357`** (1 nodes): `Run sanitize.py on a single sample, cleaned copy goes to out_dir.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1358`** (1 nodes): `Extract the primary price for sorting. Lower = cheaper.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1359`** (1 nodes): `Parse E_PLACET or G_PLACET CSV. Returns list of offer dicts + piva_map entries.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1360`** (1 nodes): `Parse E_MLIBERO or G_MLIBERO XML. Returns list of offer dicts.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1361`** (1 nodes): `Format prices dict as HTML table cells.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1362`** (1 nodes): `Format price deltas as HTML.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1363`** (1 nodes): `Generate complete HTML report.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1364`** (1 nodes): `Collect .csv and .xml files from a directory.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1365`** (1 nodes): `Contract check: personal/skills/ROUTING.md — skill routing table.  Parses the ro`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1366`** (1 nodes): `Yield (route_id, primary_path, extra_paths) for each real row.      primary_path`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1367`** (1 nodes): `Return None if OK, error message otherwise.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1368`** (1 nodes): `Contract check: link_pool.md — used by off-page, spec_offerte_ready. Run before`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1369`** (1 nodes): `Contract check: outreach data.json — used by outreach-planner and outreach-engin`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1370`** (1 nodes): `Contract check: page_registry.md — used by spec_offerte_ready to avoid cross-pag`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1371`** (1 nodes): `Run all contract checks. Exit 0 if all pass, exit 1 if any fail.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1372`** (1 nodes): `Determine recommended action based on priority score and intent.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1373`** (1 nodes): `Format value for Excel — None becomes empty string.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1374`** (1 nodes): `Priority score 0-100 based on volume, KD, position, intent, CPC.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1375`** (1 nodes): `Check required input files exist.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1376`** (1 nodes): `Load GSC export CSV. Returns list of keyword dicts.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1377`** (1 nodes): `Load Ahrefs Keyword Explorer export.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1378`** (1 nodes): `Load Ahrefs Content Gap export. Marks as content_gap=True.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1379`** (1 nodes): `Load papernest.it organic keywords (Fixa Time filtered). Optional source.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1380`** (1 nodes): `Merge all sources, deduplicate by keyword, enrich fields.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1381`** (1 nodes): `Return estimated CTR for a given ranking position.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1382`** (1 nodes): `Build list of technical SEO checks with recommended values.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1383`** (1 nodes): `Build 30/60/90 day forecast from GSC baseline + CTR curve model.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1384`** (1 nodes): `Fetch URL using httpx. Returns raw bytes or None if blocked.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1385`** (1 nodes): `Extract all heading tags in document order with tag + text.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1386`** (1 nodes): `Extract all JSON-LD script blocks and parse them.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1387`** (1 nodes): `Extract internal and external link anchors.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1388`** (1 nodes): `Count words in visible text content (exclude scripts/styles).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1389`** (1 nodes): `Convert string to float, handling comma decimals. Returns None if empty.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1390`** (1 nodes): `Detect if offer is fixed (fissa) or variable (variabile) price.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1391`** (1 nodes): `Return True if prices dict has a non-zero F91 different from F1.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1392`** (1 nodes): `Return a namespaced tag string.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1393`** (1 nodes): `Parse PO_Offerte_E_MLIBERO_YYYYMMDD.xml and extract Plenitude Fixa Time offers.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1394`** (1 nodes): `Return True if the CSV row belongs to Plenitude Fixa Time.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1395`** (1 nodes): `Return True if CSV offer has F91 band (biorario).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1396`** (1 nodes): `Parse the ARERA CSV and extract Plenitude Fixa Time offers.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1397`** (1 nodes): `Use XML records as primary. Enrich with CSV data (costi_fissi) by matching     n`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1398`** (1 nodes): `Converte DD/MM/YYYY in YYYY-MM-DD per schema.org priceValidUntil.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1399`** (1 nodes): `Genera un nodo Offer per una singola variante luce (bioraria o monoraria).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1400`** (1 nodes): `Genera il nodo Product per Plenitude Fixa Time Luce con array di Offer (bio + mo`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1401`** (1 nodes): `Genera il nodo Product per Plenitude Fixa Time Gas (prezzo fornito manualmente).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1402`** (1 nodes): `Build FAQPage schema. Aggiunge FAQ su gas se non già presenti.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1403`** (1 nodes): `Controlli di base sullo schema generato.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1404`** (1 nodes): `Extract FAQ questions from informational keywords.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1405`** (1 nodes): `Generate a brief answer hint for the content writer.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1406`** (1 nodes): `Get top-N keywords for a specific cluster.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1407`** (1 nodes): `Build recommended content section structure.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1408`** (1 nodes): `Build the recommended H-tag hierarchy.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1409`** (1 nodes): `Generate H3 subsection suggestions for a given H2 section.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1410`** (1 nodes): `Check which required entities are covered in content plan.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1411`** (1 nodes): `Suggest internal link opportunities.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1412`** (1 nodes): `Read a UTF-16 tab-separated CSV file. Returns (headers_list, data_rows_list).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1413`** (1 nodes): `Write rows as comma-separated UTF-8 CSV.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1414`** (1 nodes): `Find a single file matching a glob pattern in DOWNLOADS_DIR. Returns most recent`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1415`** (1 nodes): `Find a file inside a subdirectory matching a pattern.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1416`** (1 nodes): `Find the first column index whose lowercased name contains all given keywords.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1417`** (1 nodes): `Read GSC Queries.csv, rename 'Top queries' → 'Query', write to input/gsc_export.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1418`** (1 nodes): `Merge 3 Ahrefs matching-terms CSVs (UTF-16, tab-sep).     Rename Difficulty → KD`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1419`** (1 nodes): `Read Ahrefs content gap CSV (UTF-16, tab-sep).     Extract Keyword, Volume, KD,`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1420`** (1 nodes): `Read papernest organic keywords (14-40-09 file = Fixa Time filtered).     Write`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1421`** (1 nodes): `Offer config loader for the multi-offer scheda-offerta pipeline.  Each offer liv`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1422`** (1 nodes): `Load the offer config and resolve per-offer paths.      If offer_folder is None,`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1423`** (1 nodes): `Add the standard --offer argument to an argparse parser.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1424`** (1 nodes): `Shared utilities for the scheda-offerta pipeline.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1425`** (1 nodes): `Genera le istruzioni audit per una singola offerta.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1426`** (1 nodes): `Extract significant keywords from title (lowercase, no stopwords, len >= 3).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1427`** (1 nodes): `migliori gas.html (raw export)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1428`** (1 nodes): `Jaccard horizontal anti-overlap rule (>30% threshold)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1429`** (1 nodes): `Anti-cannibalization parent/child verticale rule`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1430`** (1 nodes): `SUMMARY_external cleaning`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1431`** (1 nodes): `Pipeline SUMMARY 2026-04-28`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1432`** (1 nodes): `ALL_COMMENTS aggregati`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1433`** (1 nodes): `recensioni-sentiment config.json`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1434`** (1 nodes): `Instagram (platform)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1435`** (1 nodes): `twscrape (X scraper)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 1436`** (1 nodes): `openpyxl`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `VisibleTextParser` connect `Community 44` to `Community 2`?**
-  _High betweenness centrality (0.000) - this node is a cross-community bridge._
-- **Are the 24 inferred relationships involving `WordingPicker` (e.g. with `Replace {{KEY}} in text using vars_dict. Unmatched placeholders left untouched.` and `Accise gas a scaglioni (monthly equivalent of yearly tiers /12).     Yearly: 120`) actually correct?**
-  _`WordingPicker` has 24 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `run_eval.py — run one or all cases against one or all models.  Usage:   python3`, `Replace characters invalid for filenames (none currently, but be safe).`, `Write a DRY stub raw JSON (quality fields null, no real call made).` to the rest of the system?**
-  _1469 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `e()` connect `Community 0` to `Community 27`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **What connects `Rebuild results/index.json over the curated set = models in the current canonica`, `One-off: fill glm-5.2 stubs with judge scores, then rebuild results/index.json o`, `Assemble a self-contained GPT judge prompt for the 11 glm-5.2 outputs. Embeds: j` to the rest of the system?**
+  _1707 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.03 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.03 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.03 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.03 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02 - nodes in this community are weakly interconnected._
+- **Should `Community 4` be split into smaller, more focused modules?**
+  _Cohesion score 0.02 - nodes in this community are weakly interconnected._
