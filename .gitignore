@@ -78,6 +78,13 @@ jarvis/dashboard/dashboard-data.js
 # jarvis rassegna mattutina (generata, fresca ogni giorno)
 jarvis/rassegna/
 
+# codex tool scratch (droppings da tool esterno, non progetto)
+.codex/
+.tmp-edl-*/
+
+# wrangler (cloudflare) cache/tmp per-progetto
+**/.wrangler/
+
 # components-library: export CSV + full page split (pesanti, rigenerabili) — donor pages whitelisted
 work/seo/nrj0export-*.csv
 work/seo/components-library/pages/*
