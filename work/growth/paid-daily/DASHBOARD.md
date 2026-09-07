@@ -18,7 +18,24 @@ EDL, giorno per giorno. Deve consentire ad Alessandro di risalire da ogni numero
 fonte e formula. Non misura causalità, incrementality o profittabilità di coorte e non
 emette verdetti `scale/test/hold`.
 
-## Stato verificato
+## Aggiornamento 2026-09-07
+
+Dati giornalieri fino al 6 settembre. Nuovi export sostituiscono le finestre coperte,
+conservando lo storico delle sorgenti precedenti fuori da esse. Partners Android
+completo selezionato: il report acquisition daily senza eventi non è una fonte per
+registrazioni/ricavi. Meta resta in pausa (confermato da Alessandro), storico conservato.
+
+Play Device impressions entra come reach distinta, con componenti traffic source
+separate; mai sommate come totale univoco. Device copre fino al 1° settembre.
+Week/Month = device-days. Total impressions
+storico resta disponibile fino al 21 agosto, App Store impression fino al 5 settembre.
+Le pagine statiche coorte/funnel mantengono le rispettive date di snapshot.
+
+La procedura per finestre parziali è in
+`skills/paid-daily-update/references/incremental-refresh.md`. Il classifier non
+implementa il merge storico: serve uno script deterministico con report per run.
+
+## Stato verificato al 2026-08-25 (storico)
 
 L'ultimo output locale è stato generato il 25 agosto con dati fino al 23 agosto, ultimo
 giorno comune affidabile delle fonti core. Meta e BigQuery contengono anche il 24, ma non

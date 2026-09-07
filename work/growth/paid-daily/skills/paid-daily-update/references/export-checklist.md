@@ -10,6 +10,10 @@ sparire una intera senza che nulla lo dichiari.
 Revisione 2026-08-03: il partners report giornaliero ha sostituito sei export e tutte e tre
 le sorgenti manuali. La lista precedente ne chiedeva 13, di cui 3 trascritti a mano.
 
+Per update con finestre recenti, storico già archiviato o Meta in pausa, leggere
+[incremental-refresh.md](incremental-refresh.md). Non serve riesportare tutto lo
+storico se le sorgenti precedenti sono disponibili.
+
 ## Tre regole
 
 1. **Non rinominare niente.** I nomi di download portano finestra, timezone e app id: sono
@@ -90,12 +94,14 @@ Tre trappole che la skill intercetta:
 
 | Fonte | Export corretto | Stato |
 |---|---|---|
-| Google Play Console | Statistics → `Total impressions` → export CSV giornaliero | selezionare tutte le traffic source; la pipeline somma `Google Play explore` + `Paid and direct` |
+| Google Play Console | Statistics → `Total impressions`, oppure `Device impressions` se è la metrica disponibile → CSV giornaliero | Total e Device restano serie distinte. Le componenti Total sono additive; quelle Device restano separate per traffic source. `User impressions` non è un alias |
 | App Store Connect | Analytics → `Impressions` → export giornaliero | il preambolo Name/Start/End è accettato |
 | Meta Ads Manager | breakdown giornaliero + `Impression device`, spend, impression, link click | device aggregati a campagna × giorno; `Results` non vale come install senza indicator |
 | BigQuery | export snapshot inventories con `id, owner_id, status, deleted, created_at, updated_at, processingDate` | resta fuori dal repo; ID usati solo per deduplica locale |
 
-I quattro sample sono stati validati il 25 agosto e sono required. Il classifier si ferma
+I quattro sample sono stati validati il 25 agosto e sono required come sorgenti (anche
+storiche, con copertura dichiarata e riuso autorizzato). Device Play è una sorgente
+aggiuntiva, non sostituisce silenziosamente lo storico Total. Il classifier si ferma
 se ne manca uno. Un file store che termina prima di `date_end` resta `STALE`: la serie
 mostra un gap, non uno zero inventato.
 

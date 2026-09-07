@@ -16,6 +16,7 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | AppsFlyer raw installs / eventi | `af_raw_installs[]`, `af_raw_events[]` | `Install Time, Media Source, Platform, Country Code, AppsFlyer ID` (+ `Event Time, Event Name, Event Revenue EUR` per gli eventi) | export raw. Con i permessi attuali copre **solo organic** |
 | Costo manuale temporaneo | `manual_cost.path` | `date, channel, platform, campaign_id, campaign_name, spend_eur` + `flags` opzionale | Solo quando il costo nativo non è esportabile. La piattaforma è dichiarata riga per riga; le stime devono avere un flag esplicito |
 | Impression store, giornaliere | `store_impressions[]` = `path` + `source` + `platform` + `timezone` | `Date` + `Total impressions`, componenti `Total impressions (Per interval, Daily): …` o `Impressions` | Play Console Statistics (`Google Play Store`, Android) / App Store Connect Analytics (`App Store`, iOS). Le componenti Play traffic-source vengono sommate; click, visitor e page view non sono alias |
+| Reach Google Play, giornaliera | `google_play_device_impressions.path` + `timezone` | `Date` + componenti `Device impressions (Per interval, Daily): …` | Play Console Statistics. Dispositivi unici per giorno e traffic source, serie separata dalle impression totali. Componenti non sommate; Week/Month = somma delle misure giornaliere (device-days), non unici di periodo |
 | Inventory Product/BI | `product_inventories.path` + `timezone` | `id, owner_id, status, deleted, created_at, updated_at, processingDate` | BigQuery export snapshot. Gli ID servono solo alla deduplica locale e non raggiungono output/dashboard |
 
 ## Autorità delle fonti
@@ -103,3 +104,14 @@ due mesi di zeri veri sulla dashboard.
 - **Scope.** `scope.countries` (default `FR`) e `scope.platforms` (`ios`, `android`) filtrano solo i record raw user-level; le righe fuori scope sono contate, non nascoste.
 - **Media source escluse.** Le righe AppsFlyer con `media_source_raw` pari a `internal` o `1` vengono escluse prima dell'analisi e contate in `excluded_media_source_rows`; il valore raw resta preservato e non viene mai riscritto. L'esclusione vale per CSV, JSON e dashboard.
 - **Catalogo acquisti.** EUR 4,99 = 1 credito, 19,99 = 5. Un prezzo fuori catalogo preserva il ricavo, mette i crediti a `None` e alza `catalogue_mismatch`: mai indovinare.
+
+## Google Play reach (revisione 2026-09-07)
+
+`Device impressions` conta i dispositivi unici esposti per giorno; `User impressions`
+conta gli utenti unici, `Total impressions` le visualizzazioni. Sono metriche distinte.
+Il CSV Device entra in `google_play_device_impressions`, con pannello dedicato; lo
+storico Total resta in `store_impressions`. Non sommare traffic source Device: non
+esiste una chiave per deduplicare chi compare in entrambe. Aggregare più giorni
+produce device-days, non dispositivi unici settimanali/mensili.
+
+Fonte: [Google Play Console, definizioni delle metriche](https://support.google.com/googleplay/android-developer/answer/139628).

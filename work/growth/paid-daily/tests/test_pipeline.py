@@ -771,3 +771,67 @@ class DateEndTests(unittest.TestCase):
         result = pd.stage_analyze(path)
         self.assertTrue(all(row["date"] <= "2026-07-22" for row in result["daily_rows"]))
         self.assertTrue(any(row["date"] == "2026-07-22" for row in result["daily_rows"]))
+
+
+class PlayDeviceReachTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.path = Path(self.directory.name) / "play.csv"
+
+    def write(self, metric="Device impressions"):
+        self.path.write_text(
+            f'Date,"{metric} (Per interval, Daily): Google Play explore",'
+            f'"{metric} (Per interval, Daily): Paid and direct",Notes\n'
+            '"Jul 27, 2026",504,435,\n"Jul 28, 2026",,0,\n'
+            '"Jul 30, 2026",541,587,\n', encoding="utf-8")
+        return self.path
+
+    def test_device_components_preserve_observations_without_total_or_gap_fill(self):
+        rows = pd.parse_google_play_device_impressions(self.write())
+        self.assertEqual(len(rows), 6)
+        self.assertEqual([r["device_impressions"] for r in rows], [504, 435, None, 0, 541, 587])
+        self.assertEqual({r["traffic_source"] for r in rows}, {"Google Play explore", "Paid and direct"})
+        self.assertNotIn("2026-07-29", {r["date"] for r in rows})
+        self.assertTrue(all("impressions" not in r for r in rows))
+        with self.assertRaises(pd.InputError):
+            pd.parse_store_impressions(self.path, "Google Play Store", "android")
+
+    def test_device_parser_rejects_user_and_total_metrics(self):
+        for metric in ("User impressions", "Total impressions"):
+            with self.subTest(metric=metric), self.assertRaises(pd.InputError):
+                pd.parse_google_play_device_impressions(self.write(metric))
+
+    def test_classifier_distinguishes_device_and_acquisition_only_exports(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "classify_exports", Path(pd.__file__).parent / "skills/paid-daily-update/scripts/classify_exports.py")
+        classifier = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(classifier)
+        self.assertEqual(classifier.signature(self.write()), "google_play_device_impressions")
+        self.assertIn("google_play_device_impressions", classifier.OPTIONAL)
+        self.assertEqual(classifier.signature(self.write("Total impressions")), "google_play_impressions")
+        self.assertIsNone(classifier.signature(self.write("User impressions")))
+        self.path.write_text("Date,Media Source (pid),Clicks,Installs\n2026-09-01,Organic,1,2\n")
+        self.assertEqual(classifier.signature(self.path), "af_acquisition_daily")
+        self.assertIn("af_acquisition_daily", classifier.UNUSED)
+        self.assertEqual(classifier.signature(FIXTURES / "af_partners_daily_ios.csv"), "af_partners_daily")
+
+    def test_device_period_sums_are_per_source_and_missing_period_is_null(self):
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node unavailable")
+        js = (Path(pd.__file__).parent / "dashboard.js").read_text()
+        function = js[js.index("  function byPeriodFor("):js.index("  function dailyValues(")]
+        rows = pd.parse_google_play_device_impressions(self.write())
+        program = "const periodKey = date => '2026-07-27';\n" + function + "\n"
+        program += "const rows = " + json.dumps(rows) + ";\n"
+        program += "const periods = [{key:'2026-07-27'}, {key:'2026-08-03'}];\n"
+        program += "console.log(JSON.stringify(['Google Play explore','Paid and direct'].map(source => byPeriodFor(rows.filter(r => r.traffic_source === source), periods, r => r.device_impressions))));"
+        output = subprocess.check_output([node, "-e", program], text=True)
+        self.assertEqual(json.loads(output), [
+            {"2026-07-27": 1045, "2026-08-03": None},
+            {"2026-07-27": 1022, "2026-08-03": None},
+        ])

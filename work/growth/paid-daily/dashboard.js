@@ -4,6 +4,7 @@
 (function () {
   const DATA = window.__PAID_DAILY__;
   const rows = DATA.daily_rows;
+  const playDeviceRows = DATA.google_play_device_impression_rows || [];
   const storeImpressionRows = DATA.store_impression_rows || [];
   const productInventoryRows = DATA.product_inventory_rows || [];
   const estimatedCreditRows = DATA.estimated_credit_rows || [];
@@ -179,6 +180,7 @@
       "chart-installs": `Installs per ${unit}`,
       "chart-spend": `Spend per ${unit}`,
       "chart-impressions": `Impressions per ${unit}`,
+      "chart-play-devices": state.grain === "day" ? "Google Play device reach per day" : `Google Play device-days per ${unit}`,
       "chart-cpi": `CPI per ${unit}`,
       "chart-events": `Users & inventories by funnel stage per ${unit}`,
       "chart-funnel-drop": `Install → inventory conversion per ${unit}`,
@@ -1085,6 +1087,21 @@
       });
     });
     drawPanel("chart-impressions", periods, impressionSeries, FORMAT_INT, "line");
+
+    const visiblePlayDevices = playDeviceRows.filter((row) => (
+      (state.platform === "all" || row.platform === state.platform)
+      && (!bounds.from || (row.date >= bounds.from && row.date <= bounds.to))
+    ));
+    const deviceSeries = [...new Set(visiblePlayDevices.map((row) => row.traffic_source))].sort().map((source, index) => ({
+      key: "play-devices:" + source,
+      label: source,
+      color: index === 0 ? "var(--store-play)" : "var(--store-app)",
+      byPeriod: byPeriodFor(
+        visiblePlayDevices.filter((row) => row.traffic_source === source),
+        periods, (row) => num(row.device_impressions),
+      ),
+    }));
+    drawPanel("chart-play-devices", periods, deviceSeries, FORMAT_INT, "line");
 
     moneyPanel(periods, paidRows, organicRows);
 

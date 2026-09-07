@@ -52,11 +52,12 @@ OPTIONAL = (
     "af_partners_period", "af_daily_purchase_count",
     "af_raw_organic_installs", "af_raw_organic_events",
     "manual_apple_cost", "manual_events", "manual_revenue",
-    "meta_daily_android",
+    "meta_daily_android", "google_play_device_impressions",
 )
 # Exports Alessandro also downloads but the pipeline does not read: named so the
 # report says "not used" instead of crying "unknown file".
 UNUSED = {
+    "af_acquisition_daily": "Acquisition-only daily report — missing registration events or revenue",
     "af_table_source_campaign": "Media source × Campaign table — superseded by the partners report",
     "af_table_source": "Media source totals table — superseded by the partners report",
     "af_bar_installs": "assisted installs bar widget — not part of the daily table",
@@ -107,6 +108,10 @@ def signature(path):
     for line in peeked:
         candidate = _header_set(line)
         if "Date" in candidate and any(
+                cell.startswith("Device impressions (Per interval, Daily):")
+                for cell in candidate):
+            return "google_play_device_impressions"
+        if "Date" in candidate and any(
                 cell == "Total impressions" or
                 cell.startswith("Total impressions (Per interval, Daily):")
                 for cell in candidate):
@@ -117,7 +122,11 @@ def signature(path):
     # Partners report first: it also carries Date and Clicks, and would otherwise be
     # mistaken for a Google chart export. A Date column makes it the daily variant.
     if any(cell.startswith("Media Source (pid)") for cell in cols):
-        return "af_partners_daily" if "Date" in cols else "af_partners_period"
+        if "Date" not in cols:
+            return "af_partners_period"
+        required_events = {"Total Revenue", "af_complete_registration (Unique users)",
+                           "af_complete_registration (Event counter)"}
+        return "af_partners_daily" if required_events <= cols else "af_acquisition_daily"
     # Google splits the chart across two exports because it will not give clicks and
     # impressions together. Which columns come along varies; `Impr.` decides.
     if {"Date", "Cost", "Impr."} <= cols:
@@ -426,6 +435,7 @@ DATE_COLUMN = {
     "af_credit_used_ios": "Date", "af_credit_used_android": "Date",
     "af_daily_purchase_count": "Date", "manual_apple_cost": "date",
     "manual_events": "date", "manual_revenue": "date",
+    "google_play_device_impressions": "Date",
     "google_play_impressions": "Date", "app_store_impressions": "Date",
     "meta_daily_ios": "Reporting starts", "meta_daily_android": "Reporting starts",
 }
@@ -653,6 +663,11 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
             })
     if store_impressions:
         optional["store_impressions"] = store_impressions
+    if "google_play_device_impressions" in staged:
+        optional["google_play_device_impressions"] = {
+            "path": str(staged["google_play_device_impressions"]),
+            "timezone": "source_default",
+        }
     meta_daily = []
     for platform in ("ios", "android"):
         key = f"meta_daily_{platform}"

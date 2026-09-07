@@ -472,6 +472,37 @@ def parse_store_impressions(path, source_declared, platform_declared):
     return parsed
 
 
+def parse_google_play_device_impressions(path):
+    """Daily unique devices per traffic source; sources must never be added together."""
+    rows = read_table(path, header_startswith="Date")
+    if not rows:
+        return []
+    prefix = "Device impressions (Per interval, Daily): "
+    columns = set(rows[0])
+    metrics = sorted(name for name in columns if name.startswith(prefix))
+    if not metrics or columns - {"Date", "Notes", *metrics}:
+        raise InputError("Google Play device reach requires daily Device impressions components only")
+    records = []
+    seen = set()
+    for row in rows:
+        raw_date = row["Date"].strip()
+        try:
+            day = datetime.strptime(raw_date, "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            day = parse_date(raw_date, "Google Play device reach date")
+        if day in seen:
+            raise InputError(f"Duplicate Google Play device reach date: {day}")
+        seen.add(day)
+        for metric in metrics:
+            records.append({
+                "date": day, "platform": "android",
+                "source_display": "Google Play Store",
+                "traffic_source": metric[len(prefix):],
+                "device_impressions": num(row[metric], "device impressions"),
+            })
+    return records
+
+
 def parse_meta_daily(path, platform_declared):
     """Aggregate Meta's device-grain export to campaign × day.
 
@@ -796,6 +827,20 @@ def stage_ingest(config_path):
     if not store_impressions:
         manifest["lineage"]["store_impressions"] = {"status": "not_available"}
 
+    device_reach = sources.get("google_play_device_impressions")
+    manifest["data"]["google_play_device_impressions"] = []
+    if device_reach:
+        records = parse_google_play_device_impressions(device_reach["path"])
+        manifest["data"]["google_play_device_impressions"] = records
+        lineage("google_play_device_impressions", device_reach["path"], len(records), {
+            "timezone": device_reach.get("timezone", "unknown"),
+            "grain": "day × traffic source; unique devices within each day and source",
+            "period_aggregation": "device-days; never unique devices for a week/month",
+            "traffic_source_aggregation": "not additive; no total inferred",
+        })
+    else:
+        manifest["lineage"]["google_play_device_impressions"] = {"status": "not_available"}
+
     product = sources.get("product_inventories")
     if product:
         records = parse_product_inventories(product["path"])
@@ -997,6 +1042,7 @@ def stage_normalize(config_path):
         "google_campaign_period": data["google_campaign_period"],
         "purchase_daily_total": data["af_daily_purchase_count"],
         "store_impressions": data.get("store_impressions", []),
+        "google_play_device_impressions": data.get("google_play_device_impressions", []),
         "product_inventories": data.get("product_inventories", []),
         "credit_used_observed": [{
             **row,
@@ -1282,6 +1328,8 @@ def stage_analyze(config_path):
     if date_end:
         store_impression_rows = [row for row in store_impression_rows if row["date"] <= date_end]
     store_impression_rows.sort(key=lambda row: (row["date"], row["platform"], row["source_display"]))
+    device_reach_rows = [row for row in n.get("google_play_device_impressions", [])
+                         if not date_end or row["date"] <= date_end]
     product_inventory_rows = n.get("product_inventories", [])
     if date_end:
         product_inventory_rows = [row for row in product_inventory_rows if row["date"] <= date_end]
@@ -1297,6 +1345,7 @@ def stage_analyze(config_path):
         "period_rows": period,
         "daily_totals": daily_totals,
         "store_impression_rows": store_impression_rows,
+        "google_play_device_impression_rows": device_reach_rows,
         "product_inventory_rows": product_inventory_rows,
         "estimated_credit_rows": estimated_credit_rows,
         "estimated_credit_summary": estimated_credit_summary,
@@ -1562,6 +1611,7 @@ PANELS = [
     ("chart-installs", "Installs per day", "Paid from native platforms; Organic from AppsFlyer."),
     ("chart-spend", "Spend per day", "Native paid spend by channel."),
     ("chart-impressions", "Impressions per day", "Native ad-platform and store-console impressions."),
+    ("chart-play-devices", "Google Play device reach per day", "Daily unique devices per traffic source. Week/Month show device-days, not unique period reach. Sources overlap and are never added; missing days remain gaps."),
     ("chart-money", "Spend, revenue & ROI", "Paid spend, revenue and activity ROI."),
     ("chart-gap", "AppsFlyer attribution coverage", "AppsFlyer attributed installs ÷ native paid installs."),
     ("chart-cpi", "CPI per day", "Paid spend ÷ native installs."),
@@ -1729,6 +1779,7 @@ def build_dashboard(data, config):
     payload = json.dumps({
         "daily_rows": rows,
         "store_impression_rows": data.get("store_impression_rows", []),
+        "google_play_device_impression_rows": data.get("google_play_device_impression_rows", []),
         "product_inventory_rows": data.get("product_inventory_rows", []),
         "estimated_credit_rows": [
             row for row in data.get("estimated_credit_rows", [])

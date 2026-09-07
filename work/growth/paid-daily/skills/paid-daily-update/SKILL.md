@@ -20,6 +20,15 @@ inventa dati: se un export manca, si ferma.
 
 ## Gotchas
 
+- **Export recenti non contengono tutto lo storico.** Il classifier non fa merge:
+  prima di sovrascrivere il manifest seguire [incremental-refresh.md](references/incremental-refresh.md)
+  se le finestre sono parziali, Meta è in pausa o Downloads contiene più run.
+- **Daily report non significa Partners completo.** Un report AppsFlyer con install
+  ma senza eventi/ricavi non può sostituire il Partners giornaliero, anche se più recente.
+- **Device impressions non è Total impressions.** Play può offrire Device/User:
+  usare Device nella serie dedicata, preservare Total storico, non sommare utenti o
+  dispositivi unici tra traffic source. Week/Month di Device misura device-days.
+
 - **Il file rinominato perde la finestra.** `af_partners_period` non ha colonne
   data: la sua finestra vive solo nel nome del download. Se Alessandro lo rinomina,
   la skill non può recuperarla → chiedere e passare `--partners-window START:END`.
@@ -73,7 +82,8 @@ inventa dati: se un export manca, si ferma.
 
 1. Non rinominare mai gli export: la classificazione è per contenuto, i nomi
    servono a leggere le finestre.
-2. Manca una sorgente richiesta → fermarsi e nominarla. Mai girare parziale.
+2. Manca una sorgente richiesta anche negli archivi autorizzati → fermarsi e nominarla.
+   Distinguere una sorgente assente da una serie storica con copertura dichiarata.
 3. Ambiguità irrisolta → chiedere ad Alessandro. Mai scegliere in silenzio.
 4. `run_date` = oggi, `date_end` = ieri, salvo istruzione esplicita.
 5. Export raw e file con PII non entrano nel repo, in nessun caso.
@@ -90,16 +100,27 @@ inventa dati: se un export manca, si ferma.
 Atteso: report di classificazione 17/17 fonti core, manifest scritto, test verdi, pipeline
 completa, deploy delle tre pagine, sei `302`, riepilogo col delta contro il run precedente.
 
+> Caso incrementale: ho scaricato agosto–ieri, Meta è in pausa e Play offre Device
+> impressions. Atteso: storico preservato fuori dalle nuove finestre, Partners
+> completo selezionato, Meta storica dichiarata, Device distinto da Total, nessun
+> raddoppio di eventi/dispositivi e slide PPC coerente con il nuovo run.
+
 ## Input
 
 Gli export in `~/Downloads`, scaricati secondo
-[`references/export-checklist.md`](references/export-checklist.md) — 15 file, nomi
+[`references/export-checklist.md`](references/export-checklist.md) — 17 fonti core, nomi
 originali. Periodo `2026-05-01 → ieri` per Apple e Google, `2026-06-29 → ieri` per
 AppsFlyer (prima non misurava: `appsflyer_start` nel config difende la distinzione).
+Se Alessandro sceglie le finestre dei download, non chiedere di riesportare tutto:
+seguire [aggiornamento incrementale](references/incremental-refresh.md).
+Device impressions Play è una sorgente aggiuntiva distinta, se disponibile.
 
 ## Workflow
 
 ### 1. Classificare e generare il manifest
+
+Verificare prima se è un run incrementale; salvare il manifest precedente prima di
+sovrascriverlo e seguire [incremental-refresh.md](references/incremental-refresh.md).
 
 ```bash
 cd work/growth/paid-daily
