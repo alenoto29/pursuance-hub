@@ -75,12 +75,50 @@ def subtitles(segments, clip):
             # Plain SRT only; prevent libass interpreting injected styling.
             text = text.replace('<', '‹').replace('>', '›').replace('{', '(').replace('}', ')').replace('\\', '/')
             words = text.split()
-            groups = [' '.join(words[i:i+6]) for i in range(0, len(words), 6)]
+            groups = [' '.join(words[i:i+3]) for i in range(0, len(words), 3)]
             for i, group in enumerate(groups):
                 start = s['start'] - clip['start'] + (s['end'] - s['start']) * i / len(groups)
                 end = s['start'] - clip['start'] + (s['end'] - s['start']) * (i+1) / len(groups)
                 lines.append(f'{len(lines)+1}\n{timestamp(start)} --> {timestamp(end)}\n' + '\n'.join(textwrap.wrap(group, 34)) + '\n')
     return '\n'.join(lines)
+
+
+def styled_subtitles(segments, clip, settings):
+    w, h = settings['width'], settings['height']
+    y = h // 2 - round(w * .04) if settings['layout'] == 'split' else h - round(h * .14)
+    size = round(w * .052)
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {w}
+PlayResY: {h}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Arial,{size},&H00FFFFFF,&H0000E8FF,&H00101010,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,40,40,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+"""
+    def ass_time(value):
+        centis = round(value * 100)
+        return f'{centis//360000}:{centis//6000%60:02}:{centis//100%60:02}.{centis%100:02}'
+    events = []
+    for block in subtitles(segments, clip).strip().split('\n\n'):
+        rows = block.splitlines()
+        if len(rows) < 3:
+            continue
+        def seconds(value):
+            hh, mm, ss = value.replace(',', '.').split(':')
+            return int(hh)*3600+int(mm)*60+float(ss)
+        start, end = [seconds(t) for t in rows[1].split(' --> ')]
+        words = ' '.join(rows[2:]).split()
+        text = ' '.join(words[:-1])
+        if text: text += ' '
+        text += r'{\c&H0000E8FF&}' + words[-1] + r'{\c&H00FFFFFF&}'
+        position = r'{\an2\pos(' + f'{w//2},{y}' + r')\fad(60,60)}'
+        events.append(f'Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{position}{text}')
+    return header + '\n'.join(events) + '\n'
 
 
 def validate_render(settings):
@@ -121,7 +159,7 @@ def render(run_id, video, c):
         if clip['end'] > float(source_probe['format']['duration']) + .1:
             raise ValueError('Clip exceeds source video duration')
         fingerprint = digest({'clip': clip, 'video': source_hash, 'render': settings,
-                              'second_hash': file_hash(second) if second else None, 'subtitle_version': 2})
+                              'second_hash': file_hash(second) if second else None, 'subtitle_version': 3, 'layout_version': 2})
         target = directory / clip['id'] / fingerprint
         target.mkdir(parents=True, exist_ok=True)
         artifact = target / 'artifact.json'
@@ -131,16 +169,22 @@ def render(run_id, video, c):
                 outputs.append(saved)
                 continue
         (target / 'captions.srt').write_text(subtitles(data['segments'], clip))
+        (target / 'captions.ass').write_text(styled_subtitles(data['segments'], clip, settings))
         w, h = settings['width'], settings['height']
         duration = clip['end'] - clip['start']
         args = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(clip['start']), '-t', str(duration), '-i', str(video)]
-        style = 'FontName=Arial,FontSize=20,Outline=2,MarginV=65'
-        caption = f"subtitles=captions.srt:force_style='{style}'"
+        caption = 'subtitles=captions.ass'
         crop = lambda height: f'scale={w}:{height}:force_original_aspect_ratio=increase,crop={w}:{height},setsar=1'
         if second:
             half = (h // 2) // 2 * 2
-            args += ['-stream_loop', '-1', '-i', str(second), '-filter_complex',
-                     f'[0:v]{crop(half)}[top];[1:v]{crop(h-half)}[bottom];[top][bottom]vstack=inputs=2,{caption}[v]', '-map', '[v]', '-map', '0:a:0']
+            def panel(index, height, name):
+                return (f'[{index}:v]split=2[{name}s][{name}b];'
+                        f'[{name}b]{crop(height)},gblur=sigma=20[{name}bg];'
+                        f'[{name}s]scale={w}:{height}:force_original_aspect_ratio=decrease,setsar=1[{name}fg];'
+                        f'[{name}bg][{name}fg]overlay=(W-w)/2:(H-h)/2:shortest=1[{name}]')
+            filters = panel(0, half, 'top') + ';' + panel(1, h-half, 'bottom')
+            filters += f';[top][bottom]vstack=inputs=2,{caption}[v]'
+            args += ['-stream_loop', '-1', '-i', str(second), '-filter_complex', filters, '-map', '[v]', '-map', '0:a:0']
         else:
             args += ['-vf', crop(h) + ',' + caption, '-map', '0:v:0', '-map', '0:a:0']
         args += ['-t', str(duration), '-r', str(settings['fps']), '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast',

@@ -130,6 +130,16 @@ class HarnessTests(unittest.TestCase):
                 core.select(self.data,c)
             self.assertEqual(checkpoints[0].stat().st_mtime_ns,before)
 
+    def test_styled_caption_position_and_safe_text(self):
+        clip=core.candidates(self.answer,self.data['segments'],self.c)[0]
+        settings=copy.deepcopy(self.c['render']); settings['layout']='split'
+        self.data['segments'][2]['text']=r'Una {\pos(0,0)} frase leggibile'
+        styled=media.styled_subtitles(self.data['segments'],clip,settings)
+        self.assertIn('PlayResX: 720',styled)
+        self.assertIn(r'\pos(360,611)',styled)
+        self.assertIn(r'\c&H0000E8FF&',styled)
+        self.assertNotIn(r'{\pos(0,0)}',styled)
+
     def test_subtitles_and_render_bounds(self):
         clip=core.candidates(self.answer,self.data['segments'],self.c)[0]
         subtitles=media.subtitles(self.data['segments'],clip)

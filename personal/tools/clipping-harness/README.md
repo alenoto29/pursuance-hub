@@ -80,7 +80,7 @@ Binding stores a source hash and does not itself verify transcription accuracy. 
 
 ## Layout and limitations
 
-Default is a centered vertical crop at 720×1280, 30 fps, one render at a time. No face tracking or editorial vision model in v1. Captions are split into six-word groups with interpolated timing within speech segments. These are not word-aligned timings; labels should record failures before introducing finer alignment.
+Default is two horizontal videos stacked in a vertical canvas, preserving the source framing with a blurred background. An authorized second source is required. Single layout uses a centered vertical crop at 720×1280, 30 fps, one render at a time. No face tracking or editorial vision model in v1. Captions are split into three-word groups with interpolated timing within speech segments. These are not word-aligned timings; labels should record failures before introducing finer alignment.
 
 `render.layout` can be `split`; set an absolute `second_video` path and `second_authorized: true`. The second video loops silently below the original. Check that the campaign permits this format. Dimension/fps settings are validated before execution.
 

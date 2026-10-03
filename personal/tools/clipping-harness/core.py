@@ -303,7 +303,9 @@ def doctor(c):
     except Exception as error:
         result['subtitle_filter'] = False
         result['ffmpeg_error'] = str(error)
-    result['ready_video'] = result['subtitle_filter'] and result['ready_selection'] and all(result[k] for k in ('ffmpeg', 'ffprobe', 'whisper', 'whisper_model_available'))
+    split = c['render'].get('layout') == 'split'
+    result['second_video_ready'] = not split or (c['render'].get('second_authorized') is True and bool(c['render'].get('second_video')) and Path(c['render']['second_video']).is_file())
+    result['ready_video'] = result['second_video_ready'] and result['subtitle_filter'] and result['ready_selection'] and all(result[k] for k in ('ffmpeg', 'ffprobe', 'whisper', 'whisper_model_available'))
     return result
 
 
