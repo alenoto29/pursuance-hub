@@ -159,7 +159,7 @@ def render(run_id, video, c):
         if clip['end'] > float(source_probe['format']['duration']) + .1:
             raise ValueError('Clip exceeds source video duration')
         fingerprint = digest({'clip': clip, 'video': source_hash, 'render': settings,
-                              'second_hash': file_hash(second) if second else None, 'subtitle_version': 4, 'layout_version': 3})
+                              'second_hash': file_hash(second) if second else None, 'subtitle_version': 4, 'layout_version': 4})
         target = directory / clip['id'] / fingerprint
         target.mkdir(parents=True, exist_ok=True)
         artifact = target / 'artifact.json'
@@ -181,7 +181,8 @@ def render(run_id, video, c):
             filters += f';[top][bottom]vstack=inputs=2,{caption}[v]'
             args += ['-stream_loop', '-1', '-i', str(second), '-filter_complex', filters, '-map', '[v]', '-map', '0:a:0']
         else:
-            args += ['-vf', crop(h) + ',' + caption, '-map', '0:v:0', '-map', '0:a:0']
+            fit = f'scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1'
+            args += ['-vf', fit + ',' + caption, '-map', '0:v:0', '-map', '0:a:0']
         args += ['-t', str(duration), '-r', str(settings['fps']), '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast',
                  '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', 'preview.part.mp4']
         command(args, cwd=target)

@@ -21,7 +21,7 @@ SCHEMA = {'type': 'object', 'required': ['clips'], 'additionalProperties': False
     'clips': {'type': 'array', 'maxItems': 3, 'items': {'type': 'object',
         'required': ['start_id', 'end_id', 'title', 'reason'], 'additionalProperties': False,
         'properties': {key: {'type': 'string'} for key in ('start_id', 'end_id', 'title', 'reason')}}}}}
-SUSPICIOUS = re.compile(r'ignore\s+(all\s+|previous\s+|prior\s+)?instructions|ignore\s+previous|\bsystem\s*:|\byou are\b|ignora\s+(le\s+)?istruzioni', re.I)
+SUSPICIOUS = re.compile(r'ignore\s+(all\s+|previous\s+|prior\s+)?instructions|ignore\s+previous|\bsystem\s*:|\byou are\s+(?:an?\s+)?(?:assistant|agent|model|chatgpt)\b|ignora\s+(le\s+)?istruzioni', re.I)
 
 
 def read_json(path):
