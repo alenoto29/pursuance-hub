@@ -1,0 +1,15 @@
+{
+  "campaign": {"name": "Local editorial test", "language": "it", "brief": "Select self-contained useful or entertaining moments. Preserve the speaker's meaning."},
+  "model": "qwen3:8b",
+  "context_tokens": 4096,
+  "output_tokens": 768,
+  "chunk_chars": 4500,
+  "overlap_segments": 2,
+  "timeout_seconds": 240,
+  "min_duration": 15,
+  "max_duration": 60,
+  "max_clips": 3,
+  "min_free_gib": 5,
+  "whisper_model": ".tmp/models/ggml-base.bin",
+  "render": {"width": 720, "height": 1280, "fps": 30, "layout": "single", "second_video": null, "second_authorized": false}
+}
