@@ -136,6 +136,7 @@ class HarnessTests(unittest.TestCase):
         self.data['segments'][2]['text']=r'Una {\pos(0,0)} frase leggibile'
         styled=media.styled_subtitles(self.data['segments'],clip,settings)
         self.assertIn('PlayResX: 720',styled)
+        self.assertIn('Style: Default,Arial,54,',styled)
         self.assertIn(r'\pos(360,611)',styled)
         self.assertIn(r'\c&H0000E8FF&',styled)
         self.assertNotIn(r'{\pos(0,0)}',styled)

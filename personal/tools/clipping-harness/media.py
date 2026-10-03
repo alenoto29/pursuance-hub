@@ -86,7 +86,7 @@ def subtitles(segments, clip):
 def styled_subtitles(segments, clip, settings):
     w, h = settings['width'], settings['height']
     y = h // 2 - round(w * .04) if settings['layout'] == 'split' else h - round(h * .14)
-    size = round(w * .052)
+    size = round(w * .075)
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -159,7 +159,7 @@ def render(run_id, video, c):
         if clip['end'] > float(source_probe['format']['duration']) + .1:
             raise ValueError('Clip exceeds source video duration')
         fingerprint = digest({'clip': clip, 'video': source_hash, 'render': settings,
-                              'second_hash': file_hash(second) if second else None, 'subtitle_version': 3, 'layout_version': 2})
+                              'second_hash': file_hash(second) if second else None, 'subtitle_version': 4, 'layout_version': 3})
         target = directory / clip['id'] / fingerprint
         target.mkdir(parents=True, exist_ok=True)
         artifact = target / 'artifact.json'
@@ -177,12 +177,7 @@ def render(run_id, video, c):
         crop = lambda height: f'scale={w}:{height}:force_original_aspect_ratio=increase,crop={w}:{height},setsar=1'
         if second:
             half = (h // 2) // 2 * 2
-            def panel(index, height, name):
-                return (f'[{index}:v]split=2[{name}s][{name}b];'
-                        f'[{name}b]{crop(height)},gblur=sigma=20[{name}bg];'
-                        f'[{name}s]scale={w}:{height}:force_original_aspect_ratio=decrease,setsar=1[{name}fg];'
-                        f'[{name}bg][{name}fg]overlay=(W-w)/2:(H-h)/2:shortest=1[{name}]')
-            filters = panel(0, half, 'top') + ';' + panel(1, h-half, 'bottom')
+            filters = f'[0:v]{crop(half)}[top];[1:v]{crop(h-half)}[bottom]'
             filters += f';[top][bottom]vstack=inputs=2,{caption}[v]'
             args += ['-stream_loop', '-1', '-i', str(second), '-filter_complex', filters, '-map', '[v]', '-map', '0:a:0']
         else:
