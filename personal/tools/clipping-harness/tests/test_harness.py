@@ -159,8 +159,11 @@ class DashboardTests(unittest.TestCase):
         try:
             self.assertIn('Review dashboard',proc.stdout.readline())
             base=f'http://127.0.0.1:{port}'
+            slow = socket.create_connection(('127.0.0.1',port),timeout=5)
+            slow.sendall(b'GET / HTTP/1.1\r\nHost: localhost\r\n')
             with urllib.request.urlopen(base,timeout=5) as response:
                 self.assertIn('Clipping harness',response.read().decode())
+            slow.close()
             tests=[(urllib.request.Request(base,headers={'Host':'attacker.invalid'}),403),
                    (urllib.request.Request(base+'/pause',data=b'paused=1',headers={'Content-Type':'application/x-www-form-urlencoded'}),403),
                    (urllib.request.Request(base+'/media?run=../escape&clip=bad'),400)]

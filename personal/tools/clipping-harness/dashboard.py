@@ -2,7 +2,7 @@
 import html
 import json
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import secrets
 from urllib.parse import parse_qs, urlparse
 
@@ -18,6 +18,8 @@ def serve(port=8765):
         allowed_hosts.add(os.environ['CLIPPING_REVIEW_HOST'])
 
     class Handler(BaseHTTPRequestHandler):
+        timeout = 10
+
         def reply(self, status, body, kind='text/html; charset=utf-8'):
             self.send_response(status)
             self.send_header('Content-Type', kind)
@@ -130,6 +132,6 @@ def serve(port=8765):
             except (ValueError, KeyError, FileNotFoundError) as error:
                 self.reply(400, html.escape(str(error)))
 
-    server = HTTPServer(('127.0.0.1', port), Handler)
+    server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     print(f'Review dashboard: http://127.0.0.1:{port}', flush=True)
     server.serve_forever()

@@ -105,7 +105,7 @@ python3 harness.py resume
 
 Pause takes effect between chunks/renders, not during a running subprocess. The dashboard has the same control. Re-run the original command to resume. Cached transcripts and completed chunk outputs are reused. Changing the model digest/prompt/selection settings creates a new run; changing rendering preserves transcription and selection.
 
-The worker lock only covers this harness. Do not start independent inference applications while media phases run. A Mac that sleeps stops making progress; use mains power and macOS power settings during a batch. No login item/launchd job has been installed.
+The worker lock only covers this harness. Do not start independent inference applications while media phases run. A Mac that sleeps stops making progress; use mains power and macOS power settings during a batch. The review dashboard is currently managed by launchd (`com.pursuance.clipping-review`) in this login session, independently of the chat. Its plist/logs live in `.tmp/`. It restarts on failure; it is not installed as a login item for future sessions. Stop it with `launchctl bootout gui/$(id -u)/com.pursuance.clipping-review`. Heavy production jobs remain manual CLI commands.
 
 ## Private remote review
 
