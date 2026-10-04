@@ -8,6 +8,7 @@ import sys
 from core import ROOT, STATE, config, doctor, file_hash, lock, read_json, run_dir, select, transcript, write_json
 from media import render, transcribe
 from review import export, report
+from workspace import log_agent
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
     parser.add_argument('--config', type=Path)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('doctor')
-    s = sub.add_parser('select'); s.add_argument('transcript', type=Path)
+    s = sub.add_parser('select'); s.add_argument('transcript', type=Path); s.add_argument('--profile', help='Duration profile ID from config')
     s.add_argument('--fixture-response', type=Path, help='Contract testing only; never a model benchmark')
     v = sub.add_parser('ingest'); v.add_argument('video', type=Path); v.add_argument('provenance', type=Path)
     a = sub.add_parser('attach-video'); a.add_argument('transcript', type=Path); a.add_argument('video', type=Path); a.add_argument('--timings-confirmed', action='store_true', required=True)
@@ -30,6 +31,12 @@ def main():
     if args.command == 'doctor':
         output = doctor(c)
     elif args.command == 'select':
+        if args.profile:
+            profile = next((p for p in c.get('duration_profiles', []) if p['id'] == args.profile), None)
+            if profile is None:
+                raise ValueError('Unknown duration profile: ' + args.profile)
+            c.update(min_duration=profile['min_duration'], max_duration=profile['max_duration'],
+                     target_duration=profile['target_seconds'], duration_profile=profile['id'])
         with lock():
             output = select(read_json(args.transcript), c, read_json(args.fixture_response) if args.fixture_response else None)
     elif args.command == 'attach-video':
@@ -69,5 +76,9 @@ if __name__ == '__main__':
     try:
         main()
     except (ValueError, OSError, KeyError) as error:
+        try:
+            log_agent('Errore nel task locale', str(error), kind='error')
+        except Exception:
+            pass
         print('ERROR: ' + str(error), file=sys.stderr)
         sys.exit(1)

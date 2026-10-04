@@ -9,6 +9,12 @@
   "min_duration": 15,
   "max_duration": 60,
   "max_clips": 3,
+  "duration_profiles": [
+    {"id": "15s", "target_seconds": 15, "min_duration": 12, "max_duration": 18},
+    {"id": "20s", "target_seconds": 20, "min_duration": 17, "max_duration": 23},
+    {"id": "30s", "target_seconds": 30, "min_duration": 27, "max_duration": 33},
+    {"id": "60s", "target_seconds": 60, "min_duration": 57, "max_duration": 63}
+  ],
   "min_free_gib": 5,
   "whisper_model": ".tmp/models/ggml-base.bin",
   "render": {"width": 720, "height": 1280, "fps": 30, "layout": "split", "second_video": null, "second_authorized": false}

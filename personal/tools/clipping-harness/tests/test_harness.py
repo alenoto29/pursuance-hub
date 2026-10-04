@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import core
 import media
 import review
+import workspace
 
 
 class HarnessTests(unittest.TestCase):
@@ -18,7 +19,7 @@ class HarnessTests(unittest.TestCase):
         self.answer = core.read_json(core.ROOT / 'fixtures/response.json')
         self.tmp = tempfile.TemporaryDirectory()
         self.state = Path(self.tmp.name)
-        self.patches = [patch.object(module, 'STATE', self.state) for module in (core, media)]
+        self.patches = [patch.object(module, 'STATE', self.state) for module in (core, media, workspace)]
         for p in self.patches: p.start()
 
     def tearDown(self):
@@ -53,6 +54,56 @@ class HarnessTests(unittest.TestCase):
     def test_deduplicate_overlap(self):
         items = core.candidates(self.answer,self.data['segments'],self.c)
         self.assertEqual(len(core.dedupe(items*3,3)),1)
+
+    def test_duration_profile_fits_contiguous_transcript_window(self):
+        block=self.data['segments']
+        c=copy.deepcopy(self.c); c.update(min_duration=27,max_duration=33,target_duration=30)
+        fitted=core.candidates(self.answer,block,c)[0]
+        self.assertEqual(fitted['end']-fitted['start'],30)
+        self.assertEqual(fitted['segment_ids'],['s03','s04','s05'])
+        c.update(min_duration=57,max_duration=63,target_duration=60)
+        short_block=block[2:6]
+        short_answer={'clips':[dict(self.answer['clips'][0],start_id='s03',end_id='s04')]}
+        fitted=core.candidates(short_answer,short_block,c,block)[0]
+        self.assertEqual(fitted['end']-fitted['start'],60)
+        self.assertIn('s03',fitted['segment_ids'])
+        self.assertIn('s04',fitted['segment_ids'])
+
+    def test_workspace_items_persist_and_daily_plan_is_idempotent(self):
+        task_id=workspace.add('todo','Review clip','Check context','2030-01-02T09:00')
+        event_id=workspace.add('event','Publish window','After approval','2030-01-02T12:00')
+        workspace.add('message','Note for Codex','Please inspect captions')
+        workspace.ensure_daily_plan('2030-01-03')
+        workspace.ensure_daily_plan('2030-01-03')
+        self.assertEqual(len([x for x in workspace.items('todo') if x['due_at'].startswith('2030-01-03')]),5)
+        workspace.update_status(task_id,'done')
+        self.assertEqual(next(x for x in workspace.items('todo') if x['id']==task_id)['status'],'done')
+        self.assertEqual(next(x for x in workspace.items('event') if x['id']==event_id)['title'],'Publish window')
+        self.assertTrue(any(x['kind']=='message' for x in workspace.all_items()))
+        workspace.log_agent('Approval needed','Choose final title','approval')
+        self.assertTrue(any(x['kind']=='approval' and x['status']=='open' for x in workspace.all_items()))
+
+    def test_explicit_campaign_queue_is_single_and_finishes_at_review(self):
+        job_id=workspace.enqueue_campaign('love-and-justice-ep1')
+        with self.assertRaisesRegex(ValueError,'already queued'):
+            workspace.enqueue_campaign('love-and-justice-ep1')
+        job=workspace.next_job()
+        self.assertEqual(job['id'],job_id)
+        self.assertEqual(next(x for x in workspace.jobs() if x['id']==job_id)['status'],'running')
+        with patch.object(workspace,'notify'):
+            workspace.finish_job(job_id,'review','4 previews')
+        self.assertEqual(next(x for x in workspace.jobs() if x['id']==job_id)['status'],'review')
+
+    def test_clip_performance_metrics_validate_and_persist(self):
+        result=core.select(self.data,self.c,self.answer); clip=result['clips'][0]
+        workspace.save_clip_metrics(result['run_id'],clip['id'],{'views':'1200','qualified_views':'800','likes':'61','actual_payout':'0.80'})
+        saved=workspace.clip_metrics(result['run_id'],clip['id'])
+        self.assertEqual(saved['qualified_views'],800)
+        self.assertEqual(saved['actual_payout'],0.8)
+        with self.assertRaisesRegex(ValueError,'whole numbers'):
+            workspace.save_clip_metrics(result['run_id'],clip['id'],{'views':'-1'})
+        with self.assertRaisesRegex(ValueError,'Clip not found'):
+            workspace.clip_metrics(result['run_id'],'badclipid000000')
 
     def test_cache_prompt_and_render_settings(self):
         first = core.select(self.data,self.c,self.answer)
@@ -162,7 +213,10 @@ class DashboardTests(unittest.TestCase):
             slow = socket.create_connection(('127.0.0.1',port),timeout=5)
             slow.sendall(b'GET / HTTP/1.1\r\nHost: localhost\r\n')
             with urllib.request.urlopen(base,timeout=5) as response:
-                self.assertIn('Clipping harness',response.read().decode())
+                page=response.read().decode()
+                self.assertIn('Clip desk',page)
+                self.assertIn('Roadmap di oggi',page)
+                self.assertIn('Inbox',page)
             slow.close()
             tests=[(urllib.request.Request(base,headers={'Host':'attacker.invalid'}),403),
                    (urllib.request.Request(base+'/pause',data=b'paused=1',headers={'Content-Type':'application/x-www-form-urlencoded'}),403),

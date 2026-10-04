@@ -1,16 +1,18 @@
-# Local clipping harness
+# Local clipping desk and harness
 
 Pilot for MacBook Air M4 / 16 GB: authorized local video → timestamped transcript → grounded local selection → subtitled preview → human review → export. No automatic publishing, campaign submission or cloud model calls.
 
 ## What is ready
 
-Python standard-library CLI, Ollama structured selection, bounded input/output, cached chunk checkpoints, local Whisper transcription, FFmpeg rendering, approval fingerprints, localhost review, advisor reports and contract tests. One heavy harness job at a time. The worker is invoked from CLI; it is not a continuously polling source watcher.
+Python standard-library CLI, Ollama structured selection, bounded input/output, cached chunk checkpoints, local Whisper transcription, FFmpeg rendering, approval fingerprints, a localhost clip desk, persistent daily tasks/calendar/messages, macOS error notifications, advisor reports and contract tests. One heavy harness job at a time. Login-session LaunchAgents keep the desk available and poll an idle queue; only explicitly queued allowlisted video work runs, and it stops for human review.
 
 Real creator quality, payout economics and 24/7 remote operation require an authorized source, a campaign brief and human labels. Synthetic examples and technical tests cannot establish these.
 
 ## Setup on this Mac
 
 Installed during implementation: Homebrew `ffmpeg`, `ffmpeg-full` (libass subtitles), `whisper.cpp`; Ollama `qwen3:8b`; Whisper multilingual base model under `.tmp/models/ggml-base.bin`. Existing models are unchanged. Homebrew full FFmpeg is selected by path without modifying shell configuration.
+
+Install or restart the dashboard and bounded video worker with `./install-services.sh`. This registers login-session LaunchAgents under `~/Library/LaunchAgents`; they restart after login and process exit. The worker stays idle when the queue is empty. An interrupted job resumes from saved transcript-selection checkpoints after worker restart. Stop it with `launchctl bootout gui/$(id -u)/com.pursuance.clipping-worker`. It runs only the fixed Love & Justice episode workflow after the dashboard's queue button is pressed; other tasks are not interpreted as executable shell commands. Keep the authorized source copy at `.tmp/campaigns/love-and-justice-ep1/source.mp4` so the login-session worker can read it.
 
 No Python packages or venv required. Runtime files stay in `.tmp/`; do not commit them. Models installed outside the repo are not synced to the other laptop.
 
@@ -47,7 +49,7 @@ python3 harness.py --config config.local.json render RUN_ID /absolute/path/video
 python3 harness.py serve
 ```
 
-Open `http://127.0.0.1:8765`. Check context, opening/ending, subtitles and audio; label each rendered version. Export produces approved MP4s plus provenance manifest. It does not upload them.
+Open `http://127.0.0.1:8765`. The dashboard contains rendered clips, the day's checklist, a calendar, an inbox for messages/approvals/errors, and review/export actions. Check context, opening/ending, subtitles and audio; label each rendered version. Export produces approved MP4s plus provenance manifest. It does not upload them.
 
 Whisper is unloaded when its process exits; the selector unloads its own Ollama model. Media phases refuse to start while any Ollama model remains resident. Other applications and other Ollama clients are outside the harness's control. Close heavy applications yourself when running batches; the harness never kills them.
 
@@ -94,6 +96,12 @@ Record Python peak RSS only as Python RSS. It excludes the model server, Whisper
 
 `min_free_gib` defaults to 5. A phase refuses to run below it; no automatic deletion. This checks current free space, not a guarantee that a huge source will fit. Use short source files for initial tests.
 
+### Duration profiles
+
+`config.example.json` provides sequential `15s`, `20s`, `30s` and `60s` editorial targets, each with a ±3 second acceptance window. Select one with `python3 harness.py --config config.local.json select --profile 15s TRANSCRIPT.json`. The model identifies a meaningful moment in a bounded transcript chunk; deterministic fitting expands or trims at segment boundaries across the complete transcript while keeping the moment's midpoint. Candidates that cannot fit within the source video are rejected. Review every rendered version; this fitting does not guarantee a natural edit.
+
+The clip desk can store views, qualified views, likes and payout received per preview. Love & Justice estimates payout as the lower of `$1 × qualified views / 1,000` and `$350` per video, based on the supplied campaign brief. Enter platform-verified values manually; analytics are not connected and the estimate is not a payout guarantee. Saved metrics are included in the local advisor report.
+
 Retention: inspect `.tmp/runs/`, `.tmp/transcripts/` and `.tmp/attached/` after exporting. Remove only selected harness runtime directories you no longer need. Source videos and external model files are never deleted by the harness. Keep export backups outside runtime folders before cleanup.
 
 ## Pause and restart
@@ -105,17 +113,19 @@ python3 harness.py resume
 
 Pause takes effect between chunks/renders, not during a running subprocess. The dashboard has the same control. Re-run the original command to resume. Cached transcripts and completed chunk outputs are reused. Changing the model digest/prompt/selection settings creates a new run; changing rendering preserves transcription and selection.
 
-The worker lock only covers this harness. Do not start independent inference applications while media phases run. A Mac that sleeps stops making progress; use mains power and macOS power settings during a batch. The review dashboard is currently managed by launchd (`com.pursuance.clipping-review`) in this login session, independently of the chat. Its plist/logs live in `.tmp/`. It restarts on failure; it is not installed as a login item for future sessions. Stop it with `launchctl bootout gui/$(id -u)/com.pursuance.clipping-review`. Heavy production jobs remain manual CLI commands.
+The worker lock only covers this harness. Do not start independent inference applications while media phases run. The dashboard and worker are managed by login-session LaunchAgents (`com.pursuance.clipping-review`, `com.pursuance.clipping-worker`). They restart after login and process failure. Stop either with `launchctl bootout gui/$(id -u)/LABEL`.
 
 ## Private remote review
 
-Dashboard binds only to localhost. For access from your phone, configure authenticated private-network access separately. With Tailscale already enrolled on Mac and phone, a possible proxy command is:
+The dashboard binds only to localhost. For access from your phone or work computer, configure authenticated private-network access separately. Tailscale is not installed or enrolled on this Mac. With Tailscale enrolled on Mac and device, a possible proxy command is:
 
 ```bash
 tailscale serve --bg http://127.0.0.1:8765
 ```
 
-If the proxy forwards its tailnet hostname, start the server with `CLIPPING_REVIEW_HOST=your-device.your-tailnet.ts.net python3 harness.py serve`. Only whitelist your actual private hostname. Verify the URL and access controls using your installed Tailscale version. Never use public Funnel for this dashboard. It contains source media and a review token available to any permitted viewer, so restrict network access to your devices. Form mutations require a per-server token; video paths are resolved from known artifacts. Tailscale has not been installed or enrolled by this change. See [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve).
+If the proxy forwards its tailnet hostname, start the server with `CLIPPING_REVIEW_HOST=your-device.your-tailnet.ts.net python3 harness.py serve`. Only whitelist your actual private hostname. Verify the URL and access controls using your installed Tailscale version. Never use public Funnel for this dashboard. It contains source media and a review token available to any permitted viewer, so restrict network access to your devices. Form mutations require a per-server token; video paths are resolved from known artifacts. See [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve).
+
+The dashboard and worker LaunchAgents run only in the logged-in user session. The installer wraps both in `caffeinate -s`, which prevents idle system sleep while connected to power; the display may sleep, but closing the MacBook lid or logging out can still stop remote access or work. The worker uses the local Ollama model and does not consume Codex cloud tokens. This is a bounded media worker, not an autonomous Codex agent for arbitrary roadmap tasks. The inbox cannot wake this chat or place phone calls. Errors raised by handled CLI jobs appear in the inbox and trigger a macOS notification. Phone calls and mobile push alerts require separate setup.
 
 ## Evaluate before scaling
 

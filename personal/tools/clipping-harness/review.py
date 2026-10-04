@@ -6,6 +6,7 @@ import shutil
 
 from core import database, digest, file_hash, numeric, read_json, run_dir, write_json
 from media import current_artifact
+from workspace import clip_metrics
 
 
 def label(run_id, clip_id, decision, note='', seconds=0, fingerprint=None):
@@ -34,7 +35,8 @@ def report(run_id):
         except (ValueError, FileNotFoundError):
             current = False
         clips.append({'id': clip['id'], 'title': clip['title'], 'start': clip['start'], 'end': clip['end'],
-                      'review': review if current else None, 'stale_review': review is not None and not current})
+                      'review': review if current else None, 'stale_review': review is not None and not current,
+                      'metrics': clip_metrics(run_id,clip['id'])})
     labeled = [x['review'] for x in clips if x['review']]
     accepted = sum(x['decision'] == 'approved' for x in labeled)
     return {'run_id': run_id, 'model': selection['model'], 'model_digest': selection['model_digest'],

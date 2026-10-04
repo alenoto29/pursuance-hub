@@ -89,6 +89,18 @@ def config(path=None):
         raise ValueError('Local model required')
     if len(json.dumps(c.get('campaign', {}))) > 2000:
         raise ValueError('Campaign brief too large')
+    profiles = c.get('duration_profiles', [])
+    if not isinstance(profiles, list) or len(profiles) > 8:
+        raise ValueError('Invalid duration profiles')
+    ids = set()
+    for profile in profiles:
+        if not isinstance(profile, dict) or not isinstance(profile.get('id'), str) or profile['id'] in ids:
+            raise ValueError('Invalid duration profile ID')
+        ids.add(profile['id'])
+        target = profile.get('target_seconds')
+        low, high = profile.get('min_duration'), profile.get('max_duration')
+        if any(not numeric(v) for v in (target, low, high)) or not 7 <= low <= target <= high <= 180:
+            raise ValueError('Invalid duration profile bounds')
     return c
 
 
@@ -110,7 +122,32 @@ def chunks(segments, budget, overlap):
         i = max(i + 1, j - overlap)
 
 
-def candidates(response, block, c):
+def fit_duration(block, first, last, c):
+    target = c.get('target_duration')
+    original_start, original_end = block[first]['start'], block[last]['end']
+    if target is None:
+        return first, last
+    focal = (original_start + original_end) / 2
+    choices = []
+    for i in range(len(block)):
+        if block[i]['start'] > focal:
+            break
+        for j in range(i, len(block)):
+            start, end = block[i]['start'], block[j]['end']
+            duration = end - start
+            if duration > c['max_duration']:
+                break
+            if start <= focal <= end and c['min_duration'] <= duration <= c['max_duration']:
+                overlap = max(0.0, min(end, original_end) - max(start, original_start))
+                lost = (original_end - original_start) - overlap
+                choices.append((abs(duration - target) * 4 + lost * 2, i, j))
+    if not choices:
+        raise ValueError('No contiguous transcript window meets the selected duration profile')
+    _, i, j = min(choices)
+    return i, j
+
+
+def candidates(response, block, c, full_segments=None):
     if not isinstance(response, dict) or set(response) != {'clips'} or not isinstance(response['clips'], list) or len(response['clips']) > 3:
         raise ValueError('Expected clips array, max 3 items')
     lookup = {s['id']: i for i, s in enumerate(block)}
@@ -122,15 +159,19 @@ def candidates(response, block, c):
             raise ValueError('Clip fields must be strings')
         if item['start_id'] not in lookup or item['end_id'] not in lookup:
             raise ValueError('Unknown segment ID')
-        a, b = lookup[item['start_id']], lookup[item['end_id']]
-        if a > b:
+        local_a, local_b = lookup[item['start_id']], lookup[item['end_id']]
+        if local_a > local_b:
             raise ValueError('Reversed segment range')
-        start, end = block[a]['start'], block[b]['end']
+        segments = full_segments if full_segments is not None else block
+        global_lookup = {segment['id']: index for index, segment in enumerate(segments)}
+        a, b = global_lookup[block[local_a]['id']], global_lookup[block[local_b]['id']]
+        a, b = fit_duration(segments, a, b, c)
+        start, end = segments[a]['start'], segments[b]['end']
         if not c['min_duration'] <= end - start <= c['max_duration']:
             raise ValueError('Duration outside campaign bounds')
         if not item['title'].strip() or len(item['title']) > 120 or not item['reason'].strip() or len(item['reason']) > 400:
             raise ValueError('Invalid title/reason length')
-        result.append(dict(item, start=start, end=end, segment_ids=[s['id'] for s in block[a:b + 1]]))
+        result.append(dict(item, start=start, end=end, segment_ids=[s['id'] for s in segments[a:b + 1]]))
     return result
 
 
@@ -166,7 +207,8 @@ def local_model(c):
 
 def infer(block, c, repair=None):
     instruction = PROMPT.read_text()
-    payload = {'campaign': c['campaign'], 'min_duration': c['min_duration'], 'max_duration': c['max_duration'], 'segments': block}
+    payload = {'campaign': c['campaign'], 'min_duration': c['min_duration'], 'max_duration': c['max_duration'],
+               'target_duration': c.get('target_duration'), 'segments': block}
     if repair:
         instruction += '\nPrevious output failed validation: ' + repair + '. Return a valid result or an empty clips list.'
     if len((instruction + json.dumps(payload, ensure_ascii=False)).encode()) + c['output_tokens'] + 256 > c['context_tokens']:
@@ -228,7 +270,8 @@ def select(data, c, mock=None):
     items, metrics, warnings = [], [], []
     started = time.monotonic()
     try:
-        overhead = len((PROMPT.read_text() + json.dumps({'campaign': c['campaign'], 'min_duration': c['min_duration'], 'max_duration': c['max_duration'], 'segments': []}, ensure_ascii=False)).encode()) + 512
+        overhead = len((PROMPT.read_text() + json.dumps({'campaign': c['campaign'], 'min_duration': c['min_duration'], 'max_duration': c['max_duration'],
+            'target_duration': c.get('target_duration'), 'segments': []}, ensure_ascii=False)).encode()) + 512
         budget = min(c['chunk_chars'], c['context_tokens'] - c['output_tokens'] - overhead)
         if budget < 500:
             raise ValueError('Context budget leaves insufficient space for transcript')
@@ -244,7 +287,7 @@ def select(data, c, mock=None):
                     try:
                         raw, metric = (mock, {}) if mock is not None else infer(block, c, saved['warnings'][-1] if saved['warnings'] else None)
                         saved['metrics'].append(metric)
-                        saved['clips'] = candidates(raw, block, c)
+                        saved['clips'] = candidates(raw, block, c, data['segments'])
                         break
                     except (ValueError, KeyError, TypeError) as error:
                         saved['warnings'].append(str(error))
