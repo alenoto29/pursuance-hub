@@ -1,0 +1,78 @@
+diff --git a/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs b/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs
+index 3eedf08..c0d3949 100644
+--- a/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs
++++ b/codex-rs/app-server/src/request_processors/account_processor/workspace_routing.rs
+@@ -158,6 +158,39 @@ impl AccountRequestProcessor {
+         &self,
+         params: GetAccountParams,
+     ) -> Result<Option<ClientResponsePayload>, JSONRPCErrorError> {
++        // DuoCodex serializes account changes between turns and atomically replaces managed auth.
++        // The ordinary refresh path intentionally refuses to reload a different account owner.
++        if std::env::var("DUOCODEX_MANAGED_AUTH_RELOAD").as_deref() == Ok("1")
++            && !self.auth_manager.has_external_auth()
++            && !self.auth_manager.is_workload_identity_selected()
++        {
++            let auth_changes = self.auth_manager.auth_change_state_receiver();
++            let previous_owner = auth_changes.borrow().owner_generation;
++            self.auth_manager.reload().await;
++            let auth = self.auth_manager.auth_cached().ok_or_else(|| {
++                invalid_request("DuoCodex managed auth is missing or invalid; no turn may start")
++            })?;
++            if !matches!(&auth, CodexAuth::Chatgpt(_))
++                || auth.get_account_id().is_none()
++                || !auth.get_token().is_ok_and(|token| !token.is_empty())
++            {
++                return Err(invalid_request(
++                    "DuoCodex managed auth must identify a ChatGPT account; no turn may start",
++                ));
++            }
++            if auth_changes.borrow().owner_generation != previous_owner {
++                self.config_manager.replace_cloud_config_bundle_loader(
++                    self.auth_manager.clone(),
++                    self.config.chatgpt_base_url.clone(),
++                    self.config.http_client_factory(),
++                );
++                self.config_manager
++                    .sync_default_client_residency_requirement()
++                    .await;
++                self.send_login_success_notifications(/*login_id*/ None)
++                    .await;
++            }
++        }
+         self.refresh_token_if_requested(params.refresh_token).await;
+         let read = self
+             .read_account(/*request*/ None)
+diff --git a/codex-rs/tui/src/history_cell/session.rs b/codex-rs/tui/src/history_cell/session.rs
+index 48295d4..4d2e2ec 100644
+--- a/codex-rs/tui/src/history_cell/session.rs
++++ b/codex-rs/tui/src/history_cell/session.rs
+@@ -40,11 +40,19 @@ pub(crate) fn with_border_with_inner_width(
+     out
+ }
+ 
++fn codex_brand() -> &'static str {
++    if std::env::var("DUOCODEX_MANAGED_AUTH_RELOAD").as_deref() == Ok("1") {
++        "DuoCodex"
++    } else {
++        "OpenAI Codex"
++    }
++}
++
+ /// Brand title shared by the session header and the status card; each owns its own indentation.
+ pub(crate) fn codex_title(version: &str) -> Vec<Span<'static>> {
+     vec![
+         ">_ ".fg(accent_color()),
+-        "OpenAI Codex".bold(),
++        codex_brand().bold(),
+         format!(" (v{version})").dim(),
+     ]
+ }
+@@ -362,7 +370,7 @@ impl HistoryCell for SessionHeaderHistoryCell {
+ 
+     fn raw_lines(&self) -> Vec<Line<'static>> {
+         let mut lines = vec![
+-            Line::from(format!("OpenAI Codex (v{})", self.version)),
++            Line::from(format!("{} (v{})", codex_brand(), self.version)),
+             Line::from(format!(
+                 "model: {}{}",
+                 self.model,

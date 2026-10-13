@@ -1,73 +1,63 @@
-# DuoCodex — prototipo
+# DuoCodex — harness personale nativo
 
-Un terminale per scrivere a Codex usando due account ChatGPT separati. Python standard library; richiede la CLI `codex`. Protocollo verificato con `codex-cli 0.162.1` il 13 ottobre 2026.
+Una copia della vera CLI Codex, compilata dalla release open-source0.162.1 con una patch opt-in: interfaccia nativa, tool e un unico backend che usa due account ChatGPT. Il router cambia account tra i turni mantenendo la stessa chat e le shell aperte. Nessuna API Anthropic o account Claude necessario.
 
-## Avvio
+## Sul laptop già configurato
 
 ```bash
-sh personal/tools/duocodex/install.sh
+duocodex -C ~/pursuance-hub
+```
+
+La UI è quella nativa, con banner DuoCodex, editor, cronologia, slash command, approvazioni e quote nel footer. `/mcp` mostra le integrazioni: verificati il toolbox duocodex con14 tool e le app native dell’account. `/model`, `/permissions`, `/status`, `/agents`, `/review`, resume e fork restano nativi. La cartella di lavoro compare nella UI. La prima volta Codex può chiedere fiducia nella cartella: la scelta è registrata nel profilo dedicato.
+
+## Installazione sul secondo laptop
+
+Dopo il pull del repository:
+
+```bash
+sh personal/tools/duocodex/bootstrap.sh
 duocodex login A
 duocodex login B
-duocodex status
-duocodex
+duocodex -C ~/pursuance-hub
 ```
 
-Durante ciascun login scegli **il rispettivo account nel browser**: se il browser propone quello precedente, cambia account. `status` mostra le email per verificarlo. Due login con la stessa email vengono esclusi dal routing. Il comando non importa il login già usato dalla desktop app: accedi una volta a entrambi i profili dedicati.
+Richiede macOS Intel o Apple Silicon, Python3.10+, Node/npm e Xcode Command Line Tools. Lo script prepara Python e language server, installa Rust1.95 in una directory locale, scarica il sorgente pinato, applica la patch, compila e crea il comando in ~/.local/bin. La prima build ha impiegato circa20min su questo laptop. Il runtime code-mode ufficiale è riusato solo se della stessa versione, altrimenti scaricato dalla release ufficiale con verifica SHA256. Non richiede che Codex sia già installato sull’altro laptop. La directory ~/.local/bin deve essere nel PATH.
 
-Esegui `duocodex` dalla cartella del progetto su cui vuoi lavorare, oppure `duocodex -C /percorso/progetto`. Ogni progetto conserva la propria conversazione. Sul secondo laptop esegui nuovamente installazione e login: Git sincronizza il codice, non credenziali e conversazioni locali.
+Durante i login scegli i due rispettivi account nel browser. I login sono locali a ciascun laptop. **Le quote appartengono agli account e sono condivise fra i due PC**: il secondo laptop non aggiunge quota. Git sincronizza codice, patch e installer; non credenziali, conversazioni o binari compilati.
 
-## Comandi nella chat
+## Tool e capacità
 
-| Comando | Risultato |
-|---|---|
-| `/status` | Aggiorna e mostra disponibilità, durata delle finestre e reset |
-| `/account auto` | Selezione automatica, default |
-| `/account A` o `/account B` | Preferenza manuale, rispettando comunque i limiti |
-| `/new` | Archivia il registro locale corrente e apre una nuova conversazione |
-| `/quit` | Chiude il client |
-| Ctrl-C durante un turno | Chiede a Codex di interrompere il turno; una seconda pressione chiude |
+Nativi: shell/TTY e polling dei processi, patch e accesso ai file, immagini, ricerca web, piani, skills, subagent, MCP, app e approvazioni. Sono quelli del vero harness Codex, non chiamate al solo modello.
 
-Vicino al prompt compare una sola riga con le percentuali **residue**, senza ristampare email e tabelle a ogni richiesta:
+Aggiunti via MCP: Read, Write, Edit, Glob, Grep, NotebookEdit, WebFetch, LSP, TaskCreate, TaskGet, TaskList, TaskUpdate, AccountStatus e AccountSelect. Scritture e letture strutturate sono limitate al workspace; i task sono persistenti nel runtime locale. LSP interroga language server reali per Python, TypeScript/JavaScript e HTML/CSS/JSON. I file skills locali Codex e Claude sono collegati senza copiare credenziali; MCP aggiunti dall’utente e preferenze modello restano nel config dedicato. [Matrice completa](native/tool-matrix.md).
 
-```text
-A*: 5h 100% · sett. 100%   |   B: 5h 66% · sett. 90%
-Tu >
-```
+Sono capacità equivalenti, non codice/prompt proprietario di Claude Code. Servizi cloud esclusivi Anthropic e plugin che richiedono quel provider non diventano tool ChatGPT automaticamente. La ricerca nativa e WebFetch locale restano disponibili; non viene duplicato Bash fuori dal sandbox né sostituita l’orchestrazione Agent con un semplice subprocess.
 
-L'asterisco indica l'account dell'ultimo turno. Al primo avvio, senza turni precedenti, nessun account ha l'asterisco. Email, bucket e orari di reset sono disponibili con `/status` o `duocodex status`; le quote vengono comunque lette prima e dopo ciascun turno. Un cambio account mostra una breve notifica. Se nessun account è disponibile, mostra anche il motivo e i reset.
+## Account e quote
 
-Una riga per richiesta, risposte in streaming, comandi e risultati visibili. Le operazioni shell mostrano `Eseguo: ...` e il risultato; ricerca web e tool MCP mostrano la loro attività. Le approvazioni di comandi/file e le domande dell'agente sono gestite nel terminale. Le richieste del protocollo non supportate vengono rifiutate esplicitamente. Il prototipo usa workspace-write e on-request; non è la TUI nativa e non include tutti i suoi slash command, allegati, editor o flussi MCP.
+Scrivi normalmente: prima della richiesta il router legge le quote reali di entrambi. Usa il margine residuo più basso delle finestre restituite. Dopo la prima scelta mantiene l’account se l’altro non migliora il margine di oltre10 punti. Dati mancanti, blocchi o finestre esaurite escludono un account. A/B con la stessa email vengono esclusi.
 
-Il modello gira **dentro l'harness del vero Codex app-server**, che gestisce shell, modifiche ai file e gli altri tool disponibili. Una risposta a `ciao` può usare solo testo. Le prove reali del 13 ottobre 2026 hanno verificato una chiamata shell di sola lettura, con comando, output ed exit code: il tool calling è attivo. I profili separati non importano automaticamente i tuoi MCP/plugin globali.
+Per vedere entrambi, scrivi “mostrami le quote dei due account”: il modello può chiamare AccountStatus. “Usa B dal prossimo turno” chiama AccountSelect. `duocodex status` mostra l’ultimo snapshot locale con timestamp, email e reset. Il footer nativo mostra la quota dell’account attualmente selezionato. Le quote non vengono ristampate a ogni messaggio. `--bucket NOME` seleziona un bucket realmente disponibile; il client non può inferire il bucket di ogni modello.
 
-La cartella di lavoro compare all'avvio: lancia `duocodex` dentro il progetto che vuoi modificare oppure usa `-C`. Avviarlo dalla home significa lavorare sulla home, senza le istruzioni specifiche di un repository.
+Il cambio modifica l’autenticazione gestita del **medesimo processo**. Non crea una nuova chat, non trasferisce il registro come testo e non riavvia il backend. Con root/subagent attivi o un’approvazione pendente, il router mantiene l’account corrente. Se quell’account esaurisce la quota mentre un agente è attivo, blocca nuove richieste; attendi/ferma l’agente e continua con una nuova istruzione. Nessun retry automatico di operazioni che potrebbero avere già avuto effetti.
 
-## Come sceglie l'account
+Una CLI batch `exec`, `review` o `cloud` sceglie l’account una volta prima di avviare quel job. La TUI sceglie tra richieste; nessun cambio a metà job. Una sola istanza nativa per runtime locale mantiene coerenti account e config. Chiudi la finestra dopo aver terminato/fermato i lavori: il router e il backend sono locali alla sessione del launcher. Riprendi una chat salvata con `duocodex resume`.
 
-Prima di ogni richiesta legge `account/rateLimits/read`. Usa il bucket `codex` e tutte le finestre restituite, senza presumere che la prima sia sempre di cinque ore. Per ogni account prende la percentuale residua più bassa tra le finestre. Esclude account senza login ChatGPT, dati incompleti, blocchi espliciti del server o almeno una finestra esaurita.
+## Dati e manutenzione
 
-Parte con l'account avente più margine; a parità, preferisce quello il cui reset della finestra più lunga arriva prima. Mantiene l'account attuale finché l'altro non offre oltre 10 punti percentuali di margine in più, salvo esaurimento dell'account corrente. Esempio: A ha 80% sulle cinque ore ma 5% sulla settimana, B ha 40% e 60%: sceglie B. È un criterio trasparente, non una previsione del consumo del prossimo task.
+Tutto il runtime è in ~/.local/share/duocodex: accounts/A e B; native/home per sessioni/config/task; native/source per il sorgente completo; native/build per toolchain e cache; native/bin per binari e licenza. ~/.codex e Claude restano separati. La prima build è dev-small, non ottimizzata: conserva tutti i tool ma evita il costo della build release. Il progetto versiona [provenienza](native/upstream.json), [patch](native/upstream.patch), build script e toolbox. Il grande sorgente upstream e i binari non entrano nel repository. Un upgrade richiede aggiornare consapevolmente pin/patch/runtime.
 
-`--bucket NOME` permette di scegliere un altro bucket effettivamente restituito. `--model NOME` imposta un modello comune; omesso, Codex usa il suo default nei due profili dedicati. Il client non può dedurre automaticamente quale bucket corrisponda a ogni modello: verifica i bucket di `status` quando cambi modello. Un bucket assente non viene sostituito con un altro.
+Il prototipo precedente è disponibile con `duocodex --legacy`; i suoi registri testuali rimangono locali e non sono importati automaticamente nei thread nativi.
 
-Le quote rimangono quelle dei rispettivi account. Quando entrambi sono esauriti, non invia richieste e mostra i reset disponibili. Non usa API key né acquista crediti. I reset sono visualizzati nel fuso locale del terminale.
-
-## Continuità e limiti del prototipo
-
-Sullo stesso account riprende il thread esistente. Quando cambia account crea un thread nuovo e passa come testo il registro completo delle richieste originali, risposte e item dei tool ricevuti. Il registro non viene troncato silenziosamente. Rimane comunque un **handoff testuale**, non il trasferimento dello stato interno del modello, dei tool aperti o della sua memoria nascosta. Istruzioni di progetto vengono rilette da Codex; i profili dedicati non copiano la configurazione globale, i plugin e gli MCP del tuo login desktop.
-
-Il trasferimento aggiunge contesto e può consumare quota o superare la context window con conversazioni molto lunghe; in quel caso la richiesta fallisce e il registro resta disponibile. `/new` permette di iniziare una nuova conversazione, conservando un archivio della precedente. Non ci sono sintesi automatiche a perdita di informazione.
-
-Se un turno fallisce o viene interrotto, il client salva quanto ricevuto e aspetta una nuova istruzione: **non ripete automaticamente operazioni su un altro account**. Dopo un crash tenta di riconciliare il turno tramite `thread/read`; se non riesce, si ferma conservando il marker pendente. Se l'invio non era stato confermato, registra l'esito sconosciuto, recupera gli item disponibili e apre un nuovo thread al prossimo invio. Prima di continuare, controlla lo stato reale dei file. Un lock impedisce due istanze dello stesso client sullo stesso progetto.
-
-## Dati e verifica
-
-Login, log diagnostici e registri stanno in `~/.local/share/duocodex/`, con directory 0700 e file del client 0600. I registri contengono il testo delle tue richieste e gli output dei tool: conservarli localmente fa parte del funzionamento. Nessun dato viene copiato in Git. `~/.codex` e il login desktop restano indipendenti.
+## Verifica
 
 ```bash
 python3 -m unittest discover -s personal/tools/duocodex/tests -v
+DUOCODEX_LSP_BIN_DIR="$HOME/.local/share/duocodex/native/runtime/lsp/node_modules/.bin" \
+  "$HOME/.local/share/duocodex/native/runtime/venv/bin/python" \
+  -m unittest discover -s personal/tools/duocodex/native/tests -v
 ```
 
-Test offline con subprocess che simula il protocollo: selezione quote, esaurimento settimanale, dati mancanti, duplicati, isolamento, persistenza, handoff, fallimenti, recupero e visualizzazione compatta. Smoke test sul vero app-server: handshake, account/read e thread/start; dopo i login, prove di inferenza con shell di sola lettura sui due account. Il trasferimento del registro è coperto dai test offline; non è ancora stato collaudato dal vivo per lunghe sessioni agentiche.
+Verificati: build sorgente, bridge WebSocket Unix, approvazioni, quota/activity guard, rollback, persistenza dei task, confini del workspace e language server reali Python/TypeScript. Test dal vivo A→B: stesso thread ID e backend PID; A avvia la sessione shell85345, B la riprende e legge i marker iniziale/finale senza riavviarla. UI nativa verificata in TTY: banner DuoCodex, quote nel footer e toolbox MCP con14 tool connessi. Il test opzionale [live_check.py](native/live_check.py) usa inferenza dei due abbonamenti e una shell di sola lettura.
 
-Fonti del protocollo: [App Server](https://learn.chatgpt.com/docs/app-server), [Autenticazione](https://learn.chatgpt.com/docs/auth).
+Fonti: [Codex open source](https://learn.chatgpt.com/docs/open-source), [App Server](https://learn.chatgpt.com/docs/app-server), [Claude tools reference](https://code.claude.com/docs/en/tools-reference). La patch managed-auth è una personalizzazione del fork, non un’API upstream di switching.
