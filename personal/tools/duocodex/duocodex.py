@@ -207,6 +207,7 @@ class Client:
         self.state = json.loads(self.path.read_text()) if self.path.exists() else {
             'cwd': self.cwd, 'account': None, 'threadId': None, 'turns': [], 'pending': False}
         self.servers, self.accounts, self.available = {}, {}, {}
+        self.account_errors, self.buckets = {}, {}
         self.active = None
         self.completed = None
         self.forced = None
@@ -223,8 +224,9 @@ class Client:
     def persist(self):
         save(self.path, self.state)
 
-    def refresh(self):
+    def refresh(self, show=False):
         self.available, self.accounts = {}, {}
+        self.account_errors, self.buckets = {}, {}
         for name, server in self.servers.items():
             try:
                 account = server.call('account/read', {'refreshToken': True}).get('account')
@@ -232,20 +234,47 @@ class Client:
                     raise ValueError(f'Login ChatGPT mancante. Esegui: duocodex login {name}')
                 self.accounts[name] = account
                 result = server.call('account/rateLimits/read')
-                labels = ', '.join((result.get('rateLimitsByLimitId') or {}).keys())
-                print(f'{name} · {account.get("email", "ChatGPT")} · bucket: {labels or self.bucket}')
+                self.buckets[name] = ', '.join((result.get('rateLimitsByLimitId') or {}).keys()) or self.bucket
                 self.available[name] = windows(result, self.bucket)
-                if self.available[name][0].get('blocked'):
-                    print(f'    Blocco server: {self.available[name][0]["blocked"]}')
-                for w in self.available[name]:
-                    reset = time.strftime('%d/%m %H:%M %Z', time.localtime(w['reset']))
-                    print(f'    finestra {w["minutes"] / 60:g}h: {w["remaining"]:g}% residuo · reset {reset}')
             except (RpcError, ValueError) as error:
-                print(f'{name} · {error}')
+                self.account_errors[name] = str(error)
         identities = [a.get('email') for a in self.accounts.values()]
         if len(identities) == 2 and identities[0] and identities[0] == identities[1]:
             self.available = {}
-            print('A e B hanno la stessa email: accedi a due account distinti.')
+            self.account_errors = dict.fromkeys(('A', 'B'), 'Stesso account: accedi a due account distinti.')
+        if show:
+            self.show_status()
+
+    @staticmethod
+    def window_label(minutes):
+        return 'settimana' if minutes == 10080 else f'{minutes / 60:g}h'
+
+    def status_line(self):
+        parts = []
+        for name in ('A', 'B'):
+            ws = self.available.get(name)
+            detail = 'non disponibile' if not ws else ' · '.join(
+                f'{"sett." if w["minutes"] == 10080 else self.window_label(w["minutes"])} {w["remaining"]:g}%'
+                for w in ws)
+            if ws and any(w.get('blocked') for w in ws):
+                detail += ' · bloccato'
+            marker = '*' if name == self.state['account'] else ''
+            parts.append(f'{name}{marker}: {detail}')
+        return '   |   '.join(parts)
+
+    def show_status(self):
+        for name in ('A', 'B'):
+            account = self.accounts.get(name, {})
+            print(f'\nAccount {name} · {account.get("email", "login mancante")}')
+            if name in self.buckets:
+                print(f'  Quote disponibili: {self.buckets[name]}')
+            if name in self.account_errors:
+                print(f'  {self.account_errors[name]}')
+            for w in self.available.get(name, []):
+                reset = time.strftime('%d/%m %H:%M %Z', time.localtime(w['reset']))
+                print(f'  {self.window_label(w["minutes"])}: {w["remaining"]:g}% residuo · ripristino {reset}')
+                if w.get('blocked'):
+                    print(f'  Blocco: {w["blocked"]}')
 
     def recover(self):
         if not self.state['pending']:
@@ -285,7 +314,23 @@ class Client:
         server = self.servers.get(account)
         if 'id' in message:
             if method in ('item/commandExecution/requestApproval', 'item/fileChange/requestApproval'):
-                print('\nApprovazione richiesta:\n' + json.dumps(p, ensure_ascii=False, indent=2))
+                print('\nCodex chiede il permesso per questa operazione:')
+                if p.get('reason'):
+                    print(p['reason'])
+                if p.get('cwd'):
+                    print(f'Cartella: {p["cwd"]}')
+                if p.get('command'):
+                    print(f'Comando: {p["command"]}')
+                if p.get('networkApprovalContext'):
+                    print('Accesso di rete: ' + json.dumps(p['networkApprovalContext'], ensure_ascii=False))
+                if method == 'item/fileChange/requestApproval':
+                    for turn in self.state['turns'][-1:]:
+                        for item in turn['items']:
+                            if item.get('id') == p.get('itemId'):
+                                for change in item.get('changes', []):
+                                    print(f'File: {change["path"]}\n{change.get("diff", "")}')
+                    if p.get('grantRoot'):
+                        print(f'Accesso ai file in: {p["grantRoot"]}')
                 yes = self.ask('Approva questa operazione? [s/N] ').strip().lower() == 's'
                 response = {'decision': 'accept' if yes else 'decline'}
             elif method == 'item/permissions/requestApproval':
@@ -319,7 +364,11 @@ class Client:
                 turn['items'] = [i for i in turn['items'] if i['id'] != item['id']] + [item]
                 self.persist()
             if method == 'item/started' and item['type'] == 'commandExecution':
-                print(f'\n$ {item["command"]}')
+                print(f'\nEseguo: {item["command"]}')
+            elif method == 'item/started' and item['type'] == 'mcpToolCall':
+                print(f'\nTool: {item["server"]} / {item["tool"]}')
+            elif method == 'item/started' and item['type'] == 'webSearch':
+                print(f'\nRicerca web: {item.get("query", "in corso")}')
             if method == 'item/completed':
                 if item['type'] == 'agentMessage':
                     if item['id'] not in self.streamed:
@@ -327,9 +376,12 @@ class Client:
                     print()
                 elif item['type'] == 'commandExecution':
                     print(item.get('aggregatedOutput') or '', end='')
-                    print(f'\n[exit {item.get("exitCode")}]')
+                    outcome = 'completato' if item.get('exitCode') == 0 else f'uscita {item.get("exitCode")}'
+                    print(f'\nComando {outcome}.')
                 elif item['type'] == 'fileChange':
                     print('\nFile modificati: ' + ', '.join(c['path'] for c in item['changes']))
+                elif item['type'] == 'mcpToolCall':
+                    print(f'Tool {item["tool"]}: {item.get("status", "completato")}.')
         elif method == 'turn/completed':
             self.completed = p['turn']
 
@@ -339,6 +391,7 @@ class Client:
         self.refresh()
         chosen = select_account(self.available, self.state['account'], self.forced)
         if chosen is None:
+            self.show_status()
             print('Nessun account selezionabile con quota verificata. Nessun messaggio inviato.')
             return
         server = self.servers[chosen]
@@ -359,7 +412,8 @@ class Client:
         self.state['pending'] = True
         self.persist()
         self.active, self.completed, self.streamed = chosen, None, set()
-        print(f'\nAccount {chosen}' + (' · contesto trasferito' if switching and len(self.state['turns']) > 1 else ''))
+        if switching and len(self.state['turns']) > 1:
+            print(f'\nPasso all’account {chosen} · trasferisco il contesto.')
         result = server.call('turn/start', {'threadId': self.state['threadId'],
                                           'input': [{'type': 'text', 'text': wire_prompt}]})
         turn['turnId'] = result['turn']['id']
@@ -387,6 +441,7 @@ class Client:
         if turn['status'] != 'completed':
             print(f'\nTurno {turn["status"]}: {turn.get("error")}\n'
                   'Nessun retry automatico. Verifica lo stato e scrivi come continuare.')
+        self.refresh()
 
     def new(self):
         if self.state['pending']:
@@ -424,22 +479,24 @@ def main():
     client = Client(root, args.cd.expanduser().resolve(), args.codex_bin, args.model, args.bucket)
     try:
         if args.command == 'status':
-            client.refresh()
+            client.refresh(show=True)
             return 0
         client.recover()
         client.refresh()
-        print('\nDuoCodex · /status /account auto|A|B /new /quit\n'
-              'Una riga per richiesta. Ctrl-C durante il turno chiede l’interruzione.')
+        print(f'\nDuoCodex · {client.cwd}\n'
+              '/status: quote e reset · /new: nuova chat · /quit: esci\n'
+              'Percentuali residue · * account attivo · Ctrl-C interrompe il turno.')
         while True:
             try:
-                prompt = input('\nTu > ').strip()
+                print('\n' + client.status_line())
+                prompt = input('Tu > ').strip()
             except (EOFError, KeyboardInterrupt):
                 print()
                 break
             if prompt == '/quit':
                 break
             if prompt == '/status':
-                client.refresh()
+                client.refresh(show=True)
             elif prompt == '/new':
                 client.new()
             elif prompt.startswith('/account '):

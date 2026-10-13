@@ -187,6 +187,47 @@ class ClientTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             Client(self.root, self.root / 'project', self.binary)
 
+    def test_normal_turn_does_not_print_quota_tables(self):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.client.submit('Hello')
+        rendered = output.getvalue()
+        self.assertNotIn('@example.test', rendered)
+        self.assertNotIn('ripristino', rendered)
+        self.assertNotIn('bucket', rendered)
+        self.assertIn('Eseguo: echo done', rendered)
+        self.assertIn('Comando completato.', rendered)
+
+    def test_compact_status_and_explicit_details(self):
+        self.client.submit('Hello')
+        line = self.client.status_line()
+        self.assertIn('A*: 5h 80% · sett. 80%', line)
+        self.assertIn('B: 5h 80% · sett. 80%', line)
+        self.assertNotIn('\n', line)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.client.refresh(show=True)
+        self.assertIn('A@example.test', output.getvalue())
+        self.assertIn('ripristino', output.getvalue())
+        self.assertIn('settimana', output.getvalue())
+
+    def test_unavailable_accounts_show_reason_instead_of_silent_failure(self):
+        self.scenario('A', weekly=100)
+        self.scenario('B', weekly=100)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.client.submit('No capacity')
+        self.assertIn('ripristino', output.getvalue())
+        self.assertIn('Nessun account selezionabile', output.getvalue())
+
+    def test_mcp_and_search_activities_are_visible(self):
+        self.client.submit('Prepare state')
+        self.client.active = 'A'
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            for item in [{'id': 'mcp', 'type': 'mcpToolCall', 'server': 'github', 'tool': 'read'},
+                         {'id': 'search', 'type': 'webSearch', 'query': 'OpenAI docs'}]:
+                self.client.event('A', {'method': 'item/started', 'params': {
+                    'threadId': self.client.state['threadId'], 'item': item}})
+        self.assertIn('Tool: github / read', output.getvalue())
+        self.assertIn('Ricerca web: OpenAI docs', output.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()

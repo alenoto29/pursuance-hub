@@ -31,3 +31,14 @@ The client SHALL retain failed/interrupted turns and SHALL NOT automatically res
 #### Scenario: Limit reached after a command
 - **WHEN** a turn fails after executing a command
 - **THEN** the journal records the failure and the user decides what to do next
+
+### Requirement: Compact terminal feedback
+The client SHALL show one compact quota line near the prompt, reserve detailed account/reset tables for explicit status requests or unavailable-account errors, and show actual tool activity.
+
+#### Scenario: Normal conversation
+- **WHEN** the user sends a message with an eligible account
+- **THEN** quota tables and account emails are not printed during the turn
+
+#### Scenario: Shell tool execution
+- **WHEN** Codex executes a shell command
+- **THEN** the terminal shows the command, returned output and completion outcome

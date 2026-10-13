@@ -27,7 +27,20 @@ Esegui `duocodex` dalla cartella del progetto su cui vuoi lavorare, oppure `duoc
 | `/quit` | Chiude il client |
 | Ctrl-C durante un turno | Chiede a Codex di interrompere il turno; una seconda pressione chiude |
 
-Una riga per richiesta, risposte in streaming, comandi e risultati visibili. Le approvazioni di comandi/file e le domande dell'agente sono gestite nel terminale. Le richieste del protocollo non supportate vengono rifiutate esplicitamente. Il prototipo usa workspace-write e on-request; non è la TUI nativa e non include tutti i suoi slash command, allegati, editor o flussi MCP.
+Vicino al prompt compare una sola riga con le percentuali **residue**, senza ristampare email e tabelle a ogni richiesta:
+
+```text
+A*: 5h 100% · sett. 100%   |   B: 5h 66% · sett. 90%
+Tu >
+```
+
+L'asterisco indica l'account dell'ultimo turno. Al primo avvio, senza turni precedenti, nessun account ha l'asterisco. Email, bucket e orari di reset sono disponibili con `/status` o `duocodex status`; le quote vengono comunque lette prima e dopo ciascun turno. Un cambio account mostra una breve notifica. Se nessun account è disponibile, mostra anche il motivo e i reset.
+
+Una riga per richiesta, risposte in streaming, comandi e risultati visibili. Le operazioni shell mostrano `Eseguo: ...` e il risultato; ricerca web e tool MCP mostrano la loro attività. Le approvazioni di comandi/file e le domande dell'agente sono gestite nel terminale. Le richieste del protocollo non supportate vengono rifiutate esplicitamente. Il prototipo usa workspace-write e on-request; non è la TUI nativa e non include tutti i suoi slash command, allegati, editor o flussi MCP.
+
+Il modello gira **dentro l'harness del vero Codex app-server**, che gestisce shell, modifiche ai file e gli altri tool disponibili. Una risposta a `ciao` può usare solo testo. Le prove reali del 13 ottobre 2026 hanno verificato una chiamata shell di sola lettura, con comando, output ed exit code: il tool calling è attivo. I profili separati non importano automaticamente i tuoi MCP/plugin globali.
+
+La cartella di lavoro compare all'avvio: lancia `duocodex` dentro il progetto che vuoi modificare oppure usa `-C`. Avviarlo dalla home significa lavorare sulla home, senza le istruzioni specifiche di un repository.
 
 ## Come sceglie l'account
 
@@ -55,6 +68,6 @@ Login, log diagnostici e registri stanno in `~/.local/share/duocodex/`, con dire
 python3 -m unittest discover -s personal/tools/duocodex/tests -v
 ```
 
-Test offline con subprocess che simula il protocollo: selezione quote, esaurimento settimanale, dati mancanti, duplicati, isolamento, persistenza, handoff, fallimenti e recupero. Smoke test sul vero app-server: handshake, account/read e thread/start senza inferenza. La verifica reale di due login, quote e inferenza resta da effettuare dopo i login dell'utente.
+Test offline con subprocess che simula il protocollo: selezione quote, esaurimento settimanale, dati mancanti, duplicati, isolamento, persistenza, handoff, fallimenti, recupero e visualizzazione compatta. Smoke test sul vero app-server: handshake, account/read e thread/start; dopo i login, prove di inferenza con shell di sola lettura sui due account. Il trasferimento del registro è coperto dai test offline; non è ancora stato collaudato dal vivo per lunghe sessioni agentiche.
 
 Fonti del protocollo: [App Server](https://learn.chatgpt.com/docs/app-server), [Autenticazione](https://learn.chatgpt.com/docs/auth).

@@ -8,4 +8,5 @@
 - [x] 2.2 Test subprocess protocol, handoff, failed turns and persistence
 - [x] 2.3 Smoke-test installed app-server without using subscription inference
 - [x] 2.4 Document commands, limits and user setup; install a local launcher
-- [ ] 2.5 Complete live two-account login and inference verification (requires user login)
+- [x] 2.5 Complete live two-account login and inference verification (read-only shell execution verified on A and B)
+- [x] 2.6 Replace repeated quota tables with a compact prompt status and explicit tool activity; verify terminal output and regressions
