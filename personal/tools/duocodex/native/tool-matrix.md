@@ -1,93 +1,92 @@
-# Personal harness tool capabilities
+# Tool ownership and policy
 
-The harness uses the Codex CLI and its own agent loop. It only authenticates to
-ChatGPT accounts A and B. The local MCP server implements portable capabilities;
-it does not execute Claude Code or import Anthropic prompts, credentials or code.
+Native provider engines own shell, processes, patches, filesystem reads, search,
+network, images, agents and approvals. DuoCodex does not grant extra OS authority
+through MCP. Availability follows the selected engine's configuration and session
+policy; another provider may have different tools.
 
-## Native versus added tools
-
-| Capability | Owner | Behavior |
+| Capability | Owner | Current behavior |
 | --- | --- | --- |
-| Shell, interactive processes, patches, images | Native Codex | Keep native execution and sandbox/approval policy. |
-| Subagents and agent messaging | Native Codex | Keep native contexts, lifecycle and result delivery. |
-| Web search, plans, skills, MCP resources | Native Codex | Availability follows CLI configuration and enabled integrations. |
-| `Read`, `Write`, `Edit`, `Glob`, `Grep` | Local MCP | Optional structured file interface within workspace; unique exact edits; bounded searches. |
-| `NotebookEdit` | Local MCP | Insert/replace/delete nbformat 4 cells; preserve metadata, clear edited code outputs. |
-| `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate` | Local MCP | Persistent task board with process-safe locking and atomic JSON writes. |
-| `WebFetch` | Local MCP | Public HTTP/HTTPS text and HTML extraction; no cookie jar or imported authentication. |
-| `LSP` | Local MCP | Actual stdio language-server calls for symbols, definitions, references and diagnostics. |
-| `AccountStatus`, `AccountSelect` | Local MCP | Public quota summaries; change routing preference for the next turn only. |
+| Shell, patches, files, searches, network, agents | Native engine | Preserve native sandbox and approvals. |
+| Read, Write, Edit, Glob, Grep, WebFetch, NotebookEdit | Disabled MCP duplicates | Not advertised; calls fail before file/network work. Use native tools. |
+| LSP | Disabled | Legacy Python entry point rejects before spawning. Native policy mapping is required before restoring language servers. |
+| TaskCreate/Get/List/Update | Local MCP | Canonical-workspace board, bounded state, cancellable lock, atomic replacement. |
+| AccountStatus | Local MCP | Allowlisted public fields, quota freshness, permission and windows; strips emails, owners and unknown provider payloads. |
+| AccountSelect | Local MCP | Future-turn preference A/B/auto; does not change running ownership. |
 
-Claude Code documents the analogous file, notebook, task, web, LSP and account-
-independent agent operations in its [tools reference](https://code.claude.com/docs/en/tools-reference).
-Its cloud publishing, Routines and hosted delivery tools require Anthropic services;
-those are not included here.
+The previous file-prefix checks did not implement read-only mode, protected roots,
+extra grants or escalation. A process launched as an LSP can execute project
+plugins regardless of rejecting `workspace/applyEdit`. These capabilities have
+been removed rather than advertised as sandboxed. Diagnostics completeness and
+sandboxed LSP execution remain unavailable. Notebook changes use native patches;
+there is currently no MCP notebook transform interface.
 
-MCP provides the extension boundary for local custom tools, rather than copying
-another harness's execution machinery. See [Anthropic MCP documentation](https://code.claude.com/docs/en/mcp).
-Subagents have distinct context and tool lifecycles, which is why they remain
-native: [subagent documentation](https://code.claude.com/docs/en/sub-agents).
-Hooks require an event and payload adapter; they are not replicated by a tool
-with the same name: [hook documentation](https://code.claude.com/docs/en/hooks).
-
-## Invocation and state contract
+## Invocation and migration
 
 ```sh
 python3 native/mcp_tools.py --workspace /path/to/project \
-  --state-dir /path/to/local/runtime-state \
-  --lsp-bin-dir /path/to/language-server/node_modules/.bin
+  --state-dir /path/to/local/runtime-state
 ```
 
-The transport is newline-delimited JSON-RPC on stdin/stdout, with MCP
-`initialize`, `ping`, `tools/list` and `tools/call`. Diagnostics/logging must not
-be printed to stdout outside protocol responses.
+`--lsp-bin-dir` is accepted for old launchers but never enables language servers.
+No tool reads arbitrary workspace files. State-directory ownership must be
+restricted to the local user/coordinator; task state is user content, not a secret
+store. State reads reject symlinks and nonregular files.
 
-The runtime state directory contains only these tool-owned files:
+`tasks-v2.json` stores version 2 boards keyed by SHA-256 of the canonical absolute
+workspace path. Symlink aliases share a board; different workspace paths do not.
+Moving a workspace changes its board key: migration must be explicit. Task IDs
+cannot access a foreign workspace board. Cross-project lookup is not exposed.
 
-- `tasks.json`, `tasks.lock`: shared persistent task board.
-- `routing.json`, `routing.lock`: selection preference under the `account` key
-  (`A`, `B`, `auto`); existing additional routing fields are preserved.
-- `account-status.json`: read-only public quota snapshot produced by the account
-  router. This file must never contain credentials.
+On first task access, existing `tasks.json` is copied into the explicit
+`unassigned` board. The original is preserved unchanged. Every task tool accepts
+`board: "unassigned"` for intentional access; the default is `"workspace"`.
+All boards share one process-safe lock and atomic state file. The state budget is
+1 MiB and 1,000 tasks; strings are capped at 64 KiB. Larger legacy state is
+rejected without deleting it, requiring a separately reviewed migration.
 
-Filesystem paths resolve under the workspace, rejecting traversal and symlink
-escapes. Tool state writes are explicitly confined to the state files above.
-These path checks are a scope guard, not an OS sandbox; Codex still owns shell
-sandboxing. Do not run this tool with a workspace an untrusted process can mutate
-concurrently if race-proof isolation is required.
+`routing.json` preserves coordinator-owned fields during AccountSelect. Status
+reads only `account-status.json` and `routing.json`; authentication is never read.
+AccountStatus deliberately strips unknown fields rather than trusting that a
+producer kept its provider payload private. Unknown quota windows remain empty,
+permissions remain null when unknown, and freshness is provided by the router.
 
-## Practical limits
+## Protocol and resource contract
 
-- `Read`/`Write` cap text at 2 MB. `Read` displays at most 2,000 lines per call.
-  `Grep` skips files over 1 MB and returns at most 200 matches. `Glob` returns at
-  most 1,000 paths. Binary/media files use native tools.
-- `NotebookEdit` indexes cells from zero. Insert/replace require `source`; code
-  output and execution count are cleared only on the edited cell.
-- `WebFetch` allows 1–30 seconds and at most 2 MB. Redirect destinations undergo
-  the same URL checks. HTML scripts/styles are omitted. Results are marked
-  untrusted and may be truncated. It does not provide browser rendering or login.
-- `LSP` supports Python, JS/TS/JSX/TSX, HTML, CSS and JSON when the corresponding
-  installed executable is available. TypeScript requires a runtime containing
-  `typescript/lib/tsserver.js` (the TypeScript 7 package does not contain it).
-  Automatic typing acquisition is disabled. Servers are started per call, so large
-  projects can incur startup costs. Requests time out after 15 seconds; positions
-  are zero-indexed UTF-16 coordinates. Servers use project files/dependencies,
-  not a replacement Codex shell or agent. Server-requested edits are rejected.
-- Tasks support `pending`, `in_progress`, `completed`, `deleted`, plus subject and
-  description. They do not implement a team scheduler or dependency graph.
-- Account selection does not interrupt an active turn. It does not grant more
-  quota or merge subscriptions. The router owns quota refresh and switching.
+The stdio transport uses newline-delimited JSON-RPC 2.0. Supported MCP versions
+are 2024-11-05, 2025-03-26 and 2025-06-18; unsupported requested versions negotiate
+2025-06-18, never an arbitrary echoed value. Clients initialize, then send
+`notifications/initialized`; ping works before initialization. Other requests
+before readiness fail. See the official [MCP lifecycle](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle).
+
+Malformed JSON returns -32700; invalid envelopes return -32600. Integer zero
+is a valid ID. Notifications do not receive replies. Unknown/already-completed
+cancellations are ignored, following [MCP cancellation](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/cancellation).
+
+Input frames are capped at 256 KiB, state reads at 1 MiB before JSON parsing,
+and there are at most 16 pending tool requests with two workers. Lock waiting
+has a one-second deadline and cancellation checks. Ping and cancellation are
+handled independently of blocked state operations. There are no HTTP, regex or
+LSP workers/descendants to abandon. A stopped stdout consumer causes termination
+after one second of backpressure rather than unbounded queued output.
+
+Cancellation before a mutation prevents it. Cancellation racing a completed
+atomic write may suppress its response; it does not undo the write or permit
+replay. Inspect/reconcile task state before retrying an uncertain mutation.
+Regular-file local filesystem operations are assumed to complete; these budgets
+are not a guarantee for a stalled OS/filesystem. No security boundary is claimed
+against a malicious process already able to replace the coordinator's state root.
 
 ## Verification
 
 ```sh
-python3 -m unittest discover -s native/tests -v
-DUOCODEX_LSP_BIN_DIR=/path/to/node_modules/.bin \
-  python3 -m unittest discover -s native/tests -v
+python3 -m unittest discover -s native/tests -p test_mcp_tools.py -v
 ```
 
-Tests cover path/symlink escape, ambiguous editing, notebook preservation, task
-concurrency/persistence, next-turn routing, MCP transport, HTTP redirects/content
-limits, and real LSP framing against a fake server. The optional smoke test calls
-installed pyright symbols/diagnostics and a TypeScript definition lookup without
-any model inference.
+Offline tests use synthetic state and include disabled protected-path operations,
+no LSP spawning, pathological regex/network rejection followed by AccountStatus,
+workspace isolation, canonical aliases, preserved unassigned migration, concurrent
+tasks, failure before atomic replace, state/frame limits, protocol versions and
+errors, notification floods, ping during a held lock, and cancellation without
+mutation. Previous real-LSP/network tests are intentionally retired with those
+capabilities; passing this suite does not claim those features work.
