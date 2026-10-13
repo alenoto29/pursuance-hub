@@ -212,7 +212,7 @@ def command_wrapper(root, bin_dir):
     # Relative path permits moving the whole installation + bin together.
     relative = os.path.relpath(root, bin_dir)
     import shlex
-    command.write_text('#!/bin/sh\nset -eu\nbase=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nroot="$base"/' + shlex.quote(relative) + '\nrelease=$(CDPATH= cd -- "$root/current" && pwd)\nexport DUOCODEX_RELEASE_DIR="$release" DUOCODEX_STATE_DIR="$root/state"\nexec "$release/runtime/venv/bin/python" "$release/native/launcher.py" "$@"\n')
+    command.write_text('#!/bin/sh\nset -eu\nbase=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nroot="$base"/' + shlex.quote(relative) + '\nrelease=$(CDPATH= cd -- "$root/current" && pwd -P)\nexport DUOCODEX_RELEASE_DIR="$release" DUOCODEX_STATE_DIR="$root/state"\nexec "$release/runtime/venv/bin/python" "$release/native/launcher.py" "$@"\n')
     command.chmod(0o755)
 
 

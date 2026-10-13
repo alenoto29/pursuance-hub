@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -145,6 +146,20 @@ class ReleaseTests(unittest.TestCase):
                 with self.subTest(field=field), patch('build.source_record', return_value={**record, field:'modified'}):
                     with self.assertRaisesRegex(ValueError, 'Stale'): build.install_artifacts(root, target, root, root / 'helper')
             self.assertFalse((root / 'releases').exists())
+
+    def test_wrapper_pins_physical_release_before_pointer_changes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
+            interpreter = old / 'runtime/venv/bin/python'; interpreter.parent.mkdir(parents=True)
+            interpreter.write_text('#!/bin/sh\nprintf "%s\\n%s\\n" "$DUOCODEX_RELEASE_DIR" "$1"\n')
+            interpreter.chmod(0o755)
+            release.write_manifest(old, {'version':'old'})
+            release.activate(root, old); release.command_wrapper(root, root / 'commands')
+            output = subprocess.check_output([str(root / 'commands/duocodex')], text=True).splitlines()
+            self.assertEqual(Path(output[0]), old.resolve())
+            self.assertEqual(Path(output[1]), old.resolve() / 'native/launcher.py')
+            release.activate(root, new)
+            self.assertEqual(Path(output[0]) / 'bin/codex', old.resolve() / 'bin/codex')
 
     def test_wrapper_is_self_contained_and_relocatable(self):
         with tempfile.TemporaryDirectory() as temporary:
