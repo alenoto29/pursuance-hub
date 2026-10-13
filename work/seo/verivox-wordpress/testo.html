@@ -102,6 +102,69 @@
   <dialog id="pec-compare-dialog" class="pec-dialog" aria-labelledby="pec-compare-title"><div class="pec-dialog-head"><h2 id="pec-compare-title">Le offerte a confronto</h2><button id="pec-close-compare" type="button" aria-label="Chiudi il confronto" autofocus>Chiudi</button></div><p class="pec-small">Stesso consumo e stesso indice. Tutti gli importi includono soltanto energia e quota fissa.</p><div id="pec-comparison" class="pec-table-scroll" tabindex="0" role="region" aria-label="Tabella di confronto offerte"></div></dialog>
   <noscript><p>Il comparatore richiede JavaScript. <a href="https://www.papernest.it/luce-gas/compara/">Consulta le offerte con Papernest</a>.</p></noscript>
 </section>
+<template id="pec-profile-fallback">
+<!-- WordPress: paste this fragment in the Intro/raw HTML field, before testo.html. -->
+<style>
+.pec-intro{--pec-primary:#5a52ff;--pec-ink:#212430;--pec-muted:#63697f;--pec-border:#e7e5e4;--pec-white:#ffffff;--pec-bg:#f6f5ff;font-family:Avenir,Inter,sans-serif;color:var(--pec-ink);line-height:1.5;max-width:1120px;margin:0 auto 24px}
+.pec-intro,.pec-intro *{box-sizing:border-box}
+.pec-intro [hidden]{display:none!important}
+.pec-intro .pec-hero{padding:32px;border-radius:16px;background:var(--pec-bg);border:1px solid #ceccff}
+.pec-intro .pec-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#3e38b2;margin:0 0 12px;text-transform:uppercase}
+.pec-intro h2{font-family:inherit;font-size:30px;line-height:1.2;color:var(--pec-ink);margin:0 0 16px;font-weight:800}
+.pec-intro p{margin:0 0 16px}
+.pec-intro .pec-profile{margin-top:24px;padding:24px;border-radius:12px;background:var(--pec-white);border:1px solid var(--pec-border)}
+.pec-intro .pec-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pec-intro .pec-field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}
+.pec-intro .pec-field small{font-size:12px;font-weight:400;color:var(--pec-muted)}
+.pec-intro input,.pec-intro select{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--pec-border);border-radius:8px;background:var(--pec-white);color:var(--pec-ink);font:inherit}
+.pec-intro input:focus-visible,.pec-intro select:focus-visible,.pec-intro button:focus-visible{outline:2px solid #3e38b2;outline-offset:4px}
+.pec-intro .pec-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}
+.pec-intro .pec-submit{border:0;border-radius:8px;background:var(--pec-primary);color:var(--pec-white);font:inherit;font-weight:800;padding:12px 24px;min-height:48px;cursor:pointer}
+.pec-intro .pec-submit:hover{background:#3e38b2}
+.pec-intro .pec-submit:disabled{opacity:.6;cursor:wait}
+.pec-intro .pec-note{font-size:12px;color:var(--pec-muted);margin:0}
+.pec-intro .pec-error{color:#a50036;margin-top:16px;font-weight:700}
+.pec-intro .pec-profile-extra{margin-top:16px}
+.pec-intro summary{cursor:pointer;font-weight:700;padding:8px 0}
+@media(max-width:767px){.pec-intro .pec-hero{padding:24px 16px}.pec-intro h2{font-size:24px}.pec-intro .pec-profile{padding:16px}.pec-intro .pec-form-grid{grid-template-columns:1fr}.pec-intro .pec-submit{width:100%}}
+</style>
+<section class="pec-intro" aria-labelledby="pec-intro-title">
+  <div class="pec-hero">
+    <span class="pec-eyebrow">Il tuo prossimo contratto, più chiaro</span>
+    <h2 id="pec-intro-title">Confronta le offerte luce e gas con i tuoi consumi</h2>
+    <p>Prezzo fisso o indicizzato? Inserisci il consumo annuo, confronta le offerte del catalogo Papernest e guarda come cambiano <strong>costo dell’energia e quota fissa</strong>. Puoi affiancare fino a tre offerte prima di verificare le condizioni.</p>
+    <form id="pec-profile" class="pec-profile">
+      <div class="pec-form-grid">
+        <label class="pec-field" for="pec-service"><span>Fornitura</span>
+          <select id="pec-service" name="pec-service"><option value="luce">Luce</option><option value="gas">Gas</option></select>
+        </label>
+        <label class="pec-field" for="pec-cap"><span>CAP <small>(facoltativo)</small></span>
+          <input id="pec-cap" name="pec-cap" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="pec-cap-help">
+          <small id="pec-cap-help">Non verifica la copertura: confermala con il fornitore.</small>
+        </label>
+        <label class="pec-field" for="pec-usage"><span>Consumo annuo <span id="pec-unit">(kWh)</span></span>
+          <input id="pec-usage" name="pec-usage" type="number" inputmode="decimal" min="1" max="100000" step="1" value="2500" required aria-describedby="pec-usage-help">
+          <small id="pec-usage-help">Trovi il consumo annuo nella tua bolletta.</small>
+        </label>
+      </div>
+      <details class="pec-profile-extra">
+        <summary>Aggiungi un riferimento per il confronto</summary>
+        <label class="pec-field" for="pec-baseline">La tua spesa annua per energia e quota fissa (€)
+          <input id="pec-baseline" name="pec-baseline" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" aria-describedby="pec-baseline-help">
+          <small id="pec-baseline-help">Facoltativo. Usa soltanto le stesse componenti: escludi trasporto, oneri e imposte. Non inserire il totale della bolletta.</small>
+        </label>
+      </details>
+      <div class="pec-form-actions">
+        <button class="pec-submit" type="submit" disabled>Confronta le offerte</button>
+        <p class="pec-note">Stime indicative. Nessun dato viene inviato da questo modulo.</p>
+      </div>
+      <p id="pec-profile-error" class="pec-error" role="alert" hidden></p>
+    </form>
+    <noscript><p>Per ricalcolare le offerte devi abilitare JavaScript. Puoi consultare le offerte e richiedere assistenza nella <a href="https://www.papernest.it/luce-gas/compara/">pagina di confronto Papernest</a>.</p></noscript>
+  </div>
+</section>
+
+</template>
 <script>
 (function () {
   'use strict';
@@ -371,6 +434,11 @@
   // PEC_CATALOG_END
   var root = document.getElementById('pec-comparator');
   var form = document.getElementById('pec-profile');
+  if (root && !form) {
+    var fallback = document.getElementById('pec-profile-fallback');
+    root.before(fallback.content.cloneNode(true));
+    form = document.getElementById('pec-profile');
+  }
   if (!root || !form || root.dataset.initialized) return;
   root.dataset.initialized = 'true';
   function byId(id) { return document.getElementById('pec-' + id); }
@@ -392,6 +460,7 @@
   }
   function append(parent, nodes) { nodes.forEach(function (node) { parent.appendChild(node); }); }
   function syncUrl(push) {
+    if (window.location.protocol === 'file:') return;
     var url = new URL(window.location.href);
     [['pec_service',state.service],['pec_usage',state.usage],['pec_cap',state.cap],['pec_period',state.period]].forEach(function(pair) {
       if (pair[1] === '') url.searchParams.delete(pair[0]); else url.searchParams.set(pair[0],pair[1]);

@@ -21,6 +21,8 @@ selector is scoped to the project. The snippets contain no dollar characters
 because Papernest's constant replacement can corrupt JavaScript containing them.
 Native `dialog`, `details`, form fields and buttons provide keyboard behavior.
 The frontend expects both fragments once on the same page, in the stated order.
+For local preview you can also open `testo.html` alone in Chrome: it inserts
+the embedded profile form only when `intro.html` is absent.
 
 ## Data and calculation
 

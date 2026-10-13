@@ -119,6 +119,8 @@ try{
   await evaluate(()=>{history.pushState(null,'','');dispatchEvent(new PopStateEvent('popstate'));});
   check(runtimeErrors.length===0,'No uncaught runtime errors');
   check(requests.every(url=>url.startsWith(origin)),'No external requests from comparator');
+  await evaluate(html=>{document.open();document.write(html);document.close();},body);
+  check(await evaluate(()=>document.querySelectorAll('.pec-card').length===6&&document.querySelectorAll('#pec-profile').length===1),'testo.html initializes by itself without intro.html');
   await writeFile(join(project,'.tmp','preview.html'),html);
   await writeFile(join(project,'.tmp','test-results.json'),JSON.stringify({checks,runtimeErrors,viewports:[1440,1024,768,390,320],source:'offer_catalog.from_ops.csv'},null,2));
   console.log('Verified '+checks+' checks.');
