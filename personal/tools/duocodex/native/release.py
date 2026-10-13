@@ -35,7 +35,7 @@ def inventory(root):
         if path.is_symlink():
             target = os.readlink(path)
             # Venv interpreter is deliberately an external system prerequisite.
-            if relative in ('runtime/venv/bin/python', 'runtime/venv/bin/python3') or relative.startswith('runtime/venv/bin/python3.'):
+            if relative.startswith('runtime/venv/bin/') and path.resolve() == (root / 'runtime/venv/bin/python').resolve():
                 files[relative] = {'symlink': target, 'systemInterpreter': True}
             else:
                 if not path.resolve().is_relative_to(root.resolve()):
@@ -212,7 +212,7 @@ def command_wrapper(root, bin_dir):
     # Relative path permits moving the whole installation + bin together.
     relative = os.path.relpath(root, bin_dir)
     import shlex
-    command.write_text('#!/bin/sh\nset -eu\nbase=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nroot="$base"/' + shlex.quote(relative) + '\nrelease=$(CDPATH= cd -- "$root/current" && pwd -P)\nexport DUOCODEX_RELEASE_DIR="$release" DUOCODEX_STATE_DIR="$root/state"\nexec "$release/runtime/venv/bin/python" "$release/native/launcher.py" "$@"\n')
+    command.write_text('#!/bin/sh\nset -eu\nbase=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nroot="$base"/' + shlex.quote(relative) + '\nrelease=$(CDPATH= cd -- "$root/current" && pwd -P)\nexport DUOCODEX_RELEASE_DIR="$release" DUOCODEX_STATE_DIR="$root/state" DUOCODEX_ROOT="$root/state"\nexec "$release/runtime/venv/bin/python" "$release/native/launcher.py" "$@"\n')
     command.chmod(0o755)
 
 

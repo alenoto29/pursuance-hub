@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import urllib.request
 from release import application_digest, copy_sources, dependencies, digest, preflight, verify, write_manifest
 
@@ -32,15 +33,39 @@ def normalize_workspace_lock(source):
 
 
 
+def validate_source_changes(source):
+    """Compare source against HEAD + only the reviewed patch and lock normalization."""
+    patch = HERE / 'upstream.patch'
+    statistics = subprocess.check_output(['git', 'apply', '--numstat', str(patch)], text=True)
+    names = {line.split('\t', 2)[2] for line in statistics.splitlines()}
+    lock_name = 'codex-rs/Cargo.lock'
+    allowed = names | {lock_name}
+    changed = set(subprocess.check_output(['git', '-C', str(source), 'diff', 'HEAD', '--name-only'], text=True).splitlines())
+    if changed - allowed:
+        raise ValueError('Unrelated source modifications: ' + ', '.join(sorted(changed - allowed)))
+    with tempfile.TemporaryDirectory(prefix='duocodex-provenance-') as temporary:
+        expected = Path(temporary)
+        for name in allowed:
+            path = expected / name
+            if not path.resolve().is_relative_to(expected.resolve()):
+                raise ValueError('Unsafe patch path')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(subprocess.check_output(['git', '-C', str(source), 'show', 'HEAD:' + name]))
+        run(['git', 'apply', str(patch)], cwd=expected)
+        normalize_workspace_lock(expected)
+        for name in allowed:
+            if (source / name).read_bytes() != (expected / name).read_bytes():
+                raise ValueError('Unexpected patched source contents: ' + name)
+
+
 def source_record(source, target):
     pinned = json.loads((HERE / 'upstream.json').read_text())
     head = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
     if head != pinned['commit']:
         raise ValueError('Source revision differs from pinned commit')
-    # Prove every modification is exactly the patch plus documented lock normalization.
+    validate_source_changes(source)
     patch = HERE / 'upstream.patch'
-    run(['git', '-C', source, 'apply', '--reverse', '--check', patch])
-    difference = subprocess.check_output(['git', '-C', str(source), 'diff', '--binary'])
+    difference = subprocess.check_output(['git', '-C', str(source), 'diff', 'HEAD', '--binary'])
     if subprocess.check_output(['git', '-C', str(source), 'ls-files', '--others', '--exclude-standard']).strip():
         raise ValueError('Untracked source files; clean keyed checkout required')
     return {'commit': head, 'patchSha256': digest(patch), 'lockSha256': digest(source / 'codex-rs/Cargo.lock'),
@@ -126,10 +151,10 @@ def main():
         run(['git', '-C', source, 'apply', '--check', HERE / 'upstream.patch'])
         run(['git', '-C', source, 'apply', HERE / 'upstream.patch'])
         normalize_workspace_lock(source)
-        expected_diff = subprocess.check_output(['git', '-C', str(source), 'diff', '--binary'])
-        env = {**os.environ, 'CARGO_TARGET_DIR': str(target), 'CARGO_NET_GIT_FETCH_WITH_CLI': 'true'}
+        expected_diff = subprocess.check_output(['git', '-C', str(source), 'diff', 'HEAD', '--binary'])
+        env = {**os.environ, 'CARGO_HOME': str(build_root / 'cargo'), 'CARGO_TARGET_DIR': str(target), 'CARGO_NET_GIT_FETCH_WITH_CLI': 'true'}
         run(['cargo', '+' + pinned['toolchain'], 'build', '--profile', pinned['profile'], '-p', 'codex-cli', '--jobs', '3', '--locked'], cwd=source / 'codex-rs', env=env)
-        if subprocess.check_output(['git', '-C', str(source), 'diff', '--binary']) != expected_diff:
+        if subprocess.check_output(['git', '-C', str(source), 'diff', 'HEAD', '--binary']) != expected_diff:
             raise ValueError('Build changed source unexpectedly; no provenance record emitted')
         record = source_record(source, target)
         (target / 'compilation.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')

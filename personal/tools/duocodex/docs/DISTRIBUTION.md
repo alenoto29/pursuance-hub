@@ -23,3 +23,5 @@ Release reviewer checklist:
 - Candidate activation/live validation approved after reviewing actual results.
 
 Offline tests demonstrate transaction invariants with synthetic files. They do not establish an executed clean-machine Rust build or signed release on every CI target; those gates remain open until run.
+
+Local build blocker observed 2026-10-13: the current dev-small target occupies 9.9 GB, dependency cache 1.1 GB and source 129 MB, while the writable volume has only 5.8 GiB free (98% used). A fresh independent build has not been shown to fit. No large build or cleanup of user files is started. Use an adequately sized separate volume/candidate root or owner-managed free space, then execute the source-build and clean-install CI gates. The existing Rust 1.95.0 toolchain can be used read-only; Cargo dependency caches and build targets must point exclusively into the candidate root.
