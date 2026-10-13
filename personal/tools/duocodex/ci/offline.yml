@@ -1,0 +1,32 @@
+# Copy to .github/workflows/offline.yml in the standalone repository.
+name: Offline regression and real LSP matrix
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-14, macos-15-intel]
+        python: ['3.11', '3.14']
+        node: ['22.22.2', '24']
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Isolated dependencies and actual LSP smoke
+        run: sh native/setup.sh "$RUNNER_TEMP/duocodex" "$RUNNER_TEMP/duocodex/deps"
+      - name: Offline suites with zero mandatory skips
+        env:
+          DUOCODEX_LSP_BIN_DIR: ${{ runner.temp }}/duocodex/deps/lsp/node_modules/.bin
+        run: "$RUNNER_TEMP/duocodex/deps/venv/bin/python" ci/run_offline.py
+      - name: Standalone source export and privacy gate
+        run: python3 export.py --destination "$RUNNER_TEMP/export" --archive "$RUNNER_TEMP/source.tar"
+      - name: Complete installed dependency license metadata for review
+        run: '"$RUNNER_TEMP/duocodex/deps/venv/bin/python" ci/license_inventory.py --lsp-root "$RUNNER_TEMP/duocodex/deps/lsp" --output "$RUNNER_TEMP/license-inventory.json"'

@@ -1,0 +1,156 @@
+from contextlib import contextmanager
+import fcntl
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import build
+import release
+
+
+class ReleaseTests(unittest.TestCase):
+    def make_release(self, root, name):
+        candidate = root / 'releases' / name
+        for file in ('native/launcher.py', 'bin/codex', 'bin/codex-code-mode-host'):
+            target = candidate / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(name)
+        release.write_manifest(candidate, {'version': name})
+        return candidate
+
+    def test_upgrade_rollback_relocation_and_uninstall_preserve_state(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / 'install'
+            old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
+            state = root / 'state'; state.mkdir(); (state / 'journal').write_text('synthetic')
+            release.activate(root, old); release.activate(root, new)
+            self.assertEqual((root / 'current/bin/codex').read_text(), 'new')
+            moved = Path(temporary) / 'moved'; shutil.move(root, moved)
+            release.verify(moved / 'current'); release.rollback(moved)
+            self.assertEqual((moved / 'current/bin/codex').read_text(), 'old')
+            with patch.object(sys, 'argv', ['release.py', '--root', str(moved), 'uninstall']):
+                release.main()
+            self.assertEqual((moved / 'state/journal').read_text(), 'synthetic')
+            self.assertFalse((moved / 'current').exists())
+
+    def test_modified_component_never_activates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
+            release.activate(root, old)
+            (new / 'bin/codex').write_text('tampered')
+            with self.assertRaises(ValueError): release.activate(root, new)
+            self.assertEqual((root / 'current').resolve(), old.resolve())
+
+    def test_active_session_refuses_activation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
+            release.activate(root, old)
+            with (root / 'state/session.lock').open('a') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                with self.assertRaisesRegex(RuntimeError, 'Session active'): release.activate(root, new)
+            self.assertEqual((root / 'current').resolve(), old.resolve())
+
+    def test_atomic_pointer_failure_keeps_old_release(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
+            release.activate(root, old)
+            replace = os.replace
+            def fail_current(source, destination):
+                if Path(destination).name == 'current': raise OSError('injected pointer failure')
+                return replace(source, destination)
+            with patch('release.os.replace', side_effect=fail_current):
+                with self.assertRaises(OSError): release.activate(root, new)
+            self.assertEqual((root / 'current').resolve(), old.resolve())
+            release.verify(old)
+
+    def test_symlink_escape_and_extra_files_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); candidate = self.make_release(root, 'old')
+            (candidate / 'escape').symlink_to('/private/tmp')
+            with self.assertRaises(ValueError): release.verify(candidate)
+            (candidate / 'escape').unlink(); (candidate / 'unmanifested').write_text('extra')
+            with self.assertRaises(ValueError): release.verify(candidate)
+
+    def test_prerequisites_before_mutation(self):
+        with self.assertRaisesRegex(RuntimeError, 'macOS'): release.preflight(system='Linux')
+        with self.assertRaisesRegex(RuntimeError, 'Python'): release.preflight(system='Darwin', machine='arm64', python=(3, 10))
+        with patch('release.subprocess.check_output', return_value='v22.0.0'):
+            with self.assertRaisesRegex(RuntimeError, '22.22.2'): release.preflight(system='Darwin', machine='arm64', python=(3, 11))
+
+    def test_missing_provenance_rejected_before_install(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with self.assertRaisesRegex(ValueError, 'Missing compilation'): build.install_artifacts(root, root, root, root / 'archive')
+            self.assertFalse((root / 'releases').exists())
+
+    def test_all_preparation_failure_points_keep_old_unit(self):
+        for failure in ('checksum', 'copy', 'dependencies', 'manifest', 'stale'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); old = self.make_release(root, 'old'); release.activate(root, old)
+                source = root / 'source'; source.mkdir(); (source / 'LICENSE').write_text('L'); (source / 'NOTICE').write_text('N')
+                target = root / 'target'; (target / 'dev-small').mkdir(parents=True); (target / 'dev-small/codex').write_text('new')
+                record = {'profile':'dev-small'}; (target / 'compilation.json').write_text(json.dumps(record))
+                archive = root / 'helper.tar.gz'
+                with tarfile.open(archive, 'w:gz') as bundle:
+                    data = b'new-helper'; member = tarfile.TarInfo('codex-code-mode-host'); member.size = len(data); bundle.addfile(member, io.BytesIO(data))
+                asset = {'sha256': release.digest(archive)}
+                if failure == 'checksum': archive.write_bytes(b'changed')
+                with patch('build.source_record', return_value={} if failure == 'stale' else record), patch('build.platform.machine', return_value='arm64'), patch('build.json.loads', wraps=json.loads) as loads:
+                    real_read = Path.read_text
+                    def assets_read(path, *args, **kwargs):
+                        if path.name == 'runtime-assets.json': return json.dumps({'aarch64':asset})
+                        return real_read(path, *args, **kwargs)
+                    with patch.object(Path, 'read_text', assets_read), patch('build.dependencies', side_effect=RuntimeError('injected') if failure == 'dependencies' else None), patch('build.copy_sources', side_effect=OSError('injected') if failure == 'copy' else release.copy_sources), patch('build.write_manifest', side_effect=OSError('injected') if failure == 'manifest' else release.write_manifest):
+                        with self.assertRaises((ValueError, OSError, RuntimeError)):
+                            build.install_artifacts(source, target, root, archive)
+                release.verify(old)
+                self.assertEqual((root / 'current').resolve(), old.resolve())
+                self.assertEqual([p.name for p in (root / 'releases').iterdir()], ['old'])
+
+    def test_dependency_failure_cleans_only_new_stage(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); destination = root / 'new'
+            def fail(path):
+                path.mkdir(); (path / 'partial').write_text('partial'); raise RuntimeError('injected npm failure')
+            with patch('release.preflight'), patch('release._dependencies', side_effect=fail):
+                with self.assertRaises(RuntimeError): release.dependencies(destination)
+            self.assertFalse(destination.exists())
+            destination.mkdir(); (destination / 'existing').write_text('preserved')
+            with patch('release.preflight'):
+                with self.assertRaises(ValueError): release.dependencies(destination)
+            self.assertEqual((destination / 'existing').read_text(), 'preserved')
+
+    def test_development_candidate_cannot_activate(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); candidate = self.make_release(root, 'incomplete')
+            release.write_manifest(candidate, {'development':True})
+            with self.assertRaisesRegex(ValueError, 'Development'): release.activate(root, candidate)
+            self.assertFalse((root / 'current').exists())
+
+    def test_every_build_provenance_change_rejects_install_only(self):
+        fields = ('commit', 'patchSha256', 'lockSha256', 'diffSha256', 'target', 'toolchain', 'profile', 'requirementsSha256', 'npmLockSha256', 'binarySha256')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); target = root / 'target'; target.mkdir()
+            record = {field:'expected' for field in fields}; (target / 'compilation.json').write_text(json.dumps(record))
+            for field in fields:
+                with self.subTest(field=field), patch('build.source_record', return_value={**record, field:'modified'}):
+                    with self.assertRaisesRegex(ValueError, 'Stale'): build.install_artifacts(root, target, root, root / 'helper')
+            self.assertFalse((root / 'releases').exists())
+
+    def test_wrapper_is_self_contained_and_relocatable(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / 'install'; bin_dir = root / 'commands'
+            release.command_wrapper(root, bin_dir)
+            text = (bin_dir / 'duocodex').read_text()
+            self.assertNotIn(str(Path(__file__).resolve().parents[2]), text)
+            self.assertIn('DUOCODEX_RELEASE_DIR', text)
+            with self.assertRaises(ValueError): release.command_wrapper(root, bin_dir)

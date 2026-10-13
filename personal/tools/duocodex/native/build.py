@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the personal source fork without vendoring binaries or credentials in Git."""
+"""Build a verified immutable candidate; never activates an installation."""
 import argparse
 import hashlib
 import json
@@ -11,9 +11,9 @@ import shutil
 import subprocess
 import tarfile
 import urllib.request
+from release import application_digest, copy_sources, dependencies, digest, preflight, verify, write_manifest
 
 HERE = Path(__file__).resolve().parent
-RUNTIME = Path.home() / '.local' / 'share' / 'duocodex' / 'native'
 
 
 def run(args, **kwargs):
@@ -31,82 +31,117 @@ def normalize_workspace_lock(source):
     lock.write_text('[[package]]'.join(blocks))
 
 
-def install_artifacts(source, target):
+
+def source_record(source, target):
     pinned = json.loads((HERE / 'upstream.json').read_text())
-    destination = RUNTIME / 'bin'
-    destination.mkdir(parents=True, exist_ok=True, mode=0o700)
-    compiled = target / pinned['profile'] / 'codex'
-    if not compiled.is_file():
-        raise RuntimeError('Build incompleta: binario codex assente.')
-    shutil.copy2(compiled, destination / 'codex')
-    official_path = shutil.which('codex')
-    official = Path(official_path).resolve() if official_path else None
-    helper = official.parent / 'codex-code-mode-host' if official else None
-    version = subprocess.check_output([str(official), '--version'], text=True).strip() if official else None
-    if not helper or not helper.is_file() or version != 'codex-cli ' + pinned['tag'].removeprefix('rust-v'):
-        if platform.system() != 'Darwin':
-            raise RuntimeError('Questo setup portabile supporta i due laptop macOS.')
-        architecture = {'arm64': 'aarch64', 'x86_64': 'x86_64'}[platform.machine()]
-        asset = json.loads((HERE / 'runtime-assets.json').read_text())[architecture]
-        archive = RUNTIME / 'build' / 'code-mode-host.tar.gz'
-        archive.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(asset['url'], archive)
-        if hashlib.sha256(archive.read_bytes()).hexdigest() != asset['sha256']:
-            raise RuntimeError('Checksum del runtime ufficiale non valido.')
-        helper = destination / 'codex-code-mode-host'
-        with tarfile.open(archive) as bundle:
-            member = next(m for m in bundle.getmembers()
-                          if m.isfile() and Path(m.name).name.startswith('codex-code-mode-host'))
-            helper.write_bytes(bundle.extractfile(member).read())
-            helper.chmod(0o755)
-    if helper != destination / 'codex-code-mode-host':
-        shutil.copy2(helper, destination / 'codex-code-mode-host')
-    for name in ('LICENSE', 'NOTICE'):
-        if (source / name).exists():
-            shutil.copy2(source / name, destination / name)
-    manifest = {**pinned, 'sourceDirectory': str(source), 'buildProfile': pinned['profile'],
-                'binaries': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                             for p in (destination / 'codex', destination / 'codex-code-mode-host')}}
-    (RUNTIME / 'installation.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    print(f'Harness nativo installato: {destination / "codex"}')
+    head = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
+    if head != pinned['commit']:
+        raise ValueError('Source revision differs from pinned commit')
+    # Prove every modification is exactly the patch plus documented lock normalization.
+    patch = HERE / 'upstream.patch'
+    run(['git', '-C', source, 'apply', '--reverse', '--check', patch])
+    difference = subprocess.check_output(['git', '-C', str(source), 'diff', '--binary'])
+    if subprocess.check_output(['git', '-C', str(source), 'ls-files', '--others', '--exclude-standard']).strip():
+        raise ValueError('Untracked source files; clean keyed checkout required')
+    return {'commit': head, 'patchSha256': digest(patch), 'lockSha256': digest(source / 'codex-rs/Cargo.lock'),
+            'diffSha256': hashlib.sha256(difference).hexdigest(), 'target': platform.machine() + '-apple-darwin',
+            'toolchain': pinned['toolchain'], 'profile': pinned['profile'],
+            'requirementsSha256': digest(HERE / 'requirements.txt'), 'npmLockSha256': digest(HERE / 'package-lock.json'),
+            'binarySha256': digest(target / pinned['profile'] / 'codex')}
+
+
+def install_artifacts(source, target, root, helper_archive, with_dependencies=True):
+    record_path = target / 'compilation.json'
+    if not record_path.is_file():
+        raise ValueError('Missing compilation record; install-only cannot infer provenance')
+    record = json.loads(record_path.read_text())
+    if source_record(source, target) != record:
+        raise ValueError('Stale or modified source/build inputs')
+    architecture = {'arm64': 'aarch64', 'x86_64': 'x86_64'}[platform.machine()]
+    asset = json.loads((HERE / 'runtime-assets.json').read_text())[architecture]
+    if digest(helper_archive) != asset['sha256']:
+        raise ValueError('Official helper checksum failed')
+    application = application_digest()
+    release_id = hashlib.sha256(json.dumps({**record, 'applicationSourceSha256': application}, sort_keys=True).encode()).hexdigest()[:20]
+    destination = root / 'releases' / release_id
+    if destination.exists():
+        verify(destination)
+        return destination
+    destination.mkdir(parents=True, mode=0o700)
+    try:
+        copy_sources(destination)
+        binaries = destination / 'bin'; binaries.mkdir()
+        shutil.copy2(target / record['profile'] / 'codex', binaries / 'codex')
+        with tarfile.open(helper_archive) as bundle:
+            matches = [member for member in bundle.getmembers() if member.isfile() and Path(member.name).name.startswith('codex-code-mode-host')]
+            if len(matches) != 1 or matches[0].size > 256 * 1024 * 1024:
+                raise ValueError('Unexpected helper archive')
+            with bundle.extractfile(matches[0]) as stream, (binaries / 'codex-code-mode-host').open('wb') as output:
+                shutil.copyfileobj(stream, output, 1024 * 1024)
+        (binaries / 'codex-code-mode-host').chmod(0o755)
+        for name in ('LICENSE', 'NOTICE'):
+            if not (source / name).is_file():
+                raise ValueError('Missing upstream attribution: ' + name)
+            shutil.copy2(source / name, binaries / name)
+        if with_dependencies:
+            dependencies(destination / 'runtime')
+        if application_digest() != application:
+            raise ValueError('Application sources changed during staging; retry a fresh candidate')
+        write_manifest(destination, {**record, 'applicationSourceSha256': application, 'helperArchiveSha256': asset['sha256'], 'development': not with_dependencies})
+        verify(destination)
+    except BaseException:
+        # This directory was created by this operation and has never been activated.
+        shutil.rmtree(destination)
+        raise
+    print('Verified candidate: ' + str(destination) + '; activation is explicit')
+    return destination
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--source', type=Path, default=RUNTIME / 'source')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--source', type=Path)
     parser.add_argument('--install-only', action='store_true')
+    parser.add_argument('--helper-archive', type=Path)
     args = parser.parse_args()
+    preflight()
     pinned = json.loads((HERE / 'upstream.json').read_text())
-    source = args.source.expanduser().resolve()
-    target = RUNTIME / 'build' / 'target'
+    key = pinned['commit'][:16] + '-' + digest(HERE / 'upstream.patch')[:16]
+    build_root = args.root.resolve() / 'cache' / key
+    source = args.source.resolve() if args.source else build_root / 'source'
+    target = build_root / 'target'
     if not args.install_only:
-        if not source.exists():
-            run(['git', 'clone', '--depth', '1', '--branch', pinned['tag'], pinned['repository'], source])
+        if not shutil.which('cargo'):
+            raise RuntimeError('Install trusted Rust toolchain first; automatic rustup download is disabled')
+        # A caller-provided source is never mutated. Only our fresh keyed checkout is built.
+        if args.source:
+            raise ValueError('--source is only supported with --install-only; owned builds use keyed clean checkouts')
+        if source.exists():
+            raise ValueError('Build cache exists; use install-only after verification or choose a new root')
+        build_root.mkdir(parents=True, exist_ok=True)
+        run(['git', 'clone', '--depth', '1', '--branch', pinned['tag'], pinned['repository'], source])
         head = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
         if head != pinned['commit']:
-            raise RuntimeError('Sorgente diverso dalla release pinata; nessun reset automatico.')
-        patch = HERE / 'upstream.patch'
-        applied = subprocess.run(['git', '-C', str(source), 'apply', '--reverse', '--check', str(patch)],
-                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-        if not applied:
-            run(['git', '-C', source, 'apply', '--check', patch])
-            run(['git', '-C', source, 'apply', patch])
+            raise ValueError('Downloaded source revision mismatch')
+        run(['git', '-C', source, 'apply', '--check', HERE / 'upstream.patch'])
+        run(['git', '-C', source, 'apply', HERE / 'upstream.patch'])
         normalize_workspace_lock(source)
-        build_root = RUNTIME / 'build'
-        env = {**os.environ, 'RUSTUP_HOME': str(build_root / 'rustup'),
-               'CARGO_HOME': str(build_root / 'cargo'), 'CARGO_TARGET_DIR': str(target),
-               'CARGO_NET_GIT_FETCH_WITH_CLI': 'true'}
-        cargo = build_root / 'cargo' / 'bin' / 'cargo'
-        if not cargo.exists():
-            build_root.mkdir(parents=True, exist_ok=True)
-            installer = build_root / 'rustup-init.sh'
-            installer.write_bytes(urllib.request.urlopen('https://sh.rustup.rs', timeout=30).read())
-            run(['sh', installer, '-y', '--no-modify-path', '--profile', 'minimal',
-                 '--default-toolchain', pinned['toolchain']], env=env)
-        env['PATH'] = str(cargo.parent) + os.pathsep + env.get('PATH', '')
-        run([cargo, 'build', '--profile', pinned['profile'], '-p', 'codex-cli', '--jobs', '3', '--locked'],
-            cwd=source / 'codex-rs', env=env)
-    install_artifacts(source, target)
+        expected_diff = subprocess.check_output(['git', '-C', str(source), 'diff', '--binary'])
+        env = {**os.environ, 'CARGO_TARGET_DIR': str(target), 'CARGO_NET_GIT_FETCH_WITH_CLI': 'true'}
+        run(['cargo', '+' + pinned['toolchain'], 'build', '--profile', pinned['profile'], '-p', 'codex-cli', '--jobs', '3', '--locked'], cwd=source / 'codex-rs', env=env)
+        if subprocess.check_output(['git', '-C', str(source), 'diff', '--binary']) != expected_diff:
+            raise ValueError('Build changed source unexpectedly; no provenance record emitted')
+        record = source_record(source, target)
+        (target / 'compilation.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+    archive = args.helper_archive
+    if archive is None:
+        architecture = {'arm64': 'aarch64', 'x86_64': 'x86_64'}[platform.machine()]
+        asset = json.loads((HERE / 'runtime-assets.json').read_text())[architecture]
+        build_root.mkdir(parents=True, exist_ok=True)
+        archive = build_root / 'helper.tar.gz'
+        with urllib.request.urlopen(asset['url'], timeout=30) as response, archive.open('wb') as output:
+            shutil.copyfileobj(response, output, 1024 * 1024)
+    install_artifacts(source, target, args.root.resolve(), archive)
 
 
 if __name__ == '__main__':

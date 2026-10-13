@@ -1,0 +1,25 @@
+# Distribution and recovery
+
+Layout: `ROOT/releases/ID/{native,bin,runtime,duocodex.py,core.py,quota.py,harness,manifest.json}`. `ROOT/current` and `ROOT/previous` are relative symlinks. `ROOT/state/session.lock` is shared with the launcher. User state, profiles and sessions belong under state and are never included in an artifact.
+
+`build.py --root NEW_ROOT` clones a fresh source directory keyed by commit and patch digest. It validates the pinned commit, applies only the patch and documented Cargo.lock normalization, builds with the pinned preinstalled toolchain, and records commit, patch, normalized lock, diff, architecture, toolchain, profile, dependency inputs and binary hash. Install-only requires the compilation record to match current inputs and artifact hash. It cannot relabel an arbitrary old target. A failed source build leaves a cache for inspection; use install-only only when a complete verified record exists, or choose a new root. No source directory is reset.
+
+The official helper archive always has a pinned SHA256; an adjacent CLI's version is never treated as proof of helper identity. Python wheels are hash locked and binary-only. npm lock integrity is enforced and lifecycle scripts disabled. System Python, Node, compiler, Rust installation and their trust remain explicit prerequisites. The packaged venv interpreter may point to the system Python; relocation is within a compatible machine, not a promise of portability to an arbitrary OS.
+
+Preparation never touches `current`. A failed dependency install, checksum, source copy, manifest write or staging operation removes only its newly created, never-activated release. Verification detects changed, missing and extra components and escaping symlinks. Activation verifies the whole unit and takes the nonblocking session lock before changing the pointer. Rollback verifies the previous unit, changes the pointer using the same lock, and retains independent state. An interrupted pointer replacement leaves the old unit coherent.
+
+State migration is conservative: existing production state is not automatically copied into a candidate. Test candidates use synthetic profiles. An owner-approved migration should first back up the old state and preserve its schema; never copy credentials into a source export. Cross-release data migration is a separate action if a future schema needs it.
+
+Release artifacts: `export.py` copies explicit source allowlists and creates `EXPORT-MANIFEST.json`, a deterministic source tar and `.sha256`. It excludes hub history, reviews, runtime state, account metadata and local configurations. Secret pattern checking is defense in depth, not proof of absence; reviewers must inspect the allowlist and public artifact. Owner-selected signing can sign the checksum and provenance (`gpg --detach-sign` or an approved Sigstore workflow). Nothing is signed or published implicitly.
+
+Release reviewer checklist:
+
+- All audit IDs are closed with acceptance evidence or explicitly disabled/disclosed.
+- Minimum/current Python and Node, both macOS architectures, actual LSP, source build and pristine install/upgrade/rollback pass in standalone CI.
+- No mandatory skipped tests; no real subscription inference in ordinary CI.
+- Export allowlist, privacy/secret scan and dependency license inventory reviewed.
+- Original-code license selected by owner; upstream LICENSE/NOTICE preserved.
+- Signing identity and publication approved separately.
+- Candidate activation/live validation approved after reviewing actual results.
+
+Offline tests demonstrate transaction invariants with synthetic files. They do not establish an executed clean-machine Rust build or signed release on every CI target; those gates remain open until run.
