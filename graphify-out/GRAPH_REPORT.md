@@ -9601,3 +9601,8 @@ _Questions this graph is uniquely positioned to answer:_
 ## Incremental addition — 2026-10-13
 
 Added `work/seo/verivox-wordpress/`: 23 nodes and 23 links from the AST-only update, assigned to community 1557. Existing semantic nodes/edges and previous community assignments were preserved. Main report statistics and `graph.html` remain from the previous full build; this section records the incremental addition.
+
+
+## Incremental addition — DuoCodex reliability, 2026-10-13
+
+Merged 577 DuoCodex code nodes and 990 scoped AST links from `graphify update .`. Preserved existing semantic nodes, edges and community assignments outside this project. Assigned scoped nodes to community 1558. Full report statistics and graph.html remain from the previous full build; no global rebuild is claimed.
