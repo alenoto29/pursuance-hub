@@ -7,10 +7,13 @@ from pathlib import Path
 import re
 import shutil
 import tarfile
+import os
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 FILES = {'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE-DECISION.md',
-         'NOTICE.md', 'export.py', 'bootstrap.sh', 'install.sh', 'duocodex.py', 'core.py', 'quota.py'}
+         'NOTICE.md', 'export.py', 'bootstrap.sh', 'install.sh', 'duocodex.py', 'core.py', 'quota.py',
+         'native/tests/fixtures/upstream-methods.json', 'reviews/2026-10-13-implementation.md'}
 NATIVE = {'launcher.py', 'proxy.py', 'mcp_tools.py', 'lsp.py', 'build.py', 'release.py',
           'quota.py', 'supervisor.py', 'core.py', 'coordinator.py', 'adapters.py', 'provider_adapters.py',
           'storage.py', 'config.py', 'cli.py', 'policy.py', 'diagnostics.py', 'live_check.py',
@@ -40,15 +43,19 @@ def export(source, destination):
     if destination.exists():
         raise ValueError('Export destination must be new')
     files = allowed_files(source)
+    snapshot = []
     for path in files:
         if path.is_symlink() or not path.resolve().is_relative_to(source.resolve()):
             raise ValueError('Export symlink rejected')
-        if SECRET.search(path.read_bytes()):
+        data = path.read_bytes()
+        if SECRET.search(data):
             raise ValueError('Probable secret in export: ' + path.relative_to(source).as_posix())
+        snapshot.append((path.relative_to(source), data, path.stat().st_mode & 0o777))
     destination.mkdir(parents=True)
     try:
-        for path in files:
-            target = destination / path.relative_to(source); target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(path, target)
+        for relative, data, mode in snapshot:
+            target = destination / relative; target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data); target.chmod(mode)
         manifest = {p.relative_to(destination).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(destination.rglob('*')) if p.is_file()}
         (destination / 'EXPORT-MANIFEST.json').write_text(json.dumps({'schema':1, 'licenseDecision':'pending-owner', 'files':manifest}, sort_keys=True, indent=2) + '\n')
     except BaseException:
@@ -59,14 +66,34 @@ def export(source, destination):
 
 def archive(source, output):
     """Deterministic source archive; external owner-selected signing follows this step."""
-    with tarfile.open(output, 'w', format=tarfile.PAX_FORMAT) as bundle:
-        for path in sorted(source.rglob('*')):
-            if not path.is_file() or path.is_symlink(): continue
-            info = bundle.gettarinfo(str(path), arcname=path.relative_to(source).as_posix())
-            info.uid = info.gid = 0; info.uname = info.gname = ''; info.mtime = 0
-            with path.open('rb') as stream: bundle.addfile(info, stream)
-    checksum = hashlib.sha256(output.read_bytes()).hexdigest()
-    output.with_suffix(output.suffix + '.sha256').write_text(checksum + '  ' + output.name + '\n')
+    import io
+    if output.resolve().is_relative_to(source.resolve()):
+        raise ValueError('Archive output must be outside the exported tree')
+    if output.exists() or output.is_symlink():
+        raise ValueError('Archive output must be new')
+    manifest = json.loads((source / 'EXPORT-MANIFEST.json').read_text())
+    snapshot = {}
+    for path in sorted(source.rglob('*')):
+        if path.is_symlink():
+            raise ValueError('Archive symlink rejected')
+        if path.is_file():
+            snapshot[path.relative_to(source).as_posix()] = (path.read_bytes(), path.stat().st_mode & 0o777)
+    actual = {name: hashlib.sha256(data).hexdigest() for name, (data, _) in snapshot.items() if name != 'EXPORT-MANIFEST.json'}
+    if manifest.get('schema') != 1 or actual != manifest.get('files'):
+        raise ValueError('Export manifest verification failed')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(prefix='.archive-', dir=output.parent)
+    os.close(handle)
+    try:
+        with tarfile.open(temporary, 'w', format=tarfile.PAX_FORMAT) as bundle:
+            for name, (data, mode) in sorted(snapshot.items()):
+                info = tarfile.TarInfo(name); info.size = len(data); info.mode = mode
+                bundle.addfile(info, io.BytesIO(data))
+        checksum = hashlib.sha256(Path(temporary).read_bytes()).hexdigest()
+        os.replace(temporary, output)
+        output.with_suffix(output.suffix + '.sha256').write_text(checksum + '  ' + output.name + '\n')
+    finally:
+        Path(temporary).unlink(missing_ok=True)
 
 
 def main():

@@ -100,7 +100,7 @@ def public_status(status):
         result['freshness'] = status['freshness']
     if type(status.get('switchingSupported')) is bool:
         result['switchingSupported'] = status['switchingSupported']
-    if status.get('deferralReason') in ('busy', 'quota-denied', 'quota-unknown', 'owner-pinned', 'probe-failed', None):
+    if status.get('deferralReason') in ('busy', 'quota-denied', 'quota-unknown', 'owner-pinned', 'session_owner_pinned', 'probe-failed', None):
         if 'deferralReason' in status:
             result['deferralReason'] = status['deferralReason']
     source = status.get('accounts', status)
@@ -155,7 +155,9 @@ class Tools:
                 if cancelled is not None and cancelled.is_set():
                     raise InterruptedError('Request cancelled before mutation')
                 atomic_json(self.state_dir / 'routing.json', routing)
-            return {'account': args['account'], 'effective': 'next turn'}
+            return {'account': args['account'], 'effective': 'new session',
+                    'reason': 'session_owner_pinned',
+                    'action': 'Close the pinned engine and start a new session with the preferred account'}
         raise ValueError('Unknown or disabled tool; use native policy-governed tools')
 
     def task(self, name, args, cancelled=None):
@@ -214,7 +216,7 @@ TOOL_LIST = [
     tool('TaskList', 'List tasks on this workspace board; choose unassigned to access legacy tasks.', BOARD),
     tool('TaskUpdate', 'Update or delete a task on this workspace board.', {**BOARD, 'id': STRING, 'subject': STRING, 'description': STRING, 'status': {'enum': ['pending', 'in_progress', 'completed', 'deleted']}}, ['id'], False),
     tool('AccountStatus', 'Read redacted quota summaries and preference, never credentials.'),
-    tool('AccountSelect', 'Set A, B or auto preference for a future turn only.', {'account': {'enum': ['A', 'B', 'auto']}}, ['account'], False),
+    tool('AccountSelect', 'Set A, B or auto preference for a new session; close the pinned engine to choose another owner.', {'account': {'enum': ['A', 'B', 'auto']}}, ['account'], False),
 ]
 
 
@@ -256,7 +258,11 @@ class Protocol:
         elif method == 'initialize':
             if self.state != 'new':
                 return error(ident, -32600, 'Already initialized')
-            if not isinstance(params.get('protocolVersion'), str) or not isinstance(params.get('capabilities'), dict) or not isinstance(params.get('clientInfo'), dict):
+            client = params.get('clientInfo')
+            if (not isinstance(params.get('protocolVersion'), str)
+                    or not isinstance(params.get('capabilities'), dict)
+                    or not isinstance(client, dict)
+                    or any(not isinstance(client.get(key), str) for key in ('name', 'version'))):
                 return error(ident, -32602, 'Invalid initialize parameters')
             version = params['protocolVersion'] if params['protocolVersion'] in VERSIONS else VERSIONS[-1]
             self.state = 'negotiated'
@@ -278,20 +284,22 @@ class Protocol:
         return {'jsonrpc': '2.0', 'id': ident, 'result': result}
 
 
+def reject_json_constant(value):
+    raise ValueError('Nonstandard JSON constant')
+
+
 def frames(stream):
     while True:
         line = stream.readline(MAX_FRAME + 1)
         if not line:
             return
         if len(line) > MAX_FRAME:
-            while not line.endswith(b'\n'):
-                line = stream.readline(MAX_FRAME + 1)
-                if not line:
-                    break
             yield error(None, -32600, 'Frame exceeds byte limit'), None
-            continue
+            # Draining an attacker-controlled unterminated tail can block forever.
+            # Shut down this transport instead of attempting to resynchronize it.
+            return
         try:
-            yield None, json.loads(line)
+            yield None, json.loads(line, parse_constant=reject_json_constant)
         except (ValueError, UnicodeError, RecursionError):
             yield error(None, -32700, 'Invalid JSON'), None
 
@@ -350,7 +358,11 @@ def main():
                 continue
             valid = (isinstance(request, dict) and request.get('jsonrpc') == '2.0'
                      and type(request.get('id')) in (str, int) and isinstance(request.get('params', {}), dict))
-            if valid and request.get('method') == 'tools/call' and protocol.state == 'ready':
+            # Status only reads bounded regular state files and takes no task lock.
+            # Keep it off the mutation queue so saturated task workers cannot
+            # delay account visibility alongside ping/cancellation reception.
+            status = valid and request.get('params', {}).get('name') == 'AccountStatus'
+            if valid and request.get('method') == 'tools/call' and protocol.state == 'ready' and not status:
                 with pending_lock:
                     if request['id'] in pending:
                         emit(error(request['id'], -32600, 'Duplicate in-progress request id'))

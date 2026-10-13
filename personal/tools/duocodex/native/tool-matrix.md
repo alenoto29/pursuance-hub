@@ -12,7 +12,7 @@ policy; another provider may have different tools.
 | LSP | Disabled | Legacy Python entry point rejects before spawning. Native policy mapping is required before restoring language servers. |
 | TaskCreate/Get/List/Update | Local MCP | Canonical-workspace board, bounded state, cancellable lock, atomic replacement. |
 | AccountStatus | Local MCP | Allowlisted public fields, quota freshness, permission and windows; strips emails, owners and unknown provider payloads. |
-| AccountSelect | Local MCP | Future-turn preference A/B/auto; does not change running ownership. |
+| AccountSelect | Local MCP | New-session preference A/B/auto; close the pinned engine and choose the preferred owner in a new session. |
 
 The previous file-prefix checks did not implement read-only mode, protected roots,
 extra grants or escalation. A process launched as an LSP can execute project
@@ -63,10 +63,14 @@ Malformed JSON returns -32700; invalid envelopes return -32600. Integer zero
 is a valid ID. Notifications do not receive replies. Unknown/already-completed
 cancellations are ignored, following [MCP cancellation](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/cancellation).
 
-Input frames are capped at 256 KiB, state reads at 1 MiB before JSON parsing,
-and there are at most 16 pending tool requests with two workers. Lock waiting
+Input frames are capped at 256 KiB and state reads at 1 MiB before JSON parsing,
+and oversized frames close the input transport after an error without draining
+an unbounded tail. Nonstandard JSON constants are rejected as parse errors.
+Initialize requires string client name/version fields.
+There are at most 16 pending mutation/task requests with two workers. Lock waiting
 has a one-second deadline and cancellation checks. Ping and cancellation are
-handled independently of blocked state operations. There are no HTTP, regex or
+handled independently of blocked state operations. AccountStatus reads bounded
+regular state files directly without waiting for task workers. There are no HTTP, regex or
 LSP workers/descendants to abandon. A stopped stdout consumer causes termination
 after one second of backpressure rather than unbounded queued output.
 

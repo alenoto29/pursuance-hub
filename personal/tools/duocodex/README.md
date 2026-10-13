@@ -4,6 +4,8 @@ A local harness for supported personal subscriptions, native tools and approvals
 
 Codex uses its native app server and managed profiles. The second-provider Gemini ACP transport and capability probe are prepared around its official native engine. Gemini inference remains blocked until session policy and subscription-only billing provenance can be verified; see [provider contracts](docs/PROVIDERS.md). Unknown quota remains unknown. Local leases cannot reserve capacity against another laptop. Included-quota exhaustion never silently triggers API billing or a different model. An uncertain execution outcome is journaled and must be reconciled; it is never automatically replayed.
 
+The native wrapper supports interactive pinned-owner sessions, including resume/fork. Batch `exec`/`e`/`review`, queue starts, autonomous goals/realtime and owner replacement within a running engine are rejected. AccountSelect saves a preference for a subsequent engine; it cannot switch the current one. Native admission requires explicit ordinary included-usage permission and a matching backend quota owner. Older or incomplete quota responses pause admission. See [routing safety](docs/ROUTING-SAFETY.md) and [audit evidence](reviews/2026-10-13-implementation.md) for the exact supported surface and remaining release gates.
+
 ## Prepare a separate candidate
 
 The source-build target is macOS Apple Silicon or Intel, Python 3.11–3.14, Node >=22.22.2, npm >=10, Xcode Command Line Tools, and an independently installed trusted Rust 1.95.0 toolchain. The CI matrix is prepared, not evidence of successful execution on every target. Linux production runtime is not claimed.

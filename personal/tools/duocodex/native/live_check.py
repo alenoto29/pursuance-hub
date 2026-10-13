@@ -1,95 +1,61 @@
 #!/usr/bin/env python3
-"""Opt-in real inference check: two account turns, same engine/thread, live shell continuity."""
-import asyncio
+"""Structured offline continuity evidence validator; live inference remains disabled.
+
+The former script could certify a model's copied text as shell continuity. Native
+owner switching is intentionally unsupported, so no live A->B certification is
+currently possible. Do not run inference merely to obtain a PASS message.
+"""
+import argparse
 import json
+import os
 from pathlib import Path
-import time
-
-from websockets.asyncio.client import unix_connect
-from websockets.asyncio.server import unix_serve
-from launcher import ROOT, NATIVE, config
-from proxy import Router
-from duocodex import save
+import stat
 
 
-async def check():
-    base = NATIVE / 'verification' / str(time.time_ns())
-    home, cwd = base / 'home', base / 'workspace'
-    cwd.mkdir(parents=True)
-    state = home / 'custom-state'
-    state.mkdir(parents=True)
-    config(home, cwd, state)
-    router = Router(NATIVE / 'bin' / 'codex', ROOT, home, state, workspace=cwd)
-    router.install_initial_credentials()
-    # Short socket pathname remains within macOS's Unix socket path limit.
-    socket = NATIVE / 'verification.sock'
-    socket.unlink(missing_ok=True)
-    counter = 0
-    async with unix_serve(router.serve, str(socket), max_size=128 * 1024 * 1024):
-        async with unix_connect(str(socket), uri='ws://localhost/rpc', max_size=128 * 1024 * 1024) as ws:
-            async def call(method, params=None):
-                nonlocal counter
-                counter += 1
-                request_id = counter
-                await ws.send(json.dumps({'id': request_id, 'method': method, 'params': params or {}}))
-                while True:
-                    message = json.loads(await asyncio.wait_for(ws.recv(), 120))
-                    if 'method' in message and 'id' in message:
-                        await ws.send(json.dumps({'id': message['id'], 'error': {
-                            'code': -32601, 'message': 'No extra permissions granted during read-only check'}}))
-                    if message.get('id') == request_id and 'method' not in message:
-                        if 'error' in message:
-                            raise RuntimeError(message['error']['message'])
-                        return message['result']
-            await call('initialize', {'clientInfo': {'name': 'duocodex_check', 'version': '1.0'},
-                                       'capabilities': {'experimentalApi': True}})
-            await ws.send(json.dumps({'method': 'initialized', 'params': {}}))
-            info = await call('thread/start', {'cwd': str(cwd), 'sandbox': 'read-only',
-                                               'approvalPolicy': 'on-request'})
-            thread_id = info['thread']['id']
-            pid = router.backend.process.pid
-            print(f'Native thread: {thread_id} · backend PID: {pid}', flush=True)
-            async def turn(account, prompt):
-                save(state / 'routing.json', {'account': account})
-                result = await call('turn/start', {'threadId': thread_id,
-                                                   'input': [{'type': 'text', 'text': prompt}]})
-                replies, commands = [], []
-                while True:
-                    message = json.loads(await asyncio.wait_for(ws.recv(), 120))
-                    p = message.get('params', {})
-                    if 'method' in message and 'id' in message:
-                        await ws.send(json.dumps({'id': message['id'], 'error': {
-                            'code': -32601, 'message': 'Read-only verification; no additional permissions'}}))
-                    if message.get('method') == 'item/completed':
-                        item = p['item']
-                        if item['type'] == 'agentMessage':
-                            replies.append(item['text'])
-                            print(f'{account}: {item["text"]}', flush=True)
-                        if item['type'] == 'commandExecution':
-                            commands.append(item)
-                            print(f'{account} shell: {item.get("command")} · exit {item.get("exitCode")}', flush=True)
-                    if message.get('method') == 'turn/completed' and p['turn']['id'] == result['turn']['id']:
-                        if p['turn']['status'] != 'completed':
-                            raise RuntimeError(f'Native turn failed: {p["turn"].get("error")}')
-                        break
-                assert router.current == account and router.backend.process.pid == pid
-                return '\n'.join(replies), commands
-            first, _ = await turn('A',
-                'Read-only continuity check. Start a shell process using your native exec tool: '
-                'python3 -u -c "import time; print(\'DUOCODEX_LIVE_START_42\', flush=True); '
-                'time.sleep(50); print(\'DUOCODEX_LIVE_END_42\', flush=True)". '
-                'Set yield_time_ms=1000. Do not wait for it; report the returned session ID and finish your turn. '
-                'Do not modify files or use network tools. Keep your response brief.')
-            second, commands = await turn('B',
-                'Continue the read-only check: use the native write_stdin tool on the shell session ID '
-                'from the previous turn. Poll until it finishes (the process sleeps 50 seconds total), '
-                'then run pwd once with the shell tool. Report the start and end marker from the same '
-                'process and the previous session ID. Do not restart the process or modify files. Keep it brief.')
-            assert 'DUOCODEX_LIVE_END_42' in second, 'Live process completion was not confirmed'
-            assert commands, 'No native shell call under B observed'
-            print('PASS: A → B, same native thread, same backend, live shell and previous context retained.', flush=True)
-    socket.unlink(missing_ok=True)
+def validate_continuity(events):
+    """Accept only explicit session evidence, never model prose or shell markers."""
+    if not isinstance(events, list) or len(events) > 4096 or any(not isinstance(e, dict) for e in events):
+        raise ValueError('Expected a bounded list of structured events.')
+    starts = {}
+    for event in events:
+        if event.get('kind') == 'process_started':
+            if all(isinstance(event.get(key), str) and event[key]
+                   for key in ('sessionId', 'engineId', 'threadId', 'owner')):
+                starts[event['sessionId']] = event
+            continue
+        if event.get('kind') != 'process_polled' or event.get('exitCode') != 0:
+            continue
+        start = starts.get(event.get('sessionId'))
+        if (start and event.get('engineId') == start['engineId']
+                and event.get('threadId') == start['threadId']
+                and event.get('owner') != start.get('owner')
+                and start.get('owner') and event.get('owner')
+                and event.get('ownerAcknowledged') is True
+                and event.get('sessionIdSource') == 'native_tool_result'):
+            return True
+    raise ValueError('Continuity unproven: structured native session/owner evidence missing.')
+
+
+def read_evidence(path):
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, 'rb') as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ValueError('Evidence must be a regular file.')
+        raw = stream.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        raise ValueError('Evidence file too large.')
+    return json.loads(raw)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--evidence', type=Path)
+    args = parser.parse_args()
+    if args.evidence is None:
+        parser.error('Live owner switching disabled. Provide offline --evidence; no inference is launched.')
+    validate_continuity(read_evidence(args.evidence))
+    print('Structured evidence validated; this does not certify a live provider test.')
 
 
 if __name__ == '__main__':
-    asyncio.run(check())
+    main()

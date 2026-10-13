@@ -30,12 +30,14 @@ for raw in sys.stdin:
     current = owner()
     if method == 'initialize':
         result = {'userAgent': 'fake-native', 'platformFamily': 'unix'}
+    elif method == 'config/read':
+        result = {'config': scenario.get('config', {'model_provider': 'openai', 'forced_login_method': 'chatgpt'})}
     elif method == 'account/read':
         if scenario.get('reject_owner') == current:
             error = {'code': -1, 'message': 'Rejected selected credentials'}
         result = {'account': {'type': 'chatgpt', 'email': f'{current}@example.test'}}
     elif method == 'account/rateLimits/read':
-        result = {'rateLimitsByLimitId': {'codex': {
+        result = {'accountId': current + '-id', 'ordinaryUsageAllowed': scenario.get('ordinaryUsageAllowed', True), 'rateLimitsByLimitId': {'codex': {
             'primary': {'usedPercent': scenario.get('short', 20), 'windowDurationMins': 300, 'resetsAt': 2000000000},
             'secondary': {'usedPercent': scenario.get('weekly', 20), 'windowDurationMins': 10080, 'resetsAt': 2000005000}}}}
     elif method == 'thread/start':

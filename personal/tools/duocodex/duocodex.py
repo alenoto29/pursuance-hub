@@ -4,181 +4,17 @@ import argparse
 import fcntl
 import hashlib
 import json
-import math
 import os
 from pathlib import Path
-import queue
-import subprocess
 import sys
-import threading
 import time
 
 
 ROOT = Path.home() / '.local' / 'share' / 'duocodex'
 
 
-def private_dir(path):
-    path.mkdir(parents=True, exist_ok=True, mode=0o700)
-    path.chmod(0o700)
-    return path
-
-
-def save(path, data):
-    private_dir(path.parent)
-    temp = path.with_suffix('.tmp')
-    with temp.open('w', encoding='utf-8') as stream:
-        temp.chmod(0o600)
-        json.dump(data, stream, ensure_ascii=False, indent=2)
-        stream.flush()
-        os.fsync(stream.fileno())
-    temp.replace(path)
-
-
-def account_home(root, name):
-    home = private_dir(root / 'accounts' / name)
-    config = home / 'config.toml'
-    if not config.exists():
-        config.write_text('cli_auth_credentials_store = "file"\n'
-                          'forced_login_method = "chatgpt"\n', encoding='utf-8')
-        config.chmod(0o600)
-    return home
-
-
-def account_env(home):
-    env = os.environ.copy()
-    for key in ('OPENAI_API_KEY', 'CODEX_API_KEY', 'CODEX_ACCESS_TOKEN'):
-        env.pop(key, None)
-    env['CODEX_HOME'] = str(home)
-    return env
-
-
-class RpcError(RuntimeError):
-    pass
-
-
-class RpcTimeout(RpcError):
-    pass
-
-
-class Server:
-    def __init__(self, home, binary='codex', event=lambda message: None):
-        self.event = event
-        self.inbox = queue.Queue()
-        self.sequence = 0
-        self.log = (home / 'app-server.log').open('a', encoding='utf-8')
-        (home / 'app-server.log').chmod(0o600)
-        self.process = subprocess.Popen(
-            [binary, 'app-server', '--stdio'], env=account_env(home),
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.log,
-            text=True, encoding='utf-8', bufsize=1)
-        self.reader = threading.Thread(target=self._read, daemon=True)
-        self.reader.start()
-        try:
-            self.call('initialize', {'clientInfo': {
-                'name': 'duocodex', 'title': 'DuoCodex', 'version': '0.1.0'}})
-            self.send({'method': 'initialized', 'params': {}})
-        except BaseException:
-            self.close()
-            raise
-
-    def _read(self):
-        try:
-            for line in self.process.stdout:
-                self.inbox.put(json.loads(line))
-        except (ValueError, OSError) as error:
-            self.inbox.put(RpcError(f'Protocollo non valido: {error}'))
-        finally:
-            self.inbox.put(RpcError('App-server disconnesso; turno non ripetuto.'))
-
-    def send(self, message):
-        self.process.stdin.write(json.dumps(message) + '\n')
-        self.process.stdin.flush()
-
-    def next(self, timeout=30):
-        try:
-            message = self.inbox.get(timeout=timeout)
-        except queue.Empty:
-            raise RpcTimeout('Timeout app-server; turno non ripetuto.') from None
-        if isinstance(message, Exception):
-            raise message
-        return message
-
-    def dispatch(self, message):
-        if 'method' in message:
-            self.event(message)
-
-    def call(self, method, params=None, timeout=30):
-        self.sequence += 1
-        request_id = self.sequence
-        self.send({'id': request_id, 'method': method, 'params': params or {}})
-        deadline = time.monotonic() + timeout
-        while True:
-            message = self.next(max(0, deadline - time.monotonic()))
-            if message.get('id') == request_id and 'method' not in message:
-                if 'error' in message:
-                    raise RpcError(message['error'].get('message', 'Errore JSON-RPC'))
-                return message['result']
-            self.dispatch(message)
-
-    def close(self):
-        if self.process.poll() is None:
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait()
-        self.reader.join(timeout=2)
-        self.process.stdin.close()
-        self.process.stdout.close()
-        self.log.close()
-
-
-def windows(result, bucket):
-    buckets = result.get('rateLimitsByLimitId')
-    if buckets:
-        limit = buckets.get(bucket)
-    else:
-        limit = result.get('rateLimits')
-        if limit and limit.get('limitId') not in (None, bucket):
-            limit = None
-    if not limit:
-        raise ValueError(f'Quota {bucket!r} assente; controlla i bucket con status.')
-    blocked = limit.get('rateLimitReachedType') or ('spend control' if limit.get('spendControlReached') else None)
-    found = []
-    for key in ('primary', 'secondary'):
-        window = limit.get(key)
-        if window is None:
-            continue
-        values = [window.get(k) for k in ('usedPercent', 'windowDurationMins', 'resetsAt')]
-        if any(isinstance(v, bool) or not isinstance(v, (int, float))
-               or not math.isfinite(v) for v in values):
-            raise ValueError('Dati quota incompleti: account escluso.')
-        used, duration, reset = values
-        if used < 0 or duration <= 0 or reset <= 0:
-            raise ValueError('Dati quota non validi: account escluso.')
-        found.append({'remaining': max(0, 100 - used), 'minutes': duration, 'reset': reset,
-                      'blocked': blocked})
-    if not found:
-        raise ValueError('Finestre quota assenti: account escluso.')
-    return found
-
-
-def select_account(available, current=None, forced=None):
-    eligible = {name: ws for name, ws in available.items()
-                if ws and all(w['remaining'] > 0 and not w.get('blocked') for w in ws)}
-    if forced:
-        return forced if forced in eligible else None
-    if not eligible:
-        return None
-    def score(name):
-        ws = eligible[name]
-        longest = max(ws, key=lambda w: w['minutes'])
-        return min(w['remaining'] for w in ws), -longest['reset']
-    best = max(eligible, key=score)
-    if current in eligible and score(best)[0] <= score(current)[0] + 10:
-        return current
-    return best
+from core import private_dir, save, account_home, account_env, RpcError, RpcTimeout, Server
+from quota import windows, select_account
 
 
 def handoff(turns, prompt):
@@ -469,50 +305,7 @@ def main():
     parser.add_argument('command', nargs='?', choices=('chat', 'status', 'login'), default='chat')
     parser.add_argument('account', nargs='?', choices=('A', 'B'))
     args = parser.parse_args()
-    root = private_dir(args.root.expanduser().resolve())
-    if args.command == 'login':
-        if not args.account:
-            parser.error('login richiede A oppure B')
-        home = account_home(root, args.account)
-        print(f'Login account {args.account}: scegli il suo account nel browser.', flush=True)
-        return subprocess.call([args.codex_bin, 'login'], env=account_env(home))
-    client = Client(root, args.cd.expanduser().resolve(), args.codex_bin, args.model, args.bucket)
-    try:
-        if args.command == 'status':
-            client.refresh(show=True)
-            return 0
-        client.recover()
-        client.refresh()
-        print(f'\nDuoCodex · {client.cwd}\n'
-              '/status: quote e reset · /new: nuova chat · /quit: esci\n'
-              'Percentuali residue · * account attivo · Ctrl-C interrompe il turno.')
-        while True:
-            try:
-                print('\n' + client.status_line())
-                prompt = input('Tu > ').strip()
-            except (EOFError, KeyboardInterrupt):
-                print()
-                break
-            if prompt == '/quit':
-                break
-            if prompt == '/status':
-                client.refresh(show=True)
-            elif prompt == '/new':
-                client.new()
-            elif prompt.startswith('/account '):
-                name = prompt.split(maxsplit=1)[1]
-                if name in ('auto', 'A', 'B'):
-                    client.forced = None if name == 'auto' else name
-                    print(f'Selezione: {name}')
-                else:
-                    print('Usa /account auto, /account A oppure /account B.')
-            elif prompt.startswith('/'):
-                print('Comandi disponibili: /status /account auto|A|B /new /quit')
-            elif prompt:
-                client.submit(prompt)
-    finally:
-        client.close()
-    return 0
+    raise RuntimeError('Legacy runtime is compatibility-only and disabled; use native launcher. Archived data remains unchanged.')
 
 
 if __name__ == '__main__':

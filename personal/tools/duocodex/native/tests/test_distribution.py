@@ -19,12 +19,25 @@ import release
 
 
 class ReleaseTests(unittest.TestCase):
+    def fake_runtime(self, candidate, interpreter=True):
+        files = ['runtime/venv/pyvenv.cfg', 'runtime/venv/lib/python3.11/site-packages/websockets/__init__.py',
+                 'runtime/lsp/package-lock.json']
+        files += ['runtime/lsp/node_modules/.bin/' + name for name in
+                  ('pyright-langserver', 'typescript-language-server', 'vscode-html-language-server')]
+        if interpreter:
+            files.append('runtime/venv/bin/python')
+        for file in files:
+            target = candidate / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('synthetic dependency')
+
     def make_release(self, root, name):
         candidate = root / 'releases' / name
         for file in ('native/launcher.py', 'bin/codex', 'bin/codex-code-mode-host'):
             target = candidate / file
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(name)
+        self.fake_runtime(candidate)
         release.write_manifest(candidate, {'version': name})
         return candidate
 
@@ -50,6 +63,17 @@ class ReleaseTests(unittest.TestCase):
             (new / 'bin/codex').write_text('tampered')
             with self.assertRaises(ValueError): release.activate(root, new)
             self.assertEqual((root / 'current').resolve(), old.resolve())
+
+    def test_incomplete_runtime_cannot_be_manifested_as_complete(self):
+        for component in ('runtime/venv/bin/python', 'runtime/lsp/node_modules/.bin/pyright-langserver',
+                          'runtime/venv/lib/python3.11/site-packages/websockets/__init__.py'):
+            with self.subTest(component=component), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
+                release.activate(root, old)
+                (new / component).unlink()
+                release.write_manifest(new, {'version':'new'})
+                with self.assertRaisesRegex(ValueError, 'Required'): release.activate(root, new)
+                self.assertEqual((root / 'current').resolve(), old.resolve())
 
     def test_active_session_refuses_activation(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -130,6 +154,34 @@ class ReleaseTests(unittest.TestCase):
                 with self.assertRaises(ValueError): release.dependencies(destination)
             self.assertEqual((destination / 'existing').read_text(), 'preserved')
 
+    def test_completed_stage_published_and_development_has_distinct_id(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root / 'source'; source.mkdir()
+            for name in ('LICENSE', 'NOTICE'): (source / name).write_text('synthetic notice')
+            target = root / 'target'; (target / 'dev-small').mkdir(parents=True)
+            (target / 'dev-small/codex').write_text('synthetic binary')
+            record = {'profile':'dev-small'}; (target / 'compilation.json').write_text(json.dumps(record))
+            archive = root / 'helper.tar.gz'
+            with tarfile.open(archive, 'w:gz') as bundle:
+                data = b'synthetic helper'; member = tarfile.TarInfo('codex-code-mode-host')
+                member.size = len(data); bundle.addfile(member, io.BytesIO(data))
+            assets = {'aarch64':{'sha256':release.digest(archive)}}
+            real_read = Path.read_text
+            def assets_read(path, *args, **kwargs):
+                return json.dumps(assets) if path.name == 'runtime-assets.json' else real_read(path, *args, **kwargs)
+            def staged_dependencies(destination):
+                self.assertTrue(destination.parent.name.startswith('.stage-'))
+                self.assertFalse((destination.parent / 'manifest.json').exists())
+                self.fake_runtime(destination.parent)
+            with patch('build.source_record', return_value=record), patch('build.platform.machine', return_value='arm64'), patch.object(Path, 'read_text', assets_read), patch('build.dependencies', side_effect=staged_dependencies):
+                development = build.install_artifacts(source, target, root, archive, with_dependencies=False)
+                complete = build.install_artifacts(source, target, root, archive)
+                self.assertNotEqual(development, complete)
+                self.assertFalse(any(p.name.startswith('.stage-') for p in (root / 'releases').iterdir()))
+                self.assertEqual(build.install_artifacts(source, target, root, archive), complete)
+            release.activate(root, complete)
+            self.assertEqual((root / 'current').resolve(), complete.resolve())
+
     def test_development_candidate_cannot_activate(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); candidate = self.make_release(root, 'incomplete')
@@ -177,7 +229,7 @@ class ReleaseTests(unittest.TestCase):
     def test_wrapper_pins_physical_release_before_pointer_changes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
-            interpreter = old / 'runtime/venv/bin/python'; interpreter.parent.mkdir(parents=True)
+            interpreter = old / 'runtime/venv/bin/python'
             interpreter.write_text('#!/bin/sh\nprintf "%s\\n%s\\n%s\\n" "$DUOCODEX_RELEASE_DIR" "$1" "$DUOCODEX_ROOT"\n')
             interpreter.chmod(0o755)
             release.write_manifest(old, {'version':'old'})
@@ -191,13 +243,15 @@ class ReleaseTests(unittest.TestCase):
 
     def test_packaged_launcher_executes_after_installation_relocation(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary) / 'installation'; candidate = root / 'releases/offline'
+            root = Path(temporary) / 'installation'; candidate = root / 'releases/.stage-offline'
             candidate.mkdir(parents=True); release.copy_sources(candidate)
             binaries = candidate / 'bin'; binaries.mkdir()
             for name in ('codex', 'codex-code-mode-host'):
                 (binaries / name).write_text('synthetic offline component')
             subprocess.run([sys.executable, '-m', 'venv', '--without-pip', str(candidate / 'runtime/venv')], check=True)
+            self.fake_runtime(candidate, interpreter=False)
             release.write_manifest(candidate, {'fixture':True})
+            published = root / 'releases/offline'; candidate.rename(published); candidate = published
             release.activate(root, candidate); release.command_wrapper(root, root / 'commands')
             moved = root.with_name('relocated'); shutil.move(root, moved)
             environment = {**os.environ, 'PYTHONDONTWRITEBYTECODE':'1'}

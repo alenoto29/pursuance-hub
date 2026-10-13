@@ -1,0 +1,41 @@
+# Routing safety decision
+
+Date: 2026-10-13. Type: reversible implementation decision.
+Context: audit R7 found that ordinary account/read could mutate an engine owner while autonomous work might start.
+Why this works: keeping each engine pinned removes the unsafe transition rather than treating Python activity observations as atomic engine admission.
+
+## Supported behavior
+
+Each native engine retains the account chosen before startup. `AccountSelect` stores a next-session preference; an already-open engine reports `session_owner_pinned`. Close that engine before starting with another owner. The fork patch now changes branding only. Ordinary account/read follows upstream behavior; no managed owner-reload flag remains. Native tools and approvals stay in the upstream engine.
+
+[Official app-server documentation](https://learn.chatgpt.com/docs/app-server) describes managed ChatGPT OAuth and an experimental external-token lifecycle. The [Sign in with ChatGPT integration](https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server) documents restarting app-server and resuming a saved thread when replacing externally supplied tokens. Neither establishes atomic switching of account owners with autonomous work or continuity of a live shell across restarted engines. Checked on 2026-10-13.
+
+A maintained fork with a narrow owner/generation compare-and-switch and engine admission barrier would be necessary to support the old same-engine owner-switch promise. That contract has not been implemented or tested. R7 remains open; the affected feature is disabled. Restart/resume and checkpoint handoff must not be described as shell/REPL migration.
+
+## Quota contract
+
+`quota.normalize` produces immutable observations from full responses and sparse notifications, validates owner/bucket, and keeps permission tri-state. A top-level `ordinaryUsageAllowed: false` blocks positive windows. `true` does not override any exhausted window. Missing/null permission remains unknown for compatibility with older responses: valid positive windows can be used by the legacy scoring helper, but no included-usage permission is invented. The native router additionally requires `ordinaryUsageAllowed: true` and a backend-attested `accountId` matching its managed profile before admission. Null/absent native permission is unknown and pauses inference. Both fields are present (optional) in the pinned upstream `codex-rs/app-server-protocol/src/protocol/v2/account.rs`; missing owner attestation fails closed.
+
+Sparse notifications retain omitted windows and cannot certify recovery from known denial, even when a permission changes to null/true. Only a full authoritative read restores eligibility. Nested window omissions retain required measurements. Malformed selected-bucket notifications invalidate cached eligibility. A notification revision received during a full read takes precedence over that in-flight response; it cannot be overwritten by an older positive read. Reset timestamps never restore capacity automatically. Buckets are explicitly selected via `--bucket`; model-to-bucket entitlement inference is unsupported.
+
+Full quota reads time out per operation after three seconds, including transport send and response; direct write-lock/drain also has a deadline. Malformed notifications set a sticky unverified latch that later sparse events cannot clear. Admission is serialized independently of frontend control reception; interruption and approval replies bypass slow quota probes. An interruption cancels pending admission requests for that thread without replay, and a later explicit request can proceed. Frontend output is bounded at 64 messages of at most the transport limit; overflow disconnects with outcome unknown.
+
+## Credentials and legacy compatibility
+
+Login uses an isolated staging home under the lifecycle lock, and commits validated opaque bytes via unique private atomic files. Native current-owner refresh and other-profile monitoring are coordinated under the same session lock. Credential export occurs after owned backend shutdown, and version comparison plus replacement shares the target writer lock. Startup reconciles a newer engine refresh into its matching profile before installing initial credentials. Divergent credentials with equal or missing refresh timestamps stop recovery instead of silently choosing one. This is conservative crash recovery, not transactional upstream provenance; upstream writes do not take the helper lock. A foreign engine owner requires recovery and cannot overwrite profiles.
+
+The legacy interactive CLI and login entry point are disabled. Its Python classes and existing archive format remain for compatibility tests; native routing imports shared `core.py`/`quota.py`, not the legacy interactive module. Historical tool output is not automatically copied into a new provider's prompt. Archived files are retained unchanged.
+
+## Evidence and limitations
+
+Offline tests use synthetic credentials and native-shaped quota responses. Regressions cover permission denial, sparse updates during another profile's probe, owner mismatch, duplicate owners, interruption during suspended admission, detached review notifications before response, refresh crash recovery, CLI classification, commented/quoted TOML updates, atomic write failure, and SIGTERM-resistant subprocess cleanup.
+
+`methods.json` classifies 173 methods from upstream commit `092d3acd6bec3e3a14bdc7e7a2810ab628ab759d`. Unknown methods, autonomous goal/realtime starts, upstream auth replacement, remote-control activation and credit-reset consumption are rejected. Queue/cloud/daemon/update CLI paths are unsupported. Batch `exec`/`e` and `review` are also disabled: the former one-shot quota probe followed by a separately launched inference engine did not continuously coordinate admission. `thread/queue/start` is rejected until autonomous queue lifetime is coordinated. Goal clear and interrupt remain usable without admission. Other native mutations remain engine-owned and must respect its approval policy.
+
+`live_check.py` now accepts structured offline evidence only. Copied prose or process markers cannot pass. There is no new live provider test, Rust rebuild/engine atomicity proof, cross-provider shell continuity claim, clean-machine activation or license decision. Same-email distinct owners, ordered concurrent starts, approval replies during suspended probes, private error redaction, sparse/full-read races, response-first review lifecycle, concurrent refresh exports, equal-version recovery conflicts and owned descendant cleanup have synthetic regressions. The committed method fixture contains the exact 173 client methods extracted from the pinned schema; this verifies classification completeness at that pin, not execution semantics of every method. A full synthetic launcher main() SIGTERM fixture verifies exit143, owned TUI/backend descendant termination, socket cleanup, lock release and preserved credential stores. Complete upstream CLI/version matrix, process-group escape cleanup, upstream credential writer provenance and actual Rust flag-off integration still require additional evidence before claiming every acceptance criterion complete.
+
+## Included-provider boundary
+
+Native admission checks effective `config/read` for the requested/known thread workspace, permitting only the builtin OpenAI provider with default endpoints and ChatGPT sign-in. Named provider maps, nested/dotted endpoint overrides, explicit provider fallback and upstream config/settings mutation RPCs are unsupported. Thread preparation explicitly selects OpenAI and disables provider fallback for thread/start. The child environment removes provider/cloud API credentials and endpoint overrides. Thread preparation probes use the same independent serialized queue as admission, so interrupts and approval replies remain responsive. These offline guards do not establish entitlement for every model or certify a live provider response.
+
+Unresolved refresh export records a redacted credential-recovery marker; launcher cleanup releases socket/lock and exits nonzero while retaining both stores. This behavior deliberately makes ambiguous provenance visible; it does not supply an automatic token-recovery algorithm.

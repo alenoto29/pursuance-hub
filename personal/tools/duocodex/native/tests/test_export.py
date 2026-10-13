@@ -8,6 +8,17 @@ exporter = importlib.util.module_from_spec(spec); spec.loader.exec_module(export
 
 
 class ExportTests(unittest.TestCase):
+    def test_pinned_contract_fixture_exported_without_other_json(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root / 'source'
+            fixtures = source / 'native/tests/fixtures'; fixtures.mkdir(parents=True)
+            (fixtures / 'upstream-methods.json').write_text('{"clientMethods":["turn/start"]}')
+            (fixtures / 'private-account.json').write_text('{"owner":"synthetic-private"}')
+            target = root / 'export'; exporter.export(source, target)
+            self.assertEqual((target / 'native/tests/fixtures/upstream-methods.json').read_bytes(),
+                             (fixtures / 'upstream-methods.json').read_bytes())
+            self.assertFalse((target / 'native/tests/fixtures/private-account.json').exists())
+
     def test_allowlist_excludes_state_and_personal_history(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); source = root / 'source'; (source / 'native').mkdir(parents=True)
@@ -25,6 +36,20 @@ class ExportTests(unittest.TestCase):
 
     def test_archive_is_deterministic(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary); source = root / 'source'; source.mkdir(); (source / 'safe.md').write_text('same')
-            exporter.archive(source, root / 'one.tar'); exporter.archive(source, root / 'two.tar')
+            root = Path(temporary); source = root / 'source'; (source / 'native').mkdir(parents=True); (source / 'README.md').write_text('same')
+            target = root / 'export'; exporter.export(source, target)
+            exporter.archive(target, root / 'one.tar'); exporter.archive(target, root / 'two.tar')
             self.assertEqual((root / 'one.tar').read_bytes(), (root / 'two.tar').read_bytes())
+
+    def test_archive_rejects_modified_extra_and_recursive_output(self):
+        for failure in ('modified', 'extra', 'recursive', 'symlink'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); source = root / 'source'; (source / 'native').mkdir(parents=True)
+                (source / 'README.md').write_text('safe'); target = root / 'export'; exporter.export(source, target)
+                output = root / 'source.tar'
+                if failure == 'modified': (target / 'README.md').write_text('changed')
+                if failure == 'extra': (target / 'auth.json').write_text('synthetic-private')
+                if failure == 'symlink': (target / 'outside').symlink_to(source)
+                if failure == 'recursive': output = target / 'source.tar'
+                with self.assertRaises(ValueError): exporter.archive(target, output)
+                self.assertFalse(output.exists())

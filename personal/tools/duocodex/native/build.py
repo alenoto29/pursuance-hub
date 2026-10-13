@@ -87,15 +87,21 @@ def install_artifacts(source, target, root, helper_archive, with_dependencies=Tr
     if digest(helper_archive) != asset['sha256']:
         raise ValueError('Official helper checksum failed')
     application = application_digest()
-    release_id = hashlib.sha256(json.dumps({**record, 'applicationSourceSha256': application}, sort_keys=True).encode()).hexdigest()[:20]
+    provenance = {**record, 'applicationSourceSha256': application,
+                  'helperArchiveSha256': asset['sha256'], 'development': not with_dependencies}
+    release_id = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()[:20]
     destination = root / 'releases' / release_id
     if destination.exists():
-        verify(destination)
+        if verify(destination)['provenance'] != provenance:
+            raise ValueError('Existing release provenance differs from candidate')
         return destination
-    destination.mkdir(parents=True, mode=0o700)
+    destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    # No incomplete release is published under its stable ID. Concurrent builders
+    # own separate stages and cannot remove or modify each other's candidate.
+    stage = Path(tempfile.mkdtemp(prefix='.stage-', dir=destination.parent))
     try:
-        copy_sources(destination)
-        binaries = destination / 'bin'; binaries.mkdir()
+        copy_sources(stage)
+        binaries = stage / 'bin'; binaries.mkdir()
         shutil.copy2(target / record['profile'] / 'codex', binaries / 'codex')
         with tarfile.open(helper_archive) as bundle:
             matches = [member for member in bundle.getmembers() if member.isfile() and Path(member.name).name.startswith('codex-code-mode-host')]
@@ -109,14 +115,22 @@ def install_artifacts(source, target, root, helper_archive, with_dependencies=Tr
                 raise ValueError('Missing upstream attribution: ' + name)
             shutil.copy2(source / name, binaries / name)
         if with_dependencies:
-            dependencies(destination / 'runtime')
+            dependencies(stage / 'runtime')
         if application_digest() != application:
             raise ValueError('Application sources changed during staging; retry a fresh candidate')
-        write_manifest(destination, {**record, 'applicationSourceSha256': application, 'helperArchiveSha256': asset['sha256'], 'development': not with_dependencies})
-        verify(destination)
+        write_manifest(stage, provenance)
+        verify(stage)
+        try:
+            os.rename(stage, destination)
+        except OSError:
+            # A concurrent successful builder may already have published this ID.
+            if not destination.is_dir() or verify(destination)['provenance'] != provenance:
+                raise
+            shutil.rmtree(stage)
     except BaseException:
-        # This directory was created by this operation and has never been activated.
-        shutil.rmtree(destination)
+        # Only remove the unpublished stage owned by this operation.
+        if stage.exists():
+            shutil.rmtree(stage)
         raise
     print('Verified candidate: ' + str(destination) + '; activation is explicit')
     return destination

@@ -59,6 +59,16 @@ def verify(root):
     for name in ('native/launcher.py', 'bin/codex', 'bin/codex-code-mode-host'):
         if not (root / name).is_file():
             raise ValueError('Required release component missing: ' + name)
+    if not manifest.get('provenance', {}).get('development'):
+        for name in ('runtime/venv/bin/python', 'runtime/venv/pyvenv.cfg',
+                     'runtime/lsp/package-lock.json',
+                     'runtime/lsp/node_modules/.bin/pyright-langserver',
+                     'runtime/lsp/node_modules/.bin/typescript-language-server',
+                     'runtime/lsp/node_modules/.bin/vscode-html-language-server'):
+            if not (root / name).is_file():
+                raise ValueError('Required runtime component missing: ' + name)
+        if not list((root / 'runtime/venv/lib').glob('python*/site-packages/websockets/__init__.py')):
+            raise ValueError('Required Python dependency missing: websockets')
     return manifest
 
 
