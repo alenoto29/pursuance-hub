@@ -4,6 +4,8 @@ Date: 2026-10-13. Type: implementation and acceptance ledger.
 Context: continuation of Astra's audit and implementation runbook, including unfinished changes left by the previous account. The historical review documents remain in the development hub; this ledger is self-contained for the standalone export.
 Why this works: fixes are tied to retained observable regressions; unavailable capabilities and release gates are disclosed separately from test success.
 
+Update 2026-10-14: the local native build and complete packaging gate now pass on the tested Mac. See [fresh build evidence](../docs/2026-10-14-build-validation.md); the historical table below retains its original validation scope.
+
 ## Scope and verification
 
 Starting hub HEAD: `5fc3e3b1`. Existing tool/distribution commits were retained. This continuation completes the pending quota, ownership, credential recovery and coordinator implementation, strengthens existing tool/distribution regressions and prepares an allowlisted standalone source candidate. All accounts and execution engines in tests are synthetic. The installed runtime, original upstream checkout, real credentials and ongoing sessions were not changed. No live inference, license selection, signing, publication or production activation occurred.

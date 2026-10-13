@@ -10,7 +10,8 @@
 
 ## 4. Distribution
 - [x] 4.1 Implement transactional stages, provenance, coherent activation/rollback and synthetic failure invariants (D1–D5/D7–D9).
-- [ ] 4.2 Demonstrate fresh compiled release, isolated complete install/upgrade/rollback/relocation smoke and supported macOS/Python/Node matrices. Currently blocked by independent build space; no old binary substitution.
+- [x] 4.2 Demonstrate fresh compiled release and isolated complete install/upgrade/rollback/relocation smoke on macOS 15.6 arm64, Python 3.14.2 and Node 24.13.0; 177 tests pass with the candidate venv.
+- [ ] 4.3 Execute the remaining supported macOS architecture and minimum/current Python/Node CI matrix before broad release support claims.
 
 ## 5. Release preparation
 - [x] 5.1 Prepare standalone allowlisted export, CI, privacy/attribution, doctor/status and support/release documentation (D10/D11/V1–V3). License/signing/publication remain owner decisions outside source implementation.

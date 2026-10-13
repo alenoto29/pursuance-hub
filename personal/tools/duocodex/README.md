@@ -1,6 +1,6 @@
 # DuoCodex
 
-A local harness for supported personal subscriptions, native tools and approvals, truthful quota snapshots, and recoverable runs. This candidate is under validation. It has not been activated, published, or tested with live subscription inference during this change.
+A local harness for supported personal subscriptions, native tools and approvals, truthful quota snapshots, and recoverable runs. This candidate passed a fresh local source build, complete packaging/relocation smoke and 177 offline tests; see [local build evidence](docs/2026-10-14-build-validation.md). It has not been activated in production, published, or tested with live subscription inference during this change.
 
 Codex uses its native app server and managed profiles. The second-provider Gemini ACP transport and capability probe are prepared around its official native engine. Gemini inference remains blocked until session policy and subscription-only billing provenance can be verified; see [provider contracts](docs/PROVIDERS.md). Unknown quota remains unknown. Local leases cannot reserve capacity against another laptop. Included-quota exhaustion never silently triggers API billing or a different model. An uncertain execution outcome is journaled and must be reconciled; it is never automatically replayed.
 
