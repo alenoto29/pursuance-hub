@@ -1,0 +1,31 @@
+{
+  "observed_on": "2026-10-13",
+  "tool": "REA 6.4.0",
+  "target": "https://www.verivox.de/stromvergleich/vergleich/",
+  "scenario": {
+    "product": "electricity",
+    "postcode": "10115",
+    "location_id": "7358",
+    "annual_kwh": 2500
+  },
+  "captures": [
+    {
+      "capture": ".tmp/source-initial.json",
+      "sha256": "ae56ee7bd5e46de2154a5394cbb9356b675733a79db1c5bdcbe6fec28d64d49f",
+      "evidence_id": "ev_3974f8cec6e20645c27b6b92fbd412f146dac57810eb0e961155976256822297",
+      "operation": "inspect_web_page"
+    },
+    {
+      "capture": ".tmp/source-scenario-evidence.json",
+      "sha256": "c4743a1a2dc3dbf61562fc9a658402932dce9cdfb085c57f7ebc94db3ef6c458",
+      "evidence_id": "ev_8de77cac0f04e00dc99100f27cf9dde85354d938d548f02cce121bfd83fd4b36",
+      "operation": "capture_browser_scenario"
+    },
+    {
+      "capture": ".tmp/source-journey.json",
+      "sha256": "d3264fb214e6d245674dbd167e8d3ce791a6b6f2d4f14e60c24bdc547f397ad2",
+      "evidence_id": null,
+      "operation": "browser-journey-observation"
+    }
+  ]
+}

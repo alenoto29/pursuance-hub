@@ -9597,3 +9597,7 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.02 - nodes in this community are weakly interconnected._
 - **Should `Community 4` be split into smaller, more focused modules?**
   _Cohesion score 0.02 - nodes in this community are weakly interconnected._
+
+## Incremental addition — 2026-10-13
+
+Added `work/seo/verivox-wordpress/`: 23 nodes and 23 links from the AST-only update, assigned to community 1557. Existing semantic nodes/edges and previous community assignments were preserved. Main report statistics and `graph.html` remain from the previous full build; this section records the incremental addition.

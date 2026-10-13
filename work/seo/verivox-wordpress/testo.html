@@ -1,0 +1,525 @@
+<!-- WordPress: paste this complete fragment in the Content/raw HTML field after intro.html. -->
+<style>
+.pec-comparator{--pec-primary:#5a52ff;--pec-primary-dark:#3e38b2;--pec-ink:#212430;--pec-muted:#63697f;--pec-border:#e7e5e4;--pec-white:#ffffff;--pec-bg:#f6f5ff;--pec-success:#006045;font-family:Avenir,Inter,sans-serif;color:var(--pec-ink);line-height:1.5;max-width:1120px;margin:0 auto;position:relative}
+.pec-comparator,.pec-comparator *{box-sizing:border-box}
+.pec-comparator [hidden]{display:none!important}
+.pec-comparator h2,.pec-comparator h3,.pec-comparator h4{font-family:inherit;color:var(--pec-ink);line-height:1.25;font-weight:800;margin:0 0 12px}
+.pec-comparator h2{font-size:24px}.pec-comparator h3{font-size:20px}.pec-comparator h4{font-size:16px}
+.pec-comparator p{margin:0 0 12px}.pec-comparator a{color:var(--pec-primary-dark)}
+.pec-comparator button,.pec-comparator input,.pec-comparator select{font-family:inherit;font-size:14px}
+.pec-comparator button,.pec-comparator a,.pec-comparator summary,.pec-comparator input,.pec-comparator select{touch-action:manipulation}
+.pec-comparator button:focus-visible,.pec-comparator a:focus-visible,.pec-comparator summary:focus-visible,.pec-comparator input:focus-visible,.pec-comparator select:focus-visible{outline:2px solid var(--pec-primary-dark);outline-offset:4px}
+.pec-comparator input,.pec-comparator select{min-height:44px;padding:8px 12px;width:100%;border:1px solid var(--pec-border);border-radius:8px;background:var(--pec-white);color:var(--pec-ink)}
+.pec-comparator input[type=checkbox]{width:20px;min-height:20px;margin:0;accent-color:var(--pec-primary)}
+.pec-comparator button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--pec-border);background:var(--pec-white);color:var(--pec-ink);font-weight:700}
+.pec-comparator button:hover{border-color:var(--pec-primary)}.pec-comparator button:disabled{opacity:.6;cursor:not-allowed}
+.pec-comparator .pec-primary{background:var(--pec-primary);border-color:var(--pec-primary);color:var(--pec-white);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:8px;font-weight:800;text-align:center}
+.pec-comparator .pec-primary:hover{background:var(--pec-primary-dark);color:var(--pec-white)}
+.pec-comparator .pec-notice{padding:16px 20px;border-radius:8px;background:#fffbeb;border:1px solid #fee685;margin-bottom:24px;font-size:14px;color:#461901}
+.pec-comparator .pec-layout{display:grid;grid-template-columns:256px minmax(0,1fr);gap:24px;align-items:start}
+.pec-comparator .pec-filters{padding:20px;background:var(--pec-bg);border:1px solid #ceccff;border-radius:12px}
+.pec-comparator .pec-filter-field{display:block;font-size:14px;font-weight:700;margin-bottom:16px}.pec-comparator .pec-filter-field select,.pec-comparator .pec-filter-field input{margin-top:8px}
+.pec-comparator .pec-checkbox{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.pec-comparator .pec-small{font-size:12px;color:var(--pec-muted)}
+.pec-comparator .pec-filter-help{margin-top:16px;padding-top:16px;border-top:1px solid var(--pec-border)}
+.pec-comparator .pec-filter-help summary{font-size:12px;cursor:pointer;font-weight:700}
+.pec-comparator .pec-filter-help p{font-size:12px;margin-top:8px}
+.pec-comparator .pec-reference{display:flex;justify-content:space-between;gap:16px;padding:20px;background:var(--pec-bg);border-radius:12px;margin-bottom:20px}
+.pec-comparator .pec-reference strong{display:block}.pec-comparator .pec-reference p{font-size:14px;margin:4px 0 0}
+.pec-comparator .pec-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.pec-comparator .pec-toolbar h2{margin:0 0 4px}.pec-comparator .pec-sort{font-size:12px;display:grid;gap:4px}
+.pec-comparator .pec-period{display:flex;border:1px solid var(--pec-border);border-radius:8px;overflow:hidden}.pec-comparator .pec-period button{border:0;border-radius:0;flex:1}
+.pec-comparator .pec-period button[aria-pressed=true]{background:var(--pec-ink);color:var(--pec-white)}
+.pec-comparator .pec-cards{display:grid;gap:16px}
+.pec-comparator .pec-card{border:1px solid var(--pec-border);border-radius:12px;padding:20px;background:var(--pec-white);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.pec-comparator .pec-card-top{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:24px}
+.pec-comparator .pec-provider{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.pec-comparator .pec-mark{width:48px;height:48px;flex-shrink:0;background:var(--pec-bg);color:var(--pec-primary-dark);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.pec-comparator .pec-provider h3{margin:0 0 4px;font-size:18px}.pec-comparator .pec-offer-name{font-size:14px;color:var(--pec-muted);margin:0}
+.pec-comparator .pec-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pec-comparator .pec-tag{padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700;background:var(--pec-bg);color:var(--pec-primary-dark)}
+.pec-comparator .pec-tag-partner{background:#e0f8f6;color:#003c35}
+.pec-comparator .pec-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.pec-comparator .pec-specs dt{font-size:12px;color:var(--pec-muted)}.pec-comparator .pec-specs dd{margin:0;font-size:14px;font-weight:700}
+.pec-comparator .pec-price{text-align:right}.pec-comparator .pec-price-value{font-size:30px;line-height:1.2;font-weight:800;display:block;white-space:nowrap}
+.pec-comparator .pec-price-label{font-size:12px;color:var(--pec-muted);display:block;margin:4px 0 12px}
+.pec-comparator .pec-difference{font-size:12px;color:var(--pec-success);display:block;margin-bottom:12px}.pec-comparator .pec-higher{color:#a50036}
+.pec-comparator .pec-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--pec-border);margin-top:16px;padding-top:16px}
+.pec-comparator .pec-details{margin-top:16px;border-top:1px solid var(--pec-border);padding-top:16px}.pec-comparator .pec-details summary{cursor:pointer;font-size:14px;font-weight:700;min-height:44px;padding:8px 0;color:var(--pec-primary-dark)}
+.pec-comparator .pec-breakdown{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.pec-comparator .pec-breakdown th,.pec-comparator .pec-breakdown td{padding:8px;text-align:left;border-bottom:1px solid var(--pec-border)}
+.pec-comparator .pec-breakdown td{text-align:right}.pec-comparator .pec-breakdown tr:last-child{font-weight:800;background:var(--pec-bg)}
+.pec-comparator .pec-empty{text-align:center;padding:32px 24px;border:1px dashed #aca8ff;border-radius:12px}.pec-comparator .pec-load{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0}
+.pec-comparator .pec-mobile-filter{display:none}
+.pec-comparator .pec-tray{position:sticky;bottom:16px;margin-top:24px;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;background:var(--pec-ink);color:var(--pec-white);border-radius:12px;box-shadow:0 10px 15px rgba(0,0,0,.1)}
+.pec-comparator .pec-tray p{margin:0}.pec-comparator .pec-tray-actions{display:flex;gap:8px;flex-wrap:wrap}.pec-comparator .pec-tray .pec-primary{min-height:44px}
+.pec-comparator .pec-methodology{margin-top:32px;border-top:1px solid var(--pec-border);padding-top:24px;font-size:14px}.pec-comparator .pec-methodology summary{cursor:pointer;font-weight:800;padding:8px 0}
+.pec-comparator .pec-methodology details{border-bottom:1px solid var(--pec-border);padding:8px 0}.pec-comparator .pec-methodology details p{margin-top:12px}
+.pec-comparator .pec-dialog{max-width:960px;width:calc(100% - 32px);max-height:calc(100% - 32px);padding:24px;border:1px solid var(--pec-border);border-radius:16px;background:var(--pec-white);color:var(--pec-ink);font-family:inherit}
+.pec-comparator .pec-dialog::backdrop{background:rgba(0,0,0,.25)}
+.pec-comparator .pec-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.pec-comparator .pec-table-scroll{overflow:auto;max-width:100%;border:1px solid var(--pec-border);border-radius:8px}.pec-comparator .pec-compare-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.pec-comparator .pec-compare-table th,.pec-comparator .pec-compare-table td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--pec-border);min-width:144px}
+.pec-comparator .pec-compare-table thead{background:var(--pec-ink);color:var(--pec-white)}.pec-comparator .pec-compare-table tbody tr:nth-child(even){background:var(--pec-bg)}
+@media(max-width:1023px){.pec-comparator .pec-layout{grid-template-columns:224px minmax(0,1fr)}.pec-comparator .pec-card-top{grid-template-columns:1fr}.pec-comparator .pec-price{text-align:left}.pec-comparator .pec-price .pec-primary{width:100%}}
+@media(max-width:767px){.pec-comparator .pec-layout{grid-template-columns:1fr}.pec-comparator .pec-mobile-filter{display:block;width:100%;margin-bottom:16px}.pec-comparator .pec-filters:not(.pec-filters-open){display:none}.pec-comparator .pec-card{padding:16px}.pec-comparator .pec-reference{padding:16px;flex-direction:column}.pec-comparator .pec-toolbar{align-items:start}.pec-comparator .pec-sort{width:100%}.pec-comparator .pec-specs{grid-template-columns:1fr 1fr}.pec-comparator .pec-tray{bottom:8px;padding:12px 16px}.pec-comparator .pec-tray-actions{width:100%}.pec-comparator .pec-dialog{padding:16px}.pec-comparator .pec-dialog-head{align-items:start}}
+@media(prefers-reduced-motion:reduce){.pec-comparator *{scroll-behavior:auto}}
+</style>
+<section id="pec-comparator" class="pec-comparator" aria-labelledby="pec-results-title">
+  <p class="pec-notice"><strong>Catalogo di riferimento: 6 luglio 2026.</strong> Prezzi e disponibilità devono essere confermati prima dell’attivazione. Le stime includono <strong>solo energia e quota fissa</strong>: sono esclusi trasporto, oneri, accise, IVA ed eventuali altre componenti.</p>
+  <button id="pec-filter-toggle" class="pec-mobile-filter" type="button" aria-expanded="false" aria-controls="pec-filters">Filtra le offerte</button>
+  <div class="pec-layout">
+    <aside id="pec-filters" class="pec-filters" aria-labelledby="pec-filters-title">
+      <h3 id="pec-filters-title">Le tue preferenze</h3>
+      <form id="pec-filter-form">
+        <label class="pec-filter-field" for="pec-pricing">Tipo di prezzo<select id="pec-pricing"><option value="all">Fisso e indicizzato</option><option value="fisso">Solo prezzo fisso</option><option value="variabile">Solo indicizzato</option></select></label>
+        <label class="pec-filter-field" for="pec-supplier">Fornitore<select id="pec-supplier"><option value="all">Tutti i fornitori</option></select></label>
+        <label class="pec-filter-field" for="pec-provider-limit">Offerte per fornitore<select id="pec-provider-limit"><option value="1">1</option><option value="2" selected>2</option><option value="all">Tutte</option></select></label>
+        <label class="pec-filter-field" for="pec-index"><span id="pec-index-title">PUN di riferimento (€/kWh)</span><input id="pec-index" type="number" min="0" max="10" step="0.00001" value="0.1195" inputmode="decimal" aria-describedby="pec-index-help"></label>
+        <p id="pec-index-help" class="pec-small">Assunzione del catalogo, non indice aggiornato. Modificala per simulare l’effetto sulle offerte indicizzate.</p>
+        <p><label class="pec-checkbox"><input id="pec-partner" type="checkbox">Solo partner Papernest</label></p>
+        <button type="reset">Azzera i filtri</button>
+      </form>
+      <details class="pec-filter-help"><summary>Quali condizioni non sono disponibili?</summary><p>Il catalogo non specifica bonus, durata, garanzia di prezzo, valutazioni, certificazioni verdi o copertura territoriale. Non usiamo questi dati per filtrare o ordinare. Verificali nelle condizioni del fornitore.</p></details>
+      <p class="pec-small pec-filter-help">L’ordine dipende dal criterio scelto. La priorità commerciale del catalogo non modifica la classifica dei prezzi.</p>
+    </aside>
+    <div class="pec-results">
+      <div class="pec-reference"><div><strong id="pec-profile-summary">Luce · 2.500 kWh/anno</strong><p id="pec-baseline-summary">Aggiungi la tua spesa per energia e quota fissa per vedere la differenza.</p></div><div><span class="pec-small">Visualizza la stima</span><div class="pec-period" role="group" aria-label="Periodo della stima"><button id="pec-monthly" type="button" aria-pressed="true">Mensile</button><button id="pec-yearly" type="button" aria-pressed="false">Annuale</button></div></div></div>
+      <div class="pec-toolbar"><div><h2 id="pec-results-title" tabindex="-1">Le offerte per te</h2><p id="pec-count" class="pec-small" role="status" aria-live="polite">Caricamento del catalogo…</p></div><label class="pec-sort" for="pec-sort">Ordina per<select id="pec-sort"><option value="cost">Stima annua: crescente</option><option value="unit">Prezzo energia: crescente</option><option value="fee">Quota fissa: crescente</option><option value="supplier">Fornitore: A–Z</option><option value="supplier-desc">Fornitore: Z–A</option></select></label></div>
+      <div id="pec-cards" class="pec-cards"></div>
+      <div id="pec-empty" class="pec-empty" hidden><h3>Nessuna offerta con questi filtri</h3><p>Prova a scegliere tutti i fornitori o un altro tipo di prezzo.</p><button id="pec-empty-reset" type="button">Azzera i filtri</button></div>
+      <div class="pec-load"><button id="pec-load-more" type="button" hidden>Mostra altre offerte</button><button id="pec-load-all" type="button" hidden>Mostra tutte</button></div>
+      <p id="pec-result-note" class="pec-small">La stima mensile è la stima annua divisa per 12: non è una rata concordata con il fornitore. Per le offerte indicizzate il valore futuro dell’indice non è noto.</p>
+    </div>
+  </div>
+  <div id="pec-tray" class="pec-tray" hidden><p id="pec-tray-label" role="status" aria-live="polite"></p><div class="pec-tray-actions"><button id="pec-open-compare" class="pec-primary" type="button" disabled>Confronta le selezionate</button><button id="pec-clear-compare" type="button">Svuota</button></div></div>
+  <p id="pec-message" role="status" aria-live="polite" class="pec-small"></p>
+  <div class="pec-methodology">
+    <h2>Un confronto che puoi leggere fino in fondo</h2>
+    <details><summary>Come vengono calcolate e ordinate le stime?</summary><p>La stima annua è il consumo annuo moltiplicato per il prezzo energia, più 12 quote fisse mensili. Per il prezzo indicizzato usiamo l’indice di riferimento scelto più lo spread del catalogo. Le perdite di rete e altre componenti eventualmente fatturate separatamente non vengono aggiunte. L’ordine iniziale è per stima annua crescente, con un massimo di due offerte per fornitore. Se modifichi il consumo o l’indice, la classifica viene ricalcolata.</p><p>Non sono disponibili importi o condizioni dei bonus: nessun bonus viene sottratto. La differenza rispetto alla tua spesa è mostrata soltanto se inserisci un importo riferito alle stesse componenti.</p></details>
+    <details><summary>Queste offerte coprono tutto il mercato?</summary><p>No. Il confronto usa una selezione di offerte italiane presenti nel catalogo di riferimento, nella versione del 6 luglio 2026. Non è il Portale Offerte ARERA e non garantisce la disponibilità attuale. Il CAP serve come riferimento del tuo profilo; il catalogo non consente di verificare la copertura locale.</p></details>
+    <details><summary>Cosa significa “Partner Papernest”?</summary><p>Il badge riprende l’indicazione commerciale del catalogo. Le offerte vengono ordinate secondo il criterio che selezioni, senza usare il punteggio commerciale del fornitore. Il pulsante “Verifica condizioni” apre la pagina Papernest associata all’offerta o il percorso di confronto generale: non sottoscrive un contratto.</p></details>
+    <details><summary>Cosa devo controllare prima di scegliere?</summary><p>Controlla disponibilità, prezzo aggiornato, durata delle condizioni economiche, modalità di pagamento, bonus ed eventuali vincoli nella Scheda Sintetica e nelle Condizioni Tecniche Economiche del fornitore. Per il totale della bolletta servono anche le componenti escluse da queste stime.</p></details>
+  </div>
+  <dialog id="pec-compare-dialog" class="pec-dialog" aria-labelledby="pec-compare-title"><div class="pec-dialog-head"><h2 id="pec-compare-title">Le offerte a confronto</h2><button id="pec-close-compare" type="button" aria-label="Chiudi il confronto" autofocus>Chiudi</button></div><p class="pec-small">Stesso consumo e stesso indice. Tutti gli importi includono soltanto energia e quota fissa.</p><div id="pec-comparison" class="pec-table-scroll" tabindex="0" role="region" aria-label="Tabella di confronto offerte"></div></dialog>
+  <noscript><p>Il comparatore richiede JavaScript. <a href="https://www.papernest.it/luce-gas/compara/">Consulta le offerte con Papernest</a>.</p></noscript>
+</section>
+<script>
+(function () {
+  'use strict';
+  // PEC_CATALOG_START
+  var catalog = [
+  {
+    "id": "engie-punto-fisso-gas-gas",
+    "supplier": "Engie",
+    "name": "Punto Fisso Gas",
+    "service": "gas",
+    "pricing": "fisso",
+    "unitPrice": 0.4645,
+    "monthlyFee": 7.0,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/",
+    "sourceRow": 28
+  },
+  {
+    "id": "engie-vedo-chiaro-smile-gas-gas",
+    "supplier": "Engie",
+    "name": "Vedo Chiaro Smile Gas",
+    "service": "gas",
+    "pricing": "variabile",
+    "unitPrice": 0.5718,
+    "monthlyFee": 11.5,
+    "spread": 0.07,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/",
+    "sourceRow": 25
+  },
+  {
+    "id": "engie-gas-fisso-12-mesi-gas",
+    "supplier": "Engie",
+    "name": "Gas Fisso 12 mesi",
+    "service": "gas",
+    "pricing": "fisso",
+    "unitPrice": 0.57,
+    "monthlyFee": 13.25,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/",
+    "sourceRow": 27
+  },
+  {
+    "id": "engie-punto-fisso-luce-luce",
+    "supplier": "Engie",
+    "name": "Punto Fisso Luce",
+    "service": "luce",
+    "pricing": "fisso",
+    "unitPrice": 0.1186,
+    "monthlyFee": 6.0,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/",
+    "sourceRow": 24
+  },
+  {
+    "id": "engie-resti-risparmi-luce-luce",
+    "supplier": "Engie",
+    "name": "Resti&Risparmi Luce",
+    "service": "luce",
+    "pricing": "fisso",
+    "unitPrice": 0.123,
+    "monthlyFee": 12.42,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/",
+    "sourceRow": 26
+  },
+  {
+    "id": "engie-vedo-chiaro-smile-luce-luce",
+    "supplier": "Engie",
+    "name": "Vedo Chiaro Smile Luce",
+    "service": "luce",
+    "pricing": "variabile",
+    "unitPrice": 0.1345,
+    "monthlyFee": 11.5,
+    "spread": 0.015,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/engie/offerte/",
+    "sourceRow": 23
+  },
+  {
+    "id": "illumia-gas-flex-gas",
+    "supplier": "Illumia",
+    "name": "Gas Flex",
+    "service": "gas",
+    "pricing": "variabile",
+    "unitPrice": 0.5518,
+    "monthlyFee": 7.0,
+    "spread": 0.05,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 44
+  },
+  {
+    "id": "illumia-energia-lunga-gas-easy-gas",
+    "supplier": "Illumia",
+    "name": "Energia Lunga Gas Easy",
+    "service": "gas",
+    "pricing": "fisso",
+    "unitPrice": 0.52,
+    "monthlyFee": 12.0,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 43
+  },
+  {
+    "id": "illumia-luce-flex-luce",
+    "supplier": "Illumia",
+    "name": "Luce Flex",
+    "service": "luce",
+    "pricing": "variabile",
+    "unitPrice": 0.1195,
+    "monthlyFee": 7.0,
+    "spread": 0.0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 42
+  },
+  {
+    "id": "illumia-energia-lunga-luce-easy-luce",
+    "supplier": "Illumia",
+    "name": "Energia Lunga Luce Easy",
+    "service": "luce",
+    "pricing": "fisso",
+    "unitPrice": 0.118,
+    "monthlyFee": 12.0,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 41
+  },
+  {
+    "id": "iren-iren-10x3-gas-variabile-gas",
+    "supplier": "Iren",
+    "name": "Iren 10x3 Gas Variabile",
+    "service": "gas",
+    "pricing": "variabile",
+    "unitPrice": 0.7318,
+    "monthlyFee": 13.0,
+    "spread": 0.23,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/",
+    "sourceRow": 12
+  },
+  {
+    "id": "iren-iren-quick-web-gas-top-gas",
+    "supplier": "Iren",
+    "name": "Iren Quick Web Gas Top",
+    "service": "gas",
+    "pricing": "fisso",
+    "unitPrice": 0.47,
+    "monthlyFee": 12.0,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/",
+    "sourceRow": 14
+  },
+  {
+    "id": "iren-iren-revolution-spese-protette-gas-prezzo-fisso-gas",
+    "supplier": "Iren",
+    "name": "Iren Revolution Spese Protette Gas Prezzo Fisso",
+    "service": "gas",
+    "pricing": "fisso",
+    "unitPrice": 0.565,
+    "monthlyFee": 13.5,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/",
+    "sourceRow": 13
+  },
+  {
+    "id": "iren-iren-quick-luce-web-top-luce",
+    "supplier": "Iren",
+    "name": "Iren Quick Luce Web Top",
+    "service": "luce",
+    "pricing": "fisso",
+    "unitPrice": 0.114,
+    "monthlyFee": 12.25,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/",
+    "sourceRow": 8
+  },
+  {
+    "id": "iren-iren-10x3-luce-verde-variabile-luce",
+    "supplier": "Iren",
+    "name": "Iren 10x3 Luce Verde Variabile",
+    "service": "luce",
+    "pricing": "variabile",
+    "unitPrice": 0.1527,
+    "monthlyFee": 13.25,
+    "spread": 0.0332,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/",
+    "sourceRow": 6
+  },
+  {
+    "id": "iren-iren-revolution-salute-prezzo-fisso-luce",
+    "supplier": "Iren",
+    "name": "Iren Revolution Salute Prezzo Fisso",
+    "service": "luce",
+    "pricing": "fisso",
+    "unitPrice": 0.1565,
+    "monthlyFee": 13.75,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/fornitori-energia-elettrica/iren/offerte/",
+    "sourceRow": 7
+  },
+  {
+    "id": "magis-mia-gas-plus-gas",
+    "supplier": "Magis",
+    "name": "Mia Gas Plus",
+    "service": "gas",
+    "pricing": "variabile",
+    "unitPrice": 0.6618,
+    "monthlyFee": 13.0,
+    "spread": 0.16,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 33
+  },
+  {
+    "id": "magis-mia-gas-fix-plus-gas",
+    "supplier": "Magis",
+    "name": "Mia Gas Fix Plus",
+    "service": "gas",
+    "pricing": "fisso",
+    "unitPrice": 0.513,
+    "monthlyFee": 12.5,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 34
+  },
+  {
+    "id": "magis-mia-luce-fix-plus-luce",
+    "supplier": "Magis",
+    "name": "Mia Luce Fix Plus",
+    "service": "luce",
+    "pricing": "fisso",
+    "unitPrice": 0.138,
+    "monthlyFee": 12.5,
+    "spread": 0,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 32
+  },
+  {
+    "id": "magis-mia-luce-plus-luce",
+    "supplier": "Magis",
+    "name": "Mia Luce Plus",
+    "service": "luce",
+    "pricing": "variabile",
+    "unitPrice": 0.1525,
+    "monthlyFee": 13.0,
+    "spread": 0.033,
+    "partner": true,
+    "cta": "https://www.papernest.it/luce-gas/compara/",
+    "sourceRow": 31
+  }
+];
+  // PEC_CATALOG_END
+  var root = document.getElementById('pec-comparator');
+  var form = document.getElementById('pec-profile');
+  if (!root || !form || root.dataset.initialized) return;
+  root.dataset.initialized = 'true';
+  function byId(id) { return document.getElementById('pec-' + id); }
+  var number = new Intl.NumberFormat('it-IT', {maximumFractionDigits:5});
+  var money = new Intl.NumberFormat('it-IT', {style:'currency',currency:'EUR'});
+  var state = {service:'luce',usage:2500,cap:'',baseline:null,index:0.1195,period:'month',visible:6,selected:[]};
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function cents(value) { return Math.round((value + Number.EPSILON) * 100) / 100; }
+  function unit(offer) { return offer.pricing === 'variabile' ? state.index + offer.spread : offer.unitPrice; }
+  function cost(offer) { return cents(unit(offer) * state.usage + offer.monthlyFee * 12); }
+  function priceLabel(offer) {
+    var suffix = state.service === 'luce' ? ' €/kWh' : ' €/Smc';
+    return offer.pricing === 'variabile' ? (state.service === 'luce' ? 'PUN' : 'PSV') + ' + ' + number.format(offer.spread) + suffix : number.format(offer.unitPrice) + suffix;
+  }
+  function append(parent, nodes) { nodes.forEach(function (node) { parent.appendChild(node); }); }
+  function syncUrl(push) {
+    var url = new URL(window.location.href);
+    [['pec_service',state.service],['pec_usage',state.usage],['pec_cap',state.cap],['pec_period',state.period]].forEach(function(pair) {
+      if (pair[1] === '') url.searchParams.delete(pair[0]); else url.searchParams.set(pair[0],pair[1]);
+    });
+    // The user's expenditure stays in memory and never enters the URL.
+    window.history[push ? 'pushState' : 'replaceState'](null,'',url);
+  }
+  function readUrl() {
+    var params = new URL(window.location.href).searchParams;
+    state.service = params.get('pec_service') === 'gas' ? 'gas' : 'luce';
+    var usage = Number(params.get('pec_usage'));
+    state.usage = Number.isInteger(usage) && usage >= 1 && usage <= 100000 ? usage : (state.service === 'gas' ? 1400 : 2500);
+    var cap = params.get('pec_cap') || '';
+    state.cap = cap.length === 5 && !/[^0-9]/.test(cap) ? cap : '';
+    state.period = params.get('pec_period') === 'year' ? 'year' : 'month';
+    state.index = state.service === 'gas' ? 0.5018 : 0.1195;
+    byId('service').value = state.service;
+    byId('usage').value = state.usage;
+    byId('cap').value = state.cap;
+    byId('index').value = state.index;
+    updateUnit();
+  }
+  function updateUnit() {
+    byId('unit').textContent = state.service === 'gas' ? '(Smc)' : '(kWh)';
+    byId('index-title').textContent = state.service === 'gas' ? 'PSV di riferimento (€/Smc)' : 'PUN di riferimento (€/kWh)';
+  }
+  function resetFilters() {
+    byId('pricing').value = 'all';byId('supplier').value = 'all';byId('provider-limit').value = '2';byId('partner').checked = false;
+    state.index = state.service === 'gas' ? 0.5018 : 0.1195;
+    byId('index').value = state.index;byId('sort').value = 'cost';state.visible = 6;
+    render();
+  }
+  function matches() {
+    var entries = catalog.filter(function(o) {
+      return o.service === state.service && (byId('pricing').value === 'all' || o.pricing === byId('pricing').value) && (byId('supplier').value === 'all' || o.supplier === byId('supplier').value) && (!byId('partner').checked || o.partner);
+    });
+    var sort = byId('sort').value;
+    entries.sort(function(a,b) {
+      var delta = sort === 'unit' ? unit(a)-unit(b) : sort === 'fee' ? a.monthlyFee-b.monthlyFee : sort === 'supplier' ? a.supplier.localeCompare(b.supplier,'it') : sort === 'supplier-desc' ? b.supplier.localeCompare(a.supplier,'it') : cost(a)-cost(b);
+      return delta || cost(a)-cost(b) || a.id.localeCompare(b.id);
+    });
+    var counts = {};var limit = byId('provider-limit').value;
+    return entries.filter(function(o) { counts[o.supplier] = (counts[o.supplier] || 0)+1;return limit === 'all' || counts[o.supplier] <= Number(limit); });
+  }
+  function details(offer) {
+    var box = el('details','pec-details');
+    box.appendChild(el('summary','', 'Dettaglio della stima e condizioni'));
+    var table = el('table','pec-breakdown');
+    var caption = el('caption','pec-small','Componenti annue considerate');table.appendChild(caption);
+    var body = el('tbody');
+    [['Energia: '+number.format(state.usage)+' × '+number.format(unit(offer)),money.format(cents(unit(offer)*state.usage))],['Quota fissa: 12 × '+money.format(offer.monthlyFee),money.format(cents(offer.monthlyFee*12))],['Bonus','Non specificati; non sottratti'],['Stima annua parziale',money.format(cost(offer))]].forEach(function(row) {
+      var tr=el('tr');var th=el('th','',row[0]);th.scope='row';append(tr,[th,el('td','',row[1])]);body.appendChild(tr);
+    });table.appendChild(body);box.appendChild(table);
+    box.appendChild(el('p','pec-small',offer.pricing === 'variabile' ? 'Indice ipotizzato: '+number.format(state.index)+(state.service==='luce'?' €/kWh':' €/Smc')+'. Il prezzo futuro può cambiare; questa non è una previsione.' : 'Prezzo energia fisso nel catalogo. Durata e perimetro della garanzia non specificati.'));
+    box.appendChild(el('p','pec-small','Durata, recesso, certificazione verde e bonus: da verificare. Trasporto, oneri, imposte e altre voci eventualmente separate sono esclusi.'));
+    box.appendChild(el('p','pec-small','Catalogo di riferimento 06/07/2026. Disponibilità attuale e copertura del CAP da confermare.'));
+    return box;
+  }
+  function card(offer, rank) {
+    var article = el('article','pec-card');article.dataset.offerId=offer.id;
+    var top=el('div','pec-card-top');var info=el('div');var provider=el('div','pec-provider');
+    var mark=el('span','pec-mark',offer.supplier.slice(0,2).toUpperCase());mark.setAttribute('aria-hidden','true');
+    var heading=el('div');var title=el('h3','',offer.supplier);title.id='pec-offer-'+offer.id;article.setAttribute('aria-labelledby',title.id);
+    append(heading,[title,el('p','pec-offer-name',offer.name)]);append(provider,[mark,heading]);info.appendChild(provider);
+    var tags=el('div','pec-tags');tags.appendChild(el('span','pec-tag',offer.pricing==='fisso'?'Prezzo fisso':'Prezzo indicizzato'));
+    if(offer.partner)tags.appendChild(el('span','pec-tag pec-tag-partner','Partner Papernest'));
+    if(rank===0 && byId('sort').value==='cost')tags.appendChild(el('span','pec-tag','Stima più bassa tra le offerte filtrate'));
+    info.appendChild(tags);var specs=el('dl','pec-specs');
+    [['Prezzo energia',priceLabel(offer)],['Quota fissa',money.format(offer.monthlyFee)+'/mese']].forEach(function(pair){var item=el('div');append(item,[el('dt','',pair[0]),el('dd','',pair[1])]);specs.appendChild(item);});info.appendChild(specs);
+    var price=el('div','pec-price');price.appendChild(el('span','pec-price-value',money.format(state.period==='month'?cost(offer)/12:cost(offer))));
+    price.appendChild(el('span','pec-price-label',state.period==='month'?'al mese · energia + quota fissa':'all’anno · energia + quota fissa'));
+    if(state.baseline!==null){var difference=cents(state.baseline-cost(offer));price.appendChild(el('span',difference>=0?'pec-difference':'pec-difference pec-higher',money.format(Math.abs(difference))+(difference>=0?' in meno/anno':' in più/anno')+' sulle componenti confrontate'));}
+    var link=el('a','pec-primary','Verifica condizioni');link.href=offer.cta;link.setAttribute('aria-label','Verifica condizioni di '+offer.name+' — '+offer.supplier);price.appendChild(link);
+    append(top,[info,price]);article.appendChild(top);
+    var footer=el('div','pec-card-footer');var label=el('label','pec-checkbox');var checkbox=el('input');checkbox.type='checkbox';checkbox.checked=state.selected.indexOf(offer.id)!==-1;checkbox.dataset.select=offer.id;checkbox.setAttribute('aria-label','Confronta '+offer.name+' di '+offer.supplier);
+    append(label,[checkbox,el('span','','Confronta questa offerta')]);append(footer,[label,el('span','pec-small','Condizioni da confermare')]);article.appendChild(footer);article.appendChild(details(offer));return article;
+  }
+  function renderTray() {
+    byId('tray').hidden=state.selected.length===0;byId('tray-label').textContent=state.selected.length+' di 3 offerte selezionate';byId('open-compare').disabled=state.selected.length<2;
+  }
+  function render() {
+    var entries=matches();var container=byId('cards');container.replaceChildren();
+    entries.slice(0,state.visible).forEach(function(o,i){container.appendChild(card(o,i));});
+    var total=catalog.filter(function(o){return o.service===state.service;}).length;
+    byId('count').textContent=entries.length+' di '+total+' offerte nel catalogo · '+Math.min(entries.length,state.visible)+' visualizzate';
+    byId('empty').hidden=entries.length!==0;byId('load-more').hidden=state.visible>=entries.length;byId('load-all').hidden=state.visible>=entries.length;
+    byId('profile-summary').textContent=(state.service==='luce'?'Luce':'Gas')+' · '+number.format(state.usage)+(state.service==='luce'?' kWh/anno':' Smc/anno')+(state.cap?' · CAP '+state.cap:'');
+    byId('baseline-summary').textContent=state.baseline===null?'Aggiungi la tua spesa per energia e quota fissa per vedere la differenza.':'Il tuo riferimento: '+money.format(state.baseline)+'/anno · solo energia e quota fissa';
+    byId('monthly').setAttribute('aria-pressed',state.period==='month');byId('yearly').setAttribute('aria-pressed',state.period==='year');renderTray();
+  }
+  form.addEventListener('submit',function(event){
+    event.preventDefault();var usage=Number(byId('usage').value);var cap=byId('cap').value.trim();var rawBaseline=byId('baseline').value;var baseline=rawBaseline===''?null:Number(rawBaseline);var error='';
+    if(!Number.isInteger(usage)||usage<1||usage>100000)error='Inserisci un consumo annuo intero tra 1 e 100.000.';
+    else if(cap && (cap.length!==5 || /[^0-9]/.test(cap)))error='Inserisci un CAP di cinque cifre, oppure lascia il campo vuoto.';
+    else if(baseline!==null && (!Number.isFinite(baseline)||baseline<0||baseline>1000000))error='Inserisci una spesa annua valida, oppure lascia il campo vuoto.';
+    byId('profile-error').textContent=error;byId('profile-error').hidden=!error;if(error)return;
+    var service=byId('service').value;var switched=service!==state.service;
+    state.service=service;state.usage=usage;state.cap=cap;state.baseline=baseline;state.visible=6;
+    if(switched){state.selected=[];resetFilters();}updateUnit();render();syncUrl(true);byId('results-title').focus();
+  });
+  byId('service').addEventListener('change',function(){byId('usage').value=byId('service').value==='gas'?1400:2500;byId('unit').textContent=byId('service').value==='gas'?'(Smc)':'(kWh)';byId('baseline').value='';});
+  byId('filter-form').addEventListener('submit',function(event){event.preventDefault();});
+  byId('filter-form').addEventListener('change',function(event){
+    if(event.target.id==='pec-index'){var value=Number(event.target.value);if(event.target.value===''||!Number.isFinite(value)||value<0||value>10){event.target.value=state.index;byId('message').textContent='L’indice deve essere compreso tra 0 e 10.';return;}state.index=value;}
+    state.visible=6;byId('message').textContent='';render();
+  });
+  byId('filter-form').addEventListener('reset',function(event){event.preventDefault();resetFilters();});byId('empty-reset').addEventListener('click',resetFilters);
+  byId('sort').addEventListener('change',function(){state.visible=6;render();});
+  byId('monthly').addEventListener('click',function(){state.period='month';render();syncUrl(true);});byId('yearly').addEventListener('click',function(){state.period='year';render();syncUrl(true);});
+  byId('load-more').addEventListener('click',function(){var old=state.visible;state.visible+=6;render();var next=byId('cards').children[old];if(next){next.tabIndex=-1;next.focus();}});byId('load-all').addEventListener('click',function(){state.visible=catalog.length;render();});
+  byId('filter-toggle').addEventListener('click',function(){var open=byId('filters').classList.toggle('pec-filters-open');this.setAttribute('aria-expanded',open);this.textContent=open?'Chiudi i filtri':'Filtra le offerte';});
+  byId('cards').addEventListener('change',function(event){var id=event.target.dataset.select;if(!id)return;
+    if(event.target.checked){if(state.selected.length===3){event.target.checked=false;byId('message').textContent='Puoi confrontare al massimo tre offerte. Rimuovine una per aggiungerne un’altra.';return;}state.selected.push(id);}else{state.selected=state.selected.filter(function(item){return item!==id;});}
+    byId('message').textContent='';renderTray();
+  });
+  byId('clear-compare').addEventListener('click',function(){state.selected=[];render();});
+  byId('open-compare').addEventListener('click',function(){
+    var offers=state.selected.map(function(id){return catalog.find(function(o){return o.id===id;});});
+    var table=el('table','pec-compare-table');var caption=el('caption','pec-small','Confronto per '+number.format(state.usage)+(state.service==='luce'?' kWh':' Smc')+'/anno');table.appendChild(caption);
+    var head=el('thead');var heading=el('tr');var corner=el('th','','Voce');corner.scope='col';heading.appendChild(corner);
+    offers.forEach(function(o){var cell=el('th','',o.supplier+' · '+o.name);cell.scope='col';heading.appendChild(cell);});head.appendChild(heading);table.appendChild(head);
+    var body=el('tbody');
+    [['Stima annua parziale',function(o){return money.format(cost(o));}],['Media mensile parziale',function(o){return money.format(cost(o)/12);}],['Prezzo energia',priceLabel],['Quota fissa mensile',function(o){return money.format(o.monthlyFee);}],['Tipo di prezzo',function(o){return o.pricing==='fisso'?'Fisso':'Indicizzato';}],['Bonus, durata e garanzia',function(){return 'Non specificati';}],['Partner Papernest',function(o){return o.partner?'Sì':'No';}],['Condizioni',function(o){var a=el('a','','Verifica condizioni');a.href=o.cta;return a;}]].forEach(function(row){var tr=el('tr');var th=el('th','',row[0]);th.scope='row';tr.appendChild(th);offers.forEach(function(o){var td=el('td');var value=row[1](o);if(typeof value==='string')td.textContent=value;else td.appendChild(value);tr.appendChild(td);});body.appendChild(tr);});
+    table.appendChild(body);byId('comparison').replaceChildren(table);byId('compare-dialog').showModal();
+  });
+  byId('close-compare').addEventListener('click',function(){byId('compare-dialog').close();});
+  window.addEventListener('popstate',function(){readUrl();state.selected=[];state.baseline=null;byId('baseline').value='';resetFilters();render();});
+  Array.from(new Set(catalog.map(function(o){return o.supplier;}))).sort().forEach(function(s){var option=el('option','',s);option.value=s;byId('supplier').appendChild(option);});
+  readUrl();render();form.querySelector('button[type=submit]').disabled=false;
+}());
+</script>
