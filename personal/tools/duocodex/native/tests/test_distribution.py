@@ -226,6 +226,30 @@ class ReleaseTests(unittest.TestCase):
                 (source / 'codex-rs/Cargo.lock').write_text('fabricated\n')
                 with self.assertRaisesRegex(ValueError, 'Unexpected patched'): build.validate_source_changes(source)
 
+    def test_source_validation_ignores_caller_cwd_inside_unrelated_repository(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root / 'source'; (source / 'codex-rs').mkdir(parents=True)
+            (source / 'codex-rs/Cargo.lock').write_text('[[package]]\nname = "local"\nversion = "0.0.0"\n')
+            (source / 'feature.txt').write_text('original\n')
+            def git(directory, *args):
+                return subprocess.check_output(['git', '-C', str(directory), *args], stderr=subprocess.DEVNULL)
+            git(source, 'init'); git(source, 'add', '.')
+            git(source, '-c', 'user.name=Synthetic', '-c', 'user.email=synthetic@example.invalid', 'commit', '-m', 'baseline')
+            (source / 'feature.txt').write_text('patched\n'); patch_bytes = git(source, 'diff', '--binary')
+            resources = root / 'resources'; resources.mkdir()
+            (resources / 'upstream.patch').write_bytes(patch_bytes)
+            (resources / 'upstream.json').write_text(json.dumps({'tag':'rust-v0.162.1'}))
+            unrelated = root / 'unrelated'; (unrelated / 'nested').mkdir(parents=True); git(unrelated, 'init')
+            previous = os.getcwd(); os.chdir(unrelated / 'nested')
+            try:
+                with patch.object(build, 'HERE', resources):
+                    build.normalize_workspace_lock(source)
+                    build.validate_source_changes(source)
+                    (source / 'feature.txt').write_text('patched\nextra dirty edit\n')
+                    with self.assertRaisesRegex(ValueError, 'Unexpected patched'): build.validate_source_changes(source)
+            finally:
+                os.chdir(previous)
+
     def test_wrapper_pins_physical_release_before_pointer_changes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); old = self.make_release(root, 'old'); new = self.make_release(root, 'new')
