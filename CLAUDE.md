@@ -43,53 +43,17 @@ Tre stage nuovi (gli altri esistono già altrove nel repo):
 
 ## 2. Simplicity First
 
-**Minimum code that solves the problem. Nothing speculative.**
-
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+**Minimum code that solves the problem. Nothing speculative.** No unrequested features, single-use abstractions, "configurability", or error handling for impossible scenarios. 200 lines that could be 50 → rewrite. Test: would a senior engineer call it overcomplicated?
 
 ## 3. Surgical Changes
 
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
+**Touch only what you must. Clean up only your own mess.** Don't "improve" adjacent code/comments/formatting or refactor what isn't broken; match existing style. Unrelated dead code → mention, don't delete. Remove only orphans YOUR change created. Test: every changed line traces to the request.
 
 ## 4. Goal-Driven Execution
 
-**Define success criteria. Loop until verified.**
+**Define success criteria. Loop until verified.** Turn tasks into verifiable goals ("add validation" → tests for invalid inputs, then pass; "fix bug" → reproducing test, then pass; "refactor" → tests pass before and after). Multi-step → brief plan, each step `→ verify: [check]`. Strong criteria let you loop alone; weak ones ("make it work") need constant clarification.
 
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+**Guidelines working if:** fewer unnecessary diff lines, fewer overcomplication rewrites, clarifying questions before implementation not after mistakes.
 
 ## Chi lavora qui
 
@@ -104,10 +68,11 @@ Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via G
 ```
 work/seo/       → progetti Papernest SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit, internal-linking) — era work/ root fino al 2026-07-06
 work/growth/    → nuovo ruolo growth (da lug 2026), mercato FR — entry point `work/growth/CLAUDE.md`: paid-daily/ (dashboard live, progetto principale), paid-profitability/, appsflyer/, app-needs/, ppc_weekly/
-personal/       → skills/ riutilizzabili, tools/ (memory-mcp), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), health-hub/ (GRILL_LOG.md), agents/, context/, Sanfilippo/, 29/
+personal/       → skills/ riutilizzabili, tools/ (memory-mcp, duocodex = prototipo client Codex 2 account, auth fuori git), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), health-hub/ (GRILL_LOG.md), agents/, context/, Sanfilippo/, 29/
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
 jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
+portfolio/      → CV/candidature, repo `.git` proprio + CLAUDE.md, gitignored — non committare
 find-job/       → job-hunt personale (LinkedIn positioning + draft). Entry point `positioning-lock.md` (locked via grill-me 2026-07-01): i draft DEVONO rispettarlo — no metriche inventate, no numeri papernest specifici
 ```
 
@@ -188,23 +153,9 @@ Nota husk demoliti 2026-06-09: top-level `work/seo/outreach-publishers/` e `work
 
 ## Setup
 
-Python 3.9+ (macchine correnti 3.14.x, Flask/scraping compatibili). macOS richiede `--break-system-packages` per `pip install` globale (PEP 668) — preferire venv.
+Python 3.9+ (macchine correnti 3.14.x). Deps → `requirements.txt` locale (autorevoli: `work/seo/sentiment-energia/`, `work/seo/recensioni-sentiment/`, `work/seo/new-off-page/outreach-publishers/backend/`, `work/seo/x or Y/`) o CLAUDE.md locale. Verifica globale solo se lo script le importa: `python3 -c "import xlsxwriter, lxml, httpx, bs4, requests"`.
 
-```bash
-python3 -c "import xlsxwriter, lxml, httpx, bs4, requests; print('OK')"   # solo se script li usa
-python3 -c "import graphify" 2>/dev/null && echo "graphify OK" || echo "MISSING: pip install graphifyy"
-```
-
-`requirements.txt` per-progetto (autorevoli): `work/seo/sentiment-energia/`, `work/seo/recensioni-sentiment/`, `work/seo/new-off-page/outreach-publishers/backend/`, `work/seo/x or Y/`. Altre deps → CLAUDE.md locale.
-
-### Gotchas comuni
-
-- `ModuleNotFoundError` → controlla `requirements.txt` locale, usa venv (`python3 -m venv .venv && source .venv/bin/activate`)
-- `pip install` su macOS → richiede `--break-system-packages` per global, meglio venv
-- `import graphify` fallisce → pacchetto si chiama `graphifyy` (doppia y), non `graphify`
-- Path con spazio (`work/seo/x or Y/`) → SEMPRE quotare: `cd "work/seo/x or Y/"`
-- `.tmp/` mancante in pipeline → rieseguire step precedente, non è committata
-- Snapshot ARERA date legacy `DD-M-YYYY` → auto-normalizzato a `YYYY-MM-DD` da pre-flight (ADR 2026-05-19)
+Gotchas: `ModuleNotFoundError` / `pip install` su macOS (PEP 668) → venv (`python3 -m venv .venv && source .venv/bin/activate`), global solo con `--break-system-packages`. `import graphify` fallisce → pacchetto `graphifyy` (doppia y). Path con spazio → quotare (`cd "work/seo/x or Y/"`).
 
 ## Dipendenze cross-progetto
 
@@ -217,9 +168,9 @@ Routing skill → **`personal/skills/ROUTING.md`** (trigger keyword → skill + 
 - `work/seo/skills/arera-comparator/` opera su snapshot in `work/seo/arera/`
 - `work/seo/costanti/` legge snapshot ARERA da `work/seo/arera/[date]/` (formato canonical `YYYY-MM-DD`, es. `2026-05-18`; legacy `DD-M-YYYY` auto-normalizzato dalla pipeline pre-flight, vedi ADR `2026-05-19_costanti-snapshot-date-yyyymmdd.md`) per CSV WP costanti (fuori repo)
 - `work/seo/compara_podi/build_best_offers.py` riusa i parser deterministici `work/seo/costanti/lib` (`load_snapshot`) + snapshot `work/seo/arera/[date]/` come fonte ARERA unica. Stima mensile = metodologia pagine podio (luce `kWh*200 + quota_fissa/12`, gas `Smc*80 + quota_fissa/12`)
-- `work/seo/new-off-page/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io. Stack `flask`+`gunicorn`+`orjson`+`Flask-Compress`+`brotli`. Perf: orjson+compress+etag+batched audit (commit `e1470c5`). `work/seo/new-off-page/outreach-engine/` userà API invece di `data.json` (refactor Fase 5)
-- `work/seo/new-off-page/OFFPAGE-SKILLS/PR/` — engine outreach topic-driven, distinto da `outreach-publishers` (DB contatti noti): PR SCOPRE giornalisti nuovi. Legge `data.json` per `dr_lookup.json` (tie-breaker DR). Pilot per topic in subdir `NUCLEARE/`, `CHAMPIONS/`, `CONDIZIONATORI/` (+ `FRA/` = articolo-report PDF self-contained, non discovery — vedi tabella progetti)
-- `work/seo/fix-revamp-acq/a2a/` — ex `work/seo/a2a-seo-audit/` (migrato 2026-05-28). Output SERP audit 2026-05-05 (21 keyword, 4 nuove pagine). Snapshot riusabile da off-page/x-or-y
+- `work/seo/new-off-page/outreach-publishers/` — backend Flask+SQLite LIVE su Fly.io (gunicorn + orjson/Flask-Compress/etag, commit `e1470c5`). `outreach-engine/` userà la sua API invece di `data.json` (refactor Fase 5)
+- `work/seo/new-off-page/OFFPAGE-SKILLS/PR/` — SCOPRE giornalisti nuovi per topic (≠ `outreach-publishers` = DB contatti noti); legge `data.json` per `dr_lookup.json`. Topic/subdir → PROJECTS.md
+- `work/seo/fix-revamp-acq/a2a/` (ex `a2a-seo-audit/`) — snapshot SERP audit 2026-05-05 riusabile da off-page/x-or-y
 
 ## Testing & Contract Check
 
@@ -230,43 +181,18 @@ Nessun test runner globale: ogni gruppo di test vive accanto al codice che valid
 2. Test del progetto specifico → CLAUDE.md locale
 3. Esegui pipeline
 
-**Contract checks** (`work/seo/skills/contract-checks/`) — eseguire prima di pipeline su dati cross-progetto:
-
-```bash
-python3 work/seo/skills/contract-checks/run_all.py              # tutti i check
-python3 work/seo/skills/contract-checks/check_link_pool.py      # link_pool.md
-python3 work/seo/skills/contract-checks/check_outreach_data.py  # data.json
-python3 work/seo/skills/contract-checks/check_page_registry.py  # page_registry.md
-python3 work/seo/skills/contract-checks/check_routing.py        # ROUTING.md
-```
+**Contract checks** (`work/seo/skills/contract-checks/`) — `python3 work/seo/skills/contract-checks/run_all.py` (tutti) oppure singoli `check_link_pool.py` (link_pool.md), `check_outreach_data.py` (data.json), `check_page_registry.py` (page_registry.md), `check_routing.py` (ROUTING.md).
 
 **Gate pre-commit (portante)**: `run_all.py` esce `1` su FAIL (commit bloccato) / `0` su WARN (passa con avviso). Enforcement via hook versionato `.githooks/pre-commit` — attivare 1 volta per laptop: `git config core.hooksPath .githooks` (verifica: `git config core.hooksPath` deve stampare `.githooks`; se punta a `.git/hooks` il gate è disattivo). Bypass d'emergenza: `git commit --no-verify`. Semantica FAIL/WARN → `CONTEXT.md` § "Contract check". Vedi `.githooks/README.md`.
 
-**Regression test** dopo modifiche al codice relativo:
+Altri comandi frequenti:
 
 ```bash
-python3 work/seo/skills/input-sanitizer/tests/run_tests.py      # 8 sample (7 malicious + 1 clean)
+python3 work/seo/skills/input-sanitizer/tests/run_tests.py   # regression sanitizer: 8 sample (7 malicious + 1 clean)
+cd work/seo/pun-forecast && python3 run_all.py && python3 -m pytest tests/   # pipeline → dashboard.json; serve con python3 -m http.server
 ```
 
-**Backend outreach-publishers** — dev locale + test:
-
-```bash
-cd work/seo/new-off-page/outreach-publishers/backend
-pip install -r requirements.txt
-python3 app.py                                              # dev server
-python3 -m pytest tests/                                    # test suite (se presente)
-```
-
-**pun-forecast** — pipeline + test suite:
-
-```bash
-cd work/seo/pun-forecast
-python3 run_all.py                                          # pipeline end-to-end (genera dashboard.json)
-python3 -m pytest tests/                                    # test suite completa
-python3 -m http.server                                      # serve dashboard.html
-```
-
-Test per-progetto → CLAUDE.md locale. Niente CI: i test girano in locale a discrezione di chi modifica.
+Backend outreach-publishers (dev server + pytest) → `work/seo/new-off-page/outreach-publishers/CLAUDE.md`. Test per-progetto → CLAUDE.md locale. Niente CI: i test girano in locale a discrezione di chi modifica.
 
 **Singolo test** (debug mirato): `python3 -m pytest path/to/test_file.py::test_name -v`. Senza `pytest` installato, gli harness custom (`run_tests.py`, `run_smoke.py`) girano per-file: `python3 work/seo/skills/input-sanitizer/tests/run_tests.py`.
 
@@ -280,16 +206,7 @@ Test per-progetto → CLAUDE.md locale. Niente CI: i test girano in locale a dis
 - `.tmp/`, `__pycache__/`, `.env`, `.claude/`, `.mcp.json`, `.DS_Store`, `*.zip` → non committare (vedi `.gitignore`)
 
 ### Multi-PC sync (2 laptop via GitHub)
-**Sempre commit + push prima di chiudere il laptop**. Mai lavoro non-pushato.
-
-```bash
-# Fine sessione (obbligatorio):
-git status && git add -A && git commit -m "update: <cosa>" && git pull --rebase origin main && git push origin main
-```
-
-Inizio sessione altro PC: hook `SessionStart` fa `git pull` automatico (verifica `git status` → "up to date"; se hook fallisce → `git pull --rebase origin main`).
-
-Anti-disastro: mai modificare stesso file da 2 PC senza push intermedio. WIP > 1 sessione → branch dedicato (`git checkout -b feature/xxx`). Mai `git push --force` su `main`.
+**Sempre commit + push prima di chiudere il laptop**: `git status && git add -A && git commit -m "update: <cosa>" && git pull --rebase origin main && git push origin main`. Se il pull del hook `SessionStart` fallisce → `git pull --rebase origin main`. Mai stesso file da 2 PC senza push intermedio; WIP > 1 sessione → branch `feature/xxx`; mai `git push --force` su `main`.
 
 ### Pipeline & checkpoint
 - `.tmp/` = checkpoint tra step pipeline. Non committata, cancellabile. Se manca → rieseguire step precedente.
@@ -312,13 +229,7 @@ Naming: `YYYY-MM-DD_nome-descrittivo.md`. Header: data, tipo, contesto, perché 
 
 ## Jarvis launcher (jarvis/)
 
-Launcher mattutino. Script risolvono i path da `BASH_SOURCE` (CWD-independent). Config condivisa in `jarvis/startup.json` (committata, propagata tra i 2 laptop — `terminal.path` vuoto apposta per fallback alla root; non hardcodare path assoluti).
-
-- `jarvis/jarvis` → dashboard + tab Chrome + radio + terminale + rassegna mattutina (background, `disown`)
-- `jarvis/radio` → solo radio (URL da `startup.json`)
-- `jarvis/coffee` → rassegna HTML headless (skill morning-coffee, cached 1×/giorno). Sub-skill `whale-press` (in `personal/skills/morning-coffee/whale-press/`) filtra articoli energia IT ultimi 48h per opportunità outreach whale — distinta da `energy-press` (quella è competitive intelligence)
-
-Slash command `/jarvis /radio /coffee` = skill in `personal/skills/{jarvis,radio,coffee}/` (routes 20-22 in ROUTING.md). Sono **machine-specific**: vivono in `~/.claude/skills/` (fuori repo), vanno registrati 1 volta per laptop con `bash jarvis/install-commands.sh` poi riavvio sessione. Setup completo → `jarvis/SETUP.md`.
+`jarvis/jarvis` (dashboard + tab Chrome + radio + terminale + rassegna, background), `jarvis/radio`, `jarvis/coffee` (rassegna headless morning-coffee, cached 1×/giorno; sub-skill `whale-press` = articoli energia IT 48h per outreach, ≠ `energy-press` competitive intel). Config condivisa `jarvis/startup.json` — non hardcodare path assoluti. Slash `/jarvis /radio /coffee` = routes 20-22 ROUTING.md, machine-specific: registrare 1×/laptop con `bash jarvis/install-commands.sh`. Dettaglio → `jarvis/SETUP.md`.
 
 ## Knowledge graph (graphify-out/)
 
