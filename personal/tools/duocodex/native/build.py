@@ -36,7 +36,7 @@ def normalize_workspace_lock(source):
 def validate_source_changes(source):
     """Compare source against HEAD + only the reviewed patch and lock normalization."""
     patch = HERE / 'upstream.patch'
-    statistics = subprocess.check_output(['git', 'apply', '--numstat', str(patch)], text=True)
+    statistics = subprocess.check_output(['git', 'apply', '--numstat', str(patch)], text=True, cwd=source)
     names = {line.split('\t', 2)[2] for line in statistics.splitlines()}
     lock_name = 'codex-rs/Cargo.lock'
     allowed = names | {lock_name}
