@@ -50,3 +50,14 @@ The shared dashboard SHALL add paid cost per registration, calculated from nativ
 paid spend and AppsFlyer paid registration users on activity date. Week and Month
 views SHALL show sums for additive count metrics; ratios SHALL continue to be
 recalculated from the summed numerator and denominator rather than averaged.
+
+## Reconciliation refresh — 2026-10-06
+
+Following the complete audit and user-supplied exports, the dashboard SHALL support
+multiple daily Apple campaigns without adding attributed installs to native delivery.
+SDK test traffic SHALL be excluded. Event coverage SHALL be metric-specific: missing
+purchase exports remain unknown. Generated source-funnel and BQ cohort pages SHALL
+share the Daily run and 2026-10-04 cutoff, with explicit population reconciliation.
+User-confirmed purchases with unknown attribution SHALL remain separate from AF
+attributed revenue and ROI. The refresh SHALL preserve historical source observations
+outside replacement windows and reconcile Google daily/period delivery before deploy.

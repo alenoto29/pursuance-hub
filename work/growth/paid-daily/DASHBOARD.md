@@ -1,6 +1,6 @@
 # Paid EDL dashboard — memoria canonica
 
-**Ultimo triage completo:** 2026-08-25
+**Ultimo audit completo:** 2026-10-06
 
 **Mercato:** Francia · iOS + Android · EUR
 
@@ -34,6 +34,63 @@ Le pagine statiche coorte/funnel mantengono le rispettive date di snapshot.
 La procedura per finestre parziali è in
 `skills/paid-daily-update/references/incremental-refresh.md`. Il classifier non
 implementa il merge storico: serve uno script deterministico con report per run.
+
+## Aggiornamento 2026-10-06 — dati fino al 4 ottobre
+
+Run del **6 ottobre**, dati fino al **4 ottobre incluso**. Pipeline e riconciliazione
+Daily/funnel/coorte passate; **833 righe**, zero duplicati. Tre pagine pubblicate
+su `a31477af.paid-daily-edl-fr.pages.dev` e dominio stabile, con sei redirect Access 302.
+
+Google iOS è **invariato su richiesta esplicita dell'utente**: sorgenti native
+archiviate fino al 20 settembre, campagna in pausa dal 18. Il report aggregato
+successivo rettifica gli install da 147 a 150 sulla finestra dal 1 agosto; l'utente
+accetta che i tre install non siano applicati. Non inventare date o misure dopo la
+copertura conservata e non promuovere gli install AF tardivi a delivery nativa.
+
+Correzioni implementate e verificate (104 test + browser Day/Week/Month/mobile):
+
+- Apple supporta tutti gli export campagna daily; weekly e ad-group sono rifiutati.
+  Campagne confermate: `EDL - Search Results` e `EDL - max click`.
+- Una riga source-only di attribution non aggiunge install autorevoli quando il
+  totale nativo è già presente su altre righe dello stesso source/day.
+  Paid usa solo delivery nativa: se manca, `installs=None` e AF rimane attribution.
+  Anche i 10 install Meta storici AF non sono presentati come delivery nativa.
+- `appsflyer_sdk_test_int` esclusa su autorizzazione diretta dell'utente; Meta resta
+  in pausa e la storia nativa/manuale non viene eliminata.
+- Copertura eventi per metrica e piattaforma. Purchase assente da settembre resta
+  unknown, anche se registrazioni/credit used sono misurati. Il costo registrazione
+  usa la finestra dichiarata; ROI grafico/tabella usa i medesimi giorni revenue coperti.
+- Crediti fuori catalogo/aggregati ambigui restano unknown, mai zero acquistato.
+- Con utenti BigQuery, coorte/funnel sono generati dal medesimo run Daily e cutoff.
+  Source funnel deriva da `daily_rows`; BQ true cohort è pooled senza attribution key.
+  I bridge account spiegano le differenze fra product-wide e popolazione eleggibile.
+  D7/D30 usa denominatori con follow-up sufficiente, senza proiettare contatori AF
+  activity-date come se fossero coorti. Senza utenti BQ resta il fallback statico.
+- L'utente conferma un acquisto €4,99 il 2 settembre e uno il 13 settembre: €9,98
+  app-wide, piattaforma/source ancora non assegnate. Gli export AF recenti hanno
+  revenue zero e non contengono colonne af_purchase. Mostrare la riconciliazione
+  separata, senza aggiungere ricavi/eventi a source o ROI attribuiti.
+- Nuovo App Store copre il 4 ottobre; Play Device termina al 2 ottobre. Play Total
+  storico fino al 21 agosto resta distinto e non viene sostituito con Device.
+
+BigQuery: dataset confermato dall'utente `souscritoo-1343.edl_tables`. Il nuovo
+export inventory contiene 1.993 snapshot (1.471 ID), esattamente il controllo SQL;
+utenti 1.574 snapshot (1.137 ID). La pipeline conserva anche gli snapshot degli
+archivi precedenti. Lo schema non espone tabelle pagamento né attribution key;
+`signatories.signed_at` è firma individuale, non inventory completato: manteniamo
+la proxy `updated_at` del primo stato finalized con il relativo limite.
+
+Checkpoint locali: `.tmp/audit-2026-10-06/` (audit, note e browser) e
+`.tmp/refresh-2026-10-06/merge_refresh.py --keep-google-ios` (eccezione autorizzata;
+senza flag resta il gate sui file iOS nuovi). QA numerica e browser in
+`verify-run-results.json` e `browser-verify-results.json`.
+Fonte: audit del codice/export e conferme dirette dell'utente il 6 ottobre.
+
+Totali BQ al cutoff, riconciliati fra pagine: **1.449 inventory create, 586 firmate,
+307 primi owner firmatari**. Popolazione coorte eleggibile: 1.031 registrati e 293
+firmatari. Gli esclusi sono esplicitati nel bridge; D7 203/918, D30 192/698.
+Il modello credit used riconcilia 478 signed BQ sulla finestra 24 luglio–4 ottobre,
+contro 466 osservati AF. Queste stime non sono attribution user-level.
 
 ## Stato verificato al 2026-08-25 (storico)
 
@@ -76,7 +133,7 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 | Meta spend/impression/click | Meta Ads Manager native daily export | disponibile su iOS dal 29 luglio; righe device aggregate a campagna × giorno; Android contiene un residuo manuale dichiarato |
 | Meta install | Meta Ads Manager | non disponibile: `Results` ha indicator vuoto e non viene interpretato |
 | Google Play impression | Play Console → Statistics → `Total impressions` | disponibile fino al 21 agosto; somma delle componenti traffic-source |
-| App Store impression | App Store Connect Analytics → Impressions | disponibile fino al 23 agosto |
+| App Store impression | App Store Connect Analytics → Impressions | disponibile fino al 4 ottobre; Play Device separato fino al 2 ottobre |
 | Install attribuiti | AppsFlyer widget daily installs | disponibile; Partners daily è fallback esplicito |
 | Registrazioni, inventory, purchase, ricavi | AppsFlyer Partners daily | paid + organic, activity date |
 | Credit used osservati | AppsFlyer widget source × activity date | solo controllo di copertura contro BigQuery; le source non entrano nel modello |
@@ -146,15 +203,17 @@ Riferimenti ufficiali per le store impression:
 | `DASHBOARD.md` | questa memoria: obiettivi, verità, stato e regole |
 | `paid_daily.py` | parser, join, formule, output e shell HTML |
 | `dashboard.js` | filtri, aggregazioni e grafici browser |
+| `cohort_report.py` | funnel dallo stesso daily_rows + coorti BQ e bridge popolazioni al cutoff |
 | `references/input-contracts.md` | schema e autorità degli input |
 | `references/output-schema.md` | colonne e semantica degli output |
 | `skills/paid-daily-update/SKILL.md` | download → classify → test → pipeline → deploy → Access gate |
 | `tests/test_pipeline.py` | regressioni numeriche, privacy e HTML |
 
 `outputs/`, `.tmp/`, `.wrangler/` ed export sono locali e gitignored. Non editare mai
-`outputs/dashboard.html`: si rigenera. `static/cohort.html` e
-`static/funnel-by-source.html` sono pagine separate e non condividono automaticamente la
-freschezza della dashboard giornaliera.
+`outputs/dashboard.html`: si rigenera. `outputs/index.html` è un alias identico
+per la navigazione locale delle tre pagine. `static/cohort.html` e
+`static/funnel-by-source.html` restano solo fallback legacy quando manca product_users;
+nel run corrente le due pagine sono generate dal medesimo cutoff della Daily.
 
 ## Protocollo per ogni modifica
 

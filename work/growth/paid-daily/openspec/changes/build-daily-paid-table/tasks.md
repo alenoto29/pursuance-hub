@@ -85,3 +85,14 @@
 - [x] 8.12 Change Week and Month funnel and Product/BI count series from daily averages to sums
 - [x] 8.13 Add regression tests for the new cost formula and aggregation semantics
 - [x] 8.14 Regenerate the dashboard and visually verify Day, Week and Month
+
+## 9. Reconciliation refresh — 2026-10-06
+
+- [x] 9.1 Audit source coverage, output identity, browser aggregates and BQ control totals
+- [x] 9.2 Reject non-daily Apple exports and ingest multiple campaigns without native/AF double count
+- [x] 9.3 Exclude SDK test traffic and preserve unknown purchased credits
+- [x] 9.4 Implement metric-specific event windows and aligned registration/ROI coverage
+- [x] 9.5 Generate aggregate BQ cohort and source-funnel reports from one run and cutoff
+- [x] 9.6 Merge source history through 4 October; retain Google iOS unchanged with explicit user-authorized 3-install exception
+- [x] 9.7 Run regression suite, end-to-end pipeline and source/browser reconciliation
+- [x] 9.8 Update canonical documentation, comprehension quiz and deploy all three pages with six Access redirects

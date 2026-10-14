@@ -230,7 +230,7 @@ class PipelineTests(unittest.TestCase):
     def test_off_catalogue_price_keeps_revenue_and_flags(self):
         row = self.row("2026-07-22", "ios", "Organic")
         self.assertEqual(row["revenue_eur"], 14.98)
-        self.assertEqual(row["purchased_credits"], 1)
+        self.assertIsNone(row["purchased_credits"])
         self.assertIn("catalogue_mismatch", row["flags"])
 
     def test_duplicate_events_counted_once(self):
@@ -370,7 +370,7 @@ class PipelineTests(unittest.TestCase):
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
         self.assertIn("<title>App EDL performances</title>", rendered)
         self.assertIn("<h1>App EDL performances</h1>", rendered)
-        self.assertIn("Installs and in-app events come from AppsFlyer", rendered)
+        self.assertIn("Paid installs and costs come from Apple Ads / Google Ads", rendered)
         self.assertIn("id='source-filters'", rendered)
         self.assertNotIn("user_referral", rendered)
         self.assertIn("Paid CPI", rendered)

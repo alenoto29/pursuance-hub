@@ -17,10 +17,14 @@ import csv
 import json
 import re
 import shutil
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(PROJECT))
+from paid_daily import InputError, parse_apple_daily
+
 STAGING_ROOT = Path.home() / "paid-daily-exports"
 META_COST_ESTIMATE = STAGING_ROOT / "meta_daily_estimate.csv"
 EXPORT_START = "2026-05-01"          # native spend history (Apple/Google)
@@ -66,6 +70,8 @@ UNUSED = {
 REJECTED = {
     "apple_ad_group": "Apple ad-group report: covers one ad group, not the campaign. "
                       "Re-download the campaign-level report per date.",
+    "apple_non_daily": "Apple report is not valid campaign daily delivery. "
+                       "Re-download with daily periods (Period Start = Period Final).",
 }
 
 
@@ -95,7 +101,13 @@ def signature(path):
     if first.startswith("Campaign:") and "(ID:" in first:
         # An ad-group report also opens with `Campaign:`; its rows cover one ad group,
         # not the campaign. The pipeline would read it as campaign-level and undercount.
-        return "apple_ad_group" if second.startswith("Ad Group:") else "apple_daily"
+        if any(line.strip().lstrip('"').startswith("Ad Group:") for line in peeked):
+            return "apple_ad_group"
+        try:
+            parse_apple_daily(path)
+        except InputError:
+            return "apple_non_daily"
+        return "apple_daily"
     if first.strip() == "Campaign report":
         return "google_campaign_period"
 
@@ -226,6 +238,7 @@ def _us_date(text):
 
 def window_of(key, path):
     """Read a period window from the file, else from the download name. Never inferred."""
+    key = key.split("::", 1)[0]
     if key == "google_campaign_period":
         found = GOOGLE_WINDOW.search("\n".join(_peek(path, 3)))
         if found:
@@ -354,7 +367,7 @@ def resolve_google(pooled, found, ambiguous, rejected):
 
 
 def collect(source_dir):
-    """Classify every CSV in source_dir. Newest mtime wins when a key repeats."""
+    """Newest mtime wins per key; Apple keys retain every campaign separately."""
     found, unknown, ambiguous, unused, rejected, not_wired = {}, [], [], [], [], []
     rejected_ad_hoc, pooled = [], {}
     for path in sorted(Path(source_dir).expanduser().glob("*.csv")):
@@ -371,6 +384,9 @@ def collect(source_dir):
         if key in UNUSED:
             unused.append((key, path))
             continue
+        if key == "apple_daily":
+            _records, meta = parse_apple_daily(path)
+            key = f"apple_daily::{meta['campaign_id']}"
         if key == "af_partners_daily":
             # The app identifier in the download name declares the platform; it is not
             # inferred from campaign names. iOS App Store id vs Android package name.
@@ -423,6 +439,10 @@ def collect(source_dir):
         if previous is None or path.stat().st_mtime > previous.stat().st_mtime:
             found[key] = path
     resolve_google(pooled, found, ambiguous, rejected_ad_hoc)
+    apple_keys = sorted(key for key in found if key.startswith("apple_daily::"))
+    if apple_keys:
+        # Compatibility alias for REQUIRED/report callers, never a second staged file.
+        found["apple_daily"] = found[apple_keys[0]]
     rejected.extend((key, path, why) for path, key, why in rejected_ad_hoc)
     return found, unknown, ambiguous, unused, rejected, not_wired
 
@@ -475,7 +495,7 @@ def coverage(found, date_end):
     """Which sources stop before date_end — a stale download mixed in with fresh ones."""
     spans, stale = {}, []
     for key, path in found.items():
-        column = DATE_COLUMN.get(key)
+        column = DATE_COLUMN.get(key.split("::", 1)[0])
         if not column:
             continue
         span = _dates_in(path, column)
@@ -483,11 +503,13 @@ def coverage(found, date_end):
             continue
         spans[key] = span
     for key, span in spans.items():
+        if key == "apple_daily" and any(k.startswith("apple_daily::") for k in spans):
+            continue
         if span[1] >= date_end:
             continue
         # Apple settles spend a few days late by design; manual_apple_cost exists to
         # cover exactly that tail. Only flag it when the tail is uncovered too.
-        if key == "apple_daily":
+        if key.split("::", 1)[0] == "apple_daily":
             manual = spans.get("manual_apple_cost")
             if manual and manual[1] >= date_end:
                 continue
@@ -560,10 +582,15 @@ def stage(found, staging_dir, dry_run=False):
     if not dry_run:
         staging_dir.mkdir(parents=True, exist_ok=True)
     for key, path in found.items():
-        target = staging_dir / f"{key}.csv"
+        if key == "apple_daily" and any(k.startswith("apple_daily::") for k in found):
+            continue
+        target = staging_dir / f"{key.replace('::', '_')}.csv"
         if not dry_run and path.resolve() != target.resolve():
             shutil.copy2(path, target)
         staged[key] = target
+    apple_keys = sorted(key for key in staged if key.startswith("apple_daily::"))
+    if apple_keys:
+        staged["apple_daily"] = staged[apple_keys[0]]
     return staged
 
 
@@ -587,7 +614,9 @@ def build_manifest(staged, found, run_date, date_end, partners_window=None):
     config["date_end"] = date_end
     config["appsflyer_start"] = APPSFLYER_START
     config["sources"] = {
-        "apple_daily": {"path": str(staged["apple_daily"])},
+        "apple_daily": [{"path": str(staged[key])}
+                        for key in sorted(k for k in staged if k.startswith("apple_daily::"))]
+                       or [{"path": str(staged["apple_daily"])}],
         "google_daily": [
             {"paths": [str(staged[f"google_daily_clicks_{platform}"]),
                        str(staged[f"google_daily_impr_{platform}"])],
@@ -703,6 +732,10 @@ def report(found, unknown, ambiguous, unused, rejected, not_wired, missing, span
             span = spans.get(key)
             covers = f"  [{span[0]} → {span[1]}]" if span else ""
             lines.append(f"  [opt ] {key:<28} {found[key].name}{covers}")
+    for key in sorted(k for k in found if k.startswith("apple_daily::")):
+        span = spans.get(key)
+        covers = f"  [{span[0]} → {span[1]}]" if span else ""
+        lines.append(f"  [ok  ] {key:<28} {found[key].name}{covers}")
     for key, path in unused:
         lines.append(f"  [skip] {key:<27} {path.name}  ({UNUSED[key]})")
     for key, path, why in rejected:

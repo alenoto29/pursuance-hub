@@ -9,6 +9,8 @@
   const productInventoryRows = DATA.product_inventory_rows || [];
   const estimatedCreditRows = DATA.estimated_credit_rows || [];
   const estimatedCreditSummary = DATA.estimated_credit_summary || {};
+  const metricCoverage = DATA.metric_coverage || {};
+  const confirmedPurchases = DATA.confirmed_purchase_rows || [];
   const paidSources = new Set(
     rows.filter((row) => row.is_paid).map((row) => row.channel_display),
   );
@@ -654,10 +656,14 @@
     periods.forEach((period) => {
       let days;
       if (coverage) {
-        const start = later(period.start, coverage.from);
-        const end = earlier(period.end, coverage.to);
-        days = [];
-        for (let date = start; date <= end; date = addDays(date, 1)) days.push(date);
+        const windows = coverage.windows || [[coverage.from, coverage.to]];
+        const measured = new Set();
+        windows.forEach(([from, to]) => {
+          const start = later(period.start, from);
+          const end = earlier(period.end, to);
+          for (let date = start; date <= end; date = addDays(date, 1)) measured.add(date);
+        });
+        days = [...measured];
       } else {
         days = Object.keys(daily).filter((date) => date >= period.start && date <= period.end);
       }
@@ -669,7 +675,17 @@
     return { values, measuredDays };
   }
 
-  function eventCoverage(list) {
+  function eventCoverage(list, event = null) {
+    if (event) {
+      const platforms = [...new Set(list.map((row) => row.platform))];
+      const declarations = platforms.map((platform) => metricCoverage[platform]?.[event]);
+      if (declarations.some((entry) => entry !== undefined)) {
+        return { windows: declarations.flatMap((entry) => entry?.windows || []) };
+      }
+      const field = event === "installs_af" ? event : event + "_users";
+      const dates = list.filter((row) => num(row[field]) !== null).map((row) => row.date).sort();
+      return { windows: dates.length ? [[dates[0], dates[dates.length - 1]]] : [] };
+    }
     const dates = list.filter((row) => (
       Object.keys(EVENT_LABEL).some((event) => userValue(row, event) !== null)
     )).map((row) => row.date).sort();
@@ -677,6 +693,10 @@
   }
 
   function registrationCoveredRows(list) {
+    if (Object.keys(metricCoverage).length) {
+      return list.filter((row) => (metricCoverage[row.platform]?.af_complete_registration?.windows || [])
+        .some(([from, to]) => row.date >= from && row.date <= to));
+    }
     const dates = list.filter((row) => (
       userValue(row, "af_complete_registration") !== null
     )).map((row) => row.date).sort();
@@ -804,7 +824,7 @@
         value: installs !== null && installs >= 3 ? eur(div(spend, installs)) : "—",
         note: "active paid-source spend ÷ platform installs",
       },
-      { label: "Revenue", value: eur(revenue), note: "gross, on activity date" },
+      { label: "Revenue", value: eur(revenue), note: "AppsFlyer attributed gross, activity date" },
       { label: "Inventory users", value: int(credits), note: "sum of daily unique users, activity date" },
       { label: "Registrations", value: int(registrations), note: "sum of daily unique users, activity date" },
       {
@@ -830,6 +850,14 @@
       card.append(label, value, note);
       host.appendChild(card);
     });
+    const bounds = selectedBounds();
+    const purchases = confirmedPurchases.filter((row) => row.date >= bounds.from && row.date <= bounds.to);
+    const reconciliation = document.getElementById("purchase-reconciliation");
+    reconciliation.hidden = !purchases.length;
+    if (purchases.length) {
+      const total = sumMeasured(purchases.map((row) => row.revenue_eur));
+      reconciliation.textContent = `Confirmed app-wide purchases: ${purchases.length} · ${eur(total)} gross (user-confirmed). Source/platform unassigned; date filter only. Separate from AppsFlyer revenue above and from attribution ROI.`;
+    }
   }
 
   function roiByPeriod(paidRows, revenueRows, periods) {
@@ -925,7 +953,10 @@
       costPerRegistration: div(registrationSpend, paidRegistrations),
       costPerSignedInventory: div(productCostSpend, signedInventories),
       costPerFirstTimeSignedUser: div(productCostSpend, firstTimeSignedUsers),
-      roi: spend && revenue !== null ? (revenue - spend) / spend : null,
+      roi: spend && revenue !== null ? roiByPeriod(
+        paid, list.filter((row) => row.is_paid || row.channel_display === "Organic"),
+        [{key: "total", start: selectedBounds().from, end: selectedBounds().to}],
+      ).roi.total : null,
     };
   }
 
@@ -1107,7 +1138,12 @@
 
     const native = byPeriodFor(paidRows, periods, (row) => num(row.installs_native));
     const attributed = byPeriodFor(paidRows, periods, (row) => num(row.installs_af));
-    const coverage = ratioMap(attributed, native, periods, 100);
+    const nativeDays = new Set(paidRows.filter((row) => num(row.installs_native) !== null)
+      .map((row) => `${row.date}|${row.platform}|${row.channel_display}`));
+    const comparableAttributed = byPeriodFor(paidRows.filter((row) => nativeDays.has(
+      `${row.date}|${row.platform}|${row.channel_display}`,
+    )), periods, (row) => num(row.installs_af));
+    const coverage = ratioMap(comparableAttributed, native, periods, 100);
     const coverageBars = [
       {
         key: "coverage:native", label: "native paid installs", color: "var(--event-install)",
@@ -1121,6 +1157,7 @@
     const coverageLine = {
       key: "coverage:af",
       label: "AppsFlyer coverage",
+      tooltipLabel: () => "AppsFlyer coverage · source-days with native measurement",
       color: "var(--mixed)",
       byPeriod: coverage,
       format: FORMAT_PCT,
@@ -1174,7 +1211,6 @@
       "line",
     );
 
-    const eventWindow = eventCoverage(list);
     const funnelStages = [
       { key: "install", label: "AppsFlyer installs", pick: (row) => num(row.installs_af) },
       {
@@ -1195,7 +1231,10 @@
     ];
     const funnelTotals = Object.create(null);
     const eventSeries = funnelStages.map((stage) => {
-      const total = sumDailyByPeriod(list, periods, stage.pick, eventWindow);
+      const total = sumDailyByPeriod(
+        list, periods, stage.pick,
+        eventCoverage(list, stage.key === "install" ? "installs_af" : stage.key),
+      );
       funnelTotals[stage.key] = total;
       return {
         key: "ev:" + stage.key,

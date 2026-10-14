@@ -23,6 +23,11 @@ Stessa logica, più: `native_spend_eur` (spend nativo sommato sulla finestra), `
 ## Distinzioni che il CSV deve mantenere
 
 - `None` (cella vuota) = non misurato. `0` = misurato zero. Non sono la stessa cosa e nessuna colonna li fonde.
+- In righe AF senza campagna con delivery nativa già su altre righe dello stesso
+  source/day, `installs_source=native_total_elsewhere` e `installs=None`: il totale
+  autorevole non somma delivery e attribuzione due volte.
+- Paid senza misura nativa: `installs_source=native_not_available`, `installs=None`.
+  `installs_af` resta disponibile come attribution; nessun fallback nel CPI paid.
 - `no_activity` = l'export copriva quel giorno e non è successo niente. `not_available` = l'export non c'era.
 - Le colonne `_users` sono uniche **dentro il giorno**: non si sommano tra giorni. Ogni totale di periodo va ricalcolato dalle righe sorgente.
 - Le soglie di suppressione dei rapporti valgono solo nel dashboard: CSV e JSON conservano sempre il valore calcolato.
@@ -60,6 +65,8 @@ Queste metriche vengono ricalcolate nel browser sul filtro e sulla granularità 
 - **Impressions:** Apple/Google/Meta vengono dalle righe native paid; Google Play/App Store da `store_impression_rows`, dataset separato perché ha grana store × giorno. Le due componenti traffic-source del Play export vengono sommate in un unico `Total impressions` giornaliero. Una serie assente non viene disegnata.
 - **ROI:** la visualizzazione usa paid spend al denominatore e somma paid revenue + Organic revenue al numeratore: `(paid revenue + Organic revenue - paid spend) / paid spend`. `revenue = 0` produce `-1.0`; revenue non misurata produce `None`. Week/Month ricalcolano il rapporto sui giorni coperti, marcando la copertura parziale. Il pannello mostra tre barre EUR e una sola linea ROI, in unità (`3.4`, non `340%`).
 - **AppsFlyer attribution coverage:** solo righe paid, `installs_af / installs_native * 100`. È ponderata sui totali del bucket, non limitata al 100%, e resta `None` se il denominatore è zero o assente. Il pannello mostra install nativi e attribuiti come barre giornaliere e la coverage come unica linea.
+- La linea coverage confronta solo source × piattaforma × giorno con native
+  misurati; le barre AF conservano anche attribution senza misura nativa comparabile.
 - **Source summary table:** aggrega le stesse righe filtrate per `channel_display`, più un totale. `user_referral` resta nei CSV/JSON ma non viene incluso nel payload del dashboard condiviso finché la source non è definita.
 
 ## `daily_latest.json`
@@ -76,3 +83,23 @@ in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichia
 ## Garanzie di privacy
 
 Gli output sono aggregati. Ogni file scritto passa `privacy_scan`, che blocca il run se trova `AppsFlyer ID`, `customer user id`, `IDFA`, `IDFV`, `advertising id`, `android id`, `IMEI`, `ip address` o un indirizzo email. I record user-level restano nei checkpoint locali `.tmp/`, mai negli output.
+
+## Coverage e report sincronizzati (2026-10-06)
+
+`metric_coverage[platform][metric]` espone `windows` (unione di intervalli inclusivi)
+e `basis`. Grafici, costo registrazione e report source usano queste finestre; una
+metrica assente non diventa zero attraverso la copertura di un'altra metrica.
+`confirmed_purchase_rows` resta una riconciliazione app-wide a data/provenienza,
+senza source o piattaforma inventate e senza modificarne il ROI attribuito.
+
+Con `product_users`, il render genera `cohort.html` e `funnel-by-source.html` dal
+medesimo run e cutoff della Daily. Il JSON `report-data` è aggregate-only: include
+totali product-wide, esclusioni account, coorti osservate D7/D30 e funnel source
+ottenuto da `daily_rows`. D7/D30 usano soltanto registrati con follow-up sufficiente.
+Il filtro account produce una popolazione eleggibile distinta, con bridge numerico
+verso tutte le firme storiche. Nessun vero tasso BQ per source senza attribution key.
+In assenza di utenti BQ resta il fallback statico legacy, con data snapshot esplicita.
+
+`source_reuse_notes` dichiara nell'HTML eventuali eccezioni autorizzate di copertura.
+Il run 6 ottobre conserva Google iOS invariato e non alloca le tre rettifiche del
+report nuovo. `outputs/index.html` è byte-identico a dashboard.html per i link locali.

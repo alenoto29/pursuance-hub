@@ -4,7 +4,7 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 
 | Sorgente | Chiave manifest | Colonne richieste | Dove si prende |
 |---|---|---|---|
-| Apple Ads, giornaliero per campagna | `apple_daily.path` | preambolo `Campaign: <nome> (ID: <id>)` + header `Period Start, Spend, Impressions, Taps, Installs (Total)` | Apple Ads → Campagna → Report per data (CSV). ID e nome campagna vengono letti dal preambolo, non da una colonna |
+| Apple Ads, giornaliero per campagna | `apple_daily[]` con `path` (singolo dict legacy accettato) | preambolo `Campaign: <nome> (ID: <id>)` + header `Period Start, Period Final, Spend, Impressions, Taps, Installs (Total)` | un export per campagna; `Period Start = Period Final`, report weekly/ad-group rifiutati |
 | Google Ads, giornaliero | `google_daily[]` = gruppi `paths[]` + `platform` | `Date` + almeno una tra `Cost`, `Impr.`, `Clicks`, `Installs`, `Cost / Install` | grafico time-series della schermata Campagne → export, **un gruppo per piattaforma**. `Conversions` non è un alias di install: include in-app actions |
 | Google Ads, campagne (periodo) | `google_campaign_period[]` = `path` + `window` + `platform` | `Campaign status, Campaign, Cost, Installs, Conversions` | report Campagne, **uno per piattaforma**. Le righe `Total: …` vengono scartate |
 | Meta Ads, giornaliero | `meta_daily[]` = `path` + `platform` + `timezone` | `Reporting starts, Reporting ends, Campaign name, Impression device, Amount spent (EUR), Impressions, Link clicks` | Ads Manager → export giornaliero. Le righe device vengono aggregate a campagna × giorno; `Results` non è install senza un indicator esplicito |
@@ -18,10 +18,16 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | Impression store, giornaliere | `store_impressions[]` = `path` + `source` + `platform` + `timezone` | `Date` + `Total impressions`, componenti `Total impressions (Per interval, Daily): …` o `Impressions` | Play Console Statistics (`Google Play Store`, Android) / App Store Connect Analytics (`App Store`, iOS). Le componenti Play traffic-source vengono sommate; click, visitor e page view non sono alias |
 | Reach Google Play, giornaliera | `google_play_device_impressions.path` + `timezone` | `Date` + componenti `Device impressions (Per interval, Daily): …` | Play Console Statistics. Dispositivi unici per giorno e traffic source, serie separata dalle impression totali. Componenti non sommate; Week/Month = somma delle misure giornaliere (device-days), non unici di periodo |
 | Inventory Product/BI | `product_inventories.path` + `timezone` | `id, owner_id, status, deleted, created_at, updated_at, processingDate` | BigQuery export snapshot. Gli ID servono solo alla deduplica locale e non raggiungono output/dashboard |
+| Utenti Product/BI per coorti | `product_users.path` | `id, email, created_at, updated_at, deleted_at, unlimited, role, processingDate` | storia snapshot completa da `souscritoo-1343.edl_tables.preprocessed_edl_users`; solo aggregati negli output |
 
 ## Autorità delle fonti
 
 Sui canali paid l'export della piattaforma vince su AppsFlyer per **spend, impression, click e install**: è la fonte che misura la delivery, mentre AppsFlyer misura l'attribuzione e la sotto-conta. AppsFlyer resta l'unica fonte per **eventi e ricavi** e per l'**organic**, che non ha lato nativo. Per il `credit_used` modellato, BigQuery fornisce il totale autorevole tramite gli inventory signed; AppsFlyer serve solo al controllo di copertura e le sue source non entrano nella ripartizione. Ogni riga dichiara `installs_source`; l'interruttore è `native_is_source_of_truth` nel config.
+
+Con l'interruttore nativo attivo, paid senza misura nativa ha `installs=None`:
+`installs_af` resta attribution, non una sostituzione della delivery. Il riuso
+Google iOS autorizzato al 6 ottobre conserva i native fino al 20 settembre; i tre
+install rettificati nel report successivo non vengono applicati né datati a mano.
 
 ### Google: install non è conversion
 
@@ -115,3 +121,20 @@ esiste una chiave per deduplicare chi compare in entrambe. Aggregare più giorni
 produce device-days, non dispositivi unici settimanali/mensili.
 
 Fonte: [Google Play Console, definizioni delle metriche](https://support.google.com/googleplay/android-developer/answer/139628).
+
+## Integrità refresh multi-campagna (2026-10-06)
+
+- Apple: file più recente per campaign ID, mai per sola chiave Apple globale.
+- Partners preserva la campagna dichiarata; i widget source-only non vengono divisi
+  arbitrariamente tra campagne. Se il totale nativo è già disponibile per source ×
+  piattaforma × giorno, una riga separata AF conserva `installs_af` ma `installs=None`.
+- `appsflyer_sdk_test_int` è esclusa, su conferma diretta dell'utente, come `internal`/`1`.
+- `af_partners_daily[].metric_windows` dichiara intervalli ISO inclusivi per evento
+  e `revenue_eur`. `[]` = non misurato; una colonna storica mantenuta nel CSV unito
+  non rende disponibili gli acquisti nelle finestre nuove prive della metrica.
+- `confirmed_purchases` contiene solo transazioni aggregate confermate dall'utente
+  (`date`, `revenue_eur`, provenienza e attribution status). Le transazioni non
+  assegnate restano app-wide e separate da revenue/eventi attribuiti e ROI AppsFlyer.
+- Fonte inventory: `souscritoo-1343.edl_tables.preprocessed_edl_inspection_reports`.
+  Preservare tutti gli stati e snapshot storici. La prima firma si deduplica prima
+  di applicare il cutoff eventi; una registrazione vecchia può firmare nel nuovo range.
