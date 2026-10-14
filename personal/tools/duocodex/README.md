@@ -39,7 +39,7 @@ Uninstall removes installation pointers, preserving state and releases; remove t
 
 Use native shell, file, image, search, plan, and agent capabilities. The reduced MCP toolbox supplies structured tasks/account controls and explicitly trusted LSP support; [tool matrix](native/tool-matrix.md) is authoritative. Native engine policies and approvals remain in charge. Unsupported execution modes must be rejected explicitly. Provider checkpoint transfer moves reviewed context/artifact evidence; it cannot migrate a live shell, Node REPL, or pending approval between different engines.
 
-Account preference does not change a busy run's owner. Status distinguishes desired owner, actual owner, observation freshness, authoritative denial, and unknown data. Model catalogs do not establish entitlement. Credential stores remain local and opaque to prompts, diagnostics and exported release artifacts. Live validation consumes quota and requires a separate owner decision.
+Account preference does not change a busy run's owner. Status distinguishes desired owner, actual owner, observation freshness, authoritative denial, and unknown data. Model catalogs do not establish entitlement. Credential stores remain local and opaque to prompts, diagnostics and exported release artifacts. Live validation consumes quota and requires a separate owner decision. In a native session, `/prompts:account-status` calls AccountStatus and reports both profiles' quotas, resets and routing preference without changing accounts.
 
 ## Offline verification and release preparation
 

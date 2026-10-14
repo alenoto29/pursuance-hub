@@ -55,6 +55,14 @@ def config(home, cwd, state):
     path = home / 'config.toml'
     managed_section = contents[contents.index('[mcp_servers.duocodex]'):]
     update_config(path, contents, managed_section)
+    prompts = home / 'prompts'
+    prompts.mkdir(exist_ok=True, mode=0o700)
+    (prompts / 'account-status.md').write_text(
+        '---\ndescription: Show both DuoCodex account quotas and routing preference\n---\n'
+        'Call the duocodex MCP AccountStatus tool with no arguments. '
+        'Report the quota summaries and reset times for both profiles, the snapshot timestamp, '
+        'and the routing preference. Clearly indicate any missing or stale data. '
+        'Do not change accounts. Never read authentication files or tokens.\n')
     skills = home / 'skills'
     skills.mkdir(exist_ok=True, mode=0o700)
     for origin in (Path.home() / '.codex' / 'skills', Path.home() / '.claude' / 'skills'):

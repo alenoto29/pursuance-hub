@@ -24,6 +24,10 @@ class SetupTests(unittest.TestCase):
             self.assertIn('[mcp_servers.personal]', result)
             self.assertIn(str(base / 'second'), result)
             self.assertNotIn(str(base / 'first'), result)
+            prompt = (home / 'prompts' / 'account-status.md').read_text()
+            self.assertIn('description:', prompt)
+            self.assertIn('AccountStatus tool with no arguments', prompt)
+            self.assertIn('Do not change accounts', prompt)
 
     def test_lock_normalization_preserves_external_dependencies(self):
         with tempfile.TemporaryDirectory() as temporary:
