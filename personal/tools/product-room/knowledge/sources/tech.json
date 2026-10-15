@@ -1,0 +1,38 @@
+[
+  {
+    "id": "TECH01",
+    "title": "Software Engineering at Google — Documentation Is Like Code",
+    "url": "https://abseil.io/resources/swe-book/html/ch10.html",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: engineering practices described by Google engineers in their published book.",
+    "applied_to": [
+      "Design review covering goals, alternatives, tradeoffs and relevant cross-cutting concerns."
+    ],
+    "limitations": "Google's organizational scale does not justify adopting its infrastructure or approval overhead in a personal project.",
+    "notes": "Read design-doc section. Paraphrased; no verbatim quotation. Room-specific end-to-end review checklist is our adaptation."
+  },
+  {
+    "id": "TECH02",
+    "title": "MADR — About MADR",
+    "url": "https://adr.github.io/madr/",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: maintainers' documentation for Markdown Architectural Decision Records.",
+    "applied_to": [
+      "Recording significant design choices with their rationale, options and consequences."
+    ],
+    "limitations": "A documentation template cannot establish that a decision is correct; use the repository's existing ADR conventions.",
+    "notes": "No tooling installed and no source commands executed. Reversibility review and experiment sizing are room adaptations."
+  },
+  {
+    "id": "TECH03",
+    "title": "Martin Fowler — Is High Quality Software Worth the Cost?",
+    "url": "https://martinfowler.com/articles/is-quality-worth-cost.html",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: the author's original engineering essay, published 2019 and subsequently annotated.",
+    "applied_to": [
+      "Favor comprehensible module boundaries that reduce future change cost without speculative abstractions."
+    ],
+    "limitations": "Experience-based argument is not a universal productivity estimate or license for unrelated refactoring.",
+    "notes": "No numerical productivity claims transferred. Surgical scope and one-user defaults are local adaptations."
+  }
+]

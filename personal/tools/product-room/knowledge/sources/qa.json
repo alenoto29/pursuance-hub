@@ -1,0 +1,38 @@
+[
+  {
+    "id": "QA01",
+    "title": "Playwright Best Practices",
+    "url": "https://playwright.dev/docs/best-practices",
+    "retrieved_at": "2026-10-15",
+    "authority": "Official Playwright documentation, Microsoft",
+    "applied_to": [
+      "User-visible browser assertions, isolation, controlled dependencies and failure diagnostics"
+    ],
+    "limitations": "Browser automation guidance; does not require adopting Playwright or establish physical-device behavior. Controlled responses do not establish real integration success.",
+    "notes": "Paraphrased. Evidence status vocabulary and risk-based selection are local applications."
+  },
+  {
+    "id": "QA02",
+    "title": "Testing Library Guiding Principles",
+    "url": "https://testing-library.com/docs/guiding-principles/",
+    "retrieved_at": "2026-10-15",
+    "authority": "Official Testing Library documentation, Kent C. Dodds and contributors",
+    "applied_to": [
+      "DOM and user-oriented assertions over component internals"
+    ],
+    "limitations": "Component testing philosophy; simulated browser environments leave device and integration gaps and are not full accessibility audits.",
+    "notes": "Paraphrased. Independent expected-result derivation is a local verification rule."
+  },
+  {
+    "id": "QA03",
+    "title": "Test Sizes",
+    "url": "https://testing.googleblog.com/2010/12/test-sizes.html",
+    "retrieved_at": "2026-10-15",
+    "authority": "Google Testing Blog, Simon Stewart, published 2010-12-13",
+    "applied_to": [
+      "Explicit resource boundaries, test isolation and reproducibility"
+    ],
+    "limitations": "Historical Google conventions and timing limits are examples; not current universal standards or mandatory local thresholds.",
+    "notes": "Paraphrased. Local scope selects checks by consequence rather than imposing fixed test ratios."
+  }
+]

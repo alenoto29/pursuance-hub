@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-10-15T14:05:00.801341+00:00",
+  "checks": [
+    "Empty database serves an actual page and empty list",
+    "Browser write, parameterized SQL, escaped HTML and reload read",
+    "Empty/oversized/wrong-type input and foreign origin do not write",
+    "New server process reopens the same SQLite row and stable ID; integrity OK",
+    "No page errors; 390px viewport has no horizontal overflow"
+  ],
+  "python": "3.14.3",
+  "sqlite": "3.50.4",
+  "environment": "Actual loopback HTTP and Chrome headless; fixture only; both server processes stopped",
+  "not_tested": [
+    "real AI",
+    "owner authentication",
+    "remote iPhone",
+    "backup restore",
+    "production WSGI server"
+  ]
+}

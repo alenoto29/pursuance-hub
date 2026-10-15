@@ -1,0 +1,50 @@
+[
+  {
+    "id": "BACK01",
+    "title": "AWS Builders' Library — Making retries safe with idempotent APIs",
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: Malcolm Featonby's original AWS engineering article.",
+    "applied_to": [
+      "Caller request identity, equivalent intent, deduplication and external-effect reconciliation."
+    ],
+    "limitations": "AWS examples do not guarantee any third-party tool supports idempotency; a local transaction cannot atomically commit an arbitrary remote effect.",
+    "notes": "No copied quotations. Unknown-outcome workflow is the room's explicit adaptation."
+  },
+  {
+    "id": "BACK02",
+    "title": "AWS Builders' Library — Timeouts, retries, and backoff with jitter",
+    "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: Marc Brooker's AWS engineering article, now served through AWS Builder Center.",
+    "applied_to": [
+      "Bounded remote calls, explicit retry ownership, side-effect ambiguity and avoiding retry multiplication."
+    ],
+    "limitations": "Production-scale examples do not mandate circuit breakers, distributed infrastructure or specific timeout values for small projects.",
+    "notes": "Redirect destination inspected. Timeout and retry settings must be verified for the actual SDK and workload."
+  },
+  {
+    "id": "BACK03",
+    "title": "SQLite — Transaction",
+    "url": "https://www.sqlite.org/lang_transaction.html",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: official SQLite language reference.",
+    "applied_to": [
+      "Transaction boundaries, single simultaneous writer, busy handling and rollback semantics."
+    ],
+    "limitations": "Driver behavior, journal configuration and backups need their own verification; this page alone does not prove workload suitability.",
+    "notes": "Data lifecycle and archive selection rules are local adaptations, not claims that this transaction reference defines them."
+  },
+  {
+    "id": "BACK04",
+    "title": "OWASP — Authorization Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "retrieved_at": "2026-10-15",
+    "authority": "Primary source: official OWASP security guidance.",
+    "applied_to": [
+      "Least privilege, deny by default, server-side permission validation and protected resource access."
+    ],
+    "limitations": "Guidance is not an implementation audit; a one-user app does not automatically require a complex role hierarchy or policy platform.",
+    "notes": "Agent capability boundaries are a room adaptation. No implication that prompts provide security enforcement."
+  }
+]

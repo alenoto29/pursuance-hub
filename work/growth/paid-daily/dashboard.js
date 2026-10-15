@@ -100,8 +100,22 @@
     return out;
   }
 
-  function filtered() {
-    let out = dateFiltered();
+  // Same-length window immediately before the selected one; null when it would
+  // start before the first measured day (a partial window is not comparable).
+  function previousBounds() {
+    const bounds = selectedBounds();
+    if (!bounds.from) return null;
+    const length = Math.round((parseUTC(bounds.to) - parseUTC(bounds.from)) / 86400000) + 1;
+    const from = addDays(bounds.from, -length);
+    if (from < dataMin) return null;
+    return { from, to: addDays(bounds.from, -1), length };
+  }
+
+  function filtered(bounds = null) {
+    let out = bounds
+      ? rows.filter((row) => row.availability !== "not_available"
+        && row.date >= bounds.from && row.date <= bounds.to)
+      : dateFiltered();
     if (state.platform !== "all") out = out.filter((row) => row.platform === state.platform);
     out = out.filter((row) => state.sources.has(row.channel_display));
     return out;
@@ -804,34 +818,52 @@
     value: (value) => decimal(value, 2),
   };
 
-  function kpis(list) {
+  function kpiValues(list) {
     const paid = list.filter((row) => row.is_paid);
     const registrationPaid = registrationCoveredRows(paid);
     const spend = sumMeasured(paid.map((row) => row.spend_eur));
     const installs = sumMeasured(paid.map((row) => row.installs));
-    const revenue = sumMeasured(list.map((row) => row.revenue_eur));
     const credits = sumMeasured(list.map((row) => userValue(row, "credit_used")));
     const registrations = sumMeasured(list.map((row) => userValue(row, "af_complete_registration")));
     const paidRegistrations = sumMeasured(
       registrationPaid.map((row) => userValue(row, "af_complete_registration")),
     );
     const registrationSpend = sumMeasured(registrationPaid.map((row) => row.spend_eur));
+    return {
+      spend, installs, credits, registrations,
+      cpi: installs !== null && installs >= 3 ? div(spend, installs) : null,
+      costPerRegistration: div(registrationSpend, paidRegistrations),
+    };
+  }
+
+  // better: +1 = higher is good, -1 = lower is good, 0 = neutral (spend).
+  function deltaText(current, previous, better, prev) {
+    if (!prev) return { text: "no previous period to compare", tone: "flat" };
+    if (current === null || previous === null || previous === 0) {
+      return { text: `— vs previous ${prev.length}d`, tone: "flat" };
+    }
+    const change = (current - previous) / Math.abs(previous);
+    const arrow = change > 0.005 ? "▲" : change < -0.005 ? "▼" : "■";
+    const sign = change > 0 ? "+" : "";
+    const tone = better === 0 || arrow === "■" ? "flat"
+      : (change > 0) === (better > 0) ? "good" : "bad";
+    return { text: `${arrow} ${sign}${Math.round(change * 100)}% vs previous ${prev.length}d`, tone };
+  }
+
+  function kpis(list) {
+    const now = kpiValues(list);
+    const prev = previousBounds();
+    const before = prev ? kpiValues(filtered(prev)) : {};
+    const tile = (label, key, format, note, better) => ({
+      label, value: format(now[key]), note, delta: deltaText(now[key], before[key] ?? null, better, prev),
+    });
     const tiles = [
-      { label: "Paid spend", value: eur(spend), note: "native exports" },
-      { label: "Paid installs", value: int(installs), note: "platform export (native)" },
-      {
-        label: "Paid CPI",
-        value: installs !== null && installs >= 3 ? eur(div(spend, installs)) : "—",
-        note: "active paid-source spend ÷ platform installs",
-      },
-      { label: "Revenue", value: eur(revenue), note: "AppsFlyer attributed gross, activity date" },
-      { label: "Inventory users", value: int(credits), note: "sum of daily unique users, activity date" },
-      { label: "Registrations", value: int(registrations), note: "sum of daily unique users, activity date" },
-      {
-        label: "Cost / registration",
-        value: eur(div(registrationSpend, paidRegistrations)),
-        note: "paid spend ÷ paid registrations",
-      },
+      tile("Paid spend", "spend", eur, "native exports", 0),
+      tile("Paid installs", "installs", int, "platform export (native)", 1),
+      tile("Paid CPI", "cpi", eur, "active paid-source spend ÷ platform installs", -1),
+      tile("Inventory users", "credits", int, "sum of daily unique users, activity date", 1),
+      tile("Registrations", "registrations", int, "sum of daily unique users, activity date", 1),
+      tile("Cost / registration", "costPerRegistration", eur, "paid spend ÷ paid registrations", -1),
     ];
     const host = document.getElementById("kpis");
     host.textContent = "";
@@ -844,10 +876,13 @@
       const value = document.createElement("span");
       value.className = "value";
       value.textContent = tile.value;
+      const delta = document.createElement("span");
+      delta.className = "delta " + tile.delta.tone;
+      delta.textContent = tile.delta.text;
       const note = document.createElement("span");
       note.className = "note";
       note.textContent = tile.note;
-      card.append(label, value, note);
+      card.append(label, value, delta, note);
       host.appendChild(card);
     });
     const bounds = selectedBounds();
@@ -1419,13 +1454,6 @@
     });
 
     summaryTable(list, visibleProductInventories, paidRowsAllSources);
-    const selected = selectedBounds();
-    const custom = state.from && state.to ? " · custom range" : "";
-    const activeSources = availableSources.filter((source) => state.sources.has(source));
-    document.getElementById("slice").textContent =
-      `${periods.length} ${GRAIN_LABEL[state.grain]}${periods.length === 1 ? "" : "s"} · ` +
-      `${selected.from || "—"} → ${selected.to || "—"} · platform: ${state.platform} · ` +
-      `sources: ${activeSources.length ? activeSources.join(", ") : "none"}${custom}`;
   }
 
   /* ------------------------------------------------------------------ controls */

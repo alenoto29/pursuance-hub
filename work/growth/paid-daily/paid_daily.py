@@ -1752,82 +1752,105 @@ PANELS = [
     ("chart-credit", "Cost per signed inventory & first-time signed user", "Product-wide BigQuery costs; Source and Platform filters do not apply."),
 ]
 
+# papernest CAT design system (work/seo/design-system/design_tokens.css): colours,
+# Avenir stack, 4px spacing, radius and shadow scales. Chart series map onto CAT
+# families so every entity keeps one stable, distinguishable colour.
 STYLE = """
 :root{
-  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
-  --grid:#e1e0d9; --axis:#c3c2b7; --line:rgba(11,11,11,.10);
-  --source-apple:#2a78d6; --source-google:#e86632; --source-meta:#5264d9; --source-organic:#1b9d70;
-  --store-play:#34884b; --store-app:#6b7785;
-  --event-install:#bc8700; --event-registration:#008c95; --event-inventory:#c04482; --event-purchase:#606875;
-  --product-created:#7552a5; --product-signed:#287a68;
-  --mixed:#642f88; --metric-spend:#484b52; --metric-revenue:#c77a1f; --muted-mark:#898781;
-  --warn:#fff8e2; --warn-line:#e8d59a;
+  --page:#f7f7f9; --surface:#ffffff; --surface-2:#f6f5ff; --ink:#212430; --ink-2:#383c4c;
+  --muted:#63697f; --grid:#e7e5e4; --axis:#d6d3d1; --line:#dde2f7;
+  --brand:#5a52ff; --brand-dark:#3e38b2; --brand-bg:#f6f5ff; --on-brand:#ffffff;
+  --source-apple:#5a52ff; --source-google:#fd9a00; --source-meta:#0c68d3; --source-organic:#02c5ae;
+  --store-play:#00bc7d; --store-app:#79716b;
+  --event-install:#fd9a00; --event-registration:#029281; --event-inventory:#5a52ff; --event-purchase:#79716b;
+  --product-created:#8a85ff; --product-signed:#00bc7d;
+  --mixed:#2d297f; --metric-spend:#212430; --metric-revenue:#fd9a00; --muted-mark:#a6a09b;
+  --warn:#fffbeb; --warn-line:#fee685; --good:#007a55; --bad:#c70036;
+  --shadow-card:0 2px 12px 1px rgba(127,131,152,.20); --shadow-pop:0 10px 15px rgba(0,0,0,.10),0 4px 6px rgba(0,0,0,.05);
+  --font:"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
-  --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
-  --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
-  --store-play:#53ae68; --store-app:#9da7b2;
-  --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
-  --product-created:#a986d4; --product-signed:#55af99;
-  --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
-  --warn:#2b2617; --warn-line:#5c4f24;
+  --page:#110f32; --surface:#1b194d; --surface-2:#2d297f; --ink:#ffffff; --ink-2:#ceccff;
+  --muted:#aca8ff; --grid:#2d297f; --axis:#443ec1; --line:#2d297f;
+  --brand:#8a85ff; --brand-dark:#aca8ff; --brand-bg:#2d297f; --on-brand:#110f32;
+  --source-apple:#8a85ff; --source-google:#ffba00; --source-meta:#20a8df; --source-organic:#4dd5c5;
+  --store-play:#00d492; --store-app:#a6a09b;
+  --event-install:#ffba00; --event-registration:#4dd5c5; --event-inventory:#8a85ff; --event-purchase:#a6a09b;
+  --product-created:#aca8ff; --product-signed:#00d492;
+  --mixed:#ceccff; --metric-spend:#ffffff; --metric-revenue:#ffba00; --muted-mark:#79716b;
+  --warn:#461901; --warn-line:#973c00; --good:#5ee9b5; --bad:#ff637e;
+  --shadow-card:0 2px 12px 1px rgba(0,0,0,.35);
 }}
 :root[data-theme=dark]{
-  --page:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
-  --grid:#2c2c2a; --axis:#383835; --line:rgba(255,255,255,.10);
-  --source-apple:#4e93e7; --source-google:#ee7648; --source-meta:#7783ed; --source-organic:#32b884;
-  --store-play:#53ae68; --store-app:#9da7b2;
-  --event-install:#d3a323; --event-registration:#20aeb6; --event-inventory:#d65d99; --event-purchase:#89919d;
-  --product-created:#a986d4; --product-signed:#55af99;
-  --mixed:#b878d5; --metric-spend:#a7abb3; --metric-revenue:#dda24e;
-  --warn:#2b2617; --warn-line:#5c4f24;
+  --page:#110f32; --surface:#1b194d; --surface-2:#2d297f; --ink:#ffffff; --ink-2:#ceccff;
+  --muted:#aca8ff; --grid:#2d297f; --axis:#443ec1; --line:#2d297f;
+  --brand:#8a85ff; --brand-dark:#aca8ff; --brand-bg:#2d297f; --on-brand:#110f32;
+  --source-apple:#8a85ff; --source-google:#ffba00; --source-meta:#20a8df; --source-organic:#4dd5c5;
+  --store-play:#00d492; --store-app:#a6a09b;
+  --event-install:#ffba00; --event-registration:#4dd5c5; --event-inventory:#8a85ff; --event-purchase:#a6a09b;
+  --product-created:#aca8ff; --product-signed:#00d492;
+  --mixed:#ceccff; --metric-spend:#ffffff; --metric-revenue:#ffba00; --muted-mark:#79716b;
+  --warn:#461901; --warn-line:#973c00; --good:#5ee9b5; --bad:#ff637e;
+  --shadow-card:0 2px 12px 1px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);
-  font:15px/1.5 "Avenir Next",Avenir,"Helvetica Neue",sans-serif}
-.wrap{max-width:1280px;margin:0 auto;padding:26px 20px 72px}
-.page-nav{display:flex;gap:7px;margin-bottom:18px}
-.page-nav a{font-size:12px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;text-decoration:none}
-.page-nav a:hover{border-color:var(--axis)}
-.page-nav a[aria-current=page]{color:var(--surface);background:var(--ink);border-color:var(--ink)}
-h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
-h2{font-size:17px;margin:30px 0 12px}
-.lede{color:var(--ink-2);margin:0 0 18px;max-width:78ch}
-.updated{display:inline-block;margin:2px 0 10px;padding:5px 10px;border:1px solid var(--line);
-  border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600}
-.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px 0 4px;
-  border-bottom:1px solid var(--line);margin-bottom:18px;position:sticky;top:0;background:var(--page);z-index:5}
-.group{display:flex;gap:6px;align-items:center}
-.group span.name{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:2px}
-button{font:inherit;font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
-  border-radius:999px;padding:5px 12px;cursor:pointer}
-button:hover{border-color:var(--axis)}
-button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 64px}
+.brandbar{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.brandbar svg{height:24px;width:auto;display:block}
+.brandbar .logo-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brandbar .logo-light{display:none}
+  :root:not([data-theme=light]) .brandbar .logo-dark{display:block}}
+:root[data-theme=dark] .brandbar .logo-light{display:none}
+:root[data-theme=dark] .brandbar .logo-dark{display:block}
+.page-nav{display:flex;gap:8px;margin-bottom:20px}
+.page-nav a{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
+  border-radius:9999px;padding:8px 16px;text-decoration:none}
+.page-nav a:hover{border-color:var(--brand);color:var(--brand)}
+.page-nav a[aria-current=page]{color:var(--on-brand);background:var(--brand);border-color:var(--brand)}
+h1{font-size:30px;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;color:var(--ink)}
+h2{font-size:18px;font-weight:800;margin:32px 0 12px}
+.updated{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:9999px;
+  background:var(--brand-bg);color:var(--brand);font-size:12px;font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:12px 16px;
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-card);
+  margin-bottom:20px;position:sticky;top:8px;background:var(--surface);z-index:5}
+.group{display:flex;gap:4px;align-items:center}
+.group span.name{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
+button{font:inherit;font-size:13px;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
+  border-radius:9999px;padding:4px 12px;cursor:pointer}
+button:hover{border-color:var(--brand);color:var(--brand)}
+button:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(90,82,255,.25)}
+button.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .source-group{flex-wrap:wrap}
-.source-toggle{display:inline-flex;align-items:center;gap:7px}
-.source-toggle i,.source-name i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.source-toggle{display:inline-flex;align-items:center;gap:8px}
+.source-toggle.on{background:var(--brand-bg);color:var(--ink);border-color:var(--line)}
+.source-toggle i,.source-name i{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
 .source-toggle:not(.on){opacity:.52;text-decoration:line-through}
-.calendar{gap:5px}
-.calendar label{font-size:11px;color:var(--muted)}
+.calendar{gap:4px}
+.calendar label{font-size:12px;color:var(--muted)}
 .calendar input{font:inherit;font-size:12px;color:var(--ink-2);background:var(--surface);
-  border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-width:126px;color-scheme:light dark}
-.calendar input:hover,.calendar input:focus{border-color:var(--axis);outline:none}
-.calendar input[aria-invalid=true]{border-color:#c4513d}
-.date-error{font-size:11px;color:#b8432f;min-height:16px}
-#slice{margin-left:auto;font-size:12px;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:0 0 22px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
-  display:flex;flex-direction:column;gap:2px}
-.kpi .label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.kpi .value{font-size:24px;font-weight:600;line-height:1.15}
-.kpi .note{font-size:11px;color:var(--muted)}
+  border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-width:128px;color-scheme:light dark}
+.calendar input:hover,.calendar input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 2px rgba(90,82,255,.25)}
+.calendar input[aria-invalid=true]{border-color:var(--bad)}
+.date-error{font-size:12px;color:var(--bad);min-height:16px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 24px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;
+  display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-card);border-top:4px solid var(--brand)}
+.kpi .label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kpi .value{font-size:24px;font-weight:800;line-height:1.15;color:var(--ink)}
+.kpi .note{font-size:12px;color:var(--muted)}
+.kpi .delta{align-self:flex-start;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted);
+  background:var(--surface-2);border-radius:6px;padding:2px 8px}
+.kpi .delta.good{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.kpi .delta.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;
-  min-width:0}
-.panel h3{font-size:14px;margin:0 0 2px}
-.panel .sub{font-size:12px;color:var(--muted);margin:0 0 10px;max-width:62ch}
+  min-width:0;box-shadow:var(--shadow-card)}
+.panel h3{font-size:16px;font-weight:800;margin:0 0 4px}
+.panel .sub{font-size:12px;color:var(--muted);margin:0 0 12px;max-width:62ch}
 .plot{height:250px;width:100%;min-width:0}
 #chart-money .plot,#chart-gap .plot{height:290px}
 #chart-events .plot{height:280px}
@@ -1838,53 +1861,96 @@ line.axis{stroke:var(--axis);stroke-width:1}
 text.tick{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
 text.value-label{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
 rect.hit{fill:transparent;outline:none}
-rect.hit.hot{fill:var(--ink);fill-opacity:.04}
-rect.hit:focus-visible{fill:var(--ink);fill-opacity:.07}
+rect.hit.hot{fill:var(--brand);fill-opacity:.06}
+rect.hit:focus-visible{fill:var(--brand);fill-opacity:.1}
 circle.dot{stroke:var(--surface);stroke-width:2}
-.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.key{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.key{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:4px 8px;border-radius:9999px;
   border:1px solid var(--line);background:transparent;color:var(--ink-2)}
-.key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.key i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .key.off{opacity:.4;text-decoration:line-through}
 #tooltip{position:fixed;top:0;left:0;pointer-events:none;z-index:50;background:var(--surface);
-  border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:150px;
-  box-shadow:0 8px 26px rgba(0,0,0,.16)}
-.tt-title{font-size:11px;color:var(--muted);margin-bottom:5px;font-variant-numeric:tabular-nums}
-.tt-row{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.7}
+  border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:150px;box-shadow:var(--shadow-pop)}
+.tt-title{font-size:12px;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.tt-row{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.7}
 .tt-key{width:12px;height:2px;border-radius:2px;flex:none}
 .tt-row strong{font-variant-numeric:tabular-nums}
 .tt-label{color:var(--ink-2)}
-.callout{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin:22px 0}
-.callout ul{margin:8px 0 0;padding-left:18px}.callout li{margin:3px 0}
-.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:4px}
-.cover div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px}
-.cover .st{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.data-status{color:var(--ink-2);font-size:13px}
+.callout{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px 16px;margin:20px 0}
+.callout ul{margin:8px 0 0;padding-left:20px}.callout li{margin:4px 0}
+.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:4px}
+.cover div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px}
+.cover .st{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .cover .blocked{border-color:var(--warn-line);background:var(--warn)}
-details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
+details{margin:16px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details ul{margin:8px 0 0;padding-left:20px}details li{margin:4px 0}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand)}
 .summary-section{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:17px 16px 10px}
-.summary-section h2{font-size:16px;margin:0 0 2px}
+  padding:16px 16px 12px;box-shadow:var(--shadow-card)}
+.summary-section h2{font-size:18px;margin:0 0 4px}
 .summary-section .sub{font-size:12px;color:var(--muted);margin:0 0 12px;max-width:90ch}
-#summary-table-host{overflow-x:auto}
+#summary-table-host{overflow-x:auto;border-radius:8px}
 #summary-table-host table{border-collapse:separate;border-spacing:0;width:100%;min-width:1040px;font-size:12px}
-#summary-table-host th,#summary-table-host td{padding:10px 11px;border-bottom:1px solid var(--line);
+#summary-table-host th,#summary-table-host td{padding:8px 12px;border-bottom:1px solid var(--line);
   text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-#summary-table-host th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);
-  background:var(--surface);position:sticky;top:0}
+#summary-table-host th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#ffffff;
+  background:#212430;position:sticky;top:0}
 #summary-table-host th:first-child,#summary-table-host td:first-child{text-align:left;position:sticky;left:0;
   background:var(--surface);z-index:1}
-#summary-table-host tbody tr:hover td{background:color-mix(in srgb,var(--surface) 84%,var(--grid))}
-#summary-table-host tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--axis)}
+#summary-table-host th:first-child{background:#212430}
+#summary-table-host tbody tr:nth-child(even) td{background:var(--surface-2)}
+#summary-table-host tbody tr:hover td{background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+#summary-table-host tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--brand)}
 .source-name{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.metric-mixed{color:var(--mixed);font-weight:700}
+.metric-mixed{color:var(--mixed);font-weight:800}
 .empty{color:var(--muted);font-size:13px;padding:24px 0}
-footer{color:var(--muted);font-size:12px;margin-top:34px}
-@media(max-width:720px){#slice{width:100%;margin-left:0}.calendar{flex-wrap:wrap}}
+footer{color:var(--muted);font-size:12px;margin-top:32px}
+@media(max-width:720px){.calendar{flex-wrap:wrap}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.plot{height:220px}
   #chart-money .plot,#chart-gap .plot,#chart-events .plot{height:250px}
-  .controls{position:static}.calendar input{min-width:118px}}
+  .controls{position:static}.calendar input{min-width:120px}h1{font-size:24px}}
 """
+
+
+# Same CAT mapping for the cohort/funnel pages, whose template keeps its own
+# variable names; appended after their style so only colours, font and accents change.
+REPORT_BRAND_STYLE = """
+:root{--paper:#f7f7f9;--surface:#ffffff;--surface-2:#f6f5ff;--ink:#212430;--ink-2:#383c4c;--ink-3:#63697f;
+  --line:#dde2f7;--line-2:#d6d3d1;--s-apple:#5a52ff;--s-google:#fd9a00;--s-meta:#0c68d3;--s-organic:#02c5ae;
+  --s-pooled:#5a52ff;--warn:#973c00;--warn-bg:#fffbeb;--brand:#5a52ff;--brand-bg:#f6f5ff;--on-brand:#ffffff;
+  --sans:"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  --paper:#110f32;--surface:#1b194d;--surface-2:#2d297f;--ink:#ffffff;--ink-2:#ceccff;--ink-3:#aca8ff;
+  --line:#2d297f;--line-2:#443ec1;--s-apple:#8a85ff;--s-google:#ffba00;--s-meta:#20a8df;--s-organic:#4dd5c5;
+  --s-pooled:#8a85ff;--warn:#ffba00;--warn-bg:#461901;--brand:#8a85ff;--brand-bg:#2d297f;--on-brand:#110f32}}
+:root[data-theme="dark"]{
+  --paper:#110f32;--surface:#1b194d;--surface-2:#2d297f;--ink:#ffffff;--ink-2:#ceccff;--ink-3:#aca8ff;
+  --line:#2d297f;--line-2:#443ec1;--s-apple:#8a85ff;--s-google:#ffba00;--s-meta:#20a8df;--s-organic:#4dd5c5;
+  --s-pooled:#8a85ff;--warn:#ffba00;--warn-bg:#461901;--brand:#8a85ff;--brand-bg:#2d297f;--on-brand:#110f32}
+h1,h2{font-weight:800}
+header{border-bottom:2px solid var(--brand)}
+.card,.kpis{border-radius:12px;box-shadow:0 2px 12px 1px rgba(127,131,152,.20)}
+.page-nav a[aria-current=page]{color:var(--on-brand);background:var(--brand);border-color:var(--brand)}
+.brandbar{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.brandbar svg{height:24px;width:auto;display:block}
+.brandbar .logo-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brandbar .logo-light{display:none}
+  :root:not([data-theme=light]) .brandbar .logo-dark{display:block}}
+:root[data-theme=dark] .brandbar .logo-light{display:none}
+:root[data-theme=dark] .brandbar .logo-dark{display:block}
+"""
+
+
+def _logo_svg(name, css_class):
+    svg = (ROOT / "static" / name).read_text(encoding="utf-8")
+    return svg.replace("<svg ", f"<svg class='{css_class}' role='img' aria-label='papernest' ", 1)
+
+
+def brand_bar():
+    """papernest wordmark (official blue/white files, swapped by theme)."""
+    return ("<div class='brandbar'>" + _logo_svg("papernest-logo-blue.svg", "logo-light")
+            + _logo_svg("papernest-logo-white.svg", "logo-dark") + "</div>")
 
 
 def _panel_html(panel_id, title, subtitle):
@@ -1920,8 +1986,13 @@ def build_dashboard(data, config):
         "confirmed_purchase_rows": data.get("confirmed_purchase_rows", []),
     }, default=str).replace("</", "<\\/")
     runtime = (ROOT / "dashboard.js").read_text(encoding="utf-8")
-    reuse_note = "".join(f"<p class='data-status'>{html.escape(note)}</p>"
-                         for note in data.get("source_reuse_notes", []))
+    notes = [
+        "Paid installs and costs come from Apple Ads / Google Ads; Organic installs and in-app "
+        "events come from AppsFlyer. EUR · France · iOS and Android. Descriptive monitoring only — no verdicts.",
+        *data.get("source_reuse_notes", []),
+    ]
+    data_notes = ("<details class='data-status data-notes'><summary>Data notes</summary><ul>"
+                  + "".join(f"<li>{html.escape(note)}</li>" for note in notes) + "</ul></details>")
     panels = "".join(_panel_html(*panel) for panel in PANELS)
     impression_coverage = [
         item for item in data.get("coverage", [])
@@ -1954,14 +2025,9 @@ def build_dashboard(data, config):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>App EDL performances</title><style>{STYLE}</style></head><body>
 <div class='wrap'>
-<nav class='page-nav' aria-label='Paid Daily pages'>
-  <a href='index.html' aria-current='page'>Daily performance</a>
-  <a href='funnel-by-source.html'>Registration → signature, by source</a>
-</nav>
+{brand_bar()}
 <h1>App EDL performances</h1>
 <p class='updated'>Last updated: {html.escape(_long_date(data['run_date']))} · Data through: {html.escape(_long_date(config.get('date_end')))}</p>
-<p class='lede'>Paid installs and costs come from Apple Ads / Google Ads; Organic installs and in-app events come from AppsFlyer. EUR · France · iOS and Android. Descriptive monitoring only — no verdicts.</p>
-{reuse_note}
 {coverage_note}
 
 <div class='controls'>
@@ -1983,7 +2049,6 @@ def build_dashboard(data, config):
     <button type='button' data-platform='ios'>iOS</button>
     <button type='button' data-platform='android'>Android</button></div>
   <div class='group source-group' id='source-filters'><span class='name'>Source</span></div>
-  <span id='slice'></span>
 </div>
 
 <div class='kpis' id='kpis'></div>
@@ -1995,6 +2060,7 @@ def build_dashboard(data, config):
   <div id='summary-table-host'></div>
 </section>
 
+{data_notes}
 <footer>On paid channels the platform export is the source of truth for spend and installs; AppsFlyer under-attributes them. Organic is AppsFlyer only. Events and revenue come from the daily Partners reports on activity dates; event values are sums of daily unique users and are not deduplicated across days. ROI includes paid and Organic revenue against paid spend: it is an activity-date view, not cohort ROI, and stays unavailable when revenue is not measured. Data stops at {html.escape(str(config.get('date_end', '—')))}. Aggregate output only — no user-level record reaches this page.</footer>
 </div>
 <div id='tooltip' hidden></div>

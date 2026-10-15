@@ -360,10 +360,11 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("paidRegistrations", rendered)
         self.assertIn("registrationCoveredRows", rendered)
 
-    def test_dashboard_links_the_static_funnel_page(self):
+    def test_dashboard_is_standalone_without_page_nav(self):
+        # 2026-10-14: the funnel page is no longer linked from the dashboard.
         rendered = pd.build_dashboard(self.result, json.loads(Path(self.config_path).read_text()))
-        self.assertIn("href='funnel-by-source.html'", rendered)
-        self.assertIn("Registration → signature, by source", rendered)
+        self.assertNotIn("href='funnel-by-source.html'", rendered)
+        self.assertNotIn("class='page-nav'", rendered)
         self.assertNotIn("cohort.html", rendered)
 
     def test_dashboard_applies_edl_feedback_contract(self):

@@ -498,7 +498,8 @@ def _page(filename, title, body, payload, config):
     return f'''<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>EDL · {html.escape(title)}</title>
-<style>{style}</style></head><body><main class="page">
+<style>{style}{pd.REPORT_BRAND_STYLE}</style></head><body><main class="page">
+{pd.brand_bar()}
 <nav class="page-nav" aria-label="Paid Daily pages">{nav}</nav>
 <header><h1>{html.escape(title)}</h1><div class="meta"><span>Last updated {run_date}</span>
 <span>Data through {end}</span><span>Aggregate output · same daily run</span></div></header>
