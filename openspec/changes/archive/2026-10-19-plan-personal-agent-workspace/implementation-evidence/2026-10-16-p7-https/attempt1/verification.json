@@ -1,0 +1,24 @@
+{
+  "result": "INCOMPLETE",
+  "checks": [
+    "Direct loopback without trusted identity denied",
+    "Foreground private Serve configured; Funnel absent",
+    "Real HTTPS page; curl certificate verification enabled",
+    "Real HTTPS anonymous protected read denied",
+    "Login invalid token and cross-origin/missing Origin denied via HTTPS",
+    "HTTPS owner login; Secure HttpOnly SameSite host cookie",
+    "Authenticated HTTPS bootstrap eight workers",
+    "HTTPS mutation Origin/CSRF enforced",
+    "Serve overwrites client-supplied foreign identity header with actual owner"
+  ],
+  "count": 9,
+  "provider_calls": 0,
+  "replayed": false,
+  "tls_verification": true,
+  "browser_transport": "actual HTTPS, no interception, no ignore_https_errors",
+  "foreign_user_policy_negative": "actual Serve requester compared with intentionally different allowlist; not a second foreign Tailscale account",
+  "physical_iphone_tested": false,
+  "serve_stopped": false,
+  "app_stopped": true,
+  "tailscale_after": "Running"
+}

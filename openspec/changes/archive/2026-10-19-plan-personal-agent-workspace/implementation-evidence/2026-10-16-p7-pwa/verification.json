@@ -1,0 +1,46 @@
+{
+  "result": "LOCAL_PASS_PHYSICAL_GATE_OPEN",
+  "overall_completed": 47,
+  "overall_total": 57,
+  "next_task": "7.3",
+  "verified_subtask": "7.3.1 preparation only",
+  "backend_tests": 106,
+  "browser_regression": 14,
+  "browser_pwa_real_https": 3,
+  "physical_iphone_tested": false,
+  "device_owner_report": "iPhone15 iOS18.6.2",
+  "safari_test": "requested next; not observed",
+  "provider_calls": 0,
+  "replayed": false,
+  "short_viewport": "393x500: send bottom490,toolbar visible; Chrome emulation only",
+  "icons": "PNG180/192/512,opaque generated from code; full-bleed background with centered safe-zone mark",
+  "service_worker": false,
+  "review": "Read-only static reviewer found hidden tools at short height; fixed to retain toolbar and reduce timeline minimum. Final browser assertion verifies toolbar visible. Physical keyboard/safe areas remain open.",
+  "source_sha256": {
+    "personal/tools/agent-workspace/README.md": "26dbd4b4a22810dfb9a9ed18b486cd2e4f05f3e2f2d151f027de3ff526e9d0bf",
+    "personal/tools/agent-workspace/static/index.html": "037d19a9f4ddbb778bfd91fec34ab77a94471a430e383c5dd1199c57393b79de",
+    "personal/tools/agent-workspace/static/styles.css": "a47a24da65dc425a8838d85cd00e496bb0d9f1cbad1466c9a1271cda1651ba7b",
+    "personal/tools/agent-workspace/static/manifest.webmanifest": "fbc0aac7ea4c9a7d9f45de72ac2eddf0550b3d24d8488ea0bae15994d70a650d",
+    "personal/tools/agent-workspace/static/icon-192.png": "2f5cd0e44dffc546c7322ee174c0c1426a412ca53a50fd73fe262820a7727429",
+    "personal/tools/agent-workspace/static/icon-512.png": "ce69171583b35d7e7d7b34307ef4d9a0f441ed4ee9833895150475d5a0d133fa",
+    "personal/tools/agent-workspace/static/apple-touch-icon.png": "05c07684b7c29f6a5220493b58f2b09fd1de061cb3b7a7098393619035293ed5",
+    "personal/tools/agent-workspace/tests/test_pwa_assets.py": "203fee8bd28e173f7515aa9811aea2618eb26dae38e6f848a8d1a9e78d30783e"
+  },
+  "pre_pwa_source_files_checked": 63,
+  "expected_changed": [
+    "personal/tools/agent-workspace/README.md",
+    "personal/tools/agent-workspace/static/index.html",
+    "personal/tools/agent-workspace/static/styles.css"
+  ],
+  "other_source_files_unchanged": 60,
+  "preview": {
+    "status": "temporary foreground running for owner physical test",
+    "data_dir": "personal/tools/agent-workspace/data/p7-phone-fixture-20261016",
+    "runtime": "simulation",
+    "app_exec_session": 6816,
+    "serve_exec_session": 9191,
+    "credentials": "fixture token in ignored owner.token, copied to Mac clipboard; excluded from evidence",
+    "network": "private HTTPS,not Funnel"
+  },
+  "known_test_harness_issues": "Initial asset unit test used default localhost and was correctly denied by Host policy; corrected test base_url. Short viewport test initially caught offscreen Send; responsive layout fixed and retested. No provider/effect replay."
+}

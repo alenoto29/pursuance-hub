@@ -1,0 +1,478 @@
+{
+  "archived_unknown": true,
+  "attempts": 6,
+  "brief": {
+    "max_runs": 22,
+    "objective": "P75 - Scegliere il formato di una cartolina di prova",
+    "options": [
+      {
+        "id": "option-1",
+        "label": "Titolo e due frasi su righe separate"
+      },
+      {
+        "id": "option-2",
+        "label": "Due frasi su righe separate senza titolo"
+      }
+    ],
+    "scope": "Ciao dal laboratorio. Questa è una prova.",
+    "secretary": true,
+    "sources": [],
+    "weight_reason": "Pesi uniformi per una scelta di formato",
+    "weights": {
+      "backend": 1,
+      "delivery": 1,
+      "frontend": 1,
+      "product": 1,
+      "qa": 1,
+      "tech": 1,
+      "ux": 1
+    }
+  },
+  "candidate": null,
+  "cards": [
+    {
+      "body": {
+        "assumptions": [
+          "Per questa prova, preservare il testo fornito senza aggiunte è più utile che introdurre una gerarchia con titolo."
+        ],
+        "blockers": [],
+        "confidence": 4,
+        "facts": [
+          "Il brief P75 richiede di scegliere il formato di una cartolina di prova.",
+          "Il testo fornito è: «Ciao dal laboratorio. Questa è una prova.»",
+          "Le opzioni differiscono per la presenza del titolo; entrambe prevedono due frasi su righe separate."
+        ],
+        "option_scores": {
+          "option-1": 7,
+          "option-2": 9
+        },
+        "pillar_score": 9,
+        "question": null,
+        "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+        "role": "product",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco option-2: soddisfa la prova con il solo contenuto fornito, senza richiedere un titolo aggiuntivo. Il titolo può offrire gerarchia, ma nel brief non emerge un bisogno che lo renda utile. È una raccomandazione di formato, non una preferenza utente validata.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La proposta contiene esattamente due righe: «Ciao dal laboratorio.» e «Questa è una prova.», in questo ordine.",
+              "La proposta non contiene titolo né testo aggiuntivo.",
+              "La proposta resta un artefatto di pianificazione, senza stampa, pubblicazione o invio."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Definire la proposta testuale senza titolo"
+          }
+        ],
+        "unknowns": [
+          "nonblocking: Non è indicato il destinatario della cartolina; non impedisce di proporre il formato della prova.",
+          "nonblocking: Non è specificato un eventuale titolo; la raccomandazione senza titolo non richiede di definirlo."
+        ]
+      },
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636275+00:00",
+      "error": null,
+      "id": "86ec7688-063d-4dce-9537-d626f8c70588",
+      "invalidation_reason": null,
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "product",
+      "round": 1,
+      "run_id": "88022ee7-42d8-4c79-87ef-947ca89e9bea",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "Per questa cartolina di prova, mantenere il messaggio essenziale è più utile che introdurre una gerarchia con titolo; è una valutazione progettuale, non una preferenza utente osservata."
+        ],
+        "blockers": [],
+        "confidence": 4,
+        "facts": [
+          "Il brief richiede di scegliere fra un formato con titolo e due frasi su righe separate e uno con le sole due frasi su righe separate.",
+          "Il testo fornito è: «Ciao dal laboratorio. Questa è una prova.».",
+          "Non sono forniti un titolo né risultati di prove d’uso."
+        ],
+        "option_scores": {
+          "option-1": 7,
+          "option-2": 9
+        },
+        "pillar_score": 9,
+        "question": null,
+        "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+        "role": "ux",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco option-2: le due frasi sono brevi e autonome; separarle su due righe conserva il testo senza aggiungere un titolo non fornito. Un titolo potrebbe introdurre gerarchia, ma il brief non evidenzia un bisogno di orientamento aggiuntivo. Valutazione UX, non esito di un test.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La proposta identifica esplicitamente option-2.",
+              "La prima riga contiene esattamente «Ciao dal laboratorio.».",
+              "La seconda riga contiene esattamente «Questa è una prova.».",
+              "Non sono presenti titolo o testo aggiuntivo nella cartolina proposta."
+            ],
+            "depends_on": [],
+            "id": "ux-T1",
+            "owner": "ux",
+            "title": "Specificare la cartolina su due righe senza titolo"
+          }
+        ],
+        "unknowns": [
+          "nonblocking: Non è indicato il supporto finale, digitale o stampato; questo non impedisce di specificare il formato testuale proposto.",
+          "nonblocking: Non sono disponibili preferenze osservate del destinatario; la raccomandazione resta un giudizio progettuale."
+        ]
+      },
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636530+00:00",
+      "error": null,
+      "id": "df12eb2d-f9ff-4de0-8cf9-77100730e3da",
+      "invalidation_reason": null,
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "ux",
+      "round": 1,
+      "run_id": "83f516db-c970-4c0f-af9e-97fea66f5b95",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636556+00:00",
+      "error": "Candidate needs bounded tasks",
+      "id": "88f5ea14-061c-4221-b9e4-53cee49efd98",
+      "invalidation_reason": "Carta tech non valida: manca il task richiesto",
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "tech",
+      "round": 1,
+      "run_id": "b196557a-ed88-41a7-8161-2e4ee1236798",
+      "state": "stale",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636578+00:00",
+      "error": null,
+      "id": "b6783c48-c12f-4854-98e9-7dbaafd84d61",
+      "invalidation_reason": "Carta tech non valida: manca il task richiesto",
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "frontend",
+      "round": 1,
+      "run_id": null,
+      "state": "stale",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636598+00:00",
+      "error": null,
+      "id": "8ff8eff6-51ff-48f8-8840-bfdf6d059ed7",
+      "invalidation_reason": "Carta tech non valida: manca il task richiesto",
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "backend",
+      "round": 1,
+      "run_id": null,
+      "state": "stale",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636618+00:00",
+      "error": null,
+      "id": "170d56a0-b800-416f-88bd-df4ac36fe61b",
+      "invalidation_reason": "Carta tech non valida: manca il task richiesto",
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "qa",
+      "round": 1,
+      "run_id": null,
+      "state": "stale",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636638+00:00",
+      "error": null,
+      "id": "4aad793c-2cdd-46c0-8c6d-259aec3cee24",
+      "invalidation_reason": "Carta tech non valida: manca il task richiesto",
+      "revision_id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "role": "delivery",
+      "round": 1,
+      "run_id": null,
+      "state": "stale",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "Per questa prova è sufficiente valutare la struttura testuale, senza introdurre codice o infrastruttura."
+        ],
+        "blockers": [],
+        "confidence": 4,
+        "facts": [
+          "Il brief propone due formati: titolo con due frasi separate oppure due frasi separate senza titolo.",
+          "Il testo fornito è: «Ciao dal laboratorio. Questa è una prova.»",
+          "Non sono forniti un titolo né vincoli tecnici di rendering."
+        ],
+        "option_scores": {
+          "option-1": 8,
+          "option-2": 9
+        },
+        "pillar_score": 9,
+        "question": null,
+        "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+        "role": "tech",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco option-2: usa soltanto il contenuto fornito ed evita di introdurre un titolo non specificato. Entrambe le opzioni sono facilmente reversibili; dal contesto non emergono differenze architetturali che giustifichino ulteriori attività tecniche.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La proposta riporta esattamente «Ciao dal laboratorio.» sulla prima riga e «Questa è una prova.» sulla seconda.",
+              "La proposta non contiene titolo o testo aggiuntivo.",
+              "La review documenta il confronto con option-2 senza dichiarare verifiche di rendering non eseguite."
+            ],
+            "depends_on": [],
+            "id": "tech-T1",
+            "owner": "tech",
+            "title": "Revisionare la proposta testuale senza titolo"
+          }
+        ],
+        "unknowns": [
+          "nonblocking: Il supporto finale e il relativo comportamento degli a capo non sono specificati; non impediscono la review della struttura testuale."
+        ]
+      },
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T16:34:10.621580+00:00",
+      "error": null,
+      "id": "84d5312a-8301-4bc8-8859-a95a6bfb6bfa",
+      "invalidation_reason": null,
+      "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+      "role": "tech",
+      "round": 1,
+      "run_id": "98931d9d-9409-4217-b324-3fa1dcfea1be",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La cartolina di prova è un contenuto statico: non servono controlli, stati asincroni o contratti API per scegliere il formato."
+        ],
+        "blockers": [],
+        "confidence": 4,
+        "facts": [
+          "Il brief propone due formati: titolo e due frasi separate, oppure due frasi separate senza titolo.",
+          "Il testo fornito è: «Ciao dal laboratorio. Questa è una prova.».",
+          "Non sono forniti un titolo né un'anteprima del formato."
+        ],
+        "option_scores": {
+          "option-1": 8,
+          "option-2": 9
+        },
+        "pillar_score": 9,
+        "question": null,
+        "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+        "role": "frontend",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco option-2: conserva il testo fornito senza introdurre un titolo e richiede una struttura minima. Entrambe le opzioni sono semplici da rappresentare; il titolo sarebbe utile solo con una funzione di orientamento non dimostrata dal brief. Nessuna verifica di rendering è stata eseguita.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La specifica proposta riporta esattamente «Ciao dal laboratorio.» sulla prima riga e «Questa è una prova.» sulla seconda, senza titolo.",
+              "Il controllo previsto per viewport stretto ammette il ritorno a capo interno alle frasi, preservandone ordine e separazione senza imporre righe non spezzabili.",
+              "La revisione resta limitata al formato statico e distingue i criteri proposti dalle verifiche effettivamente eseguite."
+            ],
+            "depends_on": [],
+            "id": "frontend-T1",
+            "owner": "frontend",
+            "title": "Definire e revisionare il formato statico senza titolo"
+          }
+        ],
+        "unknowns": [
+          "nonblocking: Dimensioni e supporto finale della cartolina non sono indicati; non impediscono la prima revisione del formato testuale."
+        ]
+      },
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T16:34:10.621693+00:00",
+      "error": null,
+      "id": "81916abf-fbf1-4f01-948a-886c0ca0b905",
+      "invalidation_reason": null,
+      "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+      "role": "frontend",
+      "round": 1,
+      "run_id": "edb6724d-88a5-4190-91c0-3fcd56ccc900",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T16:34:10.621710+00:00",
+      "error": "provider_error",
+      "id": "56da8ade-3c0b-4f7c-9c33-24a7c1ea7044",
+      "invalidation_reason": null,
+      "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+      "role": "backend",
+      "round": 1,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "state": "failed",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T16:34:10.621723+00:00",
+      "error": null,
+      "id": "68232589-9961-4d52-b126-b4242da61ba5",
+      "invalidation_reason": null,
+      "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+      "role": "qa",
+      "round": 1,
+      "run_id": null,
+      "state": "pending",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T16:34:10.621736+00:00",
+      "error": null,
+      "id": "ef80f3c2-c299-4a45-bd7e-907b75d1d3cd",
+      "invalidation_reason": null,
+      "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+      "role": "delivery",
+      "round": 1,
+      "run_id": null,
+      "state": "pending",
+      "supersedes": null
+    }
+  ],
+  "completed": 4,
+  "completion_marker": null,
+  "conversation_id": "council-1883e76e-8542-4150-9207-223e0dc724b6",
+  "cost_eur": null,
+  "created_at": "2026-10-16T15:56:30.635659+00:00",
+  "cruxes": null,
+  "execution": "sequential role simulation; same Codex adapter",
+  "expected": 21,
+  "failed": 1,
+  "handoff": null,
+  "id": "1883e76e-8542-4150-9207-223e0dc724b6",
+  "max_runs": 22,
+  "questions": [],
+  "quota_remaining": null,
+  "report": null,
+  "request_id": "ba1998b1-abbc-40f7-a91c-981510bcaac6",
+  "revision_id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+  "revisions": [
+    {
+      "brief": {
+        "max_runs": 21,
+        "objective": "P75 - Scegliere il formato di una cartolina di prova",
+        "options": [
+          {
+            "id": "option-1",
+            "label": "Titolo e due frasi su righe separate"
+          },
+          {
+            "id": "option-2",
+            "label": "Due frasi su righe separate senza titolo"
+          }
+        ],
+        "scope": "Ciao dal laboratorio. Questa è una prova.",
+        "secretary": true,
+        "sources": [],
+        "weight_reason": "Pesi uniformi per una scelta di formato",
+        "weights": {
+          "backend": 1,
+          "delivery": 1,
+          "frontend": 1,
+          "product": 1,
+          "qa": 1,
+          "tech": 1,
+          "ux": 1
+        }
+      },
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T15:56:30.636014+00:00",
+      "diff": {},
+      "id": "b04b3f49-8c88-43b6-9618-730f6050e3c2",
+      "impacted_roles": [
+        "product",
+        "ux",
+        "tech",
+        "frontend",
+        "backend",
+        "qa",
+        "delivery"
+      ],
+      "number": 1,
+      "reason": "Initial brief"
+    },
+    {
+      "brief": {
+        "max_runs": 22,
+        "objective": "P75 - Scegliere il formato di una cartolina di prova",
+        "options": [
+          {
+            "id": "option-1",
+            "label": "Titolo e due frasi su righe separate"
+          },
+          {
+            "id": "option-2",
+            "label": "Due frasi su righe separate senza titolo"
+          }
+        ],
+        "scope": "Ciao dal laboratorio. Questa è una prova.",
+        "secretary": true,
+        "sources": [],
+        "weight_reason": "Pesi uniformi per una scelta di formato",
+        "weights": {
+          "backend": 1,
+          "delivery": 1,
+          "frontend": 1,
+          "product": 1,
+          "qa": 1,
+          "tech": 1,
+          "ux": 1
+        }
+      },
+      "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+      "created_at": "2026-10-16T16:34:10.621042+00:00",
+      "diff": {
+        "max_runs": {
+          "after": 22,
+          "before": 21
+        }
+      },
+      "id": "aab3e6bf-393a-4bbb-82c2-606554237cc0",
+      "impacted_roles": [
+        "tech"
+      ],
+      "number": 2,
+      "reason": "Carta tech non valida: manca il task richiesto"
+    }
+  ],
+  "roles": [
+    "product",
+    "ux",
+    "tech",
+    "frontend",
+    "backend",
+    "qa",
+    "delivery"
+  ],
+  "round": 1,
+  "source_conversation_id": "product-room",
+  "stale": 5,
+  "state": "archived_unknown",
+  "stop_state": null,
+  "stored_state": "incomplete"
+}

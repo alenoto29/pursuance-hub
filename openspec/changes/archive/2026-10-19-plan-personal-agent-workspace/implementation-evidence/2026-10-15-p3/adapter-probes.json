@@ -1,0 +1,75 @@
+{
+  "recorded_at": "2026-10-15T18:46:36.081427+00:00",
+  "auth": "saved ChatGPT CLI session; credentials neither read nor copied",
+  "cli": "codex-cli 0.162.1",
+  "fixture": "neutral colors; no tools",
+  "remote_cancel_verified": false,
+  "probes": [
+    {
+      "probe": "error",
+      "events": [
+        {
+          "type": "thread.started",
+          "provider_thread_id": "01a140e3-3982-77b1-9abb-8df7b218f108"
+        }
+      ],
+      "result": {
+        "state": "needs_reconciliation",
+        "text": "",
+        "provider_thread_id": "01a140e3-3982-77b1-9abb-8df7b218f108",
+        "usage": null,
+        "error": "runtime_item_error",
+        "remote_cancel_verified": false,
+        "local_process_stopped": true,
+        "submitted": true,
+        "exit_code": -15
+      }
+    },
+    {
+      "probe": "timeout",
+      "events": [
+        {
+          "type": "thread.started",
+          "provider_thread_id": "01a140e3-3a51-73b0-8120-4f11a29361de"
+        },
+        {
+          "type": "turn.started"
+        }
+      ],
+      "result": {
+        "state": "needs_reconciliation",
+        "text": "",
+        "provider_thread_id": "01a140e3-3a51-73b0-8120-4f11a29361de",
+        "usage": null,
+        "error": "local_timeout_remote_unknown",
+        "remote_cancel_verified": false,
+        "local_process_stopped": true,
+        "submitted": true,
+        "exit_code": -15
+      }
+    },
+    {
+      "probe": "stop",
+      "events": [
+        {
+          "type": "thread.started",
+          "provider_thread_id": "01a140e3-3af2-7f11-82ca-2276f7eeebe7"
+        },
+        {
+          "type": "turn.started"
+        }
+      ],
+      "result": {
+        "state": "needs_reconciliation",
+        "text": "",
+        "provider_thread_id": "01a140e3-3af2-7f11-82ca-2276f7eeebe7",
+        "usage": null,
+        "error": "local_stop_remote_unknown",
+        "remote_cancel_verified": false,
+        "local_process_stopped": true,
+        "submitted": true,
+        "exit_code": -15
+      }
+    }
+  ]
+}

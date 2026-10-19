@@ -1,0 +1,9 @@
+Riprendi /Users/alenoto29/pursuance-hub con openspec-apply-change,change plan-personal-agent-workspace. Leggi istruzioni locali,handoff.json,tasks.md. OpenSpec unico piano.49/57,7.5aperto;7.1–7.4 e7.5.2sleepfisicoPASS:nonripetere.
+
+Ultima decisione owner «faccimao nuovo test, teniamola in archivio come storico fa niente» SUPERSEDE mantieniblocco della chatSol6.1. Implementata/119backend+8browserfixturePASS eccezione stretta:archiviazione append-only dellegacytextonlylocallystopped,esitoremotoIGNOTOconservato,vecchiocouncilcongelato,nessunreplay,nuovolavoroautorizzatopermesso. Tutti altriunknowncontinuano bloccare. Spec/design/docs aggiornati;P7-OWNER-ARCHIVE-2026-10-16.md. Receipt ehashstoricoidenticipre/post in evidence2026-10-16-p75-owner-archive/. BackupSQLitecoerente ignorato.tmp/agent-workspace-p7-phone/before-owner-archive-20261016.sqlite3.
+
+NUOVOCOUNCIL IN CORSO6950c95f-760c-4078-bb5a-31c09d63b415,fixturepromemoriopianta,max21,nessunretry automatico. NONcrearneunaltro,riprenderesolamonitoraggioDB/aggiornamentiUI. AvvioMacviaHTTPSprivato,nonavviofisicoiPhone;richiestaconfermaowner iPhonevisualizza/aggiornacarte. Se nuovooutcomeuncertain,bloccointeroancoraattivo;nonarchiviareautomaticamente.
+
+Servizi preview/Serveprivatitemporanei attivi,sameDB/token;stato.tmp/agent-workspace-p7-phone/state.json. DuoCodex/viewerseparati,WIP/DB/evidenzepreservati,nessuncommit/push. Applicaopenai-docsprimacapacitàCodex;3skillAddygiàinstallatein.agents/skills. Resta poi verbale/pacchettoMarkdown/downloadfisicoiPhone;gate7.5nonchiusodallefixture.
+
+Cronologia conservata in handoff-history/ e before-* evidence. Incidenteharnessprecedente:unoriginalescreenshotP3 desktop-stale-cancel.png NONrecuperato,altre3sovrascrittureripristinateSHA256identiche;correntePNGnonèprovastorica. Harnessrichiede--outputnuovo;maioutputstorici.

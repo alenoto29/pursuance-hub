@@ -1,0 +1,1353 @@
+{
+  "attempts": 21,
+  "brief": {
+    "max_runs": 21,
+    "objective": "Preparare un piano minimo per scrivere manualmente una nota con due libri inventati.",
+    "options": [
+      {
+        "id": "A",
+        "label": "Lista di due voci con titolo"
+      },
+      {
+        "id": "B",
+        "label": "Tabella con titolo e due righe"
+      }
+    ],
+    "scope": "Fixture neutra, solo pianificazione. Unico utente owner. Nessuna app da sviluppare, nessun accesso a file, reti o account e nessuna esecuzione. Il primo task è una bozza manuale testuale; tutte le verifiche descritte sono acceptance future, non test già passati. Titolo della nota: Libri di prova. Libri inventati: Vento blu e Nuvola verde. Nessun altro dato o vincolo richiesto.",
+    "secretary": false,
+    "sources": [
+      "owner: richiesta fixture neutra e dati fittizi contenuti integralmente nel brief; nessuna evidenza di implementazione"
+    ],
+    "weight_reason": "Peso uniforme per un piano minimo testuale; nessuna priorità di ruolo imposta.",
+    "weights": {
+      "backend": 1,
+      "delivery": 1,
+      "frontend": 1,
+      "product": 1,
+      "qa": 1,
+      "tech": 1,
+      "ux": 1
+    }
+  },
+  "candidate": {
+    "authorization": {
+      "scope": "planning_only",
+      "source": "Owner council brief"
+    },
+    "blockers": [],
+    "option": "A",
+    "scope": "Fixture neutra, solo pianificazione. Unico utente owner. Nessuna app da sviluppare, nessun accesso a file, reti o account e nessuna esecuzione. Il primo task è una bozza manuale testuale; tutte le verifiche descritte sono acceptance future, non test già passati. Titolo della nota: Libri di prova. Libri inventati: Vento blu e Nuvola verde. Nessun altro dato o vincolo richiesto.",
+    "source_card_ids": [
+      "55af18e0-ccbd-4e33-9eb2-907ffcc64a0d",
+      "6ad1040b-1cc5-4315-8942-3d77e23ef17d",
+      "82357c6d-23d5-4694-b573-a6985ed731f4",
+      "98de3fcc-628c-4918-a5c1-38b0c21b9732",
+      "9216ab95-dda1-4797-bd41-37f0e850b2fc",
+      "26674b4d-d4f8-4af3-b495-67cce47b435f",
+      "a8731fd3-8c08-4ae5-8306-ba71f72064fe"
+    ],
+    "tasks": [
+      {
+        "acceptance": [
+          "La bozza testuale presenta il titolo esatto «Libri di prova».",
+          "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+          "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+          "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+        ],
+        "depends_on": [],
+        "id": "product-T1",
+        "owner": "product",
+        "title": "Preparare la bozza manuale della nota come lista"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief identifica un unico utente owner e richiede soltanto un piano per una bozza manuale testuale.",
+          "Titolo richiesto: Libri di prova. Libri inventati: Vento blu e Nuvola verde.",
+          "Le opzioni ammesse sono A, lista di due voci con titolo, e B, tabella con titolo e due righe.",
+          "Non sono richiesti sviluppo, accessi esterni o esecuzione; non sono disponibili evidenze di realizzazione."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "product",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Raccomando A: soddisfa integralmente il risultato richiesto con la struttura minima. B è adeguata, ma la tabella non aggiunge informazioni utili per due soli titoli. Il primo task proposto è delimitato e non richiede chiarimenti; nessuna bozza è stata eseguita o verificata.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734718+00:00",
+      "error": null,
+      "id": "f911d48c-34b4-476e-9d8b-a8fdd9c93883",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "product",
+      "round": 1,
+      "run_id": "c7a77895-a823-4b16-a4b0-04e30c1df2c7",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La lista richiede meno struttura della tabella per presentare soltanto due titoli; è una valutazione UX, non un risultato di ricerca."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede solo un piano per una bozza manuale testuale, senza esecuzione.",
+          "Il titolo richiesto è Libri di prova; i due libri inventati sono Vento blu e Nuvola verde.",
+          "Le alternative dichiarate sono una lista di due voci con titolo e una tabella con titolo e due righe.",
+          "Non sono richiesti altri dati o vincoli."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "ux",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Raccomando A: titolo seguito da due voci, senza introdurre colonne prive di informazioni aggiuntive. Anche B soddisfa il bisogno, ma aggiunge struttura non necessaria. Il primo task è definito e non richiede chiarimenti, ricerca o sviluppo. Valutazione basata esclusivamente sul brief; nessuna bozza eseguita o verifica già superata.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale riporta esattamente il titolo Libri di prova.",
+              "Sotto il titolo compaiono esattamente due voci: Vento blu e Nuvola verde.",
+              "La bozza non aggiunge autori, descrizioni o altri dati.",
+              "La consegna rimane testo manuale, senza creare file o usare app, reti o account."
+            ],
+            "depends_on": [],
+            "id": "ux-T1",
+            "owner": "ux",
+            "title": "Preparare la bozza manuale della nota in formato lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734836+00:00",
+      "error": null,
+      "id": "4e91162b-b14b-4aa0-b4eb-6538153880f0",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "ux",
+      "round": 1,
+      "run_id": "e0bd90aa-a5f4-4a4c-aa93-729ad365a37a",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede solo un piano per una bozza manuale testuale, senza sviluppo né esecuzione.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni dichiarate sono una lista di due voci con titolo e una tabella con titolo e due righe.",
+          "Non sono richiesti accessi a file, reti o account."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "tech",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: soddisfa integralmente il brief con meno struttura. B è ugualmente fattibile, ma la tabella non aggiunge informazioni per due soli titoli. La scelta è reversibile; non servono stack, integrazioni, spike o approvazioni aggiuntive. Valutazione basata sul brief ricevuto, non su implementazioni o verifiche eseguite.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», una volta ciascuna.",
+              "La bozza non introduce altri libri, metadati o contenuti richiesti implicitamente.",
+              "La consegna è soltanto testo manuale, senza accessi esterni o esecuzione; questi criteri restano verifiche future."
+            ],
+            "depends_on": [],
+            "id": "tech-T1",
+            "owner": "product",
+            "title": "Redigere la bozza manuale con titolo e due voci"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734849+00:00",
+      "error": null,
+      "id": "00041e33-0fe9-46d9-b522-9fd406e3d4c0",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "tech",
+      "round": 1,
+      "run_id": "935fe529-db20-41fe-9fab-079f31941c61",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede solo un piano per una bozza manuale testuale, senza sviluppo di app o esecuzione.",
+          "Il titolo richiesto è Libri di prova; i due libri inventati sono Vento blu e Nuvola verde.",
+          "Le opzioni dichiarate sono A: lista di due voci con titolo; B: tabella con titolo e due righe.",
+          "Non sono disponibili evidenze di implementazione o verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "frontend",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: una lista comunica direttamente due titoli senza struttura tabellare superflua. B resta adeguata, ma non offre vantaggi per questi dati. Non servono componenti, API, stati interattivi o verifiche su dispositivi: il prossimo deliverable è soltanto una bozza testuale manuale.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza presenta il titolo esatto Libri di prova.",
+              "Sotto il titolo compaiono esattamente due voci: Vento blu e Nuvola verde.",
+              "Non sono aggiunti autori, metadati o funzionalità non richiesti.",
+              "La consegna è testo manuale; non richiede sviluppo, accessi esterni o esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "frontend-T1",
+            "owner": "frontend",
+            "title": "Preparare la bozza testuale con due voci"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734860+00:00",
+      "error": null,
+      "id": "55fe0ab0-907e-48a0-aba3-b6608ebf5116",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "frontend",
+      "round": 1,
+      "run_id": "723de7a3-61b3-4512-a1e3-d548b159e02a",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief limita il lavoro alla pianificazione di una nota manuale, senza app, file, rete, account o esecuzione.",
+          "Il titolo richiesto è Libri di prova; i due libri inventati sono Vento blu e Nuvola verde.",
+          "Non sono presenti carte precedenti né evidenze di implementazione."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "backend",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Dal punto di vista backend entrambe le opzioni rispettano lo scope: nessuna richiede persistenza, API o gestione di effetti esterni. Suggerisco A per la minore struttura necessaria, senza differenze sostanziali nel mio pilastro. Il primo task può essere proposto senza chiarimenti; le acceptance sono verifiche future, non esiti già osservati.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto Libri di prova.",
+              "Sotto il titolo compaiono esattamente due voci: Vento blu e Nuvola verde, ciascuna una sola volta.",
+              "La bozza non aggiunge autori, metadati o altri libri.",
+              "La consegna resta testuale e manuale, senza richiedere sviluppo o accessi esterni."
+            ],
+            "depends_on": [],
+            "id": "backend-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale con titolo e due voci"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734871+00:00",
+      "error": null,
+      "id": "59ded335-2716-4ead-beb1-4f70051f0248",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "backend",
+      "round": 1,
+      "run_id": "c9991733-3a22-4c22-9192-c7b89d19816a",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede esclusivamente un piano per una bozza manuale testuale, senza esecuzione.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni ammesse sono una lista di due voci oppure una tabella con titolo e due righe.",
+          "Non sono disponibili una bozza eseguita o risultati di verifica."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "qa",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Entrambe le opzioni sono verificabili con una semplice lettura manuale. Nessun blocco per pianificare la prima bozza: bastano titolo esatto, due libri esatti e nessuna voce aggiuntiva. I criteri proposti sono verifiche future, non test superati; questa carta non attesta il completamento del consiglio.",
+        "tasks": [
+          {
+            "acceptance": [
+              "Il piano indica un controllo manuale futuro del titolo esatto «Libri di prova».",
+              "Il piano indica un controllo manuale futuro di esattamente due voci o righe libro: «Vento blu» e «Nuvola verde», ciascuno presente una sola volta, senza altri libri.",
+              "Il controllo previsto distingue la lista dalla tabella secondo l'opzione adottata, senza richiedere strumenti o accessi esterni.",
+              "Tutte le verifiche sono indicate come pianificate e non eseguite."
+            ],
+            "depends_on": [],
+            "id": "qa-T1",
+            "owner": "qa",
+            "title": "Definire i controlli manuali della bozza"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734880+00:00",
+      "error": null,
+      "id": "c88e91d3-8309-40fc-ade6-8b2d2287e3d9",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "qa",
+      "round": 1,
+      "run_id": "9b56657c-6008-4361-98d9-191c43c611d7",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede solo un piano per una bozza manuale testuale, senza esecuzione.",
+          "Titolo e contenuti sono già definiti: Libri di prova; Vento blu; Nuvola verde.",
+          "Le opzioni ammesse sono una lista di due voci oppure una tabella con due righe.",
+          "Non sono richiesti sviluppo, accessi esterni o rilascio."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "delivery",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: raggiunge l'obiettivo con meno struttura da preparare e verificare. B resta fattibile senza prerequisiti aggiuntivi. Il primo task proposto dispone già di tutti gli input; nessuna dipendenza esterna. Le acceptance sono future, non verifiche eseguite. Deployment e rollback non sono applicabili alla bozza testuale.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», una volta ciascuna.",
+              "Non vengono aggiunti altri libri o dati."
+            ],
+            "depends_on": [],
+            "id": "delivery-T1",
+            "owner": "delivery",
+            "title": "Preparare la bozza manuale in formato lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734889+00:00",
+      "error": null,
+      "id": "095a2c93-b82d-4794-8d6d-0edd31911990",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "delivery",
+      "round": 1,
+      "run_id": "72d61510-771e-4061-87ea-4e8583b5a3d3",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La minore struttura di A è un criterio di semplicità, non una prova osservata di maggiore usabilità."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede esclusivamente un piano per una nota manuale destinata all'unico owner.",
+          "Titolo e libri sono già definiti: «Libri di prova», «Vento blu», «Nuvola verde».",
+          "Le carte QA e backend del round 1 assegnano pari punteggio alle due opzioni nei rispettivi pilastri; entrambe soddisfano il contenuto richiesto.",
+          "La carta UX del round 1 qualifica esplicitamente la preferenza per la lista come valutazione, non risultato di ricerca.",
+          "Non sono disponibili bozze realizzate, verifiche eseguite o proposte di task del round 2."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "product",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo A per il minimo formato necessario. Ridimensiono la motivazione condivisa nel round 1: meno struttura non dimostra maggiore facilità d'uso né minore tempo di verifica; B resta adeguata. Il crux UX non richiede ricerca per proporre questo primo task reversibile e già delimitato. Propongo un solo task di bozza, evitando sette attività duplicate. I controlli manuali restano acceptance future: questa carta non redige la nota né attesta verifiche superate.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.568805+00:00",
+      "error": null,
+      "id": "55af18e0-ccbd-4e33-9eb2-907ffcc64a0d",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "product",
+      "round": 2,
+      "run_id": "e714aa55-13e4-4975-b15a-59bb718316a6",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La preferenza per A deriva dalla minore struttura del formato, non da evidenze di maggiore usabilità o rapidità."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto la pianificazione di una bozza manuale testuale per l'unico owner, senza esecuzione.",
+          "Titolo e contenuti sono definiti: «Libri di prova», «Vento blu», «Nuvola verde».",
+          "Nel round 1 QA e backend considerano entrambe le opzioni adeguate nei rispettivi pilastri.",
+          "Product nel round 2 propone il solo task product-T1, senza dipendenze, distinguendo le acceptance future dalle verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "ux",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo A come preferenza di semplicità, non come superiorità d'uso dimostrata. Ridimensiono l'affermazione frontend del round 1 secondo cui la lista comunica più direttamente: non sono disponibili osservazioni comparative. Anche il minor tempo di verifica suggerito da delivery resta non dimostrato. B soddisfa comunque il bisogno. Il crux UX non impedisce questo primo task delimitato e reversibile: non serve introdurre ricerca. Integro senza modifiche product-T1, evitando un duplicato UX. Nessuna bozza o verifica è stata eseguita.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.569009+00:00",
+      "error": null,
+      "id": "6ad1040b-1cc5-4315-8942-3d77e23ef17d",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "ux",
+      "round": 2,
+      "run_id": "8046d0a4-f086-4baf-b481-c879aec7d595",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La preferenza per A deriva dalla minore struttura del formato, non da una superiorità d'uso o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief limita il lavoro alla pianificazione di una bozza manuale testuale, senza sviluppo, accessi esterni o esecuzione.",
+          "Titolo e contenuti sono definiti: «Libri di prova», «Vento blu», «Nuvola verde».",
+          "Nel round 1 backend e QA attribuiscono pari punteggio alle due opzioni nei rispettivi pilastri.",
+          "Product e UX nel round 2 propongono lo stesso task product-T1, senza dipendenze e con acceptance future.",
+          "Non sono disponibili bozze realizzate o verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "tech",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo A come scelta minima e reversibile; B resta tecnicamente adeguata. Ridimensiono la motivazione delivery del round 1: meno struttura non prova un minor tempo di preparazione o verifica. Il crux UX non introduce un'incertezza tecnica bloccante per questa bozza. Integro senza modifiche product-T1 già proposto nel round 2, evitando task tecnici duplicati. Non servono stack, integrazioni, ADR o spike: il confine è una consegna manuale testuale senza effetti esterni. Questa carta propone il task, non ne attesta esecuzione o accettazione.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.569032+00:00",
+      "error": null,
+      "id": "82357c6d-23d5-4694-b573-a6985ed731f4",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "tech",
+      "round": 2,
+      "run_id": "638b83cb-88f7-4098-b032-363e017f69ca",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La preferenza per A è una valutazione di semplicità strutturale, non una prova di maggiore usabilità o rapidità."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto la pianificazione di una bozza manuale testuale, senza sviluppo o esecuzione.",
+          "Titolo e libri sono definiti: «Libri di prova», «Vento blu», «Nuvola verde».",
+          "Product, UX e tech nel round 2 propongono lo stesso task product-T1, senza dipendenze.",
+          "Non sono disponibili bozze realizzate o verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "frontend",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo A per la struttura minima, mantenendo B adeguata. Correggo la mia affermazione del round 1: che la lista comunichi più direttamente non è dimostrato da osservazioni comparative. Analogamente, il minor tempo di verifica suggerito da delivery non è un risultato osservato. Integro senza modifiche product-T1, evitando un task frontend duplicato. Non essendoci un'interfaccia da sviluppare, stati client, contratti API e prove desktop/iPhone/tastiera non sono pertinenti al primo task. Le acceptance restano controlli futuri, non verifiche superate.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.569049+00:00",
+      "error": null,
+      "id": "98de3fcc-628c-4918-a5c1-38b0c21b9732",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "frontend",
+      "round": 2,
+      "run_id": "4dd7ad2b-7002-449b-af63-e79b66b2cdf1",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La preferenza per A riguarda la minore struttura del formato, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief limita il lavoro alla pianificazione di una bozza manuale testuale, senza sviluppo, accessi a file, reti o account né esecuzione.",
+          "Titolo e contenuti sono definiti: «Libri di prova», «Vento blu», «Nuvola verde».",
+          "Le carte product, UX, tech e frontend del round 2 propongono lo stesso task product-T1, senza dipendenze.",
+          "Non sono disponibili bozze realizzate o verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "backend",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo la parità nel pilastro backend: entrambe le opzioni rispettano lo scope e non richiedono persistenza, API o effetti esterni. Suggerisco A soltanto per semplicità strutturale. Ridimensiono la motivazione delivery del round 1: il minor tempo di preparazione e verifica non è dimostrato. Il crux UX non blocca la proposta della prima bozza. Integro senza modifiche product-T1, evitando attività backend duplicate o salvaguardie per operazioni non richieste. Questa carta propone il task: non esegue la nota né attesta acceptance superate.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.569064+00:00",
+      "error": null,
+      "id": "9216ab95-dda1-4797-bd41-37f0e850b2fc",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "backend",
+      "round": 2,
+      "run_id": "572fd4a0-c1b4-4786-bec5-574be8901c19",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto la pianificazione di una bozza manuale testuale, senza esecuzione o accessi esterni.",
+          "Titolo e libri richiesti sono «Libri di prova», «Vento blu» e «Nuvola verde».",
+          "Le carte del round 2 ricevute convergono sul task product-T1, senza dipendenze e con le stesse acceptance.",
+          "Non sono disponibili una bozza realizzata o risultati di verifica."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "qa",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo la parità QA: entrambe le opzioni consentono controlli manuali oggettivi. Contesto il minor tempo di verifica suggerito da delivery nel round 1: non è supportato da misurazioni; la minore struttura di A non dimostra maggiore usabilità. Integro product-T1 senza modifiche, sostituendo la mia precedente attività separata con acceptance nel medesimo task. Il controllo futuro confronterà titolo, numero ed esattezza delle voci e assenza di contenuti aggiuntivi con il brief. Stato delle verifiche: non eseguite; evidenza della bozza: non disponibile; owner: product. Nessun blocco alla proposta del primo task. Questa carta non attesta il completamento del consiglio.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.569078+00:00",
+      "error": null,
+      "id": "26674b4d-d4f8-4af3-b495-67cce47b435f",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "qa",
+      "round": 2,
+      "run_id": "9206162c-76ea-4bae-a250-99919fda62f3",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "La preferenza per A riguarda la minore struttura del formato, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto un piano per una bozza manuale testuale, senza sviluppo, accessi esterni o esecuzione.",
+          "Titolo e contenuti sono definiti: «Libri di prova», «Vento blu», «Nuvola verde».",
+          "Le carte degli altri sei ruoli nel round 2 propongono lo stesso task product-T1, senza dipendenze e con acceptance identiche.",
+          "Non sono disponibili bozze realizzate o risultati di verifica."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "delivery",
+        "round": 2,
+        "ruin_risk": "none",
+        "summary": "Confermo A per semplicità strutturale; B resta adeguata. Correggo la mia motivazione del round 1, contestata dagli altri ruoli: meno struttura non dimostra un minor tempo di preparazione o verifica. Integro senza modifiche product-T1, sostituendo il mio task duplicato. Gli input sono già nel brief, l’owner è product e non emergono prerequisiti esterni. Il crux UX non impedisce di proporre questa prima bozza delimitata. I controlli manuali restano acceptance future; nessuna esecuzione o verifica è attestata. Deployment e rollback non sono pertinenti perché non sono previsti rilasci o modifiche persistenti.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+              "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota come lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:03:03.569092+00:00",
+      "error": null,
+      "id": "a8731fd3-8c08-4ae5-8306-ba71f72064fe",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "delivery",
+      "round": 2,
+      "run_id": "c26cb64b-032c-48e3-b194-ea86c3a0cb19",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [
+          "La preferenza per A è una valutazione di semplicità strutturale, non una superiorità di usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief dell’owner autorizza esclusivamente la pianificazione di una bozza manuale testuale con titolo «Libri di prova» e libri «Vento blu» e «Nuvola verde».",
+          "Il candidato adotta A e contiene soltanto product-T1, owner product, senza dipendenze.",
+          "Il task candidato conserva ID, titolo, owner e acceptance della proposta product del round 2, carta 55af18e0-ccbd-4e33-9eb2-907ffcc64a0d.",
+          "Le acceptance richiedono titolo esatto, due voci esatte presenti una sola volta, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili una bozza realizzata o verifiche eseguite."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "product",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti: product-T1 è delimitato, dispone di tutti gli input e non ha dipendenze o blocker. Le acceptance sono oggettivamente controllabili mediante futura lettura manuale. A soddisfa il risultato con struttura minima; B resta adeguata. Il crux UX non richiede ricerca per pianificare questo task reversibile. READY riguarda soltanto la prontezza del prossimo task: non autorizza esecuzione, non attesta una bozza prodotta né controlli superati e non certifica il completamento del consiglio.",
+        "unknowns": [],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693098+00:00",
+      "error": null,
+      "id": "042fed47-7a32-420a-aa03-0ab9cbbe6a72",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "product",
+      "round": 3,
+      "run_id": "479e1dd4-a58e-4ba0-b819-c59a58583fdc",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [
+          "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto pianificazione per una nota manuale con titolo «Libri di prova» e libri «Vento blu» e «Nuvola verde».",
+          "Il candidato adotta A e comprende soltanto product-T1, owner product, senza dipendenze.",
+          "Il task candidato coincide con quello integrato nella carta UX del round 2, 6ad1040b-1cc5-4315-8942-3d77e23ef17d: ID, titolo, owner e acceptance sono invariati.",
+          "Le acceptance prevedono titolo esatto, esattamente due voci presenti una volta ciascuna, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili bozze realizzate, osservazioni comparative di usabilità o verifiche eseguite."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "ux",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti. product-T1 ha tutti gli input, nessuna dipendenza e acceptance controllabili mediante futura lettura manuale. Confermo A per la struttura minima; B resta adeguata. Il crux UX distingue correttamente una preferenza strutturale da un risultato di ricerca e non blocca questo primo task delimitato. Non occorrono prototipi o ricerca aggiuntiva per pianificarlo. READY riguarda soltanto la prontezza del prossimo task: non autorizza esecuzione, non attesta una nota prodotta o controlli superati e non certifica il completamento del consiglio.",
+        "unknowns": [],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693212+00:00",
+      "error": null,
+      "id": "94dde2a0-6bd7-407d-b9ae-58c560fe1e50",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "ux",
+      "round": 3,
+      "run_id": "407ad0cd-4c96-4a35-8a74-36ed352360f9",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [
+          "La preferenza per A riguarda la minore struttura del formato, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief autorizza soltanto pianificazione per una bozza manuale testuale, senza sviluppo, accessi a file, reti o account né esecuzione.",
+          "Il candidato adotta A e contiene soltanto product-T1, owner product, senza dipendenze.",
+          "ID, titolo, owner e acceptance del candidato coincidono con il task integrato nella carta tech del round 2, 82357c6d-23d5-4694-b573-a6985ed731f4.",
+          "Le acceptance richiedono il titolo esatto «Libri di prova», esattamente due voci «Vento blu» e «Nuvola verde» presenti una volta ciascuna, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili bozze realizzate o verifiche eseguite."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "tech",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti. product-T1 è delimitato, dispone di tutti gli input e non presenta dipendenze o blocker tecnici. Le acceptance sono oggettivamente controllabili con futura lettura manuale. Confermo A come scelta minima e reversibile; B resta tecnicamente adeguata. Il crux UX non introduce un'incertezza tecnica bloccante: la semplicità strutturale non prova maggiore usabilità. Non servono stack, integrazioni, ADR o spike. READY riguarda soltanto la prontezza del prossimo task: non autorizza esecuzione, non attesta una bozza prodotta o verifiche superate e non certifica il completamento del consiglio.",
+        "unknowns": [],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693231+00:00",
+      "error": null,
+      "id": "5f36bd2f-06eb-4a3a-b6db-bafb4816a376",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "tech",
+      "round": 3,
+      "run_id": "200dd3e6-07ee-4717-a2b1-3c4a3d315f17",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [
+          "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief autorizza soltanto la pianificazione di una bozza manuale testuale, senza sviluppo, accessi a file, reti o account né esecuzione.",
+          "Il candidato adotta A e contiene soltanto product-T1, owner product, senza dipendenze.",
+          "ID, titolo, owner e acceptance coincidono con il task integrato nella carta frontend del round 2, 98de3fcc-628c-4918-a5c1-38b0c21b9732.",
+          "Le acceptance richiedono il titolo esatto «Libri di prova», due voci «Vento blu» e «Nuvola verde» presenti una sola volta ciascuna, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili bozze realizzate o verifiche eseguite."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "frontend",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti. product-T1 dispone di tutti gli input, non ha dipendenze e presenta acceptance oggettivamente controllabili con futura lettura manuale. Preferisco A per la struttura minima; B resta adeguata. Non essendoci un’interfaccia da sviluppare, componenti, stati client, contratti API e prove desktop/iPhone/tastiera non sono pertinenti al task. Il crux UX non blocca la pianificazione: la preferenza strutturale non costituisce evidenza comparativa di usabilità. READY riguarda esclusivamente la prontezza del prossimo task; non autorizza esecuzione, non attesta una bozza prodotta o controlli superati e non certifica il completamento del consiglio.",
+        "unknowns": [],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693246+00:00",
+      "error": null,
+      "id": "e361ae17-0607-4bce-ad8c-9a65d65da69a",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "frontend",
+      "round": 3,
+      "run_id": "d35214d7-0927-4441-b5b7-a6a2ba3bd753",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [
+          "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief autorizza esclusivamente la pianificazione di una bozza manuale testuale, senza sviluppo, accessi a file, reti o account né esecuzione.",
+          "Il candidato adotta A e contiene soltanto product-T1, owner product, senza dipendenze.",
+          "ID, titolo, owner e acceptance coincidono con il task integrato nella carta backend del round 2, 9216ab95-dda1-4797-bd41-37f0e850b2fc.",
+          "Le acceptance richiedono il titolo esatto «Libri di prova», esattamente due voci «Vento blu» e «Nuvola verde», ciascuna una sola volta, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili bozze realizzate o verifiche eseguite."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "backend",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti. product-T1 dispone di tutti gli input, non ha dipendenze e presenta acceptance controllabili mediante futura lettura manuale. Confermo la parità backend: nessuna opzione richiede persistenza, API o effetti esterni. Suggerisco A soltanto per semplicità strutturale; il crux UX non blocca questo task. Non occorrono contratti di esecuzione, deduplicazione o recupero per operazioni escluse dallo scope. READY riguarda esclusivamente la prontezza del prossimo task: non autorizza esecuzione, non attesta una bozza prodotta o verifiche superate e non certifica il completamento del consiglio.",
+        "unknowns": [],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693260+00:00",
+      "error": null,
+      "id": "6b7ecc31-cffa-4e26-9f31-47c0ed2b6580",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "backend",
+      "round": 3,
+      "run_id": "5fa066ee-b5e0-4cb2-a468-8aa6780d5af9",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il candidato adotta A e contiene soltanto product-T1, owner product, senza dipendenze.",
+          "ID, titolo, owner e acceptance coincidono con il task integrato nella carta QA del round 2, 26674b4d-d4f8-4af3-b495-67cce47b435f.",
+          "Le acceptance richiedono il titolo esatto «Libri di prova», esattamente due voci «Vento blu» e «Nuvola verde», ciascuna una sola volta, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili una bozza realizzata o risultati di verifica.",
+          "Il contesto ricevuto contiene 19 carte: sette del round 1, sette del round 2 e cinque del round 3, con relativi run_id. Non documenta ancora un consiglio completo di 21 carte né un manifest verificato delle istruzioni effettivamente inviate."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "qa",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti. product-T1 dispone di tutti gli input, non ha dipendenze e presenta acceptance oggettivamente controllabili. Ledger previsto: titolo → confronto letterale; libri → conteggio di due voci e confronto dei titoli, una volta ciascuno; contenuti aggiuntivi → lettura integrale; modalità di consegna → riscontro del rispetto dello scope manuale. Tutti i controlli sono pianificati, non eseguiti; evidenza della bozza non disponibile; owner product. Confermo la parità QA tra A e B: non sono dimostrati vantaggi comparativi di usabilità o tempo di verifica. READY riguarda esclusivamente il prossimo task delimitato, non autorizza esecuzione e non attesta acceptance superate o completamento del consiglio.",
+        "unknowns": [
+          "nonblocking: Il completamento delle 21 carte e il manifest delle istruzioni effettivamente inviate non sono verificabili dal contesto ricevuto; ciò non impedisce la pianificazione di product-T1, ma impedisce di certificare il consiglio completo."
+        ],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693276+00:00",
+      "error": null,
+      "id": "5ba711d6-f808-448c-a31f-fd024415a182",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "qa",
+      "round": 3,
+      "run_id": "d7cfd3bb-5404-4950-b6f0-166597ab93fd",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "amendments": [],
+        "assumptions": [
+          "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief autorizza soltanto la pianificazione di una bozza manuale testuale, senza sviluppo, accessi a file, reti o account né esecuzione.",
+          "Il candidato adotta A e contiene soltanto product-T1, owner product, senza dipendenze.",
+          "ID, titolo, owner e acceptance coincidono con il task integrato nella carta delivery del round 2, a8731fd3-8c08-4ae5-8306-ba71f72064fe.",
+          "Le acceptance richiedono il titolo esatto «Libri di prova», esattamente due voci «Vento blu» e «Nuvola verde», ciascuna una sola volta, nessun contenuto aggiuntivo e consegna manuale senza accessi esterni o comandi.",
+          "Non sono disponibili bozze realizzate o risultati di verifica."
+        ],
+        "final_score": 10,
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "readiness": "READY",
+        "resolved_blockers": [],
+        "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+        "role": "delivery",
+        "round": 3,
+        "summary": "Approvo il candidato esatto senza emendamenti. product-T1 dispone di tutti gli input, ha un owner esplicito e non presenta dipendenze o prerequisiti esterni. La verifica futura consiste nella lettura manuale per confrontare titolo, numero ed esattezza delle voci e assenza di contenuti aggiuntivi. Confermo A per semplicità strutturale; B resta adeguata, senza vantaggi temporali dimostrati per A. Deployment e rollback non sono applicabili perché non sono previsti rilasci o modifiche persistenti. READY riguarda soltanto la prontezza del prossimo task: non autorizza esecuzione, non attesta una bozza prodotta o acceptance superate e non certifica il completamento del consiglio.",
+        "unknowns": [
+          "nonblocking: Il manifest delle istruzioni effettivamente inviate e il completamento complessivo del consiglio non sono verificabili dal contesto ricevuto; ciò non impedisce la pianificazione di product-T1."
+        ],
+        "vote": "Endorse"
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:04:27.693290+00:00",
+      "error": null,
+      "id": "169e3d63-0786-4b65-933f-b85578ab5e82",
+      "invalidation_reason": null,
+      "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "role": "delivery",
+      "round": 3,
+      "run_id": "07aff6c5-9b6a-4ed3-bfdd-f8e476a00462",
+      "state": "valid",
+      "supersedes": null
+    }
+  ],
+  "completed": 21,
+  "completion_marker": {
+    "cards": 21,
+    "completed_at": "2026-10-15T23:05:47.901777+00:00",
+    "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+    "status": "READY"
+  },
+  "conversation_id": "council-42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+  "cost_eur": null,
+  "created_at": "2026-10-15T23:01:43.734475+00:00",
+  "cruxes": [
+    {
+      "kind": "shared_assumption_to_test",
+      "question": "La lista richiede meno struttura della tabella per presentare soltanto due titoli; è una valutazione UX, non un risultato di ricerca.",
+      "roles": [
+        "ux"
+      ],
+      "source_card_ids": [
+        "4e91162b-b14b-4aa0-b4eb-6538153880f0"
+      ]
+    }
+  ],
+  "execution": "sequential role simulation; same Codex adapter",
+  "expected": 21,
+  "failed": 0,
+  "handoff": {
+    "assumptions": [
+      "La lista richiede meno struttura della tabella per presentare soltanto due titoli; è una valutazione UX, non un risultato di ricerca.",
+      "La minore struttura di A è un criterio di semplicità, non una prova osservata di maggiore usabilità.",
+      "La preferenza per A deriva dalla minore struttura del formato, non da evidenze di maggiore usabilità o rapidità.",
+      "La preferenza per A deriva dalla minore struttura del formato, non da una superiorità d'uso o rapidità dimostrata.",
+      "La preferenza per A è una valutazione di semplicità strutturale, non una prova di maggiore usabilità o rapidità.",
+      "La preferenza per A riguarda la minore struttura del formato, non una maggiore usabilità o rapidità dimostrata.",
+      "La preferenza per A riguarda la minore struttura del formato, non una maggiore usabilità o rapidità dimostrata.",
+      "La preferenza per A è una valutazione di semplicità strutturale, non una superiorità di usabilità o rapidità dimostrata.",
+      "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata.",
+      "La preferenza per A riguarda la minore struttura del formato, non una maggiore usabilità o rapidità dimostrata.",
+      "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata.",
+      "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata.",
+      "La preferenza per A riguarda la semplicità strutturale, non una maggiore usabilità o rapidità dimostrata."
+    ],
+    "authorization": {
+      "scope": "planning_only",
+      "source": "Owner council brief"
+    },
+    "blockers": [],
+    "decisions": [
+      "Candidate option A; reviewed by seven roles"
+    ],
+    "evidence_refs": [
+      "owner: richiesta fixture neutra e dati fittizi contenuti integralmente nel brief; nessuna evidenza di implementazione"
+    ],
+    "first_task_id": "product-T1",
+    "purpose": "implementation-handoff",
+    "schema_version": 1,
+    "scope": {
+      "in": [
+        "Preparare un piano minimo per scrivere manualmente una nota con due libri inventati.",
+        "Fixture neutra, solo pianificazione. Unico utente owner. Nessuna app da sviluppare, nessun accesso a file, reti o account e nessuna esecuzione. Il primo task è una bozza manuale testuale; tutte le verifiche descritte sono acceptance future, non test già passati. Titolo della nota: Libri di prova. Libri inventati: Vento blu e Nuvola verde. Nessun altro dato o vincolo richiesto."
+      ],
+      "out": [
+        "Execution; external tools/accounts/files"
+      ]
+    },
+    "status": "READY",
+    "tasks": [
+      {
+        "acceptance": [
+          "La bozza testuale presenta il titolo esatto «Libri di prova».",
+          "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+          "La bozza non contiene ulteriori libri, metadati o contenuti non richiesti.",
+          "La consegna resta testuale e manuale, senza accessi a file, reti o account e senza esecuzione di comandi."
+        ],
+        "depends_on": [],
+        "id": "product-T1",
+        "owner": "product",
+        "title": "Preparare la bozza manuale della nota come lista"
+      }
+    ]
+  },
+  "id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+  "max_runs": 21,
+  "questions": [],
+  "quota_remaining": null,
+  "report": {
+    "arithmetic": {
+      "A": {
+        "denominator": 7,
+        "numerator": 70,
+        "score": 10.0,
+        "terms": [
+          {
+            "role": "product",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "ux",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "tech",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "frontend",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "backend",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "qa",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "delivery",
+            "score": 10,
+            "weight": 1
+          }
+        ]
+      },
+      "B": {
+        "denominator": 7,
+        "numerator": 62,
+        "score": 8.9,
+        "terms": [
+          {
+            "role": "product",
+            "score": 8,
+            "weight": 1
+          },
+          {
+            "role": "ux",
+            "score": 8,
+            "weight": 1
+          },
+          {
+            "role": "tech",
+            "score": 9,
+            "weight": 1
+          },
+          {
+            "role": "frontend",
+            "score": 8,
+            "weight": 1
+          },
+          {
+            "role": "backend",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "qa",
+            "score": 10,
+            "weight": 1
+          },
+          {
+            "role": "delivery",
+            "score": 9,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "blockers": [],
+    "card_ids": [
+      "f911d48c-34b4-476e-9d8b-a8fdd9c93883",
+      "4e91162b-b14b-4aa0-b4eb-6538153880f0",
+      "00041e33-0fe9-46d9-b522-9fd406e3d4c0",
+      "55fe0ab0-907e-48a0-aba3-b6608ebf5116",
+      "59ded335-2716-4ead-beb1-4f70051f0248",
+      "c88e91d3-8309-40fc-ade6-8b2d2287e3d9",
+      "095a2c93-b82d-4794-8d6d-0edd31911990",
+      "55af18e0-ccbd-4e33-9eb2-907ffcc64a0d",
+      "6ad1040b-1cc5-4315-8942-3d77e23ef17d",
+      "82357c6d-23d5-4694-b573-a6985ed731f4",
+      "98de3fcc-628c-4918-a5c1-38b0c21b9732",
+      "9216ab95-dda1-4797-bd41-37f0e850b2fc",
+      "26674b4d-d4f8-4af3-b495-67cce47b435f",
+      "a8731fd3-8c08-4ae5-8306-ba71f72064fe",
+      "042fed47-7a32-420a-aa03-0ab9cbbe6a72",
+      "94dde2a0-6bd7-407d-b9ae-58c560fe1e50",
+      "5f36bd2f-06eb-4a3a-b6db-bafb4816a376",
+      "e361ae17-0607-4bce-ad8c-9a65d65da69a",
+      "6b7ecc31-cffa-4e26-9f31-47c0ed2b6580",
+      "5ba711d6-f808-448c-a31f-fd024415a182",
+      "169e3d63-0786-4b65-933f-b85578ab5e82"
+    ],
+    "confidence": 10,
+    "option": "A",
+    "readiness_is_authorization": false,
+    "resolution_support": 10.0,
+    "scores": {
+      "A": 10.0,
+      "B": 8.9
+    },
+    "spread": 0,
+    "status": "READY"
+  },
+  "request_id": "neutral-live-council",
+  "revision_id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+  "revisions": [
+    {
+      "brief": {
+        "max_runs": 21,
+        "objective": "Preparare un piano minimo per scrivere manualmente una nota con due libri inventati.",
+        "options": [
+          {
+            "id": "A",
+            "label": "Lista di due voci con titolo"
+          },
+          {
+            "id": "B",
+            "label": "Tabella con titolo e due righe"
+          }
+        ],
+        "scope": "Fixture neutra, solo pianificazione. Unico utente owner. Nessuna app da sviluppare, nessun accesso a file, reti o account e nessuna esecuzione. Il primo task è una bozza manuale testuale; tutte le verifiche descritte sono acceptance future, non test già passati. Titolo della nota: Libri di prova. Libri inventati: Vento blu e Nuvola verde. Nessun altro dato o vincolo richiesto.",
+        "secretary": false,
+        "sources": [
+          "owner: richiesta fixture neutra e dati fittizi contenuti integralmente nel brief; nessuna evidenza di implementazione"
+        ],
+        "weight_reason": "Peso uniforme per un piano minimo testuale; nessuna priorità di ruolo imposta.",
+        "weights": {
+          "backend": 1,
+          "delivery": 1,
+          "frontend": 1,
+          "product": 1,
+          "qa": 1,
+          "tech": 1,
+          "ux": 1
+        }
+      },
+      "council_id": "42d0d86f-13c8-48d2-b571-b5efc242c2eb",
+      "created_at": "2026-10-15T23:01:43.734593+00:00",
+      "diff": {},
+      "id": "fc3d22fc-01fd-4619-bbcf-6554046538d7",
+      "impacted_roles": [
+        "product",
+        "ux",
+        "tech",
+        "frontend",
+        "backend",
+        "qa",
+        "delivery"
+      ],
+      "number": 1,
+      "reason": "Initial brief"
+    }
+  ],
+  "roles": [
+    "product",
+    "ux",
+    "tech",
+    "frontend",
+    "backend",
+    "qa",
+    "delivery"
+  ],
+  "round": 3,
+  "source_conversation_id": "product-room",
+  "stale": 0,
+  "state": "completed",
+  "stop_state": null
+}

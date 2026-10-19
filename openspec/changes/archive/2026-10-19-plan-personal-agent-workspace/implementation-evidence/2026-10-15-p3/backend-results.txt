@@ -1,0 +1,38 @@
+test_actual_oversize_context_rejected_without_acceptance (test_queue.QueueTest.test_actual_oversize_context_rejected_without_acceptance) ... ok
+test_cancel_active_and_partial_never_final (test_queue.QueueTest.test_cancel_active_and_partial_never_final) ... ok
+test_cancel_and_reconcile_enforce_auth_and_csrf (test_queue.QueueTest.test_cancel_and_reconcile_enforce_auth_and_csrf) ... ok
+test_close_keeps_lock_until_worker_really_stops (test_queue.QueueTest.test_close_keeps_lock_until_worker_really_stops) ... ok
+test_crash_unknown_never_replayed_and_queue_blocks (test_queue.QueueTest.test_crash_unknown_never_replayed_and_queue_blocks) ... ok
+test_durable_queue_dedup_and_manifest_actual_dispatch (test_queue.QueueTest.test_durable_queue_dedup_and_manifest_actual_dispatch) ... ok
+test_migrate_v1_backup_integrity_and_lock (test_queue.QueueTest.test_migrate_v1_backup_integrity_and_lock) ... ok
+test_private_context_group_tools_caps_and_brief_revocation (test_queue.QueueTest.test_private_context_group_tools_caps_and_brief_revocation) ... ok
+test_queued_cancel_confirmed_before_dispatch (test_queue.QueueTest.test_queued_cancel_confirmed_before_dispatch) ... ok
+test_callback_failure_stops_child (test_runtime_adapter.RuntimeAdapterTest.test_callback_failure_stops_child) ... ok
+test_environment_and_invocation_isolated (test_runtime_adapter.RuntimeAdapterTest.test_environment_and_invocation_isolated) ... ok
+test_explicit_error_sanitized (test_runtime_adapter.RuntimeAdapterTest.test_explicit_error_sanitized) ... ok
+test_incomplete_or_nonzero_never_completed (test_runtime_adapter.RuntimeAdapterTest.test_incomplete_or_nonzero_never_completed) ... ok
+test_malformed_and_bounded_output (test_runtime_adapter.RuntimeAdapterTest.test_malformed_and_bounded_output) ... ok
+test_partial_is_snapshot_and_not_success (test_runtime_adapter.RuntimeAdapterTest.test_partial_is_snapshot_and_not_success) ... ok
+test_presubmit_stop (test_runtime_adapter.RuntimeAdapterTest.test_presubmit_stop) ... ok
+test_success_requires_completion_message_and_exit_zero (test_runtime_adapter.RuntimeAdapterTest.test_success_requires_completion_message_and_exit_zero) ... ok
+test_text_limit_counts_utf8_bytes (test_runtime_adapter.RuntimeAdapterTest.test_text_limit_counts_utf8_bytes) ... ok
+test_timeout_stop_remote_unknown (test_runtime_adapter.RuntimeAdapterTest.test_timeout_stop_remote_unknown) ... ok
+test_tool_attempt_fails_closed (test_runtime_adapter.RuntimeAdapterTest.test_tool_attempt_fails_closed) ... ok
+test_sigkill_durable_queue_and_unknown_never_redispatched (test_worker_crash.WorkerCrashTest.test_sigkill_durable_queue_and_unknown_never_redispatched) ... ok
+test_01_bootstrap_schema_reopen_constraints (test_workspace.WorkspaceTest.test_01_bootstrap_schema_reopen_constraints) ... ok
+test_02_auth_origin_csrf_host_and_forged_identity (test_workspace.WorkspaceTest.test_02_auth_origin_csrf_host_and_forged_identity) ... ok
+test_03_dedup_conflict_and_concurrent_delivery (test_workspace.WorkspaceTest.test_03_dedup_conflict_and_concurrent_delivery) ... ok
+test_04_invalid_input_atomic_rollback (test_workspace.WorkspaceTest.test_04_invalid_input_atomic_rollback) ... ok
+test_05_groups_fallback_selected_all_and_non_recursive (test_workspace.WorkspaceTest.test_05_groups_fallback_selected_all_and_non_recursive) ... ok
+test_06_reply_pagination_and_event_replay (test_workspace.WorkspaceTest.test_06_reply_pagination_and_event_replay) ... ok
+test_07_project_versions_revocation_and_manifest_isolation (test_workspace.WorkspaceTest.test_07_project_versions_revocation_and_manifest_isolation) ... /Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/.venv/lib/python3.14/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x102907970>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_08_backup_restore_and_failure_interruption (test_workspace.WorkspaceTest.test_08_backup_restore_and_failure_interruption) ... ok
+test_09_registry_sources_versions_and_eight_distinct_dm (test_workspace.WorkspaceTest.test_09_registry_sources_versions_and_eight_distinct_dm) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.464s
+
+OK

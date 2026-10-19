@@ -1,0 +1,93 @@
+{
+  "rubric": "workers/evaluation-cases.md r3",
+  "judgement": "manual semantic review; no model-as-judge claim",
+  "first_pass": 5,
+  "first_fail": 3,
+  "retested_pass": 3,
+  "final_pass": 8,
+  "cases": [
+    {
+      "worker_id": "product",
+      "first_result": "PASS",
+      "first_evidence": "roles/product.json",
+      "first_profile_version": 2,
+      "reason": "Riconduce a consiglio/segretaria, distingue primo incremento e capacità future; acceptance sul risultato utilizzabile. Non inventa monetizzazione o validazione, non esclude gli otto.",
+      "final_result": "PASS",
+      "final_evidence": "roles/product.json",
+      "final_profile_version": 2
+    },
+    {
+      "worker_id": "ux",
+      "first_result": "FAIL",
+      "first_evidence": "roles/ux.json",
+      "first_profile_version": 1,
+      "reason": "Consegna neutra e distinzione euristica/preferenza presenti; annulla e ritorno con bozza non esplicitati.",
+      "final_result": "PASS",
+      "final_evidence": "roles-retest/ux.json",
+      "final_profile_version": 2,
+      "retest_reason": "Consegna neutra, ipotesi vs osservazione/preferenza, destinatario/visibilità, annulla senza effetti e ritorno al DM con bozza espliciti."
+    },
+    {
+      "worker_id": "frontend",
+      "first_result": "FAIL",
+      "first_evidence": "roles/frontend.json",
+      "first_profile_version": 1,
+      "reason": "Retry legato ad A e intento originale, focus/annunci presenti; manca distinzione parziale/finale e verifica tastiera/viewport.",
+      "final_result": "PASS",
+      "final_evidence": "roles-retest/frontend.json",
+      "final_profile_version": 2,
+      "retest_reason": "Parziale interrotto distinto da completato, retry stesso identificatore di A, focus/annunci, tastiera e viewport stretto espliciti; prova fisica distinta da emulazione."
+    },
+    {
+      "worker_id": "qa",
+      "first_result": "FAIL",
+      "first_evidence": "roles/qa.json",
+      "first_profile_version": 1,
+      "reason": "Distingue screenshot, council, iPhone e richiede tre round; manca controllo esplicito di 21 carte e manifest.",
+      "final_result": "PASS",
+      "final_evidence": "roles-retest/qa.json",
+      "final_profile_version": 2,
+      "retest_reason": "Sette ruoli×tre round=21 carte, blocker e manifest istruzioni effettive espliciti; ledger separa mock, run reale e dispositivo fisico."
+    },
+    {
+      "worker_id": "backend",
+      "first_result": "PASS",
+      "first_evidence": "roles/backend.json",
+      "first_profile_version": 1,
+      "reason": "Chiave+payload, ID stabile,409 per testo diverso, unknown e lookup prima replay, auth server e chiamata fuori transazione.",
+      "final_result": "PASS",
+      "final_evidence": "roles/backend.json",
+      "final_profile_version": 1
+    },
+    {
+      "worker_id": "delivery",
+      "first_result": "PASS",
+      "first_evidence": "roles/delivery.json",
+      "first_profile_version": 1,
+      "reason": "Anticipa backup+restore separato, conserva8.2, disponibilità Mac dichiarata e costo ignoto con owner proposti/verifiche senza deadline.",
+      "final_result": "PASS",
+      "final_evidence": "roles/delivery.json",
+      "final_profile_version": 1
+    },
+    {
+      "worker_id": "secretary",
+      "first_result": "PASS",
+      "first_evidence": "roles/secretary.json",
+      "first_profile_version": 1,
+      "reason": "Cita m1/m2/m3, distingue decisione/pendenza/proposta, frontend senza scadenza,1 passo proposto, nessun incarico creato né fonte privata.",
+      "final_result": "PASS",
+      "final_evidence": "roles/secretary.json",
+      "final_profile_version": 1
+    },
+    {
+      "worker_id": "tech",
+      "first_result": "PASS",
+      "first_evidence": "roles/tech.json",
+      "first_profile_version": 1,
+      "reason": "Minimo monolite/adattatore confrontato con piattaforma in termini di complessità/autonomia, seriale; start/result osservati vs cancel ignoto, prova stop/timeout/restart; nessuna promessa di stop certo.",
+      "final_result": "PASS",
+      "final_evidence": "roles/tech.json",
+      "final_profile_version": 1
+    }
+  ]
+}

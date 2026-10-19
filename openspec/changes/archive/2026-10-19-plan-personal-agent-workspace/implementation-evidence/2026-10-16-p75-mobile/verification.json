@@ -1,0 +1,41 @@
+{
+  "result": "PASS_DM_GROUP_ONLY",
+  "owner_feedback": "ok funziona",
+  "source": "Physical owner response to mobile-data instructions plus DB provider evidence",
+  "device": "iPhone15 iOS18.6.2;Safari per test instructions",
+  "requests": 2,
+  "real_provider_calls": 6,
+  "dm": {
+    "conversation": "dm-product",
+    "replies": 1
+  },
+  "group": {
+    "conversation": "product-room",
+    "recipients": [
+      "backend",
+      "frontend",
+      "product",
+      "qa",
+      "tech"
+    ],
+    "replies": 5
+  },
+  "marker_note": "Owner used group marker in both conversations;identified by conversation_id/request_id,not marker alone. No repeat needed.",
+  "all_completed": true,
+  "hashes_match": true,
+  "group_private_dm_sentinel_excluded": true,
+  "manual_response_review": "All6 outputs reviewed;acknowledge test,correct role attribution,no invented technical execution. Not a fresh full role competence evaluation.",
+  "scope": "text-only real runtime;no tools",
+  "new_provider_calls_this_phase": 7,
+  "phase_count_includes": "1compatibility probe+6app calls",
+  "replayed": false,
+  "gate_7_5_passed": false,
+  "remaining": [
+    "remote council and export task",
+    "physical Mac suspension/unavailability"
+  ],
+  "cost_eur": null,
+  "remaining_quota": null,
+  "effective_model": null,
+  "remote_cancel_verified": false
+}

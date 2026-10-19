@@ -1,0 +1,37 @@
+{
+  "scope": "P4 browser backend Worker injected transport fixture",
+  "live_provider_called": false,
+  "orchestrator_exercised": true,
+  "dispatch_count": 69,
+  "checks": [
+    {
+      "scenario": "Gruppi UI real mode fixture: coordinatore, due destinatari selettivi, tutti otto; counts e reload senza replay",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Form reale→API→SQLite→Worker transport fixture: 21 carte, barriere tre round, report e handoff coerenti",
+      "result": "PASS"
+    },
+    {
+      "scenario": "waiting_for_input durevole dopo chiusura worker e reload; risposta owner riprende senza replay dei validi",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Revisione selettiva UX conserva sei discovery; stale/artefatti invalidati poi 15 nuove carte completano la revisione",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Vista persistente mobile 390px senza overflow o errori JS",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-integration-complete.png",
+    "desktop-integration-stale.png",
+    "mobile-integration-complete.png"
+  ],
+  "remote_gates": "open",
+  "owned_server_stopped": true,
+  "worker_stopped": true,
+  "temporary_data_removed": true
+}

@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Direct loopback without trusted identity denied",
+    "Foreground private Serve configured; Funnel absent",
+    "Real HTTPS page; curl certificate verification enabled",
+    "Real HTTPS anonymous protected read denied",
+    "Login invalid token and cross-origin/missing Origin denied via HTTPS",
+    "HTTPS owner login; Secure HttpOnly SameSite host cookie",
+    "Authenticated HTTPS bootstrap eight workers",
+    "HTTPS mutation Origin/CSRF enforced",
+    "Serve overwrites client-supplied foreign identity header with actual owner",
+    "HTTPS fixture message accepted once; same request deduplicated",
+    "HTTPS logout revokes replayed session server-side",
+    "Actual Serve identity mismatch denied, even with forged allowlisted header (policy-negative fixture)",
+    "Chrome real private HTTPS, valid TLS, Secure cookie, reload and logout"
+  ],
+  "count": 13,
+  "provider_calls": 0,
+  "replayed": false,
+  "tls_verification": true,
+  "browser_transport": "actual HTTPS, no interception, no ignore_https_errors",
+  "foreign_user_policy_negative": "actual Serve requester compared with intentionally different allowlist; not a second foreign Tailscale account",
+  "physical_iphone_tested": false,
+  "serve_stopped": true,
+  "app_stopped": true,
+  "tailscale_after": "Running",
+  "stop_verification": "Separately observed after asynchronous foreground Serve teardown; original attempts retained unchanged",
+  "overall_completed": 47,
+  "overall_total": 57,
+  "next_task": "7.3",
+  "notes": [
+    "Attempt1 runner cookie jar cleared by anonymous check; following fixture request denied before acceptance, no provider/effect.",
+    "Attempt2 socket bind probe hit TIME_WAIT; no app/Serve started.",
+    "Attempt3 all13 checks passed; stop status initially asynchronous, independently verified {} afterward."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "action_hash": "94a0be29de2300e30c2e3b359f3a9e9d9d261737b29fb4e2e81eb1c49fe90697",
+  "approval": {
+    "action_hash": "94a0be29de2300e30c2e3b359f3a9e9d9d261737b29fb4e2e81eb1c49fe90697",
+    "decided_at": "2026-10-16T20:32:54.236592+00:00",
+    "decision": "approved",
+    "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f"
+  },
+  "artifact": {
+    "byte_length": 40954,
+    "created_at": "2026-10-16T20:32:54.291210+00:00",
+    "filename": "f0c6e8f1-1740-41aa-b293-05676fd11c6f.md",
+    "id": "b3cb05ba-11fd-47b6-80e6-b66ee86e8d79",
+    "sha256": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72"
+  },
+  "content_sha256": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72",
+  "conversation_id": "council-8712ce92-dd14-4120-892d-82366fb7d173",
+  "council_id": "8712ce92-dd14-4120-892d-82366fb7d173",
+  "created_at": "2026-10-16T20:32:54.236592+00:00",
+  "events": [
+    {
+      "created_at": "2026-10-16T20:32:54.237053+00:00",
+      "data": {
+        "action_hash": "94a0be29de2300e30c2e3b359f3a9e9d9d261737b29fb4e2e81eb1c49fe90697",
+        "authorization": "approved"
+      },
+      "kind": "accepted",
+      "seq": 1,
+      "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f"
+    },
+    {
+      "created_at": "2026-10-16T20:32:54.287911+00:00",
+      "data": {},
+      "kind": "running",
+      "seq": 2,
+      "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f"
+    },
+    {
+      "created_at": "2026-10-16T20:32:54.291391+00:00",
+      "data": {
+        "action_hash": "94a0be29de2300e30c2e3b359f3a9e9d9d261737b29fb4e2e81eb1c49fe90697",
+        "sha256": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72"
+      },
+      "kind": "artifact_receipt",
+      "seq": 3,
+      "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f"
+    },
+    {
+      "created_at": "2026-10-16T20:32:54.292097+00:00",
+      "data": {
+        "evidence": "matching_artifact_receipt"
+      },
+      "kind": "completed",
+      "seq": 4,
+      "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f"
+    }
+  ],
+  "id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f",
+  "minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+  "request_id": "0e10bd11-e29f-4056-ad1c-74b7a9de4dd5",
+  "run": {
+    "error": null,
+    "finished_at": "2026-10-16T20:32:54.291764+00:00",
+    "id": "fedf973a-fc75-4037-9364-6ba291ad8b0e",
+    "started_at": "2026-10-16T20:32:54.287795+00:00",
+    "state": "completed",
+    "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f"
+  },
+  "specification": {
+    "acceptance": [
+      "Brief e verbale corrispondono alle versioni registrate.",
+      "Stato, verdetto, blocker, dissensi e fonti sono conservati integralmente.",
+      "Artefatto Markdown interno verificato per SHA256; nessuna autorizzazione operativa dal verdetto."
+    ],
+    "action": "export_product_room_markdown",
+    "action_version": 1,
+    "council_id": "8712ce92-dd14-4120-892d-82366fb7d173",
+    "minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+    "objective": "Pacchetto Markdown interno del test completo P75-R3,con brief,verbale e fonti;nessuna azione esterna.",
+    "owner": "secretary",
+    "scope": {
+      "policy_version": 1,
+      "project_ids": [],
+      "read_council_id": "8712ce92-dd14-4120-892d-82366fb7d173",
+      "read_minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+      "write": "one_private_markdown_artifact"
+    }
+  }
+}

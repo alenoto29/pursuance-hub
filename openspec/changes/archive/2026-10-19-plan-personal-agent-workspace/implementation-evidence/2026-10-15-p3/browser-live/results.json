@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-10-15T18:51:39.701375+00:00",
+  "scope": "one_live_browser_runtime_bridge",
+  "live_provider_called": true,
+  "prompt": "Per un progetto fittizio di lista spesa personale, suggerisci un solo criterio di accettazione. Non usare strumenti.",
+  "answer": "Criterio di accettazione proposto: data una lista vuota, quando inserisco “Latte” e confermo l’aggiunta, “Latte” compare nella lista come elemento da acquistare.",
+  "mode": "real",
+  "state": "completed",
+  "single_request_single_run": true,
+  "same_run_after_reload_and_get": true,
+  "thread_id_present": true,
+  "usage_present": true,
+  "tools": [],
+  "history_scope": "dm-product",
+  "prompt_sha256": "6f1422e4334e0c54096e10fb22bd226a5153d7db7493aca12a8b3eff898ed739",
+  "ui_label": "Reale",
+  "errors_js": [],
+  "remote_gates": "open",
+  "screenshots": [
+    "desktop-completed.png",
+    "mobile-reloaded.png"
+  ],
+  "owned_server_stopped": true,
+  "temporary_data_removed": true,
+  "result": "PASS",
+  "visual_qa": {
+    "desktop_completed_capture": "Captured before notice fix: inline completed was correct but global submit-time queued banner was stale.",
+    "fix": "Status now tracks its owning request and updates through polling. Validated independently by browser transport fixture status-completion scenario and screenshot.",
+    "mobile_reloaded_capture": "Reloaded live persisted response; status banner cleared normally.",
+    "live_not_repeated_after_notice_fix": true
+  }
+}

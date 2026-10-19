@@ -1,0 +1,11 @@
+# P7.5 · carta invalida e istruzioni · 16 ottobre 2026
+
+**49/57,7.5 aperto;nessuna revisione avviata automaticamente.** Owner «avviato» crea consiglio1883e76e-8542-4150-9207-223e0dc724b6 conmax21/segreteriainclusa. Brief effettivo:scope «Ciao dal laboratorio. Questa è una prova.»,fontivuote;non sostituito dalbrief più lungo preparato.3providercompleted:Product eUXvalidi,TechJSON tasks[] invalido («Candidate needs bounded tasks»).0failedremoti/unknown;consiglioincomplete,nessunmarker,round2/3nonavviati. Tutte3risposte/prompt/thread/usage conservati separati in2026-10-16-p75-council-initial/.
+
+Causa:contratto già richiede tasknonvuoti,ma prompt diceva solo quali campi debbanoavere. Techsenza lavoroimplementativo proponeva arrayvuoto. Prompt chiarito:round1/2 conquestionnull richiedono almeno untaskdipianificazione/reviewdelimitato;nessunlavoro tecnico inventato. Validator,modello,profili,context/permessi invariati,nessunrigenerare carte daltesto. OpenAI Docs giàcercata/aperta primadei cambi runtime/prompt diquesta fase;pagina non-interactive eCLI/appcompat0.163acquisite.
+
+**108backendPASS**,incluso caso che riproducelo stop tasks[] epoirevisioneesplicitaTech:2discovery valide conservate conIDoriginali,rawrispostainvalida identica,attempts3 conservati,deduprevisione,21validedopo22tentativitotali. Solo fixture,nienteproviderperilfix. Reviewstatica separata senzadifettibloccanti. PerselezionaresoloTech,brief/fonti/opzioni/pesirestanoidentici;cambiarevincolitrasversali orichiederebbe nuovavalutazione/budget.
+
+Appforegroundriavviataconistruzionenuove,prima0queued/running/unknown;dopo consiglioancoraincomplete/attempts3/max21. Nessunreplayall'avvio. Statoappsession57687,Serve9191,samedata/token. Revisionepronta daUI«Cambiarequisiti»:limite22,motivo«CartaTechcompletatamanonvalida:mancailtaskrichiestodalcontratto»,soloTechLeadimpattato;3usate+19massimonuove. NON chiederenas nuovasessione ononripetere Product/UX.
+
+P75totale attuale10nuoveprovider(1compat+6DM/gruppo+3council),niente replay. Nessuncostoeuro/quota/modelloeffettivodedotto. 3508baselineoriginali:3498identici,10source/docs/testsattesi,cambiamentiinattesi0;WIP,evidenzeoriginali,DuoCodex/viewer/canonical preservati. Nessuncommit/push. Gate7.5/export/Macsospeso ancoraaperti.

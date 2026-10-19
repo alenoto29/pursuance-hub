@@ -1,0 +1,15 @@
+{
+  "local_fixture_checks": "PASS",
+  "checks": [
+    "missing identity denied",
+    "wrong owner denied",
+    "non-loopback forged identity denied",
+    "matching owner via simulated local proxy allowed",
+    "fresh uncached challenge",
+    "owner identity omitted from page",
+    "empty owner configuration refused"
+  ],
+  "tailscale_installed": false,
+  "physical_iphone_tested": false,
+  "https_route_tested": false
+}

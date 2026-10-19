@@ -1,0 +1,89 @@
+{
+  "action_hash": "6f2d184f10f0b5d48792d785082d2c2f5d4f399470ad4f2ab09dcf13924b4d11",
+  "approval": {
+    "action_hash": "6f2d184f10f0b5d48792d785082d2c2f5d4f399470ad4f2ab09dcf13924b4d11",
+    "decided_at": "2026-10-16T14:42:11.714734+00:00",
+    "decision": "approved",
+    "task_id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3"
+  },
+  "artifact": {
+    "byte_length": 26666,
+    "created_at": "2026-10-16T14:42:11.885287+00:00",
+    "filename": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3.md",
+    "id": "03e76d7b-ec9d-425f-b8eb-f0c0d31e3dae",
+    "sha256": "b6038397824c1c09a1f5e567ae826c876055fb1d430ce02c330196f82707e4ea"
+  },
+  "content_sha256": "b6038397824c1c09a1f5e567ae826c876055fb1d430ce02c330196f82707e4ea",
+  "conversation_id": "council-fed94ce9-401d-4bf7-b575-7959e14066aa",
+  "council_id": "fed94ce9-401d-4bf7-b575-7959e14066aa",
+  "created_at": "2026-10-16T14:42:11.714734+00:00",
+  "events": [
+    {
+      "created_at": "2026-10-16T14:42:11.715184+00:00",
+      "data": {
+        "action_hash": "6f2d184f10f0b5d48792d785082d2c2f5d4f399470ad4f2ab09dcf13924b4d11",
+        "authorization": "approved"
+      },
+      "kind": "accepted",
+      "seq": 1,
+      "task_id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3"
+    },
+    {
+      "created_at": "2026-10-16T14:42:11.880983+00:00",
+      "data": {},
+      "kind": "running",
+      "seq": 2,
+      "task_id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3"
+    },
+    {
+      "created_at": "2026-10-16T14:42:11.885986+00:00",
+      "data": {
+        "action_hash": "6f2d184f10f0b5d48792d785082d2c2f5d4f399470ad4f2ab09dcf13924b4d11",
+        "sha256": "b6038397824c1c09a1f5e567ae826c876055fb1d430ce02c330196f82707e4ea"
+      },
+      "kind": "artifact_receipt",
+      "seq": 3,
+      "task_id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3"
+    },
+    {
+      "created_at": "2026-10-16T14:42:11.886841+00:00",
+      "data": {
+        "evidence": "matching_artifact_receipt"
+      },
+      "kind": "completed",
+      "seq": 4,
+      "task_id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3"
+    }
+  ],
+  "id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3",
+  "minutes_id": "16c3dc2d-49ce-4226-a92c-c5f6197ae7d8",
+  "request_id": "4a8ce2f9-2f96-4126-971d-aaef7d926368",
+  "run": {
+    "error": null,
+    "finished_at": "2026-10-16T14:42:11.886508+00:00",
+    "id": "20c7135a-c7e1-438f-89ae-17d47a536bcd",
+    "started_at": "2026-10-16T14:42:11.880724+00:00",
+    "state": "completed",
+    "task_id": "1e39bdcf-01b0-4b06-9bb8-d60d0d1046f3"
+  },
+  "specification": {
+    "acceptance": [
+      "Brief e verbale corrispondono alle versioni registrate.",
+      "Stato, verdetto, blocker, dissensi e fonti sono conservati integralmente.",
+      "Artefatto Markdown interno verificato per SHA256; nessuna autorizzazione operativa dal verdetto."
+    ],
+    "action": "export_product_room_markdown",
+    "action_version": 1,
+    "council_id": "fed94ce9-401d-4bf7-b575-7959e14066aa",
+    "minutes_id": "16c3dc2d-49ce-4226-a92c-c5f6197ae7d8",
+    "objective": "Pacchetto Product Room · collaudo neutro",
+    "owner": "secretary",
+    "scope": {
+      "policy_version": 1,
+      "project_ids": [],
+      "read_council_id": "fed94ce9-401d-4bf7-b575-7959e14066aa",
+      "read_minutes_id": "16c3dc2d-49ce-4226-a92c-c5f6197ae7d8",
+      "write": "one_private_markdown_artifact"
+    }
+  }
+}

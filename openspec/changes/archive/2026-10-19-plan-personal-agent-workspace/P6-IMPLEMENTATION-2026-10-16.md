@@ -1,0 +1,11 @@
+# P6 · task, policy, artefatto e recovery
+
+**6.2–6.5 PASS,44/57.** Scelta6.1 acquisita. Task esplicito distinto dalla chat; objective/owner/acceptance/scope e autorizzazione persistiti prima dell’esecuzione. Intento deduplicato, stesso task anche terminale/ignoto, conflitto409 per intento cambiato. UI dal verbale e dalla conversazione, risultato persistente. Autorizzazione approvata nell’assegnazione non richiede seconda conferma; salvataggio pending richiede decisione specifica.
+
+Policy server `export_product_room_markdown` versione1, owner segretaria, un consiglio e verbale corrente coerenti. Hash lega specifica, versioni/fonti, scope progetto e contenuto. Diniego azione/versione/destinazione/owner/scope/verbale estraneo; approval rifiutata o superata non esegue. Riconvalida fonti all’approvazione, claim e pubblicazione. READY resta planning_only.
+
+Un solo executor locale produce un file Markdown in SQLite privato; ID/nome generati server, download sessione owner. Nessun percorso client, lettura esterna o tool Codex aggiunto. Contenuto/hash/byte/run/approval in ricevuta persistente e verificata; conserva REVISE/blocker/dissensi e fonte. Schema009 con backup pre-v9 e restore isolato. Avvio serve gestisce il consumer locale; nessun servizio persistente creato.
+
+Queued/approval pending cancellabili prima dispatch; durante esecuzione stop richiesto finché executor conferma. Dopo pubblicazione prevale effetto completato. Crash prima/dopo ricevuta produce needs_reconciliation; nessun replay. Verifica esplicita completa solo da ricevuta esatta con hash/azione/run/approval, altrimenti resta unknown. Unknown blocca consumer locale e provider. Nessun nuovo provider o ricostruzione vecchio DB.
+
+**94 backend PASS,2 browser PASS**: assegnazione da verbale, export locale reale con pagina chiusa, recupero/stato/hash/Markdown e collegamento conversazione/390px. Council sorgente21 carte solo trasporto fixture. Negative e fault injection distinti dall’esportazione effettiva. Review statica separata senza blocchi; limitata alla lettura dei sorgenti. OpenAI Docs cercata/aperta prima di coordinare consumer, adapter/flag/profili invariati. Prossimo6.6 gate integrato. Evidenza implementation-evidence/2026-10-16-p6/implementation-checkpoint.json.

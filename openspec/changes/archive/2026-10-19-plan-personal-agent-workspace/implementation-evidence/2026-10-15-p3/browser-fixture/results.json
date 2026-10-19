@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-10-15T18:53:18.257064+00:00",
+  "scope": "browser_runtime_transport_fixture",
+  "live_provider_called": false,
+  "adapter": "ControlledTransportFixture injected in test process only",
+  "real_label_meaning": "Production UI mode=real exercised with deterministic fake adapter; not live provider evidence",
+  "remote_gates": "open",
+  "dispatch_count": 4,
+  "checks": [
+    {
+      "scenario": "ACK perso dopo commit; reload e recupero della stessa chiave senza redispatch",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Running e queued tra switch/chiusura/reload; bozza isolata e stop queued senza dispatch",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Completamento dal transport fixture con attribuzione Reale/Tu e dettagli senza replay; non provider live",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Errore adapter fixture persistente dopo reload, nessuna risposta finale inventata",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Banner della richiesta corrente aggiornato da queued a completed tramite polling",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Partial distinto dal finale; stop running→cancel_requested→needs_reconciliation; brief stale e controlli dopo reload senza replay",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Gruppi reali disabilitati in UI; gruppi e strumenti rifiutati via API prima di persistenza/dispatch",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    },
+    {
+      "scenario": "Viewport 390px con stato persistente e controlli, nessun overflow o errore JS",
+      "result": "PASS",
+      "transport": "deterministic_fixture"
+    }
+  ],
+  "screenshots": [
+    "desktop-status-completed.png",
+    "desktop-stale-cancel.png",
+    "mobile-reconciliation.png"
+  ],
+  "owned_server_stopped": true,
+  "owned_http_socket_unreachable": true,
+  "worker_thread_stopped": true,
+  "temporary_data_removed": true
+}

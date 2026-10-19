@@ -1,0 +1,210 @@
+{
+  "backup": "studio-20261016T235523.sqlite3",
+  "checks": [
+    {
+      "check": "restored table counts == backup inventory",
+      "pass": true,
+      "detail": "all equal"
+    },
+    {
+      "check": "restore schema 9 integrity ok",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fresh credentials, not copied",
+      "pass": true,
+      "detail": "token created only at first serve"
+    },
+    {
+      "check": "bootstrap: 8 workers, simulation mode",
+      "pass": true,
+      "detail": {
+        "conversations": 12
+      }
+    },
+    {
+      "check": "bootstrap conversations == DB",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "all messages readable via API",
+      "pass": true,
+      "detail": {
+        "api": 95,
+        "db": 95
+      }
+    },
+    {
+      "check": "profiles + snapshots present",
+      "pass": true,
+      "detail": 8
+    },
+    {
+      "check": "councils listed",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "check": "tasks listed with state",
+      "pass": true,
+      "detail": [
+        "completed"
+      ]
+    },
+    {
+      "check": "artifact download sha256 matches",
+      "pass": true,
+      "detail": {
+        "bytes": 40954,
+        "body_sha256": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72",
+        "header": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72"
+      }
+    },
+    {
+      "check": "serve SIGTERM exit 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no dispatch: run/task_run/request/message/events unchanged",
+      "pass": true,
+      "detail": {
+        "run": [
+          [
+            "cancelled",
+            1
+          ],
+          [
+            "completed",
+            51
+          ],
+          [
+            "failed",
+            1
+          ],
+          [
+            "needs_reconciliation",
+            1
+          ]
+        ],
+        "task_run": [
+          [
+            "completed",
+            1
+          ]
+        ],
+        "request": 44,
+        "message": 95,
+        "run_event": 319,
+        "task_event": 4
+      }
+    },
+    {
+      "check": "needs_reconciliation preserved, not replayed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "legacy source schema 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "serve SIGTERM exit 0 (migrated)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "migrated to schema 9, integrity/FK ok",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "messages preserved by migration",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "pre-migration copies v2..v9 created",
+      "pass": true,
+      "detail": [
+        "pre-v2",
+        "pre-v3",
+        "pre-v4",
+        "pre-v5",
+        "pre-v6",
+        "pre-v7",
+        "pre-v8",
+        "pre-v9"
+      ]
+    },
+    {
+      "check": "rollback restore == original schema-1 DB (iterdump sha256)",
+      "pass": true,
+      "detail": "fc9410dab5b8598358bae2184e8b47c5d77041f9b276e3b21c73f55ee0a26e76"
+    }
+  ],
+  "before": {
+    "run": [
+      [
+        "cancelled",
+        1
+      ],
+      [
+        "completed",
+        51
+      ],
+      [
+        "failed",
+        1
+      ],
+      [
+        "needs_reconciliation",
+        1
+      ]
+    ],
+    "task_run": [
+      [
+        "completed",
+        1
+      ]
+    ],
+    "request": 44,
+    "message": 95,
+    "run_event": 319,
+    "task_event": 4
+  },
+  "after": {
+    "run": [
+      [
+        "cancelled",
+        1
+      ],
+      [
+        "completed",
+        51
+      ],
+      [
+        "failed",
+        1
+      ],
+      [
+        "needs_reconciliation",
+        1
+      ]
+    ],
+    "task_run": [
+      [
+        "completed",
+        1
+      ]
+    ],
+    "request": 44,
+    "message": 95,
+    "run_event": 319,
+    "task_event": 4
+  },
+  "result": "PASS"
+}

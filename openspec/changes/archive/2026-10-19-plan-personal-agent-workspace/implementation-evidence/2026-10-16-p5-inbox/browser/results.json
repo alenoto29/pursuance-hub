@@ -1,0 +1,21 @@
+{
+  "scope": "browser to Flask test-client and SQLite; intercepted HTTP, not network transport",
+  "checks": [
+    {
+      "scenario": "Proposta e conferma esplicite, data con fuso e collegamento fonte",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Recupero da Home dopo reload, completamento owner, filtri e viewport390px",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "inbox-desktop.png",
+    "inbox-390.png"
+  ],
+  "live_provider_calls": 0,
+  "listeners_started": 0,
+  "temporary_data_removed": true,
+  "remote_gates": "open"
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "purpose": "current-implementation-handoff",
+  "change": "plan-personal-agent-workspace",
+  "status": "V1_CLOSED_ARCHIVED",
+  "progress": {
+    "completed": 57,
+    "total": 57,
+    "next": "none (archive change only on owner request; backlog as separate changes)"
+  },
+  "plan": "tasks.md; roadmap.md (only plan)",
+  "instructions": [
+    "AGENTS.md",
+    "personal/tools/agent-workspace/CLAUDE.md",
+    "personal/tools/agent-workspace/docs/contracts.md",
+    "personal/tools/agent-workspace/docs/runtime-contract.md"
+  ],
+  "verified": [
+    "7.1–7.4 PASS; iPhone15 iOS18.6.2; DM/group/reconnection already acquired: do not repeat",
+    "7.5.2 physical battery sleep/reconnect PASS;22:12:03→22:12:53;accepted22:12:59;1request/1simulation;0provider",
+    "Owner archival exceptions verified:120backendPASS;8browserruntimefixturePASS;otherunknownsstillblock",
+    "Fresh council21valid/21completedproviderruns,3rounds,READYplanning_only;prompt hashes/arithmetic/sequentiality verified",
+    "Minutes and40954byteMarkdown artifact completed;downloadHTTPSfromMacverified;physicaliPhonedownload/openconfirmedowner",
+    "7.5PASS:owner confirms physicalphonecouncil+Markdownopen;aggregateearliermobile/access/sleepevidence;scope limits inP7-FINAL-GATE-2026-10-16.md",
+    "8.2PASS: owner chose Mac+iCloud, daily, keep14; first launchd backup + verified iCloud copy; readable export 46 files artifact SHA256 16bd… matches; 124 backend PASS; run states unchanged; 0 provider",
+    "8.3PASS: isolated restore of daily backup on 4746 simulation 19/19 (run2; run1 script header bug kept); migration schema1→9 on copy + rollback via pre-v2 identical dump; live DB unchanged; 0 provider; limitation: agent-workspace source not committed, source rollback → 8.6",
+    "8.4PASS: owner Tailscale Personal free, iCloud+ already paid with space, Mac on anyway → 0€ incremental ≤10€; AI excluded ('non lo contare'); observed 46 real runs 620413 in/92416 cached/11767 out tokens; ChatGPT quota unknown; evidence P8-COSTS-2026-10-17.md",
+    "8.5 partial: S1 DM Frontend PASS, S2 group Product+Delivery PASS (iPhone 5G, Tailscale direct); council 28e485fb incomplete 13/35 after 2 owner-approved prompt fixes (ruin_risk values; depends_on within own tasks; 126 tests PASS) and certain provider_error with Codex limits exhausted (owner). Evidence P8-SCENARIOS-2026-10-17.md",
+    "8.5PASS 5/5: council 28e485fb completed 21/21 READY 36/50 after R3 compact context fix (R2 + own R1 + candidate; 127 tests); S4 wrap run 8032cdaf + Inbox decision 9d04fe6e confirmed; S5 task e60faa57 completed, artifact 162671 bytes sha 54fe4579…, app closed/reopened, owner download 'ok tutto funziona'; S3-end/S4/S5 on home Wi-Fi via Tailscale (limit)",
+    "8.6PASS: docs/daily-guide.md; source snapshot backups/source/source-20261017-1541.tgz identical to source (extract in place only: store.HUB depends on location); tailnet only Mac+iPhone; commit would include source only; limitation source not committed",
+    "8.7PASS: retro owner — useful: DM expert; friction: too many steps/technical, quota/costs, generic answers; backlog: context to colleagues, simpler UI, visible quota, new integrations; V1 closed with accepted limits (P8-RETRO-2026-10-17.md)"
+  ],
+  "runtime_fix_evidence": "P7-RUNTIME-OUTCOME-FIX-2026-10-16.md",
+  "uncertain_remote": {
+    "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+    "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+    "historical_db_state": "failed/provider_error;NOT proof of remote terminal failure",
+    "current_protection": "Owner-authorized append-only abandonment;unknown remote result preserved;oldcouncilfrozen;newunrelatedworkallowed;otherunknownsstillblock",
+    "cause": null,
+    "replay": false,
+    "remaining": "No verified remote status/cancel/reconcile capability; do not bypass with new session or data-dir",
+    "owner_decision": "faccimao nuovo test, teniamola in archivio come storico fa niente",
+    "archival_receipt": "implementation-evidence/2026-10-16-p75-owner-archive/owner-archive-receipt.json"
+  },
+  "pending_7_5": [],
+  "physical_test": {
+    "owner_available": true,
+    "marker": "P75-SLEEP-BATT-F5C0DF",
+    "mode": "simulation",
+    "step": "Acquired;do not repeat sleep/reconnect",
+    "plan": ".tmp/agent-workspace-p7-phone/sleep-plan-current.json",
+    "result": "PASS_MAC_PHYSICAL_SLEEP_RECONNECT_ONLY",
+    "owner_report": "ok mi da invio non confermato, ho riaperto il mac e l’ha mandato",
+    "evidence": "implementation-evidence/2026-10-16-p75-sleep-battery/verification.json",
+    "previous_result": "AC lid-closed DarkWake available;ownerresponseconfirmed;realqueuedtestcancelledbeforedispatch",
+    "request_id": "f2ee6c33-b9c6-4490-bc38-848cfa7f75dc",
+    "limitation": "No browserUUID captured beforewake;afterwakeoneUUIDand1runconfirmed"
+  },
+  "services": {
+    "state": "LaunchAgent com.pursuance.studio running (codex runtime);Tailscale Serve --bg private 443→127.0.0.1:4736;manage with personal/tools/agent-workspace/studioctl",
+    "data_dir": "personal/tools/agent-workspace/data/p7-phone-fixture-20261016 (authoritative, owner choice)",
+    "backup": "personal/tools/agent-workspace/backups/pre-8.1-20261016.sqlite3 (manual, kept)",
+    "logs": "~/Library/Logs/pursuance-studio/",
+    "daily_backup": "LaunchAgent com.pursuance.studio.backup: hourly check, one backup/day to backups/daily + iCloud 'Pursuance Studio Backups', keep 14; studioctl backup-now|backup-status|backup-uninstall; evidence P8-BACKUP-2026-10-16.md"
+  },
+  "preserve": [
+    "allWIP/DB/evidence;DuoCodex/viewer independent",
+    "owner network/budget/host/export choices already acquired",
+    "VPN restored/app works;causal link to earlier provider_error unproven"
+  ],
+  "skills": {
+    "source_commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+    "location": ".agents/skills/ADDY-PROVENANCE.md"
+  },
+  "history": "handoff-history/2026-10-16-before-runtime-outcome-fix/ (full previous handoff,prompt,tasks,roadmap;SHA256 manifest)",
+  "no_commit_or_push": true,
+  "preservation_incident": "One original P3 fixture screenshot desktop-stale-cancel.png overwritten and unrecovered;three other files restored exactly;see runtime-outcome-fix/evidence-preservation-incident.json;DB/provider evidence unaffected",
+  "latest_audit": {
+    "superseded": "Earlier keep-quarantine decision superseded by two subsequent explicit owner archival/new-test instructions",
+    "current_report": "P7-NEW-COUNCIL-2026-10-16.md",
+    "new_test_provider_attempts": 21,
+    "continuation_provider_attempts_including_stopped_R2": 26,
+    "remote_result_of_archived_runs": "unknown;not reconciled",
+    "next": "Open problems as separate future changes; push/merge of local commit only on owner request"
+  },
+  "new_council": {
+    "id": "8712ce92-dd14-4120-892d-82366fb7d173",
+    "request_id": "c27133fa-a840-4edf-ab12-1303193632b3",
+    "max_runs": 21,
+    "trigger": "authenticated owner privateHTTPS fromMac;NOTphysicalphonecreation",
+    "replay": false,
+    "evidence": "implementation-evidence/2026-10-16-p75-owner-stop-archive/third-test-complete/verification.json",
+    "previous": "Secondtest4valid/5attempts;ownerpressedFerma;exactrunarchiveauthorizedandapplied;notreplayed",
+    "state": "completed",
+    "valid_cards": 21,
+    "provider_attempts": 21,
+    "verdict": "READY",
+    "authorization": "planning_only"
+  },
+  "owner_stop_archive": {
+    "run_id": "8da62585-eb64-459a-80dd-4d8c0e9279eb",
+    "council_id": "6950c95f-760c-4078-bb5a-31c09d63b415",
+    "decision": "Archivia anche questo e avvia un test nuovo",
+    "receipt": "implementation-evidence/2026-10-16-p75-owner-stop-archive/owner-stop-archive-receipt.json",
+    "historical_records_unchanged": true
+  },
+  "packet": {
+    "task_id": "f0c6e8f1-1740-41aa-b293-05676fd11c6f",
+    "minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+    "sha256": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72",
+    "state": "completed",
+    "phone_download_verified": true,
+    "phone_download_basis": "ownerconfirmstoexplicitinstructions;nodevicefilehashmeasurement"
+  },
+  "final_remote_gate": {
+    "result": "PASS",
+    "evidence": "P7-FINAL-GATE-2026-10-16.md",
+    "owner_reply": "funziona",
+    "phone_creation_verified": false,
+    "scope": "phoneconsultation/control/artifactdownload;freshR3andexportcreatedfromMac"
+  },
+  "p8_1": {
+    "evidence": "P8-LIFECYCLE-2026-10-16.md",
+    "done": [
+      "8.1.1",
+      "8.1.2",
+      "8.1.3"
+    ],
+    "pending": null,
+    "backend_tests": 121,
+    "provider_calls": 0,
+    "codex_terminal_sessions_closed_by_owner_request": true,
+    "reboot": "boot 23:48:09;service 23:49:13 after login;owner confirms iPhone opens"
+  },
+  "p85": {
+    "evidence": "P8-SCENARIOS-2026-10-17.md",
+    "dir": "implementation-evidence/2026-10-17-p85-scenarios/",
+    "council_id": "28e485fb-7cae-4c01-a5e9-9aa9f59c51d9",
+    "council_state": "completed 21/21 READY, revision 6, 36/50",
+    "resume": "done",
+    "ux_friction": "Council view does not auto-refresh; Cambia requisiti hidden while stale running",
+    "probe_copy": ".tmp/agent-workspace-p85-revise-probe (isolated, no worker; keep)"
+  },
+  "open_problems": "personal/tools/agent-workspace/docs/open-problems.md (P1 context, P2 UI, P3 quota, P4 integrations; U1-U4 daily use)"
+}

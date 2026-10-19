@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-10-16T20:14:21.607376+00:00",
+  "result": "PASS_MAC_PHYSICAL_SLEEP_RECONNECT_ONLY",
+  "task": "7.5.2",
+  "overall_completed": 49,
+  "total": 57,
+  "gate_7_5_passed": false,
+  "owner_report": "ok mi da invio non confermato, ho riaperto il mac e l’ha mandato",
+  "device": "iPhone15/iOS18.6.2;owner mobile test",
+  "marker": "P75-SLEEP-BATT-F5C0DF",
+  "sleep_local": "2026-10-16T22:12:03+02:00",
+  "wake_local": "2026-10-16T22:12:53+02:00",
+  "sleep_seconds": 50,
+  "accepted_local": "2026-10-16T22:12:59.783638+02:00",
+  "request_count": 1,
+  "run_count": 1,
+  "messages": [
+    {
+      "id": "81d56be6-5328-426b-8675-6224b4bacc4f",
+      "request_id": "f2ee6c33-b9c6-4490-bc38-848cfa7f75dc",
+      "conversation_id": "dm-product",
+      "author": null,
+      "text": "P75-SLEEP-BATT-F5C0DF",
+      "created_at": "2026-10-16T20:12:59.783638+00:00"
+    },
+    {
+      "id": "d3e6fe9a-92ee-45cf-9596-5d1052c8e391",
+      "request_id": "f2ee6c33-b9c6-4490-bc38-848cfa7f75dc",
+      "conversation_id": "dm-product",
+      "author": "product",
+      "text": "Risposta simulata · Head of Product · Ponytail. Messaggio ricevuto. Nessun modello o strumento eseguito.",
+      "created_at": "2026-10-16T20:12:59.784523+00:00"
+    }
+  ],
+  "runs": [
+    {
+      "id": "e191b32f-9f86-40eb-84bd-240b2fa8a354",
+      "request_id": "f2ee6c33-b9c6-4490-bc38-848cfa7f75dc",
+      "state": "completed",
+      "mode": "simulation",
+      "error": null
+    }
+  ],
+  "provider_calls": 0,
+  "provider_replay": false,
+  "legacy_unknown_unchanged": {
+    "id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+    "state": "failed",
+    "error": "provider_error"
+  },
+  "limits": [
+    "Browser pendingUUID not captured before wake;do not claim direct before/afterUUID comparison",
+    "Owner saw unconfirmed while unavailable;DB timestamps show acceptance only after wake;oneUUID/onerun observed after recovery",
+    "No full council or artifact/download evidence from this simulation"
+  ],
+  "previous_attempt": "AC lidclosed DarkWake remained available;retained separately in2026-10-16-p75-sleep-darkwake"
+}

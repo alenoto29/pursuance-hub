@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "proposed_not_installed",
+  "workers": [
+    {
+      "worker_id": "product",
+      "display_name": "Head of Product · Ponytail",
+      "kind": "ai_worker",
+      "profile_version": 2,
+      "status": "proposed",
+      "profile_path": "workers/product.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/product.md",
+        "personal/tools/product-room/knowledge/product.md",
+        "personal/tools/product-room/knowledge/sources/product.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true,
+      "persona": "Ponytail"
+    },
+    {
+      "worker_id": "ux",
+      "display_name": "UX Researcher",
+      "kind": "ai_worker",
+      "profile_version": 2,
+      "status": "proposed",
+      "profile_path": "workers/ux.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/ux.md",
+        "personal/tools/product-room/knowledge/ux.md",
+        "personal/tools/product-room/knowledge/sources/ux.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    },
+    {
+      "worker_id": "tech",
+      "display_name": "Tech Lead",
+      "kind": "ai_worker",
+      "profile_version": 1,
+      "status": "proposed",
+      "profile_path": "workers/tech.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/tech.md",
+        "personal/tools/product-room/knowledge/tech.md",
+        "personal/tools/product-room/knowledge/sources/tech.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    },
+    {
+      "worker_id": "frontend",
+      "display_name": "Frontend Engineer",
+      "kind": "ai_worker",
+      "profile_version": 2,
+      "status": "proposed",
+      "profile_path": "workers/frontend.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/frontend.md",
+        "personal/tools/product-room/knowledge/frontend.md",
+        "personal/tools/product-room/knowledge/sources/frontend.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    },
+    {
+      "worker_id": "backend",
+      "display_name": "Backend Engineer",
+      "kind": "ai_worker",
+      "profile_version": 1,
+      "status": "proposed",
+      "profile_path": "workers/backend.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/backend.md",
+        "personal/tools/product-room/knowledge/backend.md",
+        "personal/tools/product-room/knowledge/sources/backend.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    },
+    {
+      "worker_id": "qa",
+      "display_name": "QA Engineer",
+      "kind": "ai_worker",
+      "profile_version": 2,
+      "status": "proposed",
+      "profile_path": "workers/qa.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/qa.md",
+        "personal/tools/product-room/knowledge/qa.md",
+        "personal/tools/product-room/knowledge/sources/qa.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    },
+    {
+      "worker_id": "delivery",
+      "display_name": "Delivery/Ops",
+      "kind": "ai_worker",
+      "profile_version": 1,
+      "status": "proposed",
+      "profile_path": "workers/delivery.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/tools/product-room/roles/delivery.md",
+        "personal/tools/product-room/knowledge/delivery.md",
+        "personal/tools/product-room/knowledge/sources/delivery.json"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    },
+    {
+      "worker_id": "secretary",
+      "display_name": "Segretaria",
+      "kind": "ai_worker",
+      "profile_version": 1,
+      "status": "proposed",
+      "profile_path": "workers/secretary.md",
+      "shared_instructions": "workers/shared-instructions.md",
+      "source_refs": [
+        "personal/skills/secretary/SKILL.md"
+      ],
+      "default_tools": [],
+      "default_context_scope": "current_conversation_and_explicit_project",
+      "can_dm": true,
+      "can_join_group": true
+    }
+  ]
+}

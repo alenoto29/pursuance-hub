@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-10-15T22:18:07.299576+00:00",
+  "checks": [
+    {
+      "case": "fallback",
+      "expected": [
+        "product"
+      ],
+      "completed": 1,
+      "duplicate_replayed": false,
+      "private_dm_excluded": true
+    },
+    {
+      "case": "selective",
+      "expected": [
+        "ux",
+        "qa"
+      ],
+      "completed": 2,
+      "duplicate_replayed": false,
+      "private_dm_excluded": true
+    },
+    {
+      "case": "all-eight",
+      "expected": [
+        "product",
+        "ux",
+        "tech",
+        "frontend",
+        "backend",
+        "qa",
+        "delivery",
+        "secretary"
+      ],
+      "completed": 8,
+      "duplicate_replayed": false,
+      "private_dm_excluded": true
+    }
+  ],
+  "live_provider_called": true,
+  "cost_eur": null,
+  "remote_cancel_verified": false,
+  "remote_gates": "open"
+}

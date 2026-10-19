@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-16T14:43:04.265350+00:00",
+  "mode": "simulation",
+  "checks": [
+    {
+      "scenario": "Login owner e bootstrap HTTP reale",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Otto DM e profili, attribuzione e reload",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Switch senza scambio bozze e reply al messaggio corretto",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Gruppo fallback Ponytail e sette destinatari espliciti, testo non instrada",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Creazione gruppo con sottoinsieme e coordinatore persistente",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Creazione/anteprima brief, aggiornamento v2, revoca, isolamento DM, reload",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Errore e interruzione simulati senza falsa risposta",
+      "result": "PASS"
+    },
+    {
+      "scenario": "ACK perso dopo commit, pending dopo reload, recupero stessa richiesta senza duplicati",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Offline prima accettazione, restart processo stesso DB, retry una sola volta",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Cronologia lunga paginata, replay cursor senza bolle duplicate",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Posizione cronologia conservata tra conversazioni",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Viewport 390px, dialog/tastiera/focus, zero errori JS (non iPhone fisico)",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Logout e ritorno accesso",
+      "result": "PASS"
+    },
+    {
+      "scenario": "CLI backup e restore isolato, nessun avvio servizio/credenziali copiate",
+      "result": "PASS"
+    }
+  ]
+}

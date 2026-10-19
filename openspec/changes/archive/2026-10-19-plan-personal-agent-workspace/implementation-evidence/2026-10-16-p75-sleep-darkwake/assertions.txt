@@ -1,0 +1,26 @@
+2026-10-16 22:09:43 +0200 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   PreventSystemSleep             1
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 325(powerd): [0x00015a9700019a6d] 00:01:23 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 325(powerd): [0x00002c34000989de] 00:01:23 UserIsActive named: "com.apple.powermanagement.lidopen"  
+   pid 325(powerd): [0x00002c34000989dc] 00:38:14 UserIsActive named: "com.apple.powermanagement.kernel.useractive IOPMrootDomain:hibernate user wake"  
+   pid 325(powerd): [0x0000014100098004] 70:35:46 UserIsActive named: "com.apple.powerd.ws.initialize"  
+   pid 384(WindowServer): [0x0000014300098065] 00:00:31 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:10000fa9b service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+   pid 68598(ChatGPT): [0x00015763000199c8] 00:15:03 NoIdleSleepAssertion named: "Electron"  
+   pid 1002(caffeinate): [0x0000014b0007816e] 70:35:36 PreventSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of '/Library/Frameworks/Python.framework/Versions/3.14/bin/python3' (pid 950)
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+   pid 995(caffeinate): [0x0000014b0007815d] 70:35:36 PreventSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of '/Library/Frameworks/Python.framework/Versions/3.14/bin/python3' (pid 960)
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+Kernel Assertions: 0x104=USB,MAGICWAKE
+   id=552  level=255 0x100=MAGICWAKE creat=13/10/26, 23:39  mod=16/10/26, 21:35 description=en0 owner=IOSkywalkNetworkBSDClient
+   id=921  level=255 0x4=USB creat=16/10/26, 21:40 description=com.apple.usb.externaldevice.01100000 owner=iPhone

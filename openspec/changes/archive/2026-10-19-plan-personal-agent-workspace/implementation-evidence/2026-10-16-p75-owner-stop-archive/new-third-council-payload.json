@@ -1,0 +1,33 @@
+{
+  "request_id": "c27133fa-a840-4edf-ab12-1303193632b3",
+  "conversation_id": "product-room",
+  "brief": {
+    "objective": "P75-R3 · Scegliere il formato di una targhetta per una scatola fittizia",
+    "scope": "Solo piano per scrivere manualmente una targhetta cartacea;un unico owner. Testo fisso:Matite.Fogli.Titolo eventuale:Scatola di prova. Opzioni solo con o senza titolo,stesse due voci su righe separate. Nessun software,strumento,rete,account,invio o requisito tecnico. Le verifiche sono future,mai dichiarare test eseguiti. Ogni ruolo deve proporre almeno un task manuale pertinente nei round1/2 come richiesto dal contratto JSON. Nessun chiarimento owner necessario:gli elementi sono tutti specificati.",
+    "sources": [
+      "owner:fixture nuova per scatola fittizia con Matite e Fogli;nessun dato personale o vecchia carta da ripetere."
+    ],
+    "options": [
+      {
+        "id": "A",
+        "label": "Titolo Scatola di prova e due voci su righe separate"
+      },
+      {
+        "id": "B",
+        "label": "Due voci su righe separate senza titolo"
+      }
+    ],
+    "weights": {
+      "product": 1,
+      "ux": 1,
+      "tech": 1,
+      "frontend": 1,
+      "backend": 1,
+      "qa": 1,
+      "delivery": 1
+    },
+    "weight_reason": "Pesi uniformi per formato manuale della fixture.",
+    "secretary": true,
+    "max_runs": 21
+  }
+}

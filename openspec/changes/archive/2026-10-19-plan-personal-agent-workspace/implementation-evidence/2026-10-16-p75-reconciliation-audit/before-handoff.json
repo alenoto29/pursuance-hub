@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "purpose": "current-implementation-handoff",
+  "change": "plan-personal-agent-workspace",
+  "status": "7.5_IN_PROGRESS_REMOTE_OUTCOME_BLOCKED",
+  "progress": {
+    "completed": 49,
+    "total": 57,
+    "next": "7.5"
+  },
+  "plan": "tasks.md; roadmap.md (only plan)",
+  "instructions": [
+    "AGENTS.md",
+    "personal/tools/agent-workspace/CLAUDE.md",
+    "personal/tools/agent-workspace/docs/contracts.md",
+    "personal/tools/agent-workspace/docs/runtime-contract.md"
+  ],
+  "verified": [
+    "7.1–7.4 PASS; iPhone15 iOS18.6.2; DM/group/reconnection already acquired: do not repeat",
+    "runtime fix:114backend/16adapter,14browser regression,8browser runtime fixture PASS;0new provider calls",
+    "7.5.2 physical battery sleep/reconnect PASS;22:12:03→22:12:53;accepted22:12:59;1request/1simulation;0provider"
+  ],
+  "runtime_fix_evidence": "P7-RUNTIME-OUTCOME-FIX-2026-10-16.md",
+  "uncertain_remote": {
+    "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+    "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+    "historical_db_state": "failed/provider_error;NOT proof of remote terminal failure",
+    "current_protection": "read-only quarantine blocks both dispatch queues and council revision;DB/evidence unchanged",
+    "cause": null,
+    "replay": false,
+    "remaining": "No verified remote status/cancel/reconcile capability; do not bypass with new session or data-dir"
+  },
+  "pending_7_5": [
+    "Full remote council (legacy unknown blocks dispatch)",
+    "Current minutes and Markdown packet; actual iPhone download"
+  ],
+  "physical_test": {
+    "owner_available": true,
+    "marker": "P75-SLEEP-BATT-F5C0DF",
+    "mode": "simulation",
+    "step": "Acquired;do not repeat sleep/reconnect",
+    "plan": ".tmp/agent-workspace-p7-phone/sleep-plan-current.json",
+    "result": "PASS_MAC_PHYSICAL_SLEEP_RECONNECT_ONLY",
+    "owner_report": "ok mi da invio non confermato, ho riaperto il mac e l’ha mandato",
+    "evidence": "implementation-evidence/2026-10-16-p75-sleep-battery/verification.json",
+    "previous_result": "AC lid-closed DarkWake available;ownerresponseconfirmed;realqueuedtestcancelledbeforedispatch",
+    "request_id": "f2ee6c33-b9c6-4490-bc38-848cfa7f75dc",
+    "limitation": "No browserUUID captured beforewake;afterwakeoneUUIDand1runconfirmed"
+  },
+  "services": {
+    "state_file": ".tmp/agent-workspace-p7-phone/state.json",
+    "preview": "temporary foreground,4736,corrected runtime,sameDB/token",
+    "tailscale": "Running;SelfOnline true;Health[];private foregroundServe443→4736",
+    "teardown": "stop temporary preview/Serve after physical testing;no persistent service authorized"
+  },
+  "preserve": [
+    "allWIP/DB/evidence;DuoCodex/viewer independent",
+    "owner network/budget/host/export choices already acquired",
+    "VPN restored/app works;causal link to earlier provider_error unproven"
+  ],
+  "skills": {
+    "source_commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+    "location": ".agents/skills/ADDY-PROVENANCE.md"
+  },
+  "history": "handoff-history/2026-10-16-before-runtime-outcome-fix/ (full previous handoff,prompt,tasks,roadmap;SHA256 manifest)",
+  "no_commit_or_push": true,
+  "preservation_incident": "One original P3 fixture screenshot desktop-stale-cancel.png overwritten and unrecovered;three other files restored exactly;see runtime-outcome-fix/evidence-preservation-incident.json;DB/provider evidence unaffected"
+}

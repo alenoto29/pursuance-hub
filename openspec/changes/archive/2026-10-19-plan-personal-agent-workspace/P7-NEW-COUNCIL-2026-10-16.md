@@ -1,0 +1,11 @@
+# P7.5 · Nuovo council completo e pacchetto pronto
+
+Council8712ce92-dd14-4120-892d-82366fb7d173 completato:21carte valide,7per ciascuno dei3round,21runprovidercompleted,21thread distinti,sequenzialità ehashpromptverificati. Report ecompletion_markerREADY concordi,opzioneB,aritmetica verificata. READY èsolo planning_only,nonautorizzazioneoperativa. Nessunretry/replayapplicativo. Costoeuro,quotaresidua,modelloeffettivoignoti;richiesto gpt-6.1-sol.
+
+Verbale deterministico creato epacchettoMarkdown realmente esportato nelDB privato senza ulteriori chiamateAI. Taskf0c6e8f1-1740-41aa-b293-05676fd11c6f completed;downloadHTTPSprivatosuMac verificato,SHA256 16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72,40954byte. Non èancoraprova didownloadfisicoiPhone. Avviocouncil/task viaHTTPSdalMac,nonattribuitoaltelefono. OwnerinvitatosuiPhone adaggiornarecouncil completed21carte esalvare/aprirefile.
+
+I2tentativiprecedentirestano storici con esito remotoignoto. L’ownerhaautorizzato entrambelearchiviazioni esplicitamente:ilsecondoerastatofermato conFerma,premutodall’owner,dopo4cartevalide/5run. Nonèstatopresentatocomeguastoprovider. Originalirun/eventi/council/cartemantenuti,receiptappend-onlylegatiaprecisoID/evidenza;vecchicouncilcongelati. Altriunknownrestanobloccanti;nessunarchiviazioneautomatica o replay.
+
+120testbackendPASS,8browserruntimefixturePASSnellaprimarevisione. Regressioneaggiuntivacoperta dalsuccessivo120PASS:consultareRiconciliadiunarchiviononmodificalaricevuta. Autoreview iniziale respingevarimozioneguard;quellapropostanonapplicata. Alternativaverificata mantienetuttie3statibloccanticonvalidationexact-run.
+
+49/57,7.5aperto.7.5.2sospensionefisicaPASSgiàacquisito. Evidenzeinimplementation-evidence/2026-10-16-p75-owner-stop-archive/third-test-complete/. DuebackupSQLitecoerenti ignoratiin.tmp,servizitemporaneisamestessoDB/tokenattivi perdownloadiPhone. DuoCodex/viewerindipendenti,nessuncommit/push. IncidenteprecedentescreenshotP3rimane dichiarato eirrisolto per1PNG.

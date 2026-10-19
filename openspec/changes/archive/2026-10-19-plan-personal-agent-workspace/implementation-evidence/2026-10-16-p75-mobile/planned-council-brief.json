@@ -1,0 +1,29 @@
+{
+  "objective": "P75 · Scegliere il formato di una cartolina di prova con due frasi.",
+  "sources": [
+    "owner: fixture neutra. Frase1: Ciao dal laboratorio. Frase2: Questa è una prova. Titolo eventuale: Cartolina di prova."
+  ],
+  "scope": "Solo piano per scrivere manualmente la cartolina; unico owner. Nessun software da costruire, nessun tool, file, rete, account o invio esterno. Contenuto fisso: Ciao dal laboratorio. Questa è una prova. Titolo eventuale: Cartolina di prova. Scegliere soltanto il formato; nessun altro requisito necessario. Tutte le verifiche proposte sono future, non test eseguiti.",
+  "options": [
+    {
+      "id": "A",
+      "label": "Titolo e due frasi su righe separate"
+    },
+    {
+      "id": "B",
+      "label": "Due frasi su righe separate senza titolo"
+    }
+  ],
+  "weights": {
+    "product": 1,
+    "ux": 1,
+    "tech": 1,
+    "frontend": 1,
+    "backend": 1,
+    "qa": 1,
+    "delivery": 1
+  },
+  "weight_reason": "Pesi uniformi per una scelta di formato manuale.",
+  "max_runs": 21,
+  "secretary": true
+}

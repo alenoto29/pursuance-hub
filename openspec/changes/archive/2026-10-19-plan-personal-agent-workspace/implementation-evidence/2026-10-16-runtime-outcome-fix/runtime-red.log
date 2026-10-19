@@ -1,0 +1,162 @@
+test_callback_failure_stops_child (test_runtime_adapter.RuntimeAdapterTest.test_callback_failure_stops_child) ... ok
+test_contradictory_terminal_events_are_unknown (test_runtime_adapter.RuntimeAdapterTest.test_contradictory_terminal_events_are_unknown) ... FAIL
+test_environment_and_invocation_isolated (test_runtime_adapter.RuntimeAdapterTest.test_environment_and_invocation_isolated) ... ok
+test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) ... 
+  test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='', ending='time.sleep(30)\n') ... FAIL
+  test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='', ending='print("not json")\n') ... FAIL
+  test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='', ending='print(json.dumps({"type":"item.started","item":{"type":"command_execution"}}))\n') ... FAIL
+  test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='print(json.dumps({"type":"turn.failed"}),flush=True)\n', ending='time.sleep(30)\n') ... FAIL
+  test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='print(json.dumps({"type":"turn.failed"}),flush=True)\n', ending='print("not json")\n') ... FAIL
+  test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='print(json.dumps({"type":"turn.failed"}),flush=True)\n', ending='print(json.dumps({"type":"item.started","item":{"type":"command_execution"}}))\n') ... FAIL
+test_error_before_stop_and_callback_fault (test_runtime_adapter.RuntimeAdapterTest.test_error_before_stop_and_callback_fault) ... FAIL
+test_explicit_error_sanitized (test_runtime_adapter.RuntimeAdapterTest.test_explicit_error_sanitized) ... ok
+test_incomplete_or_nonzero_never_completed (test_runtime_adapter.RuntimeAdapterTest.test_incomplete_or_nonzero_never_completed) ... ok
+test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) ... 
+  test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) (ending='') ... FAIL
+  test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) (ending='sys.exit(1)\n') ... FAIL
+  test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) (ending='print(json.dumps({"type":"item.completed","item":{"type":"agent_message","text":"Recovered"}}))\nprint(json.dumps({"type":"turn.completed"}))\n') ... FAIL
+test_malformed_and_bounded_output (test_runtime_adapter.RuntimeAdapterTest.test_malformed_and_bounded_output) ... ok
+test_partial_is_snapshot_and_not_success (test_runtime_adapter.RuntimeAdapterTest.test_partial_is_snapshot_and_not_success) ... ok
+test_presubmit_stop (test_runtime_adapter.RuntimeAdapterTest.test_presubmit_stop) ... ok
+test_success_requires_completion_message_and_exit_zero (test_runtime_adapter.RuntimeAdapterTest.test_success_requires_completion_message_and_exit_zero) ... ok
+test_text_limit_counts_utf8_bytes (test_runtime_adapter.RuntimeAdapterTest.test_text_limit_counts_utf8_bytes) ... ok
+test_timeout_stop_remote_unknown (test_runtime_adapter.RuntimeAdapterTest.test_timeout_stop_remote_unknown) ... ok
+test_tool_attempt_fails_closed (test_runtime_adapter.RuntimeAdapterTest.test_tool_attempt_fails_closed) ... ok
+test_unverified_versions_and_non_chatgpt_auth_never_dispatch (test_runtime_adapter.RuntimeAdapterTest.test_unverified_versions_and_non_chatgpt_auth_never_dispatch) ... ok
+
+======================================================================
+FAIL: test_contradictory_terminal_events_are_unknown (test_runtime_adapter.RuntimeAdapterTest.test_contradictory_terminal_events_are_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 93, in test_contradictory_terminal_events_are_unknown
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='', ending='time.sleep(30)\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 75, in test_error_before_local_fault_cannot_override_uncertainty
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='', ending='print("not json")\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 75, in test_error_before_local_fault_cannot_override_uncertainty
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='', ending='print(json.dumps({"type":"item.started","item":{"type":"command_execution"}}))\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 75, in test_error_before_local_fault_cannot_override_uncertainty
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='print(json.dumps({"type":"turn.failed"}),flush=True)\n', ending='time.sleep(30)\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 75, in test_error_before_local_fault_cannot_override_uncertainty
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='print(json.dumps({"type":"turn.failed"}),flush=True)\n', ending='print("not json")\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 75, in test_error_before_local_fault_cannot_override_uncertainty
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_local_fault_cannot_override_uncertainty (test_runtime_adapter.RuntimeAdapterTest.test_error_before_local_fault_cannot_override_uncertainty) (terminal='print(json.dumps({"type":"turn.failed"}),flush=True)\n', ending='print(json.dumps({"type":"item.started","item":{"type":"command_execution"}}))\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 75, in test_error_before_local_fault_cannot_override_uncertainty
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_error_before_stop_and_callback_fault (test_runtime_adapter.RuntimeAdapterTest.test_error_before_stop_and_callback_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 82, in test_error_before_stop_and_callback_fault
+    self.assertEqual(result['state'], 'needs_reconciliation')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) (ending='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 62, in test_intermediate_errors_do_not_prove_terminal_failure
+    self.assertEqual(result['state'], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) (ending='sys.exit(1)\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 62, in test_intermediate_errors_do_not_prove_terminal_failure
+    self.assertEqual(result['state'], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'needs_reconciliation'
+- failed
++ needs_reconciliation
+
+
+======================================================================
+FAIL: test_intermediate_errors_do_not_prove_terminal_failure (test_runtime_adapter.RuntimeAdapterTest.test_intermediate_errors_do_not_prove_terminal_failure) (ending='print(json.dumps({"type":"item.completed","item":{"type":"agent_message","text":"Recovered"}}))\nprint(json.dumps({"type":"turn.completed"}))\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/tests/test_runtime_adapter.py", line 62, in test_intermediate_errors_do_not_prove_terminal_failure
+    self.assertEqual(result['state'], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'completed'
+- failed
++ completed
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.841s
+
+FAILED (failures=11)

@@ -1,0 +1,16 @@
+{
+  "action": "browser_runtime_gate invoked without explicit output overwrote four historical files;new results preserved separately",
+  "recovered_exact": {
+    "openspec/changes/plan-personal-agent-workspace/implementation-evidence/2026-10-15-p3/browser-fixture/results.json": "original session JSON output",
+    "openspec/changes/plan-personal-agent-workspace/implementation-evidence/2026-10-15-p3/browser-fixture/mobile-reconciliation.png": "original session image output",
+    "openspec/changes/plan-personal-agent-workspace/implementation-evidence/2026-10-15-p3/browser-fixture/desktop-status-completed.png": "original session image output"
+  },
+  "unrecovered": {
+    "openspec/changes/plan-personal-agent-workspace/implementation-evidence/2026-10-15-p3/browser-fixture/desktop-stale-cancel.png": {
+      "expected_sha256": "e27ecfa99d8443294b22d05c7218e1811ec5a09be97f6763b9e568fc6f70eccb",
+      "current_sha256": "86c2918cdcfe197337c4621b2d48e10a67e25845d73add2d24ff8cedf98189e9",
+      "meaning": "Current file is NEW test screenshot, not original P3 evidence;do not use as historical proof"
+    }
+  },
+  "prevention": "--output mandatory and must be new directory;no default historical destination"
+}

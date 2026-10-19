@@ -1,0 +1,52 @@
+{
+  "recorded_at": "2026-10-16T20:04:48.953636+00:00",
+  "result": "RUNTIME_FIX_PASS_PHYSICAL_GATE_PENDING",
+  "overall_completed": 49,
+  "total": 57,
+  "provider_calls": 0,
+  "replayed": false,
+  "tests": {
+    "adapter": 16,
+    "old_code_failures": 11,
+    "backend": 114,
+    "browser_regression": 14,
+    "browser_runtime_fixture": 8
+  },
+  "openspec_validate": "PASS from hub root",
+  "harness_output_guards": "missing --output refused;existing path refused before tests/listeners",
+  "legacy_run_unchanged": {
+    "id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+    "state": "failed",
+    "error": "provider_error",
+    "provider_thread_id": "01a14590-ba09-7053-a727-fdc7f5031760"
+  },
+  "sleep_marker_rows": [],
+  "physical_sleep_passed": false,
+  "iphone_download_passed": false,
+  "council_complete_passed": false,
+  "baseline_files": 510,
+  "changed": [
+    "personal/tools/agent-workspace/store.py",
+    "personal/tools/agent-workspace/council.py",
+    "personal/tools/agent-workspace/queue_worker.py",
+    "personal/tools/agent-workspace/operational_tasks.py",
+    "personal/tools/agent-workspace/runtime.py",
+    "personal/tools/agent-workspace/tests/test_runtime_adapter.py",
+    "personal/tools/agent-workspace/tests/test_council.py",
+    "personal/tools/agent-workspace/tests/test_queue.py",
+    "personal/tools/agent-workspace/tests/browser_runtime_gate.py",
+    "personal/tools/agent-workspace/qa/desktop.png",
+    "personal/tools/agent-workspace/qa/mobile-390.png",
+    "personal/tools/agent-workspace/qa/browser-results.json",
+    "personal/tools/agent-workspace/docs/contracts.md",
+    "personal/tools/agent-workspace/docs/runtime-contract.md",
+    "openspec/changes/plan-personal-agent-workspace/NEXT-CHAT-PROMPT.md",
+    "openspec/changes/plan-personal-agent-workspace/handoff.json",
+    "openspec/changes/plan-personal-agent-workspace/tasks.md",
+    "openspec/changes/plan-personal-agent-workspace/roadmap.md",
+    "openspec/changes/plan-personal-agent-workspace/implementation-evidence/2026-10-15-p3/browser-fixture/desktop-stale-cancel.png"
+  ],
+  "provider_evidence_changed": [],
+  "historical_fixture_incident": "evidence-preservation-incident.json;one original screenshot unrecovered;3restored byte-for-byte",
+  "duocodex_changed": []
+}

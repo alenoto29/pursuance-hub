@@ -1,0 +1,28 @@
+{
+  "result": "CAUSE_NOT_RECOVERABLE_FROM_RETAINED_DIAGNOSTICS",
+  "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+  "provider_thread_id": "01a14590-ba09-7053-a727-fdc7f5031760",
+  "stored_state": "failed",
+  "stored_error": "provider_error",
+  "local_exit_code": -15,
+  "duration_seconds": 116.25,
+  "diagnostic_times_utc": [
+    "16:35:25.424767",
+    "16:35:40.814672",
+    "16:35:56.623417",
+    "16:36:13.262524"
+  ],
+  "adapter_finding": "runtime.py136-139 maps both top-level error and turn.failed to same turn.failed/provider_error;drops original message and event type. Runtime final failed branch can override local interruption/protocol error when any prior generic error set failed=True.",
+  "raw_diagnostics": "stderr intentionally discarded;exec ephemeral;exact-thread query in bounded Codex logs store returned0;time-window otherTUI warnings not attributed and not used. No auth/config/credential contents read.",
+  "certain_cause": null,
+  "hypothesis": "Repeated ~15s errors compatible with connection/stream recovery;not proven",
+  "quota_exhausted_proven": false,
+  "terminal_remote_failure_proven": false,
+  "safety": "No provider retry/replay. Do not infer known terminal outcome from legacy collapsed events. Future runtime error classification needs correction before another council provider attempt. Historical DB/evidence not rewritten by this diagnostic read.",
+  "new_provider_calls": 0,
+  "gate_7_5_passed": false,
+  "docs": [
+    "https://learn.chatgpt.com/docs/config-file/environment-variables",
+    "https://learn.chatgpt.com/docs/non-interactive-mode"
+  ]
+}

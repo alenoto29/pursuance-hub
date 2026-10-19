@@ -1,0 +1,13 @@
+Riprendi /Users/alenoto29/pursuance-hub con openspec-apply-change, change plan-personal-agent-workspace. Leggi istruzioni locali, handoff.json, tasks.md. OpenSpec è l’unico piano.
+
+49/57;7.1–7.4PASS,7.5aperto. NonripetereDM/gruppo/riconnessione/scelteowner. iPhone15/iOS18.6.2. Tre skill Addy richieste installate in.agents/skills,provenienza fissata. Applicaopenai-docs prima di intervenire sulle capacitàCodex.
+
+Runtime outcome fix acquisito:P7-RUNTIME-OUTCOME-FIX-2026-10-16.md.114backend,14browser regressione,8browserruntimefixturePASS. Errorintermedio distintodaturn.failed;guastilocali→unknown. Zero nuoveprovider. Legacyrun c7100a72-e9fb-495b-9d6d-f59f24b867a7/council1883e76e-8542-4150-9207-223e0dc724b6 rimane remotoincerto nonostantestoredfailed/provider_error. Quarantena read-onlybloccaentrambelecode/revisioni;nessunreplay/nuovadata-dirperaggirarla/riscritturastorica. VPNripristinatanondimostracausa/esitoremoto.
+
+7.5.2PASSfisico:P7-SLEEP-BATTERY-2026-10-16.md eevidence2026-10-16-p75-sleep-battery/verification.json. MacbatteriaSleep22:12:03→Wake22:12:53;owneriPhone«inviononconfermato,riapertoMacl’hamandato». Accettato22:12:59,una request f2ee6c33-b9c6-4490-bc38-848cfa7f75dc/unarunsimulationcompleted. NienteUUIDbrowsercatturatoprimadelwake:noninventareconfrontopre/post. Nonripetereprova. PrecedentecoperchioACerainDarkWake/appdisponibile,conservatoseparatamente. Invioinizialerealeaccidentalecancellatodaqueuedprima dispatch;0provider.
+
+Restano7.5:councilremotocompleto e verbale/pacchettoMarkdowncondownloadfisicoiPhone. Unknownlegacyblocca;nessuncontrattoverificatoremostatus/cancelperrisolverlo. Preview/Serveprivatitemporaneiattivi,sameDB/token:verifica.tmp/agent-workspace-p7-phone/state.json. PreservaWIP/DB/evidenze,DuoCodex/viewerseparati;nessuncommit/push.
+
+Cronologiaprecedentecompleta:handoff-history/2026-10-16-before-runtime-outcome-fix/conhash;checkpointprecedentecompletoancheevidence2026-10-16-p75-sleep-battery/before-*. Incidenteharness:4filefixtureP3sovrascritti,3originaliripristinatiSHA256identici. Originaledesktop-stale-cancel.pngNONrecuperato;correnteènuovoescreenshotnonprovastorica. Vedi evidence-preservation-incident.json. Harnessora--outputnuovoobbligatorio.
+
+Ultimo audit: P7-RECONCILIATION-AUDIT-2026-10-16.md. Owner ha scelto esplicitamente «Mantieni il blocco attuale». Nessun cambio contratto, dispatch o replay. Lookup mirato thread provider indisponibile, non prova esito remoto. HTTPS200/TLS0 e servizi invariati verificati. 49/57; dipendenze8.x restano gated. Non riproporre sblocco senza nuovi fatti. Checkpoint precedente in evidence2026-10-16-p75-reconciliation-audit/before-*.

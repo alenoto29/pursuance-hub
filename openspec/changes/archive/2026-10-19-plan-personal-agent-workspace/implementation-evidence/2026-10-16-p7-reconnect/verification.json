@@ -1,0 +1,32 @@
+{
+  "task": "7.4",
+  "result": "PASS",
+  "overall_completed": 49,
+  "overall_total": 57,
+  "next_task": "7.5",
+  "physical_mobile_case": {
+    "device": "iPhone15 iOS18.6.2",
+    "owner_reports": [
+      "offline",
+      "recuperato",
+      "ah si ma ok fa niente, arriva"
+    ],
+    "marker_correction": "A used for both intents;B unused",
+    "before": "oneA",
+    "after": "twoA with distinct request IDs;one completed simulated run perID",
+    "same_key_recovery": "Recovered pending intent once;marker mismatch clarified by owner"
+  },
+  "mac_disconnected_case": "6 real privateHTTPS/Chrome checks:Mac Tailscale Stopped;no acceptance while offline;restoreRunning;same pendingUUID recoveredonce;reload no duplicates",
+  "lost_ack_case": "Reused acquired14-browser HTTP regression:ACK lost after commit,reload,same-key recovery withoutduplicate;fault injection rather than physical packet timing",
+  "provider_calls": 0,
+  "replayed": false,
+  "mac_suspended_tested": false,
+  "full_remote_gate_7_5_passed": false,
+  "preview": "temporary simulation remains available;Tailscale restoredRunning",
+  "evidence": [
+    "before-reconnect.json",
+    "after-reconnect.json",
+    "recovery-discrepancy.json",
+    "mac-network/verification.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "task": "7.4",
+  "status": "physical test pending",
+  "conversation": "dm-product",
+  "accepted_marker": "P74-A-B6FF",
+  "offline_marker": "P74-B-B6FF",
+  "baseline_marker_messages": 0,
+  "phase1": "Owner on mobile data with WiFi off,Tailscale on:sendA,wait simulated reply,close/reopen. Then keepStudio open,disable phoneTailscale,sendB. Report offline banner before retry.",
+  "phase2": "Coordinator verifies A accepted once,B not accepted;then owner reconnects phoneTailscale and uses existing Recover/retry same request key.",
+  "provider_calls": 0,
+  "server_database": "current isolated fixture DB,not historical provider evidence",
+  "mac_offline_case": "still pending;not proved by phoneTailscale off"
+}

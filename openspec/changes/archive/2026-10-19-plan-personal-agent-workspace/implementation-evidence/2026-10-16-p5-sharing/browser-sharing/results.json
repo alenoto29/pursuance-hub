@@ -1,0 +1,29 @@
+{
+  "scope": "browser to Flask test-client and SQLite; intercepted HTTP, not network transport",
+  "checks": [
+    {
+      "scenario": "Anteprima estratto esatto, fonte e sette destinatari; testo privato esterno escluso",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Annulla non condivide e non crea messaggi o risposte",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Conferma persiste dopo reload senza dispatch; DM segretaria resta escluso",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Revoca da UI e contesto ricaricato; viewport 390px senza overflow o errori JS",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-preview.png",
+    "mobile-preview.png"
+  ],
+  "live_provider_calls": 0,
+  "listeners_started": 0,
+  "temporary_data_removed": true,
+  "remote_gates": "open"
+}

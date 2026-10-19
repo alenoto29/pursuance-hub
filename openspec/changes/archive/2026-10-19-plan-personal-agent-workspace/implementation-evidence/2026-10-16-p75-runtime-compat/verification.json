@@ -1,0 +1,46 @@
+{
+  "result": "PASS_COMPATIBILITY_ONLY",
+  "state": "completed",
+  "error": null,
+  "new_provider_attempts": 1,
+  "no_replay": true,
+  "elapsed_seconds": 4.63,
+  "nonce_matches": true,
+  "effective_model": null,
+  "requested_model": "gpt-6.1-sol",
+  "remote_cancel_verified": false,
+  "cost_eur": null,
+  "remaining_quota": null,
+  "candidate_sha256": "103634f01645b7446887ffffe712f47311e18d6b3e16e9a48383c602dce5368a",
+  "source_unchanged": true,
+  "backend_tests": 107,
+  "exact_pin": "codex-cli 0.163.0",
+  "previous_pin": "codex-cli 0.162.1",
+  "canonical_matches_verified_copy": true,
+  "review": "Separate static read-only review:no blocking issue;pin exact and auth/version dispatch negatives verified. One-turn compatibility does not reprove council/roles/remote end-to-end.",
+  "remote_gate_7_5_passed": false,
+  "source_sha256": {
+    "personal/tools/agent-workspace/runtime.py": "103634f01645b7446887ffffe712f47311e18d6b3e16e9a48383c602dce5368a",
+    "personal/tools/agent-workspace/tests/test_runtime_adapter.py": "8f334e97d19406aa38d5ca60174fd46b94473d38d9f58062c0d8e0b3119238ed",
+    "personal/tools/agent-workspace/README.md": "35a9f6fe9158cbc3fd928b76979e9cdaf0c66c8a9c14417ff1cdeaaf5ee151a0",
+    "personal/tools/agent-workspace/docs/runtime-contract.md": "d9b817e833a60ceea0912811c59bfd95b9d7a5a4ddaa6c259e9cefa09166ce1d"
+  },
+  "docs_opened": [
+    "https://learn.chatgpt.com/docs/non-interactive-mode",
+    "https://learn.chatgpt.com/docs/auth",
+    "https://learn.chatgpt.com/docs/cli/reference"
+  ],
+  "original_baseline_checked": 3508,
+  "expected_changed": [
+    "personal/tools/agent-workspace/tests/test_runtime_adapter.py",
+    "personal/tools/agent-workspace/static/styles.css",
+    "personal/tools/agent-workspace/runtime.py",
+    "personal/tools/agent-workspace/static/index.html",
+    "personal/tools/agent-workspace/docs/runtime-contract.md",
+    "personal/tools/agent-workspace/README.md",
+    "personal/tools/agent-workspace/docs/contracts.md",
+    "personal/tools/agent-workspace/app.py"
+  ],
+  "original_baseline_unchanged": 3500,
+  "unexpected_changed": []
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "intercepted HTTP assignment/recovery; real temporary HTTP listener for browser download of same artifact",
+  "checks": [
+    {
+      "scenario": "ACK perso dopo commit, reload e recupero stessa chiave senza seconda assegnazione",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Assegnazione/autorizzazione specifica, export locale reale con browser chiuso e recupero artefatto/hash",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Incarico recuperabile dalla conversazione, viewport390px e nessun errore JS",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Download browser HTTP reale dello stesso artefatto, contenuto/hash/nome corrispondenti",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "task-desktop.png",
+    "task-390.png"
+  ],
+  "live_provider_calls": 0,
+  "listeners_started": 1,
+  "temporary_listener_stopped": true,
+  "actual_local_artifact_exports": 1,
+  "source_council_fixture_cards": 21,
+  "temporary_data_removed": true,
+  "remote_gates": "open"
+}

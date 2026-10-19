@@ -1,0 +1,30 @@
+{
+  "scope": "P4 browser HTTP snapshot fixtures only",
+  "live_provider_called": false,
+  "orchestrator_exercised": false,
+  "checks": [
+    {
+      "scenario": "Form council distinto: sette pesi motivati, fonti esplicite, segretaria senza voto, limiti ignoti",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Snapshot HTTP fixture: riapertura senza perdita bozza DM, domanda/risposta revisionata, 21 carte e artefatti server",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Revisione esplicita con motivo e ruoli, stale visibile, marker assente",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Stop incerto senza replay/READY, viewport 390px senza overflow o errori JS",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-council-completed.png",
+    "mobile-council-unknown.png"
+  ],
+  "remote_gates": "open",
+  "owned_server_stopped": true,
+  "temporary_data_removed": true
+}

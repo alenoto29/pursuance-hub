@@ -1,0 +1,33 @@
+{
+  "request_id": "9f89936b-8825-44ab-b264-d50dbe106903",
+  "conversation_id": "product-room",
+  "brief": {
+    "objective": "P75-R2 · Scegliere il formato di un promemoria neutro per una pianta fittizia",
+    "scope": "Solo piano per scrivere manualmente un promemoria cartaceo personale, due righe fisse: Acqua lunedì. Controllo venerdì. Titolo eventuale: Promemoria. Scegliere solo formato con o senza titolo. Un unico owner, nessun software, rete, account, invio o tool. Tutti i requisiti sono qui; nessuna decisione aggiuntiva necessaria. Ogni ruolo propone almeno un piccolo task manuale pertinente al promemoria nei round1 e2, come richiede il contratto JSON. Nessun test è stato eseguito: eventuali verifiche sono future. Non inventare bisogni tecnici.",
+    "sources": [
+      "owner: fixture nuova e indipendente dal vecchio council cartolina; contenuti fissi Acqua lunedì. Controllo venerdì."
+    ],
+    "options": [
+      {
+        "id": "A",
+        "label": "Titolo Promemoria e due righe separate"
+      },
+      {
+        "id": "B",
+        "label": "Due righe separate senza titolo"
+      }
+    ],
+    "weights": {
+      "product": 1,
+      "ux": 1,
+      "tech": 1,
+      "frontend": 1,
+      "backend": 1,
+      "qa": 1,
+      "delivery": 1
+    },
+    "weight_reason": "Pesi uniformi per una scelta di formato manuale della fixture.",
+    "secretary": true,
+    "max_runs": 21
+  }
+}

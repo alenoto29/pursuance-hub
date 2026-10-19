@@ -1,0 +1,34 @@
+{
+  "action_hash": "94a0be29de2300e30c2e3b359f3a9e9d9d261737b29fb4e2e81eb1c49fe90697",
+  "content_sha256": "16bd4d20dfeead772dd06c3508c11e061e6720ac834285a3b78cd4a741227e72",
+  "conversation_id": "council-8712ce92-dd14-4120-892d-82366fb7d173",
+  "input_sources": {
+    "council_id": "8712ce92-dd14-4120-892d-82366fb7d173",
+    "minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+    "minutes_sha256": "e9af889e2a6d5c2bb8eb80633d98e180633ee06249bb78e1db93db24b6918596",
+    "projects": [],
+    "revision_id": "84a35d3e-66fc-4797-8bf2-20f8faf02434",
+    "source_scope": "5c2364e4d9746f1f84580c9675fb1013a640e503e2c0c3b54ba46a274f80c2d9"
+  },
+  "output": "Un file Markdown nel DB privato, scaricabile con sessione owner.",
+  "specification": {
+    "acceptance": [
+      "Brief e verbale corrispondono alle versioni registrate.",
+      "Stato, verdetto, blocker, dissensi e fonti sono conservati integralmente.",
+      "Artefatto Markdown interno verificato per SHA256; nessuna autorizzazione operativa dal verdetto."
+    ],
+    "action": "export_product_room_markdown",
+    "action_version": 1,
+    "council_id": "8712ce92-dd14-4120-892d-82366fb7d173",
+    "minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+    "objective": "Pacchetto Markdown interno del test completo P75-R3,con brief,verbale e fonti;nessuna azione esterna.",
+    "owner": "secretary",
+    "scope": {
+      "policy_version": 1,
+      "project_ids": [],
+      "read_council_id": "8712ce92-dd14-4120-892d-82366fb7d173",
+      "read_minutes_id": "d6302905-68c9-4520-8b17-53f622d905ee",
+      "write": "one_private_markdown_artifact"
+    }
+  }
+}

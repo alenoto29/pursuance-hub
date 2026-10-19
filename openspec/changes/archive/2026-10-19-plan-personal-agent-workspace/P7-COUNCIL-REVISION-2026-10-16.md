@@ -1,0 +1,9 @@
+# P7.5 · revisione avviata da iPhone · 16 ottobre 2026
+
+**49/57,7.5 aperto.** Owner «ripreso». Revisione2 di1883e76e-8542-4150-9207-223e0dc724b6:soloTechimpattato,diffsolo max21→22,motivo cartainvalida. Product/UX mantengonoIDeprovideroriginali;prima cartaTechinvalida conservatastale. NuovaTechvalida con1task,Frontendvalido:correzioneprompt effettivamente osservata suprovider,nessuna modifica aglioutputprecedenti.
+
+Poi Backendriceve **failed/provider_error** dopo116.25s,thread01a14590-ba09-7053-a727-fdc7f5031760. Causaspecifica nonesposta dalcontrattosanificato:nonattribuire a quota,modello orete senza evidenza. Èfailedesplicito,nonneeds_reconciliation;nessunreplayautomatico,altricardspending noneseguiti. Consiglioincomplete,round1,4cartevalide/21,6tentativitotalisu22;report/handoff/marker assenti. Nessunround2/3 avviato,nessunREADY.
+
+P75chiamateprovider13totali:1compat+6DM/gruppo+3initialcouncil+3revision. Council:5providercompleted(4cartevalide+1invalida storica),1failed. Noesitoremotoignoto osservato. Nuovotentativo diBackend nonavviato né richiesto automatico. Snapshot e6prompt/run/cards/revisiontrail inimplementation-evidence/2026-10-16-p75-council-revision/;originaleinitialimmutato.
+
+Continua verificaindipendente possibile:«Crea verbale segretaria» salva stato incompleto,4/21 everdettonondisponibile;pacchettoMarkdown interno preserva quello stato. L'esportazionenon richiedealtraAI néconsigliocompleto,e nonchiude la partecouncildelgate. Da provare daUIiPhone conazione/autorizzazionespecifica e download;Macsospeso ancoraaperto. Previewtemporanea app57687/Serve9191 mantieneDBfixtureesistente;nessuncodiceapplicativo modificato aquestopasso.108backend acquisite,niente testgratuiti oproviderprobe. WIP/evidenzeoriginali/DuoCodex/viewer/canonicalpreservati,nessuncommit/push.

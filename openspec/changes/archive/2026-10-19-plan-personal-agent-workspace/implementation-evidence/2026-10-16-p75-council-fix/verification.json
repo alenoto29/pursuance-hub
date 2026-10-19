@@ -1,0 +1,47 @@
+{
+  "result": "LOCAL_FIX_PASS_EXPLICIT_REVISION_PENDING",
+  "overall_completed": 49,
+  "overall_total": 57,
+  "next_task": "7.5",
+  "council_id": "1883e76e-8542-4150-9207-223e0dc724b6",
+  "backend_tests": 108,
+  "provider_calls_for_fix": 0,
+  "phase_provider_calls_so_far": 10,
+  "original_provider_evidence": "../2026-10-16-p75-council-initial/",
+  "fix": "Prompt makes existing nonempty tasks requirement explicit in rounds1/2;validator unchanged",
+  "fixture_test": "Empty tasks invalid→explicit Tech revision→two valid discovery IDs retained→original output retained→attempts3 not reset→revision duplicate no-op→completed21valid with22total",
+  "review": "Separate static read-only review:no blocker;keep objective/scope/options/weights/sources unchanged when selecting onlyTech",
+  "next_owner_action": {
+    "control": "Cambia requisiti",
+    "max_runs": 22,
+    "impacted_roles": [
+      "tech"
+    ],
+    "reason": "Carta Tech completata ma non valida: manca il task richiesto dal contratto.",
+    "other_fields": "unchanged",
+    "remaining_provider_calls_at_most": 19
+  },
+  "automatic_replay": false,
+  "revision_started": false,
+  "remote_unknown_present": false,
+  "source_sha256": {
+    "personal/tools/agent-workspace/council.py": "7e098dddaade2939d452c7ce6b2f541aa20d3079f520e807edf47886fcda9f91",
+    "personal/tools/agent-workspace/tests/test_council.py": "25bfa5345b6c81f6e101b09f194d6c8ab014d796961508f4324e672aa4d550de",
+    "personal/tools/agent-workspace/docs/contracts.md": "cca0692a582ccbff29e8d3218d161b5346b653b4f94ba03630d8a1c8b4b144ab"
+  },
+  "original_baseline_checked": 3508,
+  "original_baseline_unchanged": 3498,
+  "expected_changed": [
+    "personal/tools/agent-workspace/tests/test_runtime_adapter.py",
+    "personal/tools/agent-workspace/static/styles.css",
+    "personal/tools/agent-workspace/council.py",
+    "personal/tools/agent-workspace/runtime.py",
+    "personal/tools/agent-workspace/static/index.html",
+    "personal/tools/agent-workspace/docs/runtime-contract.md",
+    "personal/tools/agent-workspace/README.md",
+    "personal/tools/agent-workspace/tests/test_council.py",
+    "personal/tools/agent-workspace/docs/contracts.md",
+    "personal/tools/agent-workspace/app.py"
+  ],
+  "unexpected_changes": []
+}

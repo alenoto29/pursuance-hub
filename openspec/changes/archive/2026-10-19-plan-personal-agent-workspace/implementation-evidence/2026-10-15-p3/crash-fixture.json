@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-10-15T18:50:12.742974+00:00",
+  "kind": "transport_fixture_not_provider_evidence",
+  "provider_calls": 0,
+  "real_os_sigkill_count": 2,
+  "queued_survived_before_dispatch_crash": true,
+  "os_released_worker_lock": true,
+  "initial_transport_dispatch_count": 1,
+  "post_restart_transport_dispatch_count": 0,
+  "recovered_state": "needs_reconciliation",
+  "later_run_state": "queued",
+  "run_events": [
+    "queued",
+    "running",
+    "needs_reconciliation"
+  ],
+  "real_reply_messages": 0,
+  "remote_cancel_verified": false,
+  "limitation": "Fixture process only. Does not prove remote cancellation or termination of a detached provider CLI after host SIGKILL."
+}

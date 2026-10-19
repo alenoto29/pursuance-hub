@@ -1,0 +1,7 @@
+# Owner stop of R2, exact-run archival and third test
+
+Owner confirmed «Ho premuto Ferma» while secondcouncil6950c95f-760c-4078-bb5a-31c09d63b415 had4validcards and5attempts. Run8da62585-eb64-459a-80dd-4d8c0e9279eb persisted cancel_requested=1,local_stop_remote_unknown,exit-15,local_process_stopped=true,submitted=true,terminal_event=null. Not a provider fault proved. Owner then explicitly selected «Archivia anche questo e avvia un test nuovo».
+
+Exact-run archival extension requires separate runIDconfirmation,fingerprint,no-tools manifest,owner stop flag and matching stopped-process evidence. All running,cancel_requested,needs_reconciliation states remain enforced centrally;otherunknown/missingreceipt/changedfingerprintblock.120backendPASS. Earlier proposed guard removal rejected by automatic review and not applied;approved narrower alternative implemented. Noautomaticarchival/replay.
+
+CoherentSQLitebackup before operation in ignored.tmp/agent-workspace-p7-phone/before-owner-stop-archive-20261016.sqlite3. Hashcomparison confirms originalrun/events/council/revisions/cards/questions/mutations/artifacts unchanged,onearchiveeventadded. ArchivedR2 frozen;newindependentR3council8712ce92-dd14-4120-892d-82366fb7d173,manualfictionalboxlabel fixture,max21,newownerconsent. TriggerauthenticatedprivateHTTPSfromMac,notphysicaliPhone. Resultpending;49/57and7.5open. 7.5.2sleepPASSretained. Evidenceinimplementation-evidence/2026-10-16-p75-owner-stop-archive/.

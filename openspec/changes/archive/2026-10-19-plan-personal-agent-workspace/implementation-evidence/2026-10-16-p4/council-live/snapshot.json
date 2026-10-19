@@ -1,0 +1,427 @@
+{
+  "attempts": 7,
+  "brief": {
+    "max_runs": 21,
+    "objective": "Preparare un piano minimo per scrivere manualmente una nota con due libri inventati.",
+    "options": [
+      {
+        "id": "A",
+        "label": "Lista di due voci con titolo"
+      },
+      {
+        "id": "B",
+        "label": "Tabella con titolo e due righe"
+      }
+    ],
+    "scope": "Fixture neutra, solo pianificazione. Unico utente owner. Nessuna app da sviluppare, nessun accesso a file, reti o account e nessuna esecuzione. Il primo task è una bozza manuale testuale; tutte le verifiche descritte sono acceptance future, non test già passati. Titolo della nota: Libri di prova. Libri inventati: Vento blu e Nuvola verde. Nessun altro dato o vincolo richiesto.",
+    "secretary": false,
+    "sources": [
+      "owner: richiesta fixture neutra e dati fittizi contenuti integralmente nel brief; nessuna evidenza di implementazione"
+    ],
+    "weight_reason": "Peso uniforme per un piano minimo testuale; nessuna priorità di ruolo imposta.",
+    "weights": {
+      "backend": 1,
+      "delivery": 1,
+      "frontend": 1,
+      "product": 1,
+      "qa": 1,
+      "tech": 1,
+      "ux": 1
+    }
+  },
+  "candidate": null,
+  "cards": [
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief identifica un unico utente owner e richiede soltanto un piano per una bozza manuale testuale.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni ammesse sono A: lista di due voci con titolo; B: tabella con titolo e due righe.",
+          "Non sono richiesti sviluppo, accessi esterni o esecuzione. Non sono disponibili evidenze di implementazione o verifiche svolte."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+        "role": "product",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Raccomando A: soddisfa integralmente il risultato richiesto con una struttura minima. Anche B è adeguata, ma non emergono dati da confrontare che rendano utile una tabella. Nessuna domanda bloccante: contenuto e confini sono già definiti dal brief. La proposta resta solo pianificazione.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La futura bozza testuale presenta esattamente il titolo «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde».",
+              "La bozza non aggiunge autori, descrizioni o altri dati non richiesti.",
+              "La consegna è una bozza manuale testuale, senza sviluppo o accessi a file, reti o account; questi criteri sono verifiche future, non esiti già osservati."
+            ],
+            "depends_on": [],
+            "id": "product-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale con titolo e due voci"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595594+00:00",
+      "error": null,
+      "id": "14363c70-076d-48ae-a7cf-896455af028b",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "product",
+      "round": 1,
+      "run_id": "147a2771-e47d-4419-92cb-225fc805f3fb",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [
+          "Una lista è sufficiente per rappresentare due titoli senza ulteriori attributi; il vantaggio di semplicità è una valutazione UX, non un risultato di ricerca."
+        ],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede solo un piano per una bozza manuale testuale, senza esecuzione.",
+          "Il titolo richiesto è Libri di prova; i due libri inventati sono Vento blu e Nuvola verde.",
+          "Le opzioni sono una lista di due voci con titolo oppure una tabella con titolo e due righe.",
+          "Non sono presenti evidenze di implementazione o verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+        "role": "ux",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: titolo seguito da due voci, senza struttura tabellare non necessaria per un unico attributo. Anche B soddisfa il brief, ma richiede più formattazione manuale. Nessuna domanda bloccante o ricerca aggiuntiva necessaria per questo passo.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto Libri di prova.",
+              "Sotto il titolo compaiono esattamente due voci di lista: Vento blu e Nuvola verde, ciascuna una sola volta.",
+              "La bozza non aggiunge autori, descrizioni o altri dati."
+            ],
+            "depends_on": [],
+            "id": "ux-T1",
+            "owner": "ux",
+            "title": "Preparare la bozza manuale con titolo e due voci"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595671+00:00",
+      "error": null,
+      "id": "363da4af-7ec9-45b2-a68a-527c32e9fda7",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "ux",
+      "round": 1,
+      "run_id": "3c68224d-4511-4677-be75-93fbba525d5c",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede solo un piano per una bozza manuale testuale, senza sviluppo né esecuzione.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni ammesse sono una lista di due voci oppure una tabella con titolo e due righe.",
+          "Non sono disponibili evidenze di implementazione o verifiche eseguite."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+        "role": "tech",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: soddisfa integralmente il risultato con meno struttura. B è valida, ma la tabella non aggiunge informazioni ai soli titoli. Entrambe le scelte sono reversibili e non richiedono stack, integrazioni, dipendenze o spike. Nessun dato mancante impedisce di pianificare la prima bozza.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci di lista: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non aggiunge autori, metadati o altri libri.",
+              "La consegna è manuale e testuale, senza accessi esterni o sviluppo; questi criteri sono verifiche future, non esiti già osservati."
+            ],
+            "depends_on": [],
+            "id": "tech-T1",
+            "owner": "tech",
+            "title": "Preparare la bozza manuale della nota in formato lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595685+00:00",
+      "error": null,
+      "id": "566d6f9a-265a-4bdd-8ae4-d5f41f92cf4a",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "tech",
+      "round": 1,
+      "run_id": "099a4498-a930-41be-b5bb-cdb29cd201a4",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto un piano per una bozza manuale testuale, senza sviluppo di app o esecuzione.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni ammesse sono una lista di due voci oppure una tabella di due righe."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 8
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+        "role": "frontend",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: una lista rende leggibili due soli titoli senza introdurre struttura tabellare non necessaria. B resta adeguata, ma non offre vantaggi per questi dati. Non servono componenti, contratti API o stati interattivi; verifiche di focus, tastiera e dispositivi non sono pertinenti alla bozza manuale. Nessuna esecuzione o verifica è stata effettuata.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza riporta il titolo esatto «Libri di prova».",
+              "Sotto il titolo sono presenti esattamente due voci: «Vento blu» e «Nuvola verde».",
+              "La bozza non aggiunge autori, descrizioni o altri dati non richiesti."
+            ],
+            "depends_on": [],
+            "id": "frontend-T1",
+            "owner": "frontend",
+            "title": "Preparare la bozza testuale con due voci"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595695+00:00",
+      "error": null,
+      "id": "e5b0855e-d453-4c01-ab85-50f36aa8d094",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "frontend",
+      "round": 1,
+      "run_id": "1b30b351-15e4-4e51-86c2-1ebd89e4b09e",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede soltanto un piano per una bozza manuale testuale, senza esecuzione.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni sono una lista di due voci e una tabella di due righe, entrambe con titolo.",
+          "Non sono richiesti app, persistenza, API o accessi esterni."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 10
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+        "role": "backend",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Dal punto di vista dati, esecuzione e permessi, entrambe le opzioni soddisfano il brief senza componenti backend. Non emergono differenze sostanziali nel mio dominio né blocchi. Le acceptance proposte sono verifiche future, non risultati già osservati.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "La bozza contiene esattamente due libri: «Vento blu» e «Nuvola verde», ciascuno una sola volta.",
+              "La bozza usa una lista di due voci oppure una tabella di due righe dati, senza aggiungere informazioni sui libri.",
+              "La consegna resta testuale e manuale, senza richiedere file, reti, account o implementazione."
+            ],
+            "depends_on": [],
+            "id": "backend-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale della nota"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595707+00:00",
+      "error": null,
+      "id": "2c5d0be2-ec7b-44de-bb20-59396796fcb0",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "backend",
+      "round": 1,
+      "run_id": "38e5d245-3fea-4c35-8ae8-560f87ec84fd",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": {
+        "assumptions": [],
+        "blockers": [],
+        "confidence": 5,
+        "facts": [
+          "Il brief richiede esclusivamente un piano per una bozza manuale testuale.",
+          "Il titolo richiesto è «Libri di prova»; i due libri inventati sono «Vento blu» e «Nuvola verde».",
+          "Le opzioni dichiarate sono una lista di due voci e una tabella di due righe.",
+          "Non sono presenti candidate, carte precedenti o evidenze di esecuzione."
+        ],
+        "option_scores": {
+          "A": 10,
+          "B": 9
+        },
+        "pillar_score": 10,
+        "question": null,
+        "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+        "role": "qa",
+        "round": 1,
+        "ruin_risk": "none",
+        "summary": "Preferisco A: consente una verifica manuale immediata con meno struttura. Anche B soddisfa il bisogno. Basta controllare titolo esatto, presenza di entrambi i libri una sola volta e assenza di contenuti aggiuntivi. Sono criteri futuri, non verifiche superate; nessun blocco alla pianificazione.",
+        "tasks": [
+          {
+            "acceptance": [
+              "La bozza testuale presenta il titolo esatto «Libri di prova».",
+              "Sotto il titolo compaiono esattamente due voci: «Vento blu» e «Nuvola verde», ciascuna una sola volta.",
+              "La bozza non contiene altri libri o dati aggiuntivi.",
+              "Il riscontro manuale dei criteri è previsto come verifica futura, senza dichiarazioni di test già superati."
+            ],
+            "depends_on": [],
+            "id": "qa-T1",
+            "owner": "product",
+            "title": "Preparare la bozza manuale in lista"
+          }
+        ],
+        "unknowns": []
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595717+00:00",
+      "error": null,
+      "id": "ccbf94ae-9460-4b9a-88b0-13691b5eaca4",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "qa",
+      "round": 1,
+      "run_id": "18024c52-206e-4b7a-a0ec-08c0cd01d7bf",
+      "state": "valid",
+      "supersedes": null
+    },
+    {
+      "body": null,
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595729+00:00",
+      "error": "provider_error",
+      "id": "12c30d51-0948-4173-8ae3-1ceebd3ea734",
+      "invalidation_reason": null,
+      "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "role": "delivery",
+      "round": 1,
+      "run_id": "dce017a8-a911-480a-943b-b4af409ddda1",
+      "state": "failed",
+      "supersedes": null
+    }
+  ],
+  "completed": 6,
+  "completion_marker": null,
+  "conversation_id": "council-1174c76c-52b5-4c9b-b452-df7e74945e64",
+  "cost_eur": null,
+  "created_at": "2026-10-15T22:20:50.595416+00:00",
+  "cruxes": null,
+  "execution": "sequential role simulation; same Codex adapter",
+  "expected": 21,
+  "failed": 1,
+  "handoff": null,
+  "id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+  "max_runs": 21,
+  "questions": [],
+  "quota_remaining": null,
+  "report": null,
+  "request_id": "neutral-live-council",
+  "revision_id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+  "revisions": [
+    {
+      "brief": {
+        "max_runs": 21,
+        "objective": "Preparare un piano minimo per scrivere manualmente una nota con due libri inventati.",
+        "options": [
+          {
+            "id": "A",
+            "label": "Lista di due voci con titolo"
+          },
+          {
+            "id": "B",
+            "label": "Tabella con titolo e due righe"
+          }
+        ],
+        "scope": "Fixture neutra, solo pianificazione. Unico utente owner. Nessuna app da sviluppare, nessun accesso a file, reti o account e nessuna esecuzione. Il primo task è una bozza manuale testuale; tutte le verifiche descritte sono acceptance future, non test già passati. Titolo della nota: Libri di prova. Libri inventati: Vento blu e Nuvola verde. Nessun altro dato o vincolo richiesto.",
+        "secretary": false,
+        "sources": [
+          "owner: richiesta fixture neutra e dati fittizi contenuti integralmente nel brief; nessuna evidenza di implementazione"
+        ],
+        "weight_reason": "Peso uniforme per un piano minimo testuale; nessuna priorità di ruolo imposta.",
+        "weights": {
+          "backend": 1,
+          "delivery": 1,
+          "frontend": 1,
+          "product": 1,
+          "qa": 1,
+          "tech": 1,
+          "ux": 1
+        }
+      },
+      "council_id": "1174c76c-52b5-4c9b-b452-df7e74945e64",
+      "created_at": "2026-10-15T22:20:50.595503+00:00",
+      "diff": {},
+      "id": "16de4027-c01a-474e-bc5d-9977604f32fc",
+      "impacted_roles": [
+        "product",
+        "ux",
+        "tech",
+        "frontend",
+        "backend",
+        "qa",
+        "delivery"
+      ],
+      "number": 1,
+      "reason": "Initial brief"
+    }
+  ],
+  "roles": [
+    "product",
+    "ux",
+    "tech",
+    "frontend",
+    "backend",
+    "qa",
+    "delivery"
+  ],
+  "round": 1,
+  "source_conversation_id": "product-room",
+  "stale": 0,
+  "state": "incomplete",
+  "stop_state": null
+}

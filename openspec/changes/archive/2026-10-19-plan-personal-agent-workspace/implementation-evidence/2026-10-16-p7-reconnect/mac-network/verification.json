@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "provider_calls": 0,
+  "replayed": false,
+  "physical_phone_test": false,
+  "case": "actual Mac disconnected from private network,not suspension or emulator offline switch",
+  "markers": {
+    "accepted": "P74-MAC-ACCEPTED-3435",
+    "offline": "P74-MAC-OFFLINE-3435"
+  },
+  "offline_transport_probe_exit": 6,
+  "before_reconnect": {
+    "accepted": [
+      {
+        "request_id": "6c4a78d3-25a4-43ad-8a45-f3f455c360c0",
+        "run_id": "7e1e4164-be84-4ec7-a0e1-8a9d8a99137d",
+        "state": "completed",
+        "mode": "simulation"
+      }
+    ],
+    "offline": [],
+    "pending_request_id": "b65f15fb-bfb0-4b55-b63b-d247fc3f9d69",
+    "mac_state": "Stopped"
+  },
+  "after_reconnect": {
+    "accepted": [
+      {
+        "request_id": "6c4a78d3-25a4-43ad-8a45-f3f455c360c0",
+        "run_id": "7e1e4164-be84-4ec7-a0e1-8a9d8a99137d",
+        "state": "completed",
+        "mode": "simulation"
+      }
+    ],
+    "offline": [
+      {
+        "request_id": "b65f15fb-bfb0-4b55-b63b-d247fc3f9d69",
+        "run_id": "a20ec17e-9672-4c29-841e-c7f1c818a2da",
+        "state": "completed",
+        "mode": "simulation"
+      }
+    ],
+    "mac_state": "Running"
+  },
+  "checks": [
+    "New neutral fixture accepted on real HTTPS before Mac disconnect",
+    "Mac Tailscale Stopped;real private HTTPS unavailable while local app remains running",
+    "Offline request stored pending in browser;not accepted in DB;prior accepted result unchanged",
+    "Mac reconnect restored same private HTTPS route,anonymous reads still401",
+    "Recovered same pending request UUID exactly once;no new request key",
+    "Reload retrieves accepted snapshots/events without duplicate bubbles or runs"
+  ],
+  "count": 6,
+  "network_restored": true,
+  "final_mac_state": "Running"
+}

@@ -1,0 +1,155 @@
+{
+  "recorded_at": "2026-10-16T20:17:57.476595+00:00",
+  "result": "BLOCKED_REMOTE_OUTCOME_UNVERIFIED",
+  "completed": 49,
+  "total": 57,
+  "provider_calls_this_session": 0,
+  "dispatch_performed": false,
+  "database_open_mode": "ro",
+  "database": "/Users/alenoto29/pursuance-hub/personal/tools/agent-workspace/data/p7-phone-fixture-20261016/workspace.sqlite3",
+  "legacy_run": {
+    "id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+    "request_id": "council-card-56da8ade-3c0b-4f7c-9c33-24a7c1ea7044",
+    "worker_id": "backend",
+    "state": "failed",
+    "mode": "real",
+    "provider_thread_id": "01a14590-ba09-7053-a727-fdc7f5031760",
+    "usage": "null",
+    "error": "provider_error",
+    "started_at": "2026-10-16T16:34:35.035501+00:00",
+    "finished_at": "2026-10-16T16:36:31.286313+00:00",
+    "cancel_requested": 0
+  },
+  "legacy_events": [
+    {
+      "seq": 78,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "queued",
+      "data": {},
+      "created_at": "2026-10-16T16:34:35.032162+00:00"
+    },
+    {
+      "seq": 79,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "running",
+      "data": {},
+      "created_at": "2026-10-16T16:34:35.036100+00:00"
+    },
+    {
+      "seq": 80,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "thread.started",
+      "data": {
+        "provider_thread_id": "01a14590-ba09-7053-a727-fdc7f5031760"
+      },
+      "created_at": "2026-10-16T16:34:35.209570+00:00"
+    },
+    {
+      "seq": 81,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "turn.started",
+      "data": {},
+      "created_at": "2026-10-16T16:34:50.219872+00:00"
+    },
+    {
+      "seq": 82,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "turn.failed",
+      "data": {
+        "error": "provider_error"
+      },
+      "created_at": "2026-10-16T16:35:25.424767+00:00"
+    },
+    {
+      "seq": 83,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "turn.failed",
+      "data": {
+        "error": "provider_error"
+      },
+      "created_at": "2026-10-16T16:35:40.814672+00:00"
+    },
+    {
+      "seq": 84,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "turn.failed",
+      "data": {
+        "error": "provider_error"
+      },
+      "created_at": "2026-10-16T16:35:56.623417+00:00"
+    },
+    {
+      "seq": 85,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "turn.failed",
+      "data": {
+        "error": "provider_error"
+      },
+      "created_at": "2026-10-16T16:36:13.262524+00:00"
+    },
+    {
+      "seq": 86,
+      "run_id": "c7100a72-e9fb-495b-9d6d-f59f24b867a7",
+      "kind": "failed",
+      "data": {
+        "effective_model": null,
+        "error": "provider_error",
+        "exit_code": -15,
+        "local_process_stopped": true,
+        "provider_thread_id": "01a14590-ba09-7053-a727-fdc7f5031760",
+        "remote_cancel_verified": false,
+        "requested_model": "gpt-6.1-sol",
+        "state": "failed",
+        "submitted": true,
+        "usage": null
+      },
+      "created_at": "2026-10-16T16:36:31.288005+00:00"
+    }
+  ],
+  "row_counts": {
+    "request": 18,
+    "run": 28,
+    "run_event": 137,
+    "operational_task": 0,
+    "task_run": 0,
+    "task_artifact": 0
+  },
+  "active_or_queued": {
+    "run": [],
+    "task_run": []
+  },
+  "targeted_thread_read": {
+    "thread_id": "01a14590-ba09-7053-a727-fdc7f5031760",
+    "tool": "mcp__codex_app__read_thread",
+    "is_error": true,
+    "message": "Could not determine whether Codex thread exists. Unavailable or failed hosts: durable",
+    "interpretation": "Unavailable lookup; neither absence nor remote terminal outcome demonstrated"
+  },
+  "services": {
+    "listener_pid": 69490,
+    "bind": "127.0.0.1:4736",
+    "data_dir_confirmed_from_open_locks": true,
+    "tailscale": "Running",
+    "self_online": true,
+    "health": [],
+    "serve": "foreground private HTTPS443 to 127.0.0.1:4736",
+    "https_status": 200,
+    "tls_verify_result": 0
+  },
+  "limitations": [
+    "No new physical iPhone test",
+    "No historical raw error recovered",
+    "No verified remote terminal status or cancellation",
+    "No dispatch or contract change authorized by this audit"
+  ],
+  "sources": [
+    {
+      "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+      "finding": "ephemeral skips session rollout persistence"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/app-server",
+      "finding": "thread/read reads stored thread data; turn/interrupt requires active thread and turn identifiers"
+    }
+  ]
+}

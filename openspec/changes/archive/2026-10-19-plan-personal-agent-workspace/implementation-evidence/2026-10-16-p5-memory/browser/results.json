@@ -1,0 +1,25 @@
+{
+  "scope": "browser to Flask test-client and SQLite; intercepted HTTP, not network transport",
+  "checks": [
+    {
+      "scenario": "Proposta v1 con fonte, ambito e retention; nessuna conferma implicita",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Conferma, reload e correzione da riconfermare v3→v4; 390px senza overflow",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Annulla/conferma eliminazione, storico conservato e DM segretaria isolato",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    "desktop-memory.png",
+    "mobile-memory.png"
+  ],
+  "live_provider_calls": 0,
+  "listeners_started": 0,
+  "temporary_data_removed": true,
+  "remote_gates": "open"
+}
