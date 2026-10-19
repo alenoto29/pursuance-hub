@@ -122,6 +122,9 @@ def load(path):
         if _need(m, 'provider', where) != TIER_PROVIDERS[tier]:
             raise ConfigError(f'config: {where} deve usare provider "{TIER_PROVIDERS[tier]}"')
         _need(m, 'name', where)
+        ov = m.get('overhead_tokens', 0)
+        if not isinstance(ov, int) or isinstance(ov, bool) or ov < 0:
+            raise ConfigError(f'config: overhead_tokens deve essere un intero >= 0 in {where}')
         if m['provider'] == 'ollama':
             if not m['name']:
                 raise ConfigError(f'config: nome modello vuoto in {where}')
@@ -143,7 +146,7 @@ def load(path):
         path=path,
         db=(path.parent / box.get('db', '../data/machine.sqlite')).resolve(),
         default_class=default,
-        run_token_cap=int(box.get('run_token_cap', 20000)),
+        run_token_cap=int(box.get('run_token_cap', 40000)),
         t4_daily_cap=int(box.get('t4_daily_cap', 10)),
         cache_ttl_s=float(box.get('cache_ttl_days', 7)) * 86400,
         min_confidence=float(router.get('min_confidence', 0.5)),

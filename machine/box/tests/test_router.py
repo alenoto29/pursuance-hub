@@ -159,13 +159,31 @@ class AccountsTest(BoxCase, unittest.TestCase):
 
 class CapsTest(BoxCase, unittest.TestCase):
     def test_run_token_cap(self):
+        # spec scenario: 18k used on a 20k cap, next attempt estimated ~5k -> budget (no overhead here)
+        text = EXAMPLE.replace('run_token_cap = 40000', 'run_token_cap = 20000').replace('overhead_tokens = 900', 'overhead_tokens = 0')
         claude = FakeClaude()
         prompt = 'p' * 19_500   # ~5k tokens with the system prompt
-        box, led = self.box(codex=FakeCodex(R('non json', 13_000, 5_000)), claude=claude)
+        box, led = self.box(codex=FakeCodex(R('non json', 13_000, 5_000)), claude=claude, text=text)
         out = box.run(prompt, 'judge')
         self.assertEqual((out.status, out.exit_code), ('budget', 3))
         self.assertEqual(claude.s.calls, [])
         self.assertEqual(statuses(led, out), [('T3', 'rejected'), ('T4', 'budget')])
+
+    def test_overhead_added_to_estimate(self):
+        # a 5-word prompt still costs Codex its ~14k agent prompt: a 14k cap must stop T3 before calling it
+        codex = FakeCodex()
+        box, led = self.box(codex=codex, text=EXAMPLE.replace('run_token_cap = 40000', 'run_token_cap = 14000'))
+        out = box.run('Rispondi solo con: ok', 'code')
+        self.assertEqual((out.status, out.exit_code), ('budget', 3))
+        self.assertEqual(codex.s.calls, [])
+        self.assertIn('14000', led.rows(out.run_id)[0]['error'])
+
+    def test_measured_t3_then_t4_fits_default_cap(self):
+        # measured 2026-10-19: Codex 14.3k in for a tiny prompt; after a rejection T4 (+900) still fits 40k
+        claude = FakeClaude(R('{"verdict": "A", "why": "x"}', 879, 4))
+        box, led = self.box(codex=FakeCodex(R('non json', 14_297, 5)), claude=claude)
+        out = box.run('A o B?', 'judge')
+        self.assertEqual((out.status, statuses(led, out)), ('ok', [('T3', 'rejected'), ('T4', 'ok')]))
 
     def test_local_tokens_unlimited(self):
         box, led = self.box(ollama=FakeOllama(chat=[R('x' * 2000, 50_000, 1_000)]), codex=FakeCodex(R('Breve.')))

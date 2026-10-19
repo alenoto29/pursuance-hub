@@ -23,7 +23,8 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(cfg.classes['classify'].tiers(), ('T1', 'T3'))
         self.assertEqual(cfg.classes['judge'].tiers(), ('T3', 'T4'))
         self.assertEqual(cfg.classes['extract'].tiers(), ('T0', 'T1', 'T3'))
-        self.assertEqual(cfg.run_token_cap, 20000)
+        self.assertEqual(cfg.run_token_cap, 40000)
+        self.assertEqual((cfg.models['T3']['overhead_tokens'], cfg.models['T4']['overhead_tokens']), (14000, 900))
         self.assertEqual(cfg.t4_daily_cap, 10)
 
     def test_missing_class_field(self):
@@ -61,6 +62,10 @@ class ConfigTest(unittest.TestCase):
         text = EXAMPLE + '\n' + re.sub(r'^# ?', '', EXAMPLE.split('# Esempio di classe')[1].split('\n', 1)[1], flags=re.M)
         cfg = self.load(text)
         self.assertEqual(cfg.classes['sum'].compute, 'sum_fields')
+
+    def test_bad_overhead(self):
+        with self.assertRaisesRegex(ConfigError, 'overhead_tokens.*models.T3'):
+            self.load(EXAMPLE.replace('overhead_tokens = 14000', 'overhead_tokens = -1'))
 
     def test_missing_file(self):
         with self.assertRaisesRegex(ConfigError, 'non trovata'):

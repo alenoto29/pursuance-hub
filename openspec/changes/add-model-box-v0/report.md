@@ -43,4 +43,4 @@ Lanciate dalla sandbox di Claude Code: hanno funzionato perché le home duocodex
 **Da decidere: overhead fisso di Codex.** Un prompt di 5 parole costa ~14,3k token di input su Codex (`codex exec` aggiunge il suo prompt d'agente; lo spike ne misurava 3759 con una CLI più vecchia). Conseguenze col tetto attuale di 20k per run:
 - la stima prima della chiamata (caratteri/4) vede ~30 token e non può prevedere i 14k reali;
 - di fatto ci sta **una sola** chiamata T3 per run: dopo un T3 rifiutato, T4 passa solo se il prompt stimato resta sotto ~5,7k token, e un retry T3 sfora sempre.
-Opzioni: un `overhead_tokens` per tier nel config sommato alla stima (es. T3 14000, T4 900), e/o alzare `run_token_cap`. Non cambiato in v0 senza decisione dell'owner.
+Opzioni: un `overhead_tokens` per tier nel config sommato alla stima (es. T3 14000, T4 900), e/o alzare `run_token_cap`. **Deciso [A 2026-10-19]**: `overhead_tokens` per tier (T3 14000, T4 900) sommato alla stima e `run_token_cap` 40k. Con questi valori un T3 rifiutato (~14,3k) seguito da T4 (~0,9k + prompt) sta nel tetto; un tetto sotto ~14k blocca Codex prima della chiamata (test dedicati).

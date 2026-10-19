@@ -69,7 +69,7 @@ T2 (cloud gratuito) non esiste in v0 [A 2026-10-19]: la scala salta da T1 a T3. 
 Per un job: si parte da `start_tier`. Dentro un tier si provano i provider/account in ordine (account in cooldown in fondo, da `credpool`). Si passa al tier successivo **solo** se (a) il validatore rifiuta l'output, oppure (b) nessun provider del tier è utilizzabile (non installato, tutti gli account in cooldown, errore con `should_fallback`). Errori `retryable` (timeout, 5xx) → 1 retry sullo stesso provider; `rate_limit`/`quota_exhausted` → penalizza l'account e prova il successivo; `auth`, `format_error`, `content_policy_blocked`, `local_error` → stop con errore leggibile, nessuna escalation (rifare con un modello più caro non risolve). Il job si ferma a `max_tier`; superato, esce con stato `rejected` e l'ultimo output in chiaro marcato come non valido.
 
 ### D5 · Tetti
-- **Per run**: somma token (in+out) dei tentativi su T3–T4 ≤ `run_token_cap` (default 20k) [A 2026-10-19]. T0 e T1 (locale) non contano: il modello locale è illimitato, i suoi token si registrano solo nel ledger. Prima di ogni chiamata si stima l'input (caratteri/4); se il tentativo sforerebbe, stop con stato `budget`.
+- **Per run**: somma token (in+out) dei tentativi su T3–T4 ≤ `run_token_cap` (default **40k**, era 20k) [A 2026-10-19]. T0 e T1 (locale) non contano: il modello locale è illimitato, i suoi token si registrano solo nel ledger. Prima di ogni chiamata si stima l'input (caratteri/4) **più l'`overhead_tokens` del tier** dal config (prompt fisso della CLI: T3 14000, T4 900, misurati con la 5.3); se il tentativo sforerebbe, stop con stato `budget`. Motivo: `codex exec` costa ~14,3k token di input anche per un prompt di 5 parole, invisibili alla stima a caratteri.
 - **Input**: un prompt oltre `max_input_tokens` della classe viene rifiutato prima di chiamare qualunque modello (niente troncamento silenzioso).
 - **T4**: max 1 chiamata per run, max `t4_daily_cap` al giorno (default proposto 10) contate dal ledger. `box run` non accetta mai T4 dentro un loop: niente flag di ripetizione, e un job T4 fallito non ritenta T4.
 
@@ -128,7 +128,7 @@ Nessuna migrazione: strumento nuovo, nessun consumer esistente. Rollback = cance
 
 1–2. **Niente T2 in v0**: niente Gemini CLI, Groq, OpenRouter. Scala = locale + ChatGPT (Codex) + Claude.
 3. DB **condiviso**: `machine/data/machine.sqlite`.
-4. Tetti: 20k token per run sui tier cloud, **locale illimitato**, 10 chiamate T4 al giorno, cache 7 giorni.
+4. Tetti: 20k token per run sui tier cloud, **locale illimitato**, 10 chiamate T4 al giorno, cache 7 giorni. Aggiornato dopo la 5.3 [A 2026-10-19]: tetto **40k** e `overhead_tokens` per tier (T3 14000, T4 900) sommato alla stima.
 5. Modello T4: **opus**.
 6. Le 7 classi iniziali vanno bene.
 7. Modelli [A 2026-10-19, via sessione principale]: indipendenza dal modello, router `tev1:0.8b-q8_0` con soglia di confidence, T1 `qwen3:8b` (bonsai scartato dallo smoke test), `num_ctx` esplicito, thinking per classe, numeri calcolati dal codice.
