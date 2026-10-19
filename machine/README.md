@@ -27,7 +27,7 @@ Spostando di nuovo una cartella: fermare i servizi, aggiornare i percorsi, reins
 - Studio: spec `openspec/specs/{personal-agent-workspace,durable-agent-tasks,private-mobile-access}`, storia `openspec/changes/archive/2026-10-19-plan-personal-agent-workspace/`.
 - Clipping: `openspec/changes/add-local-clipping-harness`, `add-clipping-ops-desk`, `add-clipping-crm-board`.
 - Product Room: `openspec/changes/add-product-room`.
-- Scatola: `openspec/changes/add-model-box-v0`.
+- Scatola: spec `openspec/specs/model-box-{routing,providers,ledger}`, storia `openspec/changes/archive/2026-10-19-add-model-box-v0/`.
 - DuoCodex: `openspec/changes/add-duocodex`, `duocodex-reliability-harness`, `archive/2026-10-13-upgrade-duocodex-native`.
 
 Dati privati (DB, media, token, backup) restano ignorati da git dentro ciascuna cartella.

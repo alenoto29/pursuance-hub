@@ -48,6 +48,6 @@ Competenze per ruolo (prima passata, da agency-agents): [team-competenze-v0.md](
 | Tool editing | `clipping-harness/` (render clip, ffmpeg) | attivo |
 | Team C-suite | Studio ha 8 ruoli di prodotto (Product, UX, Tech, Frontend, Backend, QA, Delivery, Segretaria) da `product-room/` | **ruoli CMO/CPO/CTO/CCO/CRO non ancora creati** |
 | Supporto | `duocodex/` (client Codex con 2 account) | strumento |
-| Scatola (routing modelli) | `box/`: un solo `box run` per tutti i job LLM, dal tier più economico che passa il validatore | v0 in sviluppo (`feature/model-box`) |
+| Scatola (routing modelli) | `box/`: un solo `box run` per tutti i job LLM, dal tier più economico che passa il validatore | v0 attiva (`machine/box/bin/box`), spec `openspec/specs/model-box-*` |
 
 Gli scarti tra visione e stato attuale (DB condiviso, harness ↔ Studio, team C-suite) sono lavori futuri, da fare uno alla volta come change OpenSpec; vedi anche [../agent-workspace/docs/open-problems.md](../agent-workspace/docs/open-problems.md).

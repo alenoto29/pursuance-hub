@@ -6,7 +6,7 @@ Dispatcher locale dei modelli: un solo comando per tutti i job LLM della macchin
 T0 codice deterministico → T1 Ollama locale → T3 Codex (2 account ChatGPT) → T4 Claude Pro
 ```
 
-Niente T2 in v0 (nessun cloud gratuito). Decisioni e spec: [`openspec/changes/add-model-box-v0/`](../../openspec/changes/add-model-box-v0/).
+Niente T2 in v0 (nessun cloud gratuito). Spec: [`openspec/specs/model-box-*`](../../openspec/specs/); decisioni, design e report (smoke + chiamate live): [`openspec/changes/archive/2026-10-19-add-model-box-v0/`](../../openspec/changes/archive/2026-10-19-add-model-box-v0/).
 
 ## Uso
 
