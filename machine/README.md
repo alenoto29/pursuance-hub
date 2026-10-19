@@ -1,6 +1,6 @@
 # machine/ · la macchina
 
-Tutto ciò che compone la «macchina» in un posto solo. Visione: [vision/VISION.md](vision/VISION.md).
+Tutto ciò che compone la «macchina» in un posto solo. Visione: [vision/VISION.md](vision/VISION.md). Ultimo handoff e prossimi step: [vision/HANDOFF-2026-10-19.md](vision/HANDOFF-2026-10-19.md).
 
 | Cartella | Cosa è | Come si gestisce |
 |---|---|---|
