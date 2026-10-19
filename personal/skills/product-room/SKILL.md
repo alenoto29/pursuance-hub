@@ -20,7 +20,7 @@ authorization it uses. Failure: a confident vote hides an unresolved blocker.
 
 ## Runtime Rules
 1. Resolve `<hub>` from this file. Read `references/protocol.md` fully. Tool root:
-   `<hub>/personal/tools/product-room`; role files: `roles/<seat>.md` there. Each role loads `knowledge/shared.md`, its
+   `<hub>/machine/product-room`; role files: `roles/<seat>.md` there. Each role loads `knowledge/shared.md`, its
    own competence pack and source register as directed by the role file.
 2. For full councils use all seven roles: product, ux, tech, frontend, backend, qa, delivery. Give
    available subagents the role file, its competence-pack paths, absolute paths and
@@ -38,7 +38,7 @@ authorization it uses. Failure: a confident vote hides an unresolved blocker.
    not ask again for already-authorized work. Planning-only requests never execute.
 7. New material context invalidates affected cards and decisions. Record the change,
    re-run affected review and regenerate the final handoff before continuing.
-8. Use viewer-only `bash personal/tools/product-room/start.sh` when needed; use
+8. Use viewer-only `bash machine/product-room/start.sh` when needed; use
    `http://localhost:4732`. Never configure API keys, use an API runner or install tools
    as part of the council. Save `verdict.json` last after contract validation.
 

@@ -4,7 +4,7 @@
 
 All seven seats are functional simulations with explicit responsibilities, not
 historical figures. No quote bank or personality imitation is required. Role files
-are `<hub>/personal/tools/product-room/roles/<seat>.md`.
+are `<hub>/machine/product-room/roles/<seat>.md`.
 
 | ID | Display name | Pillar |
 |---|---|---|
@@ -206,7 +206,7 @@ with a concrete reviewable action; do not expand scope silently.
 
 ## Viewer session contract
 
-Viewer: `http://localhost:4732`. Root: `<hub>/personal/tools/product-room/sessions/YYYY-MM-DD-<slug>/`; append a
+Viewer: `http://localhost:4732`. Root: `<hub>/machine/product-room/sessions/YYYY-MM-DD-<slug>/`; append a
 unique suffix on collision. Never overwrite another council. Write in this order:
 `brief.md`, `context.md`, `council.json`, `round-1.md`, `cruxes.json`, `round-2.md`,
 `draft-resolution.md`, `draft.json`, candidate `handoff.json`, `round-3.md`, final

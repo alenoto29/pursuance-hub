@@ -68,7 +68,8 @@ Hub centralizzato per lavoro e progetti personali. Accessibile da 2 laptop via G
 ```
 work/seo/       → progetti Papernest SEO/tool + skills/ condivise (contract-checks, input-sanitizer, arera-comparator, seo-audit, internal-linking) — era work/ root fino al 2026-07-06
 work/growth/    → nuovo ruolo growth (da lug 2026), mercato FR — entry point `work/growth/CLAUDE.md`: paid-daily/ (dashboard live, progetto principale), paid-profitability/, appsflyer/, app-needs/, ppc_weekly/
-personal/       → skills/ riutilizzabili, tools/ (memory-mcp, duocodex = prototipo client Codex 2 account, auth fuori git), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), health-hub/ (GRILL_LOG.md), agents/, context/, Sanfilippo/, 29/
+machine/        → «la macchina» (visione in machine/vision/): agent-workspace/ = Studio (8 colleghi AI, iPhone via Tailscale), product-room/ (ruoli/knowledge), clipping-harness/ (engine clipping, LaunchAgent), duocodex/ (client Codex 2 account, auth fuori git). Indice: machine/README.md
+personal/       → skills/ riutilizzabili, tools/ (memory-mcp, roast-room), extra/, dashboard/ (graphify viz HTML), evals/ (model-routing harness), health-hub/ (GRILL_LOG.md), agents/, context/, Sanfilippo/, 29/
 vault/          → output salvati (prompts/, workflows/, outputs/, decisions/ = ADR)
 graphify-out/   → knowledge graph backbone (graph.json, graph.html, wiki/) — vedi § Knowledge graph
 jarvis/         → launcher mattutino (script `jarvis`/`radio`/`coffee` + `startup.json` + `dashboard/`) — vedi § Jarvis launcher
