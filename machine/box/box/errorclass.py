@@ -53,7 +53,7 @@ TRANSPORT_CODE_RE = re.compile(r"ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENOTFOUND|EAI
 # Python counterpart of the original's TypeError/ReferenceError/SyntaxError/RangeError: a bug in our own code
 LOCAL_ERROR_TYPES = (TypeError, NameError, AttributeError, SyntaxError, KeyError, IndexError)
 USAGE_CODE_RE = re.compile(r"usage_limit_reached|quota_exhausted|plan_limit")
-STATUS_IN_TEXT_RE = re.compile(r"\b(?:http|status)\s+(\d{3})\b", re.I)
+STATUS_IN_TEXT_RE = re.compile(r"\b(?:http|status):?\s+(\d{3})\b", re.I)
 
 
 def is_quota_exhausted(low):

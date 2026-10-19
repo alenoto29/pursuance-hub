@@ -18,10 +18,10 @@
 
 ## 3. Adapter
 
-- [ ] 3.1 T0: registro handler, handler `extract` (JSON già presente nel testo) e meccanismo `compute` con handler d'esempio `sum_fields` → verify: test con e senza JSON, test che il risultato numerico viene dall'handler
-- [ ] 3.2 T1 Ollama via `urllib` con modello, ripiego e `num_ctx` dal config (`/api/chat`, `stream:false`, `think` dalla classe, `options.num_ctx` sempre presente, `format:"json"` per validatori JSON, timeout) con trasporto iniettabile → verify: test con risposta finta, timeout e OOM
-- [ ] 3.4 T3 Codex: costruzione argomenti con `--sandbox read-only --ephemeral --skip-git-repo-check --json -o`, `CODEX_HOME` per account, ambiente senza `OPENAI_API_KEY`, cwd temporanea, guardia che rifiuta argomenti senza sandbox → verify: test su argomenti, ambiente e parsing eventi JSON registrati
-- [ ] 3.5 T4 Claude: flag senza tool da `claude-cli.js`, `--system-prompt-file`, ambiente senza `ANTHROPIC_API_KEY`, stop su `apiKeySource` diverso da `none`, parsing `stream-json` (testo + usage dalla riga `result`) → verify: test su stream registrati (successo, limite, API key)
+- [x] 3.1 T0: registro handler, handler `extract` (JSON già presente nel testo) e meccanismo `compute` con handler d'esempio `sum_fields` → verify: test con e senza JSON, test che il risultato numerico viene dall'handler
+- [x] 3.2 T1 Ollama via `urllib` con modello, ripiego e `num_ctx` dal config (`/api/chat`, `stream:false`, `think` dalla classe, `options.num_ctx` sempre presente, `format:"json"` per validatori JSON, timeout) con trasporto iniettabile → verify: test con risposta finta, timeout e OOM
+- [x] 3.4 T3 Codex: costruzione argomenti con `--sandbox read-only --ephemeral --skip-git-repo-check --json -o`, `CODEX_HOME` per account, ambiente senza `OPENAI_API_KEY`, cwd temporanea, guardia che rifiuta argomenti senza sandbox → verify: test su argomenti, ambiente e parsing eventi JSON registrati
+- [x] 3.5 T4 Claude: flag senza tool da `claude-cli.js`, `--system-prompt-file`, ambiente senza `ANTHROPIC_API_KEY`, stop su `apiKeySource` diverso da `none`, parsing `stream-json` (testo + usage dalla riga `result`) → verify: test su stream registrati (successo, limite, API key)
 
 ## 4. Router e CLI
 
