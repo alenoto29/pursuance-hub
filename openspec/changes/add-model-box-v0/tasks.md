@@ -1,6 +1,7 @@
 ## 0. Decisioni owner (prima di implementare)
 
-- [ ] 0.1 Rispondere alle domande aperte in `design.md` (Gemini CLI, chiave Groq, posizione DB, tetti di default, modello T4, classi iniziali)
+- [x] 0.1 Rispondere alle domande aperte in `design.md` (decise il 2026-10-19, vedi «Decisioni owner»)
+- [ ] 0.2 Creare una chiave API OpenRouter gratuita e salvarla in `openrouter.env` nella root (azione owner; senza, T2 resta non disponibile)
 
 ## 1. Scheletro e porting puro
 
@@ -20,14 +21,14 @@
 
 - [ ] 3.1 T0: registro handler e handler `extract` (JSON già presente nel testo) → verify: test con e senza JSON
 - [ ] 3.2 T1 Ollama via `urllib` (`/api/chat`, `stream:false`, `think:false`, timeout) con trasporto iniettabile → verify: test con risposta finta, timeout e OOM
-- [ ] 3.3 T2 OpenRouter e Groq (OpenAI-compatibili, header a `ratelimits`); Gemini CLI solo se deciso al punto 0.1 → verify: test con 429 e header di reset
+- [ ] 3.3 T2 OpenRouter (OpenAI-compatibile, header a `ratelimits`, non disponibile senza chiave) → verify: test con 429 e header di reset
 - [ ] 3.4 T3 Codex: costruzione argomenti con `--sandbox read-only --ephemeral --skip-git-repo-check --json -o`, `CODEX_HOME` per account, ambiente senza `OPENAI_API_KEY`, cwd temporanea, guardia che rifiuta argomenti senza sandbox → verify: test su argomenti, ambiente e parsing eventi JSON registrati
 - [ ] 3.5 T4 Claude: flag senza tool da `claude-cli.js`, `--system-prompt-file`, ambiente senza `ANTHROPIC_API_KEY`, stop su `apiKeySource` diverso da `none`, parsing `stream-json` (testo + usage dalla riga `result`) → verify: test su stream registrati (successo, limite, API key)
 
 ## 4. Router e CLI
 
 - [ ] 4.1 `box/router.py`: scala dei tier da start a max, salto T2 per classi private, rotazione account, 1 retry su motivi transitori, escalation solo su rifiuto/indisponibilità → verify: test con provider finti per ogni scenario della spec routing
-- [ ] 4.2 Tetti: stima token, tetto per run, limite input per classe, 1 T4 per run e tetto giornaliero dal ledger → verify: test `budget`
+- [ ] 4.2 Tetti: stima token, tetto per run solo su T2–T4 (T0/T1 illimitati), limite input per classe, 1 T4 per run e tetto giornaliero dal ledger → verify: test `budget`
 - [ ] 4.3 Cache: chiave (classe, versione system, prompt normalizzato), solo output validati, TTL, `--no-cache` → verify: test hit/miss/rifiutato
 - [ ] 4.4 `box/cli.py`: `box run --class <tipo> [prompt|stdin] [--no-cache]`, `box stats`, `box doctor` (versioni e login senza inferenza), codici di uscita → verify: test end-to-end con provider finti
 

@@ -37,7 +37,7 @@ machine/box/
   box/router.py        # classe → scala dei tier, escalation, tetti
   box/classes.py       # carica config, validatori
   box/t0.py            # registro handler deterministici
-  box/providers/{ollama,openrouter,groq,gemini_cli,codex_exec,claude_cli}.py
+  box/providers/{ollama,openrouter,codex_exec,claude_cli}.py
   box/credpool.py      # porting credpool.js
   box/errorclass.py    # porting errorClass.js (sottoinsieme)
   box/ratelimits.py    # porting ratelimits.js
@@ -46,7 +46,7 @@ machine/box/
   tests/
   NOTICE
 ```
-Config reale in `machine/box/config.toml` (gitignored perché contiene percorsi locali delle home Codex), segreti API (OpenRouter, Groq) letti da file `*.env` già ignorati.
+Config reale in `machine/box/config.toml` (gitignored perché contiene percorsi locali delle home Codex), chiave API OpenRouter letta da `openrouter.env` nella root (già ignorato da `*.env`).
 
 ### D3 · Classi di job
 Ogni classe nel config dichiara: `start_tier`, `max_tier`, `validator`, `system` (≤ 120 parole), `private` (bool), `max_input_tokens`. Set iniziale proposto:
@@ -67,7 +67,7 @@ Ogni classe nel config dichiara: `start_tier`, `max_tier`, `validator`, `system`
 Per un job: si parte da `start_tier`. Dentro un tier si provano i provider/account in ordine (account in cooldown in fondo, da `credpool`). Si passa al tier successivo **solo** se (a) il validatore rifiuta l'output, oppure (b) nessun provider del tier è utilizzabile (non installato, tutti gli account in cooldown, errore con `should_fallback`). Errori `retryable` (timeout, 5xx) → 1 retry sullo stesso provider; `rate_limit`/`quota_exhausted` → penalizza l'account e prova il successivo; `auth`, `format_error`, `content_policy_blocked`, `local_error` → stop con errore leggibile, nessuna escalation (rifare con un modello più caro non risolve). Il job si ferma a `max_tier`; superato, esce con stato `rejected` e l'ultimo output in chiaro marcato come non valido.
 
 ### D5 · Tetti
-- **Per run**: somma token (in+out) di tutti i tentativi ≤ `run_token_cap` (default proposto 20k). Prima di ogni chiamata si stima l'input (caratteri/4); se il tentativo sforerebbe, stop con stato `budget`.
+- **Per run**: somma token (in+out) dei tentativi su T2–T4 ≤ `run_token_cap` (default 20k) [A 2026-10-19]. T0 e T1 (locale) non contano: il modello locale è illimitato, i suoi token si registrano solo nel ledger. Prima di ogni chiamata si stima l'input (caratteri/4); se il tentativo sforerebbe, stop con stato `budget`.
 - **Input**: un prompt oltre `max_input_tokens` della classe viene rifiutato prima di chiamare qualunque modello (niente troncamento silenzioso).
 - **T4**: max 1 chiamata per run, max `t4_daily_cap` al giorno (default proposto 10) contate dal ledger. `box run` non accetta mai T4 dentro un loop: niente flag di ripetizione, e un job T4 fallito non ritenta T4.
 
@@ -77,9 +77,9 @@ Chiave = sha256 di (classe, versione del system prompt, prompt normalizzato su s
 ### D7 · Adapter
 - **T0**: funzione Python registrata per classe (v0: `extract` con regex/JSON già presente nel testo). Se l'handler restituisce `None`, si passa a T1.
 - **T1 Ollama**: HTTP `POST /api/chat` su `localhost:11434`, `stream: false`, `think: false`, timeout 180 s; token da `prompt_eval_count`/`eval_count`. OOM → `local_memory`.
-- **T2**: OpenRouter e Groq via `urllib` (API OpenAI-compatibile, modelli `:free`); header di quota passati a `ratelimits`. Gemini CLI `gemini -p` solo se installato (vedi decisioni aperte). Tutti saltati per classi `private`.
+- **T2**: OpenRouter via `urllib` (API OpenAI-compatibile, modelli `:free`); header di quota passati a `ratelimits`. Senza chiave in `openrouter.env` il tier è non disponibile. Saltato per classi `private`. Gemini CLI (non si installa, disco pieno) e Groq (serve un account e una chiave nuovi) rinviati a una change successiva [A 2026-10-19].
 - **T3 Codex**: `codex exec --sandbox read-only --skip-git-repo-check --ephemeral --json -o <file temporaneo> -` con `CODEX_HOME=<home dell'account>`, prompt da stdin, cwd in una cartella temporanea vuota. Variabile `OPENAI_API_KEY` rimossa dall'ambiente figlio (niente fatturazione API). L'adapter **rifiuta di partire** se gli argomenti non contengono `--sandbox read-only` (test dedicato). Token letti dagli eventi JSON; testo finale dal file `-o`.
-- **T4 Claude**: `claude -p --output-format stream-json --verbose --tools "" --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --setting-sources "" --no-session-persistence --model sonnet` (flag dall'adapter StarNet `claude-cli.js`), prompt su stdin, system prompt via `--system-prompt-file`. `ANTHROPIC_API_KEY` rimossa dall'ambiente; se la riga `init` riporta `apiKeySource` diverso da `none` (cioè non abbonamento) il job si ferma con errore `billing`. «You've hit your limit» → `quota_exhausted`.
+- **T4 Claude**: `claude -p --output-format stream-json --verbose --tools "" --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --setting-sources "" --no-session-persistence --model opus` [A 2026-10-19] (flag dall'adapter StarNet `claude-cli.js`), prompt su stdin, system prompt via `--system-prompt-file`. `ANTHROPIC_API_KEY` rimossa dall'ambiente; se la riga `init` riporta `apiKeySource` diverso da `none` (cioè non abbonamento) il job si ferma con errore `billing`. «You've hit your limit» → `quota_exhausted`.
 
 ### D8 · Ledger come primo pezzo del DB condiviso
 File SQLite unico, `machine/data/machine.sqlite` (gitignored), WAL. La scatola possiede solo le tabelle `jobs` e `box_cache`; altri pezzi (Studio, clipping) potranno aggiungere tabelle loro in change separate. Schema `jobs`, una riga per tentativo:
@@ -110,11 +110,11 @@ Niente testo del prompt né delle risposte nel ledger (solo hash): i contenuti s
 
 Nessuna migrazione: strumento nuovo, nessun consumer esistente. Rollback = cancellare `machine/box/` e le tabelle `jobs`, `box_cache`, `box_cooldown`.
 
-## Open Questions (per Alessandro)
+## Decisioni owner [A 2026-10-19]
 
-1. **Gemini CLI**: installarlo (pacchetto npm, centinaia di MB su disco pieno) oppure T2 solo OpenRouter + Groq in v0? Proposta: niente Gemini in v0.
-2. **Chiave Groq**: esiste già? Se no, T2 = solo OpenRouter.
-3. **Dove vive il DB condiviso**: `machine/data/machine.sqlite` (proposta) oppure dentro `machine/box/`?
-4. **Default dei tetti**: 20k token per run, 10 chiamate T4 al giorno, cache 7 giorni. Vanno bene?
-5. **Modello T4**: `sonnet` (proposta, quota più leggera) o `opus` per le decisioni?
-6. **Classi iniziali**: le 7 della tabella D3 bastano o ne serve una per Papernest growth?
+1. Gemini CLI: **non si installa** in v0.
+2. Groq: nessuna chiave → rinviato; T2 v0 = solo OpenRouter (chiave gratuita da creare).
+3. DB **condiviso**: `machine/data/machine.sqlite`.
+4. Tetti: 20k token per run sui tier cloud, **locale illimitato**, 10 chiamate T4 al giorno, cache 7 giorni.
+5. Modello T4: **opus**.
+6. Le 7 classi iniziali vanno bene.

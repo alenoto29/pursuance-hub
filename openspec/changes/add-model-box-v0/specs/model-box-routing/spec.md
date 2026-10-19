@@ -52,11 +52,15 @@ Per le classi con `private = true` la scatola MUST saltare sempre il tier T2.
 - **THEN** il tentativo successivo è su T3 e il ledger registra T2 come `skipped`
 
 ### Requirement: Tetto di token per run
-La scatola SHALL sommare i token di tutti i tentativi di un run e MUST fermare il run con stato `budget` prima di un tentativo che, stimato, supererebbe il tetto; un prompt oltre il limite di input della classe MUST essere rifiutato prima di qualunque chiamata, senza troncamento.
+La scatola SHALL sommare i token dei tentativi di un run sui tier T2–T4 (T0 e T1 locali sono esclusi dal tetto) e MUST fermare il run con stato `budget` prima di un tentativo che, stimato, supererebbe il tetto; un prompt oltre il limite di input della classe MUST essere rifiutato prima di qualunque chiamata, senza troncamento.
 
 #### Scenario: Escalation oltre il tetto
 - **WHEN** i tentativi precedenti hanno consumato 18k token su un tetto di 20k e il prossimo tentativo stima 5k token
 - **THEN** il run si ferma con stato `budget` senza fare la chiamata
+
+#### Scenario: Modello locale illimitato
+- **WHEN** un run ha già consumato 50k token su T1 con un tetto di 20k
+- **THEN** il tetto non scatta per i tentativi T1 e conta solo i token dei tier cloud
 
 #### Scenario: Prompt troppo lungo
 - **WHEN** il prompt stimato supera il limite di input della classe

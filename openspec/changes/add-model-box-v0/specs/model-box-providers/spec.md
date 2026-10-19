@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Adapter per livello
-La scatola SHALL avere un adapter per ogni provider: T1 Ollama locale (`qwen3:8b`), T2 OpenRouter `:free` e Groq (Gemini CLI solo se installato), T3 Codex via `codex exec`, T4 Claude via `claude -p`; ogni adapter MUST restituire testo, token in/out e durata, e MUST NOT eseguire tool, comandi o scritture di file per conto del modello. Ollama cloud MUST NOT essere usato.
+La scatola SHALL avere un adapter per ogni provider: T1 Ollama locale (`qwen3:8b`), T2 OpenRouter `:free`, T3 Codex via `codex exec`, T4 Claude via `claude -p`; ogni adapter MUST restituire testo, token in/out e durata, e MUST NOT eseguire tool, comandi o scritture di file per conto del modello. Ollama cloud MUST NOT essere usato.
 
 #### Scenario: Provider non installato
-- **WHEN** il binario `gemini` non è presente sul sistema
-- **THEN** l'adapter Gemini risulta non disponibile e il tier prosegue con gli altri provider senza errore
+- **WHEN** la chiave OpenRouter non è configurata
+- **THEN** il tier T2 risulta non disponibile e il job prosegue sul tier successivo senza errore
 
 ### Requirement: Codex sempre in sandbox esplicita
 L'adapter T3 SHALL lanciare `codex exec` con `--sandbox read-only`, `--ephemeral` e `--skip-git-repo-check`, con prompt su stdin, `CODEX_HOME` dell'account scelto e cartella di lavoro temporanea vuota; MUST rifiutare di partire se gli argomenti non contengono la sandbox esplicita, MUST rimuovere `OPENAI_API_KEY` dall'ambiente figlio e MUST NOT usare il login con device code.

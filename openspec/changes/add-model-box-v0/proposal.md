@@ -7,9 +7,9 @@ La macchina ha già più «cervelli» (Ollama locale, 2 abbonamenti ChatGPT, Cla
 ## What Changes
 
 - Nuovo strumento Python solo-stdlib in `machine/box/` con un solo comando: `box run --class <tipo> "<prompt>"`.
-- **Livelli (tier)** in ordine di costo: T0 codice deterministico (niente LLM) → T1 Ollama locale `qwen3:8b` → T2 cloud gratuito (Gemini CLI free, OpenRouter `:free`, Groq) → T3 Codex via `codex exec` sui 2 account ChatGPT → T4 Claude Pro via `claude -p` (raro: solo giudizio/decisioni, mai in loop). Ollama cloud escluso (abbonamento scaduto).
+- **Livelli (tier)** in ordine di costo: T0 codice deterministico (niente LLM) → T1 Ollama locale `qwen3:8b` → T2 cloud gratuito (OpenRouter `:free`; Gemini CLI e Groq rinviati) → T3 Codex via `codex exec` sui 2 account ChatGPT → T4 Claude Pro via `claude -p` (raro: solo giudizio/decisioni, mai in loop). Ollama cloud escluso (abbonamento scaduto).
 - **Classi di job** in un file di config: ogni classe dichiara tier di partenza, tier massimo, validatore, prompt di sistema corto e se i dati sono privati (vietato il cloud gratuito).
-- **Escalation solo su rifiuto del validatore** (o tier non disponibile); cache su input identici; tetto di token per run; al massimo 1 chiamata T4 per run.
+- **Escalation solo su rifiuto del validatore** (o tier non disponibile); cache su input identici; tetto di token per run sui tier cloud (il modello locale è illimitato); al massimo 1 chiamata T4 per run.
 - **Sicurezza adapter**: Codex sempre con `--sandbox read-only` esplicito ed `--ephemeral` (la config locale è `danger-full-access` + `approval never`); niente device code. Claude con tool, MCP, slash command e impostazioni spenti, output `stream-json`, solo login abbonamento (mai API key a pagamento).
 - **Ledger SQLite** (`jobs`: classe, tier, provider, account, stato, token in/out, durata, errore) che è anche il primo pezzo del DB condiviso che la visione non ha ancora; `box stats` per leggere consumo e cooldown.
 - **Porting da StarNet (MIT)**: `credpool.js` (rotazione account + cooldown), `providers/errorClass.js` (classificazione errori → azione), `providers/ratelimits.js` (header di quota), i flag dell'adapter `claude-cli.js`, le idee di `ledger.js`/`budgetcaps.js`. Attribuzione in `machine/box/NOTICE`.
@@ -30,6 +30,6 @@ Nessuna.
 ## Impact
 
 - Nuova cartella `machine/box/` (codice, test, config d'esempio, NOTICE); DB e cache fuori git.
-- Nessuna dipendenza nuova: Python 3.11+ stdlib (`sqlite3`, `subprocess`, `urllib`, `tomllib`). Disco quasi pieno (~7 GB): niente Node, niente pacchetti grandi. Gemini CLI non è installato oggi: va deciso se installarlo (vedi design, decisioni aperte).
+- Nessuna dipendenza nuova: Python 3.11+ stdlib (`sqlite3`, `subprocess`, `urllib`, `tomllib`). Disco quasi pieno (~7 GB): niente Node, niente pacchetti grandi. Gemini CLI non si installa in v0 [A 2026-10-19]. Serve una chiave API OpenRouter gratuita (oggi non presente sul laptop): senza, T2 risulta non disponibile e si salta.
 - Nessuna modifica a Studio, clipping-harness, duocodex, credenziali o config globali di Codex/Claude. La scatola legge le home Codex esistenti, non le cambia.
 - Le chiamate vere (T2–T4) consumano quota: la verifica live è un passo separato con ok dell'owner.
