@@ -1,6 +1,6 @@
 # Spike StarNet · 2026-10-19
 
-Obiettivo: far girare StarNet da sorgente e decidere quali moduli portare nella nostra «città». Codice usa e getta in scratchpad, niente installato nel repo.
+Obiettivo: far girare StarNet da sorgente e decidere quali moduli portare nella nostra «città». Codice usa e getta in scratchpad, niente installato nel repo. **Stato: chiuso**, StarNet fermato e clone cancellato (si riclona da GitHub per il porting).
 
 Sorgente: [androoAGI/starnet](https://github.com/androoAGI/starnet), MIT (© 2026 Andrew Sims), backend in parte derivato da Hermes (Nous Research, MIT). Versione sito v0.13.5.
 
@@ -12,7 +12,8 @@ Sorgente: [androoAGI/starnet](https://github.com/androoAGI/starnet), MIT (© 202
 | Ollama `qwen3:8b` | ✅ | Rilevato da solo, onboarding completato. Prompt senza tool: 651 in / 227 out, ~60 s compresa la coda |
 | Claude CLI (Pro) | ✅ | Prompt senza tool: 6,8 s, $0, 1592 in / 250 out. Task con tool: **23k token in input per turno** (22k in cache) |
 | Gate di consenso | ✅ e onesto | `fs_write` → `permission.prompt` → scaduto → l'agente scrive «il file non è stato creato». Non finge |
-| Codex (ChatGPT) | ⏳ | Device-code OAuth funziona lato server; manca l'inserimento del codice. Supporta fino a **8 account** con cooldown |
+| Codex in StarNet (device code) | ❌ bloccato lato account | ChatGPT ha l'accesso con codice dispositivo disattivato (impostazioni di sicurezza). Lasciato spento: è un vettore di phishing noto. L'adapter supporta fino a **8 account** con cooldown |
+| Codex via `codex exec` | ✅ | `codex login` normale via browser, poi `codex exec` → risposta corretta in 7,9 s, 3759 token, modello `gpt-6-astra`. **Attenzione:** la config locale gira con `sandbox: danger-full-access`, `approval: never` → nella scatola passare sempre `--sandbox` esplicito |
 | Concurrency | ✅ | Run in parallelo messi in coda (`agent.waiting`) |
 
 ## Problemi trovati (non di StarNet)
@@ -24,7 +25,7 @@ Sorgente: [androoAGI/starnet](https://github.com/androoAGI/starnet), MIT (© 202
 
 | # | Modulo StarNet | Risolve da noi | Note |
 |---|---|---|---|
-| 1 | `sidecar/providers/claude-cli.js` + `codex.js`/`codex-auth.js`/`codex-token-store.js` + `ollama-native.js` | **Scatola**: un'interfaccia sola per abbonamento Claude, abbonamenti ChatGPT, locale | Chiave del routing. CLI Claude con tool spenti e stream-json; Codex device-code |
+| 1 | `sidecar/providers/claude-cli.js` + `ollama-native.js` (+ pattern di `codex.js`) | **Scatola**: un'interfaccia sola per abbonamento Claude, abbonamenti ChatGPT, locale | Chiave del routing. CLI Claude con tool spenti e stream-json. Per Codex: adapter su `codex exec`/duocodex invece del device code [A 2026-10-19] |
 | 2 | `credpool.js` + `providers/ratelimits.js` + `providers/errorClass.js` | **2 account ChatGPT**: rotazione su 429/quota, cooldown 5 min–1 h | Puro e deterministico, facile da portare e testare |
 | 3 | `ledger.js`, `cost.js`, `budgetcaps.js` (+ tetto token per gli abbonamenti) | **P3 quota invisibile** | Ogni chiamata nel ledger, $0 sugli abbonamenti ma token contati |
 | 4 | `concurrency.js` | Coda: modello locale + whisper + ffmpeg senza saturare i 16 GB | Bassa priorità per decisione [A] |
