@@ -38,18 +38,18 @@ Quando `--class` non è indicato, la scatola SHALL chiedere a un modello router 
 - **THEN** il router non viene chiamato
 
 ### Requirement: Classi di job da config
-Ogni classe SHALL essere definita nel config con tier di partenza, tier massimo, validatore, system prompt di al massimo 120 parole, flag `private` e limite di token in input; la scatola MUST rifiutare all'avvio un config con classi incomplete o con system prompt oltre il limite.
+Ogni classe SHALL essere definita nel config con tier di partenza, tier massimo, validatore, system prompt di al massimo 120 parole, limite di token in input; la scatola MUST rifiutare all'avvio un config con classi incomplete o con system prompt oltre il limite.
 
 #### Scenario: System prompt troppo lungo
 - **WHEN** una classe nel config ha un system prompt di 300 parole
 - **THEN** `box run` esce con errore di config prima di chiamare qualunque modello
 
 ### Requirement: Scala dei tier
-La scatola SHALL provare i tier in ordine T0 → T1 → T2 → T3 → T4 partendo dal tier di partenza della classe e MUST NOT superare il tier massimo della classe.
+La scatola SHALL provare i tier in ordine T0 → T1 → T3 → T4 (in v0 non esiste T2) partendo dal tier di partenza della classe e MUST NOT superare il tier massimo della classe.
 
 #### Scenario: Partenza dal tier più economico
-- **WHEN** arriva un job di classe `classify` (start T1, max T2)
-- **THEN** il primo tentativo è su Ollama locale e nessun tentativo avviene su T3 o T4
+- **WHEN** arriva un job di classe `classify` (start T1, max T3)
+- **THEN** il primo tentativo è su Ollama locale e nessun tentativo avviene su T4
 
 #### Scenario: Handler deterministico
 - **WHEN** arriva un job di classe `extract` e l'handler T0 trova già il JSON richiesto nel testo
@@ -70,15 +70,8 @@ La scatola SHALL passare al tier successivo solo quando il validatore rifiuta l'
 - **WHEN** anche il tier massimo della classe produce output rifiutato
 - **THEN** il job esce con stato `rejected`, codice diverso da 0, e stderr mostra l'ultimo output marcato come non valido
 
-### Requirement: Dati privati fuori dai tier gratuiti
-Per le classi con `private = true` la scatola MUST saltare sempre il tier T2.
-
-#### Scenario: Job personale
-- **WHEN** arriva un job di classe `personal` e T1 viene rifiutato
-- **THEN** il tentativo successivo è su T3 e il ledger registra T2 come `skipped`
-
 ### Requirement: Tetto di token per run
-La scatola SHALL sommare i token dei tentativi di un run sui tier T2–T4 (T0, T1 e router locali sono esclusi dal tetto) e MUST fermare il run con stato `budget` prima di un tentativo che, stimato, supererebbe il tetto; un prompt oltre il limite di input della classe MUST essere rifiutato prima di qualunque chiamata, senza troncamento.
+La scatola SHALL sommare i token dei tentativi di un run sui tier T3–T4 (T0, T1 e router locali sono esclusi dal tetto) e MUST fermare il run con stato `budget` prima di un tentativo che, stimato, supererebbe il tetto; un prompt oltre il limite di input della classe MUST essere rifiutato prima di qualunque chiamata, senza troncamento.
 
 #### Scenario: Escalation oltre il tetto
 - **WHEN** i tentativi precedenti hanno consumato 18k token su un tetto di 20k e il prossimo tentativo stima 5k token

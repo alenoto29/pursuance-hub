@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Adapter per livello
-La scatola SHALL avere un adapter per ogni provider: T1 Ollama locale (modello dal config), T2 OpenRouter `:free`, T3 Codex via `codex exec`, T4 Claude via `claude -p`; ogni adapter MUST restituire testo, token in/out e durata, e MUST NOT eseguire tool, comandi o scritture di file per conto del modello. Ollama cloud MUST NOT essere usato.
+La scatola SHALL avere un adapter per ogni provider: T1 Ollama locale (modello dal config), T3 Codex via `codex exec`, T4 Claude via `claude -p`; ogni adapter MUST restituire testo, token in/out e durata, e MUST NOT eseguire tool, comandi o scritture di file per conto del modello. Ollama cloud e provider cloud gratuiti MUST NOT essere usati in v0.
 
 #### Scenario: Provider non installato
-- **WHEN** la chiave OpenRouter non è configurata
-- **THEN** il tier T2 risulta non disponibile e il job prosegue sul tier successivo senza errore
+- **WHEN** Ollama non è in esecuzione
+- **THEN** il tier T1 risulta non disponibile e il job prosegue sul tier successivo della classe senza errore
 
 ### Requirement: Codex sempre in sandbox esplicita
 L'adapter T3 SHALL lanciare `codex exec` con `--sandbox read-only`, `--ephemeral` e `--skip-git-repo-check`, con prompt su stdin, `CODEX_HOME` dell'account scelto e cartella di lavoro temporanea vuota; MUST rifiutare di partire se gli argomenti non contengono la sandbox esplicita, MUST rimuovere `OPENAI_API_KEY` dall'ambiente figlio e MUST NOT usare il login con device code.
@@ -51,16 +51,16 @@ Ogni errore di provider SHALL essere classificato in un motivo (`auth`, `billing
 - **WHEN** Ollama va in timeout
 - **THEN** il tentativo viene ripetuto una volta sullo stesso provider prima di considerare il tier non disponibile
 
-### Requirement: Lettura header di quota
-Gli adapter HTTP SHALL passare gli header di risposta (successo e errore) a un registro di rate limit che interpreta i dialetti Anthropic, OpenAI e OpenRouter e i quattro formati di reset (RFC3339, durata stile Go, epoch secondi, epoch millisecondi); assenza di header MUST risultare in quota «ignota», mai in quota disponibile.
+### Requirement: Quota osservata
+La scatola SHALL registrare limiti e tempi di reset solo quando un provider li comunica (eventi JSON di `codex exec`, messaggi di limite di Codex o Claude), interpretando i formati di reset RFC3339, durata stile Go, epoch secondi ed epoch millisecondi; una quota mai comunicata MUST risultare «ignota», mai disponibile.
 
 #### Scenario: Reset in formato durata
-- **WHEN** un provider risponde con `x-ratelimit-reset-requests: 6m0s`
-- **THEN** il reset registrato è 6 minuti dopo l'osservazione
+- **WHEN** un errore di limite riporta un reset di `6m0s`
+- **THEN** il reset registrato è 6 minuti dopo l'osservazione e il cooldown dell'account dura fino a quel momento
 
-#### Scenario: Nessun header
-- **WHEN** un provider non invia header di quota
-- **THEN** il registro non crea voci e `box stats` mostra quota «ignota» per quel provider
+#### Scenario: Nessuna informazione
+- **WHEN** nessuna chiamata ha mai comunicato limiti per un account
+- **THEN** `box stats` mostra quota «ignota» per quell'account
 
 ### Requirement: Attribuzione MIT
 Ogni file portato da StarNet SHALL riportare in testa il file d'origine e il commit, e `machine/box/NOTICE` MUST contenere copyright e testo della licenza MIT di StarNet.
