@@ -201,8 +201,10 @@ class Box:
             retried = False
             while True:
                 if tier in CLOUD:
-                    # + the CLI's own fixed prompt (Codex agent prompt ~14k), invisible in the chars/4 estimate
-                    est = estimate_tokens(jc.system, prompt) + self.cfg.models[tier].get('overhead_tokens', 0)
+                    # + the CLI's own fixed prompt, invisible in the chars/4 estimate: the configured value,
+                    # raised to what recent calls of this tier actually cost if the CLI grew (self-correcting)
+                    overhead = max(self.cfg.models[tier].get('overhead_tokens', 0), self.ledger.min_recent_tokens_in(tier))
+                    est = estimate_tokens(jc.system, prompt) + overhead
                     if run.cloud_tokens + est > self.cfg.run_token_cap:
                         run.record('budget', error_reason='run_token_cap',
                                    error=f'{run.cloud_tokens} + ~{est} > {self.cfg.run_token_cap}', **base)

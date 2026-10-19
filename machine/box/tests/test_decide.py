@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from _helpers import BOX_DIR, BoxCase, FakeOllama
+from _helpers import BOX_DIR, EXAMPLE, BoxCase, FakeOllama
 from box.errorclass import ProviderError
 from box.providers import Reply, Unavailable
 
@@ -11,7 +11,7 @@ SUMMARY = Reply('Breve riassunto.', 100, 20, 'm')
 class DecideTest(BoxCase, unittest.TestCase):
     def test_router_picks_class(self):
         o = FakeOllama(decide=[('extract', 0.94, 153)])
-        box, led = self.box(ollama=o)
+        box, led = self.box(ollama=o, text=EXAMPLE.replace('keys = []', 'keys = ["a"]'))
         out = box.run('estrai il JSON da questo testo: {"a": 1}')
         self.assertEqual((out.status, out.cls, out.text), ('ok', 'extract', '{"a": 1}'))
         rows = led.rows(out.run_id)

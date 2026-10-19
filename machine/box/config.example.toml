@@ -76,7 +76,7 @@ description = "Pull structured values or JSON out of a text."
 start_tier = "T0"
 max_tier = "T3"
 validator = "json_keys"
-keys = []                        # chiavi richieste; vuoto = qualunque oggetto JSON
+keys = []                        # chiavi richieste; vuoto = qualunque oggetto JSON, ma niente scorciatoia T0
 system = "Extract the requested values from the text. Reply with one JSON object only, no prose."
 max_input_tokens = 6000
 think = false

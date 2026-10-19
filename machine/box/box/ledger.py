@@ -90,6 +90,13 @@ class Ledger:
             " GROUP BY tier, provider, account ORDER BY tier, provider, account",
             (iso(since_ts),)).fetchall()
 
+    def min_recent_tokens_in(self, tier, n=5):
+        """Smallest tokens_in among the last n real calls of a tier: a measured floor for the CLI's fixed prompt."""
+        r = self.db.execute(
+            "SELECT MIN(tokens_in) FROM (SELECT tokens_in FROM jobs WHERE tier = ? AND status IN ('ok','rejected')"
+            " AND tokens_in > 0 ORDER BY id DESC LIMIT ?)", (tier, n)).fetchone()
+        return r[0] or 0
+
     # ---- cache ----
     def cache_get(self, key, ttl_s):
         r = self.db.execute('SELECT output, tier, provider, created_at FROM box_cache WHERE key = ?', (key,)).fetchone()

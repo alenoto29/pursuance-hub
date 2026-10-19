@@ -27,7 +27,13 @@ def parse_json_object(text):
 
 
 def extract(prompt, jc):
-    """The JSON the job asks for is already in the text: return it as is."""
+    """The JSON the job asks for is already in the text: return it as is.
+
+    Only for classes that name their required keys: without them T0 can't tell "the JSON is
+    already here" from "transform this JSON", so the job goes to a model.
+    """
+    if not jc.keys:
+        return None
     obj = parse_json_object(prompt)
     if obj is None or any(k not in obj for k in jc.keys):
         return None

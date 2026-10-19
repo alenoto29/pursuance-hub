@@ -40,7 +40,7 @@ cp machine/box/config.example.toml machine/box/config.toml
 
 - Escalation solo se il validatore rifiuta o il tier non è utilizzabile; auth/billing/formato/policy → stop.
 - 429 / quota esaurita → cooldown dell'account (tempo di reset letto dall'errore, default 5 min, max 1 h), salvato nel DB e valido anche per i run dopo.
-- Tetto di 40k token per run sui tier cloud; locale illimitato. Prima di ogni chiamata cloud la stima (caratteri/4) somma l'`overhead_tokens` del tier (prompt fisso della CLI: Codex ~14k, Claude ~900). Max 1 chiamata T4 per run, 10 al giorno.
+- Tetto di 40k token per run sui tier cloud; locale illimitato. Prima di ogni chiamata cloud la stima (caratteri/4) somma l'overhead del tier: il massimo tra `overhead_tokens` del config (Codex ~14k, Claude ~900) e il minimo `tokens_in` delle ultime 5 chiamate del tier nel ledger, così si adegua da solo se la CLI cresce. Max 1 chiamata T4 per run, 10 al giorno.
 - Codex sempre `--sandbox read-only --ephemeral`, senza `OPENAI_API_KEY`; Claude senza tool/MCP/slash/impostazioni, senza `ANTHROPIC_API_KEY`, e stop se il login non è l'abbonamento.
 - Nel ledger `jobs` solo hash, etichette e numeri: mai il testo di prompt o risposte.
 

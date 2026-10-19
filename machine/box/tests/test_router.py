@@ -44,7 +44,7 @@ class LadderTest(BoxCase, unittest.TestCase):
 
     def test_t0_handler_no_llm(self):
         o = FakeOllama()
-        box, led = self.box(ollama=o)
+        box, led = self.box(ollama=o, text=EXAMPLE.replace('keys = []', 'keys = ["nome"]'))
         out = box.run('dati: {"nome": "Enel", "prezzo": 0.1}', 'extract')
         self.assertEqual(json.loads(out.text), {'nome': 'Enel', 'prezzo': 0.1})
         r = led.rows(out.run_id)[0]
@@ -185,6 +185,17 @@ class CapsTest(BoxCase, unittest.TestCase):
         self.assertEqual((out.status, out.exit_code), ('budget', 3))
         self.assertEqual(codex.s.calls, [])
         self.assertIn('14000', led.rows(out.run_id)[0]['error'])
+
+    def test_overhead_floor_follows_ledger(self):
+        # the CLI grew: recent Codex calls cost >= 25k in, config still says 14k -> the estimate uses 25k
+        codex = FakeCodex()
+        box, led = self.box(codex=codex, text=EXAMPLE.replace('run_token_cap = 40000', 'run_token_cap = 24000'))
+        for i, tin in enumerate((25_100, 25_000, 26_000)):
+            led.record('old', i + 1, 'ok', tier='T3', provider='codex', account='A', tokens_in=tin)
+        out = box.run('Rispondi solo con: ok', 'code')
+        self.assertEqual(out.status, 'budget')
+        self.assertEqual(codex.s.calls, [])
+        self.assertIn('~250', led.rows(out.run_id)[0]['error'])   # 25000 floor + prompt
 
     def test_measured_t3_then_t4_fits_default_cap(self):
         # measured 2026-10-19: Codex 14.3k in for a tiny prompt; after a rejection T4 (+900) still fits 40k

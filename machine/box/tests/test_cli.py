@@ -46,10 +46,12 @@ class CliTest(unittest.TestCase):
         self.assertEqual((code, out, err), (0, 'Riassunto.\n', ''))
 
     def test_run_stdin(self):
+        self.cfg_path.write_text(self.cfg_path.read_text().replace('keys = []', 'keys = ["x"]'))
         code, out, _ = self.main(['run', '--class', 'extract'], stdin='dati {"x": 1}\n')
         self.assertEqual((code, out), (0, '{"x": 1}\n'))
 
     def test_run_router(self):
+        self.cfg_path.write_text(self.cfg_path.read_text().replace('keys = []', 'keys = ["y"]'))
         p = dict(ollama=FakeOllama(decide=[('extract', 0.9, 100)]), codex=None, claude=None)
         code, out, _ = self.main(['run', 'estrai il JSON da questo testo {"y": 2}'], p)
         self.assertEqual((code, out), (0, '{"y": 2}\n'))

@@ -19,8 +19,12 @@ class T0Test(unittest.TestCase):
     cfg = load()
 
     def test_extract_with_json(self):
-        out = t0.extract('ecco i dati: {"nome": "Enel", "prezzo": 0.12} fine', self.cfg.classes['extract'])
-        self.assertEqual(json.loads(out), {'nome': 'Enel', 'prezzo': 0.12})
+        out = t0.extract('ecco i dati: {"nome": "Enel", "a": 1, "b": 2, "prezzo": 0.12} fine', self.cfg.classes['sum'])
+        self.assertEqual(json.loads(out), {'nome': 'Enel', 'a': 1, 'b': 2, 'prezzo': 0.12})
+
+    def test_extract_without_required_keys_skips_t0(self):
+        # keys = [] can't tell "JSON already here" from "transform this JSON"
+        self.assertIsNone(t0.extract('converti in JSON con chiavi nome,prezzo: {"supplier": "Enel"}', self.cfg.classes['extract']))
 
     def test_extract_without_json(self):
         self.assertIsNone(t0.extract('nessun json qui, solo testo', self.cfg.classes['extract']))
