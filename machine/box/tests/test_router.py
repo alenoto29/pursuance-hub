@@ -136,6 +136,14 @@ class AccountsTest(BoxCase, unittest.TestCase):
         self.assertEqual(codex.s.calls[-1][1]['home'], '~/.codex-b')
         self.assertEqual([(r['account'], r['status']) for r in led.rows(out2.run_id)], [('B', 'ok')])
 
+    def test_ledger_error_has_no_home_path(self):
+        e = ProviderError('Error: cannot read /Users/me/.local/share/duocodex/accounts/A/auth.json: denied', status=401)
+        box, led = self.box(codex=FakeCodex(e))
+        out = box.run('x', 'code')
+        err = led.rows(out.run_id)[0]['error']
+        self.assertNotIn('/Users', err)
+        self.assertIn('<path>', err)
+
     def test_absurd_reset_capped_one_hour(self):
         body = {'error': dict(USAGE_LIMIT['error'], resets_in_seconds=9_999_999)}
         box, led = self.box(codex=FakeCodex(ProviderError('limit', status=429, body=body), R('ok')))

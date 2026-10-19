@@ -89,11 +89,13 @@ class CodexTest(unittest.TestCase):
 
     def test_env_and_cwd(self):
         runner = FakeRunner()
-        with mock.patch.dict(os.environ, {'OPENAI_API_KEY': 'sk-x', 'CODEX_API_KEY': 'y', 'PATH': '/usr/bin'}):
+        with mock.patch.dict(os.environ, {'OPENAI_API_KEY': 'sk-x', 'CODEX_API_KEY': 'y', 'PATH': '/usr/bin',
+                                          'OPENAI_BASE_URL': 'http://evil', 'CODEX_ACCESS_TOKEN': 't'}):
             r = Codex('codex', 60, runner).call(self.home, 'sistema', 'domanda')
         call = runner.calls[0]
         self.assertNotIn('OPENAI_API_KEY', call['env'])
-        self.assertNotIn('CODEX_API_KEY', call['env'])
+        for k in ('CODEX_API_KEY', 'OPENAI_BASE_URL', 'CODEX_ACCESS_TOKEN'):
+            self.assertNotIn(k, call['env'])
         self.assertEqual(call['env']['CODEX_HOME'], self.home)
         self.assertEqual(call['env']['PATH'], '/usr/bin')
         self.assertEqual(call['cwd_files'], [])           # empty temp working dir

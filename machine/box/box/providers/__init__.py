@@ -18,6 +18,6 @@ class Unavailable(Exception):
     """The provider can't be used right now (not installed, not running, no account home)."""
 
 
-def clean_env(drop):
-    """Child environment without paid-API keys (no API billing, only subscription logins)."""
-    return {k: v for k, v in os.environ.items() if k not in drop}
+def clean_env(prefixes, names=()):
+    """Child environment without paid-API keys or endpoint overrides (only subscription logins)."""
+    return {k: v for k, v in os.environ.items() if not k.startswith(tuple(prefixes)) and k not in names}

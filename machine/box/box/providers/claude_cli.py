@@ -9,10 +9,12 @@ import os
 import subprocess
 import tempfile
 
+from box.errorclass import is_quota_exhausted
 from box.providers import ProviderError, Reply, Unavailable, clean_env
 from box.providers.codex_exec import subprocess_runner
 
-DROP_ENV = ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN')
+# API keys, endpoint overrides and cloud-provider switches (Bedrock/Vertex bill outside the Pro login)
+DROP_PREFIXES = ('ANTHROPIC_', 'CLAUDE_CODE_USE_', 'AWS_BEARER_TOKEN_BEDROCK')
 NO_TOOLS_ARGS = ['--tools', '', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
                  '--disable-slash-commands', '--setting-sources', '', '--no-session-persistence']
 
@@ -46,13 +48,16 @@ def parse_stream(stdout):
     return st
 
 
-def failure(st, message):
+def failure(st, message, detail=''):
     if st['api_error'] == 'authentication_failed':
         return ProviderError('Claude Code non loggato: ' + str(message or '')[:200], status=401)
     if st['api_error'] == 'rate_limit':
         return ProviderError('Claude Code usage limit reached: ' + str(message or 'rate limited')[:300],
                              status=429, code='usage_limit_reached')
-    return ProviderError('Claude Code error: ' + str(message or 'unknown error')[:400])
+    text = str(message or '')
+    if is_quota_exhausted(text.lower()):   # limit wording is needed by the classifier, not content
+        return ProviderError('Claude Code usage limit reached: ' + text[:200])
+    return ProviderError(f'Claude Code error ({detail or "unknown"})')
 
 
 class Claude:
@@ -76,7 +81,7 @@ class Claude:
             args = self.build_args(model, sys_file)
             check_args(args)
             try:
-                rc, stdout, stderr = self.runner(args, prompt, clean_env(DROP_ENV), cwd, self.timeout_s)
+                rc, stdout, stderr = self.runner(args, prompt, clean_env(DROP_PREFIXES), cwd, self.timeout_s)
             except FileNotFoundError:
                 raise Unavailable(f'CLI "{self.bin}" non installata')
             except subprocess.TimeoutExpired:
@@ -94,7 +99,7 @@ class Claude:
         tin = sum(int(u.get(k) or 0) for k in ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens'))
         tout = int(u.get('output_tokens') or 0)
         if res.get('is_error') or (res.get('subtype') and res.get('subtype') != 'success'):
-            e = failure(st, res.get('result') or res.get('subtype'))
+            e = failure(st, res.get('result'), res.get('subtype'))
             e.tokens = (tin, tout)
             e.quota = st['quota']
             raise e

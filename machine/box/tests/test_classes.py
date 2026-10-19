@@ -67,6 +67,12 @@ class ConfigTest(unittest.TestCase):
         with self.assertRaisesRegex(ConfigError, 'overhead_tokens.*models.T3'):
             self.load(EXAMPLE.replace('overhead_tokens = 14000', 'overhead_tokens = -1'))
 
+    def test_codex_accounts_validated(self):
+        with self.assertRaisesRegex(ConfigError, 'label'):
+            self.load(EXAMPLE.replace('label = "B"\n', ''))
+        with self.assertRaisesRegex(ConfigError, 'duplicate'):
+            self.load(EXAMPLE.replace('label = "B"', 'label = "A"'))
+
     def test_missing_file(self):
         with self.assertRaisesRegex(ConfigError, 'non trovata'):
             classes.load(self.tmp.name + '/nope.toml')

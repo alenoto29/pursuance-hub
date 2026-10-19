@@ -51,11 +51,13 @@ class ClaudeTest(unittest.TestCase):
 
     def test_success_env_and_usage(self):
         runner = FakeRunner(STREAM_OK)
-        with mock.patch.dict(os.environ, {'ANTHROPIC_API_KEY': 'sk-ant', 'ANTHROPIC_AUTH_TOKEN': 't'}):
+        with mock.patch.dict(os.environ, {'ANTHROPIC_API_KEY': 'sk-ant', 'ANTHROPIC_AUTH_TOKEN': 't',
+                                          'ANTHROPIC_BASE_URL': 'http://x', 'CLAUDE_CODE_USE_BEDROCK': '1'}):
             r = Claude('claude', runner=runner).call('sistema corto', 'domanda', 'm4')
         call = runner.calls[0]
         self.assertNotIn('ANTHROPIC_API_KEY', call['env'])
-        self.assertNotIn('ANTHROPIC_AUTH_TOKEN', call['env'])
+        for k in ('ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL', 'CLAUDE_CODE_USE_BEDROCK'):
+            self.assertNotIn(k, call['env'])
         self.assertEqual(call['stdin'], 'domanda')
         self.assertEqual(call['system'], 'sistema corto')
         self.assertFalse(os.path.exists(call['cwd']))
@@ -65,6 +67,14 @@ class ClaudeTest(unittest.TestCase):
         with self.assertRaises(ProviderError) as cm:
             Claude('claude', runner=FakeRunner(STREAM_LIMIT)).call('s', 'p', 'm')
         self.assertEqual(classify(cm.exception)['reason'], 'quota_exhausted')
+
+    def test_generic_failure_hides_result_text(self):
+        s = stream(INIT_SUB, {'type': 'result', 'subtype': 'error_during_execution', 'is_error': True,
+                              'result': 'risposta parziale con dati privati'})
+        with self.assertRaises(ProviderError) as cm:
+            Claude('claude', runner=FakeRunner(s)).call('s', 'p', 'm')
+        self.assertNotIn('privati', str(cm.exception))
+        self.assertIn('error_during_execution', str(cm.exception))
 
     def test_api_key_login_is_billing(self):
         with self.assertRaises(ProviderError) as cm:

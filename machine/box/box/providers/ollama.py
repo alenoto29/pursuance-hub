@@ -24,7 +24,7 @@ def urllib_transport(url, payload, timeout):
             body = json.loads(raw)
         except ValueError:
             body = {'error': raw}
-        msg = body.get('error') if isinstance(body.get('error'), str) else raw
+        msg = body['error'] if isinstance(body, dict) and isinstance(body.get('error'), str) else raw
         raise ProviderError(f'ollama http {e.code}: {msg}'[:500], status=e.code,
                             body={'error': {'message': msg}}, local_memory=bool(OOM_RE.search(msg or '')))
     except urllib.error.URLError as e:

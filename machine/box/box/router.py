@@ -8,6 +8,7 @@ Cloud tiers (T3-T4) share `run_token_cap`; T0, T1 and the router are local and u
 import hashlib
 import json
 import math
+import re
 import time
 import uuid
 from dataclasses import dataclass
@@ -43,6 +44,14 @@ def normalize(prompt):
 
 def estimate_tokens(*texts):
     return math.ceil(sum(len(t) for t in texts) / 4)
+
+
+PATH_RE = re.compile(r'(?:~|/(?:Users|home|private|var|tmp))/[^\s\'"):,]+')
+
+
+def scrub(text):
+    """Ledger-safe error text: no local paths (account homes), bounded length."""
+    return PATH_RE.sub('<path>', str(text or ''))[:300]
 
 
 def local_midnight(ts):
@@ -98,19 +107,18 @@ class Box:
             return Outcome('usage', EXIT_USAGE, message=f'classe sconosciuta "{cls_name}". Classi disponibili: '
                                                         + ', '.join(cfg.classes))
         norm = normalize(prompt)
+        est = estimate_tokens(prompt)
         run = Run(self.ledger, self.clock, self.timer, hashlib.sha256(norm.encode()).hexdigest()[:16])
         if cls_name is None:
             biggest = max(c.max_input_tokens for c in cfg.classes.values())
-            if estimate_tokens(prompt) > biggest:   # too long for every class: don't even ask the router
-                run.record('budget', error_reason='input_limit', error=f'{estimate_tokens(prompt)} > {biggest}')
+            if est > biggest:   # too long for every class: don't even ask the router
+                run.record('budget', error_reason='input_limit', error=f'{est} > {biggest}')
                 return Outcome('budget', EXIT_BUDGET, run_id=run.id,
-                               message=f'prompt troppo lungo: ~{estimate_tokens(prompt)} token stimati, '
-                                       f'limite massimo delle classi {biggest}')
+                               message=f'prompt troppo lungo: ~{est} token stimati, limite massimo delle classi {biggest}')
             cls_name = choose_class(cfg, self.ollama, run, prompt)
         jc = cfg.classes[cls_name]
         out = Outcome('', 0, cls=jc.name, run_id=run.id)
 
-        est = estimate_tokens(prompt)
         if est > jc.max_input_tokens:
             run.record('budget', cls=jc.name, error_reason='input_limit', error=f'{est} > {jc.max_input_tokens}')
             return self._end(out, 'budget', EXIT_BUDGET,
@@ -204,7 +212,7 @@ class Box:
                 try:
                     reply = call()
                 except Unavailable as e:
-                    run.record('skipped', error_reason='unavailable', error=str(e), duration_ms=run.ms(start), **base)
+                    run.record('skipped', error_reason='unavailable', error=scrub(e), duration_ms=run.ms(start), **base)
                     break
                 except (ProviderError, OSError, ValueError, TypeError, AttributeError, KeyError) as e:
                     c = classify(e, self.clock())
@@ -212,7 +220,7 @@ class Box:
                     if tier in CLOUD:
                         run.cloud_tokens += tin + tout
                     self._observe_quota(pool_key, getattr(e, 'quota', None), c)
-                    run.record('error', error_reason=c['reason'], error=c['message'], tokens_in=tin, tokens_out=tout,
+                    run.record('error', error_reason=c['reason'], error=scrub(c['message']), tokens_in=tin, tokens_out=tout,
                                duration_ms=run.ms(start), **base)
                     if c['reason'] in ROTATE:
                         if pool_key:

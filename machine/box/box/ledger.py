@@ -58,7 +58,8 @@ class Ledger:
     # ---- jobs ----
     def record(self, run_id, attempt, status, cls=None, tier=None, provider=None, account=None, model=None,
                tokens_in=0, tokens_out=0, duration_ms=0, error_reason=None, error=None, prompt_hash=None):
-        assert status in STATUSES, status
+        if status not in STATUSES:
+            raise ValueError(f'ledger: stato {status!r} non valido')
         self.db.execute(
             'INSERT INTO jobs (run_id, attempt, created_at, class, tier, provider, account, model, status,'
             ' tokens_in, tokens_out, duration_ms, error_reason, error, prompt_hash)'

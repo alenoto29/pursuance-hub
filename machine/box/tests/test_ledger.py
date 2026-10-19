@@ -55,6 +55,12 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(len(rows[1]['error']), 500)
         self.assertEqual(rows[0]['created_at'], '2027-01-15T08:00:00+00:00')
 
+    def test_invalid_status_refused(self):
+        led = Ledger(self.path, self.clk)
+        self.addCleanup(led.close)
+        with self.assertRaises(ValueError):
+            led.record('r', 1, 'okk')
+
     def test_cache_ttl(self):
         led = Ledger(self.path, self.clk)
         self.addCleanup(led.close)

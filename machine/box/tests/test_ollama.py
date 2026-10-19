@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 import _helpers  # noqa: F401
 from box.errorclass import ProviderError, classify
@@ -77,6 +78,16 @@ class OllamaTest(unittest.TestCase):
         with self.assertRaises(ProviderError) as cm:
             Ollama('http://x', transport=FakeTransport(exc=e)).chat('m1', 8192, 's', 'p')
         self.assertEqual(classify(cm.exception)['reason'], 'model_not_found')
+
+    def test_non_dict_error_body(self):
+        import io, urllib.error
+        from box.providers.ollama import urllib_transport
+        err = urllib.error.HTTPError('http://x/api/chat', 502, 'Bad Gateway', {}, io.BytesIO(b'"bad gateway"'))
+        self.addCleanup(err.close)
+        with mock.patch('urllib.request.urlopen', side_effect=err):
+            with self.assertRaises(ProviderError) as cm:
+                urllib_transport('http://x/api/chat', {}, 5)
+        self.assertEqual(classify(cm.exception)['reason'], 'overloaded')
 
     def test_decide(self):
         tr = FakeTransport({'answers': {'job_class': {'type': 'choice', 'choice': 'extract', 'confidence': 0.94,

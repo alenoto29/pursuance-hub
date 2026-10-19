@@ -131,6 +131,14 @@ def load(path):
             n = m.get('num_ctx')
             if not isinstance(n, int) or n <= 0:
                 raise ConfigError(f'config: num_ctx obbligatorio (intero > 0) per il modello Ollama in {where}')
+    labels = []
+    for a in raw.get('providers', {}).get('codex', {}).get('accounts', []):
+        if not (isinstance(a, dict) and isinstance(a.get('label'), str) and a['label']
+                and isinstance(a.get('home'), str) and a['home']):
+            raise ConfigError('config: ogni [[providers.codex.accounts]] vuole "label" e "home" non vuoti')
+        labels.append(a['label'])
+    if len(set(labels)) != len(labels):
+        raise ConfigError('config: etichette duplicate in [[providers.codex.accounts]]')
     classes = {n: _load_class(n, c) for n, c in _need(raw, 'classes', 'config').items()}
     if not classes:
         raise ConfigError('config: nessuna classe definita')

@@ -12,7 +12,9 @@ from pathlib import Path
 
 from box.providers import ProviderError, Reply, Unavailable, clean_env
 
-DROP_ENV = ('OPENAI_API_KEY', 'CODEX_API_KEY')
+# same list as duocodex core.account_env: keys and endpoint overrides that bypass the ChatGPT login
+DROP_PREFIXES = ('OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'AWS_', 'GOOGLE_', 'AZURE_', 'GEMINI_', 'OPENROUTER_')
+DROP_NAMES = ('CODEX_ACCESS_TOKEN', 'CHATGPT_BASE_URL', 'MODEL_PROVIDER')
 FORBIDDEN = ('danger-full-access', 'workspace-write', '--dangerously-bypass-approvals-and-sandbox',
              '--full-auto', '--approve-for-me')
 
@@ -106,7 +108,7 @@ class Codex:
         return args + ['-']
 
     def env(self, home):
-        env = clean_env(DROP_ENV)
+        env = clean_env(DROP_PREFIXES, DROP_NAMES)
         env['CODEX_HOME'] = str(home)
         return env
 
