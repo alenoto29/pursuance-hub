@@ -238,7 +238,7 @@ Quando esiste `graphify-out/graph.json`:
 
 1. Prima di rispondere su architettura/codebase → leggere `graphify-out/GRAPH_REPORT.md` (god nodes + community). Se `wiki/index.md` esiste → navigarlo invece di letture raw a tappeto.
 2. Cross-module "X relates to Y" → `graphify query "..."` / `graphify path "A" "B"` / `graphify explain "..."` (traversa edge EXTRACTED+INFERRED, meglio di grep). Letture raw solo se Alessandro lo chiede.
-3. Dopo modifiche al codice → `graphify update .` (AST-only, no API cost). Se `GRAPH_REPORT.md` > 30 giorni + file nuovi → segnalare stale.
+3. Dopo modifiche → aggiornare il grafo **solo per file nello scope backbone** di [`docs/GRAPH_BUILD.md`](docs/GRAPH_BUILD.md) (CLAUDE.md, README, SKILL.md/SPEC.md, `personal/`, `work/seo/skills/`): `/graphify <cartella> --update --wiki` sulla sola cartella toccata. Codice fuori scope → niente update. **MAI `graphify update .`**: scansiona tutto il repo (anche `portfolio/` privato e `graphify-out/`), 17k→44k nodi e cancella `graph.html` (provato 2026-10-19). Se `GRAPH_REPORT.md` > 30 giorni + file nuovi → segnalare stale.
 4. Se `graph.json` non esiste → procedere normale (non costruire senza richiesta).
 
 Build del grafo → [`docs/GRAPH_BUILD.md`](docs/GRAPH_BUILD.md). Trigger: "crea il grafo" / "build the graph". Scope backbone deciso 2026-04-13 — non ri-discutere.
