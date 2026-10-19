@@ -49,17 +49,19 @@ machine/box/
 Config reale in `machine/box/config.toml` (gitignored perché contiene percorsi locali delle home Codex). Nessuna chiave API: solo i login esistenti di Codex e Claude.
 
 ### D3 · Classi di job
-Ogni classe nel config dichiara: `start_tier`, `max_tier`, `validator`, `system` (≤ 120 parole), `max_input_tokens`. Set iniziale proposto:
+Ogni classe nel config dichiara: `start_tier`, `max_tier`, `validator`, `system` (≤ 120 parole), `max_input_tokens`, `think` (bool) e, se serve, `compute` (handler T0 che calcola dopo l'estrazione, vedi D11). Set iniziale proposto:
 
-| Classe | Start | Max | Validatore |
-|---|---|---|---|
-| `classify` | T1 | T3 | etichetta in lista ammessa |
-| `extract` | T0 | T3 | JSON valido con chiavi richieste |
-| `summarize` | T1 | T3 | non vuoto, lunghezza ≤ limite |
-| `draft` | T1 | T3 | non vuoto, lunghezza ≤ limite |
-| `code` | T3 | T3 | non vuoto |
-| `judge` | T3 | T4 | JSON `{verdict, why}` |
-| `personal` | T1 | T3 | non vuoto |
+| Classe | Start | Max | Validatore | Think |
+|---|---|---|---|---|
+| `classify` | T1 | T3 | etichetta in lista ammessa | off |
+| `extract` | T0 | T3 | JSON valido con chiavi richieste | off |
+| `summarize` | T1 | T3 | non vuoto, lunghezza ≤ limite | off |
+| `draft` | T1 | T3 | non vuoto, lunghezza ≤ limite | off |
+| `code` | T3 | T3 | non vuoto | on |
+| `judge` | T3 | T4 | JSON `{verdict, why}` | on |
+| `personal` | T1 | T3 | non vuoto | on |
+
+`think` vale per T1 (parametro `think` di Ollama); su T3/T4 decide la CLI. Smoke test 2026-10-19: con thinking spento qwen3:8b estrae bene (8,5 tok/s) ma sbaglia i calcoli (0/3); acceso li azzecca (2/2) ma impiega 45–78 s. Da qui la regola di D11.
 
 T2 (cloud gratuito) non esiste in v0 [A 2026-10-19]: la scala salta da T1 a T3. Il flag `private` non serve finché non c'è un tier gratuito; si aggiunge con T2. T4 è raggiungibile solo dalle classi con `max_tier = "T4"`.
 
@@ -76,7 +78,7 @@ Chiave = sha256 di (classe, versione del system prompt, prompt normalizzato su s
 
 ### D7 · Adapter
 - **T0**: funzione Python registrata per classe (v0: `extract` con regex/JSON già presente nel testo). Se l'handler restituisce `None`, si passa a T1.
-- **T1 Ollama**: modello e ripiego dal config (vedi D10). HTTP `POST /api/chat` su `localhost:11434`, `stream: false`, `think: false`, timeout 180 s; token da `prompt_eval_count`/`eval_count`. OOM → `local_memory`.
+- **T1 Ollama**: modello, ripiego e `num_ctx` dal config (vedi D10). HTTP `POST /api/chat` su `localhost:11434`, `stream: false`, `think` dalla classe, `options.num_ctx` **sempre esplicito**, `format: "json"` per le classi con validatore JSON, timeout 180 s (300 s con thinking); token da `prompt_eval_count`/`eval_count`. OOM → `local_memory`.
 - **T2**: vuoto in v0 [A 2026-10-19]. Nessun provider cloud gratuito (OpenRouter, Groq, Gemini CLI): niente chiavi nuove, niente dati verso piani gratuiti. Si aggiunge con una change piccola se il ledger mostra che la quota Codex finisce sui job semplici.
 - **T3 Codex**: `codex exec --sandbox read-only --skip-git-repo-check --ephemeral --json -o <file temporaneo> -` con `CODEX_HOME=<home dell'account>`, prompt da stdin, cwd in una cartella temporanea vuota. Variabile `OPENAI_API_KEY` rimossa dall'ambiente figlio (niente fatturazione API). L'adapter **rifiuta di partire** se gli argomenti non contengono `--sandbox read-only` (test dedicato). Token letti dagli eventi JSON; testo finale dal file `-o`.
 - **T4 Claude**: `claude -p --output-format stream-json --verbose --tools "" --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --setting-sources "" --no-session-persistence --model <dal config, default opus>` [A 2026-10-19] (flag dall'adapter StarNet `claude-cli.js`), prompt su stdin, system prompt via `--system-prompt-file`. `ANTHROPIC_API_KEY` rimossa dall'ambiente; se la riga `init` riporta `apiKeySource` diverso da `none` (cioè non abbonamento) il job si ferma con errore `billing`. «You've hit your limit» → `quota_exhausted`.
@@ -101,14 +103,19 @@ Niente testo del prompt né delle risposte nel ledger (solo hash): i contenuti s
 Decisione owner: «l'importante è avere un sistema che funziona a prescindere dal modello». Quindi:
 - **Nessun nome di modello nel codice.** Il config ha una sezione `[models]` con il modello di ogni tier (più un ripiego opzionale) e del router; cambiare modello = cambiare il config. Formato TOML (letto con `tomllib` della stdlib, niente PyYAML).
 - **Router**: piccolo modello locale di classificazione, default `tev1:0.8b-q8_0` (Together AI, 834 MB). Riceve il prompt troncato (primi ~500 caratteri) e la lista delle classi con una riga di descrizione ciascuna, risponde con un solo nome di classe. Scelto da 0,8B e non 4B (4,6 GB) perché deve stare in RAM insieme al modello T1. Risposta non nella lista o router non disponibile → classe di default dal config (`summarize`), registrata nel ledger. Il router sceglie solo la **classe**; i tier restano decisi in modo deterministico dalla classe (start/max), così un modello da 0,8B non può mandare un job su Claude.
-- **T1 default** `bonsai-2:27b-q2_0` (8,3 GB, pesi ternari), ripiego `qwen3:8b`. Default provvisorio: se lo smoke test velocità/RAM in corso lo boccia, il default diventa `qwen3:8b` senza toccare la spec.
+- **Router via `/v1/systemone`** (Ollama 0.40.6): risponde con `choice`, `probabilities` e `confidence`. Smoke test 2026-10-19: 4/4 job instradati giusti in 1,1 s totali; sul caso ambiguo confidence 0,36. Quindi **soglia di confidence** nel config (`router.min_confidence`, default 0,5): sotto soglia la classificazione si ripete col modello T1 (stessa lista di classi, think off); se anche quella non è valida → classe di default.
+- **T1 default `qwen3:8b`** (5,1 GB in GPU, 8,5 tok/s in estrazione). `bonsai-2:27b-q2_0` scartato dallo smoke test: 4,2 tok/s e 8 GB, e senza `num_ctx` Ollama lo ha caricato con 131k di contesto → 17 GB, 50% CPU, 6 GB di swap, timeout oltre 10 minuti.
+- **`num_ctx` obbligatorio per ogni modello Ollama** nel config (default 8192). Il config viene rifiutato se manca, o se `max_input_tokens` di una classe che parte da T1 lo supera.
 - La chiamata al router è un tentativo con tier `router` nel ledger (token contati, fuori dal tetto come T1).
+
+### D11 · I numeri li calcola il codice
+Regola del repo: «i numeri non li decide un LLM». Le classi che devono produrre numeri (somme, confronti di offerte, percentuali) dichiarano `compute = "<handler>"`: il modello estrae i valori in JSON (think off, `format: "json"`, validato), poi un handler T0 deterministico fa i conti e produce l'output finale. Nessun validatore accetta un numero calcolato dal modello come risultato. In v0 si fornisce il meccanismo con un handler d'esempio (`sum_fields`); gli handler veri (es. confronto offerte luce/gas, che può riusare `work/seo/costanti/lib`) arrivano con le classi che li usano.
 
 ## Risks / Trade-offs
 
 - **Endpoint e flag CLI cambiano** (Codex usa un backend non ufficiale; flag Claude provati il 2026-09-29 da StarNet) → ogni adapter ha un test sul formato degli argomenti e un `box doctor` minimale che stampa versioni e stato login senza fare inferenza.
 - **Validatori deboli** (es. «non vuoto») non fermano risposte sbagliate ma ben formate → la scatola garantisce il formato, non la verità; i validatori più forti si aggiungono per classe col tempo.
-- **RAM**: router (834 MB) + T1 `bonsai-2:27b-q2_0` (8,3 GB) ≈ 9 GB su 16; con whisper/ffmpeg del clipping si può saturare la RAM. Accettato in v0 (niente coda); da rivedere con la change sulla concorrenza. Se lo smoke test boccia bonsai, T1 torna a `qwen3:8b` (lento, ~60 s) cambiando solo il config.
+- **RAM**: router (834 MB) + T1 `qwen3:8b` (5,1 GB con `num_ctx` 8192) ≈ 6 GB su 16; un modello più grosso o un `num_ctx` più alto cambiano il conto (vedi incidente bonsai in D10); con whisper/ffmpeg del clipping si può saturare la RAM. Accettato in v0 (niente coda); da rivedere con la change sulla concorrenza. Se lo smoke test boccia bonsai, T1 torna a `qwen3:8b` (lento, ~60 s) cambiando solo il config.
 - **Router che sbaglia classe** (modello da 0,8B) → il danno è limitato: la classe decide solo i limiti della scala, il validatore e l'escalation restano; `--class` esplicito scavalca sempre il router.
 - **Quota Codex resta parzialmente invisibile**: `codex exec` non garantisce di esporre i limiti residui → si mostra quello che si osserva, il resto è «ignota». Non risolve P3 del tutto, lo rende misurabile.
 - **DB condiviso unico** = punto di contesa futuro → WAL + tabelle con prefisso per proprietario.
@@ -124,4 +131,4 @@ Nessuna migrazione: strumento nuovo, nessun consumer esistente. Rollback = cance
 4. Tetti: 20k token per run sui tier cloud, **locale illimitato**, 10 chiamate T4 al giorno, cache 7 giorni.
 5. Modello T4: **opus**.
 6. Le 7 classi iniziali vanno bene.
-7. Modelli [A 2026-10-19, via sessione principale]: indipendenza dal modello, router `tev1:0.8b-q8_0`, T1 `bonsai-2:27b-q2_0` con ripiego `qwen3:8b` (esito smoke test in attesa).
+7. Modelli [A 2026-10-19, via sessione principale]: indipendenza dal modello, router `tev1:0.8b-q8_0` con soglia di confidence, T1 `qwen3:8b` (bonsai scartato dallo smoke test), `num_ctx` esplicito, thinking per classe, numeri calcolati dal codice.

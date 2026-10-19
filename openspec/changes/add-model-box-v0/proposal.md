@@ -7,9 +7,10 @@ La macchina ha già più «cervelli» (Ollama locale, 2 abbonamenti ChatGPT, Cla
 ## What Changes
 
 - Nuovo strumento Python solo-stdlib in `machine/box/` con un solo comando: `box run [--class <tipo>] "<prompt>"`. Senza `--class` la classe la sceglie un piccolo **modello router locale**.
-- **Livelli (tier)** in ordine di costo: T0 codice deterministico (niente LLM) → T1 Ollama locale (default `bonsai-2:27b-q2_0`, ripiego `qwen3:8b`, in attesa dello smoke test) → T3 Codex via `codex exec` sui 2 account ChatGPT → T4 Claude Pro via `claude -p` (raro: solo giudizio/decisioni, mai in loop). Niente cloud gratuito in v0 (T2 vuoto, numerazione tenuta) e niente Ollama cloud (abbonamento scaduto) [A 2026-10-19]: locale + ChatGPT + Claude.
+- **Livelli (tier)** in ordine di costo: T0 codice deterministico (niente LLM) → T1 Ollama locale (default `qwen3:8b`, da smoke test) → T3 Codex via `codex exec` sui 2 account ChatGPT → T4 Claude Pro via `claude -p` (raro: solo giudizio/decisioni, mai in loop). Niente cloud gratuito in v0 (T2 vuoto, numerazione tenuta) e niente Ollama cloud (abbonamento scaduto) [A 2026-10-19]: locale + ChatGPT + Claude.
 - **Indipendente dal modello** [A 2026-10-19]: nessun nome di modello nel codice; ogni tier e il router puntano a un modello nel config, sostituibile senza toccare il codice.
-- **Classi di job** in un file di config: ogni classe dichiara tier di partenza, tier massimo, validatore e prompt di sistema corto.
+- **I numeri li calcola il codice**: il modello estrae i valori, l'aritmetica e i confronti li fa T0 (regola del repo «i numeri non li decide un LLM»).
+- **Classi di job** in un file di config: ogni classe dichiara tier di partenza, tier massimo, validatore, prompt di sistema corto, thinking on/off ed eventuale calcolo deterministico finale.
 - **Escalation solo su rifiuto del validatore** (o tier non disponibile); cache su input identici; tetto di token per run sui tier cloud (il modello locale è illimitato); al massimo 1 chiamata T4 per run.
 - **Sicurezza adapter**: Codex sempre con `--sandbox read-only` esplicito ed `--ephemeral` (la config locale è `danger-full-access` + `approval never`); niente device code. Claude con tool, MCP, slash command e impostazioni spenti, output `stream-json`, solo login abbonamento (mai API key a pagamento).
 - **Ledger SQLite** (`jobs`: classe, tier, provider, account, stato, token in/out, durata, errore) che è anche il primo pezzo del DB condiviso che la visione non ha ancora; `box stats` per leggere consumo e cooldown.

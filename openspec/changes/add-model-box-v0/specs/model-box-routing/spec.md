@@ -23,11 +23,15 @@ Il codice della scatola MUST NOT contenere nomi di modelli; il modello di ogni t
 - **THEN** il tentativo T1 usa il modello di ripiego del config
 
 ### Requirement: Router locale per la classe
-Quando `--class` non è indicato, la scatola SHALL chiedere a un modello router locale di scegliere una classe tra quelle del config; una risposta fuori lista o un router non disponibile MUST portare alla classe di default del config, e il router MUST NOT scegliere tier o provider, che restano determinati dalla classe.
+Quando `--class` non è indicato, la scatola SHALL chiedere a un modello router locale di scegliere una classe tra quelle del config; una scelta con confidence sotto la soglia del config MUST essere ripetuta col modello T1; una risposta fuori lista o un router non disponibile MUST portare alla classe di default del config, e il router MUST NOT scegliere tier o provider, che restano determinati dalla classe.
 
 #### Scenario: Classe scelta dal router
 - **WHEN** l'utente lancia `box run "estrai il JSON da questo testo"` senza `--class`
 - **THEN** il router restituisce `extract`, il job segue la scala di `extract` e il ledger registra un tentativo `router` seguito dai tentativi del job
+
+#### Scenario: Confidence bassa
+- **WHEN** il router sceglie una classe con confidence 0,36 e la soglia è 0,5
+- **THEN** la classificazione viene ripetuta col modello T1 e il ledger registra entrambi i tentativi
 
 #### Scenario: Risposta del router non valida
 - **WHEN** il router risponde con un nome che non è tra le classi
@@ -36,6 +40,28 @@ Quando `--class` non è indicato, la scatola SHALL chiedere a un modello router 
 #### Scenario: Classe esplicita
 - **WHEN** l'utente indica `--class judge`
 - **THEN** il router non viene chiamato
+
+### Requirement: Parametri locali espliciti
+Ogni modello Ollama nel config SHALL avere `num_ctx` esplicito e ogni chiamata T1 MUST passarlo; ogni classe SHALL dichiarare `think` on/off, applicato alle chiamate T1. Un config senza `num_ctx` per un modello Ollama, o con `max_input_tokens` di una classe T1 oltre il suo `num_ctx`, MUST essere rifiutato all'avvio.
+
+#### Scenario: num_ctx mancante
+- **WHEN** il config definisce il modello T1 senza `num_ctx`
+- **THEN** `box run` esce con errore di config prima di caricare qualunque modello
+
+#### Scenario: Thinking per classe
+- **WHEN** arriva un job `extract` (think off) e poi un job `personal` (think on), entrambi su T1
+- **THEN** la prima chiamata a Ollama ha thinking spento e la seconda acceso
+
+### Requirement: Numeri calcolati dal codice
+Per le classi con `compute` la scatola SHALL far estrarre al modello solo i valori in JSON validato e MUST calcolare il risultato numerico con l'handler T0 deterministico indicato; il risultato restituito MUST NOT contenere numeri calcolati dal modello.
+
+#### Scenario: Confronto tra due offerte
+- **WHEN** arriva un job con `compute` che chiede quale di due offerte costa meno all'anno
+- **THEN** il modello restituisce in JSON prezzi e quote estratti dal testo, l'handler calcola i totali e il confronto, e l'output riporta i numeri dell'handler
+
+#### Scenario: Estrazione non valida
+- **WHEN** il JSON estratto manca di un campo richiesto dall'handler
+- **THEN** l'output è rifiutato dal validatore e il job sale di tier per l'estrazione, senza che l'handler calcoli su dati incompleti
 
 ### Requirement: Classi di job da config
 Ogni classe SHALL essere definita nel config con tier di partenza, tier massimo, validatore, system prompt di al massimo 120 parole, limite di token in input; la scatola MUST rifiutare all'avvio un config con classi incomplete o con system prompt oltre il limite.
