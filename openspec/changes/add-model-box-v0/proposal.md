@@ -6,8 +6,9 @@ La macchina ha già più «cervelli» (Ollama locale, 2 abbonamenti ChatGPT, Cla
 
 ## What Changes
 
-- Nuovo strumento Python solo-stdlib in `machine/box/` con un solo comando: `box run --class <tipo> "<prompt>"`.
-- **Livelli (tier)** in ordine di costo: T0 codice deterministico (niente LLM) → T1 Ollama locale `qwen3:8b` → T2 cloud gratuito (OpenRouter `:free`; Gemini CLI e Groq rinviati) → T3 Codex via `codex exec` sui 2 account ChatGPT → T4 Claude Pro via `claude -p` (raro: solo giudizio/decisioni, mai in loop). Ollama cloud escluso (abbonamento scaduto).
+- Nuovo strumento Python solo-stdlib in `machine/box/` con un solo comando: `box run [--class <tipo>] "<prompt>"`. Senza `--class` la classe la sceglie un piccolo **modello router locale**.
+- **Livelli (tier)** in ordine di costo: T0 codice deterministico (niente LLM) → T1 Ollama locale (default `bonsai-2:27b-q2_0`, ripiego `qwen3:8b`, in attesa dello smoke test) → T2 cloud gratuito (OpenRouter `:free`; Gemini CLI e Groq rinviati) → T3 Codex via `codex exec` sui 2 account ChatGPT → T4 Claude Pro via `claude -p` (raro: solo giudizio/decisioni, mai in loop). Ollama cloud escluso (abbonamento scaduto).
+- **Indipendente dal modello** [A 2026-10-19]: nessun nome di modello nel codice; ogni tier e il router puntano a un modello nel config, sostituibile senza toccare il codice.
 - **Classi di job** in un file di config: ogni classe dichiara tier di partenza, tier massimo, validatore, prompt di sistema corto e se i dati sono privati (vietato il cloud gratuito).
 - **Escalation solo su rifiuto del validatore** (o tier non disponibile); cache su input identici; tetto di token per run sui tier cloud (il modello locale è illimitato); al massimo 1 chiamata T4 per run.
 - **Sicurezza adapter**: Codex sempre con `--sandbox read-only` esplicito ed `--ephemeral` (la config locale è `danger-full-access` + `approval never`); niente device code. Claude con tool, MCP, slash command e impostazioni spenti, output `stream-json`, solo login abbonamento (mai API key a pagamento).

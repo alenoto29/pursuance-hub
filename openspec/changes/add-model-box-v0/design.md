@@ -34,6 +34,7 @@ Il repo è Python (duocodex, clipping-harness, Studio); Node aggiungerebbe runti
 machine/box/
   box                  # launcher (python3 -m box)
   box/cli.py           # argparse: run, stats
+  box/decide.py        # modello router locale: prompt → classe
   box/router.py        # classe → scala dei tier, escalation, tetti
   box/classes.py       # carica config, validatori
   box/t0.py            # registro handler deterministici
@@ -42,7 +43,7 @@ machine/box/
   box/errorclass.py    # porting errorClass.js (sottoinsieme)
   box/ratelimits.py    # porting ratelimits.js
   box/ledger.py        # SQLite jobs + cache
-  config.example.toml  # classi, provider, account (senza segreti)
+  config.example.toml  # modelli per tier, router, classi, provider, account (senza segreti)
   tests/
   NOTICE
 ```
@@ -76,10 +77,10 @@ Chiave = sha256 di (classe, versione del system prompt, prompt normalizzato su s
 
 ### D7 · Adapter
 - **T0**: funzione Python registrata per classe (v0: `extract` con regex/JSON già presente nel testo). Se l'handler restituisce `None`, si passa a T1.
-- **T1 Ollama**: HTTP `POST /api/chat` su `localhost:11434`, `stream: false`, `think: false`, timeout 180 s; token da `prompt_eval_count`/`eval_count`. OOM → `local_memory`.
+- **T1 Ollama**: modello e ripiego dal config (vedi D10). HTTP `POST /api/chat` su `localhost:11434`, `stream: false`, `think: false`, timeout 180 s; token da `prompt_eval_count`/`eval_count`. OOM → `local_memory`.
 - **T2**: OpenRouter via `urllib` (API OpenAI-compatibile, modelli `:free`); header di quota passati a `ratelimits`. Senza chiave in `openrouter.env` il tier è non disponibile. Saltato per classi `private`. Gemini CLI (non si installa, disco pieno) e Groq (serve un account e una chiave nuovi) rinviati a una change successiva [A 2026-10-19].
 - **T3 Codex**: `codex exec --sandbox read-only --skip-git-repo-check --ephemeral --json -o <file temporaneo> -` con `CODEX_HOME=<home dell'account>`, prompt da stdin, cwd in una cartella temporanea vuota. Variabile `OPENAI_API_KEY` rimossa dall'ambiente figlio (niente fatturazione API). L'adapter **rifiuta di partire** se gli argomenti non contengono `--sandbox read-only` (test dedicato). Token letti dagli eventi JSON; testo finale dal file `-o`.
-- **T4 Claude**: `claude -p --output-format stream-json --verbose --tools "" --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --setting-sources "" --no-session-persistence --model opus` [A 2026-10-19] (flag dall'adapter StarNet `claude-cli.js`), prompt su stdin, system prompt via `--system-prompt-file`. `ANTHROPIC_API_KEY` rimossa dall'ambiente; se la riga `init` riporta `apiKeySource` diverso da `none` (cioè non abbonamento) il job si ferma con errore `billing`. «You've hit your limit» → `quota_exhausted`.
+- **T4 Claude**: `claude -p --output-format stream-json --verbose --tools "" --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --setting-sources "" --no-session-persistence --model <dal config, default opus>` [A 2026-10-19] (flag dall'adapter StarNet `claude-cli.js`), prompt su stdin, system prompt via `--system-prompt-file`. `ANTHROPIC_API_KEY` rimossa dall'ambiente; se la riga `init` riporta `apiKeySource` diverso da `none` (cioè non abbonamento) il job si ferma con errore `billing`. «You've hit your limit» → `quota_exhausted`.
 
 ### D8 · Ledger come primo pezzo del DB condiviso
 File SQLite unico, `machine/data/machine.sqlite` (gitignored), WAL. La scatola possiede solo le tabelle `jobs` e `box_cache`; altri pezzi (Studio, clipping) potranno aggiungere tabelle loro in change separate. Schema `jobs`, una riga per tentativo:
@@ -97,12 +98,20 @@ Niente testo del prompt né delle risposte nel ledger (solo hash): i contenuti s
 ### D9 · Cooldown persistente
 `credpool` StarNet tiene i cooldown in memoria; ma `box run` è un processo breve. I cooldown si salvano in una tabella `box_cooldown(account, until)` nello stesso DB, così un 429 visto da un run vale anche per il run dopo. Default 5 min, tetto 1 h, oppure il tempo di reset letto dall'errore se c'è.
 
+### D10 · Indipendente dal modello + router locale [A 2026-10-19]
+Decisione owner: «l'importante è avere un sistema che funziona a prescindere dal modello». Quindi:
+- **Nessun nome di modello nel codice.** Il config ha una sezione `[models]` con il modello di ogni tier (più un ripiego opzionale) e del router; cambiare modello = cambiare il config. Formato TOML (letto con `tomllib` della stdlib, niente PyYAML).
+- **Router**: piccolo modello locale di classificazione, default `tev1:0.8b-q8_0` (Together AI, 834 MB). Riceve il prompt troncato (primi ~500 caratteri) e la lista delle classi con una riga di descrizione ciascuna, risponde con un solo nome di classe. Scelto da 0,8B e non 4B (4,6 GB) perché deve stare in RAM insieme al modello T1. Risposta non nella lista o router non disponibile → classe di default dal config (`summarize`), registrata nel ledger. Il router sceglie solo la **classe**; i tier restano decisi in modo deterministico dalla classe (start/max), così un modello da 0,8B non può mandare un job su Claude.
+- **T1 default** `bonsai-2:27b-q2_0` (8,3 GB, pesi ternari), ripiego `qwen3:8b`. Default provvisorio: se lo smoke test velocità/RAM in corso lo boccia, il default diventa `qwen3:8b` senza toccare la spec.
+- La chiamata al router è un tentativo con tier `router` nel ledger (token contati, fuori dal tetto come T1).
+
 ## Risks / Trade-offs
 
 - **Endpoint e flag CLI cambiano** (Codex usa un backend non ufficiale; flag Claude provati il 2026-09-29 da StarNet) → ogni adapter ha un test sul formato degli argomenti e un `box doctor` minimale che stampa versioni e stato login senza fare inferenza.
 - **Validatori deboli** (es. «non vuoto») non fermano risposte sbagliate ma ben formate → la scatola garantisce il formato, non la verità; i validatori più forti si aggiungono per classe col tempo.
 - **Tier gratuiti instabili** (limiti, modelli `:free` che spariscono) → errori classificati, cooldown, e si sale di tier; nessun job dipende da T2.
-- **qwen3:8b lento** (~60 s) su 16 GB, e insieme a whisper/ffmpeg del clipping può saturare la RAM → accettato in v0 (niente coda); da rivedere con la change sulla concorrenza.
+- **RAM**: router (834 MB) + T1 `bonsai-2:27b-q2_0` (8,3 GB) ≈ 9 GB su 16; con whisper/ffmpeg del clipping si può saturare la RAM. Accettato in v0 (niente coda); da rivedere con la change sulla concorrenza. Se lo smoke test boccia bonsai, T1 torna a `qwen3:8b` (lento, ~60 s) cambiando solo il config.
+- **Router che sbaglia classe** (modello da 0,8B) → il danno è limitato: la classe decide solo i limiti della scala, il validatore e l'escalation restano; `--class` esplicito scavalca sempre il router.
 - **Quota Codex resta parzialmente invisibile**: `codex exec` non garantisce di esporre i limiti residui → si mostra quello che si osserva, il resto è «ignota». Non risolve P3 del tutto, lo rende misurabile.
 - **DB condiviso unico** = punto di contesa futuro → WAL + tabelle con prefisso per proprietario.
 
@@ -118,3 +127,4 @@ Nessuna migrazione: strumento nuovo, nessun consumer esistente. Rollback = cance
 4. Tetti: 20k token per run sui tier cloud, **locale illimitato**, 10 chiamate T4 al giorno, cache 7 giorni.
 5. Modello T4: **opus**.
 6. Le 7 classi iniziali vanno bene.
+7. Modelli [A 2026-10-19, via sessione principale]: indipendenza dal modello, router `tev1:0.8b-q8_0`, T1 `bonsai-2:27b-q2_0` con ripiego `qwen3:8b` (esito smoke test in attesa).

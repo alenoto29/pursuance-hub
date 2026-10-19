@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Adapter per livello
-La scatola SHALL avere un adapter per ogni provider: T1 Ollama locale (`qwen3:8b`), T2 OpenRouter `:free`, T3 Codex via `codex exec`, T4 Claude via `claude -p`; ogni adapter MUST restituire testo, token in/out e durata, e MUST NOT eseguire tool, comandi o scritture di file per conto del modello. Ollama cloud MUST NOT essere usato.
+La scatola SHALL avere un adapter per ogni provider: T1 Ollama locale (modello dal config), T2 OpenRouter `:free`, T3 Codex via `codex exec`, T4 Claude via `claude -p`; ogni adapter MUST restituire testo, token in/out e durata, e MUST NOT eseguire tool, comandi o scritture di file per conto del modello. Ollama cloud MUST NOT essere usato.
 
 #### Scenario: Provider non installato
 - **WHEN** la chiave OpenRouter non è configurata

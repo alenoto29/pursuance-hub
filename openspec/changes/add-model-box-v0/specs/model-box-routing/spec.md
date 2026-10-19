@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Comando unico
-La scatola SHALL esporre un solo punto d'ingresso `box run --class <tipo> "<prompt>"` (prompt anche da stdin) che stampa su stdout il testo della risposta validata ed esce con codice 0, oppure esce con codice diverso da 0 e un messaggio leggibile su stderr.
+La scatola SHALL esporre un solo punto d'ingresso `box run [--class <tipo>] "<prompt>"` (prompt anche da stdin) che stampa su stdout il testo della risposta validata ed esce con codice 0, oppure esce con codice diverso da 0 e un messaggio leggibile su stderr.
 
 #### Scenario: Job riuscito
 - **WHEN** l'utente lancia `box run --class summarize "testo"` e un tier produce un output che passa il validatore
@@ -10,6 +10,32 @@ La scatola SHALL esporre un solo punto d'ingresso `box run --class <tipo> "<prom
 #### Scenario: Classe sconosciuta
 - **WHEN** l'utente lancia `box run --class inesistente "x"`
 - **THEN** nessun modello viene chiamato, il codice di uscita è diverso da 0 e stderr elenca le classi disponibili
+
+### Requirement: Indipendenza dal modello
+Il codice della scatola MUST NOT contenere nomi di modelli; il modello di ogni tier, il suo eventuale ripiego e il modello router SHALL essere letti dal config, così che cambiare modello richieda solo una modifica al config.
+
+#### Scenario: Cambio modello locale
+- **WHEN** l'owner sostituisce nel config il modello T1 con un altro modello Ollama installato
+- **THEN** i job successivi usano il nuovo modello senza modifiche al codice e il ledger registra il nuovo nome
+
+#### Scenario: Ripiego del tier
+- **WHEN** il modello T1 principale non è installato in Ollama
+- **THEN** il tentativo T1 usa il modello di ripiego del config
+
+### Requirement: Router locale per la classe
+Quando `--class` non è indicato, la scatola SHALL chiedere a un modello router locale di scegliere una classe tra quelle del config; una risposta fuori lista o un router non disponibile MUST portare alla classe di default del config, e il router MUST NOT scegliere tier o provider, che restano determinati dalla classe.
+
+#### Scenario: Classe scelta dal router
+- **WHEN** l'utente lancia `box run "estrai il JSON da questo testo"` senza `--class`
+- **THEN** il router restituisce `extract`, il job segue la scala di `extract` e il ledger registra un tentativo `router` seguito dai tentativi del job
+
+#### Scenario: Risposta del router non valida
+- **WHEN** il router risponde con un nome che non è tra le classi
+- **THEN** il job usa la classe di default del config e lo registra nel ledger
+
+#### Scenario: Classe esplicita
+- **WHEN** l'utente indica `--class judge`
+- **THEN** il router non viene chiamato
 
 ### Requirement: Classi di job da config
 Ogni classe SHALL essere definita nel config con tier di partenza, tier massimo, validatore, system prompt di al massimo 120 parole, flag `private` e limite di token in input; la scatola MUST rifiutare all'avvio un config con classi incomplete o con system prompt oltre il limite.
@@ -52,7 +78,7 @@ Per le classi con `private = true` la scatola MUST saltare sempre il tier T2.
 - **THEN** il tentativo successivo è su T3 e il ledger registra T2 come `skipped`
 
 ### Requirement: Tetto di token per run
-La scatola SHALL sommare i token dei tentativi di un run sui tier T2–T4 (T0 e T1 locali sono esclusi dal tetto) e MUST fermare il run con stato `budget` prima di un tentativo che, stimato, supererebbe il tetto; un prompt oltre il limite di input della classe MUST essere rifiutato prima di qualunque chiamata, senza troncamento.
+La scatola SHALL sommare i token dei tentativi di un run sui tier T2–T4 (T0, T1 e router locali sono esclusi dal tetto) e MUST fermare il run con stato `budget` prima di un tentativo che, stimato, supererebbe il tetto; un prompt oltre il limite di input della classe MUST essere rifiutato prima di qualunque chiamata, senza troncamento.
 
 #### Scenario: Escalation oltre il tetto
 - **WHEN** i tentativi precedenti hanno consumato 18k token su un tetto di 20k e il prossimo tentativo stima 5k token
