@@ -36,6 +36,8 @@ Fonte: pagina di quaderno di Alessandro, ottobre 2026, in [vision-notebook-2026-
 | **CCO** | pura follia, un pazzo magnifico (?), intuizione |
 | **CRO** · Chief Research Officer | ricerca vera delle tendenze: cosa attrae le persone, che emozioni suscitano interesse, che parti del cervello attaccano. Proposta di dettaglio: [cro-clipping-proposta.md](cro-clipping-proposta.md) |
 
+Competenze per ruolo (prima passata, da agency-agents): [team-competenze-v0.md](team-competenze-v0.md).
+
 ## Dove siamo rispetto alla visione (2026-10-19)
 
 | Pezzo della visione | Oggi in `machine/` | Stato |
