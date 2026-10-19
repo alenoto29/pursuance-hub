@@ -1,0 +1,165 @@
+#!/bin/bash
+# Studio lifecycle on the authoritative Mac (task 8.1). One LaunchAgent, one instance per data-dir.
+# install: writes ~/Library/LaunchAgents/com.pursuance.studio.plist, starts it, enables private Tailscale Serve.
+# Values that identify the owner live only in the plist (outside git), never in this file.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LABEL=com.pursuance.studio
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+LOGS="$HOME/Library/Logs/pursuance-studio"
+DOMAIN="gui/$(id -u)"
+PORT=4736
+BLABEL=com.pursuance.studio.backup
+BPLIST="$HOME/Library/LaunchAgents/$BLABEL.plist"
+
+usage() {
+  cat <<EOF
+studioctl install --data-dir DIR --remote-origin https://HOST.TAILNET.ts.net --tailscale-owner LOGIN [--runtime codex|simulation]
+studioctl start | stop | restart | status | logs | uninstall
+studioctl backup-install --data-dir DIR [--mirror DIR] [--keep 14]   (8.2: hourly check, one backup per day)
+studioctl backup-now | backup-status | backup-uninstall
+EOF
+  exit 2
+}
+
+loaded() { launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; }
+
+case "${1:-}" in
+  install)
+    shift
+    DATA_DIR="" ORIGIN="" OWNER="" RUNTIME=codex
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --data-dir) DATA_DIR="$2"; shift 2 ;;
+        --remote-origin) ORIGIN="$2"; shift 2 ;;
+        --tailscale-owner) OWNER="$2"; shift 2 ;;
+        --runtime) RUNTIME="$2"; shift 2 ;;
+        *) usage ;;
+      esac
+    done
+    [ -n "$DATA_DIR" ] && [ -n "$ORIGIN" ] && [ -n "$OWNER" ] || usage
+    [ -f "$DATA_DIR/workspace.sqlite3" ] || { echo "Nessun DB in $DATA_DIR" >&2; exit 1; }
+    [ -x "$ROOT/.venv/bin/python" ] || { echo "Manca .venv: vedi README" >&2; exit 1; }
+    mkdir -p "$LOGS" "$(dirname "$PLIST")"
+    "$ROOT/.venv/bin/python" - "$ROOT" "$PLIST" "$LOGS" "$LABEL" "$DATA_DIR" "$ORIGIN" "$OWNER" "$RUNTIME" "$PORT" <<'PY'
+import os, plistlib, sys
+from pathlib import Path
+root, plist, logs, label, data_dir, origin, owner, runtime, port = sys.argv[1:]
+path = ':'.join([str(Path.home() / '.local/bin'), '/usr/local/bin', '/opt/homebrew/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin'])
+data = {
+    'Label': label,
+    'ProgramArguments': [str(Path(root) / '.venv/bin/python'), '-u', str(Path(root) / 'app.py'), 'serve',
+                         '--data-dir', str(Path(data_dir).resolve()), '--port', port, '--runtime', runtime,
+                         '--remote-origin', origin, '--tailscale-owner', owner],
+    'WorkingDirectory': root,
+    'EnvironmentVariables': {'PATH': path, 'LANG': 'en_US.UTF-8'},
+    'RunAtLoad': True,
+    # Restart after a crash; a clean stop (exit 0) stays stopped. Exit 75 = instance already running.
+    'KeepAlive': {'SuccessfulExit': False},
+    'ThrottleInterval': 10,
+    'ExitTimeOut': 30,
+    'ProcessType': 'Interactive',
+    'StandardOutPath': str(Path(logs) / 'studio.log'),
+    'StandardErrorPath': str(Path(logs) / 'studio-error.log'),
+}
+Path(plist).write_bytes(plistlib.dumps(data))
+os.chmod(plist, 0o600)
+PY
+    launchctl bootout "$DOMAIN/$LABEL" >/dev/null 2>&1 || true
+    launchctl bootstrap "$DOMAIN" "$PLIST"
+    tailscale serve --bg "http://127.0.0.1:$PORT" >/dev/null
+    echo "Installato $LABEL. Serve privato → 127.0.0.1:$PORT (mai Funnel)."
+    "$0" status
+    ;;
+  start)
+    [ -f "$PLIST" ] || { echo "Non installato: studioctl install ..." >&2; exit 1; }
+    loaded || launchctl bootstrap "$DOMAIN" "$PLIST"
+    launchctl kickstart "$DOMAIN/$LABEL"
+    "$0" status
+    ;;
+  stop)
+    # bootout sends SIGTERM: Waitress closes, workers stop; an interrupted run becomes needs_reconciliation, never replayed.
+    loaded && launchctl bootout "$DOMAIN/$LABEL" || true
+    for _ in $(seq 1 40); do loaded || lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1 || break; /bin/sleep 1; done
+    "$0" status
+    ;;
+  restart) "$0" stop; "$0" start ;;
+  status)
+    if loaded; then
+      launchctl print "$DOMAIN/$LABEL" | awk '/^\tstate =|^\tpid =|last exit code/ {gsub(/^\t/, ""); print}'
+    else
+      echo "launchd: non caricato"
+    fi
+    if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then echo "porta $PORT: in ascolto (127.0.0.1)"; else echo "porta $PORT: chiusa"; fi
+    tailscale serve status 2>/dev/null | head -3 || true
+    ;;
+  logs) tail -n 40 "$LOGS/studio.log" "$LOGS/studio-error.log" ;;
+  uninstall)
+    "$0" stop
+    rm -f "$PLIST"
+    tailscale serve reset
+    echo "Disinstallato. DB e backup non toccati."
+    ;;
+  backup-install)
+    shift
+    DATA_DIR="" MIRROR="" KEEP=14
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --data-dir) DATA_DIR="$2"; shift 2 ;;
+        --mirror) MIRROR="$2"; shift 2 ;;
+        --keep) KEEP="$2"; shift 2 ;;
+        *) usage ;;
+      esac
+    done
+    [ -n "$DATA_DIR" ] || usage
+    [ -f "$DATA_DIR/workspace.sqlite3" ] || { echo "Nessun DB in $DATA_DIR" >&2; exit 1; }
+    mkdir -p "$LOGS"
+    "$ROOT/.venv/bin/python" - "$ROOT" "$BPLIST" "$LOGS" "$BLABEL" "$DATA_DIR" "$MIRROR" "$KEEP" <<'PY'
+import os, plistlib, sys
+from pathlib import Path
+root, plist, logs, label, data_dir, mirror, keep = sys.argv[1:]
+args = [str(Path(root) / '.venv/bin/python'), str(Path(root) / 'app.py'), 'daily-backup',
+        '--data-dir', str(Path(data_dir).resolve()), '--destination', str(Path(root) / 'backups/daily'), '--keep', keep]
+if mirror:
+    args += ['--mirror', str(Path(mirror).expanduser())]
+data = {
+    'Label': label,
+    'ProgramArguments': args,
+    'WorkingDirectory': root,
+    'RunAtLoad': True,
+    # Every hour at :15; daily-backup skips when today already has a backup, so a sleeping/off Mac catches up later.
+    'StartCalendarInterval': {'Minute': 15},
+    'ProcessType': 'Background',
+    'StandardOutPath': str(Path(logs) / 'backup.log'),
+    'StandardErrorPath': str(Path(logs) / 'backup-error.log'),
+}
+Path(plist).write_bytes(plistlib.dumps(data))
+os.chmod(plist, 0o600)
+PY
+    launchctl bootout "$DOMAIN/$BLABEL" >/dev/null 2>&1 || true
+    launchctl bootstrap "$DOMAIN" "$BPLIST"
+    echo "Installato $BLABEL."
+    "$0" backup-status
+    ;;
+  backup-now)
+    [ -f "$BPLIST" ] || { echo "Non installato: studioctl backup-install ..." >&2; exit 1; }
+    launchctl kickstart "$DOMAIN/$BLABEL"
+    for _ in $(seq 1 30); do launchctl print "$DOMAIN/$BLABEL" | grep -q 'state = running' || break; /bin/sleep 1; done
+    "$0" backup-status
+    ;;
+  backup-status)
+    if launchctl print "$DOMAIN/$BLABEL" >/dev/null 2>&1; then
+      launchctl print "$DOMAIN/$BLABEL" | awk '/^\tstate =|last exit code/ {gsub(/^\t/, ""); print}'
+    else
+      echo "backup launchd: non caricato"
+    fi
+    ls -1 "$ROOT/backups/daily" 2>/dev/null | grep '^studio-.*sqlite3$' | tail -3 || true
+    tail -n 4 "$LOGS/backup.log" "$LOGS/backup-error.log" 2>/dev/null || true
+    ;;
+  backup-uninstall)
+    launchctl bootout "$DOMAIN/$BLABEL" >/dev/null 2>&1 || true
+    rm -f "$BPLIST"
+    echo "Backup automatico disinstallato. Backup esistenti non toccati."
+    ;;
+  *) usage ;;
+esac

@@ -1,0 +1,17 @@
+CREATE TABLE owner_session(id TEXT PRIMARY KEY, expires_at REAL NOT NULL);
+CREATE TABLE worker(id TEXT PRIMARY KEY, name TEXT NOT NULL, active_profile INTEGER NOT NULL);
+CREATE TABLE profile(worker_id TEXT NOT NULL REFERENCES worker(id), version INTEGER NOT NULL, manifest TEXT NOT NULL, instructions TEXT NOT NULL, PRIMARY KEY(worker_id,version));
+CREATE TABLE conversation(id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('dm','group')), coordinator TEXT NOT NULL REFERENCES worker(id));
+CREATE TABLE membership(conversation_id TEXT NOT NULL REFERENCES conversation(id), worker_id TEXT NOT NULL REFERENCES worker(id), PRIMARY KEY(conversation_id,worker_id));
+CREATE TABLE project(id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE brief_revision(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES project(id), revision INTEGER NOT NULL, text TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(project_id,revision));
+CREATE TRIGGER brief_immutable_update BEFORE UPDATE ON brief_revision BEGIN SELECT RAISE(ABORT,'immutable brief'); END;
+CREATE TRIGGER brief_immutable_delete BEFORE DELETE ON brief_revision BEGIN SELECT RAISE(ABORT,'immutable brief'); END;
+CREATE TABLE context_grant(id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT NOT NULL REFERENCES project(id), conversation_id TEXT NOT NULL REFERENCES conversation(id), active INTEGER NOT NULL CHECK(active IN (0,1)));
+CREATE UNIQUE INDEX one_active_grant ON context_grant(project_id,conversation_id) WHERE active=1;
+CREATE TABLE request(id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversation(id), payload TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE message(seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, conversation_id TEXT NOT NULL REFERENCES conversation(id), author TEXT REFERENCES worker(id), text TEXT NOT NULL CHECK(length(trim(text))>0), reply_to TEXT REFERENCES message(id), request_id TEXT NOT NULL REFERENCES request(id), mode TEXT NOT NULL CHECK(mode IN ('owner','simulation')), created_at TEXT NOT NULL, UNIQUE(id,conversation_id), FOREIGN KEY(reply_to,conversation_id) REFERENCES message(id,conversation_id), FOREIGN KEY(conversation_id,author) REFERENCES membership(conversation_id,worker_id));
+CREATE TABLE run(id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES request(id), worker_id TEXT NOT NULL REFERENCES worker(id), profile_version INTEGER NOT NULL, state TEXT NOT NULL CHECK(state IN ('completed','failed','cancelled')), manifest TEXT NOT NULL, message_id TEXT UNIQUE REFERENCES message(id), mode TEXT NOT NULL CHECK(mode='simulation'), UNIQUE(request_id,worker_id), FOREIGN KEY(worker_id,profile_version) REFERENCES profile(worker_id,version));
+CREATE TABLE event(cursor INTEGER PRIMARY KEY AUTOINCREMENT, conversation_id TEXT NOT NULL REFERENCES conversation(id), request_id TEXT NOT NULL REFERENCES request(id));
+CREATE INDEX message_page ON message(conversation_id,seq);
+PRAGMA user_version=1;

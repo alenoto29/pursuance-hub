@@ -1,0 +1,12 @@
+CREATE TABLE message_v2(seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, conversation_id TEXT NOT NULL REFERENCES conversation(id), author TEXT REFERENCES worker(id), text TEXT NOT NULL CHECK(length(trim(text))>0), reply_to TEXT REFERENCES message(id), request_id TEXT NOT NULL REFERENCES request(id), mode TEXT NOT NULL CHECK(mode IN ('owner','simulation','real')), created_at TEXT NOT NULL, UNIQUE(id,conversation_id), FOREIGN KEY(reply_to,conversation_id) REFERENCES message(id,conversation_id), FOREIGN KEY(conversation_id,author) REFERENCES membership(conversation_id,worker_id));
+INSERT INTO message_v2 SELECT * FROM message;
+CREATE TABLE run_v2(id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES request(id), worker_id TEXT NOT NULL REFERENCES worker(id), profile_version INTEGER NOT NULL, state TEXT NOT NULL CHECK(state IN ('queued','running','cancel_requested','needs_reconciliation','completed','failed','cancelled')), manifest TEXT NOT NULL, message_id TEXT UNIQUE REFERENCES message(id), mode TEXT NOT NULL CHECK(mode IN ('simulation','real')), prompt TEXT, partial_text TEXT NOT NULL DEFAULT '', provider_thread_id TEXT, usage TEXT, error TEXT, started_at TEXT, finished_at TEXT, cancel_requested INTEGER NOT NULL DEFAULT 0, UNIQUE(request_id,worker_id), FOREIGN KEY(worker_id,profile_version) REFERENCES profile(worker_id,version));
+INSERT INTO run_v2(id,request_id,worker_id,profile_version,state,manifest,message_id,mode) SELECT * FROM run;
+DROP TABLE run;
+DROP TABLE message;
+ALTER TABLE message_v2 RENAME TO message;
+ALTER TABLE run_v2 RENAME TO run;
+CREATE INDEX message_page ON message(conversation_id,seq);
+CREATE TABLE run_event(seq INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL REFERENCES run(id), kind TEXT NOT NULL, data TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE UNIQUE INDEX one_active_runtime ON run(mode) WHERE mode='real' AND state IN ('running','cancel_requested');
+PRAGMA user_version=2;
