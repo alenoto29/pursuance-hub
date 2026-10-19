@@ -25,12 +25,12 @@
 
 ## 4. Router e CLI
 
-- [ ] 4.0 `box/decide.py`: router locale via `/v1/systemone` (prompt troncato + lista classi → `choice` + `confidence`), sotto `router.min_confidence` ripete con T1, ripiego alla classe di default, `--class` lo scavalca → verify: test con risposte finte valide/non valide/router assente; test che il codice non contiene nomi di modelli (grep nel sorgente)
+- [x] 4.0 `box/decide.py`: router locale via `/v1/systemone` (prompt troncato + lista classi → `choice` + `confidence`), sotto `router.min_confidence` ripete con T1, ripiego alla classe di default, `--class` lo scavalca → verify: test con risposte finte valide/non valide/router assente; test che il codice non contiene nomi di modelli (grep nel sorgente)
 
-- [ ] 4.1 `box/router.py`: scala dei tier da start a max, scala senza T2, rotazione account, 1 retry su motivi transitori, escalation solo su rifiuto/indisponibilità → verify: test con provider finti per ogni scenario della spec routing
-- [ ] 4.2 Tetti: stima token, tetto per run solo su T3–T4 (T0/T1 illimitati), limite input per classe, 1 T4 per run e tetto giornaliero dal ledger → verify: test `budget`
-- [ ] 4.3 Cache: chiave (classe, versione system, prompt normalizzato), solo output validati, TTL, `--no-cache` → verify: test hit/miss/rifiutato
-- [ ] 4.4 `box/cli.py`: `box run [--class <tipo>] [prompt|stdin] [--no-cache]`, `box stats`, `box doctor` (versioni e login senza inferenza), codici di uscita → verify: test end-to-end con provider finti
+- [x] 4.1 `box/router.py`: scala dei tier da start a max, scala senza T2, rotazione account, 1 retry su motivi transitori, escalation solo su rifiuto/indisponibilità → verify: test con provider finti per ogni scenario della spec routing
+- [x] 4.2 Tetti: stima token, tetto per run solo su T3–T4 (T0/T1 illimitati), limite input per classe, 1 T4 per run e tetto giornaliero dal ledger → verify: test `budget`
+- [x] 4.3 Cache: chiave (classe, versione system, prompt normalizzato), solo output validati, TTL, `--no-cache` → verify: test hit/miss/rifiutato
+- [x] 4.4 `box/cli.py`: `box run [--class <tipo>] [prompt|stdin] [--no-cache]`, `box stats`, `box doctor` (versioni e login senza inferenza), codici di uscita → verify: test end-to-end con provider finti
 
 ## 5. Verifica e consegna
 
