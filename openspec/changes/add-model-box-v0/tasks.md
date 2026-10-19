@@ -4,11 +4,11 @@
 
 ## 1. Scheletro e porting puro
 
-- [ ] 1.1 Creare `machine/box/` (launcher `box`, pacchetto `box/`, `tests/`, `config.example.toml`) e aggiungere a `.gitignore` `machine/box/config.toml` e `machine/data/` → verify: `git status` non mostra DB né config reale
-- [ ] 1.2 Scrivere `machine/box/NOTICE` con copyright e licenza MIT di androoAGI/starnet (commit `d540d50`), riclonando StarNet in `.tmp/` per leggerlo
-- [ ] 1.3 Portare `credpool.js` → `box/credpool.py` (ordine, cooldown con TTL e tetto 1 h, massimo 8 account, clock iniettato) con i casi di test equivalenti → verify: `python3 -m unittest discover -s machine/box/tests`
-- [ ] 1.4 Portare `providers/errorClass.js` → `box/errorclass.py` (sottoinsieme di motivi della spec, tabella azioni identica, più i pattern Codex `usage_limit_reached` e Claude «hit your limit») con test per ogni motivo
-- [ ] 1.5 Portare `parseReset` di `providers/ratelimits.js` (quattro formati di reset) dentro `box/errorclass.py`, con test sui formati
+- [x] 1.1 Creare `machine/box/` (launcher `box`, pacchetto `box/`, `tests/`, `config.example.toml`) e aggiungere a `.gitignore` `machine/box/config.toml` e `machine/data/` → verify: `git status` non mostra DB né config reale
+- [x] 1.2 Scrivere `machine/box/NOTICE` con copyright e licenza MIT di androoAGI/starnet (commit `d540d50`), riclonando StarNet in `.tmp/` per leggerlo
+- [x] 1.3 Portare `credpool.js` → `box/credpool.py` (ordine, cooldown con TTL e tetto 1 h, massimo 8 account, clock iniettato) con i casi di test equivalenti → verify: `python3 -m unittest discover -s machine/box/tests`
+- [x] 1.4 Portare `providers/errorClass.js` → `box/errorclass.py` (sottoinsieme di motivi della spec, tabella azioni identica, più i pattern Codex `usage_limit_reached` e Claude «hit your limit») con test per ogni motivo
+- [x] 1.5 Portare `parseReset` di `providers/ratelimits.js` (quattro formati di reset) dentro `box/errorclass.py`, con test sui formati
 
 ## 2. Ledger e config
 

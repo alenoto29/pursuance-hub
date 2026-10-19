@@ -1,0 +1,138 @@
+# La scatola · config d'esempio (nessun segreto).
+# Copia in config.toml (gitignored) e adatta i percorsi locali delle home Codex.
+# I nomi dei modelli stanno SOLO qui: cambiare modello = cambiare questo file.
+
+[box]
+db = "../data/machine.sqlite"   # relativo a questo file; DB condiviso della macchina
+default_class = "summarize"     # ripiego quando il router non decide
+run_token_cap = 20000           # token per run sui tier cloud (T3-T4); T0/T1/router illimitati
+t4_daily_cap = 10               # chiamate Claude al giorno
+cache_ttl_days = 7
+
+[router]
+min_confidence = 0.5            # sotto soglia la classificazione si ripete col modello T1
+prompt_chars = 500              # il router legge solo l'inizio del prompt
+
+[models.router]
+provider = "ollama"
+name = "tev1:0.8b-q8_0"
+num_ctx = 8192
+
+[models.T1]
+provider = "ollama"
+name = "qwen3:8b"
+fallback = ""                   # modello Ollama di ripiego se il principale non è installato
+num_ctx = 8192
+
+[models.T3]
+provider = "codex"
+name = ""                       # vuoto = modello di default della CLI codex
+
+[models.T4]
+provider = "claude"
+name = "opus"
+
+[providers.ollama]
+url = "http://127.0.0.1:11434"
+timeout_s = 180
+timeout_think_s = 300
+
+[providers.codex]
+bin = "codex"
+timeout_s = 300
+
+[[providers.codex.accounts]]
+label = "A"
+home = "~/.codex"
+
+[[providers.codex.accounts]]
+label = "B"
+home = "~/.codex-b"             # secondo account ChatGPT: `CODEX_HOME=~/.codex-b codex login`
+
+[providers.claude]
+bin = "claude"
+timeout_s = 300
+
+# ---- Classi di job ----
+# start_tier/max_tier in T0 T1 T3 T4 (niente T2 in v0). validator: nonempty | maxlen | label_in | json_keys.
+# system <= 120 parole. think vale per T1. compute = handler T0 che fa i conti dopo l'estrazione.
+
+[classes.classify]
+description = "Assign one label from a fixed list to a text."
+start_tier = "T1"
+max_tier = "T3"
+validator = "label_in"
+labels = ["positive", "negative", "neutral"]
+system = "Classify the text. Reply with exactly one label from this list and nothing else: positive, negative, neutral."
+max_input_tokens = 4000
+think = false
+
+[classes.extract]
+description = "Pull structured values or JSON out of a text."
+start_tier = "T0"
+max_tier = "T3"
+validator = "json_keys"
+keys = []                        # chiavi richieste; vuoto = qualunque oggetto JSON
+system = "Extract the requested values from the text. Reply with one JSON object only, no prose."
+max_input_tokens = 6000
+think = false
+
+[classes.summarize]
+description = "Shorten a text into a brief summary."
+start_tier = "T1"
+max_tier = "T3"
+validator = "maxlen"
+max_chars = 1500
+system = "Summarize the text in the language it is written in. At most 5 short sentences. No preamble."
+max_input_tokens = 6000
+think = false
+
+[classes.draft]
+description = "Write a short new text: email, message, post, paragraph."
+start_tier = "T1"
+max_tier = "T3"
+validator = "maxlen"
+max_chars = 4000
+system = "Write the requested text. Plain, direct, no preamble, in the language of the request."
+max_input_tokens = 4000
+think = false
+
+[classes.code]
+description = "Write, fix or explain code."
+start_tier = "T3"
+max_tier = "T3"
+validator = "nonempty"
+system = "You are a careful senior engineer. Answer with the code and at most a few lines of explanation."
+max_input_tokens = 8000
+think = true
+
+[classes.judge]
+description = "Decide or judge between options and give a verdict with reasons."
+start_tier = "T3"
+max_tier = "T4"
+validator = "json_keys"
+keys = ["verdict", "why"]
+system = "Judge the question. Reply with one JSON object: {\"verdict\": string, \"why\": string}. Be concise."
+max_input_tokens = 6000
+think = true
+
+[classes.personal]
+description = "Personal reflection, advice or planning for the owner."
+start_tier = "T1"
+max_tier = "T3"
+validator = "nonempty"
+system = "You help Alessandro think. Be direct and practical, answer in Italian unless asked otherwise."
+max_input_tokens = 4000
+think = true
+
+# Esempio di classe con calcolo deterministico (i numeri li fa il codice, non il modello):
+# [classes.sum]
+# description = "Add up amounts found in a text."
+# start_tier = "T1"
+# max_tier = "T3"
+# validator = "json_keys"
+# keys = ["a", "b"]
+# compute = "sum_fields"
+# system = "Extract the two amounts as JSON {\"a\": number, \"b\": number}. Numbers only, no arithmetic."
+# max_input_tokens = 2000
+# think = false
