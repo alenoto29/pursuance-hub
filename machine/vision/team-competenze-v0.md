@@ -33,9 +33,25 @@ Gli 8 colleghi attuali di Studio confluiscono qui (colonna «Assorbe da Studio»
 5. **IO decide.**
 6. **Esecuzione:** CTO o CMO; la Segretaria aggiorna la memoria con quello che si è imparato.
 
+## Strumenti per ruolo
+
+- **CRO → [Agent-Reach](https://github.com/Panniantong/Agent-Reach)** (MIT): lettura e ricerca su YouTube (sottotitoli via yt-dlp), Reddit, X, Instagram, LinkedIn, RSS e web. Instagram e X usano la sessione/cookie di un account loggato: usare **account dedicati alla ricerca**, non quelli personali. TikTok non è supportato direttamente.
+
+## Primo lavoro del sistema [A 2026-10-19]
+
+Non un progetto per fare soldi. Il sistema impara chi è Alessandro solo se lavora davvero, quindi parte da:
+1. **sé stesso:** CTO e CPO costruiscono runtime, scatola del routing e memoria;
+2. **le giornate vere di Alessandro:** idee del mattino, Papernest growth, decisioni personali.
+
+Il clipping e gli altri progetti partono quando il sistema c'è. Il lavoro fatto finora sul clipping resta lì.
+
+## Runtime: la «città» è nostra [A 2026-10-19]
+
+StarNet è MIT con sorgente pubblico (in parte derivato da Hermes, Nous Research, MIT). Nessuna adozione intera: **porting selettivo** dei pezzi utili nella nostra città, con attribuzione in un NOTICE. Prima uno spike per vederlo girare e scegliere i pezzi.
+
 ## Decisioni aperte
 
 - Carattere del CRO (la visione non lo dà).
 - Cosa resta delle 4 figure tecniche di Studio: confluiscono nel CTO (proposta), oppure restano «squadra» chiamabile dal CTO.
-- Runtime: Studio attuale o StarNet (spike da fare).
-- Dove vive la memoria condivisa «chi è Alessandro»: deve restare nel repo, in formato portabile, qualunque sia il runtime.
+- Quali moduli StarNet portare (dopo lo spike).
+- Dove vive la memoria condivisa «chi è Alessandro»: deve restare nel repo, in formato portabile.
