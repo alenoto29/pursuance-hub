@@ -87,6 +87,12 @@ def describe_quota(q):
         if isinstance(w, dict) and 'used_percent' in w:
             reset = f', reset {hhmm(w["resets_at"])}' if isinstance(w.get('resets_at'), (int, float)) else ''
             parts.append(f'{win} {w["used_percent"]:.0f}% usata (finestra {w.get("window_minutes", "?")} min{reset})')
+    for win, w in (data.get('unifiedWindows') or {}).items():   # Claude rate_limit_event
+        if isinstance(w, dict) and isinstance(w.get('utilization'), (int, float)):
+            reset = f', reset {hhmm(w["resetsAt"])}' if isinstance(w.get('resetsAt'), (int, float)) else ''
+            parts.append(f'{win} {w["utilization"] * 100:.0f}% usata{reset}')
+    if parts and data.get('status') and data['status'] != 'allowed':
+        parts.insert(0, f'stato {data["status"]}')
     if not parts and 'reset_at' in data:
         parts.append(('esaurita' if data.get('exhausted') else 'limite') + f', reset {hhmm(data["reset_at"])}')
     if not parts:

@@ -88,6 +88,16 @@ class CliTest(unittest.TestCase):
         self.assertRegex(out, r'codex:B\s+ignota')
         self.assertRegex(out, r'claude:pro\s+ignota')
 
+    def test_claude_quota_readable(self):
+        q = {'quota': {'status': 'allowed', 'rateLimitType': 'five_hour',
+                       'unifiedWindows': {'five_hour': {'resetsAt': 1792420800, 'utilization': 0.13},
+                                          'seven_day': {'resetsAt': 1792695600, 'utilization': 0.18}}},
+             'observed_at': 1792400000}
+        s = cli.describe_quota(q)
+        self.assertIn('five_hour 13% usata', s)
+        self.assertIn('seven_day 18% usata', s)
+        self.assertNotIn('{', s)
+
     def test_doctor_no_inference(self):
         calls = []
 

@@ -28,4 +28,19 @@ Limite noto: una stringa `"1.234"` viene letta come 1,234 (punto decimale), non 
 
 Prerequisiti verificati (2026-10-19, `box doctor`): account A e B già loggati nelle home di duocodex (`~/.local/share/duocodex/accounts/A|B`, credenziali su file; A è lo stesso account di `~/.codex`), Claude loggato Pro. `config.toml` locale punta a quelle home.
 
-Non fatte: aspettano l'ok esplicito di Alessandro (1 chiamata Codex per account A e B, 1 Claude). Da lanciare da un terminale normale, non dalla sandbox di Claude Code (portachiavi).
+Fatte il 2026-10-19 con ok di Alessandro, tramite `box run --no-cache` (config sonda: solo account A, solo account B, una classe `probe4` T4→T4), prompt «Rispondi solo con: ok». Tutte e tre hanno risposto `ok`, exit 0, righe nel ledger condiviso `machine/data/machine.sqlite`.
+
+| Chiamata | Token in | Token out | Durata (ledger) | Wall clock |
+|---|---|---|---|---|
+| T3 Codex account A | 14.297 | 5 | 6,7 s | 7 s |
+| T3 Codex account B | 14.775 | 5 | 5,3 s | 6 s |
+| T4 Claude (opus, Pro) | 879 | 4 | 6,7 s | 7 s |
+
+Lanciate dalla sandbox di Claude Code: hanno funzionato perché le home duocodex usano credenziali su file e la CLI `claude` vedeva il login.
+
+**Quota.** Claude la comunica davvero (`rate_limit_event`): finestra 5 h al 13 %, 7 giorni al 18 %; `box stats` ora la mostra leggibile. Codex in `exec --json` non emette limiti → quota «ignota» per A e B, come previsto dalla spec.
+
+**Da decidere: overhead fisso di Codex.** Un prompt di 5 parole costa ~14,3k token di input su Codex (`codex exec` aggiunge il suo prompt d'agente; lo spike ne misurava 3759 con una CLI più vecchia). Conseguenze col tetto attuale di 20k per run:
+- la stima prima della chiamata (caratteri/4) vede ~30 token e non può prevedere i 14k reali;
+- di fatto ci sta **una sola** chiamata T3 per run: dopo un T3 rifiutato, T4 passa solo se il prompt stimato resta sotto ~5,7k token, e un retry T3 sfora sempre.
+Opzioni: un `overhead_tokens` per tier nel config sommato alla stima (es. T3 14000, T4 900), e/o alzare `run_token_cap`. Non cambiato in v0 senza decisione dell'owner.
