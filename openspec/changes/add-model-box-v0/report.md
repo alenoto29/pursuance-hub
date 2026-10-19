@@ -26,4 +26,6 @@ Limite noto: una stringa `"1.234"` viene letta come 1,234 (punto decimale), non 
 
 ## 5.3 · Chiamate live T3/T4
 
+Prerequisiti verificati (2026-10-19, `box doctor`): account A e B già loggati nelle home di duocodex (`~/.local/share/duocodex/accounts/A|B`, credenziali su file; A è lo stesso account di `~/.codex`), Claude loggato Pro. `config.toml` locale punta a quelle home.
+
 Non fatte: aspettano l'ok esplicito di Alessandro (1 chiamata Codex per account A e B, 1 Claude). Da lanciare da un terminale normale, non dalla sandbox di Claude Code (portachiavi).

@@ -41,6 +41,8 @@ timeout_think_s = 300
 bin = "codex"
 timeout_s = 300
 
+# Con duocodex installato le home esistono già (credenziali su file, niente portachiavi):
+# ~/.local/share/duocodex/accounts/A e .../B
 [[providers.codex.accounts]]
 label = "A"
 home = "~/.codex"
