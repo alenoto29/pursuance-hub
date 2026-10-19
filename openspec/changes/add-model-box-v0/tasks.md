@@ -34,7 +34,7 @@
 
 ## 5. Verifica e consegna
 
-- [ ] 5.1 Suite offline completa verde senza rete né quota consumata
-- [ ] 5.2 Smoke locale router + T0 + T1 (T1 `qwen3:8b`, router `tev1:0.8b-q8_0`) (Ollama, nessuna quota) da terminale normale, controllare righe nel ledger e `box stats`
+- [x] 5.1 Suite offline completa verde senza rete né quota consumata
+- [x] 5.2 Smoke locale router + T0 + T1 (T1 `qwen3:8b`, router `tev1:0.8b-q8_0`) (Ollama, nessuna quota) da terminale normale, controllare righe nel ledger e `box stats`
 - [ ] 5.3 Con ok esplicito dell'owner: 1 chiamata live per T3 (account A e B) e T4; annotare token e durata nel report della change
-- [ ] 5.4 README breve in `machine/box/` (italiano) e riga in `machine/README.md`; aggiornare la tabella «Dove siamo» in `machine/vision/VISION.md` (DB condiviso: primo pezzo)
+- [x] 5.4 README breve in `machine/box/` (italiano) e riga in `machine/README.md`; aggiornare la tabella «Dove siamo» in `machine/vision/VISION.md` (DB condiviso: primo pezzo)

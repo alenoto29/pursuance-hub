@@ -35,6 +35,12 @@ class T0Test(unittest.TestCase):
         out = json.loads(t0.COMPUTE['sum_fields'](data, self.cfg.classes['sum']))
         self.assertEqual(out, {'a': 12.5, 'b': 7.25, 'total': 19.75})
 
+    def test_sum_fields_italian_formats(self):
+        out = json.loads(t0.COMPUTE['sum_fields']({'a': '1.234,50', 'b': '0,0875'}, self.cfg.classes['sum']))
+        self.assertEqual(out['total'], 1234.5875)
+        with self.assertRaises(t0.ComputeError):   # ambiguous grouping is refused, never guessed
+            t0.COMPUTE['sum_fields']({'a': '1.23,4', 'b': 1}, self.cfg.classes['sum'])
+
     def test_sum_fields_rejects_non_numbers(self):
         with self.assertRaises(t0.ComputeError):
             t0.COMPUTE['sum_fields']({'a': 'dodici', 'b': 1}, self.cfg.classes['sum'])

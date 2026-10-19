@@ -39,8 +39,11 @@ def _number(v):
         raise ComputeError('valore booleano, atteso un numero')
     if isinstance(v, (int, float)):
         return v
-    if isinstance(v, str) and re.fullmatch(r'-?\d+(?:[.,]\d+)?', v.strip()):
-        return float(v.strip().replace(',', '.'))
+    s = v.strip() if isinstance(v, str) else ''
+    if re.fullmatch(r'-?\d+(?:[.,]\d+)?', s):
+        return float(s.replace(',', '.'))
+    if re.fullmatch(r'-?\d{1,3}(?:\.\d{3})+(?:,\d+)?', s):   # Italian thousands: 1.234,50
+        return float(s.replace('.', '').replace(',', '.'))
     raise ComputeError(f'valore non numerico: {v!r}')
 
 

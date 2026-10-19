@@ -133,6 +133,6 @@ think = true
 # validator = "json_keys"
 # keys = ["a", "b"]
 # compute = "sum_fields"
-# system = "Extract the two amounts as JSON {\"a\": number, \"b\": number}. Numbers only, no arithmetic."
+# system = "Extract the two amounts as JSON {\"a\": \"...\", \"b\": \"...\"}. Copy each number exactly as written in the text, as a string with all its digits and decimals (e.g. \"61,40\"). No units, no arithmetic."
 # max_input_tokens = 2000
 # think = false
