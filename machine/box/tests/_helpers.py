@@ -13,3 +13,14 @@ class Clock:
 
     def __call__(self):
         return self.t
+
+
+EXAMPLE = (BOX_DIR / 'config.example.toml').read_text()
+
+
+def write_config(tmp, text=EXAMPLE, db='box.sqlite'):
+    """Write a config into tmp (DB next to it) and return its path."""
+    text = text.replace('db = "../data/machine.sqlite"', f'db = "{db}"')
+    p = Path(tmp) / 'config.toml'
+    p.write_text(text)
+    return p

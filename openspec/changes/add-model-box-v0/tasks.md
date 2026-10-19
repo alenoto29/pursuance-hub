@@ -12,9 +12,9 @@
 
 ## 2. Ledger e config
 
-- [ ] 2.1 `box/ledger.py`: apertura DB in WAL, creazione tabelle `jobs`, `box_cache`, `box_cooldown`, scrittura righe senza contenuti → verify: test che il prompt non compare in `jobs`
-- [ ] 2.2 Cooldown persistente: `credpool` legge/scrive `box_cooldown` → verify: test con due istanze in sequenza
-- [ ] 2.3 `box/classes.py`: caricamento `config.toml` con `tomllib` (sezione `[models]` per tier/ripiego/router, nessun nome di modello nel codice), controllo campi obbligatori (incluso `num_ctx` per modelli Ollama ≤ e coerente con `max_input_tokens`, `think` per classe) e system prompt ≤ 120 parole, validatori (`nonempty`, `maxlen`, `label_in`, `json_keys`) → verify: test su config incompleta e prompt troppo lungo
+- [x] 2.1 `box/ledger.py`: apertura DB in WAL, creazione tabelle `jobs`, `box_cache`, `box_cooldown`, scrittura righe senza contenuti → verify: test che il prompt non compare in `jobs`
+- [x] 2.2 Cooldown persistente: `credpool` legge/scrive `box_cooldown` → verify: test con due istanze in sequenza
+- [x] 2.3 `box/classes.py`: caricamento `config.toml` con `tomllib` (sezione `[models]` per tier/ripiego/router, nessun nome di modello nel codice), controllo campi obbligatori (incluso `num_ctx` per modelli Ollama ≤ e coerente con `max_input_tokens`, `think` per classe) e system prompt ≤ 120 parole, validatori (`nonempty`, `maxlen`, `label_in`, `json_keys`) → verify: test su config incompleta e prompt troppo lungo
 
 ## 3. Adapter
 
