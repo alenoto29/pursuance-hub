@@ -648,6 +648,103 @@ def parse_product_inventories(path):
     return result
 
 
+USER_AF_FIELDS = ("af_id", "af_status", "af_media_source", "af_campaign", "af_install_time")
+CAMPAIGN_ATTRIBUTION_START = "2026-10-21"
+
+
+def _day(value, field):
+    return parse_date(value.replace("T", " ").replace("Z", ""), field)
+
+
+def parse_campaign_attribution(users_path, inventories_path, start):
+    """Aggregate BigQuery users' AppsFlyer columns with their owners' inventories.
+
+    Output grain: activity day × (af_status, af_media_source, af_campaign). The device
+    identifier af_id is only tested for presence: no user, owner, inventory or device
+    identifier leaves this function. Each user takes the AppsFlyer values of its latest
+    attributed snapshot. An owner absent from users counts as unattributed. Inventories
+    follow parse_product_inventories: created on the earliest created_at, signed on the
+    earliest finalized updated_at. Days before `start` are never aggregated.
+    """
+    unavailable = {"status": "not_available", "window": None, "groups": [], "coverage_rows": []}
+    user_rows = read_table(users_path, header_startswith="id")
+    if not user_rows or any(field not in user_rows[0] for field in USER_AF_FIELDS):
+        return {**unavailable, "reason": "users_export_without_appsflyer_columns"}
+    require(user_rows[0], ("id", "created_at", "processingDate"), "product_users")
+    inventory_rows = read_table(inventories_path, header_startswith="id")
+    if inventory_rows:
+        require(inventory_rows[0], ("id", "owner_id", "status", "created_at", "updated_at",
+                                    "processingDate"), "product_inventories")
+    ends = [max(_day(row["processingDate"], "processingDate") for row in rows if row["processingDate"])
+            for rows in (user_rows, inventory_rows) if rows]
+    end = min(ends) if len(ends) == 2 else None
+    if end is None or end < start:
+        return {**unavailable, "reason": "no_days_since_attribution_start"}
+
+    registered, attribution, with_af_id = {}, {}, set()
+    for row in user_rows:
+        uid = row["id"].strip()
+        if not uid:
+            raise InputError("product_users contains an empty id")
+        if row["created_at"] and (uid not in registered or row["created_at"] < registered[uid]):
+            registered[uid] = row["created_at"]
+        if row["af_id"].strip():
+            with_af_id.add(uid)
+        if not (row["af_status"].strip() or row["af_id"].strip()):
+            continue
+        version = (row["processingDate"], row["updated_at"] or "")
+        if uid not in attribution or version > attribution[uid][0]:
+            attribution[uid] = (version, (row["af_status"].strip() or None,
+                                          row["af_media_source"].strip() or None,
+                                          row["af_campaign"].strip() or None))
+    unattributed = (None, None, None)
+
+    def group_of(uid):
+        return attribution[uid][1] if uid in attribution else unattributed
+
+    groups = defaultdict(lambda: {"new_users": 0, "inventories_created": 0, "inventories_signed": 0})
+    coverage = defaultdict(lambda: {"new_users": 0, "new_users_with_af_id": 0})
+    for uid, created_at in registered.items():
+        day = _day(created_at, "user created_at")
+        if start <= day <= end:
+            groups[(day, *group_of(uid))]["new_users"] += 1
+            coverage[day]["new_users"] += 1
+            if uid in with_af_id:
+                coverage[day]["new_users_with_af_id"] += 1
+
+    by_id = defaultdict(list)
+    for row in inventory_rows:
+        by_id[row["id"]].append(row)
+    for versions in by_id.values():
+        owners = {row["owner_id"].strip() for row in versions if row["owner_id"].strip()}
+        owner = next(iter(owners)) if len(owners) == 1 else None
+        created = _day(min(row["created_at"] for row in versions if row["created_at"]),
+                       "inventory created_at")
+        if start <= created <= end:
+            groups[(created, *group_of(owner))]["inventories_created"] += 1
+        finalized = [row["updated_at"] for row in versions
+                     if row["status"].strip().casefold() == "finalized" and row["updated_at"]]
+        if finalized:
+            signed = _day(min(finalized), "inventory finalized updated_at")
+            if start <= signed <= end:
+                groups[(signed, *group_of(owner))]["inventories_signed"] += 1
+
+    coverage_rows = []
+    cursor, last = datetime.fromisoformat(start).date(), datetime.fromisoformat(end).date()
+    while cursor <= last:
+        day = cursor.isoformat()
+        coverage_rows.append({"date": day, **coverage[day]})
+        cursor += timedelta(days=1)
+    return {
+        "status": "available", "reason": None, "window": [start, end],
+        "groups": [{"date": day, "af_status": status, "media_source_raw": source,
+                    "campaign_raw": campaign, **values}
+                   for (day, status, source, campaign), values in sorted(
+                       groups.items(), key=lambda item: tuple(str(part) for part in item[0]))],
+        "coverage_rows": coverage_rows,
+    }
+
+
 def parse_manual_cost(path):
     """Hand-entered cost rows for days the platform export does not cover yet."""
     rows = read_table(path, header_startswith="date")
@@ -929,6 +1026,14 @@ def stage_ingest(config_path):
         lineage("product_users", product_users["path"], len(user_rows), {
             "grain": "user snapshot history; aggregate-only cohort rendering",
         })
+    attribution_start = config.get("campaign_attribution_start", CAMPAIGN_ATTRIBUTION_START)
+    if product_users and product:
+        manifest["data"]["campaign_attribution"] = parse_campaign_attribution(
+            product_users["path"], product["path"], attribution_start)
+    else:
+        manifest["data"]["campaign_attribution"] = {
+            "status": "not_available", "reason": "product_users_or_inventories_not_available",
+            "window": None, "groups": [], "coverage_rows": []}
 
     purchases = sources.get("af_daily_purchase_count")
     if purchases:
@@ -1128,6 +1233,8 @@ def stage_normalize(config_path):
         "store_impressions": data.get("store_impressions", []),
         "google_play_device_impressions": data.get("google_play_device_impressions", []),
         "product_inventories": data.get("product_inventories", []),
+        "campaign_attribution": data.get("campaign_attribution"),
+        "campaign_aliases": aliases,
         "credit_used_observed": [{
             **row,
             "channel": channel_display(row["media_source_raw"])[0],
@@ -1226,6 +1333,119 @@ def estimate_credit_used(daily_rows, observed_rows, product_rows, date_end=None)
         "eligible_installs": eligible_installs,
         "method": "full_bigquery_total_by_install_share_excluding_meta_and_referral",
     }
+
+
+def campaign_inventory_rows(attribution, cost_daily, google_period, campaign_platform, aliases,
+                            start, date_end=None):
+    """Join BigQuery AppsFlyer campaign aggregates to native spend, campaign × activity day.
+
+    Apple/Meta spend is native campaign × day. Google is platform × day: it becomes one
+    campaign's spend only when every campaign report covering that day lists exactly one
+    campaign with spend on that platform; otherwise spend is None with a flag. Names join
+    through campaign_key() and the declared aliases only, never fuzzy matching. Organic,
+    unattributed and unmatched rows never carry a cost.
+    """
+    summary = {"status": attribution["status"], "reason": attribution.get("reason"),
+               "attribution_start": start, "window": None, "coverage_rows": []}
+    if attribution["status"] != "available":
+        return [], summary
+    window_end = attribution["window"][1]
+    if date_end and date_end < window_end:
+        window_end = date_end
+    if window_end < start:
+        summary.update(status="not_available", reason="no_days_since_attribution_start")
+        return [], summary
+    summary["window"] = [start, window_end]
+    summary["coverage_rows"] = [row for row in attribution["coverage_rows"]
+                                if start <= row["date"] <= window_end]
+
+    def in_window(day):
+        return start <= day <= window_end
+
+    native = {}  # campaign_key -> (channel, platform, name)
+    spend = defaultdict(float)
+    google_spend = defaultdict(float)
+    for row in cost_daily:
+        if row["cost_grain"] == "campaign_day" and row["campaign_key"] != NO_CAMPAIGN:
+            native.setdefault(row["campaign_key"], (row["channel"], row["platform"], row.get("campaign_name")))
+            if in_window(row["date"]) and row["spend"] is not None:
+                spend[(row["date"], row["campaign_key"])] += row["spend"]
+        elif row["channel"] == "Google App Campaigns" and in_window(row["date"]) and row["spend"] is not None:
+            google_spend[(row["date"], row["platform"])] += row["spend"]
+    for name, platform in campaign_platform.items():
+        native.setdefault(campaign_key(None, name, aliases), ("Google App Campaigns", platform, name))
+    for row in google_period:
+        native.setdefault(campaign_key(None, row["campaign_name"], aliases),
+                          ("Google App Campaigns", row["platform"], row["campaign_name"]))
+
+    out = {}
+
+    def get(day, kind, key, channel, platform, name, source=None):
+        composite = (day, kind, key)
+        if composite not in out:
+            out[composite] = {"date": day, "kind": kind, "platform": platform, "channel_display": channel,
+                              "media_source_raw": source, "campaign_key": key, "campaign_name": name,
+                              "spend_eur": None, "attributed_users": 0, "inventories_created": 0,
+                              "inventories_signed": 0, "flags": []}
+        return out[composite]
+
+    for (day, key), value in spend.items():
+        channel, platform, name = native[key]
+        get(day, "campaign", key, channel, platform, name)["spend_eur"] = round(value, 6)
+
+    google_status = {}
+    for (day, platform), value in google_spend.items():
+        reports = [row for row in google_period if row["platform"] == platform
+                   and row["period_start"] <= day <= row["period_end"]]
+        names = {row["campaign_name"] for row in reports if row["spend"]}
+        if len(names) == 1:
+            key = campaign_key(None, next(iter(names)), aliases)
+            channel, _, name = native[key]
+            row = get(day, "campaign", key, channel, platform, name)
+            row["spend_eur"] = round(value, 6)
+            row["flags"].append("google_platform_spend_single_campaign")
+            google_status[(day, platform)] = None
+        else:
+            google_status[(day, platform)] = ("multi_campaign_unsplit" if names
+                                              else "campaign_report_not_available")
+            for name in names:
+                key = campaign_key(None, name, aliases)
+                get(day, "campaign", key, "Google App Campaigns", platform, native[key][2])
+
+    for group in attribution["groups"]:
+        day = group["date"]
+        if not in_window(day):
+            continue
+        status = (group["af_status"] or "").casefold()
+        if status == "organic":
+            row = get(day, "organic", "__organic__", "Organic", "unknown", "Organic", group["media_source_raw"])
+        elif not status:
+            row = get(day, "unattributed", "__unattributed__", "No AppsFlyer attribution", "unknown",
+                      "No AppsFlyer attribution")
+        else:
+            key = campaign_key(None, group["campaign_raw"], aliases)
+            if key in native:
+                channel, platform, name = native[key]
+                row = get(day, "campaign", key, channel, platform, name, group["media_source_raw"])
+            else:
+                row = get(day, "unmatched", key, channel_display(group["media_source_raw"])[0], "unknown",
+                          group["campaign_raw"] or "(no campaign)", group["media_source_raw"])
+                row["flags"].append("campaign_unmatched")
+        row["media_source_raw"] = row["media_source_raw"] or group["media_source_raw"]
+        for field, source_field in (("attributed_users", "new_users"),
+                                    ("inventories_created", "inventories_created"),
+                                    ("inventories_signed", "inventories_signed")):
+            row[field] += group[source_field]
+
+    for row in out.values():
+        flag = google_status.get((row["date"], row["platform"]))
+        if row["kind"] == "campaign" and row["channel_display"] == "Google App Campaigns" and flag:
+            row["spend_eur"] = None
+            row["flags"].append(flag)
+        if row["kind"] == "campaign" and row["spend_eur"] is None and not flag:
+            row["flags"].append("campaign_spend_not_available")
+        row["flags"] = sorted(set(row["flags"]))
+    return sorted(out.values(), key=lambda r: (r["date"], r["kind"], r["campaign_key"])), summary
 
 
 def _blank_row(date, platform, channel, key, is_paid):
@@ -1456,6 +1676,13 @@ def stage_analyze(config_path):
     estimated_credit_rows, estimated_credit_summary = estimate_credit_used(
         finalized, n.get("credit_used_observed", []), product_inventory_rows, date_end
     )
+    attribution = n.get("campaign_attribution") or {
+        "status": "not_available", "reason": "product_users_or_inventories_not_available",
+        "window": None, "groups": [], "coverage_rows": []}
+    campaign_rows, campaign_summary = campaign_inventory_rows(
+        attribution, n["cost_daily"], n["google_campaign_period"], config.get("campaign_platform", {}),
+        n.get("campaign_aliases", {}), config.get("campaign_attribution_start", CAMPAIGN_ATTRIBUTION_START),
+        date_end)
     result = {
         "run_date": run_date,
         "currency": "EUR",
@@ -1468,6 +1695,8 @@ def stage_analyze(config_path):
         "product_inventory_rows": product_inventory_rows,
         "estimated_credit_rows": estimated_credit_rows,
         "estimated_credit_summary": estimated_credit_summary,
+        "campaign_inventory_rows": campaign_rows,
+        "campaign_inventory_summary": campaign_summary,
         "purchase_daily_total_crosscheck": n["purchase_daily_total"],
         "counters": n["counters"],
         "lineage": n["lineage"],
@@ -1902,6 +2131,20 @@ summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand)}
 #summary-table-host tbody tr:nth-child(even) td{background:var(--surface-2)}
 #summary-table-host tbody tr:hover td{background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
 #summary-table-host tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--brand)}
+#campaign-inventory-host h3{font-size:13px;margin:16px 0 8px}
+#campaign-inventory-host .table-scroll{overflow-x:auto;border-radius:8px}
+#campaign-inventory-host table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:12px}
+#campaign-inventory-host th,#campaign-inventory-host td{padding:8px 12px;border-bottom:1px solid var(--line);
+  text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#campaign-inventory-host th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#ffffff;
+  background:#212430}
+#campaign-inventory-host th:first-child,#campaign-inventory-host td:first-child{text-align:left;position:sticky;left:0;
+  background:var(--surface);z-index:1}
+#campaign-inventory-host th:first-child{background:#212430}
+#campaign-inventory-host td:last-child{text-align:left;color:var(--muted)}
+.coverage-badge{display:inline-block;margin:0 0 4px;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600;
+  background:var(--brand-bg);color:var(--brand-dark);border:1px solid var(--line)}
+.coverage-badge.warn{background:var(--warn);border-color:var(--warn-line);color:var(--ink)}
 .source-name{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .metric-mixed{color:var(--mixed);font-weight:800}
 .empty{color:var(--muted);font-size:13px;padding:24px 0}
@@ -1982,6 +2225,8 @@ def build_dashboard(data, config):
             if str(row.get("channel_display", "")).casefold() != "user_referral"
         ],
         "estimated_credit_summary": data.get("estimated_credit_summary", {}),
+        "campaign_inventory_rows": data.get("campaign_inventory_rows", []),
+        "campaign_inventory_summary": data.get("campaign_inventory_summary", {}),
         "metric_coverage": data.get("metric_coverage", {}),
         "confirmed_purchase_rows": data.get("confirmed_purchase_rows", []),
     }, default=str).replace("</", "<\\/")
@@ -2054,6 +2299,11 @@ def build_dashboard(data, config):
 <div class='kpis' id='kpis'></div>
 <p class='data-status' id='purchase-reconciliation' hidden></p>
 <div class='grid'>{panels}</div>
+<section class='summary-section' id='campaign-inventory' aria-labelledby='campaign-inventory-title'>
+  <h2 id='campaign-inventory-title'>Cost per inventory by campaign</h2>
+  <p class='sub'>Owners attributed by AppsFlyer in BigQuery, all their inventories on activity date, against native spend of the same campaign and days. Measured from {html.escape(_long_date(data.get('campaign_inventory_summary', {}).get('attribution_start', CAMPAIGN_ATTRIBUTION_START)))} only; earlier days are not available, never zero. Follows Range and Platform; Source and Grain do not apply.</p>
+  <div id='campaign-inventory-host'></div>
+</section>
 <section class='summary-section' aria-labelledby='summary-title'>
   <h2 id='summary-title'>Performance by media source</h2>
   <p class='sub'>AppsFlyer-style summary for the active filters. Event columns sum daily unique users; they do not claim cross-day deduplication. Total ROI uses all active-source revenue against active paid spend.</p>

@@ -80,6 +80,36 @@ come peso e totale modellato per giorno × piattaforma × source),
 in forma leggibile da macchina), `lineage` (file, sha256, righe, timezone dichiarato),
 `counters` (duplicati, righe fuori scope), `notes` (es. `timezone_mismatch`).
 
+## Costo per inventory per campagna (2026-10-22)
+
+`daily_latest.json` contiene anche:
+
+- `campaign_inventory_rows`: grana giorno × `kind` × `campaign_key`, solo dentro la finestra
+  `[campaign_attribution_start, min(fine export users/inventory, date_end)]`. Campi `date`,
+  `kind` (`campaign` / `organic` / `unattributed` / `unmatched`), `platform`
+  (`unknown` fuori da `campaign`), `channel_display`, `media_source_raw`, `campaign_key`,
+  `campaign_name`, `spend_eur`, `attributed_users`, `inventories_created`,
+  `inventories_signed`, `flags`. Dentro la finestra i conteggi assenti sono zero misurati;
+  `spend_eur=None` = spend non misurato o non separabile, mai 0.
+- `campaign_inventory_summary`: `status`, `reason`, `attribution_start`, `window`,
+  `coverage_rows` (`date`, `new_users`, `new_users_with_af_id`, product-wide).
+
+`attributed_users` = utenti registrati quel giorno (`created_at` più antico) con quel gruppo
+AppsFlyer. Inventory: created sul `created_at` più antico, signed sul primo snapshot
+`finalized` (`updated_at`), attribuiti all'owner. Nessun CSV dedicato.
+
+Flag: `campaign_unmatched` (nome AF senza chiave nativa), `multi_campaign_unsplit` (più
+campagne Google con spend nel report che copre il giorno: spend `None`),
+`campaign_report_not_available` (nessun report campagne Google copre il giorno),
+`google_platform_spend_single_campaign` (spend piattaforma × giorno assegnato all'unica
+campagna con spend), `campaign_spend_not_available` (campagna nativa senza spend quel giorno).
+
+Dashboard: tabella campagna × (spend, attributed users, created, signed, €/created,
+€/signed) sul range ritagliato alla finestra, filtrata per Platform; Source e Grain non si
+applicano (totali di range). I rapporti usano solo righe con spend misurato. Organic,
+unattributed e unmatched in tabella separata senza costo, senza filtro Platform. Badge
+`af_id coverage` = `new_users_with_af_id / new_users` sul range, product-wide, warning sotto 80%.
+
 ## Garanzie di privacy
 
 Gli output sono aggregati. Ogni file scritto passa `privacy_scan`, che blocca il run se trova `AppsFlyer ID`, `customer user id`, `IDFA`, `IDFV`, `advertising id`, `android id`, `IMEI`, `ip address` o un indirizzo email. I record user-level restano nei checkpoint locali `.tmp/`, mai negli output.

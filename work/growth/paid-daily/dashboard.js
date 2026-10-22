@@ -11,6 +11,8 @@
   const estimatedCreditSummary = DATA.estimated_credit_summary || {};
   const metricCoverage = DATA.metric_coverage || {};
   const confirmedPurchases = DATA.confirmed_purchase_rows || [];
+  const campaignInventoryRows = DATA.campaign_inventory_rows || [];
+  const campaignInventorySummary = DATA.campaign_inventory_summary || {};
   const paidSources = new Set(
     rows.filter((row) => row.is_paid).map((row) => row.channel_display),
   );
@@ -1085,6 +1087,176 @@
     host.appendChild(table);
   }
 
+  // Campaign × activity-day rows from BigQuery AppsFlyer attribution, summed over the
+  // selected range clipped to the attribution window. Ratios use only rows whose native
+  // spend is measured, so numerator and denominator cover the same days.
+  function campaignInventoryView(rows, summary, bounds, platform) {
+    const start = summary.attribution_start || null;
+    if (summary.status !== "available" || !summary.window) {
+      return { status: "not_available", reason: summary.reason || "not_available", start };
+    }
+    const from = later(bounds.from || summary.window[0], summary.window[0]);
+    const to = earlier(bounds.to || summary.window[1], summary.window[1]);
+    if (from > to) {
+      return { status: "not_available", reason: "range_outside_attribution_window", start };
+    }
+    const inRange = rows.filter((row) => row.date >= from && row.date <= to);
+    const aggregate = (list) => {
+      const groups = new Map();
+      list.forEach((row) => {
+        const id = row.kind + "|" + row.campaign_key;
+        if (!groups.has(id)) groups.set(id, []);
+        groups.get(id).push(row);
+      });
+      return [...groups.values()].map((group) => {
+        const covered = group.filter((row) => num(row.spend_eur) !== null);
+        const coveredSpend = sumMeasured(covered.map((row) => row.spend_eur));
+        const first = group[0];
+        return {
+          kind: first.kind,
+          key: first.campaign_key,
+          name: first.campaign_name,
+          channel: first.channel_display,
+          platform: first.platform,
+          spend: coveredSpend,
+          users: sumMeasured(group.map((row) => row.attributed_users)),
+          created: sumMeasured(group.map((row) => row.inventories_created)),
+          signed: sumMeasured(group.map((row) => row.inventories_signed)),
+          costPerCreated: div(coveredSpend, sumMeasured(covered.map((row) => row.inventories_created))),
+          costPerSigned: div(coveredSpend, sumMeasured(covered.map((row) => row.inventories_signed))),
+          partialSpend: covered.length > 0 && covered.length < group.length,
+          flags: [...new Set(group.flatMap((row) => row.flags || []))].sort(),
+        };
+      });
+    };
+    const campaigns = aggregate(inRange.filter((row) => row.kind === "campaign"
+      && (platform === "all" || row.platform === platform)))
+      .sort((a, b) => (b.spend || 0) - (a.spend || 0) || String(a.name).localeCompare(String(b.name)));
+    const order = { organic: 0, unattributed: 1, unmatched: 2 };
+    const other = aggregate(inRange.filter((row) => row.kind !== "campaign"))
+      .sort((a, b) => order[a.kind] - order[b.kind] || String(a.name).localeCompare(String(b.name)));
+    const coverageRows = (summary.coverage_rows || []).filter((row) => row.date >= from && row.date <= to);
+    const newUsers = sumMeasured(coverageRows.map((row) => row.new_users));
+    const withId = sumMeasured(coverageRows.map((row) => row.new_users_with_af_id));
+    const share = div(withId === null ? null : withId * 100, newUsers);
+    return {
+      status: "available",
+      start,
+      from,
+      to,
+      clipped: Boolean(bounds.from && bounds.from < from),
+      campaigns,
+      other,
+      coverage: { newUsers, withId, pct: share, warn: share !== null && share < 80 },
+    };
+  }
+  // end campaignInventoryView
+
+  const CAMPAIGN_REASON = {
+    users_export_without_appsflyer_columns:
+      "Not available: the BigQuery users export in this run has no AppsFlyer columns (af_status, af_campaign…).",
+    product_users_or_inventories_not_available:
+      "Not available: this run has no BigQuery users or inventory export.",
+    no_days_since_attribution_start:
+      "Not available: the data in this run ends before campaign attribution starts",
+    range_outside_attribution_window:
+      "Not available for this range: campaign attribution is measured only from",
+  };
+
+  function campaignInventoryTable(view) {
+    const host = document.getElementById("campaign-inventory-host");
+    host.textContent = "";
+    if (view.status !== "available") {
+      const message = CAMPAIGN_REASON[view.reason] || "Not available.";
+      emptyState(host, view.reason === "range_outside_attribution_window"
+        || view.reason === "no_days_since_attribution_start"
+        ? `${message} ${view.start}. Earlier days are not available, not zero.` : message);
+      return;
+    }
+    const badge = document.createElement("p");
+    badge.className = "coverage-badge" + (view.coverage.warn ? " warn" : "");
+    badge.textContent = view.coverage.pct === null
+      ? `af_id coverage: no new users between ${view.from} and ${view.to}.`
+      : `af_id coverage: ${pct(view.coverage.pct)} of ${int(view.coverage.newUsers)} new users `
+        + `(${view.from} → ${view.to}, product-wide)`
+        + (view.coverage.warn ? " · below 80%: campaign counts are understated." : ".");
+    host.appendChild(badge);
+    if (view.clipped) {
+      const note = document.createElement("p");
+      note.className = "sub";
+      note.textContent = `Range clipped to ${view.from} → ${view.to}: days before ${view.start} are not available.`;
+      host.appendChild(note);
+    }
+    const columns = [
+      { label: "Campaign", key: "name" },
+      { label: "Platform", key: "platform", format: (value) => (value && value !== "unknown" ? value : "—") },
+      { label: "Spend", key: "spend", format: eur },
+      { label: "Attributed users", key: "users", format: int },
+      { label: "Inventory created", key: "created", format: int },
+      { label: "Inventory signed", key: "signed", format: int },
+      { label: "Cost / created", key: "costPerCreated", format: eur },
+      { label: "Cost / signed", key: "costPerSigned", format: eur },
+      { label: "Flags", key: "flags", format: (value) => (value.length ? value.join(", ") : "—") },
+    ];
+    const table = (title, list, emptyMessage) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-scroll";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      host.appendChild(heading);
+      if (!list.length) {
+        emptyState(wrap, emptyMessage);
+        host.appendChild(wrap);
+        return;
+      }
+      const element = document.createElement("table");
+      const head = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      columns.forEach((column) => {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = column.label;
+        headRow.appendChild(cell);
+      });
+      head.appendChild(headRow);
+      const body = document.createElement("tbody");
+      list.forEach((item) => {
+        const line = document.createElement("tr");
+        columns.forEach((column) => {
+          const cell = document.createElement("td");
+          if (column.key === "name") {
+            const wrapper = document.createElement("span");
+            wrapper.className = "source-name";
+            const swatch = document.createElement("i");
+            swatch.style.background = colorOf(item.channel);
+            const text = document.createElement("span");
+            text.textContent = item.name || item.key;
+            wrapper.append(swatch, text);
+            cell.appendChild(wrapper);
+          } else {
+            cell.textContent = column.format(item[column.key]);
+          }
+          if (column.key === "spend" && item.partialSpend) cell.textContent += " *";
+          line.appendChild(cell);
+        });
+        body.appendChild(line);
+      });
+      element.append(head, body);
+      wrap.appendChild(element);
+      host.appendChild(wrap);
+    };
+    table("Paid campaigns", view.campaigns,
+      "No paid campaign with spend or attributed inventory in this range and platform.");
+    table("Without cost · Organic, no AppsFlyer attribution, unmatched campaigns", view.other,
+      "No organic, unattributed or unmatched inventory in this range.");
+    const foot = document.createElement("p");
+    foot.className = "sub";
+    foot.textContent = "Cost columns use only days where the campaign's native spend is measured (* = some days without spend). "
+      + "Google Android spend is the platform total, valid only while the campaign report shows a single campaign with spend. "
+      + "The second table ignores the Platform filter: these rows carry no platform. Activity date, not install cohort.";
+    host.appendChild(foot);
+  }
+
   function render() {
     const list = filtered();
     const dateRows = dateFiltered();
@@ -1453,6 +1625,9 @@
       tooltipSeries: inventoryTooltip,
     });
 
+    campaignInventoryTable(campaignInventoryView(
+      campaignInventoryRows, campaignInventorySummary, selectedBounds(), state.platform,
+    ));
     summaryTable(list, visibleProductInventories, paidRowsAllSources);
   }
 

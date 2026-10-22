@@ -18,7 +18,7 @@ Ogni sorgente è dichiarata nel manifest (`--config`) con path assoluto fuori da
 | Impression store, giornaliere | `store_impressions[]` = `path` + `source` + `platform` + `timezone` | `Date` + `Total impressions`, componenti `Total impressions (Per interval, Daily): …` o `Impressions` | Play Console Statistics (`Google Play Store`, Android) / App Store Connect Analytics (`App Store`, iOS). Le componenti Play traffic-source vengono sommate; click, visitor e page view non sono alias |
 | Reach Google Play, giornaliera | `google_play_device_impressions.path` + `timezone` | `Date` + componenti `Device impressions (Per interval, Daily): …` | Play Console Statistics. Dispositivi unici per giorno e traffic source, serie separata dalle impression totali. Componenti non sommate; Week/Month = somma delle misure giornaliere (device-days), non unici di periodo |
 | Inventory Product/BI | `product_inventories.path` + `timezone` | `id, owner_id, status, deleted, created_at, updated_at, processingDate` | BigQuery export snapshot. Gli ID servono solo alla deduplica locale e non raggiungono output/dashboard |
-| Utenti Product/BI per coorti | `product_users.path` | `id, email, created_at, updated_at, deleted_at, unlimited, role, processingDate` | storia snapshot completa da `souscritoo-1343.edl_tables.preprocessed_edl_users`; solo aggregati negli output |
+| Utenti Product/BI per coorti | `product_users.path` | `id, email, created_at, updated_at, deleted_at, unlimited, role, processingDate` + **opzionali** `af_id, af_status, af_media_source, af_campaign, af_install_time` (`af_attribution_received_at` accettata, non usata) | storia snapshot completa da `souscritoo-1343.edl_tables.preprocessed_edl_users`; solo aggregati negli output. Senza le colonne `af_*` la vista per campagna è `not_available` (nessun crash) |
 
 ## Autorità delle fonti
 
@@ -138,3 +138,29 @@ Fonte: [Google Play Console, definizioni delle metriche](https://support.google.
 - Fonte inventory: `souscritoo-1343.edl_tables.preprocessed_edl_inspection_reports`.
   Preservare tutti gli stati e snapshot storici. La prima firma si deduplica prima
   di applicare il cutoff eventi; una registrazione vecchia può firmare nel nuovo range.
+
+## Attribution AppsFlyer in BigQuery (revisione 2026-10-22)
+
+`preprocessed_edl_users` espone `af_id, af_status, af_media_source, af_campaign,
+af_install_time, af_attribution_received_at`, popolati di fatto dal **2026-10-21**
+(prima copertura af_id ~1%). Il manifest può dichiarare `campaign_attribution_start`
+(default `2026-10-21`); prima di quella data la vista per campagna è `not_available`,
+mai zero, e non si mescola con il modello per quota install.
+
+- Ogni utente prende i valori `af_*` del suo snapshot attribuito più recente
+  (`processingDate`, poi `updated_at`). `af_status` vuoto = nessuna attribution.
+- `af_id` è un identificativo device: viene solo testato per presenza, in ingest. Né
+  `af_id` né `id`/`owner_id` raggiungono checkpoint successivi o output.
+- Owner assente dallo storico utenti → riga "No AppsFlyer attribution".
+- Join nomi: `campaign_key(None, af_campaign, aliases)` contro le chiavi native (ID Apple
+  via alias dal preambolo, nomi Google da `campaign_platform`/report campagne). Nessun
+  fuzzy matching: senza match → riga `unmatched` + flag `campaign_unmatched`.
+
+Query di export (storia completa, solo duplicati esatti rimossi):
+
+```sql
+SELECT DISTINCT
+  id, email, role, created_at, updated_at, deleted_at, unlimited, processingDate,
+  af_id, af_status, af_media_source, af_campaign, af_install_time, af_attribution_received_at
+FROM `souscritoo-1343.edl_tables.preprocessed_edl_users`;
+```

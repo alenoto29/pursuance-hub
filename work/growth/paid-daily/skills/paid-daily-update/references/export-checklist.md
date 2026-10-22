@@ -98,6 +98,7 @@ Tre trappole che la skill intercetta:
 | App Store Connect | Analytics → `Impressions` → export giornaliero | il preambolo Name/Start/End è accettato |
 | Meta Ads Manager | breakdown giornaliero + `Impression device`, spend, impression, link click | device aggregati a campagna × giorno; `Results` non vale come install senza indicator |
 | BigQuery | export snapshot inventories con `id, owner_id, status, deleted, created_at, updated_at, processingDate` | resta fuori dal repo; ID usati solo per deduplica locale |
+| BigQuery users | `SELECT DISTINCT id, email, role, created_at, updated_at, deleted_at, unlimited, processingDate, af_id, af_status, af_media_source, af_campaign, af_install_time, af_attribution_received_at FROM souscritoo-1343.edl_tables.preprocessed_edl_users` | fuori dal repo (PII + af_id device); senza colonne `af_*` la vista costo per inventory per campagna resta `not_available` |
 
 I quattro sample sono stati validati il 25 agosto e sono required come sorgenti (anche
 storiche, con copertura dichiarata e riuso autorizzato). Device Play è una sorgente

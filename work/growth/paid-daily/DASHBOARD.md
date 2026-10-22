@@ -92,6 +92,34 @@ firmatari. Gli esclusi sono esplicitati nel bridge; D7 203/918, D30 192/698.
 Il modello credit used riconcilia 478 signed BQ sulla finestra 24 luglio–4 ottobre,
 contro 466 osservati AF. Queste stime non sono attribution user-level.
 
+## Aggiornamento 2026-10-22 — costo per inventory per campagna
+
+Spec chiusa con Alessandro (grill 2026-10-22). Nuova sezione Daily **Cost per inventory
+by campaign**, sotto il pannello costi inventory. Fonte: colonne AppsFlyer di
+`souscritoo-1343.edl_tables.preprocessed_edl_users` (`af_id, af_status, af_media_source,
+af_campaign, af_install_time`), popolate di fatto dal **21 ottobre 2026** (1–19 ott: 3
+utenti su 253 con af_id; 21 ott: 8 su 9). Valori osservati: `googleadwords_int` /
+`EDL- Playstore`, `Apple Search Ads` / `EDL - max click` e `EDL - FR - Discovery`, Organic.
+
+- Owner con `af_campaign` → **tutti** i suoi inventory. `cost / created` e `cost / signed`
+  su activity date contro lo spend nativo degli stessi giorni. Niente coorte install (fase 2).
+- Prima del 21 ottobre: `not_available`, mai 0, mai mescolato col modello per quota install.
+- Apple = spend nativo campagna × giorno. Google = spend piattaforma × giorno assegnato
+  alla campagna solo se il report campagne che copre il giorno ne mostra **una** con spend;
+  altrimenti `None` + `multi_campaign_unsplit`. Google iOS e Meta in pausa.
+- Join nomi via `campaign_key()` + alias, niente fuzzy: nome non riconosciuto →
+  `campaign_unmatched`. `EDL - FR - Discovery` richiede il suo export Apple daily.
+- Organic e `af_status` nullo in tabella separata, senza costo. Badge `af_id coverage`
+  (% nuovi utenti con af_id nel range, product-wide), warning sotto l'80%.
+- Privacy: af_id solo testato per presenza in ingest; nessun ID utente/device esce
+  da `parse_campaign_attribution()`.
+
+Stato al 22 ottobre: l'export users del 14 ottobre non ha colonne `af_*` e i dati finiscono
+al 13 → la sezione mostra `not_available`. Serve riesportare users con la query in
+`references/input-contracts.md` § Attribution AppsFlyer e un run con `date_end` ≥ 21 ottobre.
+Test: `tests/test_campaign_inventory.py` (12). Fonte: dialogo con Alessandro e schema BQ
+verificato il 2026-10-22.
+
 ## Stato verificato al 2026-08-25 (storico)
 
 L'ultimo output locale è stato generato il 25 agosto con dati fino al 23 agosto, ultimo
@@ -139,6 +167,7 @@ vengono mostrati finché Apple/AppsFlyer non chiudono lo stesso giorno.
 | Credit used osservati | AppsFlyer widget source × activity date | solo controllo di copertura contro BigQuery; le source non entrano nel modello |
 | Inventory create/signed e first-time signed users | BigQuery `bq_inventories` | inventory deduplicate per ID; owner contato una volta sulla prima firma; nessuna attribution source/platform |
 | Organic | AppsFlyer | nessuna controparte nativa |
+| Campagna AppsFlyer per utente/owner | BigQuery `preprocessed_edl_users.af_*` | dal 2026-10-21; prima `not_available`; solo aggregati per giorno × campagna |
 | Crediti Product/BI, origine credito, ruolo | Product/BI | fuori pipeline; AppsFlyer sottostima e non distingue welcome/referral/purchased |
 
 Riferimenti ufficiali per le store impression:
@@ -196,6 +225,11 @@ Riferimenti ufficiali per le store impression:
   install, non l'activity date osservata dei credit used. Il pannello calcola e mostra il
   rapporto solo per le source paid; Organic ed email restano fuori dal grafico.
 
+- `Cost / created inventory by campaign = spend nativo campagna / inventory create degli owner
+  attribuiti a quella campagna`; `Cost / signed inventory by campaign` idem sul primo
+  snapshot `finalized`. Somma di range (Source e Grain non si applicano), Platform sì;
+  numeratore e denominatore solo sui giorni campagna con spend misurato.
+
 ## File che contano
 
 | File | Responsabilità |
@@ -208,6 +242,7 @@ Riferimenti ufficiali per le store impression:
 | `references/output-schema.md` | colonne e semantica degli output |
 | `skills/paid-daily-update/SKILL.md` | download → classify → test → pipeline → deploy → Access gate |
 | `tests/test_pipeline.py` | regressioni numeriche, privacy e HTML |
+| `tests/test_campaign_inventory.py` | attribution BQ per campagna: ingest, join spend, runtime JS |
 
 `outputs/`, `.tmp/`, `.wrangler/` ed export sono locali e gitignored. Non editare mai
 `outputs/dashboard.html`: si rigenera. `outputs/index.html` è un alias identico
@@ -235,3 +270,5 @@ nel run corrente le due pagine sono generate dal medesimo cutoff della Daily.
 4. Allineare il timezone Partners Android a Europe/Paris.
 5. Collegare Product/BI per origine credito e ruolo; fino ad allora
    `credit_used` AppsFlyer è un osservato parziale.
+6. Costo per inventory per campagna: riesportare users con colonne `af_*`; fase 2 =
+   coorte install (`af_install_time`); adset/keyword dipendono da data engineering.
