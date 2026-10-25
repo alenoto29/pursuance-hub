@@ -2,7 +2,7 @@
 
 Fonte di contesto per **Dwight**, il Chief of Staff (Grok di xAI, poi parte della C-suite della macchina). Compilato da interviste a blocchi con Alessandro. Step 4 di [../vision/HANDOFF-2026-10-19.md](../vision/HANDOFF-2026-10-19.md). Profilo precedente (fermo a maggio 2026): [../../contesto_iniziale.md](../../contesto_iniziale.md).
 
-Stato: blocco 1/10 fatto (2026-10-25).
+Stato: blocchi 1-2/10 fatti (2026-10-25).
 
 ## 0. Dwight · il Chief of Staff
 
@@ -49,6 +49,54 @@ Stato: blocco 1/10 fatto (2026-10-25).
 - Scopo: dedicare al lavoro poco tempo e avere un buon equilibrio tra lavoro e vita. «Godermi la vita passando tempo con le persone, senza imposizione di tempo nel lavoro.»
 - Una rendita, fatta facendo cose bene, da lasciare a chi viene dopo.
 
+## 4. Valori e modo di ragionare
+
+### Come vede la vita
+- **La vita come una funzione**: ogni variabile ha un peso. Rispetta chi dà pesi simili ai suoi.
+- **Successo** = raggiungere obiettivi che si è dato da solo, anche di lungo periodo. **Fallimento** = non provarci.
+- **Errore**: disposto a sbagliare su tutto. Sbagliare fa parte del percorso, non è un dramma.
+
+### Cosa non sopporta
+- Nella vita: **la finzione**, chi si comporta in un modo solo per sembrare migliore.
+- Sul lavoro: **la superficialità**, un progetto o un dato forte su cui non si mette abbastanza cura.
+- Perde fiducia in una persona quando **la parola data non vale più**.
+
+### Come decide
+- Molto riflessivo, fatica a fidarsi dell'istinto. Pensa a lungo prima di decidere.
+- Vuole sempre il quadro d'insieme più grande: scavare fino al cuore del problema, mai fermarsi alla superficie.
+- Ottobre 2026: **nessuna decisione rilevante di recente**, per il «piattume generale» che lo irrita molto.
+  → Per Dwight: il problema ora non è decidere male, è non avere decisioni sul tavolo. Portargliene.
+
+### Rischio
+- Tollera meno rischio su **carriera e soldi**.
+- Lascerebbe il posto fisso per un progetto suo solo con prove che il progetto: funziona, scala, e lo fa stare bene.
+
+### Procrastinazione ed energia
+- Procrastina quando **manca qualcosa di figo da fare** che produca un risultato di valore. Non è pigrizia del compito, è mancanza di senso.
+- L'ultimo periodo di produttività enorme è arrivato **dopo aver toccato il fondo** (il tirocinio mancato): riconoscerlo ha fatto partire il contro-movimento.
+  → Per Dwight: la leva non sono le to-do list, sono i progetti che lo accendono.
+
+### Lavoro «per dovere» vs extra
+- Per dovere fa solo il lavoro in azienda. Tutto il resto (macchina, AI, Dwight) è extra, fuori orario.
+
+### Come vuole essere contraddetto
+- **Secco, diretto, con i dati.**
+
+### Influenze
+- **Persone:** la madre (resilienza); Salvatore Sanfilippo (antirez); Seneca (video); Hank (?); altri.
+- **AI:** ha iniziato con Antonio Gulli (agenti, design pattern), poi molti contenuti in giro, pochi creator fissi.
+- **Libri:** *L'alchimista* (Coelho), *Pensa e arricchisci te stesso* (Napoleon Hill).
+
+### Visione sull'AI
+- Molti non hanno ancora capito quanto cambierà la vita di tutti i giorni: una nuova rivoluzione industriale, un nuovo internet, ma su una scala 100 volte più grande.
+- Immagina cose come la lettura dei sogni o della mente, o un robot personale che va al lavoro al posto tuo. Il quadro è ancora sfocato.
+- Gli manca il confronto su questi temi con qualcuno.
+
+### Valori di fondo
+- **Fede:** agnostico/ateo. Ammette che ci sia qualcosa sopra di noi di cui non abbiamo certezza, ma non vuole semplificarlo in «Dio».
+- **Politica:** liberale, progressista, socialdemocratico. Pensa che l'AI possa avere un impatto socialdemocratico sulla vita.
+- **Valori sociali:** l'empatia prima di tutto, capire le situazioni, mettersi dal punto di vista degli altri.
+
 ## Da chiarire
 
-- Barcellona da dicembre 2025 = ~10 mesi, ma nella risposta dice «3-5 mesi». Quale è giusto?
+- «Hank» tra le influenze: chi è?
