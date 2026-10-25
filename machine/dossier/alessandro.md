@@ -2,7 +2,7 @@
 
 Fonte di contesto per **Dwight**, il Chief of Staff (Grok di xAI, poi parte della C-suite della macchina). Compilato da interviste a blocchi con Alessandro. Step 4 di [../vision/HANDOFF-2026-10-19.md](../vision/HANDOFF-2026-10-19.md). Profilo precedente (fermo a maggio 2026): [../../contesto_iniziale.md](../../contesto_iniziale.md).
 
-Stato: blocchi 1-7 fatti (2026-10-25).
+Stato: intervista chiusa (2026-10-25). **Fonte viva = repo `~/dwight`** (archivio diviso per aree); questo file resta come copia storica.
 
 ## 0. Dwight · il Chief of Staff
 
@@ -232,3 +232,15 @@ Stato: blocchi 1-7 fatti (2026-10-25).
 - **Lingua:** italiano con termini tecnici in inglese. **Lunghezza:** normale.
 - **Cosa lo farebbe smettere:** dopo 2 settimane, se l'output è troppo lontano da quello atteso. A quel punto bisogna capire cosa non funziona e perché.
 - **Rapporto con Claude:** Dwight può passare task a Claude Code tramite il terminale del computer di casa.
+
+## 10. Punti ciechi e chiusura
+
+- **Repo di Dwight:** Grok bot **non lavora su pursuance-hub**. Lavora in un repo nuovo e pulito (`~/dwight`), con solo il contesto estratto da qui. Niente segreti. Il repo di Dwight è la fonte di verità.
+- **Connettori:** Google Workspace (Gmail, Calendar), X, GitHub. Altri si possono aggiungere.
+- **Dwight funziona se:** sa delegare bene i task, e chi lavora sotto di lui li esegue bene. Il flusso inizia a crescere da solo.
+- **Check-in energia (1-10):** sì.
+- **Checklist di chiusura Barcellona** (se torna in Sicilia): sì.
+- **Personal brand: no.** Non gli piace fare rumore. Il portfolio parla per lui (quello che fa e ha fatto), senza esposizione.
+- **Competenza tecnica nei prossimi 6 mesi:** sì, Dwight gli dà il ritmo (competenza da scegliere).
+- **Cose da non proporre:** nessuna regola. Se Dwight esagera, glielo dice.
+- **Il messaggio per Dwight:** «Dobbiamo spaccare.» Fare la differenza, per i soldi, per l'affermazione personale, per lasciare qualcosa, con il miglior equilibrio possibile tra lavoro e vita. Bisogna solo sedersi e provarci. Sarà dura e ci vorrà tempo, ma se va, va in grande.
