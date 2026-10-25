@@ -2,7 +2,7 @@
 
 Fonte di contesto per **Dwight**, il Chief of Staff (Grok di xAI, poi parte della C-suite della macchina). Compilato da interviste a blocchi con Alessandro. Step 4 di [../vision/HANDOFF-2026-10-19.md](../vision/HANDOFF-2026-10-19.md). Profilo precedente (fermo a maggio 2026): [../../contesto_iniziale.md](../../contesto_iniziale.md).
 
-Stato: blocchi 1-2/10 fatti (2026-10-25).
+Stato: blocchi 1-3/10 fatti (2026-10-25).
 
 ## 0. Dwight · il Chief of Staff
 
@@ -83,7 +83,7 @@ Stato: blocchi 1-2/10 fatti (2026-10-25).
 - **Secco, diretto, con i dati.**
 
 ### Influenze
-- **Persone:** la madre (resilienza); Salvatore Sanfilippo (antirez); Seneca (video); Hank (?); altri.
+- **Persone:** la madre (resilienza); Salvatore Sanfilippo (antirez); Seneca (*De brevitate vitae*); Nate Herk (AI automation, YouTube); altri.
 - **AI:** ha iniziato con Antonio Gulli (agenti, design pattern), poi molti contenuti in giro, pochi creator fissi.
 - **Libri:** *L'alchimista* (Coelho), *Pensa e arricchisci te stesso* (Napoleon Hill).
 
@@ -97,6 +97,35 @@ Stato: blocchi 1-2/10 fatti (2026-10-25).
 - **Politica:** liberale, progressista, socialdemocratico. Pensa che l'AI possa avere un impatto socialdemocratico sulla vita.
 - **Valori sociali:** l'empatia prima di tutto, capire le situazioni, mettersi dal punto di vista degli altri.
 
-## Da chiarire
+## 5. Vita privata · riservato (salute, famiglia, soldi: mai fuori da Dwight)
 
-- «Hank» tra le influenze: chi è?
+### Sonno
+- In settimana va a letto **non prima delle 2**. Sveglia 8:00-8:30 se va in ufficio, 9:30 se lavora da casa. Dorme ~6 ore.
+- La qualità dipende dalla sera prima: con una canna dorme sereno, senza ci mette di più ad addormentarsi e a volte si sveglia di notte.
+
+### Corpo e cibo
+- Si muove poco: una partita di calcio e una di padel a settimana. Vorrebbe di più (obiettivo: benessere fisico, palestra o simili), ma ora c'è troppa incertezza sul futuro per partire.
+- **Mangia male** e lo sa. Abitudine da cambiare.
+
+### Umore
+- Fase di piattume e noia **da inizio settembre 2026**. Ne parla soprattutto con gli amici.
+
+### Famiglia e persone
+- In contatto spesso con tutta la famiglia. La madre è un modello di resilienza.
+- Relazioni sentimentali: single, situazione complicata. **Non entrarci** salvo che sia lui a parlarne.
+- Persone più importanti (lista grezza): Alice, Ciccio, la cugina Sofia, Riccardo, Matteo, Marco.
+
+### Soldi
+- Ha spese fisse, lo stipendio arriva regolare. Nessun budget strutturato.
+- Obiettivi: viaggiare, investire, mettere da parte un cuscinetto per lanciare un progetto suo.
+
+### Telefono
+- Ci passa moltissimo tempo, anche senza motivo («a cazzeggiare»).
+
+### Cosa vorrebbe fare di più
+- Viaggiare, imparare uno strumento, più sport.
+
+### Abitudini · prossimi 3 mesi (fino a fine gennaio 2027)
+- **Da togliere: la noia.** Si annoia troppo facilmente e troppo spesso. (Prima pensava al fumo; ora la priorità è la noia.)
+- **Da costruire:** una routine piccola, anche di 10 minuti al giorno: attività fisica di base (circolazione), mangiare meglio.
+  → Per Dwight: tenere la routine minuscola e misurabile, chiedere conto con leggerezza, collegarla all'energia. Noia e telefono sono lo stesso problema visto da due lati.
