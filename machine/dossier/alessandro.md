@@ -2,7 +2,7 @@
 
 Fonte di contesto per **Dwight**, il Chief of Staff (Grok di xAI, poi parte della C-suite della macchina). Compilato da interviste a blocchi con Alessandro. Step 4 di [../vision/HANDOFF-2026-10-19.md](../vision/HANDOFF-2026-10-19.md). Profilo precedente (fermo a maggio 2026): [../../contesto_iniziale.md](../../contesto_iniziale.md).
 
-Stato: blocchi 1-4/10 fatti (2026-10-25).
+Stato: blocchi 1-5/10 fatti (2026-10-25).
 
 ## 0. Dwight · il Chief of Staff
 
@@ -148,4 +148,33 @@ Stato: blocchi 1-4/10 fatti (2026-10-25).
 
 ### Cose aperte
 1. **Decisione su licenziamento, lunedì 26/10/2026.**
-2. **Ricerca di un nuovo lavoro** (necessaria se lo mandano via, utile comunque). Base già fatta in `find-job/` (posizionamento LinkedIn bloccato il 2026-07-01: «marketer che costruisce sistemi di AI automation», ruoli target AI Automation Engineer / MarTech, nessuna metrica inventata).
+2. **Ricerca di un nuovo lavoro** (vedi § 7; necessaria se lo mandano via, utile comunque). Base già fatta in `find-job/` (posizionamento LinkedIn bloccato il 2026-07-01: «marketer che costruisce sistemi di AI automation», ruoli target AI Automation Engineer / MarTech, nessuna metrica inventata).
+
+## 7. Carriera e piano B (fine ottobre 2026)
+
+### Scenari dopo il 26/10
+- **Se lo tengono:** la ricerca di lavoro continua lo stesso. Cambia l'impegno in azienda: non vuole restare fermo come in queste settimane, vuole lavorare davvero.
+- **Se lo mandano via:** uscita probabile **verso metà novembre**. Buonuscita piccola. Con stipendio finale + risparmi regge **2-3 mesi**.
+  - Si sposta ovunque in Europa per un lavoro. Barcellona non è un vincolo.
+  - Se non trova nulla: **torna in Sicilia**, con la possibilità di lavorare a «Cosimil» (?) mentre cerca.
+
+### Posizionamento (cambiato rispetto a `find-job/positioning-lock.md`)
+- **«AI Automation Engineer» non regge:** anche le posizioni entry level chiedono una laurea STEM.
+- **Nuova idea:** vendere quello che ha costruito per sé. Il messaggio: «Lavoro sulle automazioni su larga scala. Mi sono costruito la mia agenzia di AI (Grok bot, la macchina…) e conta quello che produce e quanto rende, non il codice in sé.»
+- **Aziende:** qualsiasi, purché **non corporate**. Ideale: un prodotto AI forte e scalabile nel lungo periodo.
+- **Stipendio minimo:** dipende dal ruolo. Entry level SEO: circa 27k di RAL. Internship in automazioni o GTM engineer: disposto a prendere poco.
+
+### Stato della ricerca
+- LinkedIn e CV aggiornati. Candidature inviate: **zero risposte**.
+- Nessun contatto che possa presentarlo.
+- **Vuole cambiare metodo:** meno candidature, più **outreach mirato e costante su LinkedIn**, ognuno con qualcosa di pronto e tangibile. Il messaggio: «Non ci conosciamo. Ho visto cosa fate. Ho costruito questa cosa che secondo me vi porterebbe valore. Parliamone.» Dubbio: non sa quanto sia ben visto.
+  → Per Dwight: qui può aiutare davvero (lista target, ritmo, una prova costruita per ogni azienda, follow-up). Va fatto **fuori da Papernest**.
+- Freelance/consulenza: non ancora, è presto.
+- Nessuna scadenza personale.
+
+### Paure e opportunità
+- Lo preoccupa soprattutto **l'incertezza**.
+- Ma vede spazio: (1) il mondo è pieno di persone che fanno cose che non vogliono fare e non sanno come ottimizzarsi la vita; (2) la gente passa sempre più tempo sul telefono a consumare contenuti, e dietro quel consumo c'è sempre qualcuno che ci guadagna.
+
+### Medio termine (1-3 anni)
+- Fare l'impiegato è un ponte. Se qualcosa di suo cammina sulle sue gambe, stabile, il sogno è **lavorare in proprio**.
