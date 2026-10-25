@@ -2,7 +2,7 @@
 
 Fonte di contesto per **Dwight**, il Chief of Staff (Grok di xAI, poi parte della C-suite della macchina). Compilato da interviste a blocchi con Alessandro. Step 4 di [../vision/HANDOFF-2026-10-19.md](../vision/HANDOFF-2026-10-19.md). Profilo precedente (fermo a maggio 2026): [../../contesto_iniziale.md](../../contesto_iniziale.md).
 
-Stato: blocchi 1-5/10 fatti (2026-10-25).
+Stato: blocchi 1-6/10 fatti (2026-10-25).
 
 ## 0. Dwight · il Chief of Staff
 
@@ -178,3 +178,41 @@ Stato: blocchi 1-5/10 fatti (2026-10-25).
 
 ### Medio termine (1-3 anni)
 - Fare l'impiegato è un ponte. Se qualcosa di suo cammina sulle sue gambe, stabile, il sogno è **lavorare in proprio**.
+
+## 8. Progetti personali e la macchina
+
+### Mappa progetti (2026-10-25)
+| Progetto | Stato | Nota |
+|---|---|---|
+| **Grok bot / Dwight** | **attivo, priorità** | Base del nuovo sistema |
+| Studio (`machine/agent-workspace/`) + harness | vivo a metà | Grok bot lo rimpiazza: da ripulire, tenendo il pensiero di prodotto dietro |
+| Clipping (`machine/clipping-harness/`) | in pausa | Troppo piccolo rispetto all'obiettivo finale |
+| NTL | in pausa, non morto | |
+| War room Italia | in pausa, non morto | |
+
+### La macchina tra 3 mesi (fine gennaio 2027): cosa vuol dire «funziona»
+- **Non serve stare al computer.** Il computer resta acceso a casa e lui non deve esserci davanti.
+- Alessandro manda pensieri, strategie e opinioni a Grok bot. Dietro, un sistema con contesto, strumenti, informazioni e processi così rodati che **l'output è prevedibile**. Si può migliorare, ma funziona.
+- Al computer ci si siede solo per il lavoro tecnico o di produzione.
+- **Ruolo di Claude:** domanda aperta. Idea: far girare Claude Code nel terminale del computer, comandato da Grok bot.
+
+### AI agency
+- **Prima il sistema, poi i progetti.** Se la base non è solida, nessun progetto sopra lo sarà.
+- Direzione: agenzia, probabilmente di **marketing**. Clienti: servizi per altri, trovati con l'outreach.
+- Le idee del § 7 (persone che fanno cose che non vogliono fare; economia dell'attenzione) sono solo intuizioni. Manderà transcript YouTube per avere altri punti di vista.
+- Primo progetto che porta soldi: non lo sa. Ogni idea ha processi da testare, capire e analizzare prima di avere un riscontro.
+
+### Tempo e soldi
+- **Se resta in Papernest:** ~10 ore a settimana fuori dal lavoro.
+- **Se torna in Sicilia:** molto più tempo libero.
+- Abbonamenti: Claude 20 €/mese, Grok 30 €/mese, ChatGPT in pausa (un mese gratis su due account). Pensava di mettere qualcosa su «X field» (?).
+
+### Cosa lo blocca
+- **Passività totale in questo momento**: manca la voglia di sedersi al computer e fare.
+- Se resta in Papernest è più stimolato: andare al lavoro gli dà struttura.
+
+### Il progetto da mostrare per il lavoro
+- **Grok bot / il sistema stesso è la prova per l'outreach.** Posizionamento: «Mi occupo di AI e automazione [nel marketing]. Ho costruito questo sistema: ecco cosa fa, che potenza di fuoco ha, quali processi sono già pronti.» L'etichetta «AI e marketing» non gli piace del tutto, ma la ritiene giusta.
+
+### Come vuole che Dwight tenga la memoria
+- **Un archivio suo, ben architettato**: ogni cartella copre un aspetto della persona, così Dwight richiama le cose giuste al momento giusto. (→ questo dossier va diviso per cartelle quando si porta su Grok.)
