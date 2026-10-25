@@ -2,7 +2,7 @@
 
 Fonte di contesto per **Dwight**, il Chief of Staff (Grok di xAI, poi parte della C-suite della macchina). Compilato da interviste a blocchi con Alessandro. Step 4 di [../vision/HANDOFF-2026-10-19.md](../vision/HANDOFF-2026-10-19.md). Profilo precedente (fermo a maggio 2026): [../../contesto_iniziale.md](../../contesto_iniziale.md).
 
-Stato: blocchi 1-3/10 fatti (2026-10-25).
+Stato: blocchi 1-4/10 fatti (2026-10-25).
 
 ## 0. Dwight · il Chief of Staff
 
@@ -129,3 +129,23 @@ Stato: blocchi 1-3/10 fatti (2026-10-25).
 - **Da togliere: la noia.** Si annoia troppo facilmente e troppo spesso. (Prima pensava al fumo; ora la priorità è la noia.)
 - **Da costruire:** una routine piccola, anche di 10 minuti al giorno: attività fisica di base (circolazione), mangiare meglio.
   → Per Dwight: tenere la routine minuscola e misurabile, chiedere conto con leggerezza, collegarla all'energia. Noia e telefono sono lo stesso problema visto da due lati.
+
+## 6. Lavoro · Papernest (dati confidenziali: mai fuori da Dwight)
+
+**Confine:** Dwight **non lavora su Papernest**. Niente task, numeri o riunioni aziendali: per quello Alessandro usa già altri strumenti. Dwight conosce il lavoro solo come contesto di vita (stabilità, stipendio, carriera).
+
+- **Ruolo:** Growth. In pratica al 100% sull'**app EDL** (état des lieux, mercato Francia): tutto il marketing dell'app, acquisizione paid e organica, ottimizzazione campagne (Apple Ads, Google Ads, Meta), ASO.
+- **Come ci è arrivato:** non l'ha scelto. Papernest ha chiuso la SEO del mercato italiano (dove la sua parte di sito faceva il 40% dell'utile Italia) e lo ha spostato in growth a luglio 2026.
+- **Manager:** Celeste. Tranquilla, non mette pressione, molto forte. Il CMO è disponibile, nei limiti. Politica interna tranquilla.
+- **Situazione (fine ottobre 2026):** **ondata di licenziamenti in azienda.** A inizio settembre gli hanno detto che lo avrebbero mandato via; ora la decisione è aperta. **Risposta attesa lunedì 26 ottobre 2026**: forse resta, forse no. Tutto il team è fermo in attesa.
+  → Probabile origine del piattume iniziato a inizio settembre.
+- **Numeri app:** freddi; fatica ad acquisire utenti su Apple Ads.
+- **Francese a zero:** pesa poco (solo descrizioni ASO e copy delle creative).
+- **Cosa gli piace:** la possibilità di portare crescita vera a un progetto.
+- **Cosa lo annoia:** l'esecuzione ripetitiva (controllare campagne, montare i video preview).
+- **Se resta (6-12 mesi):** gli sta bene, è un'entrata fissa. Vuole fare bene, non il minimo: proattivo, proporre, farsi vedere, creare connessioni.
+- **Ore:** 39 a settimana. Conta l'output prodotto, non il tempo.
+
+### Cose aperte
+1. **Decisione su licenziamento, lunedì 26/10/2026.**
+2. **Ricerca di un nuovo lavoro** (necessaria se lo mandano via, utile comunque). Base già fatta in `find-job/` (posizionamento LinkedIn bloccato il 2026-07-01: «marketer che costruisce sistemi di AI automation», ruoli target AI Automation Engineer / MarTech, nessuna metrica inventata).
