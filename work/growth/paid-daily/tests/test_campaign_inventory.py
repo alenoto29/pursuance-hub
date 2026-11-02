@@ -40,6 +40,8 @@ class CampaignAttributionIngestTests(unittest.TestCase):
             + "c,u3,draft,False,2026-10-21T12:00:00,2026-10-21T12:00:00,2026-10-23T01:00:00.000Z\n"
             + "d,u4,draft,False,2026-10-22T12:00:00,2026-10-22T12:00:00,2026-10-23T01:00:00.000Z\n"
             + "e,u9,draft,False,2026-10-22T13:00:00,2026-10-22T13:00:00,2026-10-23T01:00:00.000Z\n"
+            # No owner in any snapshot: not user-created, never counted (not even unattributed).
+            + "n,,draft,False,2026-10-22T14:00:00,2026-10-22T14:00:00,2026-10-23T01:00:00.000Z\n"
             # Created before the attribution start: never counted.
             + "f,u1,draft,False,2026-10-20T13:00:00,2026-10-20T13:00:00,2026-10-23T01:00:00.000Z\n")
 

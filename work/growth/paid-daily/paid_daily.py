@@ -592,7 +592,8 @@ def parse_product_inventories(path):
     earliest snapshot whose status is `finalized`, dated by that snapshot's `updated_at`.
     Each owner is counted once on their earliest completed signature across inventories.
     `signing` is intentionally not a completed signature. Historical events survive a
-    later deletion flag.
+    later deletion flag. Inventories with no owner_id in any snapshot are not user-created
+    (from 2026-10-19, never-finalized drafts) and are not counted as created.
     """
     rows = read_table(path, header_startswith="id")
     if not rows:
@@ -612,15 +613,16 @@ def parse_product_inventories(path):
     })
     first_signed_by_owner = {}
     for versions in by_id.values():
-        created_at = min(row["created_at"] for row in versions if row["created_at"])
-        daily[parse_date(created_at.replace("T", " "), "inventory created_at")]["inventories_created"] += 1
+        owner_ids = {row["owner_id"].strip() for row in versions if row["owner_id"].strip()}
         finalized = [row for row in versions
                      if row["status"].strip().casefold() == "finalized" and row["updated_at"]]
+        if owner_ids:
+            created_at = min(row["created_at"] for row in versions if row["created_at"])
+            daily[parse_date(created_at.replace("T", " "), "inventory created_at")]["inventories_created"] += 1
         if finalized:
             signed_at = min(row["updated_at"] for row in finalized)
             signed_date = parse_date(signed_at.replace("T", " "), "inventory finalized updated_at")
             daily[signed_date]["inventories_signed"] += 1
-            owner_ids = {row["owner_id"].strip() for row in versions if row["owner_id"].strip()}
             if not owner_ids:
                 raise InputError("product_inventories contains a finalized inventory without owner_id")
             if len(owner_ids) > 1:
@@ -717,6 +719,8 @@ def parse_campaign_attribution(users_path, inventories_path, start):
         by_id[row["id"]].append(row)
     for versions in by_id.values():
         owners = {row["owner_id"].strip() for row in versions if row["owner_id"].strip()}
+        if not owners:
+            continue  # not user-created: excluded like in parse_product_inventories
         owner = next(iter(owners)) if len(owners) == 1 else None
         created = _day(min(row["created_at"] for row in versions if row["created_at"]),
                        "inventory created_at")

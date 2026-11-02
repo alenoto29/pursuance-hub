@@ -75,6 +75,10 @@ inventa dati: se un export manca, si ferma.
   `created_at`, signed sul primo `status=finalized` usando `updated_at`. Mai esportare ID.
 - **La pagina coorte è uno snapshot statico.** `static/cohort.html` è mantenuto a
   mano e copiato senza trasformazioni in `outputs/cohort.html` durante il render.
+- **Bozze senza owner non sono inventory create.** Dal 2026-10-19 BigQuery ha ~100/giorno
+  draft con `owner_id` NULL: il parser le esclude da created (anche per campagna). Se un
+  giorno una di queste viene finalizzata, il parser si ferma (`without owner_id`): chiedere.
+  Regressione: `test_product_inventory_skips_never_owned_drafts_in_created`.
   La data dello snapshot deve restare visibile: non presentarla come aggiornata
   insieme alla dashboard giornaliera.
 

@@ -711,6 +711,18 @@ class ManualSourceTests(unittest.TestCase):
              "first_time_signed_users": 0},
         ])
 
+    def test_product_inventory_skips_never_owned_drafts_in_created(self):
+        path = self.write(
+            "inventories-no-owner.csv",
+            "id,owner_id,status,deleted,created_at,updated_at,processingDate\n"
+            "a,u1,draft,False,2026-10-26T10:00:00,2026-10-26T10:00:00,2026-10-27T12:00:00.000Z\n"
+            "n1,,draft,False,2026-10-26T11:00:00,2026-10-26T11:00:00,2026-10-27T12:00:00.000Z\n"
+            "n2,,draft,False,2026-10-26T12:00:00,2026-10-26T12:00:00,2026-10-27T12:00:00.000Z\n",
+        )
+        rows = pd.parse_product_inventories(path)
+        self.assertEqual(rows[0]["date"], "2026-10-26")
+        self.assertEqual(rows[0]["inventories_created"], 1)
+
     def test_product_inventory_rejects_finalized_inventory_without_owner(self):
         path = self.write(
             "inventories-missing-owner.csv",

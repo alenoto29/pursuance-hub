@@ -241,6 +241,10 @@ Riferimenti ufficiali per le store impression:
 | `references/input-contracts.md` | schema e autorità degli input |
 | `references/output-schema.md` | colonne e semantica degli output |
 | `skills/paid-daily-update/SKILL.md` | download → classify → test → pipeline → deploy → Access gate |
+  Esclusi gli inventory senza `owner_id` in nessuno snapshot: dal 2026-10-19 arrivano
+  ~100/giorno bozze mai finalizzate senza owner (probabile integrazione AppPro → EDL, non
+  confermata). Non sono create da utenti: escluse anche dal costo per campagna. Deciso da
+  Alessandro il 2026-11-02, allineato alla slide PPC weekly.
 | `tests/test_pipeline.py` | regressioni numeriche, privacy e HTML |
 | `tests/test_campaign_inventory.py` | attribution BQ per campagna: ingest, join spend, runtime JS |
 
